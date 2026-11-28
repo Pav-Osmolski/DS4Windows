@@ -2041,23 +2041,29 @@ Suspend support not enabled.", true);
             }
         }
 
+        private void CaptureToolsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            viiperDebugHelpBtn.ContextMenu.PlacementTarget = viiperDebugHelpBtn;
+            viiperDebugHelpBtn.ContextMenu.IsOpen = true;
+        }
+
         private async void HapticsTraceBtn_Click(object sender, RoutedEventArgs e)
         {
             if (hapticsTrace == null)
             {
                 HapticsTimingTrace started = HapticsTimingTrace.Start();
                 hapticsTrace = started;
-                hapticsTraceBtn.Content = "Save haptics capture";
+                hapticsTraceMenuItem.Header = "Save haptics capture";
                 logActionStatus.Text = "Capturing for up to 60 seconds. Press Cross during the test, then return here to save the CSV.";
                 await Task.Delay(TimeSpan.FromSeconds(HapticsTimingTrace.DurationSeconds));
-                if (ReferenceEquals(hapticsTrace, started) && hapticsTraceBtn.IsEnabled)
+                if (ReferenceEquals(hapticsTrace, started) && hapticsTraceMenuItem.IsEnabled)
                     logActionStatus.Text = "The 60-second capture has ended. Click Save haptics capture to save the CSV.";
                 return;
             }
 
             HapticsTimingTrace trace = hapticsTrace;
             trace.Stop(Stopwatch.GetTimestamp());
-            hapticsTraceBtn.IsEnabled = false;
+            hapticsTraceMenuItem.IsEnabled = false;
             try
             {
                 string fileName = $"Haptics-164-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.csv";
@@ -2068,7 +2074,7 @@ Suspend support not enabled.", true);
                     trace.Save(path);
                 });
                 hapticsTrace = null;
-                hapticsTraceBtn.Content = "Start haptics capture";
+                hapticsTraceMenuItem.Header = "Start haptics capture";
                 logActionStatus.Text = $"Saved {fileName}. Use Open log folder to find it.";
             }
             catch (Exception exception)
@@ -2077,7 +2083,7 @@ Suspend support not enabled.", true);
             }
             finally
             {
-                hapticsTraceBtn.IsEnabled = true;
+                hapticsTraceMenuItem.IsEnabled = true;
             }
         }
 
