@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Diagnostics;
 using NAudio.Dsp;
 using NAudio.Wave;
 
@@ -16,14 +17,16 @@ internal sealed class DualSenseUsbHapticsPlayback
     private readonly WdlResampler resampler;
     private readonly float[] converted;
     private readonly byte[] output;
+    private readonly int diagnosticSlot;
     private long received;
     private long produced;
     internal long SourceFrames => received;
     internal long NonzeroRearBlocks { get; private set; }
 
-    internal DualSenseUsbHapticsPlayback(BufferedWaveProvider provider, WaveFormat captureFormat)
+    internal DualSenseUsbHapticsPlayback(BufferedWaveProvider provider, WaveFormat captureFormat, int diagnosticSlot = -1)
     {
         this.provider = provider;
+        this.diagnosticSlot = diagnosticSlot;
         source = Standard(captureFormat);
         target = Standard(provider.WaveFormat);
         Validate(source);
@@ -41,7 +44,7 @@ internal sealed class DualSenseUsbHapticsPlayback
         }
     }
 
-    private static WaveFormat Standard(WaveFormat format) =>
+    internal static WaveFormat Standard(WaveFormat format) =>
         format is WaveFormatExtensible extensible ? extensible.AsStandardWaveFormat() : format;
 
     private static void Validate(WaveFormat format)
@@ -72,8 +75,8 @@ internal sealed class DualSenseUsbHapticsPlayback
             for (int frame = 0; frame < count; frame++)
             {
                 int inputOffset = (offset + frame) * source.BlockAlign + 2 * bytesPerSample;
-                samples[sampleOffset + frame * 2] = Read(input, inputOffset);
-                samples[sampleOffset + frame * 2 + 1] = Read(input, inputOffset + bytesPerSample);
+                samples[sampleOffset + frame * 2] = ReadSample(input.AsSpan(inputOffset), source);
+                samples[sampleOffset + frame * 2 + 1] = ReadSample(input.AsSpan(inputOffset + bytesPerSample), source);
             }
             bool nonzero = false;
             for (int sample = 0; sample < count * 2; sample++)
@@ -98,22 +101,28 @@ internal sealed class DualSenseUsbHapticsPlayback
             }
             // A stalled render client must not accumulate seconds of old effects.
             // Clear whole interleaved frames before admitting the current block.
-            if (provider.BufferedBytes + outputBytes > provider.BufferLength)
+            int bufferedBytes = provider.BufferedBytes;
+            if (bufferedBytes + outputBytes > provider.BufferLength)
+            {
                 provider.ClearBuffer();
+                if (HapticsTimingTrace.Active is { } trace)
+                    trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.UsbBufferReset,
+                        diagnosticSlot, c: bufferedBytes / target.BlockAlign);
+            }
             provider.AddSamples(output, 0, outputBytes);
             offset += count;
         }
     }
 
-    private float Read(byte[] input, int offset)
+    internal static float ReadSample(ReadOnlySpan<byte> input, WaveFormat format)
     {
-        float value = source.Encoding == WaveFormatEncoding.IeeeFloat
-            ? BitConverter.Int32BitsToSingle(BinaryPrimitives.ReadInt32LittleEndian(input.AsSpan(offset)))
-            : source.BitsPerSample switch
+        float value = format.Encoding == WaveFormatEncoding.IeeeFloat
+            ? BitConverter.Int32BitsToSingle(BinaryPrimitives.ReadInt32LittleEndian(input))
+            : format.BitsPerSample switch
             {
-                16 => BinaryPrimitives.ReadInt16LittleEndian(input.AsSpan(offset)) / 32768f,
-                24 => ((input[offset] | input[offset + 1] << 8 | input[offset + 2] << 16) << 8 >> 8) / 8388608f,
-                _ => BinaryPrimitives.ReadInt32LittleEndian(input.AsSpan(offset)) / 2147483648f,
+                16 => BinaryPrimitives.ReadInt16LittleEndian(input) / 32768f,
+                24 => ((input[0] | input[1] << 8 | input[2] << 16) << 8 >> 8) / 8388608f,
+                _ => BinaryPrimitives.ReadInt32LittleEndian(input) / 2147483648f,
             };
         return float.IsFinite(value) ? Math.Clamp(value, -1, 1) : 0;
     }

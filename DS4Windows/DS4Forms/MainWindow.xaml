@@ -1382,8 +1382,10 @@
                                 <Button x:Name="clearStoredLogsBtn" Content="{lex:Loc Strings:UI_FF2E191E58860B73}" Margin="0,0,8,8"
                                         Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ClearStoredLogsBtn_Click"
                                         ToolTip="{lex:Loc Strings:UI_9E5957BB481FC103}" />
-                                <Button x:Name="viiperDebugHelpBtn" Content="{lex:Loc Strings:UI_0F1E5C07276841E3}" Margin="0,0,0,8"
+                                <Button x:Name="viiperDebugHelpBtn" Content="{lex:Loc Strings:UI_0F1E5C07276841E3}" Margin="0,0,8,8"
                                         Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ViiperDebugHelpBtn_Click" />
+                                <Button x:Name="hapticsTraceBtn" Content="Start haptics capture" Margin="0,0,0,8"
+                                        Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="HapticsTraceBtn_Click" />
                             </WrapPanel>
                             <WrapPanel Margin="0,4,0,4">
                                 <CheckBox x:Name="logVerboseCk" Content="{lex:Loc Strings:UI_982BB6C1FEFEFB62}" IsChecked="{Binding VerboseStartupLogging}"

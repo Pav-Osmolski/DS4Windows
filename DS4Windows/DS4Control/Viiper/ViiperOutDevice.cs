@@ -4785,6 +4785,10 @@ namespace DS4Windows
                                     stateWriterPacket,
                                     viiperType == ViiperVirtualDeviceType.GenericJoystick ? GenericJoystickFrame.Size :
                                     ViiperStatePacketBuilder.GetDualSenseInputPacketSize(includeRawInputStatus));
+                                if (IsDualSenseType() && HapticsTimingTrace.Active is { } hapticsTrace)
+                                    hapticsTrace.ObserveCross(true, Volatile.Read(ref lastInputDeviceIndex),
+                                        (inputClaim.State.Buttons & 0x20) != 0, Stopwatch.GetTimestamp(),
+                                        sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp);
                             }
                             else if (xbox360Claim)
                             {
@@ -6450,6 +6454,10 @@ namespace DS4Windows
                             break;
                         }
 
+                        if (IsDualSenseType() && HapticsTimingTrace.Active is { } hapticsTrace)
+                            hapticsTrace.ObserveViiper(Volatile.Read(ref lastInputDeviceIndex), frameType,
+                                framedPayload.AsSpan(0, payloadLength), Stopwatch.GetTimestamp(),
+                                frameNumber, audioOnlySidecar);
                         ObserveFeedbackPath(frameType, framedPayload.AsSpan(0, payloadLength));
                         if (frameType == ViiperStreamFrameOutputState)
                             {

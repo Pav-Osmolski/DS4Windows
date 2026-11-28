@@ -65,6 +65,7 @@ namespace DS4WinWPF.DS4Forms
         private ProfileList profileListHolder = new ProfileList();
         private ListCollectionView profilesCollectionView;
         private LogViewModel logvm;
+        private HapticsTimingTrace hapticsTrace;
         private LogViewAutoScroller logAutoScroller;
         private ControllerListViewModel conLvViewModel;
         private TrayIconViewModel trayIconVM;
@@ -2037,6 +2038,46 @@ Suspend support not enabled.", true);
             if (item != null)
             {
                 item.RequestDisconnect();
+            }
+        }
+
+        private async void HapticsTraceBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (hapticsTrace == null)
+            {
+                HapticsTimingTrace started = HapticsTimingTrace.Start();
+                hapticsTrace = started;
+                hapticsTraceBtn.Content = "Save haptics capture";
+                logActionStatus.Text = "Capturing for up to 60 seconds. Press Cross during the test, then return here to save the CSV.";
+                await Task.Delay(TimeSpan.FromSeconds(HapticsTimingTrace.DurationSeconds));
+                if (ReferenceEquals(hapticsTrace, started) && hapticsTraceBtn.IsEnabled)
+                    logActionStatus.Text = "The 60-second capture has ended. Click Save haptics capture to save the CSV.";
+                return;
+            }
+
+            HapticsTimingTrace trace = hapticsTrace;
+            trace.Stop(Stopwatch.GetTimestamp());
+            hapticsTraceBtn.IsEnabled = false;
+            try
+            {
+                string fileName = $"Haptics-164-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.csv";
+                string path = Path.Combine(App.LogDirectory, fileName);
+                await Task.Run(() =>
+                {
+                    Directory.CreateDirectory(App.LogDirectory);
+                    trace.Save(path);
+                });
+                hapticsTrace = null;
+                hapticsTraceBtn.Content = "Start haptics capture";
+                logActionStatus.Text = $"Saved {fileName}. Use Open log folder to find it.";
+            }
+            catch (Exception exception)
+            {
+                logActionStatus.Text = $"Could not save the haptics capture. Click Save haptics capture to retry. {exception.Message}";
+            }
+            finally
+            {
+                hapticsTraceBtn.IsEnabled = true;
             }
         }
 

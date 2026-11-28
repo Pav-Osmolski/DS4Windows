@@ -2800,9 +2800,16 @@ namespace DS4Windows.InputDevices
                         // Ring backpressure must not retain the transport
                         // admission, controller-state or cache locks. The
                         // existing claim and ring stop still own cancellation.
+                        HapticsTimingTrace trace = HapticsTimingTrace.Active;
+                        long publishStart = trace != null ? Stopwatch.GetTimestamp() : 0;
                         updated = pacer.UpdateRealtimeHapticsTemplate(
                             bluetoothRealtimeHapticsPublicationReport,
                             PersistentBluetoothHapticsExpiryQpc);
+                        if (trace != null)
+                            trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.BluetoothRearPublished,
+                                DeviceSlotNumber, HapticsTimingTrace.RearBytePeak(samples.AsSpan(offset,
+                                    BluetoothCombinedHapticsDataLength)), d: updated ? 1 : 0,
+                                relatedTimestamp: publishStart);
                     }
                     finally
                     {
@@ -6308,8 +6315,15 @@ namespace DS4Windows.InputDevices
                 return published;
             }
 
-            return hDevice.WriteOutputReportViaInterrupt(outputReport,
-                READ_STREAM_TIMEOUT);
+            HapticsTimingTrace trace = HapticsTimingTrace.Active;
+            bool traceMotor = trace != null && outputReport.Length >= 5 && (outputReport[1] & 0x03) != 0;
+            long writeStart = traceMotor ? Stopwatch.GetTimestamp() : 0;
+            bool written = hDevice.WriteOutputReportViaInterrupt(outputReport, READ_STREAM_TIMEOUT);
+            if (traceMotor)
+                trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.UsbHidMotorWrite, DeviceSlotNumber,
+                    outputReport[3], outputReport[4], outputReport[1] & 0x03, written ? 1 : 0,
+                    relatedTimestamp: writeStart);
+            return written;
         }
 
         public bool WriteRawOutputReportFromGame(byte[] report, int offset, int length)
