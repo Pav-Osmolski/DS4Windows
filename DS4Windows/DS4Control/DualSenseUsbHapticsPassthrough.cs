@@ -70,6 +70,23 @@ internal sealed class DualSenseUsbHapticsPassthrough
         for (int slot = 0; slot < slots.Length; slot++) Stop(slot);
     }
 
+    private sealed class TraceRenderProvider(BufferedWaveProvider source, int slot) : IWaveProvider
+    {
+        private readonly WaveFormat sampleFormat = DualSenseUsbHapticsPlayback.Standard(source.WaveFormat);
+
+        public WaveFormat WaveFormat => source.WaveFormat;
+
+        public int Read(byte[] buffer, int offset, int count)
+        {
+            HapticsTimingTrace trace = HapticsTimingTrace.Active;
+            long readAt = trace != null ? Stopwatch.GetTimestamp() : 0;
+            int read = source.Read(buffer, offset, count);
+            trace?.ObserveUsb(HapticsTimingTrace.Stage.UsbRenderPull, slot, readAt,
+                buffer.AsSpan(offset, read), sampleFormat, source.BufferedBytes / sampleFormat.BlockAlign);
+            return read;
+        }
+    }
+
     private sealed class Session
     {
         private readonly int slot;
@@ -174,9 +191,10 @@ internal sealed class DualSenseUsbHapticsPassthrough
                 BufferDuration = TimeSpan.FromMilliseconds(100),
                 DiscardOnBufferOverflow = false,
             };
-            var playback = new DualSenseUsbHapticsPlayback(pending, capture.WaveFormat);
+            WaveFormat captureFormat = DualSenseUsbHapticsPlayback.Standard(capture.WaveFormat);
+            var playback = new DualSenseUsbHapticsPlayback(pending, capture.WaveFormat, slot);
             using var output = new WasapiOut(physicalEndpoint, AudioClientShareMode.Shared, true, 20);
-            output.Init(pending);
+            output.Init(new TraceRenderProvider(pending, slot));
             Exception failure = null;
             bool Current() => !stop.IsCancellationRequested &&
                 ReferenceEquals(resolveSource?.Invoke(), source) &&
@@ -187,7 +205,23 @@ internal sealed class DualSenseUsbHapticsPassthrough
                 lock (callbackGate)
                 {
                     if (!accepting || !Current()) return;
-                    try { playback.Write(e.Buffer, e.BytesRecorded); }
+                    try
+                    {
+                        HapticsTimingTrace trace = HapticsTimingTrace.Active;
+                        long receivedAt = trace != null ? Stopwatch.GetTimestamp() : 0;
+                        long frameOffset = playback.SourceFrames;
+                        playback.Write(e.Buffer, e.BytesRecorded);
+                        if (trace != null)
+                        {
+                            trace.ObserveUsb(HapticsTimingTrace.Stage.UsbLoopback, slot, receivedAt,
+                                e.Buffer.AsSpan(0, e.BytesRecorded), captureFormat,
+                                pending.BufferedBytes / pending.WaveFormat.BlockAlign, frameOffset);
+                            trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.UsbBuffered, slot,
+                                a: captureFormat.SampleRate, b: pending.WaveFormat.SampleRate,
+                                d: pending.BufferedBytes / pending.WaveFormat.BlockAlign, sequence: frameOffset,
+                                relatedTimestamp: receivedAt);
+                        }
+                    }
                     catch (Exception ex) { failure = ex; accepting = false; pending.ClearBuffer(); }
                 }
             };

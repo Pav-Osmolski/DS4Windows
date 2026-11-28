@@ -6176,6 +6176,10 @@ namespace DS4Windows
                     CheckForTouchToggle(ind, cState, pState);
                 }
 
+                if (device is InputDevices.DualSenseDevice && HapticsTimingTrace.Active is { } hapticsTrace)
+                    hapticsTrace.ObserveCross(false, ind, cState.Cross, Stopwatch.GetTimestamp(),
+                        bluetooth: device.ConnectionType == ConnectionType.BT ? 1 : 0);
+
                 device.Debouncer.ApplyProfile(Global.DebouncingMs[ind], Global.ButtonDebounceOverrides[ind]);
                 cState = device.Debouncer.ProcessInput(cState);
 
