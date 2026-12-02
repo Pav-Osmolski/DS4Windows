@@ -6974,4 +6974,25 @@ Backup : </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Chỉnh sửa trong danh sách</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Chuyển âm thanh micrô của tay cầm sang Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Điểm cuối micro DS4Windows được mở trong Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Để sử dụng USB trực tiếp, hãy chọn micro DualSense vật lý trong mục Nhập trong cài đặt âm thanh Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows sử dụng bốn kênh cho âm thanh USB DualSense. Các kênh phía trước mang âm thanh và các kênh phía sau mang haptics bản địa.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows có thể tự động ẩn các bộ điều khiển vật lý để ngăn chặn nhập đôi. HidHide che giấu trình điều khiển áp dụng các quy tắc được cấu hình trên Windows. Sử dụng máy khách cấu hình HidHide cho các quy tắc thủ công.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Cho phép DS4Windows quản lý các quy tắc ẩn cho bộ điều khiển vật lý và bật HidHide che đậy trình điều khiển khi cần thiết. tắt điều này để tự quản lý các quy tắc trong HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Cài đặt hỗ trợ điều khiển không thể được lưu.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER đã chạy.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Khởi chạy VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER cần chú ý. Kiểm tra trạng thái hoặc sử dụng cài đặt / sửa chữa VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Chạy · Kết nối không có sẵn</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Tự động ẩn · bật</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Tự động ẩn · tắt</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Ẩn bằng trình điều khiển HidHide · bật</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Ẩn bằng trình điều khiển HidHide · tắt</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Ẩn bằng trình điều khiển HidHide · không có thông tin</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Cài đặt HidHide để mở máy khách cấu hình của nó.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>Máy khách cấu hình HidHide không thể tìm thấy.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Mở HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation. Windows vẫn có thể sử dụng micro USB vật lý trực tiếp.</value></data>
 </root>

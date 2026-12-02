@@ -204,7 +204,7 @@ namespace DS4Windows
 
     public class DualSenseDeviceOptions
     {
-        public const bool DEFAULT_ENABLE = false;
+        public const bool DEFAULT_ENABLE = true;
         private bool enabled = DEFAULT_ENABLE;
         public bool Enabled
         {

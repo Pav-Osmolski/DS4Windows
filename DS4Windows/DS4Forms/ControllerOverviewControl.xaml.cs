@@ -34,10 +34,12 @@ namespace DS4WinWPF.DS4Forms
         private OutContType? pendingOutputController;
         private MainWindowsViewModel outputControllerViewModel;
         private LatestPreferenceWriter<OverviewLayoutPreferences> overviewLayoutWriter;
+        private ToggleButton customizationAnchor;
 
         public ControllerOverviewControl()
         {
             InitializeComponent();
+            emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(VisualTreeHelper.GetDpi(this));
             overviewCustomization.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             controllerStatusPopup.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             DataContextChanged += ControllerOverviewControl_DataContextChanged;
@@ -66,8 +68,19 @@ namespace DS4WinWPF.DS4Forms
             rotation.BeginAnimation(RotateTransform.AngleProperty, spin);
         }
 
+        internal static Thickness GetEmptyCustomizeMargin(DpiScale dpi) =>
+            new(0, 32 / dpi.DpiScaleY, 32 / dpi.DpiScaleX, 0);
+
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            if (emptyOverviewCustomizeButton != null)
+                emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(newDpi);
+        }
+
         private void ControllerOverviewControl_Loaded(object sender, RoutedEventArgs e)
         {
+            emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(VisualTreeHelper.GetDpi(this));
             WindowsPlaybackProtection.OutputChanged -= WindowsAudioOutput_Changed;
             WindowsPlaybackProtection.OutputChanged += WindowsAudioOutput_Changed;
             WindowsPlaybackProtection.EnsureStarted();
@@ -136,7 +149,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ArrangeOverviewCards()
         {
-            if (overviewMicrophoneCard == null) return;
+            if (!IsInitialized || overviewMicrophoneCard == null) return;
 
             // Hidden labels reclaim space; the shared toolbar keeps both actions anchored.
             quickProfileHeading.Visibility = showQuickProfileHeading.IsChecked == true &&
@@ -171,7 +184,44 @@ namespace DS4WinWPF.DS4Forms
                 ? new Thickness(0, 0, 0, 12) : new Thickness(0, 0, 12, 0);
         }
 
-        private void OverviewCustomization_Opened(object sender, EventArgs e) => showFeedback.Focus();
+        private void OverviewCustomize_Click(object sender, RoutedEventArgs e)
+        {
+            var anchor = (ToggleButton)sender;
+            if (anchor.IsChecked != true)
+            {
+                overviewCustomization.IsOpen = false;
+                return;
+            }
+
+            customizationAnchor = anchor;
+            overviewCustomization.PlacementTarget = anchor;
+            anchor.SetCurrentValue(IsHitTestVisibleProperty, false);
+            overviewCustomization.IsOpen = true;
+        }
+
+        private void OverviewCustomize_VisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (e.NewValue is false && ReferenceEquals(sender, customizationAnchor))
+                overviewCustomization.IsOpen = false;
+        }
+
+        private void OverviewCustomization_Opened(object sender, EventArgs e)
+        {
+            if (controllerCustomizationOptions.Visibility == Visibility.Visible)
+                showQuickProfileHeading.Focus();
+            else
+                showQuickActions.Focus();
+        }
+
+        private void OverviewCustomization_Closed(object sender, EventArgs e)
+        {
+            if (customizationAnchor != null)
+            {
+                customizationAnchor.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
+                customizationAnchor.SetCurrentValue(IsHitTestVisibleProperty, true);
+            }
+            customizationAnchor = null;
+        }
 
         private static CustomPopupPlacement[] PlaceOverviewCustomization(Size popup, Size target, Point offset) =>
             [
@@ -182,8 +232,9 @@ namespace DS4WinWPF.DS4Forms
         private void OverviewCustomization_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Escape) return;
-            customizeOverviewButton.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
-            customizeOverviewButton.Focus();
+            ToggleButton anchor = customizationAnchor;
+            overviewCustomization.IsOpen = false;
+            anchor?.Focus();
             e.Handled = true;
         }
 
@@ -202,6 +253,7 @@ namespace DS4WinWPF.DS4Forms
             RoutedEventArgs e)
         {
             CloseControllerStatus();
+            overviewCustomization.IsOpen = false;
             WindowsPlaybackProtection.OutputChanged -= WindowsAudioOutput_Changed;
             HookOutputControllerViewModel(outputControllerViewModel, false);
         }

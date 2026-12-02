@@ -134,8 +134,10 @@ profiles can use a separate PlayStation audio companion for microphone forwardin
 That companion does not change the controller presented to games or start a
 separate USB haptics playback route.
 
-**Enable controller microphone input** controls forwarding. Turn it off to use
-the physical USB microphone directly instead. The physical endpoint remains
+In Overview, **Forward controller microphone to Windows** controls the
+DS4Windows recording endpoint. Select the physical DualSense under **Input**
+in Windows Sound settings to use its USB microphone directly. Overview can
+show when the DS4Windows endpoint is open in Windows. The physical endpoint remains
 selectable, and the virtual endpoint remains listed while its virtual audio device
 exists, even when forwarding is off. This keeps saved application selections
 stable; a listed endpoint is not proof that audio is flowing. DS4Windows opens USB

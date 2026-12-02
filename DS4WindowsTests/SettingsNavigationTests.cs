@@ -180,9 +180,11 @@ HeadlessWpfDispatcher.Invoke(thread);         if (failure != null) ExceptionDisp
             {
                 var status = (TextBlock)root.FindName(statusName);
                 var row = (Grid)((StackPanel)status.Parent).Parent;
-                var icon = (System.Windows.Shapes.Path)row.Children.OfType<Border>().Single().Child;
-                Assert.IsNotNull(icon.Data);
-                Assert.IsNotNull(icon.Stroke);
+                var clickTarget = row.Children.OfType<Button>().SingleOrDefault();
+                bool launchesComponent = statusName is "componentViiperStatus" or "componentHidHideStatus";
+                Assert.AreEqual(launchesComponent, clickTarget != null);
+                var icon = (Image)(clickTarget != null ? clickTarget.Content : row.Children.OfType<Border>().Single().Child);
+                Assert.IsNotNull(icon.Source);
                 Assert.IsTrue(icon.ActualWidth > 0);
             }
 

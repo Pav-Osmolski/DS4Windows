@@ -6996,4 +6996,25 @@ backup için: </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Listede düzenle</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Kumanda mikrofonunu Windows’a yönlendir</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonun DS4Windows son noktası Windows olarak açılır.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Doğrudan USB kullanımı için Windows Ses ayarlarında Giriş altında fiziksel DualSense mikrofonu seçin.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows USB DualSense ses için dört kanal kullanır. Ön kanallar ses taşıyor ve arka kanallar yerli haptikler taşıyor.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows Çifte giriş önlemek için fiziksel kontrolörleri otomatik olarak gizleyebilir. HidHide Driver Cloaking, konfigürasyonlu kurallara uygulanır Windows• Kullanın HidHide Manuel kuralları için müşteri yapılandırması.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Letiş DS4Windows fiziksel denetleyiciler için gizleme kurallarını yönetin ve HidHide İhtiyaç duyduğunuzda şoförünüzü kapatın ve kuralları kendiniz yönetin HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Kontrolör desteği ayarları kaydedilemez.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER zaten çalışıyor</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>VIIPER’i başlat</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER dikkat gerektirir. durumu kontrol edin veya Install / Repair VIIPER kullanın.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Bağlantı: Kullanılamayan bağlantı</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Otomatik gizleme · açık</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Otomatik gizleme · kapalı</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>HidHide sürücüsüyle gizleme · açık</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>HidHide sürücüsüyle gizleme · kapalı</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>HidHide sürücüsüyle gizleme · kullanılamıyor</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Konfigürasyon istemcisini açmak için HidHide yükleyin.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>HidHide yapılandırma istemcisi bulunamadı.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Açık HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofon iletimi bir VIIPER PlayStation ses arayüzüne ihtiyaç duyar.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofon iletimi, bir VIIPER PlayStation ses arayüzüne ihtiyaç duyar. Windows hala fiziksel USB mikrofonunu doğrudan kullanabilir.</value></data>
 </root>

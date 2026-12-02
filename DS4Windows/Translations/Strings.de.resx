@@ -6971,4 +6971,25 @@ Das Backup: </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>In der Liste bearbeiten</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Controller-Mikrofon an Windows weiterleiten</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Der Mikrofonendpunkt DS4Windows ist in Windows geöffnet.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Wählen Sie für die direkte USB-Nutzung das physische DualSense Mikrofon unter Eingabe in den Windows Sound-Einstellungen aus.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows verwendet vier Kanäle für USB DualSense Audio. Die vorderen Kanäle tragen Sound und die hinteren Kanäle tragen native Haptics.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows kann physische Controller automatisch ausblenden, um doppelte Eingaben zu vermeiden. Der HidHide-Treiber wendet die konfigurierten Regeln in ganz Windows an. Manuelle Regeln können Sie im HidHide-Konfigurationsprogramm verwalten.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>DS4Windows verwaltet die Ausblendregeln für physische Controller und aktiviert bei Bedarf die Geräteausblendung des HidHide-Treibers. Deaktivieren Sie diese Option, um die Regeln in HidHide selbst zu verwalten.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Controller Support-Einstellungen konnten nicht gespeichert werden.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER ist bereits in Betrieb.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>VIIPER starten</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER benötigt Aufmerksamkeit. Überprüfen Sie den Status oder verwenden Sie Install / Repair VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Läuft · Verbindung nicht verfügbar</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Automatisches Ausblenden · aktiv</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Automatisches Ausblenden · aus</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Geräteausblendung durch HidHide · aktiv</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Geräteausblendung durch HidHide · aus</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Geräteausblendung durch HidHide · nicht verfügbar</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Installieren Sie HidHide, um den Konfigurationsklient zu öffnen.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>Der Konfigurationsklient HidHide konnte nicht gefunden werden.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Öffnen HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofonübertragung benötigt eine VIIPER PlayStation Audio-Schnittstelle.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofonübertragung benötigt eine VIIPER PlayStation Audio-Schnittstelle. Windows kann immer noch das physische USB-Mikrofon direkt verwenden.</value></data>
 </root>

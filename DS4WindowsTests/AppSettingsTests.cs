@@ -216,6 +216,25 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void DualSenseIsEnabledByDefaultAndAnExplicitOptOutSurvivesReload()
+        {
+            var store = new BackingStore();
+            Assert.IsTrue(store.deviceOptions.DualSenseOpts.Enabled);
+            Assert.IsTrue(new AppSettingsDTO().DeviceOptions.DualSenseSupportSettings.Enabled);
+
+            store.deviceOptions.DualSenseOpts.Enabled = false;
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            Assert.IsFalse(restored.deviceOptions.DualSenseOpts.Enabled);
+        }
+
+        [TestMethod]
         public void CheckSettingsSave()
         {
             // Read the settings into BackingStore

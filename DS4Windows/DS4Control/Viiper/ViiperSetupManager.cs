@@ -39,6 +39,8 @@ namespace DS4Windows
         public bool ViiperInstalled { get; set; }
         public bool ViiperPackageCurrent { get; set; }
         public bool ServerRunning { get; set; }
+        internal bool ViiperProcessRunning { get; set; }
+        internal bool PortableViiperCanStart { get; set; }
         public string ServerProbeMessage { get; set; }
         public bool UsbipInstalled { get; set; }
         public bool UsbipExecutableSafe { get; set; }
@@ -392,6 +394,8 @@ namespace DS4Windows
                 UsbipProbeMessage = usbipProbeMessage,
                 UsbipProbeTimedOut = usbipProbeTimedOut,
                 ServerRunning = viiperServerRunning,
+                ViiperProcessRunning = canonicalViiperRunning,
+                PortableViiperCanStart = portable != null && !canonicalViiperRunning && portable.CanStartFromComponents(),
                 ServerProbeMessage = serverProbeFailure == null ? null :
                     "VIIPER is running, but its " + (lab != null || portable != null ? "authenticated " : "") +
                     $"connection check failed ({serverProbeFailure})",
@@ -401,6 +405,24 @@ namespace DS4Windows
             };
 
             return status;
+        }
+
+        internal static bool CanStartFromComponents(ViiperPrerequisiteStatus status) =>
+            HasSafeRuntimePrerequisites(status) && status.ViiperInstalled && status.ViiperPackageCurrent &&
+            !status.ViiperProcessRunning && (!status.ViiperProcessConflict || status.PortableViiperCanStart) &&
+            !ViiperRecovery.RepairRequired;
+
+        internal static ViiperPrerequisiteStatus StartFromComponents()
+        {
+            ViiperPrerequisiteStatus status = GetFreshDependencyStatus();
+            if (!CanStartFromComponents(status)) return status;
+            if (PortableBrokerContext.Current is { } portable)
+            {
+                portable.StartFromComponents();
+                return GetFreshDependencyStatus();
+            }
+
+            return GetStatusCore(tryStartServer: true, refreshDependencies: true);
         }
 
         public static bool EnsureReadyWithPrompt(Window owner, bool forcePrompt = false)

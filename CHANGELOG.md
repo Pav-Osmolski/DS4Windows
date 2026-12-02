@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.88](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.88) - 2026-12-02
+
+- Keep Device Options and Control Panel accessible from the Overview footer while DS4Windows is stopped or waiting for a controller. Keep the status card centered as the footer is shown or hidden. Hide the empty controller list in Device Options, keep controller-family selections across restarts, and enable DualSense support for new configurations. Thanks to [@2mg](https://github.com/2mg) for [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).
+- Refresh the four component logos and restore the HidHide configuration shortcut. Open HidHide from its logo or start VIIPER from its logo when it is stopped. Clarify DS4Windows-managed hiding, driver cloaking, and direct USB DualSense audio and microphone routing. Match the Audio output and Audio source selector heights. Thanks to [@2mg](https://github.com/2mg) for [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).
+- Keep USB DualSense speaker audio flowing during Windows audio endpoint discovery when applying a profile. Thanks to [@KashifRehmanPK](https://github.com/KashifRehmanPK) for reporting the audio cutout in [#169](https://github.com/Pav-Osmolski/DS4Windows/issues/169).
+
+This release bundles [VIIPER 0.1.21](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.21).
+
 ### [5.0.87](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.87) - 2026-11-28
 
 - Preserve short virtual DualShock 4 button and D-pad presses through DS4Windows and VIIPER. A quick release no longer replaces an unread press while both are queued. Games can still require a longer hold. Thanks to [@helloeaw](https://github.com/helloeaw) for the macro report in [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).

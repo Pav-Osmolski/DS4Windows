@@ -134,11 +134,13 @@ namespace DS4WindowsTests
                         Assert.AreEqual("ViiperDebugLogging", logging.GetBindingExpression(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty).ParentBinding.Path.Path);
                         Assert.IsFalse(string.IsNullOrWhiteSpace(logging.ToolTip?.ToString()));
                         var controllerList = (ListBox)devices.FindName("controllerListBox");
+                        Assert.AreEqual(Visibility.Collapsed, controllerList.Visibility);
                         controllerList.ItemsSource = new[] { new { IdText = "DualSense" } };
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         Assert.AreEqual(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight, 0.1,
                             "The default window size must include both diagnostics options without scrolling.");
+                        Assert.AreEqual(Visibility.Visible, controllerList.Visibility);
                         var row = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(0);
                         var inset = row.TranslatePoint(new Point(), controllerList);
                         Assert.AreEqual(inset.Y, controllerList.ActualHeight - inset.Y - row.ActualHeight, 1d,

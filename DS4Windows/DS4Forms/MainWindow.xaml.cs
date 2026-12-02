@@ -4131,6 +4131,12 @@ Suspend support not enabled.", true);
                 new ControllerRegisterOptionsWindow(Program.rootHub.DeviceOptions, Program.rootHub, settingsWrapVM);
 
             optsWindow.Owner = this;
+            optsWindow.Closed += (_, _) =>
+            {
+                if (!Global.Save())
+                    MessageBox.Show(this, UiText.Get("Controller support settings could not be saved."),
+                        UiText.Get("Device Options"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            };
             optsWindow.Show();
         }
 

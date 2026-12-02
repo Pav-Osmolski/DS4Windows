@@ -167,6 +167,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         internal bool ShowLegacyMicrophoneRouting => DeviceType == null;
 
+        internal bool ShowsDirectUsbAudioHelp => IsDualSense && IsGenuineSonyController &&
+            ConnectionType == DS4Windows.ConnectionType.USB;
+
         internal ControllerMicrophoneUiState GetMicrophoneUiState(
             OutContType outputType, bool activeStreamSupportsMicrophone,
             bool requireActiveStream)
@@ -205,7 +208,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 return new ControllerMicrophoneUiState(
                     ControllerMicrophoneUiStatus.RequiresPlayStationOutput,
                     canEnable: false,
-                    global::DS4Windows.UiText.Get("A VIIPER PlayStation audio interface is required to expose the controller microphone."));
+                    global::DS4Windows.UiText.Get(ConnectionType == DS4Windows.ConnectionType.USB
+                        ? "Microphone forwarding needs a VIIPER PlayStation audio interface. Windows can still use the physical USB microphone directly."
+                        : "Microphone forwarding needs a VIIPER PlayStation audio interface."));
             }
 
             if (requireActiveStream && !activeStreamSupportsMicrophone &&

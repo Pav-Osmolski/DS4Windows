@@ -405,6 +405,34 @@ internal sealed class PortableBrokerContext : IDisposable
 
     internal delegate bool ReadinessProbe(int apiPort, int timeoutMilliseconds, out string failure);
 
+    internal bool CanStartFromComponents()
+    {
+        lock (gate)
+        {
+            if (disposed || startFailed || backendPin == null) return false;
+            try { return owned is not { IsRunning: true } && host.Snapshot().Count == 0; }
+            catch { return false; }
+        }
+    }
+
+    internal void StartFromComponents(ReadinessProbe probe = null)
+    {
+        lock (gate)
+        {
+            if (!CanStartFromComponents()) return;
+
+            // Both the process inventory and the retained child confirm exit.
+            // Release the old handles before starting a fresh broker.
+            StopOwnedProcess();
+            borrowed = null;
+            configurationPin?.Dispose();
+            configurationPin = null;
+            keyPin?.Dispose();
+            keyPin = null;
+            StartAndWaitUntilReady(Ports, probe);
+        }
+    }
+
     internal void StartAndWaitUntilReady(PortableBrokerPorts preferredPorts = null, ReadinessProbe probe = null)
     {
         probe ??= (int apiPort, int timeout, out string failure) => ViiperSetupManager.ProbeServer(
