@@ -8,6 +8,42 @@ namespace DS4WindowsTests;
 public class DualSenseUsbSpeakerSampleRateTests
 {
     [TestMethod]
+    public async Task ExistingUsbPlaybackReceivesAudioWhileProfileRefreshLooksUpEndpoints()
+    {
+        using var lookupStarted = new ManualResetEventSlim();
+        using var finishLookup = new ManualResetEventSlim();
+        var format = WaveFormat.CreateIeeeFloatWaveFormat(48000, 2);
+        var playback = new Playback(new WaveFormatExtensible(48000, 32, 4));
+        using var service = new DualSenseAudioPassthrough((_, _, _) =>
+        {
+            lookupStarted.Set();
+            finishLookup.Wait();
+            return null;
+        });
+        var capture = new Capture(format);
+        var owner = new CaptureOwner(service, playback);
+        owner.Install(capture);
+        Task refresh = Task.Run(() => service.Start(0, null, 255, default, 0,
+            string.Empty, string.Empty, OutContType.ViiperDualSense));
+        try
+        {
+            Assert.IsTrue(lookupStarted.Wait(TimeSpan.FromSeconds(5)));
+            var frame = new byte[format.BlockAlign];
+            BitConverter.TryWriteBytes(frame, 0.5f);
+            BitConverter.TryWriteBytes(frame.AsSpan(sizeof(float)), 0.5f);
+            await Task.Run(() => owner.Deliver(capture, frame)).WaitAsync(TimeSpan.FromSeconds(3));
+            byte[] rendered = playback.Drain();
+            Assert.AreEqual(4 * sizeof(float), rendered.Length);
+            Assert.AreEqual(0.5f, BitConverter.ToSingle(rendered, sizeof(float)));
+        }
+        finally
+        {
+            finishLookup.Set();
+            await refresh.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+    }
+
+    [TestMethod]
     [DataRow(false, 1)]
     [DataRow(false, 2)]
     [DataRow(true, 2)]
@@ -378,7 +414,7 @@ public class DualSenseUsbSpeakerSampleRateTests
                 DiscardOnBufferOverflow = false
             };
             instance = Activator.CreateInstance(Type, BindingFlags.Instance | BindingFlags.Public,
-                null, new object[] { "memory-only-speaker", null!, provider, format, (byte)255 }, null)!;
+                null, new object[] { "memory-only-speaker", null!, provider, format, (byte)255, null! }, null)!;
             write = Type.GetMethod("WriteFromCapture")!
                 .CreateDelegate<Action<byte[], int, WaveFormat>>(instance);
         }
@@ -397,13 +433,16 @@ public class DualSenseUsbSpeakerSampleRateTests
 
     private sealed class CaptureOwner
     {
-        private readonly DualSenseAudioPassthrough owner = new();
+        private readonly DualSenseAudioPassthrough owner;
         private readonly Action stop;
         private readonly Action<object, WaveInEventArgs> deliver;
         private readonly object gate;
 
-        public CaptureOwner(params Playback[] playbacks)
+        public CaptureOwner(params Playback[] playbacks) : this(new DualSenseAudioPassthrough(), playbacks) { }
+
+        public CaptureOwner(DualSenseAudioPassthrough owner, params Playback[] playbacks)
         {
+            this.owner = owner;
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             gate = Field("syncRoot").GetValue(owner)!;
             var slots = (Array)Field("slots").GetValue(owner)!;

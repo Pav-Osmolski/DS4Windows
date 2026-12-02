@@ -594,6 +594,11 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(Visibility.Collapsed, native.Visibility);
         Assert.AreEqual(Visibility.Visible, managed.Visibility);
         Assert.AreEqual(Visibility.Visible, speaker.Visibility);
+        var audioOutput = (ComboBox)overview.FindName("controllerAudioOutputCombo");
+        var audioSource = (ComboBox)overview.FindName("controllerAudioSourceCombo");
+        Assert.IsGreaterThan(0d, audioSource.ActualHeight);
+        Assert.AreEqual(audioSource.ActualHeight, audioOutput.ActualHeight, 0.1,
+            "Overview audio drop-downs must have the same height.");
         overview.DataContext = Model(new PhysicalDevice(InputDeviceType.Switch2JoyConLeft, ConnectionType.BT));
         overview.UpdateLayout();
         Assert.AreEqual(Visibility.Collapsed, native.Visibility);
@@ -623,14 +628,30 @@ public sealed class ControllerOverviewAudioTests
         overview.DataContext = null;
     }
 
+    [TestMethod]
+    [DataRow(1.0)]
+    [DataRow(1.25)]
+    [DataRow(1.5)]
+    [DataRow(2.0)]
+    public void EmptyOverviewCustomizeInsetUsesScreenPixels(double scale)
+    {
+        Thickness margin = ControllerOverviewControl.GetEmptyCustomizeMargin(new DpiScale(scale, scale));
+        Assert.AreEqual(32d, margin.Top * scale, .001);
+        Assert.AreEqual(32d, margin.Right * scale, .001);
+    }
+
     private static void ValidateDiscoveryCard(ControllerOverviewControl overview)
     {
         var model = new MainWindowsViewModel();
         overview.DataContext = model;
+        var statusCard = (Border)overview.FindName("discoveryStatusCard");
         var idleIcon = (TextBlock)overview.FindName("discoveryIdleIcon");
         var spinner = (Grid)overview.FindName("discoverySpinner");
         var title = (TextBlock)overview.FindName("discoveryTitle");
         var detail = (TextBlock)overview.FindName("discoveryDetail");
+        var actions = (Panel)overview.FindName("overviewQuickActions");
+        var customize = (System.Windows.Controls.Primitives.ToggleButton)overview.FindName("emptyOverviewCustomizeButton");
+        var footerVisibility = (CheckBox)overview.FindName("showQuickActions");
 
         foreach (ControllerDiscoveryPhase? phase in new ControllerDiscoveryPhase?[]
                  { ControllerDiscoveryPhase.CheckingComponents, ControllerDiscoveryPhase.Starting,
@@ -641,6 +662,15 @@ public sealed class ControllerOverviewAudioTests
             ThemeConsistencyValidation.Layout(overview, 620, 500);
             Assert.AreEqual(model.OverviewConnection.Title, title.Text);
             Assert.AreEqual(model.OverviewConnection.Detail, detail.Text);
+            Assert.AreEqual(Visibility.Visible, actions.Visibility);
+            Assert.IsTrue(((Button)overview.FindName("overviewDeviceOptionsButton")).IsEnabled);
+            Assert.IsTrue(((Button)overview.FindName("overviewControlPanelButton")).IsEnabled);
+            foreach (string action in new[] { "overviewEditProfileButton", "overviewLightbarButton", "overviewDisconnectButton" })
+                Assert.IsFalse(((Button)overview.FindName(action)).IsEnabled, action);
+            Point anchor = customize.TranslatePoint(new Point(), overview);
+            DpiScale dpi = VisualTreeHelper.GetDpi(overview);
+            Assert.AreEqual(32d, anchor.Y * dpi.DpiScaleY, .1);
+            Assert.AreEqual(32d, (overview.ActualWidth - anchor.X - customize.ActualWidth) * dpi.DpiScaleX, .1);
             bool isStopped = phase == ControllerDiscoveryPhase.Stopped;
             bool isBusy = phase.HasValue && !isStopped;
             Assert.AreEqual(isStopped, model.OverviewConnection.IsStopped);
@@ -650,6 +680,23 @@ public sealed class ControllerOverviewAudioTests
                 StringAssert.Contains(detail.Text, DS4WinWPF.Translations.Strings.StartText);
         }
 
+        Assert.AreEqual(Visibility.Collapsed, ((Panel)overview.FindName("controllerCustomizationOptions")).Visibility);
+        model.SetStartupProgress(ControllerDiscoveryPhase.Stopped, null);
+        foreach (var (width, height) in new[] { (620, 430), (1200, 760) })
+        {
+            ThemeConsistencyValidation.Layout(overview, width, height);
+            Point cardPosition = statusCard.TranslatePoint(new Point(), overview);
+            Assert.AreEqual(height / 2d, cardPosition.Y + statusCard.ActualHeight / 2d, 0.5,
+                "The status card must be centered in the full Overview panel.");
+
+            footerVisibility.IsChecked = false;
+            ThemeConsistencyValidation.Layout(overview, width, height);
+            Assert.AreEqual(Visibility.Collapsed, actions.Visibility);
+            Assert.AreEqual(Visibility.Visible, customize.Visibility);
+            Assert.AreEqual(cardPosition, statusCard.TranslatePoint(new Point(), overview),
+                "Toggling the sticky footer must not move the status card.");
+            footerVisibility.IsChecked = true;
+        }
         overview.DataContext = null;
     }
 

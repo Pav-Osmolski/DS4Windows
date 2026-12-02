@@ -29,12 +29,15 @@ The badge background highlights on hover; the arrow keeps its status colour and 
 **Controller info** on the controller summary card opens information for that
 selected controller.
 
-**Quick actions** stays above the footer as you scroll. Use it to edit the active
-profile, open Device Options or the Windows Game Controllers control panel,
-change the lightbar or disconnect a wireless controller.
-In **Customize**, you can hide this Overview action bar or choose each button
-individually. Hiding the bar keeps your button choices for when you show it again.
-These options do not hide the app-wide service footer.
+The **Overview footer** stays above the app-wide service footer as you scroll.
+**Device Options** and the Windows Game Controllers **Control Panel** are
+available while DS4Windows is stopped, starting or waiting for a controller.
+Edit active profile, Lightbar and Disconnect become available when you select
+a controller that supports those actions.
+
+Use **Customize** to show or hide the Overview footer and choose its buttons.
+Without a selected controller, Customize shows the footer options. Your saved
+choices for the controller cards apply when a controller is selected.
 
 ### Footer and activity details
 
@@ -538,17 +541,21 @@ virtual output status in **Settings > Controllers**.
 
 ![Component management showing backend status, optional drivers and recovery](images/site/settings-components.webp)
 
-- **VIIPER** shows the selected backend and its running status. Use
-  **Install / Repair VIIPER** to fix a backend that needs attention.
+- **VIIPER** shows the selected backend and its running status. Click its logo
+  to start a verified backend that is stopped. Use **Install / Repair VIIPER**
+  to fix a backend that needs attention.
 - **USB/IP** can be removed from Windows with administrator approval.
   Close games and other applications using USB/IP first. If an import is
   still attached, removal stops. Restart Windows, reopen Components and
   choose **Verify removal…** to finish. Virtual output stays paused across
   app restarts and updates. Choose **Restore USB/IP…** to reinstall and
   verify the supported driver, then reopen DS4Windows to start the backend.
-- **HidHide** shows both the DS4Windows hiding preference and the system-wide
-  hiding state. Use **Hiding settings** for DS4Windows or **Open HidHide…**
-  to manage the driver's settings in its configuration client. After **Stop**,
+- **HidHide** shows whether DS4Windows manages hiding automatically and whether
+  the driver is currently applying its configured rules across Windows.
+  Automatic hiding can turn on driver cloaking when a controller needs hiding.
+  Use **Hiding settings** for the automatic preference, or click the HidHide
+  logo or **Open HidHide…** to manage rules in the configuration client.
+  Manual rules can remain active with automatic hiding turned off. After **Stop**,
   **Recover hidden controllers…** offers selective recovery of older hiding rules.
   Nothing is selected automatically; configuration is backed up before changes.
   See [hidden-controller recovery](troubleshooting.md#controller-stays-hidden-after-stop-or-exit).

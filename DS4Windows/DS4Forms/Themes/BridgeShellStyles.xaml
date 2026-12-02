@@ -922,6 +922,13 @@
                 </MultiDataTrigger.Conditions>
                 <Setter Property="Padding" Value="28,22,28,0" />
             </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding SelectedItem.Name, RelativeSource={RelativeSource Self}}" Value="overviewTab" />
+                    <Condition Binding="{Binding HasSelectedController}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Padding" Value="0" />
+            </MultiDataTrigger>
         </Style.Triggers>
     </Style>
 

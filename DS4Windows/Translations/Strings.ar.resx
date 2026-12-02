@@ -6977,4 +6977,26 @@ Backup : </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>تحرير في القائمة</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>تمرير ميكروفون وحدة التحكم إلى Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>يتم فتح نقطة نهاية ميكروفون DS4Windows في Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>للاستخدام المباشر لـ USB ، قم بتحديد ميكروفون DualSense المادي في إعدادات الصوت في Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>يستخدم Windows أربع قنوات لصوت DualSense عبر USB. تنقل القناتان الأماميتان الصوت، وتنقل القناتان الخلفيتان التأثيرات اللمسية الأصلية.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows يمكن تثبيته تلقائيًا للمراقبين الفيزيائية من أجل تجنب الدخول المتعدد. HidHide التخزين يطبق القواعد المكوّنة عبر Windows• استخدامه HidHide نظام التشغيل المحدد لسياسات القيادة.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>ليت DS4Windows إدارة القواعد الخفية لسياسات التحكم الفيزيائية وتشغيلها HidHide تحريك السائق عند الحاجة.إلغاء هذا لإدارة القواعد بنفسك في HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>لا يمكن تخزين إعدادات دعم التحكم.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER يبدأ بالفعل.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>شغّل VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER يحتاج إلى الاهتمام. تحقق من حالة أو استخدام تثبيت / إصلاح VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>اتصال غير متوفر</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>الإخفاء التلقائي · مفعّل</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>الإخفاء التلقائي · متوقف</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>إخفاء برنامج تشغيل HidHide · مفعّل</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>إخفاء برنامج تشغيل HidHide · متوقف</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>إخفاء برنامج تشغيل HidHide · غير متاح</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>تثبيت HidHide لفتح عملة التحكم.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>لم يتم العثور على متصف HidHide التحكم.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>فتح HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى رابط أندرويد VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى VIIPER PlayStation رابط الصوت. Windows لا يزال يستطيع استخدام ميكروفون USB الفيزيائي مباشرة.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>لم يتم اكتشاف أي وحدة تحكم. وصّل وحدة تحكم عبر USB أو Bluetooth وتأكد من تفعيل نوعها.</value></data>
 </root>

@@ -6970,4 +6970,26 @@ A háttérben: </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Szerkesztés a listában</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>A vezérlő mikrofonjának továbbítása a Windowsba</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>A DS4Windows mikrofon végpontja Windows formátumban nyílik meg.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>A közvetlen USB-használathoz válassza ki a fizikai DualSense mikrofont a Windows Hangbeállítások beállítása alatt.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>A Windows négy csatornát használ az USB DualSense hangzáshoz. Az első csatornák hangot hordoznak, a hátsó csatornák pedig natív haptikát hordoznak.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows automatikusan elrejtheti a fizikai vezérlőket, hogy megakadályozza a kettős bemenetet. HidHide A vezető elrejtése a konfigurált szabályokat alkalmazza WindowsHasználd a HidHide konfigurációs kliens a kézi szabályokhoz.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Lettország DS4Windows a fizikai vezérlők rejtett szabályainak kezelése, és kapcsolja be HidHide ha szükséges. Kapcsolja ki ezt a funkciót a szabályok kezeléséhez HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>A vezérlő támogatási beállításait nem lehet menteni.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>A VIIPER már fut.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>VIIPER indítása</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER figyelmet igényel. Ellenőrizze az állapotot, vagy használja az Install / Repair VIIPER lehetőséget.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Csatlakozás nem elérhető</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Automatikus elrejtés · be</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Automatikus elrejtés · ki</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Elrejtés a HidHide illesztőprogrammal · be</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Elrejtés a HidHide illesztőprogrammal · ki</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Elrejtés a HidHide illesztőprogrammal · nem érhető el</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>A HidHide telepítése a konfigurációs kliens megnyitásához.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>A HidHide konfigurációs kliens nem található.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Nyitott HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>A mikrofon továbbításához egy VIIPER PlayStation audio interfészre van szükség.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>A mikrofon továbbításához VIIPER PlayStation audio interfészre van szükség. Windows még mindig közvetlenül használhatja a fizikai USB mikrofont.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nem észlelhető vezérlő. Csatlakoztass egy vezérlőt USB-n vagy Bluetooth-on, és ellenőrizd, hogy a típusa engedélyezve van-e.</value></data>
 </root>

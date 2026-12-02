@@ -6996,4 +6996,26 @@ Varmuuskopiointi : </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Muokkaa luettelossa</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Välitä peliohjaimen mikrofoniin tuleva ääni Windowsiin</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonin päätepiste DS4Windows on avoinna Windows -muodossa.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Suoraan USB-käyttöön valitse fyysinen DualSense mikrofoni Windows Äänen asetusten Sisääntulo -kohdassa.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows käyttää neljää kanavaa USB DualSense -ääniin. Edessä olevat kanavat sisältävät äänen ja takana olevat kanavat sisältävät alkuperäisen haptikon.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows voi automaattisesti piilottaa fyysiset ohjaimet kaksinkertaisen syöttön estämiseksi. HidHide Kuljettajan peittäminen soveltaa konfiguroituja sääntöjä WindowsKäytä sitä HidHide Manuaalisten sääntöjen konfigurointi.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Lettiä DS4Windows hallitse fyysisten ohjainten piilottamista koskevia sääntöjä ja kytke HidHide kuljettajan peittäminen tarvittaessa. Sammuta tämä, jotta voit hallita sääntöjä itse HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Ohjaimen tukiasetuksia ei voitu tallentaa.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER on jo käynnissä</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Käynnistä VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER vaatii huomiota. Tarkista tilan tai käytä asennus / korjaus VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Käynnissä oleva yhteys ei ole käytettävissä</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Automaattinen piilotus · käytössä</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Automaattinen piilotus · pois käytöstä</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>HidHide-ohjaimen piilotus · käytössä</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>HidHide-ohjaimen piilotus · pois käytöstä</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>HidHide-ohjaimen piilotus · ei saatavilla</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Asenna HidHide avaamaan sen konfigurointiasiakas.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>HidHide konfiguraatiokäyttäjää ei löytynyt.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Avaa HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofonin lähettämiseen tarvitaan VIIPER PlayStation ääniliitäntä.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofonin lähettäminen vaatii VIIPER PlayStation ääniliitännän. Windows voi silti käyttää fyysistä USB-mikrofonia suoraan.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Ohjaimia ei havaittu. Liitä ohjain USB:n tai Bluetoothin kautta ja varmista, että sen tyyppi on otettu käyttöön.</value></data>
 </root>

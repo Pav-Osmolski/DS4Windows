@@ -79,10 +79,13 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public bool VerboseLogMessages { get => serviceDeviceOpts.VerboseLogMessages; set => serviceDeviceOpts.VerboseLogMessages = value; }
 
-        private List<DeviceListItem> currentInputDevices = new List<DeviceListItem>();
-        public List<DeviceListItem> CurrentInputDevices { get => currentInputDevices; }
+        private readonly Dictionary<DS4Device, DeviceListItem> seenInputDevices = new(ReferenceEqualityComparer.Instance);
+        private List<DeviceListItem> currentInputDevices = new();
+        public IReadOnlyList<DeviceListItem> CurrentInputDevices => currentInputDevices;
 
-        private List<ControllerOptionsStore> controllerOptionsStores = new List<ControllerOptionsStore>();
+        private ControllerOptionsStore SelectedOptions =>
+            (uint)controllerSelectedIndex < (uint)currentInputDevices.Count
+                ? currentInputDevices[controllerSelectedIndex].Device.optionsStore : null;
 
         private int controllerSelectedIndex = -1;
         public int ControllerSelectedIndex
@@ -99,22 +102,22 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public DS4ControllerOptions CurrentDS4Options
         {
-            get => controllerOptionsStores[controllerSelectedIndex] as DS4ControllerOptions;
+            get => SelectedOptions as DS4ControllerOptions;
         }
 
         public DualSenseControllerOptions CurrentDSOptions
         {
-            get => controllerOptionsStores[controllerSelectedIndex] as DualSenseControllerOptions;
+            get => SelectedOptions as DualSenseControllerOptions;
         }
 
         public SwitchProControllerOptions CurrentSwitchProOptions
         {
-            get => controllerOptionsStores[controllerSelectedIndex] as SwitchProControllerOptions;
+            get => SelectedOptions as SwitchProControllerOptions;
         }
 
         public JoyConControllerOptions CurrentJoyConOptions
         {
-            get => controllerOptionsStores[controllerSelectedIndex] as JoyConControllerOptions;
+            get => SelectedOptions as JoyConControllerOptions;
         }
 
         private int currentTabSelectedIndex = 0;
@@ -135,16 +138,26 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         {
             this.serviceDeviceOpts = serviceDeviceOpts;
 
-            int idx = 0;
-            foreach(DS4Device device in service.DS4Controllers)
+            RefreshInputDevices(service.DS4Controllers);
+        }
+
+        internal bool RefreshInputDevices(IEnumerable<DS4Device> devices)
+        {
+            var detected = new List<DeviceListItem>();
+            foreach (DS4Device device in devices)
             {
-                if (device != null)
-                {
-                    currentInputDevices.Add(new DeviceListItem(device));
-                    controllerOptionsStores.Add(device.optionsStore);
-                }
-                idx++;
+                if (device == null || device.IsRemoving || device.IsRemoved)
+                    continue;
+
+                if (!seenInputDevices.TryGetValue(device, out DeviceListItem item))
+                    seenInputDevices.Add(device, item = new DeviceListItem(device));
+                detected.Add(item);
             }
+            if (currentInputDevices.SequenceEqual(detected))
+                return false;
+
+            currentInputDevices = detected;
+            return true;
         }
 
         private object dataContextObject = null;
@@ -152,11 +165,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public int FindTabOptionsIndex()
         {
-            if ((uint)controllerSelectedIndex >= (uint)controllerOptionsStores.Count ||
-                controllerOptionsStores[controllerSelectedIndex] == null)
+            ControllerOptionsStore currentStore = SelectedOptions;
+            if (currentStore == null)
                 return 0; // Transport-owned devices have profile-level options.
-            ControllerOptionsStore currentStore =
-                controllerOptionsStores[controllerSelectedIndex];
 
             int result = 0;
             switch (currentStore.DeviceType)
@@ -189,11 +200,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public void FindFittingDataContext()
         {
             dataContextObject = null;
-            if ((uint)controllerSelectedIndex >= (uint)controllerOptionsStores.Count ||
-                controllerOptionsStores[controllerSelectedIndex] == null)
+            ControllerOptionsStore currentStore = SelectedOptions;
+            if (currentStore == null)
                 return;
-            ControllerOptionsStore currentStore =
-                controllerOptionsStores[controllerSelectedIndex];
 
             switch (currentStore.DeviceType)
             {
@@ -223,7 +232,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         internal void SaveControllerConfigs(Action<DS4Device> save)
         {
-            foreach (DeviceListItem item in currentInputDevices)
+            foreach (DeviceListItem item in seenInputDevices.Values)
             {
                 if (item.Device.optionsStore != null)
                     save(item.Device);

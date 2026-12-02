@@ -6973,4 +6973,26 @@ Backup : </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>リストで編集</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>コントローラーのマイクを Windows に転送</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows マイクのエンドポイントは Windows で開きます。</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>直接USBを使用するには、物理マイク DualSense を Windows 音声設定の入力で選択します。</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows は、USB DualSense オーディオに 4 つのチャンネルを使用します。前面のチャンネルは音を持ち、後ろのチャンネルはネイティブなハプティックを持ちます。</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows 二重入力を防ぐために物理コントローラを自動的に隠すことができます。 HidHide ドライバー遮蔽は、構成されたルールを適用します。 Windows使用する The HidHide マニュアルルールのためのクライアント設定</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>ラット DS4Windows 物理コントローラの隠すルールを管理し、 HidHide 必要に応じてドライバーを遮断する. これをオフにし、ルールを自分で管理する HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>コントローラのサポート設定は保存できませんでした。</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPERはすでに実行中です。</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>VIIPER を起動</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER には注意が必要です. 状態を確認するか、Install / Repair VIIPER を使用します。</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Running 接続不可</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>自動非表示 · オン</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>自動非表示 · オフ</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>HidHide ドライバーによる非表示 · オン</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>HidHide ドライバーによる非表示 · オフ</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>HidHide ドライバーによる非表示 · 取得不可</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>HidHide をインストールして、その構成クライアントを開きます。</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>HidHide 設定クライアントは見つかりませんでした。</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>オープン HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。 Windows は依然として物理的な USB マイクを直接使用できます。</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>コントローラーが検出されませんでした。USB または Bluetooth で接続し、該当するコントローラーの種類が有効になっていることを確認してください。</value></data>
 </root>

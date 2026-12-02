@@ -43,6 +43,8 @@ namespace DS4Windows
         internal const int BluetoothStartRetryAttempts = 240;
         internal const int BluetoothStartRetryDelayMilliseconds = 250;
         private readonly object syncRoot = new object();
+        private readonly object usbStartGate = new object();
+        private readonly Func<HashSet<string>, string, DualSenseDevice, MMDevice> findControllerEndpoint;
         private readonly SlotPlayback[] slots = new SlotPlayback[ControllerCount];
         private readonly DualSenseBluetoothSpeakerPassthrough[] bluetoothSlots = new DualSenseBluetoothSpeakerPassthrough[ControllerCount];
         private readonly int[] bluetoothStartGeneration = new int[ControllerCount];
@@ -60,6 +62,14 @@ namespace DS4Windows
         private readonly NonBlockingRuntimeStatus<ControllerRuntimeLaneState>[] statusSnapshots =
             NonBlockingRuntimeStatus<ControllerRuntimeLaneState>.CreateSlots(ControllerCount,
                 ControllerRuntimeLaneState.Starting);
+
+        public DualSenseAudioPassthrough() : this(FindControllerEndpoint) { }
+
+        internal DualSenseAudioPassthrough(
+            Func<HashSet<string>, string, DualSenseDevice, MMDevice> findControllerEndpoint)
+        {
+            this.findControllerEndpoint = findControllerEndpoint;
+        }
 
         public ControllerRuntimeLaneState GetStatus(int slot)
         {
@@ -115,8 +125,11 @@ namespace DS4Windows
             requestedCaptureEndpointId ??= string.Empty;
             requestedSpeakerEndpointId ??= string.Empty;
             lock (bluetoothStartGates[slot])
+            lock (usbStartGate)
             {
                 DualSenseBluetoothSpeakerPassthrough bluetoothPlayback;
+                HashSet<string> usedEndpoints;
+                int generation;
                 lock (syncRoot)
                 {
                     if (disposed)
@@ -127,7 +140,9 @@ namespace DS4Windows
                     bluetoothPlayback = bluetoothSlots[slot];
                     bluetoothSlots[slot] = null;
                     bluetoothStartPending[slot] = false;
-                    bluetoothStartGeneration[slot]++;
+                    generation = ++bluetoothStartGeneration[slot];
+                    usedEndpoints = slots.Where((item, index) => item != null && index != slot)
+                        .Select(item => item.EndpointId).ToHashSet(StringComparer.Ordinal);
                 }
 
                 // The per-slot gate is the ownership barrier between a retiring
@@ -137,19 +152,19 @@ namespace DS4Windows
 
                 SlotPlayback playbackToDispose = null;
                 SlotPlayback failedPlayback = null;
-                bool endpointMissing = false;
+                MMDevice endpoint = null;
 
                 try
                 {
+                    // Core Audio can block while enumerating device properties. Leave
+                    // the current capture free to deliver PCM during a profile switch.
+                    endpoint = findControllerEndpoint(usedEndpoints,
+                        requestedSpeakerEndpointId, dualSenseDevice);
                     lock (syncRoot)
                     {
-                        if (disposed)
-                        {
+                        if (disposed || generation != bluetoothStartGeneration[slot])
                             return;
-                        }
 
-                        MMDevice endpoint = FindControllerEndpoint(slot,
-                            requestedSpeakerEndpointId, dualSenseDevice);
                         if (endpoint == null)
                         {
                             AppLogger.LogToGui(
@@ -162,7 +177,6 @@ namespace DS4Windows
                                 StopCapture();
                             }
 
-                            endpointMissing = true;
                             startFailed[slot] = true;
                         }
                         else if (slots[slot] != null && string.Equals(
@@ -194,17 +208,20 @@ namespace DS4Windows
 
                             var output = new WasapiOut(endpoint,
                                 AudioClientShareMode.Shared, true, 40);
+                            string endpointId = endpoint.ID;
+                            string endpointName = endpoint.FriendlyName;
+                            slots[slot] = new SlotPlayback(endpointId, output,
+                                provider, outputFormat, speakerVolume, endpoint);
+                            endpoint = null; // Owned by the new playback slot.
                             output.Init(provider);
                             output.Play();
 
-                            slots[slot] = new SlotPlayback(endpoint.ID, output,
-                                provider, outputFormat, speakerVolume);
                             EnsureCaptureStarted(requestedCaptureEndpointId,
-                                endpoint.ID,
+                                endpointId,
                                 GetEndpointKind(emulatedControllerType),
                                 directSpeakerSource?.DirectSpeakerUsbipPort ?? -1);
                             AppLogger.LogToGui(
-                                $"DualSense audio passthrough started for controller {slot + 1}: {endpoint.FriendlyName}",
+                                $"DualSense audio passthrough started for controller {slot + 1}: {endpointName}",
                                 false);
                         }
                     }
@@ -214,6 +231,8 @@ namespace DS4Windows
                     AppLogger.LogToGui($"DualSense audio passthrough failed to start: {ex.Message}", true);
                     lock (syncRoot)
                     {
+                        if (disposed || generation != bluetoothStartGeneration[slot])
+                            return;
                         failedPlayback = slots[slot];
                         startFailed[slot] = true;
                         slots[slot] = null;
@@ -223,16 +242,12 @@ namespace DS4Windows
                         }
                     }
                 }
-
-                playbackToDispose?.Dispose();
-                if (!ReferenceEquals(failedPlayback, playbackToDispose))
+                finally
                 {
-                    failedPlayback?.Dispose();
-                }
-
-                if (endpointMissing)
-                {
-                    return;
+                    endpoint?.Dispose();
+                    playbackToDispose?.Dispose();
+                    if (!ReferenceEquals(failedPlayback, playbackToDispose))
+                        failedPlayback?.Dispose();
                 }
             }
         }
@@ -760,14 +775,9 @@ namespace DS4Windows
             }
         }
 
-        private MMDevice FindControllerEndpoint(int slot, string requestedSpeakerEndpointId,
-            DualSenseDevice physicalDevice)
+        private static MMDevice FindControllerEndpoint(HashSet<string> usedIds,
+            string requestedSpeakerEndpointId, DualSenseDevice physicalDevice)
         {
-            HashSet<string> usedIds = slots
-                .Where((item, index) => item != null && index != slot)
-                .Select(item => item.EndpointId)
-                .ToHashSet(StringComparer.Ordinal);
-
             using var enumerator = new MMDeviceEnumerator();
             if (!string.IsNullOrEmpty(requestedSpeakerEndpointId))
             {
@@ -1483,6 +1493,7 @@ namespace DS4Windows
         {
             private const int ProcessingBlockFrames = 256;
             private readonly WasapiOut output;
+            private readonly MMDevice endpoint;
             private readonly BufferedWaveProvider provider;
             private readonly WaveFormat outputFormat;
             private readonly byte[] outputBuffer;
@@ -1498,10 +1509,11 @@ namespace DS4Windows
             public byte SpeakerVolume { get; set; }
 
             public SlotPlayback(string endpointId, WasapiOut output, BufferedWaveProvider provider,
-                WaveFormat outputFormat, byte speakerVolume)
+                WaveFormat outputFormat, byte speakerVolume, MMDevice endpoint)
             {
                 EndpointId = endpointId;
                 this.output = output;
+                this.endpoint = endpoint;
                 this.provider = provider;
                 // Interpret the samples without changing the endpoint's negotiated format.
                 this.outputFormat = outputFormat is WaveFormatExtensible extensible ?
@@ -1739,7 +1751,8 @@ namespace DS4Windows
                 }
                 catch { }
 
-                output.Dispose();
+                try { output?.Dispose(); }
+                finally { endpoint?.Dispose(); }
             }
         }
     }

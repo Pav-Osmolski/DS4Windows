@@ -123,22 +123,31 @@ public partial class MainWindow
         }
         bool portable = PortableBrokerContext.IsActive;
         componentViiperStatus.Text = UiText.Format("{0} · {1} · {2}", version ?? UiText.Get("Version unavailable"),
-            UiText.Get(status.ServerRunning ? "Running" : "Stopped"),
+            UiText.Get(status.ServerRunning ? "Running" : status.ViiperProcessRunning ? "Running · connection unavailable" : "Stopped"),
             UiText.Get(portable ? "Portable copy" : "Managed backend"));
+
+        componentViiperLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && ViiperSetupManager.CanStartFromComponents(status);
+        componentViiperLogo.ToolTip = UiText.Get(status.ViiperProcessRunning ? "VIIPER is already running."
+            : componentViiperLogo.IsEnabled ? "Start VIIPER" : "VIIPER needs attention. Check the status or use Install / Repair VIIPER.");
 
         componentHidHideStatus.Text = Global.hidHideInstalled
             ? UiText.Format("{0} · {1} · {2}", DriverDiagnostics.Describe("HidHide"),
-                UiText.Get(Global.UseExclusiveMode ? "DS4Windows hiding enabled" : "DS4Windows hiding off"),
+                UiText.Get(Global.UseExclusiveMode ? "Automatic hiding on" : "Automatic hiding off"),
                 UiText.Get(systemHiding switch
                 {
-                    true => "System-wide hiding on",
-                    false => "System-wide hiding off",
-                    _ => "System-wide hiding status unavailable",
+                    true => "HidHide driver cloaking on",
+                    false => "HidHide driver cloaking off",
+                    _ => "HidHide driver cloaking status unavailable",
                 }))
             : UiText.Get("Not installed · Helps prevent double input");
         bool hasClient = !string.IsNullOrEmpty(Util.GetHidHideClientPath());
         componentHidHideButton.Content = UiText.Get(Global.hidHideInstalled ? "Open HidHide…" : "Install HidHide…");
         componentHidHideButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && (!Global.hidHideInstalled || hasClient);
+        componentHidHideLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled && hasClient;
+        string hidHideOpenHelp = UiText.Get(!Global.hidHideInstalled ? "Install HidHide to open its configuration client."
+            : !hasClient ? "The HidHide configuration client could not be found." : "Open HidHide");
+        componentHidHideLogo.ToolTip = hidHideOpenHelp;
+        componentHidHideButton.ToolTip = Global.hidHideInstalled ? hidHideOpenHelp : null;
         recoverHiddenControllersButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled;
 
         string activeHandler = App.rootHub.running ? Global.outputKBMHandler?.GetFullDisplayName() : null;
@@ -239,6 +248,15 @@ public partial class MainWindow
     {
         componentOperationStatus.Text = message;
         componentOperationStatus.Visibility = Visibility.Visible;
+    }
+
+    private async void ComponentViiperStart_Click(object sender, RoutedEventArgs e)
+    {
+        await RunComponentActionAsync(async () =>
+        {
+            ViiperPrerequisiteStatus status = await Task.Run(ViiperSetupManager.StartFromComponents);
+            return UiText.Get(status.DisplayText);
+        });
     }
 
     private async void ComponentHidHide_Click(object sender, RoutedEventArgs e)

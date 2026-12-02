@@ -6969,4 +6969,26 @@ Zálohování : </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Upravit v seznamu</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Předávat mikrofon ovladače do Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Koncový bod mikrofonu DS4Windows je otevřen v Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Pro přímé použití USB vyberte fyzický mikrofon DualSense pod položkou Vstup v nastavení zvuku Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows používá čtyři kanály pro zvuk USB DualSense. Přední kanály přenášejí zvuk a zadní kanály přenášejí nativní haptiky.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows může automaticky skrýt fyzické regulátory, aby se zabránilo dvojímu vstupu. HidHide ovládání řidiče používá konfigurovaná pravidla přes Windows• Používejte HidHide konfigurace klienta pro manuální pravidla.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Lety DS4Windows spravovat skryté pravidla pro fyzické regulátory a zapnout HidHide řidiče, když je to nutné. Vypněte tuto funkci pro správu pravidel sami HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Nastavení podpory ovladače nelze uložit.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER je již v provozu.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Spustit VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER potřebuje pozornost. Zkontrolujte stav nebo použijte instalaci / opravu VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Připojení není k dispozici</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Automatické skrývání · zapnuto</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Automatické skrývání · vypnuto</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Skrývání ovladačem HidHide · zapnuto</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Skrývání ovladačem HidHide · vypnuto</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Skrývání ovladačem HidHide · nedostupné</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Nainstalujte HidHide pro otevření klienta konfigurace.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>Konfigurační klient HidHide nebyl nalezen.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Otevřít HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Přenos mikrofonu vyžaduje audio rozhraní VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Přeposílání mikrofonu vyžaduje audio rozhraní VIIPER PlayStation. Windows může stále používat fyzický mikrofon USB přímo.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nebyly zjištěny žádné ovladače. Připojte ovladač přes USB nebo Bluetooth a ověřte, že je jeho typ povolen.</value></data>
 </root>

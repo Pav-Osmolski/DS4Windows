@@ -6998,4 +6998,26 @@ Example: whyme_DS4Windows</value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Επεξεργασία στη λίστα</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Προώθηση μικροφώνου χειριστηρίου στα Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Το σημείο τερματισμού του μικροφώνου DS4Windows είναι ανοιχτό σε Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Για άμεση χρήση USB, επιλέξτε το φυσικό μικρόφωνο DualSense στην ενότητα Εισαγωγή στις ρυθμίσεις ήχου Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Το Windows χρησιμοποιεί τέσσερα κανάλια για τον ήχο USB DualSense. Τα μπροστινά κανάλια μεταφέρουν ήχο και τα πίσω κανάλια μεταφέρουν εγγενή χαπτική.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>Το DS4Windows μπορεί να κρύψει αυτόματα τους φυσικούς ελεγκτές για να αποτρέψει την διπλή εισαγωγή. HidHide Η απόκρυψη του οδηγού εφαρμόζει ρυθμίσεις διαμόρφωσης σε όλο το Windows. Χρησιμοποιήστε το πρόγραμμα-πελάτη διαμόρφωσης HidHide για χειροκίνητους κανόνες.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>ΛΕΤΣ DS4Windows διαχειριστείτε τους κανόνες απόκρυψης για τους φυσικούς ελεγκτές και ενεργοποιήστε HidHide οδήγησης όταν είναι απαραίτητο. απενεργοποιήστε αυτό για να διαχειριστείτε τους κανόνες μόνοι σας HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Οι ρυθμίσεις υποστήριξης του ελεγκτή δεν μπόρεσαν να αποθηκευτούν.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>Το VIIPER είναι ήδη σε λειτουργία.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Εκκίνηση VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER χρειάζεται προσοχή. Ελέγξτε την κατάσταση ή χρησιμοποιήστε Εγκατάσταση / Επισκευή VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Συνδεσιμότητα: Δεν είναι διαθέσιμη</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Αυτόματη απόκρυψη · ενεργή</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Αυτόματη απόκρυψη · ανενεργή</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Απόκρυψη μέσω HidHide · ενεργή</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Απόκρυψη μέσω HidHide · ανενεργή</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Απόκρυψη μέσω HidHide · μη διαθέσιμη</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Εγκαταστήστε το HidHide για να ανοίξετε το πρόγραμμα-πελάτη διαμόρφωσης.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>Ο πελάτης διαμόρφωσης HidHide δεν βρέθηκε.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Ανοιχτό HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Η μετάδοση μικροφώνου απαιτεί μια διεπαφή ήχου VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Η μετάδοση μικροφώνου απαιτεί μια διεπαφή ήχου VIIPER PlayStation. Windows μπορεί ακόμα να χρησιμοποιήσει το φυσικό μικρόφωνο USB απευθείας.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Δεν εντοπίστηκαν χειριστήρια. Συνδέστε ένα χειριστήριο μέσω USB ή Bluetooth και βεβαιωθείτε ότι είναι ενεργοποιημένος ο τύπος του.</value></data>
 </root>

@@ -362,29 +362,46 @@ namespace DS4Windows
         /// <returns></returns>
         public static string GetHidHideClientPath()
         {
-            string result = string.Empty;
-            string installLocation =
-                Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{48DD38C8-443E-4474-A249-AB32389E08F6}", "InstallLocation", "")?.ToString() ?? string.Empty;
-            if (!string.IsNullOrEmpty(installLocation))
+            foreach (RegistryView view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
             {
-                string[] testPaths = new string[]
+                try
                 {
-                    Path.Combine(installLocation, "HidHideClient.exe"),
-                    Path.Combine(installLocation, "x64", "HidHideClient.exe"),
-                    Path.Combine(installLocation, "x86", "HidHideClient.exe"),
-                };
-
-                foreach (string testPath in testPaths)
-                {
-                    if (File.Exists(testPath))
+                    using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+                    using var uninstall = machine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
+                    if (uninstall == null) continue;
+                    foreach (string subkey in uninstall.GetSubKeyNames())
                     {
-                        result = testPath;
-                        break;
+                        using var registration = uninstall.OpenSubKey(subkey);
+                        if (registration?.GetValue("WindowsInstaller") is not 1 ||
+                            !string.Equals(registration.GetValue("DisplayName") as string, "HidHide",
+                                StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        string client = FindHidHideClient(registration.GetValue("InstallLocation") as string, File.Exists);
+                        if (client.Length != 0) return client;
                     }
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+                {
+                    NLog.LogManager.GetCurrentClassLogger().Debug(error, "Could not query installed HidHide registrations.");
                 }
             }
 
-            return result;
+            return string.Empty;
+        }
+
+        internal static string FindHidHideClient(string installLocation, Func<string, bool> exists)
+        {
+            if (string.IsNullOrWhiteSpace(installLocation) || !Path.IsPathFullyQualified(installLocation))
+                return string.Empty;
+
+            foreach (string relative in new[] { @"x64\HidHideClient.exe", "HidHideClient.exe", @"x86\HidHideClient.exe" })
+            {
+                string candidate = Path.Combine(installLocation, relative);
+                if (exists(candidate)) return candidate;
+            }
+
+            return string.Empty;
         }
     }
 }

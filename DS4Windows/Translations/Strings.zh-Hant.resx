@@ -6979,4 +6979,26 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>在清單中編輯</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>將控制器麥克風轉送至 Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows 麥克風終端在 Windows 中開啟。</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>要直接使用 USB,請在 Windows 音訊設定中的輸入中選擇物理 DualSense 麥克風。</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows 為 USB DualSense 音訊使用四個聲道。前兩個聲道傳輸聲音，後兩個聲道傳輸原生觸覺回饋。</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows 可以自動隱藏物理控制器以防止雙重輸入。 HidHide 驅動程式遮蔽應用在 Windows 中配置的規則. 使用 HidHide 配置客戶端為手動規則。</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>拉斯 DS4Windows 管理物理控制器的隱藏規則,並開啟 HidHide 當需要時,開啟此功能,以便自己管理規則 HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>無法儲存控制器支援設定。</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER 已經在執行。</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>啟動 VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER需要注意,檢查狀態或使用安裝 / 修復 VIIPER。</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>執行 · 連線不可用</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>自動隱藏 · 開啟</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>自動隱藏 · 關閉</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>HidHide 驅動程式隱藏 · 開啟</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>HidHide 驅動程式隱藏 · 關閉</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>HidHide 驅動程式隱藏 · 狀態無法取得</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>安裝 HidHide 以開啟其配置客戶端。</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>無法找到 HidHide 配置客戶端。</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>開啟 HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面。</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面. Windows 仍然可以直接使用物理 USB 麥克風。</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>未偵測到控制器。請透過 USB 或藍牙連接控制器，並確認已啟用對應的控制器類型。</value></data>
 </root>

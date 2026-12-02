@@ -13,6 +13,15 @@ public class HidHideConfigurationGuardTests
     private const string Symlink = @"\Device\HarddiskVolume3\links\app.exe";
 
     [TestMethod]
+    public void ClientLookupFindsCurrentMsiLayoutAndRejectsRelativeDirectories()
+    {
+        const string installed = @"C:\Program Files\Nefarius Software Solutions\HidHide";
+        string client = Path.Combine(installed, "x64", "HidHideClient.exe");
+        Assert.AreEqual(client, DS4Windows.Util.FindHidHideClient(installed, candidate => candidate == client));
+        Assert.AreEqual(string.Empty, DS4Windows.Util.FindHidHideClient(@"HidHide", _ => true));
+    }
+
+    [TestMethod]
     public void InspectClosesDriverBeforeFilesystemScanAndDoesNotMutate()
     {
         var fixture = new Fixture();

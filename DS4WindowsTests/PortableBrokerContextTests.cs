@@ -39,6 +39,31 @@ public class PortableBrokerContextTests
         context = PortableBrokerContext.Create(root, digest, host, managed ?? (() => Array.Empty<string>()), pathCheck);
 
     [TestMethod]
+    public void ComponentsStartsOnlyWhenThePortableBrokerHasExited()
+    {
+        Open();
+        Assert.IsTrue(context.CanStartFromComponents());
+        context.StartFromComponents(Probe);
+        Assert.AreEqual(1, host.Starts);
+        Assert.IsFalse(context.CanStartFromComponents());
+        context.StartFromComponents(Probe);
+        Assert.AreEqual(1, host.Starts);
+
+        host.Child.Running = false;
+        host.Peers.Clear();
+        Assert.IsTrue(context.CanStartFromComponents());
+        context.StartFromComponents(Probe);
+        Assert.AreEqual(2, host.Starts);
+        Assert.AreEqual(0, host.Child.StopCalls);
+
+        static bool Probe(int port, int timeout, out string failure)
+        {
+            failure = null;
+            return true;
+        }
+    }
+
+    [TestMethod]
     public void AbsentMarkerDoesNotInspectBrokerOrRegistryOrCreateData()
     {
         File.Delete(Path.Combine(root, PortableBrokerContext.MarkerFileName));

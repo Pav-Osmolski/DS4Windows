@@ -926,8 +926,8 @@
                                 <Border x:Name="preventDoubleInputCard" Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_B8F50E0DE4A680C6}" Style="{DynamicResource BridgeSectionTitleStyle}" />
-                                        <TextBlock Text="{lex:Loc Strings:UI_D61F08F73EFF234E}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
-                                        <CheckBox x:Name="hideDS4ContCk" Content="{lex:Loc HideDS4Controller}" x:Uid="hideDS4Checkbox" IsEnabled="{Binding SystemIntegrationEnabled}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding HideDS4Controller}" Click="HideDS4ContCk_Click" ToolTip="{lex:Loc Strings:UI_DAC8F2E4C6918F88}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:UI_C0F1C26AF1C88310}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <CheckBox x:Name="hideDS4ContCk" Content="{lex:Loc HideDS4Controller}" x:Uid="hideDS4Checkbox" IsEnabled="{Binding SystemIntegrationEnabled}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding HideDS4Controller}" Click="HideDS4ContCk_Click" ToolTip="{lex:Loc Strings:UI_DBEBD1D64C0141B1}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox x:Name="keepControllersHiddenCk" Content="{lex:Loc Strings:UI_90826CB73E23005F}" IsEnabled="{Binding SystemIntegrationEnabled}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding KeepControllersHiddenOnReconnect}" ToolTip="{lex:Loc Strings:UI_F6E208B90A8761C5}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox x:Name="reclaimSteamInputCk" Content="{lex:Loc Strings:UI_C8530A9FFDD57548}" IsEnabled="{Binding SystemIntegrationEnabled}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding ReclaimSteamInput}" Click="ReclaimSteamInputCk_Click" ToolTip="{lex:Loc Strings:UI_3123788FB6F3C64F}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <WrapPanel>
@@ -1041,9 +1041,11 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <Border Style="{DynamicResource BridgeComponentIconTileStyle}">
-                                                    <Path Style="{DynamicResource BridgeComponentIconStyle}" Data="M6 8 H18 C20 8 21 9.4 21.5 11.5 L22.5 15.5 C23 18.4 20.4 19.5 19 17.9 L16.5 15.5 H7.5 L5 17.9 C3.4 19.5 1 18.4 1.5 15.5 L2.5 11.5 C3 9.4 4 8 6 8 Z M6 12 H10 M8 10 V14 M15.7 12 H15.8 M18.8 12 H18.9" />
-                                                </Border>
+                                                <Button x:Name="componentViiperLogo" Width="32" Height="32" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                        IsEnabled="False" Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                                                        AutomationProperties.Name="{lex:Loc Strings:UI_69A479217A788A9D}" ToolTip="{lex:Loc Strings:UI_69A479217A788A9D}" ToolTipService.ShowOnDisabled="True" Click="ComponentViiperStart_Click">
+                                                    <Image Source="/DS4Windows;component/Resources/Components/VIIPER-Logo-512.png" Width="26" Height="26" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                </Button>
                                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
                                                     <TextBlock Text="VIIPER" FontWeight="SemiBold" />
                                                     <TextBlock x:Name="componentViiperStatus" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,3,0,0" />
@@ -1062,7 +1064,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <Border Style="{DynamicResource BridgeComponentIconTileStyle}">
-                                                    <Path Style="{DynamicResource BridgeComponentIconStyle}" Data="M12 3 V19 M9.5 5.5 L12 3 L14.5 5.5 M12 15 H8 L5 12 V9 M12 12 H16 L19 9 V7 M17 3.5 H21 V7 H17 Z M5 9 A1.5 1.5 0 1 0 5 6 A1.5 1.5 0 1 0 5 9 M12 22 A1.5 1.5 0 1 0 12 19 A1.5 1.5 0 1 0 12 22" />
+                                                    <Image Source="/DS4Windows;component/Resources/Components/USBip-Modern-Logo-512.png" Width="26" Height="26" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                 </Border>
                                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
                                                     <TextBlock Text="USB/IP" FontWeight="SemiBold" />
@@ -1107,9 +1109,11 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <Border Style="{DynamicResource BridgeComponentIconTileStyle}">
-                                                    <Path Style="{DynamicResource BridgeComponentIconStyle}" Data="M12 22 C6 19.3 4 15.7 4 11.5 V5.8 C6.8 5.4 9.7 4.1 12 2.5 C14.3 4.1 17.2 5.4 20 5.8 V11.5 C20 15.7 18 19.3 12 22 Z M8.5 12 L11 14.5 L15.5 9.8" />
-                                                </Border>
+                                                <Button x:Name="componentHidHideLogo" Width="32" Height="32" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                        IsEnabled="False" Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                                                        AutomationProperties.Name="{lex:Loc Strings:UI_9A09B4B0930F5595}" ToolTip="{lex:Loc Strings:UI_9A09B4B0930F5595}" ToolTipService.ShowOnDisabled="True" Click="HidHideBtn_Click">
+                                                    <Image Source="/DS4Windows;component/Resources/Components/HidHide-Modern-Logo-512.png" Width="26" Height="26" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                </Button>
                                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
                                                     <TextBlock Text="HidHide" FontWeight="SemiBold" />
                                                     <TextBlock x:Name="componentHidHideStatus" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,3,0,0" />
@@ -1129,7 +1133,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <Border Style="{DynamicResource BridgeComponentIconTileStyle}">
-                                                    <Path Style="{DynamicResource BridgeComponentIconStyle}" Data="M4 5 H20 Q22 5 22 7 V17 Q22 19 20 19 H4 Q2 19 2 17 V7 Q2 5 4 5 Z M6 9 H6.4 M10 9 H10.4 M14 9 H14.4 M18 9 H18.4 M6 12 H6.4 M10 12 H10.4 M14 12 H14.4 M18 12 H18.4 M8 15.2 H16" />
+                                                    <Image Source="/DS4Windows;component/Resources/Components/FakerInput-Modern-Logo-512.png" Width="26" Height="26" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                 </Border>
                                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
                                                     <TextBlock Text="FakerInput" FontWeight="SemiBold" />

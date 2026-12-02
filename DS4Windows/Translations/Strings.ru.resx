@@ -7010,4 +7010,26 @@
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Редактировать в списке</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Передавать звук с микрофона геймпада в Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Конечная точка микрофона DS4Windows открывается в Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Для прямого использования USB выберите физический микрофон DualSense в разделе Ввод в настройках звука Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows использует четыре канала для звука USB DualSense. Передние каналы несут звук, а задние каналы несут врожденные хаптики.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows может автоматически скрывать физические контроллеры для предотвращения двойного ввода. HidHide прикрытие водителя применяет конфигурированные правила через WindowsИспользуйте его HidHide Конфигурация клиента для ручных правил.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Лет DS4Windows управлять правилами сокрытия для физических контроллеров и включать HidHide при необходимости. выключите это, чтобы управлять правилами самостоятельно в HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>Настройки поддержки контроллера не удалось сохранить.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER уже работает</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Запустить VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER нуждается в внимании. Проверьте состояние или используйте Установка / Ремонт VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Подключение - недоступно</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Автоматическое скрытие · включено</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Автоматическое скрытие · выключено</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Скрытие драйвером HidHide · включено</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Скрытие драйвером HidHide · выключено</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Скрытие драйвером HidHide · состояние недоступно</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Установите HidHide для открытия клиента конфигурации.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>Клиент конфигурации HidHide не был найден.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Открыть HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation. Windows все равно может использовать физический микрофон USB непосредственно.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Контроллеры не обнаружены. Подключите контроллер по USB или Bluetooth и убедитесь, что его тип включён.</value></data>
 </root>

@@ -6972,4 +6972,26 @@ El backup: </value>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Editar en la lista</value>
   </data>
+  <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Enviar el micrófono del mando a Windows</value></data>
+  <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>El punto final del micrófono DS4Windows está abierto en Windows.</value></data>
+  <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Para el uso directo de USB, seleccione el micrófono físico DualSense en Ingreso en la configuración de sonido Windows.</value></data>
+  <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows utiliza cuatro canales para el audio USB DualSense. Los canales delanteros portan sonido y los canales traseros portan haptica nativa.</value></data>
+  <data name="UI_C0F1C26AF1C88310" xml:space="preserve"><value>DS4Windows puede ocultar automáticamente los controladores físicos para evitar la doble entrada. HidHide El encubrimiento del controlador aplica reglas configuradas a través de Windows. Use el cliente de configuración HidHide para reglas manuales.</value></data>
+  <data name="UI_DBEBD1D64C0141B1" xml:space="preserve"><value>Lets DS4Windows administrar las reglas ocultas para los controladores físicos y activar HidHide conductor cuando sea necesario. Apague esto para administrar las reglas usted mismo en HidHide.</value></data>
+  <data name="UI_9197003D438BFECF" xml:space="preserve"><value>No se pudo guardar la configuración de soporte del controlador.</value></data>
+  <data name="UI_972B59ED0CDFBDD1" xml:space="preserve"><value>VIIPER ya está en marcha.</value></data>
+  <data name="UI_69A479217A788A9D" xml:space="preserve"><value>Iniciar VIIPER</value></data>
+  <data name="UI_6C6A143D3FF436E2" xml:space="preserve"><value>VIIPER necesita atención. Compruebe el estado o utilice Instalar / Reparar VIIPER.</value></data>
+  <data name="UI_C0C5DE8AE11081B6" xml:space="preserve"><value>Conexión no disponible</value></data>
+  <data name="UI_DE1BAB324437B0D0" xml:space="preserve"><value>Ocultación automática · activada</value></data>
+  <data name="UI_E3A3B43EC11479C5" xml:space="preserve"><value>Ocultación automática · desactivada</value></data>
+  <data name="UI_B5268D752C16002D" xml:space="preserve"><value>Ocultación mediante HidHide · activada</value></data>
+  <data name="UI_860CB04185DF6547" xml:space="preserve"><value>Ocultación mediante HidHide · desactivada</value></data>
+  <data name="UI_419E9E011D578E4C" xml:space="preserve"><value>Ocultación mediante HidHide · no disponible</value></data>
+  <data name="UI_8EB674B6A1CFD136" xml:space="preserve"><value>Instalar HidHide para abrir su cliente de configuración.</value></data>
+  <data name="UI_36FE42DAE52FCF14" xml:space="preserve"><value>El cliente de configuración HidHide no se pudo encontrar.</value></data>
+  <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Inicio HidHide</value></data>
+  <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation.</value></data>
+  <data name="UI_F40D71F247392921" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation. Windows todavía puede usar el micrófono físico USB directamente.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>No se detectó ningún mando. Conecta uno por USB o Bluetooth y comprueba que su tipo esté habilitado.</value></data>
 </root>
