@@ -7000,4 +7000,5 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>開啟 HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面。</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面. Windows 仍然可以直接使用物理 USB 麥克風。</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>未偵測到控制器。請透過 USB 或藍牙連接控制器，並確認已啟用對應的控制器類型。</value></data>
 </root>

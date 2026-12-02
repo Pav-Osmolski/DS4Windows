@@ -6994,4 +6994,5 @@ Backup : </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>オープン HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。 Windows は依然として物理的な USB マイクを直接使用できます。</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>コントローラーが検出されませんでした。USB または Bluetooth で接続し、該当するコントローラーの種類が有効になっていることを確認してください。</value></data>
 </root>

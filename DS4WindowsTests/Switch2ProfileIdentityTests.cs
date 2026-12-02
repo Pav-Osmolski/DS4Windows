@@ -280,6 +280,10 @@ public sealed class Switch2ProfileIdentityTests
         vm.ControllerSelectedIndex = 2;
         vm.FindFittingDataContext();
         Assert.IsNull(vm.DataContextObject, "Switch2 selection cannot retain another controller's options context.");
+        Assert.IsTrue(vm.RefreshInputDevices(new[] { first }));
+        Assert.AreEqual(1, vm.CurrentInputDevices.Count);
+        Assert.AreSame(first, vm.CurrentInputDevices[0].Device);
+        Assert.IsFalse(vm.RefreshInputDevices(new[] { first }));
         var saved = new List<DS4Device>();
         vm.SaveControllerConfigs(saved.Add);
         CollectionAssert.AreEqual(new DS4Device[] { legacy }, saved.ToArray(),

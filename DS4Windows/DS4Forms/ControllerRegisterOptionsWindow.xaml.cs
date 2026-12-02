@@ -17,20 +17,11 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 using System;
-using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 using DS4WinWPF.DS4Forms.ViewModels;
 using DS4Windows;
 
@@ -41,10 +32,16 @@ namespace DS4WinWPF.DS4Forms
     /// </summary>
     public partial class ControllerRegisterOptionsWindow : Window
     {
-        private ControllerRegDeviceOptsViewModel deviceOptsVM;
+        private readonly ControllerRegDeviceOptsViewModel deviceOptsVM;
+        private readonly ControlService service;
+        private readonly ControllerListViewModel controllerList;
+        private bool closed;
 
-        public ControllerRegisterOptionsWindow(ControlServiceDeviceOptions deviceOptions, ControlService service, SettingsViewModel settings = null)
+        public ControllerRegisterOptionsWindow(ControlServiceDeviceOptions deviceOptions, ControlService service,
+            SettingsViewModel settings = null, ControllerListViewModel controllerList = null)
         {
+            this.service = service;
+            this.controllerList = controllerList;
             InitializeComponent();
 
             deviceOptsVM = new ControllerRegDeviceOptsViewModel(deviceOptions, service);
@@ -52,6 +49,36 @@ namespace DS4WinWPF.DS4Forms
             devOptionsDockPanel.DataContext = deviceOptsVM;
             viiperDebugLoggingCheckBox.DataContext = settings;
             deviceOptsVM.ControllerSelectedIndexChanged += ChangeActiveDeviceTab;
+            if (controllerList != null)
+                controllerList.ControllerCol.CollectionChanged += DetectedControllers_CollectionChanged;
+            service.RunningChanged += ControllerService_RunningChanged;
+            RefreshDetectedControllers();
+        }
+
+        private void DetectedControllers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) =>
+            Dispatcher.InvokeAsync(RefreshDetectedControllers);
+
+        private void ControllerService_RunningChanged(object sender, EventArgs e) =>
+            Dispatcher.InvokeAsync(RefreshDetectedControllers);
+
+        internal void RefreshDetectedControllers()
+        {
+            if (closed)
+                return;
+
+            bool running = service.running;
+            var stopped = OverviewConnectionStatus.FromProgress(new ControllerDiscoveryProgress(ControllerDiscoveryPhase.Stopped));
+            noDetectedControllers.Text = running
+                ? UiText.Get("No controllers detected. Connect a controller via USB or Bluetooth and make sure its type is enabled.")
+                : $"{stopped.Title}. {stopped.Detail}";
+
+            var selected = controllerListBox.SelectedItem as DeviceListItem;
+            if (deviceOptsVM.RefreshInputDevices(running ? service.DS4Controllers : Array.Empty<DS4Device>()) ||
+                controllerListBox.ItemsSource == null)
+            {
+                controllerListBox.ItemsSource = deviceOptsVM.CurrentInputDevices;
+                controllerListBox.SelectedItem = selected;
+            }
         }
 
         private void ChangeActiveDeviceTab(object sender, EventArgs e)
@@ -87,6 +114,10 @@ namespace DS4WinWPF.DS4Forms
 
         private void Window_Closed(object sender, EventArgs e)
         {
+            closed = true;
+            service.RunningChanged -= ControllerService_RunningChanged;
+            if (controllerList != null)
+                controllerList.ControllerCol.CollectionChanged -= DetectedControllers_CollectionChanged;
             deviceOptsVM.SaveControllerConfigs();
 
             devOptionsDockPanel.DataContext = null;

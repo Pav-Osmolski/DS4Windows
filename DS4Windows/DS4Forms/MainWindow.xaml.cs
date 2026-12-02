@@ -4128,7 +4128,7 @@ Suspend support not enabled.", true);
         private void DeviceOptionSettingsBtn_Click(object sender, RoutedEventArgs e)
         {
             ControllerRegisterOptionsWindow optsWindow =
-                new ControllerRegisterOptionsWindow(Program.rootHub.DeviceOptions, Program.rootHub, settingsWrapVM);
+                new ControllerRegisterOptionsWindow(Program.rootHub.DeviceOptions, Program.rootHub, settingsWrapVM, conLvViewModel);
 
             optsWindow.Owner = this;
             optsWindow.Closed += (_, _) =>

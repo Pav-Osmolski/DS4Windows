@@ -6993,4 +6993,5 @@ El backup: </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Inicio HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation. Windows todavía puede usar el micrófono físico USB directamente.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>No se detectó ningún mando. Conecta uno por USB o Bluetooth y comprueba que su tipo esté habilitado.</value></data>
 </root>

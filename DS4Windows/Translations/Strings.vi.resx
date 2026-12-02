@@ -6995,4 +6995,5 @@ Backup : </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Mở HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation. Windows vẫn có thể sử dụng micro USB vật lý trực tiếp.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Không phát hiện tay cầm nào. Hãy kết nối tay cầm qua USB hoặc Bluetooth và kiểm tra xem loại tay cầm đó đã được bật chưa.</value></data>
 </root>

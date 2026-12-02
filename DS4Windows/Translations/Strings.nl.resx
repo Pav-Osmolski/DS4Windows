@@ -7023,4 +7023,5 @@ De backup: </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Geopend HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Voor microfoonoverdracht is een VIIPER PlayStation audio-interface nodig.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Microfoonoverdracht vereist een VIIPER PlayStation audio-interface. Windows kan nog steeds de fysieke USB-microfoon rechtstreeks gebruiken.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Geen controllers gedetecteerd. Verbind een controller via USB of Bluetooth en controleer of het type is ingeschakeld.</value></data>
 </root>

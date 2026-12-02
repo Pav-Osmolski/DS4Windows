@@ -6993,4 +6993,5 @@ och backup: </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Öppna HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofonöverföring behöver ett VIIPER PlayStation ljudgränssnitt.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofonöverföring behöver ett VIIPER PlayStation ljudgränssnitt. Windows kan fortfarande använda den fysiska USB-mikrofonen direkt.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Inga handkontroller hittades. Anslut en handkontroll via USB eller Bluetooth och kontrollera att typen är aktiverad.</value></data>
 </root>

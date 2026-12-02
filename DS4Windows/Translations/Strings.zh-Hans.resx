@@ -7161,4 +7161,5 @@
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>打开 HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>麦克风转发需要一个 VIIPER PlayStation 音频接口。</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>麦克风转发需要一个 VIIPER PlayStation 音频接口. Windows 仍然可以直接使用物理 USB 麦克风。</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>未检测到控制器。请通过 USB 或蓝牙连接控制器，并确认已启用对应的控制器类型。</value></data>
 </root>

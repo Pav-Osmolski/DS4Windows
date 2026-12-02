@@ -6991,4 +6991,5 @@ A háttérben: </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Nyitott HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>A mikrofon továbbításához egy VIIPER PlayStation audio interfészre van szükség.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>A mikrofon továbbításához VIIPER PlayStation audio interfészre van szükség. Windows még mindig közvetlenül használhatja a fizikai USB mikrofont.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nem észlelhető vezérlő. Csatlakoztass egy vezérlőt USB-n vagy Bluetooth-on, és ellenőrizd, hogy a típusa engedélyezve van-e.</value></data>
 </root>

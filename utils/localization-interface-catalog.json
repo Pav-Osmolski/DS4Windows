@@ -11206,5 +11206,11 @@
     "files": [
       "DS4Windows/DS4Forms/ViewModels/ControllerUiCapabilityPolicy.cs"
     ]
+  },
+  "UI_8BB20A946A4FCB61": {
+    "source": "No controllers detected. Connect a controller via USB or Bluetooth and make sure its type is enabled.",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerRegisterOptionsWindow.xaml.cs"
+    ]
   }
 }

@@ -135,12 +135,26 @@ namespace DS4WindowsTests
                         Assert.IsFalse(string.IsNullOrWhiteSpace(logging.ToolTip?.ToString()));
                         var controllerList = (ListBox)devices.FindName("controllerListBox");
                         Assert.AreEqual(Visibility.Collapsed, controllerList.Visibility);
+                        var emptyGuidance = (TextBlock)devices.FindName("noDetectedControllers");
+                        var selectGuidance = (TextBlock)devices.FindName("selectDetectedController");
+                        Assert.AreEqual(Visibility.Visible, emptyGuidance.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
+                        StringAssert.Contains(emptyGuidance.Text, DS4WinWPF.Translations.Strings.StartText);
+                        service.running = true;
+                        devices.RefreshDetectedControllers();
+                        StringAssert.Contains(emptyGuidance.Text, "USB or Bluetooth");
+
                         controllerList.ItemsSource = new[] { new { IdText = "DualSense" } };
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         Assert.AreEqual(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight, 0.1,
                             "The default window size must include both diagnostics options without scrolling.");
                         Assert.AreEqual(Visibility.Visible, controllerList.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, emptyGuidance.Visibility);
+                        Assert.AreEqual(Visibility.Visible, selectGuidance.Visibility);
+                        controllerList.SelectedIndex = 0;
+                        Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
+                        controllerList.SelectedIndex = -1;
                         var row = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(0);
                         var inset = row.TranslatePoint(new Point(), controllerList);
                         Assert.AreEqual(inset.Y, controllerList.ActualHeight - inset.Y - row.ActualHeight, 1d,
@@ -155,8 +169,15 @@ namespace DS4WindowsTests
                         Assert.IsGreaterThan(0d, controllerScroll.ScrollableHeight, "Long controller lists must scroll.");
                         var details = (TabControl)devices.FindName("deviceSettingsTabControl");
                         Assert.IsNotNull(details.Template.FindName("PART_SelectedContentHost", details));
+                        controllerList.ItemsSource = Array.Empty<object>();
+                        Assert.AreEqual(Visibility.Visible, emptyGuidance.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
                     }
-                    finally { devices.Close(); }
+                    finally
+                    {
+                        service.running = false;
+                        devices.Close();
+                    }
                 }
             }
             finally { application.Resources.MergedDictionaries.Remove(dark); }

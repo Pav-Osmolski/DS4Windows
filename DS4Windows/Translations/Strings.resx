@@ -8705,4 +8705,5 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Open HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Microphone forwarding needs a VIIPER PlayStation audio interface.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Microphone forwarding needs a VIIPER PlayStation audio interface. Windows can still use the physical USB microphone directly.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>No controllers detected. Connect a controller via USB or Bluetooth and make sure its type is enabled.</value></data>
 </root>

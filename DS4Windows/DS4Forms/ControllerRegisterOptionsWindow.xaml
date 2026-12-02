@@ -71,7 +71,7 @@
                 <Border Grid.Column="2" Style="{DynamicResource BridgeCardStyle}" VerticalAlignment="Top" Margin="0">
                     <StackPanel>
                         <TextBlock Text="{lex:Loc DetectedControllers}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,10"/>
-                        <ListBox x:Name="controllerListBox" ItemsSource="{Binding CurrentInputDevices}" SelectedIndex="{Binding ControllerSelectedIndex}"
+                        <ListBox x:Name="controllerListBox" SelectedIndex="{Binding ControllerSelectedIndex}"
                                  Visibility="{Binding HasItems, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibilityConverter}}"
                                  Background="{DynamicResource SurfaceBackgroundColor}" BorderBrush="{DynamicResource BorderColor}"
                                  MaxHeight="170" HorizontalContentAlignment="Stretch"
@@ -87,26 +87,41 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
+                        <TextBlock x:Name="noDetectedControllers" AutomationProperties.LiveSetting="Polite">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource BridgeSectionDescriptionStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasItems, ElementName=controllerListBox}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock x:Name="selectDetectedController" Text="{lex:Loc Strings:UI_AB318CEC52C4562A}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource BridgeSectionDescriptionStyle}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="Margin" Value="0,10,0,0"/>
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding HasItems, ElementName=controllerListBox}" Value="True"/>
+                                                <Condition Binding="{Binding SelectedIndex, ElementName=controllerListBox}" Value="-1"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <TabControl x:Name="deviceSettingsTabControl" SelectedIndex="{Binding CurrentTabSelectedIndex}" Margin="0,10,0,0">
                             <TabControl.Template>
                                 <ControlTemplate TargetType="TabControl">
                                     <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
                                 </ControlTemplate>
                             </TabControl.Template>
-                            <TabItem Visibility="Collapsed">
-                                <TextBlock Text="{lex:Loc Strings:UI_AB318CEC52C4562A}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BridgeSectionDescriptionStyle}">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedIndex, ElementName=controllerListBox}" Value="-1">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                            </TabItem>
+                            <TabItem Visibility="Collapsed" />
 
                             <TabItem x:Name="ds4OptsTabItem" Header="DS4" Visibility="Collapsed">
                                 <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0">

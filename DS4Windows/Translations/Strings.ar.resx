@@ -6998,4 +6998,5 @@ Backup : </value>
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>فتح HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى رابط أندرويد VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى VIIPER PlayStation رابط الصوت. Windows لا يزال يستطيع استخدام ميكروفون USB الفيزيائي مباشرة.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>لم يتم اكتشاف أي وحدة تحكم. وصّل وحدة تحكم عبر USB أو Bluetooth وتأكد من تفعيل نوعها.</value></data>
 </root>

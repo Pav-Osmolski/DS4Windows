@@ -7031,4 +7031,5 @@
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>Открыть HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation. Windows все равно может использовать физический микрофон USB непосредственно.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Контроллеры не обнаружены. Подключите контроллер по USB или Bluetooth и убедитесь, что его тип включён.</value></data>
 </root>

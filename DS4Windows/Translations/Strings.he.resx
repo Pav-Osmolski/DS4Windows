@@ -6993,4 +6993,5 @@
   <data name="UI_9A09B4B0930F5595" xml:space="preserve"><value>פתח HidHide</value></data>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>העברת מיקרופון דורשת ממשק אודיו VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>העברת מיקרופון דורשת ממשק אודיו VIIPER PlayStation. Windows עדיין יכול להשתמש במיקרופון הפיזי USB ישירות.</value></data>
+  <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>לא זוהו בקרים. חברו בקר באמצעות USB או Bluetooth ובדקו שסוג הבקר מופעל.</value></data>
 </root>
