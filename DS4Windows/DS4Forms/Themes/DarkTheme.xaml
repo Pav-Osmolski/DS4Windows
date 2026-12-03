@@ -54,22 +54,22 @@
     <SolidColorBrush x:Key="WarningColor" Color="#FFFBBF24" />
     <SolidColorBrush x:Key="DangerColor" Color="#FFE2555F" />
 
-    <system:String x:Key="KeyImageImg">key-solid_white.png</system:String>
-    <system:String x:Key="CancelImg">cancel_white.png</system:String>
-    <system:String x:Key="CheckedImg">checked_white.png</system:String>
-    <system:String x:Key="BtImg">BT_white.png</system:String>
-    <system:String x:Key="UsbImg">USB_white.png</system:String>
-    <system:String x:Key="KeyUpImg">keyup_white.png</system:String>
-    <system:String x:Key="KeyDownImg">keydown_white.png</system:String>
-    <system:String x:Key="ClockImg">clock_white.png</system:String>
-    <system:String x:Key="DS4ConfigImg">DS4 Config_white.png</system:String>
+    <system:String x:Key="KeyImageImg">Icons/Actions/KeyDarkTheme.png</system:String>
+    <system:String x:Key="CancelImg">Icons/Actions/CancelDarkTheme.png</system:String>
+    <system:String x:Key="CheckedImg">Icons/Actions/CheckedDarkTheme.png</system:String>
+    <system:String x:Key="BtImg">Icons/Connection/BluetoothDarkTheme.png</system:String>
+    <system:String x:Key="UsbImg">Icons/Connection/UsbDarkTheme.png</system:String>
+    <system:String x:Key="KeyUpImg">Icons/Actions/KeyUpDarkTheme.png</system:String>
+    <system:String x:Key="KeyDownImg">Icons/Actions/KeyDownDarkTheme.png</system:String>
+    <system:String x:Key="ClockImg">Icons/Actions/DelayDarkTheme.png</system:String>
+    <system:String x:Key="DS4ConfigImg">Controllers/DualShock4/ProfileMapDarkTheme.png</system:String>
 
-    <system:String x:Key="CopyImg">copy_white.png</system:String>
-    <system:String x:Key="DeleteImg">delete_white.png</system:String>
-    <system:String x:Key="EditImg">edit_white.png</system:String>
-    <system:String x:Key="ExportImg">export_white.png</system:String>
-    <system:String x:Key="ImportImg">import_white.png</system:String>
-    <system:String x:Key="NewProfileImg">newprofile_white.png</system:String>
+    <system:String x:Key="CopyImg">Icons/Actions/DuplicateDarkTheme.png</system:String>
+    <system:String x:Key="DeleteImg">Icons/Actions/DeleteDarkTheme.png</system:String>
+    <system:String x:Key="EditImg">Icons/Actions/EditDarkTheme.png</system:String>
+    <system:String x:Key="ExportImg">Icons/Actions/ExportDarkTheme.png</system:String>
+    <system:String x:Key="ImportImg">Icons/Actions/ImportDarkTheme.png</system:String>
+    <system:String x:Key="NewProfileImg">Icons/Actions/NewProfileDarkTheme.png</system:String>
 
     <system:String x:Key="GitHubImg">GitHub-Mark-Light-64px.png</system:String>
 

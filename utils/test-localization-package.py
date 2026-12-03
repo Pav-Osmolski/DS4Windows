@@ -21,10 +21,10 @@ REQUIRED = (
     "DS4Windows.exe", *sorted(RUNTIME_FILES), "Resources/BouncyCastle.NOTICE.txt",
     "Resources/DsxTriggerEffects.NOTICE.txt",
     "xbox-one-authorized-persona.json", "extras/XBOX-ONE-PERSONA-NOTICE.md",
-    "extras/install-viiper-backend.ps1", "extras/VIIPER-0.1.21-x64.exe",
-    "extras/VIIPER-0.1.21-LICENSES.txt", "extras/VIIPER-0.1.21-PROVENANCE.txt",
-    "extras/VIIPER-0.1.21-BUILD-NOTES.txt",
-    "extras/VIIPER-0.1.21-SOURCE.zip", "extras/LICENSE.txt",
+    "extras/install-viiper-backend.ps1", "extras/VIIPER-0.1.22-x64.exe",
+    "extras/VIIPER-0.1.22-LICENSES.txt", "extras/VIIPER-0.1.22-PROVENANCE.txt",
+    "extras/VIIPER-0.1.22-BUILD-NOTES.txt",
+    "extras/VIIPER-0.1.22-SOURCE.zip", "extras/LICENSE.txt",
     "extras/VIIPER-SYSTRAY-NOTICE.md", "extras/VIIPER-SYSTRAY-LICENSE.txt",
     "extras/VIIPER-WDL-NOTICE.txt",
     "extras/USBip-0.9.8.1-x64.exe", "extras/HidHide_1.5.230_x64.exe",
@@ -101,14 +101,16 @@ class LocalizationPackageTests(unittest.TestCase):
 
     def test_dsx_effect_notice_is_shipped_with_binary_packages(self):
         relative = "Resources/DsxTriggerEffects.NOTICE.txt"
-        notice = (REPOSITORY / "DS4Windows" / relative).read_text(encoding="utf-8")
+        source = "Resources/Notices/DsxTriggerEffects.NOTICE.txt"
+        notice = (REPOSITORY / "DS4Windows" / source).read_text(encoding="utf-8")
         self.assertIn('Copyright (c) 2021-2022 John "Nielk1" Klein', notice)
         self.assertIn("Permission is hereby granted", notice)
         self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', notice)
         project = ET.parse(REPOSITORY / "DS4Windows" / "DS4WinWPF.csproj")
         entries = [entry for entry in project.findall(".//Content")
-                   if entry.get("Include", "").replace("\\", "/") == relative]
+                   if entry.get("Include", "").replace("\\", "/") == source]
         self.assertEqual(1, len(entries))
+        self.assertEqual(relative, entries[0].findtext("Link").replace("\\", "/"))
         self.assertEqual("PreserveNewest", entries[0].findtext("CopyToPublishDirectory"))
         self.assertIn(relative, REQUIRED)
         self.assertIn(relative, VALIDATOR.REQUIRED_PUBLISH_FILES)
@@ -188,9 +190,9 @@ class LocalizationPackageTests(unittest.TestCase):
                 relative: ("fixture:" + relative).encode("utf-8")
                 for relative in fixture_paths
             }
-            broker_name = "VIIPER-0.1.21-x64.exe"
+            broker_name = "VIIPER-0.1.22-x64.exe"
             expected_hash = hashlib.sha256(contents["extras/" + broker_name]).hexdigest()
-            provenance_name = "extras/VIIPER-0.1.21-PROVENANCE.txt"
+            provenance_name = "extras/VIIPER-0.1.22-PROVENANCE.txt"
             contents[provenance_name] = (
                 f"Binary: {broker_name}\nBinary SHA-256: {expected_hash.upper()}\n"
                 "Source commit: 0123456789abcdef0123456789abcdef01234567\n"
@@ -239,7 +241,7 @@ class LocalizationPackageTests(unittest.TestCase):
                     packaged_relative = "Lang/" + relative if relative in SATELLITES else relative
                     self.assertIn("DS4Windows/" + packaged_relative, packaged.namelist())
                     self.assertEqual(contents[relative], packaged.read("DS4Windows/" + packaged_relative))
-                broker = packaged.read("DS4Windows/extras/VIIPER-0.1.21-x64.exe")
+                broker = packaged.read("DS4Windows/extras/VIIPER-0.1.22-x64.exe")
                 self.assertEqual(broker, packaged.read("DS4Windows/viiper.exe"))
                 broker_hash = hashlib.sha256(broker).hexdigest()
                 self.assertEqual(expected_hash, broker_hash)
@@ -253,8 +255,8 @@ class LocalizationPackageTests(unittest.TestCase):
                     packaged.read("DS4Windows/viiper.exe.sha256"),
                 )
                 self.assertEqual(
-                    f"{broker_hash} *VIIPER-0.1.21-x64.exe\n".encode("ascii"),
-                    packaged.read("DS4Windows/extras/VIIPER-0.1.21-x64.exe.sha256"),
+                    f"{broker_hash} *VIIPER-0.1.22-x64.exe\n".encode("ascii"),
+                    packaged.read("DS4Windows/extras/VIIPER-0.1.22-x64.exe.sha256"),
                 )
                 self.assertEqual(PORTABLE_MARKER, packaged.read("DS4Windows/DS4Windows.portable"))
                 zip_owned = set(packaged.read("DS4Windows/.ds4windows-managed-files.txt").decode("utf-8").splitlines())

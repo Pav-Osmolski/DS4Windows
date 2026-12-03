@@ -7018,4 +7018,10 @@ Varmuuskopiointi : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofonin lähettämiseen tarvitaan VIIPER PlayStation ääniliitäntä.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofonin lähettäminen vaatii VIIPER PlayStation ääniliitännän. Windows voi silti käyttää fyysistä USB-mikrofonia suoraan.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Ohjaimia ei havaittu. Liitä ohjain USB:n tai Bluetoothin kautta ja varmista, että sen tyyppi on otettu käyttöön.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Käynnistä valitun ohjaimen gyroskoopin kalibrointi uudelleen. Aseta ohjain vakaalle alustalle ja pidä se paikallaan noin viisi sekuntia napsauttamisen jälkeen.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Yhdistä ja valitse ohjain ennen gyroskoopin kalibrointia.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Ohjaimen {0} gyroskoopin kalibrointi alkoi. Pidä ohjain paikallaan.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Ohjaimen {0} gyroskoopin kalibrointi valmistui.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Gyroskoopin kalibrointi keskeytyi, koska ohjaimen {0} yhteys katkesi.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Ohjaimen {0} gyroskoopin kalibrointi ei valmistunut. Pidä ohjain paikallaan ja yritä uudelleen.</value></data>
 </root>

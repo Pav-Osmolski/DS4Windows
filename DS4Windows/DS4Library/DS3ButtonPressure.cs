@@ -11,6 +11,21 @@ public readonly record struct DS3ButtonPressure(bool IsAvailable,
     byte DpadUp, byte DpadRight, byte DpadDown, byte DpadLeft,
     byte L1, byte R1, byte Triangle, byte Circle, byte Cross, byte Square)
 {
+    internal DS3ButtonPressure WithValue(DS4Controls control, byte value) => control switch
+    {
+        DS4Controls.DpadUp => this with { DpadUp = value },
+        DS4Controls.DpadRight => this with { DpadRight = value },
+        DS4Controls.DpadDown => this with { DpadDown = value },
+        DS4Controls.DpadLeft => this with { DpadLeft = value },
+        DS4Controls.L1 => this with { L1 = value },
+        DS4Controls.R1 => this with { R1 = value },
+        DS4Controls.Triangle => this with { Triangle = value },
+        DS4Controls.Circle => this with { Circle = value },
+        DS4Controls.Cross => this with { Cross = value },
+        DS4Controls.Square => this with { Square = value },
+        _ => this,
+    };
+
     internal bool TryGetValue(DS4Controls control, out byte value)
     {
         value = 0;

@@ -2970,6 +2970,15 @@ namespace DS4Windows
                     Switch2JoyConLeftIrMouseActivationThreshold[device],
                 rightIrThreshold: Global.
                     Switch2JoyConRightIrMouseActivationThreshold[device]);
+            bool mapsDualShock3Pressure = Global.OutContType[device].Normalize() == OutContType.ViiperDS3;
+            outputfieldMapping.MappedDS3Pressure = default;
+            if (mapsDualShock3Pressure)
+            {
+                var pressure = default(DS3ButtonPressure) with { IsAvailable = true };
+                foreach (var button in DualShock3OutputReport.PressureControls)
+                    pressure = pressure.WithValue(button, fieldMapping.GetButtonMagnitude(button));
+                outputfieldMapping.MappedDS3Pressure = pressure;
+            }
             //DS4StateFieldMapping fieldMapping = new DS4StateFieldMapping(cState, eState, tp);
             //DS4StateFieldMapping outputfieldMapping = new DS4StateFieldMapping(cState, eState, tp);
 
@@ -3392,13 +3401,23 @@ namespace DS4Windows
                                 GetBoolMapping(device, tempMap.ds4input,
                                     cState, eState, tp, fieldMapping);
                             if (value)
-                                outputfieldMapping.buttons[tempOutControl] = value;
+                            {
+                                outputfieldMapping.buttons[tempOutControl] = true;
+                                if (outputfieldMapping.MappedDS3Pressure.TryGetValue(tempMap.xoutput, out byte previousPressure))
+                                {
+                                    byte pressure = tempMap.hasActiveOverride ? byte.MaxValue :
+                                        GetByteMapping(device, tempMap.ds4input, cState, eState, tp, fieldMapping);
+                                    outputfieldMapping.MappedDS3Pressure = outputfieldMapping.MappedDS3Pressure
+                                        .WithValue(tempMap.xoutput, Math.Max(previousPressure, pressure));
+                                }
+                            }
                         }
                     }
                 }
             }
 
             outputfieldMapping.PopulateState(MappedState);
+            MappedState.DS3MappedPressure = outputfieldMapping.MappedDS3Pressure;
 
             macroReportProgress[device].Capture();
             bool[] macroButtons = macroControl[device];
@@ -3430,6 +3449,14 @@ namespace DS4Windows
                 if (macroButtons[23]) MappedState.RY = 255;
                 if (macroButtons[24]) MappedState.RY = 0;
                 if (macroButtons[25]) MappedState.OutputTouchButton = true;
+                if (mapsDualShock3Pressure)
+                {
+                    ReadOnlySpan<int> pressureMacroIndices = [6, 9, 7, 8, 14, 15, 11, 12, 3, 1, 0, 2];
+                    var controls = DualShock3OutputReport.PressureControls;
+                    for (int i = 0; i < controls.Length; i++)
+                        if (macroButtons[pressureMacroIndices[i]])
+                            MappedState.DS3MappedPressure = MappedState.DS3MappedPressure.WithValue(controls[i], byte.MaxValue);
+                }
             }
 
             if (GetSASteeringWheelEmulationAxis(device) != SASteeringWheelEmulationAxisType.None)
@@ -7517,6 +7544,8 @@ namespace DS4Windows
             if (controlType == DS4StateFieldMapping.ControlType.Button)
             {
                 fieldMap.buttons[controlNum] = false;
+                if (fieldMap.MappedDS3Pressure.IsAvailable)
+                    fieldMap.MappedDS3Pressure = fieldMap.MappedDS3Pressure.WithValue(control, 0);
             }
             else if (controlType == DS4StateFieldMapping.ControlType.AxisDir)
             {

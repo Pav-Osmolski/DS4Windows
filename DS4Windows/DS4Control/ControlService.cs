@@ -23,6 +23,7 @@ using NLog;
 using Sensorit.Base;
 using SharpOSC;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -39,6 +40,8 @@ using Switch2CemuhookYawPolicy =
 
 namespace DS4Windows
 {
+    internal enum GyroCalibrationResult { Completed, NoController, Disconnected, TimedOut }
+
     public partial class ControlService
     {
         private bool gameBarBluetoothInputRecoveryForSession = true;
@@ -179,6 +182,71 @@ namespace DS4Windows
         internal ControllerDiscoveryProgress ControllerDiscovery =>
             switch2PreparationProgress ?? controllerDiscoveryProgress;
 
+        internal async Task<GyroCalibrationResult> RestartGyroCalibrationAsync(int slot, DS4Device device,
+            CancellationToken cancellationToken)
+        {
+            if (!running || device == null || (uint)slot >= DS4Controllers.Length ||
+                !ReferenceEquals(DS4Controllers[slot], device))
+                return GyroCalibrationResult.NoController;
+
+            var timeout = Stopwatch.StartNew();
+            var timeLimit = TimeSpan.FromSeconds(15);
+            var attempts = new ConcurrentDictionary<DS4Device, TaskCompletionSource<(ulong Primary, ulong Secondary)>>();
+            if (device is InputDevices.JoyConDevice { ProfileConnection: { } connection })
+            {
+                if (!LegacyJoyConProfileUiActions.TryResetGyroCalibration(connection, Restart, Queue))
+                    return GyroCalibrationResult.Disconnected;
+            }
+            else
+            {
+                QueueForSlot(slot, device);
+                int partnerSlot = device.JointDeviceSlotNumber;
+                if ((uint)partnerSlot < DS4Controllers.Length &&
+                    DS4Controllers[partnerSlot] is { } partner && !ReferenceEquals(device, partner))
+                    QueueForSlot(partnerSlot, partner);
+            }
+
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (!running || !ReferenceEquals(DS4Controllers[slot], device))
+                    return GyroCalibrationResult.Disconnected;
+                if (attempts.All(attempt => attempt.Value.Task.IsCompletedSuccessfully &&
+                    HasCommittedCalibration(attempt.Key, attempt.Value.Task.Result)))
+                    return GyroCalibrationResult.Completed;
+                if (timeout.Elapsed >= timeLimit)
+                    return GyroCalibrationResult.TimedOut;
+                await Task.Delay(100, cancellationToken).ConfigureAwait(false);
+            }
+
+            void QueueForSlot(int index, DS4Device target) =>
+                Queue(target, () =>
+                {
+                    if (running && ReferenceEquals(DS4Controllers[index], target))
+                        Restart(target);
+                });
+
+            void Queue(DS4Device target, Action action)
+            {
+                if (attempts.TryAdd(target, new(TaskCreationOptions.RunContinuationsAsynchronously)))
+                    target.queueEvent(action);
+            }
+
+            void Restart(DS4Device target)
+            {
+                if (cancellationToken.IsCancellationRequested || timeout.Elapsed >= timeLimit) return;
+                var baseline = target.GyroCalibrationRevisions;
+                target.ResetContinuousGyroCalibration();
+                attempts[target].TrySetResult(baseline);
+            }
+
+            static bool HasCommittedCalibration(DS4Device target, (ulong Primary, ulong Secondary) baseline)
+            {
+                var current = target.GyroCalibrationRevisions;
+                return current.Primary != baseline.Primary && current.Secondary != baseline.Secondary;
+            }
+        }
+
         private byte[][] udpOutBuffers = new byte[UdpServer.NUMBER_SLOTS][]
         {
             new byte[UdpServer.DATA_RSP_PACKET_LEN], new byte[UdpServer.DATA_RSP_PACKET_LEN],
@@ -193,9 +261,11 @@ namespace DS4Windows
         private readonly OscMonitoringWorker oscMonitoringWorker;
         private readonly ReportDiagnosticsWorker reportDiagnosticsWorker;
         private int realtimeWorkersDisposed;
-        public HandleOscPacket oscCallback;
-
-        public UDPListener oscListener;
+        private OscControlListener oscListener;
+        private readonly OscMappedButtonState[] oscMappedButtons =
+            Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT).Select(_ => new OscMappedButtonState()).ToArray();
+        private readonly DS4State[] oscMappedRawState =
+            Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT).Select(_ => new DS4State()).ToArray();
         public UDPSender oscSender;
 
         void GetPadDetailForIdx(int padIdx, ref DualShockPadMeta meta)
@@ -406,14 +476,14 @@ namespace DS4Windows
             Global.UDPServerSmoothingMincutoffChanged += ChangeUdpSmoothingAttrs;
             Global.UDPServerSmoothingBetaChanged += ChangeUdpSmoothingAttrs;
 
-            CreateOSCCallback();
+
             oscMonitoringWorker = new OscMonitoringWorker(
                 MAX_DS4_CONTROLLER_COUNT, OSCMonitoringPostPublication,
                 ex => LogDebug("OSC monitoring output failed: " +
                     ex.Message));
             SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
-            //oscListener = new UDPListener(Global.getOSCServerPortNum(), callback: oscCallback);
-            //AppLogger.LogToGui("OSC LISTENER STARTED", false);
+
+
         }
 
         private void SystemEvents_DisplaySettingsChanged(object sender, EventArgs e)
@@ -454,182 +524,156 @@ namespace DS4Windows
             return command;
         }
 
-        private void CreateOSCCallback()
+        internal void HandleOscControlMessage(OscMessage messageReceived, bool localSender)
         {
-            oscCallback = delegate (OscPacket packet)
+            string[] command = messageReceived.Address?.Split('/');
+            if (command == null || command.Length < 4 || command[0] != "" || command[1] != "ds4windows")
+                return;
+
+            if (command[2] == "monitor")
             {
-                var messageReceived = (OscMessage)packet;
+                if (command.Length != 5 || !Global.isInterpretingOscMonitoring()) return;
+                command = MapMonitoringOscMessageToCommand(command);
+            }
 
-                // If typecase fails, exit
-                if (messageReceived == null)
-                {
-                    return;
-                }
+            if (!int.TryParse(command[2], out int stateInd) || (uint)stateInd >= (uint)oscState.Length)
+                return;
 
-                string[] command = null;
-                try
+            if (command[3] == "mapped-press")
+            {
+                if (localSender && command.Length == 5 && messageReceived.Arguments.Count == 1 &&
+                    Volatile.Read(ref running) && isUsingOSCServer() &&
+                    DS4Controllers[stateInd] is { PrimaryDevice: true, IsRemoved: false, IsRemoving: false } owner &&
+                    OscMappedButtonState.TryReadCommand(command[4], messageReceived.Arguments[0],
+                        out DS4Controls control, out bool pressed))
                 {
-                    command = messageReceived.Address.Split("/");
+                    oscMappedButtons[stateInd].Set(owner, Global.ReadProfileSwitchRevision(stateInd), control, pressed);
                 }
-                catch (Exception e)
-                {
-                    AppLogger.LogToGui("Error Receiving OSC Message: " + e.Message, false, true);
-                }
+                return;
+            }
 
-                if (command == null)
-                {
-                    return;
-                }
+            if (command[3] != "battery" && (command.Length != 5 || messageReceived.Arguments.Count == 0))
+                return;
 
-                if (command[1] != "ds4windows")
+            if (command[3] == "battery")
+            {
+                if (!isUsingOSCSender())
                 {
-                    return;
+                    AppLogger.LogToGui("Battery level requested, but the OSC Sender isn't active. Turn it on in Settings.", false);
                 }
+                else
+                {
+                    oscSender.Send(new SharpOSC.OscMessage("/ds4windows/monitor/" + stateInd + "/battery", oscState[stateInd].Battery));
+                }
+                return;
+            }
+            else if (command[3] == "press")
+            {
+                int messageValue = Convert.ToInt32(messageReceived.Arguments[0]);
+                bool buttonBool = messageValue == 1 ? true : false;
 
-                if (command[2] == "monitor")
+                switch (command[4])
                 {
-                    if (Global.isInterpretingOscMonitoring())
-                    {
-                        command = MapMonitoringOscMessageToCommand(command);
-                    }
-                    else
-                    {
-                        return;
-                    }
+                    case "cross":
+                        oscState[stateInd].Cross = buttonBool;
+                        break;
+                    case "square":
+                        oscState[stateInd].Square = buttonBool;
+                        break;
+                    case "circle":
+                        oscState[stateInd].Circle = buttonBool;
+                        break;
+                    case "triangle":
+                        oscState[stateInd].Triangle = buttonBool;
+                        break;
+                    case "r1":
+                        oscState[stateInd].R1 = buttonBool;
+                        break;
+                    case "r2":
+                        oscState[stateInd].R2 = Convert.ToByte(buttonBool ? 255 : 0);
+                        break;
+                    case "r3":
+                        oscState[stateInd].R3 = buttonBool;
+                        break;
+                    case "l1":
+                        oscState[stateInd].L1 = buttonBool;
+                        break;
+                    case "l2":
+                        oscState[stateInd].L2 = Convert.ToByte(buttonBool ? 255 : 0);
+                        break;
+                    case "l3":
+                        oscState[stateInd].L3 = buttonBool;
+                        break;
+                    case "dpadup":
+                    case "dup":
+                        oscState[stateInd].DpadUp = buttonBool;
+                        break;
+                    case "dpaddown":
+                    case "ddown":
+                        oscState[stateInd].DpadDown = buttonBool;
+                        break;
+                    case "dpadleft":
+                    case "dleft":
+                        oscState[stateInd].DpadLeft = buttonBool;
+                        break;
+                    case "dpadright":
+                    case "dright":
+                        oscState[stateInd].DpadRight = buttonBool;
+                        break;
+                    case "options":
+                        oscState[stateInd].Options = buttonBool;
+                        break;
+                    case "share":
+                        oscState[stateInd].Share = buttonBool;
+                        break;
                 }
+            }
+            else if (command[3] == "stick" && messageReceived.Arguments.Count == 1)
+            {
+                switch (command[4])
+                {
+                    case "lx":
+                        oscState[stateInd].LX = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
+                    case "ly":
+                        oscState[stateInd].LY = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
+                    case "rx":
+                        oscState[stateInd].RX = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
+                    case "ry":
+                        oscState[stateInd].RY = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
+                }
+            }
+            else if (command[3] == "stick" && messageReceived.Arguments.Count == 2)
+            {
+                float xValue = Convert.ToSingle(messageReceived.Arguments[0]);
+                float yValue = Convert.ToSingle(messageReceived.Arguments[1]);
 
-                int stateInd = -1;
-                if (!int.TryParse(command[2], out stateInd))
+                if (command[4] == "left")
                 {
-                    stateInd = -1;
+                    oscState[stateInd].LX = Convert.ToByte(xValue * 255);
+                    oscState[stateInd].LY = Convert.ToByte(yValue * 255);
                 }
-
-                if (stateInd == -1)
+                else if (command[4] == "right")
                 {
-                    AppLogger.LogToGui("Received malformed OSC address: " + messageReceived.Address, false);
-                    return;
+                    oscState[stateInd].RX = Convert.ToByte(xValue * 255);
+                    oscState[stateInd].RY = Convert.ToByte(yValue * 255);
                 }
-
-                if (command[3] == "battery")
+            }
+            else if (command[3] == "trigger")
+            {
+                switch (command[4])
                 {
-                    if (!isUsingOSCSender())
-                    {
-                        AppLogger.LogToGui("Battery level requested, but the OSC Sender isn't active. Turn it on in Settings.", false);
-                    }
-                    else
-                    {
-                        oscSender.Send(new SharpOSC.OscMessage("/ds4windows/monitor/" + stateInd + "/battery", oscState[stateInd].Battery));
-                    }
-                    return;
+                    case "r2":
+                        oscState[stateInd].R2 = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
+                    case "l2":
+                        oscState[stateInd].L2 = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
+                        break;
                 }
-                else if (command[3] == "press")
-                {
-                    int messageValue = Convert.ToInt32(messageReceived.Arguments[0]);
-                    bool buttonBool = messageValue == 1 ? true : false;
-
-                    switch (command[4])
-                    {
-                        case "cross":
-                            oscState[stateInd].Cross = buttonBool;
-                            break;
-                        case "square":
-                            oscState[stateInd].Square = buttonBool;
-                            break;
-                        case "circle":
-                            oscState[stateInd].Circle = buttonBool;
-                            break;
-                        case "triangle":
-                            oscState[stateInd].Triangle = buttonBool;
-                            break;
-                        case "r1":
-                            oscState[stateInd].R1 = buttonBool;
-                            break;
-                        case "r2":
-                            oscState[stateInd].R2 = Convert.ToByte(buttonBool ? 255 : 0);
-                            break;
-                        case "r3":
-                            oscState[stateInd].R3 = buttonBool;
-                            break;
-                        case "l1":
-                            oscState[stateInd].L1 = buttonBool;
-                            break;
-                        case "l2":
-                            oscState[stateInd].L2 = Convert.ToByte(buttonBool ? 255 : 0);
-                            break;
-                        case "l3":
-                            oscState[stateInd].L3 = buttonBool;
-                            break;
-                        case "dpadup":
-                        case "dup":
-                            oscState[stateInd].DpadUp = buttonBool;
-                            break;
-                        case "dpaddown":
-                        case "ddown":
-                            oscState[stateInd].DpadDown = buttonBool;
-                            break;
-                        case "dpadleft":
-                        case "dleft":
-                            oscState[stateInd].DpadLeft = buttonBool;
-                            break;
-                        case "dpadright":
-                        case "dright":
-                            oscState[stateInd].DpadRight = buttonBool;
-                            break;
-                        case "options":
-                            oscState[stateInd].Options = buttonBool;
-                            break;
-                        case "share":
-                            oscState[stateInd].Share = buttonBool;
-                            break;
-                    }
-                }
-                else if (command[3] == "stick" && messageReceived.Arguments.Count == 1)
-                {
-                    switch (command[4])
-                    {
-                        case "lx":
-                            oscState[stateInd].LX = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                        case "ly":
-                            oscState[stateInd].LY = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                        case "rx":
-                            oscState[stateInd].RX = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                        case "ry":
-                            oscState[stateInd].RY = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                    }
-                }
-                else if (command[3] == "stick" && messageReceived.Arguments.Count == 2)
-                {
-                    float xValue = Convert.ToSingle(messageReceived.Arguments[0]);
-                    float yValue = Convert.ToSingle(messageReceived.Arguments[1]);
-
-                    if (command[4] == "left")
-                    {
-                        oscState[stateInd].LX = Convert.ToByte(xValue * 255);
-                        oscState[stateInd].LY = Convert.ToByte(yValue * 255);
-                    }
-                    else if (command[4] == "right")
-                    {
-                        oscState[stateInd].RX = Convert.ToByte(xValue * 255);
-                        oscState[stateInd].RY = Convert.ToByte(yValue * 255);
-                    }
-                }
-                else if (command[3] == "trigger")
-                {
-                    switch (command[4])
-                    {
-                        case "r2":
-                            oscState[stateInd].R2 = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                        case "l2":
-                            oscState[stateInd].L2 = Convert.ToByte(Convert.ToSingle(messageReceived.Arguments[0]));
-                            break;
-                    }
-                }
-            };
+            }
         }
 
         public void RefreshOutputKBMHandler()
@@ -2098,14 +2142,15 @@ namespace DS4Windows
         {
             if (state)
             {
-                oscListener = new UDPListener(Global.getOSCServerPortNum(), callback: oscCallback);
+                if (oscListener != null) return;
+                oscListener = new OscControlListener(Global.getOSCServerPortNum(), HandleOscControlMessage);
 
                 AppLogger.LogToGui("OSC LISTENER STARTED AT PORT: " + Global.getOSCServerPortNum(), false);
             }
             else
             {
-                oscListener.Close();
-                oscListener = null;
+                Interlocked.Exchange(ref oscListener, null)?.Dispose();
+                foreach (var buttons in oscMappedButtons) buttons.Clear();
                 AppLogger.LogToGui("OSC LISTENER STOPPED", false);
             }
         }
@@ -5058,6 +5103,7 @@ namespace DS4Windows
             Mapping.RequestPostMapStickReset(index);
             Mapping.ResetFlickStickCalibration(index);
             oscState[index] = new DS4State();
+            oscMappedButtons[index].Clear(device);
             slotManager.RemoveController(device, index);
             if (isUsingOSCSender())
             {
@@ -6186,7 +6232,26 @@ namespace DS4Windows
                 cState = Mapping.SetCurveAndDeadzone(ind, cState, TempState[ind], device,
                     out Mapping.MouseStickIntent mouseStickIntent);
 
+                if (isUsingOSCServer())
+                {
+                    if (recordingMacro)
+                        oscMappedButtons[ind].Clear(device);
+                    else
+                    {
+                        ulong oscButtons = oscMappedButtons[ind].Read(device, Global.ReadProfileSwitchRevision(ind));
+                        if (oscButtons != 0)
+                        {
+                            DS4State mappedOscSource = oscMappedRawState[ind];
+                            physicalActionState.CopyTo(mappedOscSource);
+                            OscMappedButtonState.Apply(mappedOscSource, oscButtons);
+                            physicalActionState = mappedOscSource;
+                            OscMappedButtonState.Apply(cState, oscButtons);
+                        }
+                    }
+                }
+
                 bool oscMonitoringPending = false;
+                cState.DS3MappedPressure = default;
 
                 if (!recordingMacro && (useTempProfile[ind] ||
                     containsCustomAction(ind) || containsCustomExtras(ind) ||
@@ -6251,6 +6316,8 @@ namespace DS4Windows
                     OutputDevice reportOutput = GetReportOutputDevice(ind);
                     if (reportOutput != null)
                     {
+                        if (activeOutDevType[ind].Normalize() == OutContType.ViiperDS3)
+                            cState.DS3PressureSource = DualShock3PressureSource.Capture(physicalActionState);
                         reportOutput.ConvertandSendReport(cState, ind);
                         Mapping.PublishControllerMacroReport(ind);
                     }

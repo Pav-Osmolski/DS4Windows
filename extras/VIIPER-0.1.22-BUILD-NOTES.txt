@@ -1,0 +1,29 @@
+VIIPER bundled artifact provenance
+
+Version: v0.1.22
+Source: https://github.com/Pav-Osmolski/VIIPER
+Source commit: f9af6cfcfe455397b4a71553b392b8aeb1f8f853
+Toolchain: Go 1.27.2 windows/amd64
+Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
+Embedded commit: f9af6cfcfe455397b4a71553b392b8aeb1f8f853
+Embedded build date: 2026-12-03T19:19:03Z
+Embedded VCS revision: f9af6cfcfe455397b4a71553b392b8aeb1f8f853
+Embedded VCS time: 2026-12-03T19:15:51Z
+Embedded VCS modified: false
+PE file version: 0.1.22.0
+PE product version: 0.1.22
+Binary: VIIPER-0.1.22-x64.exe
+Binary SHA-256: 97807294664145748A3A6E9377381035CD049B16A4932D4A7889A27CE1ABCFC1
+Authenticode status at packaging: NotSigned
+License notice: VIIPER-0.1.22-LICENSES.txt
+License notice SHA-256: 8D01304F7E268FE481EA7452EA8462AB7D60C4C1D16B7C6590E8C4C606EF48B5
+
+VIIPER 0.1.22 corresponding-source and build record
+
+Build origin: VIIPER Release workflow run 47183070053 attempt 1.
+Source archive: VIIPER-0.1.22-SOURCE.zip
+Source archive SHA-256: 6F1EF6112A9BA896CC8F5A7DC721A4C87421D51E8BEFD0142E3BE03739522C6C
+
+This release adds virtual DualShock 3 output with native pressure reports.
+This backend was built from the exact archived commit with Go 1.27.2,
+CGO disabled, -tags release and -trimpath.

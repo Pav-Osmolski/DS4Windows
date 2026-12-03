@@ -7018,4 +7018,10 @@ Sokongan : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Penghantaran mikrofon memerlukan antara muka audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Penghantaran mikrofon memerlukan antara muka audio VIIPER PlayStation. Windows masih boleh menggunakan mikrofon USB fizikal secara langsung.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Tiada pengawal dikesan. Sambungkan pengawal melalui USB atau Bluetooth dan pastikan jenisnya didayakan.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Mulakan semula penentukuran giroskop alat kawalan yang dipilih. Letakkannya pada permukaan yang stabil dan biarkan selama kira-kira lima saat tanpa bergerak selepas mengklik.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Sambung dan pilih alat kawalan sebelum menentukur giroskopnya.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Penentukuran giroskop untuk {0} telah bermula. Jangan gerakkan alat kawalan.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Penentukuran giroskop untuk {0} telah selesai.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Penentukuran giroskop dihentikan kerana {0} terputus sambungan.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Penentukuran giroskop untuk {0} tidak selesai. Biarkan alat kawalan pegun dan cuba lagi.</value></data>
 </root>

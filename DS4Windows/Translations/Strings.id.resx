@@ -7016,4 +7016,10 @@ Untuk backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Pengiriman mikrofon membutuhkan antarmuka audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Pengiriman mikrofon membutuhkan antarmuka audio VIIPER PlayStation. Windows masih dapat menggunakan mikrofon USB fisik secara langsung.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Tidak ada pengontrol yang terdeteksi. Hubungkan pengontrol melalui USB atau Bluetooth dan pastikan jenisnya diaktifkan.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Mulai ulang kalibrasi giroskop kontroler yang dipilih. Letakkan di permukaan yang stabil dan biarkan diam selama sekitar lima detik setelah mengeklik.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Sambungkan dan pilih kontroler sebelum mengalibrasi giroskopnya.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Kalibrasi giroskop untuk {0} dimulai. Jangan gerakkan kontroler.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Kalibrasi giroskop untuk {0} selesai.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Kalibrasi giroskop dihentikan karena {0} terputus.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Kalibrasi giroskop untuk {0} belum selesai. Biarkan kontroler diam dan coba lagi.</value></data>
 </root>

@@ -23,6 +23,9 @@
     <Reference Include="FakerInputWrapper">
       <HintPath>..\DS4Windows\libs\$(Platform)\FakerInputWrapper\FakerInputWrapper.dll</HintPath>
     </Reference>
+    <Reference Include="SharpOSC">
+      <HintPath>..\DS4Windows\libs\$(Platform)\SharpOSC\SharpOSC.dll</HintPath>
+    </Reference>
     <Compile Include="..\installer\DS4Windows.Bootstrapper\UninstallHelperPackagePlan.cs" Link="UninstallHelperPackagePlan.cs" />
     <Compile Include="..\installer\DS4Windows.Bootstrapper\InfrastructureProbe.cs" Link="InfrastructureProbe.cs" />
     <Compile Include="..\installer\DS4Windows.Bootstrapper\OptionalDriverSelection.cs" Link="OptionalDriverSelection.cs" />

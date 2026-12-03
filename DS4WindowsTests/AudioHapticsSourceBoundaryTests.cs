@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using NAudio.Wave;
+using DS4Windows.InputDevices;
 using DS4Windows.Switch2;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NintendoFixture = DS4WindowsTests.Switch2AudioHapticsOutputTests.RuntimeFixture;
@@ -16,6 +17,31 @@ namespace DS4Windows.Tests;
 [DoNotParallelize]
 public sealed class AudioHapticsSourceBoundaryTests
 {
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void UsbMixOnlyReusesRearPcmFromTheBoundVirtualEndpoint(bool hasVirtualRearChannels)
+    {
+        var physical = (DualSenseDevice)RuntimeHelpers.GetUninitializedObject(typeof(DualSenseDevice));
+        typeof(DS4Device).GetField("conType", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(physical, ConnectionType.USB);
+        using var fixture = new Fixture(device: physical);
+        fixture.Settings.Source = AudioHapticsSourceKind.ControllerAudio;
+        var source = new object();
+        var format = new WaveFormatExtensible(48000, 32, 4);
+        fixture.Bind(source, format, hasVirtualRearChannels);
+
+        // A rear-only waveform may come from the configured virtual pad.
+        // The same signal from physical loopback is our own actuator output.
+        var pcm = new byte[2048 * format.BlockAlign];
+        for (int offset = 0; offset < pcm.Length; offset += format.BlockAlign)
+            BinaryPrimitives.WriteSingleLittleEndian(pcm.AsSpan(offset + 8), 0.4f);
+        fixture.Invoke("Capture_DataAvailable", source, new WaveInEventArgs(pcm, pcm.Length));
+
+        Assert.IsGreaterThan(0L, fixture.Get<long>("capturedPackets"));
+        Assert.AreEqual(hasVirtualRearChannels, fixture.Get<long>("capturedNonSilentPackets") > 0);
+    }
+
     [TestMethod]
     [DataRow("source")]
     [DataRow("mode")]
@@ -417,7 +443,8 @@ public sealed class AudioHapticsSourceBoundaryTests
             Bind(Capture);
         }
 
-        internal void Bind(object source) => Invoke("BindCaptureSource", source, format, Settings);
+        internal void Bind(object source, WaveFormat captureFormat = null, bool hasVirtualRearChannels = false) =>
+            Invoke("BindCaptureSource", source, captureFormat ?? format, Settings, hasVirtualRearChannels);
         internal void Retire(object source) => Invoke("RetireCaptureSource", source);
         internal void Deliver(object source) => Invoke("Capture_DataAvailable", source,
             ReferenceEquals(source, Capture) ? new ProcessAudioWaveInEventArgs(pcm, pcm.Length,

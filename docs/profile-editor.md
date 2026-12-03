@@ -229,7 +229,8 @@ are separate steps.
 For motion mouse aiming, start with a simple activation condition, test direction
 and sensitivity, then add smoothing if needed. For steering, choose the output
 axis and range and use **Calibrate**. **Gyro Calibration** is separate from stick
-calibration: keep the controller still while following the calibration prompts.
+calibration. Set the controller on a stable surface and keep it still until
+DS4Windows shows the calibration result.
 
 Use [Nintendo Options](nintendo-options.md) for motion lock, steady/slow aiming
 buttons and dual Joy-Con motion-source choices. Those helpers do not enable
@@ -288,6 +289,28 @@ you use it.
 Choose **Generic Joystick** under **Emulated controller** to configure axis
 layout, trigger behaviour and numbered button assignments. See the
 [Generic Joystick setup guide](directinput-preview-guide.md).
+
+### DualShock 3 output pressure
+
+Choose **DualShock 3** as the emulated controller. Open **Axis Config >
+Pressure-sensitive buttons** and use **DualShock 3 output pressure** to add
+layers. Physical DualShock 3 button pressure follows button remaps. A digital
+button defaults to full pressure while held.
+
+| Layer | Example |
+| --- | --- |
+| Fixed pressure | Set Cross to 70% while R1 is held, 30% while L1 is held, and 50% while both are held. The two-button combination takes priority. |
+| Follow an axis | Set Cross to follow R2 at up to 100%. While Cross is held, the trigger controls how firmly the virtual button is pressed. |
+| Adjust on press | Use the left and right back buttons to add or subtract 10 percentage points. Each press adjusts once. Changing profiles clears these adjustments. |
+
+Use **Add layer** to save a new layer to the profile editor, or **Update
+selected** to change an existing one. When layers have equal priority, the
+last matching layer takes effect. Save the profile to keep your settings.
+If a modifier should only change pressure, unbind its regular output in
+**Button Mapping**. The pressure layer still reads the physical button.
+Choose the emulator’s DualShock 3 or SDL pressure-capable input path when
+available. Input backends that expose only digital buttons cannot read their
+individual pressure levels.
 
 Hardware-specific controls follow the physical controller. **Send game feedback
 to physical controller** enables the return path for supported game effects;

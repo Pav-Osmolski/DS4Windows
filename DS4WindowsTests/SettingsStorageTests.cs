@@ -64,10 +64,12 @@ public sealed class SettingsStorageTests
     public void OverviewLayoutKeepsPresentationSeparateFromSettingsLocation()
     {
         Assert.AreEqual(new OverviewLayoutPreferences(), storage.OverviewLayout);
+        Assert.IsFalse(storage.OverviewLayout.ShowGyroCalibrationAction);
         storage.Remember(SettingsFolder.Program);
         var layout = new OverviewLayoutPreferences { ShowLevels = false, ShowInputRate = false, CompactSpacing = true,
             ShowQuickProfileHeading = false, ShowFactTitles = false, ShowWindowsAudioOutput = false, ShowQuickActions = false, ShowEditProfileAction = false,
-            ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false, ShowDisconnectAction = false };
+            ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false,
+            ShowGyroCalibrationAction = true, ShowDisconnectAction = false };
         storage.SetOverviewLayout(layout);
         storage.Remember(SettingsFolder.AppData);
 

@@ -384,6 +384,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 case OutContType.ViiperGameCube:
                     result = 7;
                     break;
+                case OutContType.ViiperDS3:
+                    result = 8;
+                    break;
                 default:
                     break;
             }
@@ -436,6 +439,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                     break;
                 case 7:
                     result = OutContType.ViiperGameCube;
+                    break;
+                case 8:
+                    result = OutContType.ViiperDS3;
                     break;
                 default:
                     break;

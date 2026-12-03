@@ -6992,4 +6992,10 @@ A háttérben: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>A mikrofon továbbításához egy VIIPER PlayStation audio interfészre van szükség.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>A mikrofon továbbításához VIIPER PlayStation audio interfészre van szükség. Windows még mindig közvetlenül használhatja a fizikai USB mikrofont.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nem észlelhető vezérlő. Csatlakoztass egy vezérlőt USB-n vagy Bluetooth-on, és ellenőrizd, hogy a típusa engedélyezve van-e.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>A kiválasztott vezérlő giroszkóp-kalibrálásának újraindítása. Helyezze stabil felületre, és kattintás után körülbelül öt másodpercig ne mozdítsa meg.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>A giroszkóp kalibrálása előtt csatlakoztasson és válasszon ki egy vezérlőt.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Megkezdődött a(z) {0} giroszkópjának kalibrálása. Tartsa mozdulatlanul a vezérlőt.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Befejeződött a(z) {0} giroszkópjának kalibrálása.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>A giroszkóp kalibrálása megszakadt, mert a(z) {0} levált.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>A(z) {0} giroszkópjának kalibrálása nem fejeződött be. Tartsa mozdulatlanul a vezérlőt, és próbálja újra.</value></data>
 </root>

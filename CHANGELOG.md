@@ -7,6 +7,17 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.89](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.89) - 2026-12-03
+
+- Added an optional Gyro Calibration shortcut to the Overview footer. Enable it in Customize. Thanks to [@pawrequest](https://github.com/pawrequest) for the request. [#173](https://github.com/Pav-Osmolski/DS4Windows/issues/173)
+- Show and log the result of manual gyro calibration from Overview and the Profile Editor. Thanks to [@pawrequest](https://github.com/pawrequest) for the feedback request. [#174](https://github.com/Pav-Osmolski/DS4Windows/issues/174)
+- Added local OSC mapped button commands so companion tools can run the active profile’s remaps and macros. Thanks to [@helloeaw](https://github.com/helloeaw) for the request and test script. [#172](https://github.com/Pav-Osmolski/DS4Windows/issues/172)
+- Fixed a crash when selecting the DualShock 3 controller map, placed it above DualShock 4, and aligned the hover outlines and mouse targets in both the controller map and button editor.
+
+- Added virtual DualShock 3 output with native button pressure remapping, configurable pressure layers for digital controllers, and new controller artwork. Thanks to [@eVenent](https://github.com/eVenent) for the proposal and pressure-layer examples. [#168](https://github.com/Pav-Osmolski/DS4Windows/issues/168)
+
+- Fix USB DualSense Audio Haptics when Windows uses a four-channel floating-point playback format. Route effects to the matching physical controller and log the selected endpoint and format. Thanks to [@mrmetal8](https://github.com/mrmetal8) for the logs and profile in [#167](https://github.com/Pav-Osmolski/DS4Windows/issues/167).
+
 ### [5.0.88](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.88) - 2026-12-02
 
 - Keep Device Options and Control Panel accessible from the Overview footer while DS4Windows is stopped or waiting for a controller. Keep the status card centered as the footer is shown or hidden. Show connection guidance in Device Options when the list is empty and refresh it as controllers connect or disconnect. Keep controller-family selections across restarts and enable DualSense support for new configurations. Thanks to [@2mg](https://github.com/2mg) for [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).

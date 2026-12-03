@@ -6995,4 +6995,10 @@ Backup : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>マイク転送には VIIPER PlayStation オーディオインターフェイスが必要です。 Windows は依然として物理的な USB マイクを直接使用できます。</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>コントローラーが検出されませんでした。USB または Bluetooth で接続し、該当するコントローラーの種類が有効になっていることを確認してください。</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>選択したコントローラーのジャイロのキャリブレーションをやり直します。安定した面に置き、クリックしてから約5秒間動かさないでください。</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>ジャイロを調整する前に、コントローラーを接続して選択してください。</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>{0} のジャイロのキャリブレーションを開始しました。コントローラーを動かさないでください。</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>{0} のジャイロのキャリブレーションが完了しました。</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>{0} が切断されたため、ジャイロのキャリブレーションを中止しました。</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>{0} のジャイロのキャリブレーションが完了しませんでした。コントローラーを動かさずに再試行してください。</value></data>
 </root>

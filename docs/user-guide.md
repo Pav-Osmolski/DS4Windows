@@ -36,6 +36,9 @@ Edit active profile, Lightbar and Disconnect become available when you select
 a controller that supports those actions.
 
 Use **Customize** to show or hide the Overview footer and choose its buttons.
+Enable **Gyro Calibration** there to calibrate the selected controller from the
+footer. Set it on a stable surface and keep it still. The result appears at the
+top of the window and in the log.
 Without a selected controller, Customize shows the footer options. Your saved
 choices for the controller cards apply when a controller is selected.
 
@@ -119,8 +122,9 @@ triggers. Ordinary button, keyboard and macro assignments remain on/off actions.
 
 Use an emulated controller with analogue triggers, such as Xbox 360, Xbox One,
 DualShock 4 or DualSense, for acceleration/braking. Switch 2 Pro has digital
-triggers; its stick axes can still use pressure-sensitive mappings. This does
-not make virtual face buttons pressure-sensitive or add virtual DS3 output.
+triggers; its stick axes can still use pressure-sensitive mappings. To preserve
+pressure on remapped face buttons, D-pad or shoulders, choose **DualShock 3**
+output. See [DualShock 3 pressure layers](profile-editor.md#dualshock-3-output-pressure).
 
 DsHidMini's **DS4-compatible** mode exposes L2/R2 pressure in its standard report,
 but not the extra face-button, D-pad or shoulder pressure channels required here.

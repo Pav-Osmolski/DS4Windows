@@ -274,8 +274,10 @@ internal sealed class DualSenseUsbHapticsPassthrough
     }
 
     internal static MMDevice FindPhysicalEndpoint(MMDeviceEnumerator enumerator,
-        DualSenseDevice device, string requestedId)
+        DualSenseDevice device, string requestedId, Func<MMDevice, bool> acceptsFormat = null)
     {
+        if (device?.HidDevice == null) return null;
+
         Guid container = Guid.Empty;
         string hidInstance = Global.GetInstanceIdFromDevicePath(device.HidDevice.DevicePath);
         if (ConfigurationManagerHidHideDeviceNodeTree.Instance.TryGetNode(hidInstance, out var hidNode))
@@ -286,10 +288,12 @@ internal sealed class DualSenseUsbHapticsPassthrough
             try
             {
                 bool explicitSelection = !string.IsNullOrEmpty(requestedId);
-                if (explicitSelection && endpoint.ID != requestedId) continue;
+                if (explicitSelection &&
+                    !string.Equals(endpoint.ID, requestedId, StringComparison.OrdinalIgnoreCase)) continue;
                 if (!DualSenseAudioPassthrough.IsDualSenseEndpoint(endpoint) ||
                     DualSenseAudioPassthrough.TryGetEndpointUsbipPort(endpoint, out _)) continue;
-                if (!EndpointMatchesContainer(endpoint, container)) continue;
+                if (!EndpointMatchesContainer(endpoint, container) ||
+                    acceptsFormat?.Invoke(endpoint) == false) continue;
                 selected = true;
                 return endpoint;
             }

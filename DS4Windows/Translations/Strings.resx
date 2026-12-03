@@ -8619,6 +8619,14 @@ X axis: {0}, Y axis: {1}</value>
   <data name="OverviewEditProfileHelp" xml:space="preserve">
     <value>Open the active controller profile in the full Profile Editor.</value>
   </data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve">
+    <value>Restart gyro calibration for the selected controller. Set it on a stable surface and keep it still for about five seconds after clicking.</value>
+  </data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Connect and select a controller before calibrating its gyro.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Gyro calibration started for {0}. Keep the controller still.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Gyro calibration completed for {0}.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Gyro calibration stopped because {0} disconnected.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Gyro calibration did not complete for {0}. Keep the controller still and try again.</value></data>
   <data name="DS3PressureButtonsTitle" xml:space="preserve">
     <value>Pressure-sensitive buttons</value>
   </data>

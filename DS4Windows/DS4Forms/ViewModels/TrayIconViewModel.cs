@@ -507,18 +507,18 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
             IconSource = percentage switch
             {
-                < 10 => $"{Global.RESOURCES_PREFIX}/0.ico",
-                >= 10 and < 20 => $"{Global.RESOURCES_PREFIX}/10.ico",
-                >= 20 and < 30 => $"{Global.RESOURCES_PREFIX}/20.ico",
-                >= 30 and < 40 => $"{Global.RESOURCES_PREFIX}/30.ico",
-                >= 40 and < 50 => $"{Global.RESOURCES_PREFIX}/40.ico",
-                >= 50 and < 60 => $"{Global.RESOURCES_PREFIX}/50.ico",
-                >= 60 and < 70 => $"{Global.RESOURCES_PREFIX}/60.ico",
-                >= 70 and < 80 => $"{Global.RESOURCES_PREFIX}/70.ico",
-                >= 80 and < 90 => $"{Global.RESOURCES_PREFIX}/80.ico",
-                >= 90 and < 100 => $"{Global.RESOURCES_PREFIX}/90.ico",
-                100 => $"{Global.RESOURCES_PREFIX}/100.ico",
-                _ => $"{Global.RESOURCES_PREFIX}/DS4W.ico"
+                < 10 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level0.ico",
+                >= 10 and < 20 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level10.ico",
+                >= 20 and < 30 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level20.ico",
+                >= 30 and < 40 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level30.ico",
+                >= 40 and < 50 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level40.ico",
+                >= 50 and < 60 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level50.ico",
+                >= 60 and < 70 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level60.ico",
+                >= 70 and < 80 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level70.ico",
+                >= 80 and < 90 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level80.ico",
+                >= 90 and < 100 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level90.ico",
+                100 => $"{Global.RESOURCES_PREFIX}/Icons/Tray/Battery/Level100.ico",
+                _ => $"{Global.RESOURCES_PREFIX}/Icons/Tray/App.ico"
             };
         }
 

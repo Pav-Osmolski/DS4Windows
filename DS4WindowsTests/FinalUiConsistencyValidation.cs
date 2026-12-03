@@ -151,8 +151,8 @@ internal static class FinalUiConsistencyValidation
         list.ItemTemplate = (DataTemplate)XamlReader.Parse(LocalizedSource.Markup(markup));
         ScrollViewer.SetCanContentScroll(list, true); VirtualizingPanel.SetIsVirtualizing(list, false);
         list.Items.Add(new { PrimaryDevice = true, CanLinkProfile = true, LinkedProfile = false, SelectedIndex = 0,
-            IdText = "DualSense", StatusSource = Global.RESOURCES_PREFIX + "/USB_white.png",
-            ExclusiveSource = Global.RESOURCES_PREFIX + "/key-solid_white.png", ProfileListCol = new[] { new { Name = "Windows Control" } }, LightColor = Brushes.Purple,
+            IdText = "DualSense", StatusSource = Global.RESOURCES_PREFIX + "/Icons/Connection/UsbDarkTheme.png",
+            ExclusiveSource = Global.RESOURCES_PREFIX + "/Icons/Actions/KeyDarkTheme.png", ProfileListCol = new[] { new { Name = "Windows Control" } }, LightColor = Brushes.Purple,
             BatteryState = "100%", HasControllerArtwork = false, SupportsSwitch2StandaloneHoldMode = false, SupportsSwitch2Identification = false,
             JoyConLinkAction = new { Visible = false } });
         list.SelectedIndex = 0;

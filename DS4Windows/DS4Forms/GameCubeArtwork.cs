@@ -5,7 +5,7 @@ namespace DS4WinWPF.DS4Forms;
 
 internal static class GameCubeArtwork
 {
-    internal const string ResourceName = "Switch 2 GameCube Controller.png";
+    internal const string ResourceName = "Controllers/Switch2GameCube/Front.png";
     internal const double Width = 1536;
     internal const double Height = 1024;
 

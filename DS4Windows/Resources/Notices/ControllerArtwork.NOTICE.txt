@@ -18,6 +18,8 @@ used as visual references. The package includes the illustrated asset.
 https://www.nintendo.com/us/store/products/nintendo-switch-2-nintendo-gamecube-controller-120833/
 https://en-americas-support.nintendo.com/app/answers/detail/a_id/68429/
 
+The full-colour DualShock 3 illustration is a project asset created for DS4Windows.
+
 The underlying Gamepad Asset Pack artwork is provided under the MIT License.
 
 MIT License

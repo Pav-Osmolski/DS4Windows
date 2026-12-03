@@ -143,16 +143,31 @@ public class Switch2GameCubeTests
             Assert.IsFalse(ApplyMotion(0));
         }
 
+        short[] stationary = [0, 0, 4096, 8, -4, 2];
+        for (int i = 0; i < stationary.Length; i++)
+            BinaryPrimitives.WriteInt16LittleEndian(report.AsSpan(49 + 2 * i), stationary[i]);
+        runtime.Report += (_, _) => { };
+        runtime.StartUpdate();
+        for (uint i = 1; i <= 20; i++)
+            Assert.IsTrue(runtime.TryPublishPro(ReadMotion(50_000 * i, 1_000_000 + 50_000 * i)));
+        Assert.IsGreaterThan(0L, runtime.ContinuousGyroCalibrationElapsedMilliseconds);
+        var baseline = runtime.GyroCalibrationRevisions;
+        runtime.ResetContinuousGyroCalibration();
+        Assert.AreEqual(0L, runtime.ContinuousGyroCalibrationElapsedMilliseconds);
+        for (uint i = 21; i <= 125; i++)
+            Assert.IsTrue(runtime.TryPublishPro(ReadMotion(50_000 * i, 1_000_000 + 50_000 * i)));
+        Assert.AreNotEqual(baseline, runtime.GyroCalibrationRevisions);
+
         bool ApplyMotion(uint timestamp) => projection.TryApply(ReadMotion(timestamp), state,
             magnetometerYawAssistEnabled: false, virtualGyroSoftDeadzone: 0,
             horizonStabilizationEnabled: false);
 
-        Switch2ProProfileInputFrame ReadMotion(uint timestamp)
+        Switch2ProProfileInputFrame ReadMotion(uint timestamp, long? qpc = null)
         {
             report[1]++;
             BinaryPrimitives.WriteUInt32LittleEndian(report.AsSpan(43), timestamp);
             Assert.IsTrue(session.TryProcess(descriptor, report.AsSpan(usb ? 0 : 1),
-                50_000 + report[1] * 4_000, out var input, out var error), error.ToString());
+                qpc ?? 50_000 + report[1] * 4_000, out var input, out var error), error.ToString());
             Assert.IsTrue(Switch2ProProfileInputMapper.TryMap(input, out var profile, out var mapping),
                 mapping.ToString());
             return profile;

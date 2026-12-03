@@ -7032,4 +7032,10 @@
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Для передачи микрофона необходим аудиоинтерфейс VIIPER PlayStation. Windows все равно может использовать физический микрофон USB непосредственно.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Контроллеры не обнаружены. Подключите контроллер по USB или Bluetooth и убедитесь, что его тип включён.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Перезапустите калибровку гироскопа выбранного контроллера. Положите его на устойчивую поверхность и не двигайте около пяти секунд после нажатия.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Подключите и выберите контроллер перед калибровкой гироскопа.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Началась калибровка гироскопа контроллера {0}. Не двигайте контроллер.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Калибровка гироскопа контроллера {0} завершена.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Калибровка гироскопа прервана, так как контроллер {0} отключён.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Калибровка гироскопа контроллера {0} не завершилась. Не двигайте контроллер и повторите попытку.</value></data>
 </root>

@@ -41,6 +41,13 @@ substitute for enabling the control server.
 For a same-PC setup, use loopback addresses, configure matching ports in your
 OSC application, and enable only the directions you need. Two receiving services
 cannot share an already occupied endpoint. Check Log if startup fails.
+
+To run the action assigned to Triangle, send an OSC integer `1` to
+`/ds4windows/0/mapped-press/triangle`, then send `0` to the same address.
+`0` in the address selects controller slot 1. Mapped presses
+use the active profile, including button remaps, macros, and modifier buttons.
+Send mapped button commands to `127.0.0.1` from the same PC. The existing
+`/ds4windows/0/press/triangle` command remains available for direct output.
 Use the implemented message paths in the
 [control service](../DS4Windows/DS4Control/ControlService.cs) and
 [monitoring worker](../DS4Windows/DS4Control/OscMonitoringWorker.cs) when developing a client;

@@ -20,7 +20,7 @@ public class TrayIconResolutionTests
     [DataRow(64, 64)]
     public void RealControllerIconsNeverUpscaleASmallerFrame(int requested, int expected)
     {
-        foreach (string name in new[] { "DS4W.ico", "DS4W - White.ico", "DS4W - Black.ico" })
+        foreach (string name in new[] { "Icons/Tray/App.ico", "Icons/Tray/AppWhite.ico", "Icons/Tray/AppBlack.ico" })
         {
             using Stream stream = Application.GetResourceStream(new Uri(
                 "/DS4Windows;component/Resources/" + name, UriKind.Relative)).Stream;
@@ -37,7 +37,7 @@ public class TrayIconResolutionTests
         for (int percentage = 0; percentage <= 100; percentage += 10)
         {
             using Stream stream = Application.GetResourceStream(new Uri(
-                $"/DS4Windows;component/Resources/{percentage}.ico", UriKind.Relative)).Stream;
+                $"/DS4Windows;component/Resources/Icons/Tray/Battery/Level{percentage}.ico", UriKind.Relative)).Stream;
             using var first = TrayIconLoader.Load(stream, 32);
             stream.Position = 0;
             using var second = TrayIconLoader.Load(stream, 32);

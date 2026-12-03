@@ -29,7 +29,7 @@ public sealed class JoyConArtworkTests
             Assert.IsTrue(image.PixelHeight > 0);
             Assert.IsTrue(image.IsFrozen);
             Assert.AreSame(image, model.ControllerImageSource);
-            Assert.AreSame(image, ControllerArtwork.LoadResource("Switch 2 Pro Controller.png"));
+            Assert.AreSame(image, ControllerArtwork.LoadResource("Controllers/Switch2Pro/Front.png"));
         });
     }
 

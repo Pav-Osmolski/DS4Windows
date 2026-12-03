@@ -6996,4 +6996,10 @@ Backup : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Chuyển tiếp micro cần một giao diện âm thanh VIIPER PlayStation. Windows vẫn có thể sử dụng micro USB vật lý trực tiếp.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Không phát hiện tay cầm nào. Hãy kết nối tay cầm qua USB hoặc Bluetooth và kiểm tra xem loại tay cầm đó đã được bật chưa.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Khởi động lại quá trình hiệu chỉnh con quay hồi chuyển cho tay cầm đã chọn. Đặt tay cầm trên một mặt phẳng chắc chắn và giữ yên khoảng năm giây sau khi bấm.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Kết nối và chọn một tay cầm trước khi hiệu chỉnh con quay hồi chuyển.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Đã bắt đầu hiệu chỉnh con quay hồi chuyển của {0}. Hãy giữ yên tay cầm.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Đã hiệu chỉnh xong con quay hồi chuyển của {0}.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Quá trình hiệu chỉnh con quay hồi chuyển đã dừng vì {0} bị ngắt kết nối.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Chưa hoàn tất hiệu chỉnh con quay hồi chuyển của {0}. Hãy giữ yên tay cầm và thử lại.</value></data>
 </root>

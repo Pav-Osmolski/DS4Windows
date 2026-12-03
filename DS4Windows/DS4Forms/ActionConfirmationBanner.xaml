@@ -1,0 +1,16 @@
+<UserControl x:Class="DS4WinWPF.DS4Forms.ActionConfirmationBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False" Focusable="False" Visibility="Collapsed">
+    <Border Background="{DynamicResource RaisedBackgroundColor}"
+            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
+            CornerRadius="6" Padding="14,9">
+        <DockPanel>
+            <TextBlock x:Name="icon" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                       Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="messageText" AutomationProperties.LiveSetting="Polite"
+                       Foreground="{DynamicResource ForegroundColor}"
+                       FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+    </Border>
+</UserControl>

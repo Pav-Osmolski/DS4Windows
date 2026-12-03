@@ -7024,4 +7024,10 @@ De backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Voor microfoonoverdracht is een VIIPER PlayStation audio-interface nodig.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Microfoonoverdracht vereist een VIIPER PlayStation audio-interface. Windows kan nog steeds de fysieke USB-microfoon rechtstreeks gebruiken.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Geen controllers gedetecteerd. Verbind een controller via USB of Bluetooth en controleer of het type is ingeschakeld.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Start de gyroscoopkalibratie van de geselecteerde controller opnieuw. Leg de controller op een stabiele ondergrond en laat hem na het klikken ongeveer vijf seconden stil liggen.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Sluit een controller aan en selecteer deze voordat je de gyroscoop kalibreert.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Gyroscoopkalibratie voor {0} gestart. Houd de controller stil.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Gyroscoopkalibratie voor {0} voltooid.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>De gyroscoopkalibratie is gestopt doordat de verbinding met {0} is verbroken.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>De gyroscoopkalibratie voor {0} is niet voltooid. Houd de controller stil en probeer het opnieuw.</value></data>
 </root>

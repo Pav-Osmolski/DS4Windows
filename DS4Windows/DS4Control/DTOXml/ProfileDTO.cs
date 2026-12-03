@@ -1093,6 +1093,9 @@ namespace DS4WinWPF.DS4Control.DTOXml
             set => TouchpadClickPassthru = XmlDataUtilities.StrToBool(value);
         }
 
+        [XmlAnyElement(DualShock3PressureXml.ElementName)]
+        public XmlElement DualShock3PressureLayers { get; set; }
+
         [XmlElement("DS3PressureStartPercent")]
         public int DS3PressureStartPercent { get; set; }
 
@@ -2530,6 +2533,9 @@ namespace DS4WinWPF.DS4Control.DTOXml
             R2AntiDeadZone = source.r2ModInfo[deviceIndex].antiDeadZone;
             DS3PressureStartPercent = source.ds3PressureSettings[deviceIndex].StartPercent;
             DS3PressureFullPercent = source.ds3PressureSettings[deviceIndex].FullPercent;
+            var pressureRules = source.ds3PressureSettings[deviceIndex].OutputRules;
+            DualShock3PressureLayers = pressureRules.Length > 0
+                ? DualShock3PressureXml.Write(new XmlDocument(), pressureRules) : null;
             L2MaxZone = source.l2ModInfo[deviceIndex].maxZone;
             R2MaxZone = source.r2ModInfo[deviceIndex].maxZone;
             L2MaxOutput = source.l2ModInfo[deviceIndex].maxOutput;
@@ -3344,6 +3350,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.l2ModInfo[deviceIndex].antiDeadZone = L2AntiDeadZone;
             destination.r2ModInfo[deviceIndex].antiDeadZone = R2AntiDeadZone;
             destination.ds3PressureSettings[deviceIndex].SetRange(DS3PressureStartPercent, DS3PressureFullPercent);
+            destination.ds3PressureSettings[deviceIndex].OutputRules = DualShock3PressureXml.Read(DualShock3PressureLayers);
             destination.l2ModInfo[deviceIndex].maxZone = L2MaxZone;
             destination.r2ModInfo[deviceIndex].maxZone = R2MaxZone;
             destination.l2ModInfo[deviceIndex].maxOutput = L2MaxOutput;

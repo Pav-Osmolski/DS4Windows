@@ -941,6 +941,8 @@
                               Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                     <CheckBox x:Name="showLightbarAction" Content="{lex:Loc Strings:Lightbar}" IsChecked="True" Margin="0,0,0,6"
                               Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
+                    <CheckBox x:Name="showGyroCalibrationAction" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" IsChecked="False" Margin="0,0,0,6"
+                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                     <CheckBox x:Name="showDisconnectAction" Content="{lex:Loc Strings:UI_ACFC5BE785A9BB3D}" IsChecked="True" Margin="0,0,0,6"
                               Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                     </StackPanel>
@@ -993,6 +995,15 @@
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE781;" />
                     <TextBlock Text="{lex:Loc Strings:Lightbar}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="overviewGyroCalibrationButton" Visibility="{Binding IsChecked, ElementName=showGyroCalibrationAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+                    AutomationProperties.Name="{lex:Loc Strings:UI_6F4255D4666918CE}"
+                    ToolTip="{lex:Loc Strings:OverviewGyroCalibrationHelp}"
+                    Style="{StaticResource BridgeSecondaryButtonStyle}" Click="GyroCalibrationBtn_Click" IsEnabled="{Binding HasSelectedController}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE7AD;" />
+                    <TextBlock Text="{lex:Loc Strings:UI_6F4255D4666918CE}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
             <Button x:Name="overviewDisconnectButton" Visibility="{Binding IsChecked, ElementName=showDisconnectAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"

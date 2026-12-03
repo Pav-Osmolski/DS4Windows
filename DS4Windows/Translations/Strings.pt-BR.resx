@@ -6994,4 +6994,10 @@ O backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>A transmissão de microfone requer uma interface de áudio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>A transmissão de microfone requer uma interface de áudio VIIPER PlayStation. Windows ainda pode usar o microfone USB físico diretamente.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nenhum controle detectado. Conecte um controle por USB ou Bluetooth e verifique se o tipo dele está habilitado.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Reinicie a calibração do giroscópio do controle selecionado. Coloque-o sobre uma superfície estável e mantenha-o imóvel por cerca de cinco segundos após clicar.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Conecte e selecione um controle antes de calibrar o giroscópio.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>A calibração do giroscópio de {0} foi iniciada. Mantenha o controle imóvel.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>A calibração do giroscópio de {0} foi concluída.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>A calibração do giroscópio foi interrompida porque {0} foi desconectado.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>A calibração do giroscópio de {0} não foi concluída. Mantenha o controle imóvel e tente novamente.</value></data>
 </root>

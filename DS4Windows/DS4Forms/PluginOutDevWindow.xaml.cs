@@ -78,6 +78,9 @@ namespace DS4WinWPF.DS4Forms
                 case 6:
                     contType = OutContType.ViiperGameCube;
                     break;
+                case 7:
+                    contType = OutContType.ViiperDS3;
+                    break;
                 default:
                     break;
             }

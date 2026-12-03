@@ -1855,6 +1855,60 @@ Suspend support not enabled.", true);
             controller.LightContext.IsOpen = true;
         }
 
+        private void ControllerOverview_GyroCalibrationRequested(object sender, EventArgs e)
+        {
+            CompositeDeviceModel controller = mainWinVM.SelectedController;
+            RequestGyroCalibration(controller?.DevIndex ?? -1, controller?.Device);
+        }
+
+        private CancellationTokenSource gyroCalibrationRequest;
+
+        internal async void RequestGyroCalibration(int slot, DS4Device device)
+        {
+            gyroCalibrationRequest?.Cancel();
+            using var request = new CancellationTokenSource();
+            gyroCalibrationRequest = request;
+            try
+            {
+                ControlService service = App.rootHub;
+                if (device != null && service?.running == true)
+                {
+                    ShowCalibrationMessage(global::DS4Windows.UiText.Format(
+                        "Gyro calibration started for {0}. Keep the controller still.", device.DisplayName),
+                        ActionConfirmationKind.Status);
+                }
+
+                GyroCalibrationResult result = service == null ? GyroCalibrationResult.NoController
+                    : await service.RestartGyroCalibrationAsync(slot, device, request.Token);
+                if (request.IsCancellationRequested) return;
+                string message = result switch
+                {
+                    GyroCalibrationResult.Completed => global::DS4Windows.UiText.Format(
+                        "Gyro calibration completed for {0}.", device.DisplayName),
+                    GyroCalibrationResult.Disconnected => global::DS4Windows.UiText.Format(
+                        "Gyro calibration stopped because {0} disconnected.", device.DisplayName),
+                    GyroCalibrationResult.TimedOut => global::DS4Windows.UiText.Format(
+                        "Gyro calibration did not complete for {0}. Keep the controller still and try again.", device.DisplayName),
+                    _ => global::DS4Windows.UiText.Get("Connect and select a controller before calibrating its gyro."),
+                };
+                ShowCalibrationMessage(message, result == GyroCalibrationResult.Completed
+                    ? ActionConfirmationKind.Success : ActionConfirmationKind.Failure);
+            }
+            catch (OperationCanceledException) when (request.IsCancellationRequested) { }
+            finally
+            {
+                if (ReferenceEquals(gyroCalibrationRequest, request))
+                    gyroCalibrationRequest = null;
+            }
+        }
+
+        private void ShowCalibrationMessage(string message, ActionConfirmationKind kind)
+        {
+            AppLogger.LogToGui(message, warning: kind == ActionConfirmationKind.Failure,
+                temporary: false, requiresAttention: false);
+            actionConfirmationBanner.Show(message, kind);
+        }
+
         private void ControllerOverview_DisconnectRequested(object sender, EventArgs e)
         {
             mainWinVM.SelectedController?.RequestDisconnect();
@@ -2210,6 +2264,7 @@ Suspend support not enabled.", true);
 
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
+            gyroCalibrationRequest?.Cancel();
             // The window is closed: finish only its outstanding presentation
             // preference write, with a bound, before the process can exit.
             if (settingsStorageControl != null && !settingsStorageControl.DisclosureSaved.Wait(TimeSpan.FromSeconds(2)))
@@ -2534,6 +2589,8 @@ Suspend support not enabled.", true);
                                             Program.rootHub.AttachUnboundOutDev(slotDevice, OutContType.ViiperDualSenseEdge);
                                         else if (strData[2] == "plugviiperswitch2pro")
                                             Program.rootHub.AttachUnboundOutDev(slotDevice, OutContType.ViiperSwitch2Pro);
+                                        else if (strData[2] == "plugviiperds3")
+                                            Program.rootHub.AttachUnboundOutDev(slotDevice, OutContType.ViiperDS3);
                                         else if (strData[2] == "plugviipergamecube")
                                             Program.rootHub.AttachUnboundOutDev(slotDevice, OutContType.ViiperGameCube);
                                         else if (strData[2] == "plugviiperxboxone")
