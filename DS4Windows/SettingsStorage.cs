@@ -28,6 +28,7 @@ internal sealed record OverviewLayoutPreferences
     public bool ShowDeviceOptionsAction { get; init; } = true;
     public bool ShowControlPanelAction { get; init; } = true;
     public bool ShowLightbarAction { get; init; } = true;
+    public bool ShowGyroCalibrationAction { get; init; }
     public bool ShowDisconnectAction { get; init; } = true;
     public bool CompactSpacing { get; init; }
 }

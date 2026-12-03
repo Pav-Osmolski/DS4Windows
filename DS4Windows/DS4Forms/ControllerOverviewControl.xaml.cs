@@ -106,6 +106,7 @@ namespace DS4WinWPF.DS4Forms
             showDeviceOptionsAction.IsChecked = layout.ShowDeviceOptionsAction;
             showControlPanelAction.IsChecked = layout.ShowControlPanelAction;
             showLightbarAction.IsChecked = layout.ShowLightbarAction;
+            showGyroCalibrationAction.IsChecked = layout.ShowGyroCalibrationAction;
             showDisconnectAction.IsChecked = layout.ShowDisconnectAction;
             compactSpacing.IsChecked = layout.CompactSpacing;
             overviewLayoutWriter = new(value => SettingsStorage.Current.SetOverviewLayout(value),
@@ -134,6 +135,7 @@ namespace DS4WinWPF.DS4Forms
                 ShowDeviceOptionsAction = showDeviceOptionsAction.IsChecked == true,
                 ShowControlPanelAction = showControlPanelAction.IsChecked == true,
                 ShowLightbarAction = showLightbarAction.IsChecked == true,
+                ShowGyroCalibrationAction = showGyroCalibrationAction.IsChecked == true,
                 ShowDisconnectAction = showDisconnectAction.IsChecked == true,
                 CompactSpacing = compactSpacing.IsChecked == true
             });
@@ -427,6 +429,7 @@ namespace DS4WinWPF.DS4Forms
         public event EventHandler ControllerInfoRequested;
         private void ControllerInfoBtn_Click(object sender, RoutedEventArgs e) => ControllerInfoRequested?.Invoke(this, EventArgs.Empty);
         public event EventHandler LightbarRequested;
+        public event EventHandler GyroCalibrationRequested;
         public event EventHandler DisconnectRequested;
 
         private void EditProfileBtn_Click(object sender, RoutedEventArgs e) =>
@@ -437,6 +440,9 @@ namespace DS4WinWPF.DS4Forms
 
         private void LightbarBtn_Click(object sender, RoutedEventArgs e) =>
             LightbarRequested?.Invoke(this, EventArgs.Empty);
+
+        private void GyroCalibrationBtn_Click(object sender, RoutedEventArgs e) =>
+            GyroCalibrationRequested?.Invoke(this, EventArgs.Empty);
 
         private void DisconnectBtn_Click(object sender, RoutedEventArgs e) =>
             DisconnectRequested?.Invoke(this, EventArgs.Empty);

@@ -78,6 +78,36 @@ public sealed class ControllerDiagramMappingTests
     }
 
     [TestMethod]
+    public void DualShock3RightShouldersUseMirroredFrozenOutlines()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            foreach (var (left, right) in new[] { (DS4Controls.L1, DS4Controls.R1), (DS4Controls.L2, DS4Controls.R2) })
+            {
+                foreach (var (width, height) in new[] { (440d, 220d), (630d, 247d) })
+                {
+                    var leftShape = DualShock3Artwork.Fit(left, width, height);
+                    var rightShape = DualShock3Artwork.Fit(right, width, height);
+                    Assert.IsFalse(leftShape.Bounds.IsEmpty || rightShape.Bounds.IsEmpty);
+                    Assert.AreEqual(width, leftShape.Bounds.Left + rightShape.Bounds.Right, 0.01);
+                }
+            }
+        });
+    }
+
+    [TestMethod]
+    public void DualShock3IsImmediatelyBeforeDualShock4InTheControllerMap()
+    {
+        XDocument xaml = LocalizedSource.Load(SourcePath("ProfileEditor.xaml"));
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        XElement selector = xaml.Descendants().Single(e => (string)e.Attribute(x + "Name") == "controllerDiagramSelector");
+        var layouts = selector.Elements().Select(item => item.Descendants().First(e => e.Name.LocalName == "Image").Attribute("Source")?.Value).ToList();
+        int dualShock4 = layouts.FindIndex(image => image?.EndsWith("/DualShock4/Front.png", StringComparison.Ordinal) == true);
+        Assert.IsGreaterThan(0, dualShock4);
+        StringAssert.EndsWith(layouts[dualShock4 - 1], "/DualShock3/Front.png");
+    }
+
+    [TestMethod]
     public void GameCubeShoulderHotspotsDoNotOverlap()
     {
         var rightTrigger = new System.Windows.Point(1273, 105);

@@ -134,6 +134,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             {
                 new("Xbox 360", OutContType.ViiperX360),
                 new("Xbox One / Series", OutContType.ViiperXboxOne),
+                new("DualShock 3", OutContType.ViiperDS3),
                 new("DualShock 4", OutContType.ViiperDS4),
                 new("DualSense", OutContType.ViiperDualSense),
                 new("DualSense Edge", OutContType.ViiperDualSenseEdge),

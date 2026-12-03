@@ -18,6 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System;
 using System.Diagnostics;
+using System.Threading;
 
 namespace DS4Windows
 {
@@ -216,6 +217,7 @@ namespace DS4Windows
         private int gyro_offset_y = 0;
         private int gyro_offset_z = 0;
         private double gyro_accel_magnitude = 1.0f;
+        private ulong gyroCalibrationRevision;
         private Stopwatch gyroAverageTimer = new Stopwatch();
 
         private readonly DS3PitchRollEstimator ds3PitchRoll = new();
@@ -227,6 +229,8 @@ namespace DS4Windows
                 return gyroAverageTimer.IsRunning ? gyroAverageTimer.ElapsedMilliseconds : 0;
             }
         }
+
+        internal ulong GyroCalibrationRevision => Volatile.Read(ref gyroCalibrationRevision);
 
         public DS4SixAxis()
         {
@@ -502,11 +506,13 @@ namespace DS4Windows
             unchecked
             {
                 double accelMag = Math.Sqrt(AccelX * AccelX + AccelY * AccelY + AccelZ * AccelZ);
-                PushSensorSamples(currentYaw, currentPitch, currentRoll, (float)accelMag);
+                if (accelMag > 0 || currentYaw != 0 || currentPitch != 0 || currentRoll != 0)
+                    PushSensorSamples(currentYaw, currentPitch, currentRoll, accelMag);
                 if (gyroAverageTimer.ElapsedMilliseconds > 5000L)
                 {
                     gyroAverageTimer.Stop();
-                    AverageGyro(ref gyro_offset_x, ref gyro_offset_y, ref gyro_offset_z, ref gyro_accel_magnitude);
+                    if (AverageGyro(ref gyro_offset_x, ref gyro_offset_y, ref gyro_offset_z, ref gyro_accel_magnitude))
+                        Interlocked.Increment(ref gyroCalibrationRevision);
 #if DEBUG
                     Console.WriteLine("AverageGyro {0} {1} {2} {3}", gyro_offset_x, gyro_offset_y, gyro_offset_z, gyro_accel_magnitude);
 #endif
@@ -596,7 +602,7 @@ namespace DS4Windows
             windowPointer.accelMagnitude += accelMagnitude;
         }
 
-        public void AverageGyro(ref int x, ref int y, ref int z, ref double accelMagnitude)
+        private bool AverageGyro(ref int x, ref int y, ref int z, ref double accelMagnitude)
         {
             double weight = 0.0;
             double totalX = 0.0;
@@ -631,13 +637,12 @@ namespace DS4Windows
                 weight += thisWeight;
             }
 
-            if (weight > 0.0)
-            {
-                x = (int)(totalX / weight);
-                y = (int)(totalY / weight);
-                z = (int)(totalZ / weight);
-                accelMagnitude = totalAccelMagnitude / weight;
-            }
+            if (weight <= 0.0) return false;
+            x = (int)(totalX / weight);
+            y = (int)(totalY / weight);
+            z = (int)(totalZ / weight);
+            accelMagnitude = totalAccelMagnitude / weight;
+            return true;
         }
     }
 }

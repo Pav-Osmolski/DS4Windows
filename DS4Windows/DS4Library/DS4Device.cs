@@ -772,6 +772,16 @@ namespace DS4Windows
         public virtual long ContinuousGyroCalibrationElapsedMilliseconds =>
             sixAxis.CntCalibrating;
 
+        // Both entries must advance. Single-gyro devices report the same revision twice.
+        internal virtual (ulong Primary, ulong Secondary) GyroCalibrationRevisions
+        {
+            get
+            {
+                ulong revision = sixAxis.GyroCalibrationRevision;
+                return (revision, revision);
+            }
+        }
+
         public virtual void ResetContinuousGyroCalibration() =>
             sixAxis.ResetContinuousCalibration();
 

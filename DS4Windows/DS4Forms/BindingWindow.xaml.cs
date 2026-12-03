@@ -324,7 +324,8 @@ namespace DS4WinWPF.DS4Forms
             {
                 Geometry highlight = CreateOutputHighlightGeometry(button, left, top);
                 outputControllerHighlight.Data = highlight;
-                outputControllerHighlight.Clip = configuredOutputType == OutContType.ViiperGameCube
+                outputControllerHighlight.Clip = configuredOutputType is OutContType.ViiperGameCube
+                    or OutContType.ViiperDS3
                     ? highlight : null;
                 outputControllerHighlight.Visibility = Visibility.Visible;
                 outputControllerRasterHighlight.Visibility = Visibility.Collapsed;
@@ -1174,6 +1175,9 @@ namespace DS4WinWPF.DS4Forms
                 case OutContType.ViiperDualSenseEdge:
                     ConfigureDualSenseEdgeOutputCanvas();
                     break;
+                case OutContType.ViiperDS3:
+                    ConfigureDualShock3OutputCanvas();
+                    return;
                 case OutContType.ViiperGameCube:
                     ConfigureGameCubeOutputCanvas();
                     return;
@@ -1195,20 +1199,20 @@ namespace DS4WinWPF.DS4Forms
             switch (outputType)
             {
                 case OutContType.ViiperDS4:
-                    controllerAtlas = "DualShock4-Config_Highlights.png";
-                    stickAtlas = "DualShock4-Stick_Highlights.png";
+                    controllerAtlas = "Controllers/DualShock4/ProfileControlsAtlas.png";
+                    stickAtlas = "Controllers/DualShock4/ProfileSticksAtlas.png";
                     break;
                 case OutContType.ViiperDualSense:
-                    controllerAtlas = "DualSense-Config_Highlights.png";
-                    stickAtlas = "DualSense-Stick_Highlights.png";
+                    controllerAtlas = "Controllers/DualSense/ProfileControlsAtlas.png";
+                    stickAtlas = "Controllers/DualSense/ProfileSticksAtlas.png";
                     break;
                 case OutContType.ViiperDualSenseEdge:
-                    controllerAtlas = "DualSenseEdge-Config_Highlights.png";
-                    stickAtlas = "DualSenseEdge-Stick_Highlights.png";
+                    controllerAtlas = "Controllers/DualSenseEdge/ProfileControlsAtlas.png";
+                    stickAtlas = "Controllers/DualSenseEdge/ProfileSticksAtlas.png";
                     break;
                 case OutContType.ViiperSwitch2Pro:
-                    controllerAtlas = "Switch2Pro-Config_Highlights.png";
-                    stickAtlas = "Switch2Pro-Stick_Highlights.png";
+                    controllerAtlas = "Controllers/Switch2Pro/ProfileControlsAtlas.png";
+                    stickAtlas = "Controllers/Switch2Pro/ProfileSticksAtlas.png";
                     break;
                 default:
                     ConfigureXbox360RasterHighlights();
@@ -1268,7 +1272,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureXbox360RasterHighlights()
         {
-            const string atlas = "Xbox360-Action_Highlights.png";
+            const string atlas = "Controllers/Xbox360/BindingControlsAtlas.png";
             Canvas.SetLeft(outputControllerRasterHighlight, 0);
             Canvas.SetTop(outputControllerRasterHighlight, 0);
             outputControllerRasterHighlight.Width = 630;
@@ -1352,10 +1356,10 @@ namespace DS4WinWPF.DS4Forms
             // with the already-polished input remapper.
             string[] resources =
             {
-                "DualSense-Config_TouchLeft.png",
-                "DualSense-Config_TouchMulti.png",
-                "DualSense-Config_TouchRight.png",
-                "DualSense-Config_TouchUpper.png",
+                "Controllers/DualSense/ProfileHighlights/TouchLeft.png",
+                "Controllers/DualSense/ProfileHighlights/TouchMulti.png",
+                "Controllers/DualSense/ProfileHighlights/TouchRight.png",
+                "Controllers/DualSense/ProfileHighlights/TouchUpper.png",
             };
             var geometry = new GeometryGroup
             {
@@ -1434,7 +1438,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureXbox360OutputCanvas()
         {
-            conImageBrush.ImageSource = LoadControllerImage("360 map.png");
+            conImageBrush.ImageSource = LoadControllerImage("Controllers/Xbox360/ProfileMap.png");
 
             SetOutputButtonBounds(aBtn, 433, 108, 34, 31);
             SetOutputButtonBounds(bBtn, 472, 79, 34, 31);
@@ -1465,7 +1469,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureDualShock4OutputCanvas()
         {
-            conImageBrush.ImageSource = LoadControllerImage("DualShock 4 Controller.png");
+            conImageBrush.ImageSource = LoadControllerImage("Controllers/DualShock4/Front.png");
 
             SetOutputButtonBounds(aBtn, 419, 138, 25, 25);
             SetOutputButtonBounds(bBtn, 446, 114, 25, 25);
@@ -1498,7 +1502,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureDualSenseOutputCanvas()
         {
-            conImageBrush.ImageSource = LoadControllerImage("DualSense Config.png");
+            conImageBrush.ImageSource = LoadControllerImage("Controllers/DualSense/ProfileMap.png");
 
             SetOutputButtonBounds(aBtn, 442, 142, 30, 30);
             SetOutputButtonBounds(bBtn, 476, 112, 30, 30);
@@ -1531,7 +1535,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureDualSenseEdgeOutputCanvas()
         {
-            conImageBrush.ImageSource = LoadControllerImage("DualSense Edge Controller.png");
+            conImageBrush.ImageSource = LoadControllerImage("Controllers/DualSenseEdge/Front.png");
 
             SetOutputButtonBounds(aBtn, 407, 103, 25, 25);
             SetOutputButtonBounds(bBtn, 433, 77, 25, 25);
@@ -1560,6 +1564,40 @@ namespace DS4WinWPF.DS4Forms
             SetOutputButtonBounds(dpadLBtn, 186, 78, 26, 24);
             SetOutputButtonBounds(touchpadClickBtn, 246, 38, 138, 66);
             touchpadClickBtn.Visibility = Visibility.Visible;
+        }
+
+        private void ConfigureDualShock3OutputCanvas()
+        {
+            conImageBrush.ImageSource = LoadControllerImage(DualShock3Artwork.ResourceName);
+            touchpadClickBtn.Visibility = Visibility.Collapsed;
+            Place(aBtn, DS4Controls.Cross);
+            Place(bBtn, DS4Controls.Circle);
+            Place(xBtn, DS4Controls.Square);
+            Place(yBtn, DS4Controls.Triangle);
+            Place(lbBtn, DS4Controls.L1);
+            Place(rbBtn, DS4Controls.R1);
+            Place(ltBtn, DS4Controls.L2);
+            Place(rtBtn, DS4Controls.R2);
+            Place(backBtn, DS4Controls.Share);
+            Place(startBtn, DS4Controls.Options);
+            Place(guideBtn, DS4Controls.PS);
+            Place(dpadUBtn, DS4Controls.DpadUp);
+            Place(dpadRBtn, DS4Controls.DpadRight);
+            Place(dpadDBtn, DS4Controls.DpadDown);
+            Place(dpadLBtn, DS4Controls.DpadLeft);
+            Place(lsbBtn, DS4Controls.L3);
+            Place(lsuBtn, DS4Controls.LYNeg);
+            Place(lsrBtn, DS4Controls.LXPos);
+            Place(lsdBtn, DS4Controls.LYPos);
+            Place(lslBtn, DS4Controls.LXNeg);
+            Place(rsbBtn, DS4Controls.R3);
+            Place(rsuBtn, DS4Controls.RYNeg);
+            Place(rsrBtn, DS4Controls.RXPos);
+            Place(rsdBtn, DS4Controls.RYPos);
+            Place(rslBtn, DS4Controls.RXNeg);
+
+            void Place(Button button, DS4Controls control) =>
+                AssignOutputCanvasGeometry(button, DualShock3Artwork.Fit(control, 630, 247));
         }
 
         private void ConfigureGameCubeOutputCanvas()
@@ -1612,7 +1650,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureSwitch2ProOutputCanvas()
         {
-            conImageBrush.ImageSource = LoadControllerImage("Switch 2 Pro Controller.png");
+            conImageBrush.ImageSource = LoadControllerImage("Controllers/Switch2Pro/Front.png");
 
             // The canonical mapping names already translate to Nintendo's
             // physical B/A/Y/X ordering; place each hit target on that glyph.
@@ -1854,9 +1892,9 @@ namespace DS4WinWPF.DS4Forms
 
     public class BindingWinResourcePaths
     {
-        public string Xbox360MapPNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/360 map.png"; }
-        public string Xbox360HighlightPNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/360 highlight.png"; }
-        public string MousePNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/mouse.png"; }
+        public string Xbox360MapPNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/Controllers/Xbox360/ProfileMap.png"; }
+        public string Xbox360HighlightPNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/Controllers/Xbox360/HighlightMap.png"; }
+        public string MousePNG { get => $"{DS4Windows.Global.RESOURCES_PREFIX}/Editors/Bindings/Mouse.png"; }
     }
 
     [ValueConversion(typeof(int), typeof(bool))]

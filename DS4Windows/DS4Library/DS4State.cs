@@ -44,6 +44,8 @@ namespace DS4Windows
         public byte L2, R2;
         public byte L2Raw, R2Raw;
         public DS3ButtonPressure DS3Pressure;
+        internal DS3ButtonPressure DS3MappedPressure;
+        internal DualShock3PressureSource DS3PressureSource;
         public byte FrameCounter; // 0, 1, 2...62, 63, 0....
         public byte TouchPacketCounter; // we break these out automatically
         public byte Battery; // 0 for charging, 10/20/30/40/50/60/70/80/90/100 for percentage of full

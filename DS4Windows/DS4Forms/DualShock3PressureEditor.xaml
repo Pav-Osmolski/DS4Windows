@@ -1,0 +1,53 @@
+<UserControl x:Class="DS4WinWPF.DS4Forms.DualShock3PressureEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             DataContextChanged="OnProfileChanged">
+    <Border Style="{DynamicResource BridgeCardStyle}" Margin="0,14,0,0">
+        <StackPanel>
+            <TextBlock Text="DualShock 3 output pressure" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+            <TextBlock Text="Set how hard a virtual button is pressed. Hold modifiers for a fixed pressure, use a trigger or stick to vary it, or tap a modifier to adjust it until you change profiles."
+                       Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" Margin="0,4,0,12"/>
+            <ListBox x:Name="RuleList" DisplayMemberPath="Description" MaxHeight="192"
+                     SelectionChanged="OnRuleSelected" AutomationProperties.Name="Pressure layers"/>
+            <WrapPanel Margin="0,12,0,0">
+                <StackPanel Margin="0,0,12,8" MinWidth="140">
+                    <Label Content="Output button" Target="{Binding ElementName=TargetBox}" Padding="0,0,0,4"/>
+                    <ComboBox x:Name="TargetBox" DisplayMemberPath="Label" SelectedValuePath="Control" MinHeight="34"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,8" MinWidth="150">
+                    <Label Content="When held" Target="{Binding ElementName=FirstBox}" Padding="0,0,0,4"/>
+                    <ComboBox x:Name="FirstBox" DisplayMemberPath="Label" SelectedValuePath="Control" MinHeight="34"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,8" MinWidth="150">
+                    <Label Content="Also held" Target="{Binding ElementName=SecondBox}" Padding="0,0,0,4"/>
+                    <ComboBox x:Name="SecondBox" DisplayMemberPath="Label" SelectedValuePath="Control" MinHeight="34"/>
+                </StackPanel>
+            </WrapPanel>
+            <WrapPanel>
+                <StackPanel Margin="0,0,12,8" MinWidth="140">
+                    <Label Content="Pressure mode" Target="{Binding ElementName=ModeBox}" Padding="0,0,0,4"/>
+                    <ComboBox x:Name="ModeBox" SelectedIndex="0" SelectionChanged="OnModeChanged" MinHeight="34">
+                        <ComboBoxItem Content="Fixed pressure"/>
+                        <ComboBoxItem Content="Follow an axis"/>
+                        <ComboBoxItem Content="Adjust on press"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel x:Name="AxisPanel" Margin="0,0,12,8" MinWidth="150" Visibility="Collapsed">
+                    <Label Content="Input axis" Target="{Binding ElementName=AxisBox}" Padding="0,0,0,4"/>
+                    <ComboBox x:Name="AxisBox" DisplayMemberPath="Label" SelectedValuePath="Control" MinHeight="34"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,8">
+                    <Label x:Name="PercentLabel" Content="Pressure (%)" Target="{Binding ElementName=PercentBox}" Padding="0,0,0,4"/>
+                    <xctk:IntegerUpDown x:Name="PercentBox" Width="120" MinHeight="34" Minimum="0" Maximum="100" Value="100"/>
+                </StackPanel>
+            </WrapPanel>
+            <WrapPanel Margin="0,6,0,0">
+                <Button Content="Add layer" Click="OnAdd" Padding="12,6" Margin="0,0,8,0"/>
+                <Button x:Name="UpdateButton" Content="Update selected" Click="OnUpdate" Padding="12,6" Margin="0,0,8,0" IsEnabled="False"/>
+                <Button x:Name="RemoveButton" Content="Remove selected" Click="OnRemove" Padding="12,6" IsEnabled="False"/>
+            </WrapPanel>
+            <TextBlock x:Name="Status" Margin="0,8,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+    </Border>
+</UserControl>

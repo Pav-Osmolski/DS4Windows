@@ -377,10 +377,30 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
         {
             lock (publicationGate)
             {
-                return DeviceType == InputDeviceType.Switch2Pro ?
+                return FullControllerModel != Switch2ControllerModel.Unknown ?
                     proMotionProjection.GyroCalibrationElapsedMilliseconds :
                     joyConMotionProjection.
                         GyroCalibrationElapsedMilliseconds;
+            }
+        }
+    }
+
+    internal override (ulong Primary, ulong Secondary) GyroCalibrationRevisions
+    {
+        get
+        {
+            lock (publicationGate)
+            {
+                ulong left = joyConMotionProjection.LeftGyroCalibrationBiasRevision;
+                ulong right = joyConMotionProjection.RightGyroCalibrationBiasRevision;
+                return DeviceType switch
+                {
+                    InputDeviceType.Switch2JoyConJoined => (left, right),
+                    InputDeviceType.Switch2JoyConLeft => (left, left),
+                    InputDeviceType.Switch2JoyConRight => (right, right),
+                    _ => (proMotionProjection.GyroCalibrationBiasRevision,
+                        proMotionProjection.GyroCalibrationBiasRevision),
+                };
             }
         }
     }
@@ -389,7 +409,7 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
     {
         lock (publicationGate)
         {
-            if (DeviceType == InputDeviceType.Switch2Pro)
+            if (FullControllerModel != Switch2ControllerModel.Unknown)
             {
                 proMotionProjection.RestartGyroCalibration();
             }

@@ -1243,6 +1243,10 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                         type = 4;
                         break;
 
+                    case OutContType.ViiperDS3:
+                        type = 8;
+                        break;
+
                     case OutContType.ViiperGameCube:
                         type = 6;
                         break;
@@ -1304,6 +1308,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 5 => OutContType.ViiperXboxOne,
                 6 => OutContType.ViiperGameCube,
                 7 => OutContType.ViiperGenericJoystick,
+                8 => OutContType.ViiperDS3,
                 _ => OutContType.ViiperX360,
             };
         }
@@ -1367,6 +1372,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             GetOutputControllerType(tempControllerIndex);
 
         public bool ShowDualSenseGyroDeadband => TempConType == OutContType.ViiperDualSense;
+
+        internal DualShock3PressureRule[] DualShock3PressureRules
+        {
+            get => Global.store.ds3PressureSettings[device].OutputRules;
+            set => Global.store.ds3PressureSettings[device].OutputRules = value;
+        }
         public event EventHandler ShowDualSenseGyroDeadbandChanged;
 
         public int DualSenseGyroDeadband
@@ -4527,10 +4538,10 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
             /*ImageSourceConverter sourceConverter = new ImageSourceConverter();
             ImageSource temp = sourceConverter.
-                ConvertFromString($"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/rainbowCCrop.png") as ImageSource;
+                ConvertFromString($"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Editors/Color/HueWheelCropped.png") as ImageSource;
             lightbarImgBrush.ImageSource = temp.Clone();
             */
-            Uri tempResourceUri = new Uri($"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/rainbowCCrop.png");
+            Uri tempResourceUri = new Uri($"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Editors/Color/HueWheelCropped.png");
             BitmapImage tempBitmap = new BitmapImage();
             tempBitmap.BeginInit();
             // Needed for some systems not using the System default color profile

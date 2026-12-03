@@ -36,6 +36,7 @@ namespace DS4Windows
         public byte[] swipedirs = new byte[(int)LAST_DS4_ACTION + 1];
         public bool[] swipedirbools = new bool[(int)LAST_DS4_ACTION + 1];
         private DS3ButtonPressure ds3Pressure;
+        internal DS3ButtonPressure MappedDS3Pressure;
         public bool touchButton = false;
         public bool outputTouchButton = false;
 

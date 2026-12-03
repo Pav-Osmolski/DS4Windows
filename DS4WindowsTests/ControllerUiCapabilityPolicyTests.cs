@@ -63,7 +63,7 @@ namespace DS4WindowsTests
             ControllerUiCapabilities capabilities =
                 ControllerUiCapabilities.For(InputDeviceType.DS4);
 
-            Assert.AreEqual("DualShock 4 Controller.png",
+            Assert.AreEqual("Controllers/DualShock4/Front.png",
                 capabilities.ImageResourceName);
             Assert.AreEqual("Rumble strength", capabilities.FeedbackLabel);
             Assert.AreEqual("DualShock 4 audio", capabilities.AudioHeader);
@@ -81,7 +81,7 @@ namespace DS4WindowsTests
             ControllerUiCapabilities capabilities =
                 ControllerUiCapabilities.For(InputDeviceType.DualSense);
 
-            Assert.AreEqual("DualSense Controller.png",
+            Assert.AreEqual("Controllers/DualSense/Front.png",
                 capabilities.ImageResourceName);
             Assert.AreEqual("Haptic feedback strength",
                 capabilities.FeedbackLabel);

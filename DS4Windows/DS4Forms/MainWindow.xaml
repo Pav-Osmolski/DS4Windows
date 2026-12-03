@@ -23,6 +23,7 @@
         <local:ImageLocationPaths x:Key="ImgLocPaths" />
         <localConverters:TrayIconConverter x:Key="TrayIconConverter" />
     </Window.Resources>
+    <Grid>
     <DockPanel>
         <tb:TaskbarIcon x:Name="notifyIcon" Icon="{Binding IconSource,Mode=OneWay,Converter={StaticResource TrayIconConverter}}" ToolTipText="{Binding TooltipText,Mode=OneWay}" MenuActivation="RightClick" TrayRightMouseUp="NotifyIcon_TrayRightMouseUp" TrayMiddleMouseDown="NotifyIcon_TrayMiddleMouseDown" TrayMouseDoubleClick="NotifyIcon_TrayMouseDoubleClick">
             <!--<tb:TaskbarIcon.ContextMenu>
@@ -52,6 +53,7 @@
                                                  DeviceOptionsRequested="ControllerOverview_DeviceOptionsRequested"
                                                  ControlPanelRequested="ControllerOverview_ControlPanelRequested"
                                                  LightbarRequested="ControllerOverview_LightbarRequested"
+                                                 GyroCalibrationRequested="ControllerOverview_GyroCalibrationRequested"
                                                  DisconnectRequested="ControllerOverview_DisconnectRequested" />
                 </DockPanel>
             </TabItem>
@@ -813,7 +815,7 @@
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Default}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/DS4W.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Default}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -821,7 +823,7 @@
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Colored}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/DS4W.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Colored}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -829,7 +831,7 @@
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc White}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/DS4W - White.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppWhite.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc White}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -837,7 +839,7 @@
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Black}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/DS4W - Black.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppBlack.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Black}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -845,7 +847,7 @@
                                                 <ComboBoxItem ToolTip="{lex:Loc Strings:UI_64784793D71951A9}" TextSearch.Text="{lex:Loc Battery}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/100.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/Battery/Level100.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Battery}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -1459,4 +1461,8 @@
 
         </TabControl>
     </DockPanel>
+        <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Panel.ZIndex="10"
+                                        HorizontalAlignment="Center" VerticalAlignment="Top"
+                                        Margin="24,16,24,0" MaxWidth="560"/>
+    </Grid>
 </Window>

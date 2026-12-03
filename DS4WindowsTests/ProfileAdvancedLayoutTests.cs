@@ -115,7 +115,10 @@ public sealed class ProfileAdvancedLayoutTests
         markup.SetAttributeValue("TextElement.Foreground", "{DynamicResource ForegroundColor}");
         markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
         markup.SetAttributeValue(XNamespace.Xmlns + "xctk", "http://schemas.xceed.com/wpf/xaml/toolkit");
-        markup.SetAttributeValue(XNamespace.Xmlns + "local", "clr-namespace:DS4WinWPF.DS4Forms;assembly=DS4Windows");
+        XNamespace controls = "clr-namespace:DS4WinWPF.DS4Forms;assembly=DS4Windows";
+        markup.SetAttributeValue(XNamespace.Xmlns + "local", controls.NamespaceName);
+        foreach (XElement editor in markup.Descendants().Where(e => e.Name.LocalName == "DualShock3PressureEditor"))
+            editor.Name = controls + editor.Name.LocalName;
         var strings = LocalizedSource.Load(Path.Combine(Path.GetDirectoryName(SourcePath())!, "..", "Translations", "Strings.resx"))
             .Descendants("data").ToDictionary(e => (string)e.Attribute("name"), e => e.Element("value")?.Value ?? "");
         foreach (XElement element in markup.DescendantsAndSelf())

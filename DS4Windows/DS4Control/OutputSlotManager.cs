@@ -167,6 +167,9 @@ namespace DS4Windows
                     outputDevice = new ViiperOutDevice(contType,
                         ViiperVirtualDeviceType.XboxOne);
                     break;
+                case OutContType.ViiperDS3:
+                    outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.DualShock3);
+                    break;
                 case OutContType.ViiperGameCube:
                     outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.GameCube);
                     break;

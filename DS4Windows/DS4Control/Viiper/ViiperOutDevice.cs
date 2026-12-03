@@ -145,6 +145,7 @@ namespace DS4Windows
         XboxOne,
         GenericJoystick,
         GameCube,
+        DualShock3,
     }
 
     public sealed partial class ViiperOutDevice : OutputDevice
@@ -2799,6 +2800,8 @@ namespace DS4Windows
             microphoneInterfaceStateSignal.Set();
         }
 
+        private readonly DualShock3PressureEvaluator dualShock3Pressure = new();
+
         public override void ConvertandSendReport(DS4State state, int device)
         {
             bool usesXbox360EgressScheduler = UsesXbox360EgressScheduler();
@@ -2896,8 +2899,9 @@ namespace DS4Windows
                 }
                 else
                 {
-                    QueueStatePacket(ViiperStatePacketBuilder.Build(viiperType,
-                        state, device));
+                    QueueStatePacket(viiperType == ViiperVirtualDeviceType.DualShock3
+                        ? DualShock3OutputReport.Build(state, device, dualShock3Pressure)
+                        : ViiperStatePacketBuilder.Build(viiperType, state, device));
                 }
             }
             catch (IOException ex)
@@ -3024,7 +3028,8 @@ namespace DS4Windows
                 type == OutContType.ViiperDualSenseEdge ||
                 type == OutContType.ViiperSwitch2Pro ||
                 type == OutContType.ViiperGenericJoystick ||
-                type == OutContType.ViiperGameCube;
+                type == OutContType.ViiperGameCube ||
+                type == OutContType.ViiperDS3;
         }
 
         public static bool SupportsVirtualMicrophone(OutContType type)
@@ -7010,6 +7015,14 @@ namespace DS4Windows
                             lightFast, deviceIndex);
                         ApplyGameRumbleTriggerVibration(device, deviceIndex,
                             lightFast, heavySlow);
+                    }
+                    break;
+
+                case ViiperVirtualDeviceType.DualShock3:
+                    if (feedbackLength == 2)
+                    {
+                        Program.rootHub.SetDevRumble(device, feedback[1], feedback[0], deviceIndex);
+                        ApplyGameRumbleTriggerVibration(device, deviceIndex, feedback[1], feedback[0]);
                     }
                     break;
 
@@ -13432,6 +13445,7 @@ namespace DS4Windows
                     "dualsenseedgecombinedaudioduplexv5",
                 ViiperVirtualDeviceType.Switch2Pro => "ns2pro",
                 ViiperVirtualDeviceType.GameCube => "ns2gamecube",
+                ViiperVirtualDeviceType.DualShock3 => "dualshock3",
                 _ => throw new ArgumentOutOfRangeException(nameof(type)),
             };
         }
@@ -13440,7 +13454,7 @@ namespace DS4Windows
         {
             return type switch
             {
-                ViiperVirtualDeviceType.Xbox360 => 2,
+                ViiperVirtualDeviceType.Xbox360 or ViiperVirtualDeviceType.DualShock3 => 2,
                 ViiperVirtualDeviceType.GenericJoystick => 0,
                 ViiperVirtualDeviceType.XboxOne =>
                     ControllerFeedbackFrame.SerializedLength,
@@ -13464,6 +13478,7 @@ namespace DS4Windows
                 ViiperVirtualDeviceType.DualSenseEdge => DualSensePacketSize,
                 ViiperVirtualDeviceType.Switch2Pro => Switch2EgressState.WireSize,
                 ViiperVirtualDeviceType.GameCube => Switch2EgressState.GameCubeWireSize,
+                ViiperVirtualDeviceType.DualShock3 => DualShock3OutputReport.Size,
                 _ => throw new ArgumentOutOfRangeException(nameof(type)),
             };
         }
@@ -13479,6 +13494,7 @@ namespace DS4Windows
                 ViiperVirtualDeviceType.Xbox360 => BuildXbox360(state, device),
                 ViiperVirtualDeviceType.XboxOne => BuildXboxOne(state, device),
                 ViiperVirtualDeviceType.DualShock4 => BuildDualShock4(state, device),
+                ViiperVirtualDeviceType.DualShock3 => DualShock3OutputReport.Build(state, device),
                 ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge => BuildDualSense(state, device, type),
                 ViiperVirtualDeviceType.Switch2Pro or ViiperVirtualDeviceType.GameCube =>
                     BuildSwitch2Packet(state, device, type == ViiperVirtualDeviceType.GameCube),

@@ -375,7 +375,7 @@ public sealed class ControllerOverviewAudioTests
             Assert.IsNull(actions.Background);
             Assert.IsGreaterThan(0d, scroll.ScrollableHeight);
             var initialPosition = actions.TranslatePoint(new Point(), themedOverview);
-            foreach (Button button in actions.Children)
+            foreach (Button button in actions.Children.OfType<Button>().Where(button => button.Visibility == Visibility.Visible))
             {
                 double top = button.TranslatePoint(new Point(), themedOverview).Y;
                 Assert.AreEqual(16d, top - scroll.ActualHeight, 0.1);
@@ -652,6 +652,16 @@ public sealed class ControllerOverviewAudioTests
         var actions = (Panel)overview.FindName("overviewQuickActions");
         var customize = (System.Windows.Controls.Primitives.ToggleButton)overview.FindName("emptyOverviewCustomizeButton");
         var footerVisibility = (CheckBox)overview.FindName("showQuickActions");
+        var gyroOption = (CheckBox)overview.FindName("showGyroCalibrationAction");
+        var gyroButton = (Button)overview.FindName("overviewGyroCalibrationButton");
+        var disconnectButton = (Button)overview.FindName("overviewDisconnectButton");
+        Assert.AreEqual(false, gyroOption.IsChecked);
+        Assert.AreEqual(Visibility.Collapsed, gyroButton.Visibility);
+        Assert.AreEqual(actions.Children.IndexOf(disconnectButton) - 1, actions.Children.IndexOf(gyroButton));
+        var footerOptions = (Panel)gyroOption.Parent;
+        Assert.AreSame(overview.FindName("showDisconnectAction"),
+            footerOptions.Children[footerOptions.Children.IndexOf(gyroOption) + 1]);
+        gyroOption.IsChecked = true;
 
         foreach (ControllerDiscoveryPhase? phase in new ControllerDiscoveryPhase?[]
                  { ControllerDiscoveryPhase.CheckingComponents, ControllerDiscoveryPhase.Starting,
@@ -665,7 +675,8 @@ public sealed class ControllerOverviewAudioTests
             Assert.AreEqual(Visibility.Visible, actions.Visibility);
             Assert.IsTrue(((Button)overview.FindName("overviewDeviceOptionsButton")).IsEnabled);
             Assert.IsTrue(((Button)overview.FindName("overviewControlPanelButton")).IsEnabled);
-            foreach (string action in new[] { "overviewEditProfileButton", "overviewLightbarButton", "overviewDisconnectButton" })
+            Assert.AreEqual(Visibility.Visible, gyroButton.Visibility);
+            foreach (string action in new[] { "overviewEditProfileButton", "overviewLightbarButton", "overviewGyroCalibrationButton", "overviewDisconnectButton" })
                 Assert.IsFalse(((Button)overview.FindName(action)).IsEnabled, action);
             Point anchor = customize.TranslatePoint(new Point(), overview);
             DpiScale dpi = VisualTreeHelper.GetDpi(overview);
@@ -697,6 +708,19 @@ public sealed class ControllerOverviewAudioTests
                 "Toggling the sticky footer must not move the status card.");
             footerVisibility.IsChecked = true;
         }
+        // Calibration belongs to the physical device even without an active profile.
+        overview.DataContext = Model(new PhysicalDevice(InputDeviceType.DS4, ConnectionType.USB, sony: true),
+            profileName: "");
+        ThemeConsistencyValidation.Layout(overview, 1100, 650);
+        Assert.IsTrue(gyroButton.IsEnabled);
+        int requested = 0;
+        void CountGyroRequest(object sender, EventArgs args) => requested++;
+        overview.GyroCalibrationRequested += CountGyroRequest;
+        gyroButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        overview.GyroCalibrationRequested -= CountGyroRequest;
+        Assert.AreEqual(1, requested);
+        gyroOption.IsChecked = false;
+        Assert.AreEqual(Visibility.Collapsed, gyroButton.Visibility);
         overview.DataContext = null;
     }
 

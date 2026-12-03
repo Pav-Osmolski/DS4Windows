@@ -122,6 +122,9 @@ namespace DS4WinWPF.DS4Control.DTOXml
                 case "Switch2Pro":
                 case "ViiperSwitch2Pro":
                     return OutContType.ViiperSwitch2Pro;
+                case "DualShock 3":
+                case "ViiperDS3":
+                    return OutContType.ViiperDS3;
                 case "GameCube Controller":
                 case "ViiperGameCube":
                     return OutContType.ViiperGameCube;
@@ -156,6 +159,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
                 OutContType.ViiperXboxOne => "ViiperXboxOne",
                 OutContType.ViiperGenericJoystick => "ViiperGenericJoystick",
                 OutContType.ViiperGameCube => "ViiperGameCube",
+                OutContType.ViiperDS3 => "ViiperDS3",
                 _ => "ViiperX360",
             };
         }

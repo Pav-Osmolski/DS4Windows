@@ -55,7 +55,7 @@ Packaged notices: ThirdParty/SbcSharp/NOTICE.md and LICENSE.txt in that folder.
 
 DualSense adaptive-trigger effect packing by John "Nielk1" Klein (MIT):
 https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db
-Source notice: DS4Windows/Resources/DsxTriggerEffects.NOTICE.txt.
+Source notice: DS4Windows/Resources/Notices/DsxTriggerEffects.NOTICE.txt.
 Packaged notice: Resources/DsxTriggerEffects.NOTICE.txt.
 
 Transport research and interface references
@@ -94,7 +94,7 @@ DS4Windows/DS4WinWPF.csproj and packages.lock.json in that directory.
 BouncyCastle.Cryptography - The Legion of the Bouncy Castle Inc. (MIT):
 https://www.bouncycastle.org/
 https://github.com/bcgit/bc-csharp
-Source notice: DS4Windows/Resources/BouncyCastle.NOTICE.txt.
+Source notice: DS4Windows/Resources/Notices/BouncyCastle.NOTICE.txt.
 Packaged notice: Resources/BouncyCastle.NOTICE.txt.
 
 Other managed dependencies, including Concentus, NAudio, NLog and the WPF
@@ -110,7 +110,7 @@ https://fontawesome.com/license
 Gamepad Asset Pack - AL2009man / Al. Lopez (MIT):
 https://github.com/AL2009man/Gamepad-Asset-Pack
 Controller thumbnails and DualSense remapping artwork are adapted from this
-project. Source notice: DS4Windows/Resources/ControllerArtwork.NOTICE.txt.
+project. Source notice: DS4Windows/Resources/Notices/ControllerArtwork.NOTICE.txt.
 Packaged notice: Resources/ControllerArtwork.NOTICE.txt.
 
 Switch 2 Pro Controller remapping artwork is an adapted project asset based on

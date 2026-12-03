@@ -10,10 +10,10 @@ namespace DS4WindowsTests
     {
         private static readonly string[] StickAtlases =
         {
-            "DualSense-Stick_Highlights.png",
-            "DualShock4-Stick_Highlights.png",
-            "DualSenseEdge-Stick_Highlights.png",
-            "Switch2Pro-Stick_Highlights.png",
+            "Controllers/DualSense/ProfileSticksAtlas.png",
+            "Controllers/DualShock4/ProfileSticksAtlas.png",
+            "Controllers/DualSenseEdge/ProfileSticksAtlas.png",
+            "Controllers/Switch2Pro/ProfileSticksAtlas.png",
         };
 
         [TestMethod]
@@ -116,7 +116,7 @@ namespace DS4WindowsTests
         [TestMethod]
         public void XboxActionAtlasCoversEverySelectableControl()
         {
-            const string atlas = "Xbox360-Action_Highlights.png";
+            const string atlas = "Controllers/Xbox360/BindingControlsAtlas.png";
             for (int frame = 0; frame < 25; frame++)
             {
                 BitmapSource image = RasterHighlightAtlas.Frame(atlas, frame,
@@ -136,16 +136,16 @@ namespace DS4WindowsTests
         {
             var usedFrames = new Dictionary<string, int[]>
             {
-                ["DualSense-Config_Highlights.png"] =
+                ["Controllers/DualSense/ProfileControlsAtlas.png"] =
                     Enumerable.Range(0, 12).Concat(Enumerable.Range(14, 4))
                         .ToArray(),
-                ["DualShock4-Config_Highlights.png"] =
+                ["Controllers/DualShock4/ProfileControlsAtlas.png"] =
                     Enumerable.Range(0, 11).Concat(Enumerable.Range(14, 8))
                         .ToArray(),
-                ["DualSenseEdge-Config_Highlights.png"] =
+                ["Controllers/DualSenseEdge/ProfileControlsAtlas.png"] =
                     Enumerable.Range(0, 12).Concat(Enumerable.Range(14, 10))
                         .ToArray(),
-                ["Switch2Pro-Config_Highlights.png"] =
+                ["Controllers/Switch2Pro/ProfileControlsAtlas.png"] =
                     Enumerable.Range(0, 11).Concat(Enumerable.Range(14, 4))
                         .Concat(new[] { 24, 25, 26 }).ToArray(),
             };
@@ -168,9 +168,9 @@ namespace DS4WindowsTests
         {
             foreach (string atlas in new[]
             {
-                "DualShock4-Mapping_Highlights.png",
-                "DualSenseEdge-Mapping_Highlights.png",
-                "Switch2Pro-Mapping_Highlights.png",
+                "Controllers/DualShock4/BindingControlsAtlas.png",
+                "Controllers/DualSenseEdge/BindingControlsAtlas.png",
+                "Controllers/Switch2Pro/BindingControlsAtlas.png",
             })
             {
                 byte[] alpha = AlphaPixels(
@@ -187,10 +187,10 @@ namespace DS4WindowsTests
         {
             foreach ((string atlas, int width, int height) in new[]
             {
-                ("DualShock4-Config_Highlights.png", 440, 220),
-                ("DualSenseEdge-Config_Highlights.png", 440, 220),
-                ("Switch2Pro-Config_Highlights.png", 440, 220),
-                ("Xbox360-Action_Highlights.png", 630, 247),
+                ("Controllers/DualShock4/ProfileControlsAtlas.png", 440, 220),
+                ("Controllers/DualSenseEdge/ProfileControlsAtlas.png", 440, 220),
+                ("Controllers/Switch2Pro/ProfileControlsAtlas.png", 440, 220),
+                ("Controllers/Xbox360/BindingControlsAtlas.png", 630, 247),
             })
             {
                 foreach ((int shoulder, int trigger) in new[]
@@ -220,29 +220,29 @@ namespace DS4WindowsTests
         [TestMethod]
         public void SwitchAndXboxShouldersStayBoundedToTheirPaintedCaps()
         {
-            AssertPairedControlBounds("Switch2Pro-Config_Highlights.png",
+            AssertPairedControlBounds("Controllers/Switch2Pro/ProfileControlsAtlas.png",
                 440, 220, 4, 5, 40, 52, 18, 28);
-            AssertPairedControlBounds("Switch2Pro-Config_Highlights.png",
+            AssertPairedControlBounds("Controllers/Switch2Pro/ProfileControlsAtlas.png",
                 440, 220, 6, 7, 33, 45, 12, 22);
-            AssertPairedControlBounds("Xbox360-Action_Highlights.png",
+            AssertPairedControlBounds("Controllers/Xbox360/BindingControlsAtlas.png",
                 630, 247, 4, 5, 78, 84, 30, 38);
-            AssertPairedControlBounds("Xbox360-Action_Highlights.png",
+            AssertPairedControlBounds("Controllers/Xbox360/BindingControlsAtlas.png",
                 630, 247, 6, 7, 26, 38, 32, 44);
         }
 
         [TestMethod]
         public void ConfigHighlightsStayOnControllerArtwork()
         {
-            AssertAtlasStaysOnArtwork("DualSense Config.png", 880, 440,
-                "DualSense-Config_Highlights.png", 440, 220);
-            AssertAtlasStaysOnArtwork("DualShock 4 Controller.png", 384, 247,
-                "DualShock4-Config_Highlights.png", 440, 220);
-            AssertAtlasStaysOnArtwork("DualSense Edge Controller.png", 1558,
-                1009, "DualSenseEdge-Config_Highlights.png", 440, 220);
-            AssertAtlasStaysOnArtwork("Switch 2 Pro Controller.png", 1536,
-                1024, "Switch2Pro-Config_Highlights.png", 440, 220);
-            AssertAtlasStaysOnArtwork("360 map.png", 1323, 439,
-                "Xbox360-Action_Highlights.png", 630, 247);
+            AssertAtlasStaysOnArtwork("Controllers/DualSense/ProfileMap.png", 880, 440,
+                "Controllers/DualSense/ProfileControlsAtlas.png", 440, 220);
+            AssertAtlasStaysOnArtwork("Controllers/DualShock4/Front.png", 384, 247,
+                "Controllers/DualShock4/ProfileControlsAtlas.png", 440, 220);
+            AssertAtlasStaysOnArtwork("Controllers/DualSenseEdge/Front.png", 1558,
+                1009, "Controllers/DualSenseEdge/ProfileControlsAtlas.png", 440, 220);
+            AssertAtlasStaysOnArtwork("Controllers/Switch2Pro/Front.png", 1536,
+                1024, "Controllers/Switch2Pro/ProfileControlsAtlas.png", 440, 220);
+            AssertAtlasStaysOnArtwork("Controllers/Xbox360/ProfileMap.png", 1323, 439,
+                "Controllers/Xbox360/BindingControlsAtlas.png", 630, 247);
         }
 
         private static void AssertPairedControlBounds(string atlas, int width,
@@ -278,7 +278,7 @@ namespace DS4WindowsTests
         [TestMethod]
         public void DualSenseEdgeFaceHighlightsCoverButtonsNotTheirGlyphs()
         {
-            const string atlas = "DualSenseEdge-Config_Highlights.png";
+            const string atlas = "Controllers/DualSenseEdge/ProfileControlsAtlas.png";
             for (int frame = 0; frame < 4; frame++)
             {
                 BitmapSource highlight = RasterHighlightAtlas.Frame(atlas,
@@ -299,7 +299,7 @@ namespace DS4WindowsTests
         public void DualSenseEdgeLightbarWrapsAroundTheTouchpad()
         {
             Geometry lightbar = RasterHighlightAtlas.Mask(
-                "DualSenseEdge-Mapping-Lightbar.png", 0);
+                "Controllers/DualSenseEdge/BindingLightbarMask.png", 0);
             Assert.IsTrue(lightbar.Bounds.Width >= 130,
                 $"Edge lightbar width is only {lightbar.Bounds.Width}.");
             Assert.IsTrue(lightbar.Bounds.Height >= 50,
@@ -318,8 +318,8 @@ namespace DS4WindowsTests
             bool stick, int frame, int outsideX, int outsideY, int capX, int capY)
         {
             string[] atlases = stick
-                ? ["DualShock4-Stick_Highlights.png", "DualShock4-Mapping-Stick_Highlights.png"]
-                : ["DualShock4-Config_Highlights.png", "DualShock4-Mapping_Highlights.png"];
+                ? ["Controllers/DualShock4/ProfileSticksAtlas.png", "Controllers/DualShock4/BindingSticksAtlas.png"]
+                : ["Controllers/DualShock4/ProfileControlsAtlas.png", "Controllers/DualShock4/BindingControlsAtlas.png"];
             foreach (string atlas in atlases)
             {
                 BitmapSource overlay = RasterHighlightAtlas.Frame(atlas, frame);
@@ -336,7 +336,7 @@ namespace DS4WindowsTests
         public void DualShock4UpperTouchIsInsideTheTouchpadNotTheLightbar()
         {
             Rect upperTouch = RasterHighlightAtlas.Mask(
-                "DualShock4-Config_Highlights.png", 21).Bounds;
+                "Controllers/DualShock4/ProfileControlsAtlas.png", 21).Bounds;
             Assert.IsTrue(upperTouch.Top >= 67,
                 $"Upper touch starts above the touchpad at {upperTouch.Top}.");
             Assert.IsTrue(upperTouch.Bottom <= 87,
@@ -346,7 +346,7 @@ namespace DS4WindowsTests
         [TestMethod]
         public void ConcurrentHoverReadsReuseFrozenImmutableFrames()
         {
-            const string atlas = "DualSense-Stick_Highlights.png";
+            const string atlas = "Controllers/DualSense/ProfileSticksAtlas.png";
             BitmapSource expectedFrame = RasterHighlightAtlas.Frame(atlas, 0);
             Geometry expectedMask = RasterHighlightAtlas.Mask(atlas, 0);
             var failures = new System.Collections.Concurrent.ConcurrentQueue<string>();

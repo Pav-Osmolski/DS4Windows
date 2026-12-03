@@ -22,10 +22,10 @@
 		     a SustainedLowLatency lease in the process. -->
 		<ServerGarbageCollection>false</ServerGarbageCollection>
 		<ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
-		<AssemblyVersion>5.0.88.0</AssemblyVersion>
-		<FileVersion>5.0.88.0</FileVersion>
-		<Version>5.0.88</Version>
-		<InformationalVersion>5.0.88</InformationalVersion>
+		<AssemblyVersion>5.0.89.0</AssemblyVersion>
+		<FileVersion>5.0.89.0</FileVersion>
+		<Version>5.0.89</Version>
+		<InformationalVersion>5.0.89</InformationalVersion>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
 		<Platform Condition=" '$(Platform)' == '' ">x64</Platform>
@@ -297,15 +297,18 @@
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Content>
 		<Resource Include="Resources\Components\*.png" />
-		<Content Include="Resources\ControllerArtwork.NOTICE.txt">
+		<Content Include="Resources\Notices\ControllerArtwork.NOTICE.txt">
+			<Link>Resources\ControllerArtwork.NOTICE.txt</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Content>
-		<Content Include="Resources\BouncyCastle.NOTICE.txt">
+		<Content Include="Resources\Notices\BouncyCastle.NOTICE.txt">
+			<Link>Resources\BouncyCastle.NOTICE.txt</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Content>
-		<Content Include="Resources\DsxTriggerEffects.NOTICE.txt">
+		<Content Include="Resources\Notices\DsxTriggerEffects.NOTICE.txt">
+			<Link>Resources\DsxTriggerEffects.NOTICE.txt</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Content>
@@ -350,112 +353,112 @@
        Without the None, app slowdown occurs for me. Why?!!! -->
 	<ItemGroup>
 
-		<None Include="Resources\DS4 Config_white.png" />
-		<None Include="Resources\newprofile_white.png" />
-		<None Include="Resources\copy_white.png" />
-		<None Include="Resources\delete_white.png" />
-		<None Include="Resources\edit_white.png" />
-		<None Include="Resources\export_white.png" />
-		<None Include="Resources\import_white.png" />
-		<None Include="Resources\clock_white.png" />
-		<None Include="Resources\BT_white.png" />
-		<None Include="Resources\cancel_white.png" />
-		<None Include="Resources\checked_white.png" />
-		<None Include="Resources\key-solid_white.png" />
-		<None Include="Resources\keydown_white.png" />
-		<None Include="Resources\keyup_white.png" />
-		<None Include="Resources\USB_white.png" />
-		<None Include="Resources\DS4W - Black.ico" />
-		<None Include="Resources\key-solid.png" />
-		<None Include="Resources\rainbowCCrop.png" />
-		<None Include="Resources\rainbowC.png" />
-		<None Include="Resources\DS4 lightbar.png" />
-		<None Include="Resources\keydown.png" />
-		<None Include="Resources\keyup.png" />
-		<None Include="Resources\clock.png" />
-		<None Include="Resources\right touch.png" />
-		<None Include="Resources\left touch.png" />
-		<None Include="Resources\mouse.png" />
-		<None Include="Resources\360 highlight.png" />
-		<None Include="Resources\360 map.png" />
-		<None Include="Resources\size.png" />
-		<None Include="Resources\DS4-Config_PS.png" />
-		<None Include="Resources\DS4-Config_Right.png" />
-		<None Include="Resources\DS4-Config_Left.png" />
-		<None Include="Resources\DS4-Config_Down.png" />
-		<None Include="Resources\DS4-Config_Up.png" />
-		<None Include="Resources\DS4-Config_LS.png" />
-		<None Include="Resources\DS4-Config_TouchUpper.png" />
-		<None Include="Resources\DS4-Config_TouchMulti.png" />
-		<None Include="Resources\DS4-Config_TouchRight.png" />
-		<None Include="Resources\DS4-Config_TouchLeft.png" />
-		<None Include="Resources\DS4-Config_options.png" />
-		<None Include="Resources\DS4-Config_Share.png" />
-		<None Include="Resources\DS4-Config_R2.png" />
-		<None Include="Resources\DS4-Config_L2.png" />
-		<None Include="Resources\DS4-Config_R1.png" />
-		<None Include="Resources\DS4-Config_L1.png" />
-		<None Include="Resources\DS4-Config_Triangle.png" />
-		<None Include="Resources\DS4-Config_Square.png" />
-		<None Include="Resources\DS4-Config_Circle.png" />
-		<None Include="Resources\DS4-Config_Cross.png" />
-		<None Include="Resources\rainbow.png" />
-		<None Include="Resources\DS4-Config_RS.png" />
-		<None Include="Resources\DS4 Config.png" />
-		<None Include="Resources\Pairmode.png" />
-		<None Include="Resources\USB.png" />
-		<None Include="Resources\DualSense Controller.png" />
-		<None Include="Resources\DualSense Edge Controller.png" />
-		<None Include="Resources\Switch 2 Pro Controller.png" />
-		<None Include="Resources\DualShock 4 Controller.png" />
-		<None Include="Resources\DualSense Config.png" />
-		<None Include="Resources\DualSense lightbar.png" />
-		<None Include="Resources\DualSense-Config_Mute.png" />
-		<None Include="Resources\DualSense-Config_Highlights.png" />
-		<None Include="Resources\DualSense-Config_TouchLeft.png" />
-		<None Include="Resources\DualSense-Config_TouchMulti.png" />
-		<None Include="Resources\DualSense-Config_TouchRight.png" />
-		<None Include="Resources\DualSense-Config_TouchUpper.png" />
-		<None Include="Resources\DualShock4-Config_Highlights.png" />
-		<None Include="Resources\DualSenseEdge-Config_Highlights.png" />
-		<None Include="Resources\Switch2Pro-Config_Highlights.png" />
-		<None Include="Resources\DualSense-Stick_Highlights.png" />
-		<None Include="Resources\DualShock4-Stick_Highlights.png" />
-		<None Include="Resources\DualSenseEdge-Stick_Highlights.png" />
-		<None Include="Resources\Switch2Pro-Stick_Highlights.png" />
-		<None Include="Resources\DualShock4-Mapping_Highlights.png" />
-		<None Include="Resources\DualShock4-Mapping-Stick_Highlights.png" />
-		<None Include="Resources\DualShock4-Mapping-Lightbar.png" />
-		<None Include="Resources\DualSenseEdge-Mapping_Highlights.png" />
-		<None Include="Resources\DualSenseEdge-Mapping-Stick_Highlights.png" />
-		<None Include="Resources\DualSenseEdge-Mapping-Lightbar.png" />
-		<None Include="Resources\Switch2Pro-Mapping_Highlights.png" />
-		<None Include="Resources\Switch2Pro-Mapping-Stick_Highlights.png" />
-		<None Include="Resources\Xbox360-Action_Highlights.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileMapDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\NewProfileDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\DuplicateDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\DeleteDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\EditDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\ExportDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\ImportDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\DelayDarkTheme.png" />
+		<None Include="Resources\Icons\Connection\BluetoothDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\CancelDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\CheckedDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\KeyDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\KeyDownDarkTheme.png" />
+		<None Include="Resources\Icons\Actions\KeyUpDarkTheme.png" />
+		<None Include="Resources\Icons\Connection\UsbDarkTheme.png" />
+		<None Include="Resources\Icons\Tray\AppBlack.ico" />
+		<None Include="Resources\Icons\Actions\Key.png" />
+		<None Include="Resources\Editors\Color\HueWheelCropped.png" />
+		<None Include="Resources\Editors\Color\HueWheel.png" />
+		<None Include="Resources\Controllers\DualShock4\LightbarMask.png" />
+		<None Include="Resources\Icons\Actions\KeyDown.png" />
+		<None Include="Resources\Icons\Actions\KeyUp.png" />
+		<None Include="Resources\Icons\Actions\Delay.png" />
+		<None Include="Resources\Controllers\Touchpad\RightRegion.png" />
+		<None Include="Resources\Controllers\Touchpad\LeftRegion.png" />
+		<None Include="Resources\Editors\Bindings\Mouse.png" />
+		<None Include="Resources\Controllers\Xbox360\HighlightMap.png" />
+		<None Include="Resources\Controllers\Xbox360\ProfileMap.png" />
+		<None Include="Resources\Icons\Actions\Resize.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\PS.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Right.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Left.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Down.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Up.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\LeftStick.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchUpper.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchMulti.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchRight.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchLeft.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Options.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Share.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\R2.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\L2.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\R1.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\L1.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Triangle.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Square.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Circle.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\Cross.png" />
+		<None Include="Resources\Editors\Color\ColorSpectrum.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileHighlights\RightStick.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileMap.png" />
+		<None Include="Resources\Icons\Connection\PairingMode.png" />
+		<None Include="Resources\Icons\Connection\Usb.png" />
+		<None Include="Resources\Controllers\DualSense\Front.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\Front.png" />
+		<None Include="Resources\Controllers\Switch2Pro\Front.png" />
+		<None Include="Resources\Controllers\DualShock4\Front.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileMap.png" />
+		<None Include="Resources\Controllers\DualSense\LightbarMask.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileHighlights\Mute.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileControlsAtlas.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileHighlights\TouchLeft.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileHighlights\TouchMulti.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileHighlights\TouchRight.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileHighlights\TouchUpper.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileControlsAtlas.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\ProfileControlsAtlas.png" />
+		<None Include="Resources\Controllers\Switch2Pro\ProfileControlsAtlas.png" />
+		<None Include="Resources\Controllers\DualSense\ProfileSticksAtlas.png" />
+		<None Include="Resources\Controllers\DualShock4\ProfileSticksAtlas.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\ProfileSticksAtlas.png" />
+		<None Include="Resources\Controllers\Switch2Pro\ProfileSticksAtlas.png" />
+		<None Include="Resources\Controllers\DualShock4\BindingControlsAtlas.png" />
+		<None Include="Resources\Controllers\DualShock4\BindingSticksAtlas.png" />
+		<None Include="Resources\Controllers\DualShock4\BindingLightbarMask.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\BindingControlsAtlas.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\BindingSticksAtlas.png" />
+		<None Include="Resources\Controllers\DualSenseEdge\BindingLightbarMask.png" />
+		<None Include="Resources\Controllers\Switch2Pro\BindingControlsAtlas.png" />
+		<None Include="Resources\Controllers\Switch2Pro\BindingSticksAtlas.png" />
+		<None Include="Resources\Controllers\Xbox360\BindingControlsAtlas.png" />
 
-		<None Include="Resources\0.ico" />
-		<None Include="Resources\10.ico" />
-		<None Include="Resources\20.ico" />
-		<None Include="Resources\30.ico" />
-		<None Include="Resources\40.ico" />
-		<None Include="Resources\50.ico" />
-		<None Include="Resources\60.ico" />
-		<None Include="Resources\70.ico" />
-		<None Include="Resources\80.ico" />
-		<None Include="Resources\90.ico" />
-		<None Include="Resources\100.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level0.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level10.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level20.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level30.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level40.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level50.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level60.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level70.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level80.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level90.ico" />
+		<None Include="Resources\Icons\Tray\Battery\Level100.ico" />
 
-		<None Include="Resources\newprofile.png" />
-		<None Include="Resources\BT.png" />
-		<None Include="Resources\cancel.png" />
-		<None Include="Resources\checked.png" />
-		<None Include="Resources\copy.png" />
-		<None Include="Resources\DS4W - White.ico" />
-		<None Include="Resources\DS4W.ico" />
-		<None Include="Resources\edit.png" />
-		<None Include="Resources\delete.png" />
-		<None Include="Resources\export.png" />
-		<None Include="Resources\import.png" />
+		<None Include="Resources\Icons\Actions\NewProfile.png" />
+		<None Include="Resources\Icons\Connection\Bluetooth.png" />
+		<None Include="Resources\Icons\Actions\Cancel.png" />
+		<None Include="Resources\Icons\Actions\Checked.png" />
+		<None Include="Resources\Icons\Actions\Duplicate.png" />
+		<None Include="Resources\Icons\Tray\AppWhite.ico" />
+		<None Include="Resources\Icons\Tray\App.ico" />
+		<None Include="Resources\Icons\Actions\Edit.png" />
+		<None Include="Resources\Icons\Actions\Delete.png" />
+		<None Include="Resources\Icons\Actions\Export.png" />
+		<None Include="Resources\Icons\Actions\Import.png" />
 
 	</ItemGroup>
 
@@ -466,113 +469,114 @@
 		<EmbeddedResource Include="..\COPYING" LogicalName="DS4Windows.License.txt" />
         <EmbeddedResource Include="..\AGPL-3.0.txt" LogicalName="DS4Windows.AgplLicense.txt" />
         <EmbeddedResource Include="..\DS5-BRIDGE-NOTICE.txt" LogicalName="DS4Windows.DS5BridgeNotice.txt" />
-		<Resource Include="Resources\DS4 Config_white.png" />
-		<Resource Include="Resources\newprofile_white.png" />
-		<Resource Include="Resources\copy_white.png" />
-		<Resource Include="Resources\delete_white.png" />
-		<Resource Include="Resources\edit_white.png" />
-		<Resource Include="Resources\export_white.png" />
-		<Resource Include="Resources\import_white.png" />
-		<Resource Include="Resources\clock_white.png" />
-		<Resource Include="Resources\BT_white.png" />
-		<Resource Include="Resources\cancel_white.png" />
-		<Resource Include="Resources\checked_white.png" />
-		<Resource Include="Resources\key-solid_white.png" />
-		<Resource Include="Resources\keydown_white.png" />
-		<Resource Include="Resources\keyup_white.png" />
-		<Resource Include="Resources\USB_white.png" />
-		<Resource Include="Resources\DS4W - Black.ico" />
-		<Resource Include="Resources\key-solid.png" />
-		<Resource Include="Resources\rainbowCCrop.png" />
-		<Resource Include="Resources\rainbowC.png" />
-		<Resource Include="Resources\DS4 lightbar.png" />
-		<Resource Include="Resources\keydown.png" />
-		<Resource Include="Resources\keyup.png" />
-		<Resource Include="Resources\clock.png" />
-		<Resource Include="Resources\right touch.png" />
-		<Resource Include="Resources\left touch.png" />
-		<Resource Include="Resources\mouse.png" />
-		<Resource Include="Resources\360 highlight.png" />
-		<Resource Include="Resources\360 map.png" />
-		<Resource Include="Resources\size.png" />
-		<Resource Include="Resources\DS4-Config_PS.png" />
-		<Resource Include="Resources\DS4-Config_Right.png" />
-		<Resource Include="Resources\DS4-Config_Left.png" />
-		<Resource Include="Resources\DS4-Config_Down.png" />
-		<Resource Include="Resources\DS4-Config_Up.png" />
-		<Resource Include="Resources\DS4-Config_LS.png" />
-		<Resource Include="Resources\DS4-Config_TouchUpper.png" />
-		<Resource Include="Resources\DS4-Config_TouchMulti.png" />
-		<Resource Include="Resources\DS4-Config_TouchRight.png" />
-		<Resource Include="Resources\DS4-Config_TouchLeft.png" />
-		<Resource Include="Resources\DS4-Config_options.png" />
-		<Resource Include="Resources\DS4-Config_Share.png" />
-		<Resource Include="Resources\DS4-Config_R2.png" />
-		<Resource Include="Resources\DS4-Config_L2.png" />
-		<Resource Include="Resources\DS4-Config_R1.png" />
-		<Resource Include="Resources\DS4-Config_L1.png" />
-		<Resource Include="Resources\DS4-Config_Triangle.png" />
-		<Resource Include="Resources\DS4-Config_Square.png" />
-		<Resource Include="Resources\DS4-Config_Circle.png" />
-		<Resource Include="Resources\DS4-Config_Cross.png" />
-		<Resource Include="Resources\rainbow.png" />
-		<Resource Include="Resources\DS4-Config_RS.png" />
-		<Resource Include="Resources\DS4 Config.png" />
-		<Resource Include="Resources\Pairmode.png" />
-		<Resource Include="Resources\USB.png" />
-		<Resource Include="Resources\DualSense Controller.png" />
-		<Resource Include="Resources\DualSense Edge Controller.png" />
-		<Resource Include="Resources\Switch 2 Pro Controller.png" />
-		<Resource Include="Resources\Switch 2 GameCube Controller.png" />
-		<Resource Include="Resources\DualShock 4 Controller.png" />
-		<Resource Include="Resources\DualSense Config.png" />
-		<Resource Include="Resources\DualSense lightbar.png" />
-		<Resource Include="Resources\DualSense-Config_Mute.png" />
-		<Resource Include="Resources\DualSense-Config_Highlights.png" />
-		<Resource Include="Resources\DualSense-Config_TouchLeft.png" />
-		<Resource Include="Resources\DualSense-Config_TouchMulti.png" />
-		<Resource Include="Resources\DualSense-Config_TouchRight.png" />
-		<Resource Include="Resources\DualSense-Config_TouchUpper.png" />
-		<Resource Include="Resources\DualShock4-Config_Highlights.png" />
-		<Resource Include="Resources\DualSenseEdge-Config_Highlights.png" />
-		<Resource Include="Resources\Switch2Pro-Config_Highlights.png" />
-		<Resource Include="Resources\DualSense-Stick_Highlights.png" />
-		<Resource Include="Resources\DualShock4-Stick_Highlights.png" />
-		<Resource Include="Resources\DualSenseEdge-Stick_Highlights.png" />
-		<Resource Include="Resources\Switch2Pro-Stick_Highlights.png" />
-		<Resource Include="Resources\DualShock4-Mapping_Highlights.png" />
-		<Resource Include="Resources\DualShock4-Mapping-Stick_Highlights.png" />
-		<Resource Include="Resources\DualShock4-Mapping-Lightbar.png" />
-		<Resource Include="Resources\DualSenseEdge-Mapping_Highlights.png" />
-		<Resource Include="Resources\DualSenseEdge-Mapping-Stick_Highlights.png" />
-		<Resource Include="Resources\DualSenseEdge-Mapping-Lightbar.png" />
-		<Resource Include="Resources\Switch2Pro-Mapping_Highlights.png" />
-		<Resource Include="Resources\Switch2Pro-Mapping-Stick_Highlights.png" />
-		<Resource Include="Resources\Xbox360-Action_Highlights.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileMapDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\NewProfileDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\DuplicateDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\DeleteDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\EditDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\ExportDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\ImportDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\DelayDarkTheme.png" />
+		<Resource Include="Resources\Icons\Connection\BluetoothDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\CancelDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\CheckedDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\KeyDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\KeyDownDarkTheme.png" />
+		<Resource Include="Resources\Icons\Actions\KeyUpDarkTheme.png" />
+		<Resource Include="Resources\Icons\Connection\UsbDarkTheme.png" />
+		<Resource Include="Resources\Icons\Tray\AppBlack.ico" />
+		<Resource Include="Resources\Icons\Actions\Key.png" />
+		<Resource Include="Resources\Editors\Color\HueWheelCropped.png" />
+		<Resource Include="Resources\Editors\Color\HueWheel.png" />
+		<Resource Include="Resources\Controllers\DualShock4\LightbarMask.png" />
+		<Resource Include="Resources\Icons\Actions\KeyDown.png" />
+		<Resource Include="Resources\Icons\Actions\KeyUp.png" />
+		<Resource Include="Resources\Icons\Actions\Delay.png" />
+		<Resource Include="Resources\Controllers\Touchpad\RightRegion.png" />
+		<Resource Include="Resources\Controllers\Touchpad\LeftRegion.png" />
+		<Resource Include="Resources\Editors\Bindings\Mouse.png" />
+		<Resource Include="Resources\Controllers\Xbox360\HighlightMap.png" />
+		<Resource Include="Resources\Controllers\Xbox360\ProfileMap.png" />
+		<Resource Include="Resources\Icons\Actions\Resize.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\PS.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Right.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Left.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Down.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Up.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\LeftStick.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchUpper.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchMulti.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchRight.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\TouchLeft.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Options.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Share.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\R2.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\L2.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\R1.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\L1.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Triangle.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Square.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Circle.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\Cross.png" />
+		<Resource Include="Resources\Editors\Color\ColorSpectrum.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileHighlights\RightStick.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileMap.png" />
+		<Resource Include="Resources\Icons\Connection\PairingMode.png" />
+		<Resource Include="Resources\Icons\Connection\Usb.png" />
+		<Resource Include="Resources\Controllers\DualSense\Front.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\Front.png" />
+		<Resource Include="Resources\Controllers\Switch2Pro\Front.png" />
+		<Resource Include="Resources\Controllers\Switch2GameCube\Front.png" />
+		<Resource Include="Resources\Controllers\DualShock3\Front.png" />
+		<Resource Include="Resources\Controllers\DualShock4\Front.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileMap.png" />
+		<Resource Include="Resources\Controllers\DualSense\LightbarMask.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileHighlights\Mute.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileHighlights\TouchLeft.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileHighlights\TouchMulti.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileHighlights\TouchRight.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileHighlights\TouchUpper.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\ProfileControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\Switch2Pro\ProfileControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSense\ProfileSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\DualShock4\ProfileSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\ProfileSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\Switch2Pro\ProfileSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\DualShock4\BindingControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\DualShock4\BindingSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\DualShock4\BindingLightbarMask.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\BindingControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\BindingSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\DualSenseEdge\BindingLightbarMask.png" />
+		<Resource Include="Resources\Controllers\Switch2Pro\BindingControlsAtlas.png" />
+		<Resource Include="Resources\Controllers\Switch2Pro\BindingSticksAtlas.png" />
+		<Resource Include="Resources\Controllers\Xbox360\BindingControlsAtlas.png" />
 
-		<Resource Include="Resources\0.ico" />
-		<Resource Include="Resources\10.ico" />
-		<Resource Include="Resources\20.ico" />
-		<Resource Include="Resources\30.ico" />
-		<Resource Include="Resources\40.ico" />
-		<Resource Include="Resources\50.ico" />
-		<Resource Include="Resources\60.ico" />
-		<Resource Include="Resources\70.ico" />
-		<Resource Include="Resources\80.ico" />
-		<Resource Include="Resources\90.ico" />
-		<Resource Include="Resources\100.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level0.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level10.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level20.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level30.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level40.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level50.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level60.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level70.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level80.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level90.ico" />
+		<Resource Include="Resources\Icons\Tray\Battery\Level100.ico" />
 
-		<Resource Include="Resources\newprofile.png" />
-		<Resource Include="Resources\BT.png" />
-		<Resource Include="Resources\cancel.png" />
-		<Resource Include="Resources\checked.png" />
-		<Resource Include="Resources\copy.png" />
-		<Resource Include="Resources\DS4W - White.ico" />
-		<Resource Include="Resources\DS4W.ico" />
-		<Resource Include="Resources\edit.png" />
-		<Resource Include="Resources\delete.png" />
-		<Resource Include="Resources\export.png" />
-		<Resource Include="Resources\import.png" />
+		<Resource Include="Resources\Icons\Actions\NewProfile.png" />
+		<Resource Include="Resources\Icons\Connection\Bluetooth.png" />
+		<Resource Include="Resources\Icons\Actions\Cancel.png" />
+		<Resource Include="Resources\Icons\Actions\Checked.png" />
+		<Resource Include="Resources\Icons\Actions\Duplicate.png" />
+		<Resource Include="Resources\Icons\Tray\AppWhite.ico" />
+		<Resource Include="Resources\Icons\Tray\App.ico" />
+		<Resource Include="Resources\Icons\Actions\Edit.png" />
+		<Resource Include="Resources\Icons\Actions\Delete.png" />
+		<Resource Include="Resources\Icons\Actions\Export.png" />
+		<Resource Include="Resources\Icons\Actions\Import.png" />
 
 	</ItemGroup>
 

@@ -169,6 +169,6 @@ namespace DS4WinWPF.DS4Forms
     public class WelcomeDialogResourcePaths
     {
         public string PairmodePNG =>
-            $"{DS4Windows.Global.RESOURCES_PREFIX}/Pairmode.png";
+            $"{DS4Windows.Global.RESOURCES_PREFIX}/Icons/Connection/PairingMode.png";
     }
 }

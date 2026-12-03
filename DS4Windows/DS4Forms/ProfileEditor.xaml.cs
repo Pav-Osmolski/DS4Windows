@@ -51,6 +51,7 @@ namespace DS4WinWPF.DS4Forms
         private SpecialActionsListViewModel specialActionsVM;
         private enum ControllerDiagramKind
         {
+            DualShock3,
             DualShock4,
             DualSense,
             DualSenseEdge,
@@ -149,6 +150,7 @@ namespace DS4WinWPF.DS4Forms
                 : physicalController?.DeviceType switch
                 {
                     InputDeviceType.DualSense => ControllerDiagramKind.DualSense,
+                    InputDeviceType.DS3 => ControllerDiagramKind.DualShock3,
                     InputDeviceType.Switch2GameCube => ControllerDiagramKind.GameCube,
                     InputDeviceType.SwitchPro or
                     InputDeviceType.Switch2Pro => ControllerDiagramKind.Switch2Pro,
@@ -241,6 +243,9 @@ namespace DS4WinWPF.DS4Forms
                 case ControllerDiagramKind.DualSenseEdge:
                     ConfigureDualSenseEdgeDiagram();
                     break;
+                case ControllerDiagramKind.DualShock3:
+                    ConfigureDualShock3Diagram();
+                    break;
                 case ControllerDiagramKind.GameCube:
                     ConfigureGameCubeDiagram();
                     break;
@@ -267,7 +272,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureDualSenseDiagram()
         {
-            ConfigureControllerRaster("DualSense Config.png",
+            ConfigureControllerRaster("Controllers/DualSense/ProfileMap.png",
                 "DualSense remapping layout", 880, 440);
 
             SetCanvasButtonBounds(crossConBtn, 333, 127, 27, 27);
@@ -312,32 +317,32 @@ namespace DS4WinWPF.DS4Forms
             Canvas.SetTop(ds4LightbarColorBtn, 49);
             ds4LightbarColorBtn.Width = 172;
             ds4LightbarColorBtn.Height = 83;
-            lightbarRect.OpacityMask = new ImageBrush(LoadResourceImage("DualSense lightbar.png"));
+            lightbarRect.OpacityMask = new ImageBrush(LoadResourceImage("Controllers/DualSense/LightbarMask.png"));
 
-            PopulateControllerHoverAtlas("DualSense-Config_Highlights.png",
+            PopulateControllerHoverAtlas("Controllers/DualSense/ProfileControlsAtlas.png",
                 includeMute: true, includeTouch: false,
                 includeEdgeControls: false, includeCapture: false);
             controllerHoverImages[leftTouchConBtn] =
-                LoadResourceImage("DualSense-Config_TouchLeft.png");
+                LoadResourceImage("Controllers/DualSense/ProfileHighlights/TouchLeft.png");
             controllerHoverImages[multiTouchConBtn] =
-                LoadResourceImage("DualSense-Config_TouchMulti.png");
+                LoadResourceImage("Controllers/DualSense/ProfileHighlights/TouchMulti.png");
             controllerHoverImages[rightTouchConBtn] =
-                LoadResourceImage("DualSense-Config_TouchRight.png");
+                LoadResourceImage("Controllers/DualSense/ProfileHighlights/TouchRight.png");
             controllerHoverImages[topTouchConBtn] =
-                LoadResourceImage("DualSense-Config_TouchUpper.png");
+                LoadResourceImage("Controllers/DualSense/ProfileHighlights/TouchUpper.png");
             PopulateDualSenseHitGeometries();
             // The painted mute highlight is correct, so use that same raster
             // surface as its input target. The old hand-authored rectangle sat
             // below the visible button and made hover/click feel disconnected.
             AssignControllerRasterHitGeometry(muteConBtn,
-                "DualSense-Config_Highlights.png", 11);
-            PopulateControllerStickAtlas("DualSense-Stick_Highlights.png");
+                "Controllers/DualSense/ProfileControlsAtlas.png", 11);
+            PopulateControllerStickAtlas("Controllers/DualSense/ProfileSticksAtlas.png");
             ApplyControllerButtonClips();
         }
 
         private void ConfigureDualShock4Diagram()
         {
-            ConfigureControllerRaster("DualShock 4 Controller.png",
+            ConfigureControllerRaster("Controllers/DualShock4/Front.png",
                 "DualShock 4 remapping layout", 384, 247);
 
             SetCanvasButtonBounds(crossConBtn, 337, 153, 34, 34);
@@ -382,18 +387,18 @@ namespace DS4WinWPF.DS4Forms
             SetControllerElementBounds(ds4LightbarColorBtn, 146, 54, 147, 16.5);
 
             PopulateDualShock4VectorHighlights();
-            PopulateControllerHoverAtlas("DualShock4-Config_Highlights.png",
+            PopulateControllerHoverAtlas("Controllers/DualShock4/ProfileControlsAtlas.png",
                 includeMute: false, includeTouch: true,
                 includeEdgeControls: false, includeCapture: false);
-            PopulateControllerStickAtlas("DualShock4-Stick_Highlights.png");
+            PopulateControllerStickAtlas("Controllers/DualShock4/ProfileSticksAtlas.png");
             lightbarRect.OpacityMask = new ImageBrush(
-                LoadResourceImage("DualShock4-Mapping-Lightbar.png"));
+                LoadResourceImage("Controllers/DualShock4/BindingLightbarMask.png"));
             ApplyControllerButtonClips();
         }
 
         private void ConfigureDualSenseEdgeDiagram()
         {
-            ConfigureControllerRaster("DualSense Edge Controller.png",
+            ConfigureControllerRaster("Controllers/DualSenseEdge/Front.png",
                 "DualSense Edge remapping layout", 1558, 1009);
 
             SetCanvasButtonBounds(crossConBtn, 326, 119, 29, 29);
@@ -454,17 +459,17 @@ namespace DS4WinWPF.DS4Forms
             lightbarRect.RadiusX = 0;
             lightbarRect.RadiusY = 0;
             const string edgeLightbar =
-                "DualSenseEdge-Mapping-Lightbar.png";
+                "Controllers/DualSenseEdge/BindingLightbarMask.png";
             lightbarRect.OpacityMask = new ImageBrush(
                 LoadResourceImage(edgeLightbar));
             ds4LightbarColorBtn.Clip = RasterHighlightAtlas.Mask(
                 edgeLightbar, 0);
 
             PopulateDualSenseEdgeVectorHighlights();
-            PopulateControllerHoverAtlas("DualSenseEdge-Config_Highlights.png",
+            PopulateControllerHoverAtlas("Controllers/DualSenseEdge/ProfileControlsAtlas.png",
                 includeMute: true, includeTouch: true,
                 includeEdgeControls: true, includeCapture: false);
-            PopulateControllerStickAtlas("DualSenseEdge-Stick_Highlights.png");
+            PopulateControllerStickAtlas("Controllers/DualSenseEdge/ProfileSticksAtlas.png");
             ApplyControllerButtonClips();
 
             void SetRearPaddleTarget(Button button, Geometry artwork)
@@ -479,6 +484,57 @@ namespace DS4WinWPF.DS4Forms
                 button.Visibility = Visibility.Visible;
                 canvasHitGeometryButtons.Add(button);
                 vectorHoverGeometries[button] = outline;
+            }
+        }
+
+        private void ConfigureDualShock3Diagram()
+        {
+            ConfigureControllerRaster(DualShock3Artwork.ResourceName, "DualShock 3 layout",
+                DualShock3Artwork.Width, DualShock3Artwork.Height);
+            foreach (Button button in ControllerDiagramButtons())
+                button.Visibility = Visibility.Collapsed;
+            ds4LightbarColorBtn.Visibility = Visibility.Collapsed;
+
+            Place(crossConBtn, DS4Controls.Cross);
+            Place(circleConBtn, DS4Controls.Circle);
+            Place(squareConBtn, DS4Controls.Square);
+            Place(triangleConBtn, DS4Controls.Triangle);
+            Place(l1ConBtn, DS4Controls.L1);
+            Place(r1ConBtn, DS4Controls.R1);
+            Place(l2ConBtn, DS4Controls.L2);
+            Place(r2ConBtn, DS4Controls.R2);
+            Place(shareConBtn, DS4Controls.Share);
+            Place(optionsConBtn, DS4Controls.Options);
+            Place(guideConBtn, DS4Controls.PS);
+            Place(upConBtn, DS4Controls.DpadUp);
+            Place(rightConBtn, DS4Controls.DpadRight);
+            Place(downConBtn, DS4Controls.DpadDown);
+            Place(leftConBtn, DS4Controls.DpadLeft);
+            Place(l3ConBtn, DS4Controls.L3);
+            Place(lsuConBtn, DS4Controls.LYNeg);
+            Place(lsrConBtn, DS4Controls.LXPos);
+            Place(lsdConBtn, DS4Controls.LYPos);
+            Place(lslConBtn, DS4Controls.LXNeg);
+            Place(r3ConBtn, DS4Controls.R3);
+            Place(rsuConBtn, DS4Controls.RYNeg);
+            Place(rsrConBtn, DS4Controls.RXPos);
+            Place(rsdConBtn, DS4Controls.RYPos);
+            Place(rslConBtn, DS4Controls.RXNeg);
+            controllerDiagramControlNames[DS4Controls.Share] = "Select";
+            controllerDiagramControlNames[DS4Controls.Options] = "Start";
+            ApplyControllerButtonClips();
+
+            void Place(Button button, DS4Controls control)
+            {
+                Geometry geometry = DualShock3Artwork.Fit(control, 440, 220);
+                Rect bounds = geometry.Bounds;
+                Canvas.SetLeft(button, bounds.Left);
+                Canvas.SetTop(button, bounds.Top);
+                button.Width = bounds.Width;
+                button.Height = bounds.Height;
+                button.Visibility = Visibility.Visible;
+                canvasHitGeometryButtons.Add(button);
+                vectorHoverGeometries[button] = geometry;
             }
         }
 
@@ -552,7 +608,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ConfigureSwitch2ProDiagram()
         {
-            ConfigureControllerRaster("Switch 2 Pro Controller.png",
+            ConfigureControllerRaster("Controllers/Switch2Pro/Front.png",
                 "Switch 2 Pro layout",
                 1536, 1024);
 
@@ -601,10 +657,10 @@ namespace DS4WinWPF.DS4Forms
             ds4LightbarColorBtn.Visibility = Visibility.Collapsed;
 
             PopulateSwitch2ProHitGeometries();
-            PopulateControllerHoverAtlas("Switch2Pro-Config_Highlights.png",
+            PopulateControllerHoverAtlas("Controllers/Switch2Pro/ProfileControlsAtlas.png",
                 includeMute: false, includeTouch: false,
                 includeEdgeControls: true, includeCapture: true);
-            PopulateControllerStickAtlas("Switch2Pro-Stick_Highlights.png");
+            PopulateControllerStickAtlas("Controllers/Switch2Pro/ProfileSticksAtlas.png");
             ApplyControllerButtonClips();
         }
 
@@ -1795,131 +1851,131 @@ namespace DS4WinWPF.DS4Forms
 
             ImageSource temp =
                 sourceConverter.ConvertFromString(
-                    $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Cross.png") as ImageSource;
+                    $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Cross.png") as ImageSource;
             ImageBrush crossHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Circle.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Circle.png") as ImageSource;
             ImageBrush circleHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Square.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Square.png") as ImageSource;
             ImageBrush squareHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Triangle.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Triangle.png") as ImageSource;
             ImageBrush triangleHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_L1.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/L1.png") as ImageSource;
             ImageBrush l1Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_R1.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/R1.png") as ImageSource;
             ImageBrush r1Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_L2.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/L2.png") as ImageSource;
             ImageBrush l2Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_R2.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/R2.png") as ImageSource;
             ImageBrush r2Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Share.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Share.png") as ImageSource;
             ImageBrush shareHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_options.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Options.png") as ImageSource;
             ImageBrush optionsHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_PS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/PS.png") as ImageSource;
             ImageBrush guideHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
                 $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/" +
-                (usingDualSenseDiagram ? "DualSense-Config_Mute.png" : "DS4-Config_PS.png")) as ImageSource;
+                (usingDualSenseDiagram ? "Controllers/DualSense/ProfileHighlights/Mute.png" : "Controllers/DualShock4/ProfileHighlights/PS.png")) as ImageSource;
             ImageBrush muteHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
                 $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/" +
-                (usingDualSenseDiagram ? "DualSense-Config_TouchLeft.png" : "DS4-Config_TouchLeft.png")) as ImageSource;
+                (usingDualSenseDiagram ? "Controllers/DualSense/ProfileHighlights/TouchLeft.png" : "Controllers/DualShock4/ProfileHighlights/TouchLeft.png")) as ImageSource;
             ImageBrush leftTouchHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
                 $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/" +
-                (usingDualSenseDiagram ? "DualSense-Config_TouchMulti.png" : "DS4-Config_TouchMulti.png")) as ImageSource;
+                (usingDualSenseDiagram ? "Controllers/DualSense/ProfileHighlights/TouchMulti.png" : "Controllers/DualShock4/ProfileHighlights/TouchMulti.png")) as ImageSource;
             ImageBrush multiTouchTouchHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
                 $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/" +
-                (usingDualSenseDiagram ? "DualSense-Config_TouchRight.png" : "DS4-Config_TouchRight.png")) as ImageSource;
+                (usingDualSenseDiagram ? "Controllers/DualSense/ProfileHighlights/TouchRight.png" : "Controllers/DualShock4/ProfileHighlights/TouchRight.png")) as ImageSource;
             ImageBrush rightTouchHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
                 $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/" +
-                (usingDualSenseDiagram ? "DualSense-Config_TouchUpper.png" : "DS4-Config_TouchUpper.png")) as ImageSource;
+                (usingDualSenseDiagram ? "Controllers/DualSense/ProfileHighlights/TouchUpper.png" : "Controllers/DualShock4/ProfileHighlights/TouchUpper.png")) as ImageSource;
             ImageBrush topTouchHover = new ImageBrush(temp);
 
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_LS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/LeftStick.png") as ImageSource;
             ImageBrush l3Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_LS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/LeftStick.png") as ImageSource;
             ImageBrush lsuHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_LS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/LeftStick.png") as ImageSource;
             ImageBrush lsrHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_LS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/LeftStick.png") as ImageSource;
             ImageBrush lsdHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_LS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/LeftStick.png") as ImageSource;
             ImageBrush lslHover = new ImageBrush(temp);
 
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_RS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/RightStick.png") as ImageSource;
             ImageBrush r3Hover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_RS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/RightStick.png") as ImageSource;
             ImageBrush rsuHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_RS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/RightStick.png") as ImageSource;
             ImageBrush rsrHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_RS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/RightStick.png") as ImageSource;
             ImageBrush rsdHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_RS.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/RightStick.png") as ImageSource;
             ImageBrush rslHover = new ImageBrush(temp);
 
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Up.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Up.png") as ImageSource;
             ImageBrush upHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Right.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Right.png") as ImageSource;
             ImageBrush rightHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Down.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Down.png") as ImageSource;
             ImageBrush downHover = new ImageBrush(temp);
 
             temp = sourceConverter.ConvertFromString(
-                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/DS4-Config_Left.png") as ImageSource;
+                $"{Global.ASSEMBLY_RESOURCE_PREFIX}component/Resources/Controllers/DualShock4/ProfileHighlights/Left.png") as ImageSource;
             ImageBrush leftHover = new ImageBrush(temp);
 
             hoverImages[crossConBtn] = crossHover;
@@ -2200,8 +2256,9 @@ namespace DS4WinWPF.DS4Forms
                 Geometry highlight = canvasHitGeometryButtons.Contains(control)
                     ? geometry : TransformControllerGeometry(geometry);
                 controllerVectorHighlight.Data = highlight;
-                // Keep the accent stroke within the traced GameCube button face.
-                controllerVectorHighlight.Clip = controllerDiagramKind == ControllerDiagramKind.GameCube
+                // Keep the accent stroke inside these diagrams' traced outlines.
+                controllerVectorHighlight.Clip = controllerDiagramKind is ControllerDiagramKind.GameCube
+                    or ControllerDiagramKind.DualShock3
                     ? highlight : null;
                 controllerVectorHighlight.Visibility = Visibility.Visible;
             }
@@ -2812,6 +2869,7 @@ namespace DS4WinWPF.DS4Forms
             outputControllerHintText.Text = type switch
             {
                 OutContType.ViiperGenericJoystick => "Input-only joystick for DirectInput and WinMM games. Supports six axes, sixteen buttons, and one POV hat.",
+                OutContType.ViiperDS3 => "DualShock 3 output supports pressure-sensitive buttons and rumble. Configure pressure layers in Axis Config.",
                 OutContType.ViiperGameCube => "Nintendo’s wireless GameCube Controller for Switch 2, with analog L/R and full-press clicks.",
                 OutContType.ViiperSwitch2Pro =>
                     global::DS4Windows.UiText.Get("Switch 2 layout: Cross -> B, Circle -> A, Square -> Y, Triangle -> X, Share -> Minus, Options -> Plus, PS -> Home, Capture -> Capture."),
@@ -3330,20 +3388,9 @@ namespace DS4WinWPF.DS4Forms
 
         private void GyroCalibration_Click(object sender, RoutedEventArgs e)
         {
-            DS4Device d = ResolveControllerContext(deviceNum, profileSettingsVM.FuncDevNum);
-            if (d is JoyConDevice original && original.ProfileConnection != null)
-            {
-                LegacyJoyConProfileUiActions.TryResetGyroCalibration(original.ProfileConnection,
-                    static target => target.ResetContinuousGyroCalibration(),
-                    static (target, action) => target.queueEvent(action));
-                return;
-            }
-            d?.ResetContinuousGyroCalibration();
-            if (d != null && (uint)d.JointDeviceSlotNumber < ControlService.CURRENT_DS4_CONTROLLER_LIMIT)
-            {
-                DS4Device tempDev = App.rootHub?.DS4Controllers[d.JointDeviceSlotNumber];
-                tempDev?.ResetContinuousGyroCalibration();
-            }
+            int slot = ResolveControllerContextIndex(deviceNum, profileSettingsVM.FuncDevNum);
+            (Window.GetWindow(this) as MainWindow)?.RequestGyroCalibration(slot,
+                slot >= 0 ? App.rootHub?.DS4Controllers[slot] : null);
         }
 
         private void Switch2OpenSoundSettings_Click(object sender, RoutedEventArgs e)
@@ -3614,11 +3661,11 @@ namespace DS4WinWPF.DS4Forms
 
     public class ResourcePaths
     {
-        public string SizePNG { get => $"{Global.RESOURCES_PREFIX}/size.png"; }
-        public string DS4ConfigPNG { get => $"{Global.RESOURCES_PREFIX}/DS4 Config.png"; }
-        public string DS4LightbarPNG { get => $"{Global.RESOURCES_PREFIX}/DS4 lightbar.png"; }
-        public string DS4ConfigRSPNG { get => $"{Global.RESOURCES_PREFIX}/DS4-Config_RS.png"; }
-        public string RainbowPNG { get => $"{Global.RESOURCES_PREFIX}/rainbow.png"; }
+        public string SizePNG { get => $"{Global.RESOURCES_PREFIX}/Icons/Actions/Resize.png"; }
+        public string DS4ConfigPNG { get => $"{Global.RESOURCES_PREFIX}/Controllers/DualShock4/ProfileMap.png"; }
+        public string DS4LightbarPNG { get => $"{Global.RESOURCES_PREFIX}/Controllers/DualShock4/LightbarMask.png"; }
+        public string DS4ConfigRSPNG { get => $"{Global.RESOURCES_PREFIX}/Controllers/DualShock4/ProfileHighlights/RightStick.png"; }
+        public string RainbowPNG { get => $"{Global.RESOURCES_PREFIX}/Editors/Color/ColorSpectrum.png"; }
     }
 
     public class ControlIndexCheck

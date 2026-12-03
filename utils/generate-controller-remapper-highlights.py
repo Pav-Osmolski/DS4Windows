@@ -554,7 +554,7 @@ def render_mapping_atlas(resources: Path, source_atlas: str,
         # Shoulder/trigger faces and stick presses must read as the complete
         # physical control rather than a floating outline. Preserve the
         # subtler treatment for face buttons and directional wedges.
-        is_stick_press = ("Stick_Highlights" in source_atlas and
+        is_stick_press = (Path(source_atlas).name == "ProfileSticksAtlas.png" and
                           frame_index in (0, 5))
         fill_alpha = (MAPPING_PRIMARY_CONTROL_FILL_ALPHA
                       if frame_index in (4, 5, 6, 7) or is_stick_press
@@ -626,12 +626,12 @@ STICK_LABELS = [
 
 
 def render_xbox_preview(resources: Path, target: Path) -> None:
-    source = Image.open(resources / "360 map.png").convert("RGBA")
+    source = Image.open(resources / "Controllers/Xbox360/ProfileMap.png").convert("RGBA")
     rendered_height = round(source.height * 630 / source.width)
     rendered = source.resize((630, rendered_height), Image.Resampling.LANCZOS)
     base = Image.new("RGBA", (630, 247), (7, 17, 29, 255))
     base.alpha_composite(rendered, (0, (247 - rendered_height) // 2))
-    atlas = Image.open(resources / "Xbox360-Action_Highlights.png").convert("RGBA")
+    atlas = Image.open(resources / "Controllers/Xbox360/BindingControlsAtlas.png").convert("RGBA")
     labels = CONTROL_LABELS[:11] + STICK_LABELS + CONTROL_LABELS[14:18]
     columns = 2
     label_height = 24
@@ -655,8 +655,8 @@ def render_xbox_preview(resources: Path, target: Path) -> None:
 def render_dualsense_edge_mapping_lightbar(resources: Path) -> None:
     """Extract the complete Edge light pipe around all three touchpad sides."""
 
-    artwork = Artwork("DualSense Edge Controller.png",
-                      "DualSenseEdge-Mapping-Lightbar.png", 1558, 1009)
+    artwork = Artwork("Controllers/DualSenseEdge/Front.png",
+                      "Controllers/DualSenseEdge/BindingLightbarMask.png", 1558, 1009)
     source = Image.open(resources / artwork.source).convert("RGBA")
     mask = Image.new("L", source.size, 0)
     output = mask.load()
@@ -693,7 +693,7 @@ def render_xbox_action_atlas(resources: Path) -> None:
     source_height = 439
     scale = width / source_width
     offset_y = (height - source_height * scale) / 2.0
-    source = Image.open(resources / "360 map.png").convert("RGBA")
+    source = Image.open(resources / "Controllers/Xbox360/ProfileMap.png").convert("RGBA")
     source_alpha = source.getchannel("A")
     rendered_height = round(source_height * scale)
     rendered_alpha = source_alpha.resize(
@@ -801,7 +801,7 @@ def render_xbox_action_atlas(resources: Path) -> None:
                       (0, 0, 0, 0))
     for index, frame in enumerate(frames):
         atlas.alpha_composite(frame, (0, index * frame_height))
-    target = resources / "Xbox360-Action_Highlights.png"
+    target = resources / "Controllers/Xbox360/BindingControlsAtlas.png"
     atlas.save(target, optimize=True)
     print(f"generated {target.name}: {atlas.width} x {atlas.height}")
 
@@ -976,30 +976,30 @@ def main() -> None:
     args = parser.parse_args()
     resources = Path(__file__).resolve().parents[1] / "DS4Windows" / "Resources"
     jobs = [
-        (Artwork("DualShock 4 Controller.png", "DualShock4-Config_Highlights.png",
+        (Artwork("Controllers/DualShock4/Front.png", "Controllers/DualShock4/ProfileControlsAtlas.png",
                  384, 247, traced_shoulder_seam=True), dualshock4_shapes()),
-        (Artwork("DualSense Edge Controller.png", "DualSenseEdge-Config_Highlights.png", 1558, 1009), dualsense_edge_shapes()),
-        (Artwork("Switch 2 Pro Controller.png", "Switch2Pro-Config_Highlights.png", 1536, 1024), switch2_pro_shapes()),
+        (Artwork("Controllers/DualSenseEdge/Front.png", "Controllers/DualSenseEdge/ProfileControlsAtlas.png", 1558, 1009), dualsense_edge_shapes()),
+        (Artwork("Controllers/Switch2Pro/Front.png", "Controllers/Switch2Pro/ProfileControlsAtlas.png", 1536, 1024), switch2_pro_shapes()),
     ]
     for artwork, shapes in jobs:
         render_atlas(resources, artwork, shapes)
 
     for source_atlas, target_atlas, polished in (
-        ("DualSense-Config_Highlights.png", "DualSense-Stick_Highlights.png", True),
-        ("DualShock4-Config_Highlights.png", "DualShock4-Stick_Highlights.png", True),
-        ("DualSenseEdge-Config_Highlights.png", "DualSenseEdge-Stick_Highlights.png", True),
-        ("Switch2Pro-Config_Highlights.png", "Switch2Pro-Stick_Highlights.png", True),
+        ("Controllers/DualSense/ProfileControlsAtlas.png", "Controllers/DualSense/ProfileSticksAtlas.png", True),
+        ("Controllers/DualShock4/ProfileControlsAtlas.png", "Controllers/DualShock4/ProfileSticksAtlas.png", True),
+        ("Controllers/DualSenseEdge/ProfileControlsAtlas.png", "Controllers/DualSenseEdge/ProfileSticksAtlas.png", True),
+        ("Controllers/Switch2Pro/ProfileControlsAtlas.png", "Controllers/Switch2Pro/ProfileSticksAtlas.png", True),
     ):
         render_stick_atlas(resources, source_atlas, target_atlas,
                            polished=polished)
 
     for source_atlas, target_atlas in (
-        ("DualShock4-Config_Highlights.png", "DualShock4-Mapping_Highlights.png"),
-        ("DualShock4-Stick_Highlights.png", "DualShock4-Mapping-Stick_Highlights.png"),
-        ("DualSenseEdge-Config_Highlights.png", "DualSenseEdge-Mapping_Highlights.png"),
-        ("DualSenseEdge-Stick_Highlights.png", "DualSenseEdge-Mapping-Stick_Highlights.png"),
-        ("Switch2Pro-Config_Highlights.png", "Switch2Pro-Mapping_Highlights.png"),
-        ("Switch2Pro-Stick_Highlights.png", "Switch2Pro-Mapping-Stick_Highlights.png"),
+        ("Controllers/DualShock4/ProfileControlsAtlas.png", "Controllers/DualShock4/BindingControlsAtlas.png"),
+        ("Controllers/DualShock4/ProfileSticksAtlas.png", "Controllers/DualShock4/BindingSticksAtlas.png"),
+        ("Controllers/DualSenseEdge/ProfileControlsAtlas.png", "Controllers/DualSenseEdge/BindingControlsAtlas.png"),
+        ("Controllers/DualSenseEdge/ProfileSticksAtlas.png", "Controllers/DualSenseEdge/BindingSticksAtlas.png"),
+        ("Controllers/Switch2Pro/ProfileControlsAtlas.png", "Controllers/Switch2Pro/BindingControlsAtlas.png"),
+        ("Controllers/Switch2Pro/ProfileSticksAtlas.png", "Controllers/Switch2Pro/BindingSticksAtlas.png"),
     ):
         render_mapping_atlas(resources, source_atlas, target_atlas)
 
@@ -1010,31 +1010,30 @@ def main() -> None:
 
     if args.preview_dir:
         dualsense_preview = Artwork(
-            "DualSense Config.png", "DualSense-Config_Highlights.png",
+            "Controllers/DualSense/ProfileMap.png", "Controllers/DualSense/ProfileControlsAtlas.png",
             880, 440)
         render_preview(resources, dualsense_preview,
                        dualsense_preview.atlas,
-                       args.preview_dir / "DualSense-Config_Highlights.png",
+                       args.preview_dir / "Controllers/DualSense/ProfileControlsAtlas.png",
                        CONTROL_LABELS)
         render_preview(resources, dualsense_preview,
-                       "DualSense-Stick_Highlights.png",
-                       args.preview_dir / "DualSense-Stick_Highlights.png",
+                       "Controllers/DualSense/ProfileSticksAtlas.png",
+                       args.preview_dir / "Controllers/DualSense/ProfileSticksAtlas.png",
                        STICK_LABELS)
         for artwork, _ in jobs:
             render_preview(resources, artwork, artwork.atlas,
-                           args.preview_dir / f"{Path(artwork.atlas).stem}.png",
+                           args.preview_dir / artwork.atlas,
                            CONTROL_LABELS)
-            mapping_name = artwork.atlas.replace("-Config_", "-Mapping_")
+            mapping_name = str(Path(artwork.atlas).with_name("BindingControlsAtlas.png"))
             render_preview(resources, artwork, mapping_name,
-                           args.preview_dir / f"{Path(mapping_name).stem}.png",
+                           args.preview_dir / mapping_name,
                            CONTROL_LABELS)
-            stick_name = artwork.atlas.replace("Config_Highlights",
-                                               "Stick_Highlights")
+            stick_name = str(Path(artwork.atlas).with_name("ProfileSticksAtlas.png"))
             render_preview(resources, artwork, stick_name,
-                           args.preview_dir / f"{Path(stick_name).stem}.png",
+                           args.preview_dir / stick_name,
                            STICK_LABELS)
         render_xbox_preview(resources,
-                            args.preview_dir / "Xbox360-Action_Highlights.png")
+                            args.preview_dir / "Controllers/Xbox360/BindingControlsAtlas.png")
 
 
 if __name__ == "__main__":

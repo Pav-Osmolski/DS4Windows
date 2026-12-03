@@ -1,0 +1,101 @@
+using System.Xml;
+using DS4Windows;
+
+namespace DS4WindowsTests;
+
+[TestClass]
+public sealed class DualShock3OutputTests
+{
+    [TestMethod]
+    public void ReportsKeepPressureAndButtonBitsInSync()
+    {
+        var state = new DS4State
+        {
+            Cross = true, Square = true, DpadUp = true, R1 = true,
+            Share = true, PS = true, L2 = 105, Battery = 75,
+            DS3MappedPressure = new(true, 42, 0, 0, 0, 0, 91, 0, 0, 0, 162),
+        };
+        byte[] report = DualShock3OutputReport.Build(state, 0);
+        Assert.HasCount(49, report);
+        Assert.AreEqual((byte)0x11, report[2]); // Select and D-pad up
+        Assert.AreEqual((byte)0x89, report[3]); // L2, R1, and Square
+        Assert.AreEqual((byte)1, report[4]);
+        Assert.AreEqual((byte)42, report[14]);
+        Assert.AreEqual((byte)105, report[18]);
+        Assert.AreEqual((byte)91, report[21]);
+        Assert.AreEqual((byte)0, report[24]);
+        Assert.AreEqual((byte)162, report[25]);
+
+        Assert.IsTrue(DS3InputReportParser.TryReadControls(report, 0, new DS4State()));
+        byte[] neutral = ViiperStatePacketBuilder.BuildNeutral(ViiperVirtualDeviceType.DualShock3);
+        CollectionAssert.AreEqual(new byte[12], neutral[14..26]);
+        CollectionAssert.AreEqual(new byte[] { 128, 128, 128, 128 }, neutral[6..10]);
+    }
+
+    [TestMethod]
+    public void TwoButtonChordWinsAndAxisUsesTheCurrentInput()
+    {
+        var layers = new[]
+        {
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Fixed, DS4Controls.L1, 30),
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Fixed, DS4Controls.R1, 70),
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Fixed, DS4Controls.L1, 50, DS4Controls.R1),
+            Rule(DS4Controls.Square, DualShock3PressureMode.Axis, DS4Controls.None, 100, axis: DS4Controls.L2),
+        };
+        var evaluator = new DualShock3PressureEvaluator();
+        void Check(DS4State input, byte cross, byte square)
+        {
+            evaluator.Begin(layers, 1, DualShock3PressureSource.Capture(input));
+            Assert.AreEqual(cross, evaluator.Resolve(DS4Controls.Cross, 255));
+            Assert.AreEqual(square, evaluator.Resolve(DS4Controls.Square, 255));
+        }
+        Check(new DS4State(), 255, 0);
+        Check(new DS4State { L1 = true, L2 = 30 }, 77, 30);
+        Check(new DS4State { R1 = true, L2 = 180 }, 179, 180);
+        Check(new DS4State { R1 = true, L1 = true, L2 = 255 }, 128, 255);
+    }
+
+    [TestMethod]
+    public void IncrementalAdjustmentRunsOncePerPressAndResetsWithProfile()
+    {
+        var layers = new[]
+        {
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Fixed, DS4Controls.None, 50),
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Adjust, DS4Controls.BLP, 10),
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Adjust, DS4Controls.BRP, -10),
+        };
+        var evaluator = new DualShock3PressureEvaluator();
+        void Check(long revision, DS4State input, byte pressure)
+        {
+            evaluator.Begin(layers, revision, DualShock3PressureSource.Capture(input));
+            Assert.AreEqual(pressure, evaluator.Resolve(DS4Controls.Cross, 255));
+        }
+        Check(1, new DS4State(), 128);
+        Check(1, new DS4State { BLP = true }, 154);
+        Check(1, new DS4State { BLP = true }, 154);
+        Check(1, new DS4State(), 154);
+        Check(1, new DS4State { BRP = true }, 128);
+        Check(1, new DS4State { BLP = true }, 154);
+        Check(2, new DS4State { BLP = true }, 128);
+    }
+
+    [TestMethod]
+    public void ProfileXmlRoundTripsRulesAndSkipsInvalidEntries()
+    {
+        var rules = new[]
+        {
+            Rule(DS4Controls.Cross, DualShock3PressureMode.Fixed, DS4Controls.R1, 50, DS4Controls.L1),
+            Rule(DS4Controls.None, DualShock3PressureMode.Adjust, DS4Controls.BLP, -10),
+            Rule(DS4Controls.Square, DualShock3PressureMode.Axis, DS4Controls.None, 100, axis: DS4Controls.R2),
+        };
+        var document = new XmlDocument();
+        XmlElement element = DualShock3PressureXml.Write(document, rules);
+        element.InnerXml += "<Rule Target='Cross' Mode='Fixed' Modifier='None' SecondModifier='None' Axis='None' Percent='101'/>";
+        CollectionAssert.AreEqual(rules, DualShock3PressureXml.Read(element));
+        Assert.HasCount(0, DualShock3PressureXml.Read(null));
+    }
+
+    private static DualShock3PressureRule Rule(DS4Controls target, DualShock3PressureMode mode,
+        DS4Controls modifier, int percent, DS4Controls second = DS4Controls.None,
+        DS4Controls axis = DS4Controls.None) => new(target, mode, modifier, second, axis, percent);
+}

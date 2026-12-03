@@ -18,6 +18,7 @@ using System;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace DS4Windows
@@ -239,6 +240,7 @@ namespace DS4Windows
             private Thread writerThread;
             private AudioHapticsProcessor processor;
             private WaveFormat captureFormat;
+            private bool captureHasVirtualRearChannels;
             private MMDevice captureEndpoint;
             private MMDevice usbOutputEndpoint;
             private WasapiOut usbOutput;
@@ -446,7 +448,11 @@ namespace DS4Windows
                 sourceDisplayName = endpoint.FriendlyName;
                 capture = new LowLatencyLoopbackCapture(endpoint,
                     CaptureBufferMilliseconds);
-                BindCaptureSource(capture, capture.WaveFormat, activeSettings);
+                bool hasVirtualRearChannels = activeSettings.Source == AudioHapticsSourceKind.ControllerAudio &&
+                    controllerAudioUsbipPort >= 0 &&
+                    DualSenseAudioPassthrough.TryGetEndpointUsbipPort(endpoint, out int capturedPort) &&
+                    capturedPort == controllerAudioUsbipPort;
+                BindCaptureSource(capture, capture.WaveFormat, activeSettings, hasVirtualRearChannels);
                 capture.DataAvailable += Capture_DataAvailable;
                 capture.RecordingStopped += Capture_RecordingStopped;
                 try
@@ -843,11 +849,12 @@ namespace DS4Windows
             }
 
             private void BindCaptureSource(object source, WaveFormat format,
-                AudioHapticsProfileSettings activeSettings)
+                AudioHapticsProfileSettings activeSettings, bool hasVirtualRearChannels = false)
             {
                 lock (captureProcessingLock)
                 {
                     captureSource = source;
+                    captureHasVirtualRearChannels = hasVirtualRearChannels;
                     pcmSessionGeneration = (source as ProcessLoopbackWaveCapture)?.CurrentSessionGeneration ?? 0;
                     captureFormat = format;
                     processor = new AudioHapticsProcessor(activeSettings, format.SampleRate);
@@ -860,6 +867,7 @@ namespace DS4Windows
                 {
                     if (source == null || !ReferenceEquals(source, captureSource)) return;
                     captureSource = null;
+                    captureHasVirtualRearChannels = false;
                     pcmSessionGeneration = 0;
                     captureFormat = null;
                     processor = null;
@@ -1070,8 +1078,11 @@ namespace DS4Windows
                 int frameCount = byteCount / frameBytes;
                 double outputPerInput = TargetSampleRate /
                     (double)format.SampleRate;
+                // System or controller audio can loop back from the physical
+                // render device. Only copy rear PCM from the bound virtual pad
+                // so our own actuator output never becomes a new input.
                 bool preserveCapturedNativeHaptics =
-                    dualSense != null && device.ConnectionType != ConnectionType.BT &&
+                    captureHasVirtualRearChannels && dualSense != null && device.ConnectionType != ConnectionType.BT &&
                     activeSettings.Source ==
                         AudioHapticsSourceKind.ControllerAudio &&
                     channels >= 4 && activeSettings.Mode ==
@@ -1344,9 +1355,9 @@ namespace DS4Windows
                     }
                     else
                     {
-                        if (publishStandaloneFrame)
+                        if (publishStandaloneFrame && WriteUsbFrame(writerFrame))
                         {
-                            WriteUsbFrame(writerFrame);
+                            Interlocked.Increment(ref standaloneWrites);
                             standaloneHapticsActive = frameMagnitude > 0;
                         }
                     }
@@ -1445,38 +1456,41 @@ namespace DS4Windows
             private void StartUsbHapticsOutput()
             {
                 using MMDeviceEnumerator enumerator = new MMDeviceEnumerator();
-                MMDevice endpoint = null;
-                if (!string.IsNullOrWhiteSpace(requestedPhysicalEndpointId))
+                WaveFormat format = null;
+                bool AcceptsFormat(MMDevice candidate)
                 {
                     try
                     {
-                        MMDevice requested = enumerator.GetDevice(
-                            requestedPhysicalEndpointId);
-                        if (requested.State == DeviceState.Active &&
-                            requested.AudioClient.MixFormat.Channels >= 4)
-                        {
-                            endpoint = requested;
-                        }
+                        using AudioClient client = candidate.AudioClient;
+                        WaveFormat candidateFormat = client.MixFormat;
+                        if (!SupportsUsbHapticsFormat(candidateFormat))
+                            return false;
+                        format = candidateFormat;
+                        return true;
                     }
-                    catch { }
+                    catch (COMException)
+                    {
+                        // Windows can remove an endpoint after enumeration.
+                        return false;
+                    }
                 }
 
-                endpoint ??= enumerator.EnumerateAudioEndPoints(DataFlow.Render,
-                        DeviceState.Active)
-                    .Where(candidate => captureEndpoint == null ||
-                        !string.Equals(candidate.ID, captureEndpoint.ID,
-                            StringComparison.OrdinalIgnoreCase))
-                    .FirstOrDefault(candidate =>
-                        candidate.AudioClient.MixFormat.Channels >= 4 &&
-                        DualSenseAudioPassthrough.IsDualSenseEndpoint(candidate));
+                MMDevice endpoint = DualSenseUsbHapticsPassthrough.FindPhysicalEndpoint(
+                    enumerator, dualSense, requestedPhysicalEndpointId, AcceptsFormat);
+                if (endpoint == null && !string.IsNullOrWhiteSpace(requestedPhysicalEndpointId))
+                {
+                    endpoint = DualSenseUsbHapticsPassthrough.FindPhysicalEndpoint(
+                        enumerator, dualSense, string.Empty, AcceptsFormat);
+                    if (endpoint != null)
+                        AppLogger.LogToGui($"Audio Haptics could not use the selected USB playback endpoint for controller {slot + 1}. Using the matching physical controller endpoint.", false);
+                }
                 if (endpoint == null)
                 {
                     throw new InvalidOperationException(
-                        "No four-channel physical DualSense audio endpoint was found for USB haptics.");
+                        "No compatible four-channel playback endpoint was found for this physical USB DualSense controller.");
                 }
 
                 usbOutputEndpoint = endpoint;
-                WaveFormat format = endpoint.AudioClient.MixFormat;
                 usbProvider = new BufferedWaveProvider(format)
                 {
                     BufferDuration = TimeSpan.FromMilliseconds(250),
@@ -1488,15 +1502,32 @@ namespace DS4Windows
                     UsbOutputLatencyMilliseconds);
                 usbOutput.Init(usbProvider);
                 usbOutput.Play();
+                string sampleEncoding = IsIeeeFloatFormat(format) ? "IEEE float" : "PCM";
+                AppLogger.LogToGui(
+                    $"Audio Haptics USB playback for controller {slot + 1}: {endpoint.FriendlyName}, " +
+                    $"{format.Channels} channels at {format.SampleRate} Hz, " +
+                    $"{format.BitsPerSample}-bit {sampleEncoding} ({format.Encoding}).", false);
             }
 
-            private void WriteUsbFrame(byte[] frame)
+            internal static bool SupportsUsbHapticsFormat(WaveFormat format)
             {
-                WaveFormat format = usbProvider?.WaveFormat;
-                if (format == null)
-                {
-                    return;
-                }
+                if (format.Channels != 4)
+                    return false;
+                if (IsIeeeFloatFormat(format))
+                    return format.BitsPerSample == 32;
+
+                return format.BitsPerSample is 16 or 24 or 32 &&
+                    (format.Encoding == WaveFormatEncoding.Pcm ||
+                     format is WaveFormatExtensible extensible &&
+                     extensible.SubFormat == AudioMediaSubtypes.MEDIASUBTYPE_PCM);
+            }
+
+            private bool WriteUsbFrame(byte[] frame)
+            {
+                if (usbProvider == null)
+                    return false;
+
+                WaveFormat format = usbProvider.WaveFormat;
 
                 int outputFrames = Math.Max(1, (int)Math.Round(
                     format.SampleRate * FramesPerPacket /
@@ -1506,8 +1537,19 @@ namespace DS4Windows
                 {
                     usbScratch = new byte[bytesNeeded];
                 }
-                Array.Clear(usbScratch, 0, bytesNeeded);
-                int bytesPerSample = Math.Max(1, format.BitsPerSample / 8);
+                EncodeUsbHapticsFrame(frame, format, usbScratch.AsSpan(0, bytesNeeded));
+                usbProvider.AddSamples(usbScratch, 0, bytesNeeded);
+                return true;
+            }
+
+            internal static void EncodeUsbHapticsFrame(ReadOnlySpan<byte> frame,
+                WaveFormat format, Span<byte> output)
+            {
+                output.Clear();
+                int outputFrames = output.Length / format.BlockAlign;
+                int sampleBits = format.BitsPerSample;
+                int bytesPerSample = sampleBits / 8;
+                bool ieeeFloat = IsIeeeFloatFormat(format);
                 for (int outputFrame = 0; outputFrame < outputFrames;
                     outputFrame++)
                 {
@@ -1528,12 +1570,11 @@ namespace DS4Windows
                         unchecked((sbyte)frame[nextIndex * 2 + 1]) /
                             127.0f, fraction);
                     int outputOffset = outputFrame * format.BlockAlign;
-                    WriteSample(usbScratch,
-                        outputOffset + bytesPerSample * 2, format, left);
-                    WriteSample(usbScratch,
-                        outputOffset + bytesPerSample * 3, format, right);
+                    WriteUsbSample(output[(outputOffset + bytesPerSample * 2)..],
+                        sampleBits, ieeeFloat, left);
+                    WriteUsbSample(output[(outputOffset + bytesPerSample * 3)..],
+                        sampleBits, ieeeFloat, right);
                 }
-                usbProvider.AddSamples(usbScratch, 0, bytesNeeded);
             }
 
             private static float ReadSample(byte[] buffer, int byteCount,
@@ -1543,7 +1584,7 @@ namespace DS4Windows
                 {
                     return 0.0f;
                 }
-                if (IsIeeeFloatCaptureFormat(format) &&
+                if (IsIeeeFloatFormat(format) &&
                     format.BitsPerSample == 32 && offset + 3 < byteCount)
                 {
                     return Math.Clamp(BitConverter.ToSingle(buffer, offset),
@@ -1563,7 +1604,7 @@ namespace DS4Windows
                 };
             }
 
-            internal static bool IsIeeeFloatCaptureFormat(
+            internal static bool IsIeeeFloatFormat(
                 WaveFormat format) =>
                 format?.Encoding == WaveFormatEncoding.IeeeFloat ||
                 format is WaveFormatExtensible extensible &&
@@ -1578,34 +1619,30 @@ namespace DS4Windows
                     value | unchecked((int)0xFF000000);
             }
 
-            private static void WriteSample(byte[] buffer, int offset,
-                WaveFormat format, float sample)
+            private static void WriteUsbSample(Span<byte> output,
+                int sampleBits, bool ieeeFloat, float sample)
             {
                 sample = Math.Clamp(sample, -1.0f, 1.0f);
-                if (format.Encoding == WaveFormatEncoding.IeeeFloat &&
-                    format.BitsPerSample == 32)
+                if (ieeeFloat)
                 {
-                    BitConverter.TryWriteBytes(buffer.AsSpan(offset, 4),
-                        sample);
+                    BinaryPrimitives.WriteSingleLittleEndian(output, sample);
                     return;
                 }
-                switch (format.BitsPerSample)
+                switch (sampleBits)
                 {
                     case 16:
-                        BinaryPrimitives.WriteInt16LittleEndian(
-                            buffer.AsSpan(offset, 2),
+                        BinaryPrimitives.WriteInt16LittleEndian(output,
                             (short)Math.Round(sample * short.MaxValue));
                         break;
                     case 24:
                         int value24 = (int)Math.Round(sample * 8388607.0f);
-                        buffer[offset] = (byte)value24;
-                        buffer[offset + 1] = (byte)(value24 >> 8);
-                        buffer[offset + 2] = (byte)(value24 >> 16);
+                        output[0] = (byte)value24;
+                        output[1] = (byte)(value24 >> 8);
+                        output[2] = (byte)(value24 >> 16);
                         break;
                     case 32:
-                        BinaryPrimitives.WriteInt32LittleEndian(
-                            buffer.AsSpan(offset, 4),
-                            (int)Math.Round(sample * int.MaxValue));
+                        BinaryPrimitives.WriteInt32LittleEndian(output,
+                            (int)Math.Round(sample * (double)int.MaxValue));
                         break;
                 }
             }

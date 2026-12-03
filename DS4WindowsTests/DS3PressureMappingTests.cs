@@ -132,6 +132,71 @@ public sealed class DS3PressureMappingTests
     }
 
     [TestMethod]
+    public void ShortOscMappedTapRunsTheProfileMacroAndConsumesTriangle()
+    {
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Triangle)
+            .UpdateSettings(false, new[] { 77, 77 }, string.Empty, DS4KeyType.Macro);
+        var queue = new OscMappedButtonState();
+        Assert.IsTrue(OscMappedButtonState.TryReadCommand("triangle", 1, out DS4Controls triangle, out bool pressed));
+        queue.Set(device, 1, triangle, pressed);
+        queue.Set(device, 1, triangle, false); // Both packets arrived before the first report.
+
+        var input = new DS4State();
+        OscMappedButtonState.Apply(input, queue.Read(device, 1));
+        Assert.IsTrue(input.Triangle);
+        var mapped = new DS4State();
+        Mapping.MapCustom(Slot, input, mapped, new DS4StateExposed(input), mouse, service);
+        Assert.IsFalse(mapped.Triangle);
+        Assert.IsTrue(SpinWait.SpinUntil(() => Volatile.Read(ref handler.KeyReleases) == 1, TimeSpan.FromSeconds(2)));
+        Assert.AreEqual(1, handler.KeyPresses);
+
+        input = new DS4State();
+        Assert.AreEqual(0UL, queue.Read(device, 1));
+        Mapping.MapCustom(Slot, input, mapped, new DS4StateExposed(input), mouse, service);
+        Assert.IsFalse(mapped.Triangle);
+    }
+
+    [TestMethod]
+    public void OscMappedButtonStateClearsOnProfileChangesAndPreservesPhysicalHolds()
+    {
+        var queue = new OscMappedButtonState();
+        queue.Set(device, 1, DS4Controls.Triangle, true);
+        var input = new DS4State { Cross = true };
+        OscMappedButtonState.Apply(input, queue.Read(device, 1));
+        Assert.IsTrue(input.Triangle && input.Cross);
+        Assert.AreEqual(0UL, queue.Read(device, 2));
+
+        queue.Set(device, 2, DS4Controls.Cross, true);
+        queue.Set(device, 2, DS4Controls.Cross, false);
+        OscMappedButtonState.Apply(input, queue.Read(device, 2));
+        OscMappedButtonState.Apply(input, queue.Read(device, 2));
+        Assert.IsTrue(input.Cross, "An OSC release cannot release a physical hold.");
+        Assert.IsFalse(OscMappedButtonState.TryReadCommand("triangle", 2, out _, out _));
+    }
+
+    [TestMethod]
+    public void PhysicalPressureFollowsRemappingToVirtualDualShock3()
+    {
+        Global.store.outputDevType[Slot] = OutContType.ViiperDS3;
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Cross).UpdateSettings(false, X360Controls.LB, string.Empty, DS4KeyType.None);
+        Global.store.GetDS4CSetting(Slot, DS4Controls.L1).UpdateSettings(false, X360Controls.DpadUp, string.Empty, DS4KeyType.None);
+        DS4State source = device.getCurrentStateRef();
+        var mapped = new DS4State();
+        foreach (byte pressure in new byte[] { 37, 117, 249, 0 })
+        {
+            source.Cross = pressure > 0;
+            source.L1 = pressure > 0;
+            source.DS3Pressure = new(true, 0, 0, 0, 0, pressure, 0, 0, 0, pressure, 0);
+            source.CopyExtrasTo(mapped);
+            Mapping.MapCustom(Slot, source, mapped, new DS4StateExposed(source), mouse, service);
+            byte[] output = DualShock3OutputReport.Build(mapped, Slot);
+            Assert.AreEqual(pressure, output[14], "L1 pressure should follow to D-pad up.");
+            Assert.AreEqual(pressure, output[20], "Cross pressure should follow to L1.");
+            Assert.AreEqual((byte)0, output[24], "Cross should release under its remap.");
+        }
+    }
+
+    [TestMethod]
     public void PressureChangesDoNotPulseOrScaleKeyboardAssignments()
     {
         Global.store.ds3PressureSettings[Slot].SetRange(10, 80);

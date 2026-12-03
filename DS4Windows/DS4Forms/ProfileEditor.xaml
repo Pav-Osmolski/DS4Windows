@@ -116,28 +116,35 @@
                                           >
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Source="/DS4Windows;component/Resources/DualShock 4 Controller.png"
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/DualShock3/Front.png"
+                                                   Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
+                                            <TextBlock Text="DualShock 3" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </ComboBoxItem>
+                                    <ComboBoxItem>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/DualShock4/Front.png"
                                                    Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
                                             <TextBlock Text="DualShock 4" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </ComboBoxItem>
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Source="/DS4Windows;component/Resources/DualSense Controller.png"
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/DualSense/Front.png"
                                                    Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
                                             <TextBlock Text="DualSense" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </ComboBoxItem>
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Source="/DS4Windows;component/Resources/DualSense Edge Controller.png"
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/DualSenseEdge/Front.png"
                                                    Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
                                             <TextBlock Text="DualSense Edge" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </ComboBoxItem>
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Source="/DS4Windows;component/Resources/Switch 2 Pro Controller.png"
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/Switch2Pro/Front.png"
                                                    Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
                                             <TextBlock Text="Switch 2 Pro" VerticalAlignment="Center" />
                                         </StackPanel>
@@ -179,7 +186,7 @@
                                     </ComboBoxItem>
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Source="/DS4Windows;component/Resources/Switch 2 GameCube Controller.png"
+                                            <Image Source="/DS4Windows;component/Resources/Controllers/Switch2GameCube/Front.png"
                                                    Width="44" Height="26" Stretch="Uniform" Margin="0,0,9,0" />
                                             <TextBlock Text="GameCube Controller" VerticalAlignment="Center" />
                                         </StackPanel>
@@ -1401,6 +1408,7 @@
                                         <TextBlock Text="{lex:Loc Strings:DS3PressureExample}" Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" Margin="0,16,0,0"/>
                                     </StackPanel>
                                 </Border>
+                                <local:DualShock3PressureEditor/>
                             </StackPanel>
                         </ScrollViewer>
                         </Grid>
@@ -3354,6 +3362,7 @@
                                                     <ComboBoxItem Content="Xbox One / Series"/>
                                                     <ComboBoxItem Content="GameCube Controller" ToolTip="Emulates Nintendo’s wireless GameCube Controller for Switch 2."/>
                                                     <ComboBoxItem Content="Generic Joystick" ToolTip="Input-only DirectInput and WinMM joystick."/>
+                                                    <ComboBoxItem Content="DualShock 3" ToolTip="PlayStation 3 controller with pressure-sensitive buttons."/>
                                                 </ComboBox>
                                             </StackPanel>
                                             <TextBlock x:Name="outputControllerHintText" TextWrapping="Wrap" MaxWidth="430" Margin="6,0,0,8" Opacity="0.78" HorizontalAlignment="Left"/>

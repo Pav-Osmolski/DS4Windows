@@ -536,15 +536,65 @@ namespace DS4WindowsTests
             Assert.AreEqual(NAudio.Wave.WaveFormatEncoding.Extensible,
                 extensible.Encoding);
             Assert.IsTrue(AudioHapticsService.SlotRuntime
-                .IsIeeeFloatCaptureFormat(extensible),
+                .IsIeeeFloatFormat(extensible),
                 "Processed app routes expose float PCM through an extensible header.");
             Assert.IsTrue(AudioHapticsService.SlotRuntime
-                .IsIeeeFloatCaptureFormat(
+                .IsIeeeFloatFormat(
                     NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(
                         48000, 2)));
             Assert.IsFalse(AudioHapticsService.SlotRuntime
-                .IsIeeeFloatCaptureFormat(new NAudio.Wave.WaveFormat(
+                .IsIeeeFloatFormat(new NAudio.Wave.WaveFormat(
                     48000, 16, 2)));
+        }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void UsbAudioHapticsEncodesFloatRearChannels(bool extensible)
+        {
+            const int sampleRate = 48000;
+            NAudio.Wave.WaveFormat format = extensible
+                ? new NAudio.Wave.WaveFormatExtensible(sampleRate, 32, 4)
+                : NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(sampleRate, 4);
+            Assert.IsTrue(AudioHapticsService.SlotRuntime.SupportsUsbHapticsFormat(format));
+
+            var source = new byte[AudioHapticsService.SlotRuntime.FrameBytes];
+            for (int index = 0; index < source.Length; index += 2)
+            {
+                source[index] = 32;
+                source[index + 1] = unchecked((byte)-64);
+            }
+            var output = Enumerable.Repeat((byte)0xFF, format.BlockAlign * 512).ToArray();
+            AudioHapticsService.SlotRuntime.EncodeUsbHapticsFrame(source, format, output);
+            for (int frame = 0; frame < output.Length; frame += format.BlockAlign)
+            {
+                Assert.AreEqual(0, BitConverter.ToInt32(output, frame));
+                Assert.AreEqual(0, BitConverter.ToInt32(output, frame + 4));
+                Assert.AreEqual(32f / 127f, BitConverter.ToSingle(output, frame + 8), 0.000001f);
+                Assert.AreEqual(-64f / 127f, BitConverter.ToSingle(output, frame + 12), 0.000001f);
+            }
+        }
+
+        [TestMethod]
+        public void UsbAudioHapticsPcm32DoesNotWrapAtFullScale()
+        {
+            var format = new NAudio.Wave.WaveFormat(48000, 32, 4);
+            Assert.IsTrue(AudioHapticsService.SlotRuntime.SupportsUsbHapticsFormat(format));
+            Assert.IsFalse(AudioHapticsService.SlotRuntime.SupportsUsbHapticsFormat(
+                new NAudio.Wave.WaveFormat(48000, 16, 2)));
+            Assert.IsFalse(AudioHapticsService.SlotRuntime.SupportsUsbHapticsFormat(
+                new NAudio.Wave.WaveFormat(48000, 8, 4)));
+
+            var source = new byte[AudioHapticsService.SlotRuntime.FrameBytes];
+            for (int index = 0; index < source.Length; index += 2)
+            {
+                source[index] = 127;
+                source[index + 1] = 128;
+            }
+            var output = new byte[format.BlockAlign];
+            AudioHapticsService.SlotRuntime.EncodeUsbHapticsFrame(source, format, output);
+            Assert.AreEqual(int.MaxValue, BitConverter.ToInt32(output, 8));
+            Assert.AreEqual(-int.MaxValue, BitConverter.ToInt32(output, 12));
         }
 
         [TestMethod]

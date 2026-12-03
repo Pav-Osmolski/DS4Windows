@@ -5,6 +5,13 @@ namespace DS4Windows;
 /// <summary>Profile range for DS3 button pressure mapped to analogue output axes.</summary>
 public sealed class DS3ButtonPressureSettings
 {
+    private DualShock3PressureRule[] outputRules = [];
+    internal DualShock3PressureRule[] OutputRules
+    {
+        get => System.Threading.Volatile.Read(ref outputRules);
+        set => System.Threading.Volatile.Write(ref outputRules, value);
+    }
+
     public int StartPercent { get; private set; }
     public int FullPercent { get; private set; } = 100;
 
@@ -14,7 +21,11 @@ public sealed class DS3ButtonPressureSettings
         FullPercent = Math.Clamp(fullPercent, StartPercent + 1, 100);
     }
 
-    public void Reset() => SetRange(0, 100);
+    public void Reset()
+    {
+        SetRange(0, 100);
+        OutputRules = [];
+    }
 
     public byte Map(byte pressure)
     {
