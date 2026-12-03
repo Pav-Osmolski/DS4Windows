@@ -101,14 +101,16 @@ class LocalizationPackageTests(unittest.TestCase):
 
     def test_dsx_effect_notice_is_shipped_with_binary_packages(self):
         relative = "Resources/DsxTriggerEffects.NOTICE.txt"
-        notice = (REPOSITORY / "DS4Windows" / relative).read_text(encoding="utf-8")
+        source = "Resources/Notices/DsxTriggerEffects.NOTICE.txt"
+        notice = (REPOSITORY / "DS4Windows" / source).read_text(encoding="utf-8")
         self.assertIn('Copyright (c) 2021-2022 John "Nielk1" Klein', notice)
         self.assertIn("Permission is hereby granted", notice)
         self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', notice)
         project = ET.parse(REPOSITORY / "DS4Windows" / "DS4WinWPF.csproj")
         entries = [entry for entry in project.findall(".//Content")
-                   if entry.get("Include", "").replace("\\", "/") == relative]
+                   if entry.get("Include", "").replace("\\", "/") == source]
         self.assertEqual(1, len(entries))
+        self.assertEqual(relative, entries[0].findtext("Link").replace("\\", "/"))
         self.assertEqual("PreserveNewest", entries[0].findtext("CopyToPublishDirectory"))
         self.assertIn(relative, REQUIRED)
         self.assertIn(relative, VALIDATOR.REQUIRED_PUBLISH_FILES)
