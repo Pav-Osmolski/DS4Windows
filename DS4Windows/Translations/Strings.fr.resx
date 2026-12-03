@@ -7018,4 +7018,10 @@ Le backup : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>La transmission de microphone nécessite une interface audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Le transfert de microphone nécessite une interface audio VIIPER PlayStation. Windows peut toujours utiliser le microphone USB physique directement.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Aucune manette détectée. Connectez une manette en USB ou en Bluetooth et vérifiez que son type est activé.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Relance l’étalonnage du gyroscope de la manette sélectionnée. Posez-la sur une surface stable et laissez-la immobile environ cinq secondes après avoir cliqué.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Connectez et sélectionnez une manette avant d’étalonner son gyroscope.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Étalonnage du gyroscope de {0} en cours. Laissez la manette immobile.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Étalonnage du gyroscope de {0} terminé.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>L’étalonnage du gyroscope s’est arrêté, car {0} a été déconnecté.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>L’étalonnage du gyroscope de {0} n’a pas abouti. Laissez la manette immobile et réessayez.</value></data>
 </root>

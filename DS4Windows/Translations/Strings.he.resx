@@ -6994,4 +6994,10 @@
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>העברת מיקרופון דורשת ממשק אודיו VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>העברת מיקרופון דורשת ממשק אודיו VIIPER PlayStation. Windows עדיין יכול להשתמש במיקרופון הפיזי USB ישירות.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>לא זוהו בקרים. חברו בקר באמצעות USB או Bluetooth ובדקו שסוג הבקר מופעל.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>הפעלה מחדש של כיול הג׳יירוסקופ בבקר שנבחר. הנח את הבקר על משטח יציב והשאר אותו ללא תנועה במשך כחמש שניות לאחר הלחיצה.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>יש לחבר ולבחור בקר לפני כיול הג׳יירוסקופ שלו.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>כיול הג׳יירוסקופ של {0} התחיל. יש להשאיר את הבקר ללא תנועה.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>כיול הג׳יירוסקופ של {0} הסתיים.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>כיול הג׳יירוסקופ הופסק כי {0} התנתק.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>כיול הג׳יירוסקופ של {0} לא הושלם. יש להשאיר את הבקר ללא תנועה ולנסות שוב.</value></data>
 </root>

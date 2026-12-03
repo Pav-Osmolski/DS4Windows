@@ -6994,4 +6994,10 @@ El backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>La transmisión de micrófonos requiere una interfaz de audio VIIPER PlayStation. Windows todavía puede usar el micrófono físico USB directamente.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>No se detectó ningún mando. Conecta uno por USB o Bluetooth y comprueba que su tipo esté habilitado.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Reinicia la calibración del giroscopio del mando seleccionado. Déjalo sobre una superficie estable y mantenlo inmóvil unos cinco segundos después de pulsar.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Conecta y selecciona un mando antes de calibrar su giroscopio.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Se ha iniciado la calibración del giroscopio de {0}. Mantén el mando inmóvil.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Se ha completado la calibración del giroscopio de {0}.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>La calibración del giroscopio se detuvo porque se desconectó {0}.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>No se completó la calibración del giroscopio de {0}. Mantén el mando inmóvil e inténtalo de nuevo.</value></data>
 </root>

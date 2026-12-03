@@ -6994,4 +6994,10 @@ och backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Mikrofonöverföring behöver ett VIIPER PlayStation ljudgränssnitt.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Mikrofonöverföring behöver ett VIIPER PlayStation ljudgränssnitt. Windows kan fortfarande använda den fysiska USB-mikrofonen direkt.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Inga handkontroller hittades. Anslut en handkontroll via USB eller Bluetooth och kontrollera att typen är aktiverad.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Starta om gyrokalibreringen för den valda handkontrollen. Lägg den på ett stabilt underlag och låt den ligga stilla i ungefär fem sekunder efter klicket.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Anslut och välj en handkontroll innan du kalibrerar gyrot.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Gyrokalibrering startad för {0}. Håll handkontrollen stilla.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Gyrokalibrering slutförd för {0}.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Gyrokalibreringen avbröts eftersom {0} kopplades från.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Gyrokalibreringen för {0} slutfördes inte. Håll handkontrollen stilla och försök igen.</value></data>
 </root>

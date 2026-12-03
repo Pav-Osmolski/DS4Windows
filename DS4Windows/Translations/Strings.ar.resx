@@ -6999,4 +6999,10 @@ Backup : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى رابط أندرويد VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>يحتاج إرسال الميكروفون إلى VIIPER PlayStation رابط الصوت. Windows لا يزال يستطيع استخدام ميكروفون USB الفيزيائي مباشرة.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>لم يتم اكتشاف أي وحدة تحكم. وصّل وحدة تحكم عبر USB أو Bluetooth وتأكد من تفعيل نوعها.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>أعد بدء معايرة الجيروسكوب لوحدة التحكم المحددة. ضعها على سطح ثابت وأبقها ساكنة لنحو خمس ثوانٍ بعد النقر.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>صِل وحدة تحكم وحددها قبل معايرة الجيروسكوب.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>بدأت معايرة الجيروسكوب لوحدة التحكم {0}. أبقها ساكنة.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>اكتملت معايرة الجيروسكوب لوحدة التحكم {0}.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>توقفت معايرة الجيروسكوب بسبب انقطاع اتصال {0}.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>لم تكتمل معايرة الجيروسكوب لوحدة التحكم {0}. أبقها ساكنة وحاول مجددًا.</value></data>
 </root>

@@ -7001,4 +7001,10 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面。</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>麥克風轉發需要一個 VIIPER PlayStation 音訊介面. Windows 仍然可以直接使用物理 USB 麥克風。</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>未偵測到控制器。請透過 USB 或藍牙連接控制器，並確認已啟用對應的控制器類型。</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>重新校準所選控制器的陀螺儀。請將控制器放在穩固的表面上，按下後保持靜止約五秒。</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>請先連線並選取控制器，再校準其陀螺儀。</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>已開始校準 {0} 的陀螺儀。請保持控制器靜止。</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>{0} 的陀螺儀校準已完成。</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>{0} 已中斷連線，陀螺儀校準已停止。</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>{0} 的陀螺儀校準未完成。請保持控制器靜止後再試一次。</value></data>
 </root>

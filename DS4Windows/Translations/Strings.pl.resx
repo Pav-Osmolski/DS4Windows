@@ -6995,4 +6995,10 @@ i backup: </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Przesyłanie mikrofonu wymaga interfejsu audio VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Przesyłanie mikrofonu wymaga interfejsu audio VIIPER PlayStation. Windows nadal może bezpośrednio korzystać z fizycznego mikrofonu USB.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nie wykryto kontrolerów. Podłącz kontroler przez USB lub Bluetooth i upewnij się, że obsługa jego typu jest włączona.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Uruchom ponownie kalibrację żyroskopu wybranego kontrolera. Połóż go na stabilnej powierzchni i nie poruszaj nim przez około pięć sekund po kliknięciu.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Podłącz i wybierz kontroler przed kalibracją żyroskopu.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Rozpoczęto kalibrację żyroskopu kontrolera {0}. Nie poruszaj kontrolerem.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Kalibracja żyroskopu kontrolera {0} została zakończona.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Kalibracja żyroskopu została przerwana, ponieważ kontroler {0} został rozłączony.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Nie udało się ukończyć kalibracji żyroskopu kontrolera {0}. Nie poruszaj kontrolerem i spróbuj ponownie.</value></data>
 </root>

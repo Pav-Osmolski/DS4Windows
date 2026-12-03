@@ -6991,4 +6991,10 @@ Zálohování : </value>
   <data name="UI_DBD760A7D8AF4F61" xml:space="preserve"><value>Přenos mikrofonu vyžaduje audio rozhraní VIIPER PlayStation.</value></data>
   <data name="UI_F40D71F247392921" xml:space="preserve"><value>Přeposílání mikrofonu vyžaduje audio rozhraní VIIPER PlayStation. Windows může stále používat fyzický mikrofon USB přímo.</value></data>
   <data name="UI_8BB20A946A4FCB61" xml:space="preserve"><value>Nebyly zjištěny žádné ovladače. Připojte ovladač přes USB nebo Bluetooth a ověřte, že je jeho typ povolen.</value></data>
+  <data name="OverviewGyroCalibrationHelp" xml:space="preserve"><value>Restartujte kalibraci gyroskopu vybraného ovladače. Položte jej na stabilní povrch a po kliknutí jím asi pět sekund nehýbejte.</value></data>
+  <data name="UI_E0C80C5C572E2C0B" xml:space="preserve"><value>Před kalibrací gyroskopu připojte a vyberte ovladač.</value></data>
+  <data name="UI_E52BAC1029BE74DF" xml:space="preserve"><value>Spuštěna kalibrace gyroskopu ovladače {0}. Nehýbejte ovladačem.</value></data>
+  <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Kalibrace gyroskopu ovladače {0} byla dokončena.</value></data>
+  <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Kalibrace gyroskopu byla zastavena, protože se ovladač {0} odpojil.</value></data>
+  <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Kalibrace gyroskopu ovladače {0} nebyla dokončena. Nehýbejte ovladačem a zkuste to znovu.</value></data>
 </root>
