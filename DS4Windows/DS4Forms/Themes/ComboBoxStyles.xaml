@@ -195,8 +195,8 @@
     </Style>
     <Style x:Key="AppInsetComboBoxItemStyle" TargetType="ComboBoxItem">
         <Setter Property="local:InsetComboBox.Enabled" Value="True"/>
-        <Setter Property="MinHeight" Value="32"/>
-        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="MinHeight" Value="{DynamicResource AppDropDownHeight}"/>
+        <Setter Property="Padding" Value="10,5"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
@@ -260,5 +260,10 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+    <Style x:Key="AppLegacyComboBoxItemStyle" TargetType="ComboBoxItem"
+           BasedOn="{StaticResource AppInsetComboBoxItemStyle}">
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Padding" Value="10,7"/>
     </Style>
 </ResourceDictionary>

@@ -129,6 +129,12 @@ public class NavigationAndDropdownRegressionTests
                 var popup = (Popup)combo.Template.FindName("PART_Popup", combo);
                 var content = (Border)popup.Child;
                 ThemeConsistencyValidation.Layout(content, 280, 173);
+                if (fontSize == 14)
+                    for (int index = 0; index < combo.Items.Count; index++)
+                    {
+                        var row = (ComboBoxItem)combo.ItemContainerGenerator.ContainerFromIndex(index);
+                        Assert.AreEqual(34d, row.ActualHeight, 0.01, $"{theme} row {index}");
+                    }
                 var scroll = ThemeConsistencyValidation.Visuals(content).OfType<ScrollViewer>().First();
                 Assert.IsFalse(scroll.CanContentScroll, "Popup offsets must use pixels, not partially filled logical item pages.");
                 scroll.ScrollToEnd(); DisclosureAnimationTests.Pump(30); content.UpdateLayout();
@@ -141,7 +147,13 @@ public class NavigationAndDropdownRegressionTests
                 Assert.IsTrue(gap >= -.1 && gap <= 2, theme + " bottom gap: " + gap);
                 scroll.ScrollToVerticalOffset(0); DisclosureAnimationTests.Pump(30); content.UpdateLayout();
                 Assert.AreEqual(0d, scroll.VerticalOffset, .01, "Reset before pointer entry");
-                var edge = (ComboBoxItem)combo.ItemContainerGenerator.ContainerFromIndex(5);
+                var edge = Enumerable.Range(0, combo.Items.Count)
+                    .Select(index => (ComboBoxItem)combo.ItemContainerGenerator.ContainerFromIndex(index))
+                    .First(row =>
+                    {
+                        double top = row.TransformToAncestor(presenter).Transform(new Point()).Y;
+                        return top < presenter.ActualHeight && top + row.ActualHeight > presenter.ActualHeight;
+                    });
                 var mouse = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
                 Assert.IsTrue(InsetComboBox.GetEnabled(edge), "Item behavior must be enabled.");
                 Assert.AreSame(combo, ItemsControl.ItemsControlFromItemContainer(edge), "Item must retain its ComboBox owner.");

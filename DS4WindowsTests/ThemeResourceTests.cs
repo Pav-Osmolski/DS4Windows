@@ -109,6 +109,12 @@ namespace DS4WindowsTests
                                 Assert.IsGreaterThanOrEqualTo(thumbnail.Height, availableHeight,
                                     $"The selected thumbnail must fit: {thumbnail.Source}.");
                             }
+                            selector.ApplyTemplate();
+                            var popup = (System.Windows.Controls.Primitives.Popup)selector.Template.FindName("PART_Popup", selector);
+                            ThemeConsistencyValidation.Layout((FrameworkElement)popup.Child, 240, 430);
+                            foreach (ComboBoxItem item in selector.Items)
+                                Assert.AreEqual(40d, item.ActualHeight, 0.01, "Controller map thumbnails retain their taller rows.");
+
                             ValidateDualShock3Hover(editor, resultsDirectory, renderedFiles);
                         }
                         selector.SelectedIndex = 1;

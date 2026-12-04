@@ -13,6 +13,9 @@
              mc:Ignorable="d" 
              d:DesignHeight="380" d:DesignWidth="800">
     <UserControl.Resources>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource ComboBoxStyle}">
+            <Setter Property="ItemContainerStyle" Value="{DynamicResource AppLegacyComboBoxItemStyle}"/>
+        </Style>
         <Style x:Key="AutoProfileToolbarButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
             <Setter Property="VerticalAlignment" Value="Top"/>
             <Setter Property="Margin" Value="0,0,8,6"/>

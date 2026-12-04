@@ -617,7 +617,7 @@ public sealed class ControllerOverviewAudioTests
             overview.DataContext = joystickModel;
             overview.UpdateLayout();
             var selector = (ComboBox)overview.FindName("outputControllerCombo");
-            var selected = selector.SelectedItem as OverviewOutputControllerChoice;
+            var selected = selector.SelectedItem as OutputControllerChoice;
             Assert.IsNotNull(selected, "The joystick profile must not leave the Overview selector blank.");
             Assert.AreEqual(OutContType.ViiperGenericJoystick, selected.Type);
             Assert.AreEqual(selected.Name, joystickModel.SelectedOutputControllerName);

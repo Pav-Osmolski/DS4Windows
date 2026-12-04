@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Markup;
@@ -294,6 +295,40 @@ public sealed class SidebarIconTests
                 Assert.AreEqual(new Size(20, 20), image.RenderSize);
                 AssertVerticallyCentered(content, image);
                 AssertVerticallyCentered(content, label);
+            }
+        });
+    }
+
+    [TestMethod]
+    [DataRow("appThemeCom", 38, 24)]
+    [DataRow("sidebarIconCombo", 24, 24)]
+    [DataRow("useIconChoiceCom", 20, 20)]
+    public void AppearancePopupRowsFitOriginalArtworkAtStandardHeight(string name, int width, int height)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var model = (SettingsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(SettingsViewModel));
+            var combo = LayoutAppearanceCombo(name, model);
+            var popup = (Popup)combo.Template.FindName("PART_Popup", combo);
+            ThemeConsistencyValidation.Layout((FrameworkElement)popup.Child, 300, 500);
+            Assert.IsGreaterThan(0, combo.Items.Count);
+
+            for (int index = 0; index < combo.Items.Count; index++)
+            {
+                var row = (ComboBoxItem)combo.ItemContainerGenerator.ContainerFromIndex(index);
+                Assert.AreEqual(34d, row.ActualHeight, 0.01, $"{name} row {index}");
+
+                var visuals = Visuals(row);
+                FrameworkElement artwork = name == "appThemeCom"
+                    ? (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(
+                        visuals.OfType<TextBlock>().Single(block => block.Text == "Aa")))
+                    : visuals.OfType<Image>().Single();
+
+                Rect bounds = artwork.TransformToAncestor(row).TransformBounds(new Rect(artwork.RenderSize));
+                Assert.AreEqual(width, bounds.Width, 0.01);
+                Assert.AreEqual(height, bounds.Height, 0.01);
+                Assert.IsTrue(bounds.Top >= 0 && bounds.Bottom <= row.ActualHeight);
+                AssertVerticallyCentered(row, artwork);
             }
         });
     }

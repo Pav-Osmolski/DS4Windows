@@ -1,4 +1,9 @@
 using System;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using DS4Windows;
 using DS4Windows.InputDevices;
 using DS4WinWPF.DS4Forms.ViewModels;
@@ -235,32 +240,62 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
-        public void EveryPhysicalFamilyRetainsEveryVirtualPadChoice()
+        [DoNotParallelize]
+        public void ProfileEditorAndOverviewUseTheSameOrderedControllerChoices()
         {
-            // Physical capabilities may filter hardware-only profile panels,
-            // but they never filter the shared virtual-output selection.
-            OutContType[] expected =
+            HeadlessWpfDispatcher.Invoke(() =>
             {
-                OutContType.ViiperDS4,
-                OutContType.ViiperX360,
-                OutContType.ViiperDualSense,
-                OutContType.ViiperDualSenseEdge,
-                OutContType.ViiperSwitch2Pro,
-                OutContType.ViiperXboxOne,
-            };
-
-            foreach (InputDeviceType physicalDeviceType in
-                Enum.GetValues<InputDeviceType>())
-            {
-                _ = ControllerUiCapabilities.For(physicalDeviceType);
-                for (int index = 0; index < expected.Length; index++)
+                RuntimeHelpers.RunClassConstructor(typeof(Application).TypeHandle);
+                int slot = Global.TEST_PROFILE_INDEX;
+                OutContType saved = Global.OutContType[slot];
+                OutContType temporary = Global.outDevTypeTemp[slot];
+                try
                 {
-                    Assert.AreEqual(expected[index],
-                        ProfileSettingsViewModel.GetOutputControllerType(index),
-                        $"Physical type {physicalDeviceType} lost virtual " +
-                        $"output {expected[index]}.");
+                    var overview = (MainWindowsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(MainWindowsViewModel));
+                    OutContType[] expected =
+                    {
+                        OutContType.ViiperX360, OutContType.ViiperXboxOne,
+                        OutContType.ViiperDS3, OutContType.ViiperDS4,
+                        OutContType.ViiperDualSense, OutContType.ViiperDualSenseEdge,
+                        OutContType.ViiperSwitch2Pro, OutContType.ViiperGameCube,
+                        OutContType.ViiperGenericJoystick,
+                    };
+
+                    Global.OutContType[slot] = OutContType.DS4;
+                    var profile = new ProfileSettingsViewModel(slot, InputDeviceType.SwitchPro);
+                    Assert.AreSame(overview.OutputControllerChoices, profile.OutputControllerChoices);
+                    CollectionAssert.AreEqual(expected, profile.OutputControllerChoices.Select(choice => choice.Type).ToArray());
+                    Assert.AreEqual(OutContType.ViiperDS4, profile.TempConType);
+
+                    var selector = new ComboBox
+                    {
+                        ItemsSource = profile.OutputControllerChoices,
+                        SelectedValuePath = nameof(OutputControllerChoice.Type),
+                    };
+                    selector.SetBinding(ComboBox.SelectedValueProperty,
+                        new Binding(nameof(ProfileSettingsViewModel.TempConType)) { Source = profile, Mode = BindingMode.TwoWay });
+                    Assert.AreEqual(OutContType.ViiperDS4, selector.SelectedValue);
+
+                    for (int index = 0; index < expected.Length; index++)
+                    {
+                        selector.SetCurrentValue(ComboBox.SelectedIndexProperty, index);
+                        Assert.AreEqual(expected[index], profile.TempConType);
+                        Assert.AreEqual(expected[index], Global.outDevTypeTemp[slot]);
+                    }
+                    profile.TempConType = OutContType.None;
+                    Assert.AreEqual(OutContType.ViiperGenericJoystick, profile.TempConType);
+                    Assert.AreEqual(OutContType.DS4, Global.OutContType[slot]);
+
+                    Global.OutContType[slot] = OutContType.X360;
+                    profile.UpdateLateProperties();
+                    Assert.AreEqual(OutContType.ViiperX360, profile.TempConType);
                 }
-            }
+                finally
+                {
+                    Global.OutContType[slot] = saved;
+                    Global.outDevTypeTemp[slot] = temporary;
+                }
+            });
         }
 
         [TestMethod]
@@ -471,6 +506,7 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DoNotParallelize]
         public void ProfileOutputSelectionPreservesCustomAudioProcessing()
         {
             int device = Global.TEST_PROFILE_INDEX;
@@ -488,14 +524,13 @@ namespace DS4WindowsTests
                 Global.DualSenseSpeakerBassBoost[device] = 6;
                 Global.DualSenseHeadphoneVolume[device] = 173;
 
-                int selectedIndex = 1;
-                Assert.IsTrue(ProfileSettingsViewModel
-                    .ApplyTemporaryOutputControllerSelection(device,
-                        ref selectedIndex, 2));
-
-                Assert.AreEqual(OutContType.ViiperDualSense,
-                    ProfileSettingsViewModel.GetOutputControllerType(
-                        selectedIndex));
+                HeadlessWpfDispatcher.Invoke(() =>
+                {
+                    RuntimeHelpers.RunClassConstructor(typeof(Application).TypeHandle);
+                    var profile = new ProfileSettingsViewModel(device);
+                    profile.TempConType = OutContType.ViiperDualSense;
+                    Assert.AreEqual(OutContType.ViiperDualSense, profile.TempConType);
+                });
                 Assert.AreEqual((byte)DualSenseSpeakerCompression.Strong,
                     Global.DualSenseSpeakerCompression[device]);
                 Assert.AreEqual((byte)6,
