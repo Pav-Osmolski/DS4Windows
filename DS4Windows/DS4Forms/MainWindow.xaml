@@ -481,6 +481,7 @@
                                         </Border>
                                         <WrapPanel VerticalAlignment="Center">
                                             <ComboBox Height="Auto" x:Name="profileSortCombo" MinWidth="150" Margin="0,0,10,6"
+                                                      ItemContainerStyle="{DynamicResource AppLegacyComboBoxItemStyle}"
                                                       Loaded="ProfileSortCombo_Loaded" SelectionChanged="ProfileSortCombo_SelectionChanged" />
                                             <WrapPanel x:Name="profileViewChoices" Loaded="ProfileViewChoices_Loaded" />
                                         </WrapPanel>

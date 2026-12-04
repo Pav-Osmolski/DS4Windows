@@ -2843,18 +2843,17 @@ namespace DS4WinWPF.DS4Forms
 
         private void OutConTypeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            int index = outConTypeCombo.SelectedIndex;
-            if (index >= 0)
-            {
-                if ((outConTypeCombo.IsDropDownOpen || outConTypeCombo.IsKeyboardFocusWithin) &&
-                    ViiperSetupManager.IsViiperOutputType(profileSettingsVM.TempConType))
-                {
-                    ViiperSetupManager.EnsureReadyWithPrompt(Application.Current.MainWindow);
-                }
+            if (outConTypeCombo.SelectedValue is not OutContType type)
+                return;
 
-                UpdateOutputControllerHint(profileSettingsVM.TempConType);
-                mappingListVM.UpdateMappingDevType(profileSettingsVM.TempConType);
+            if ((outConTypeCombo.IsDropDownOpen || outConTypeCombo.IsKeyboardFocusWithin) &&
+                ViiperSetupManager.IsViiperOutputType(type))
+            {
+                ViiperSetupManager.EnsureReadyWithPrompt(Application.Current.MainWindow);
             }
+
+            UpdateOutputControllerHint(type);
+            mappingListVM.UpdateMappingDevType(type);
         }
 
         private void UpdateOutputControllerHint(OutContType type)

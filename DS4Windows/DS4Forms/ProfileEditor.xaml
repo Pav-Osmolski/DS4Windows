@@ -112,6 +112,7 @@
                                 </StackPanel>
                                 <ComboBox x:Name="controllerDiagramSelector" Grid.Column="1"
                                           Width="218" Height="40" VerticalAlignment="Center"
+                                          ItemContainerStyle="{DynamicResource AppLegacyComboBoxItemStyle}"
                                           SelectionChanged="ControllerDiagramSelector_SelectionChanged">
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
@@ -3353,16 +3354,16 @@
                                         <StackPanel>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Label Content="{lex:Loc EmulatedController}" ToolTip="{lex:Loc OutContNotice}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"/>
-                                                <ComboBox x:Name="outConTypeCombo" Width="220" SelectedIndex="{Binding TempControllerIndex, FallbackValue=0}" IsEnabled="{Binding DInputOnly, Converter={StaticResource InverseBoolConverter}}" MinWidth="140" ToolTip="{lex:Loc OutContNotice}" MinHeight="34" VerticalAlignment="Center">
-                                                    <ComboBoxItem Content="DualShock 4"/>
-                                                    <ComboBoxItem Content="Xbox 360"/>
-                                                    <ComboBoxItem Content="DualSense"/>
-                                                    <ComboBoxItem Content="DualSense Edge"/>
-                                                    <ComboBoxItem Content="Switch 2 Pro"/>
-                                                    <ComboBoxItem Content="Xbox One / Series"/>
-                                                    <ComboBoxItem Content="GameCube Controller" ToolTip="Emulates Nintendo’s wireless GameCube Controller for Switch 2."/>
-                                                    <ComboBoxItem Content="Generic Joystick" ToolTip="Input-only DirectInput and WinMM joystick."/>
-                                                    <ComboBoxItem Content="DualShock 3" ToolTip="PlayStation 3 controller with pressure-sensitive buttons."/>
+                                                <ComboBox x:Name="outConTypeCombo" Width="220"
+                                                          ItemsSource="{Binding OutputControllerChoices}" DisplayMemberPath="Name"
+                                                          SelectedValuePath="Type" SelectedValue="{Binding TempConType, Mode=TwoWay}"
+                                                          IsEnabled="{Binding DInputOnly, Converter={StaticResource InverseBoolConverter}}"
+                                                          MinWidth="140" ToolTip="{lex:Loc OutContNotice}" MinHeight="34" VerticalAlignment="Center">
+                                                    <ComboBox.ItemContainerStyle>
+                                                        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource BridgeDropDownItemStyle}">
+                                                            <Setter Property="ToolTip" Value="{Binding ToolTip}"/>
+                                                        </Style>
+                                                    </ComboBox.ItemContainerStyle>
                                                 </ComboBox>
                                             </StackPanel>
                                             <TextBlock x:Name="outputControllerHintText" TextWrapping="Wrap" MaxWidth="430" Margin="6,0,0,8" Opacity="0.78" HorizontalAlignment="Left"/>

@@ -162,8 +162,8 @@
         </Setter>
     </Style>
     <Style x:Key="AppPopupCommandStyle" TargetType="Button">
-        <Setter Property="MinHeight" Value="32"/>
-        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="MinHeight" Value="{DynamicResource AppDropDownHeight}"/>
+        <Setter Property="Padding" Value="10,5"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
