@@ -7026,4 +7026,10 @@ Example: whyme_DS4Windows</value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Ολοκληρώθηκε η βαθμονόμηση γυροσκοπίου για το {0}.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Η βαθμονόμηση γυροσκοπίου σταμάτησε επειδή αποσυνδέθηκε το {0}.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Η βαθμονόμηση γυροσκοπίου για το {0} δεν ολοκληρώθηκε. Κρατήστε το χειριστήριο ακίνητο και δοκιμάστε ξανά.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Όνομα προϊόντος USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Επιλέξτε «Εφαρμογή» για να χρησιμοποιήσετε αυτό το χρώμα.</value>
+  </data>
 </root>

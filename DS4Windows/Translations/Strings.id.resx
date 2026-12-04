@@ -7022,4 +7022,10 @@ Untuk backup: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Kalibrasi giroskop untuk {0} selesai.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Kalibrasi giroskop dihentikan karena {0} terputus.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Kalibrasi giroskop untuk {0} belum selesai. Biarkan kontroler diam dan coba lagi.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Nama produk USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Pilih Terapkan untuk menggunakan warna ini.</value>
+  </data>
 </root>

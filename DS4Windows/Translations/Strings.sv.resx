@@ -7000,4 +7000,10 @@ och backup: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Gyrokalibrering slutförd för {0}.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Gyrokalibreringen avbröts eftersom {0} kopplades från.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Gyrokalibreringen för {0} slutfördes inte. Håll handkontrollen stilla och försök igen.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>USB-produktnamn</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Välj Verkställ för att använda den här färgen.</value>
+  </data>
 </root>

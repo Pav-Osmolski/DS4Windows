@@ -7030,4 +7030,10 @@ De backup: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Gyroscoopkalibratie voor {0} voltooid.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>De gyroscoopkalibratie is gestopt doordat de verbinding met {0} is verbroken.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>De gyroscoopkalibratie voor {0} is niet voltooid. Houd de controller stil en probeer het opnieuw.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>USB-productnaam</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Kies Toepassen om deze kleur te gebruiken.</value>
+  </data>
 </root>

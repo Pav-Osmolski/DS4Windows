@@ -7024,4 +7024,10 @@ Le backup : </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Étalonnage du gyroscope de {0} terminé.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>L’étalonnage du gyroscope s’est arrêté, car {0} a été déconnecté.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>L’étalonnage du gyroscope de {0} n’a pas abouti. Laissez la manette immobile et réessayez.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Nom du produit USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Sélectionnez « Appliquer » pour utiliser cette couleur.</value>
+  </data>
 </root>

@@ -7000,4 +7000,10 @@ El backup: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Se ha completado la calibración del giroscopio de {0}.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>La calibración del giroscopio se detuvo porque se desconectó {0}.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>No se completó la calibración del giroscopio de {0}. Mantén el mando inmóvil e inténtalo de nuevo.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Nombre del producto USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Selecciona «Aplicar» para usar este color.</value>
+  </data>
 </root>
