@@ -73,6 +73,7 @@ Open **Profile Editor → Advanced → Output** and choose **Emulated Controller
 | --- | --- | --- |
 | Xbox 360 | A starting point for games expecting XInput | Does not expose PlayStation touchpad/audio interfaces to the game |
 | Xbox One / Series | Games that support this output, including impulse-trigger feedback | Physical feedback still depends on the connected controller and translation settings |
+| DualShock 3 | Games or emulators with a DualShock 3 or pressure-capable input path | The game or emulator must read pressure values to use them. Pass through native pressure from a physical DualShock 3 or configure [pressure layers](profile-editor.md#dualshock-3-output-pressure) for digital controls. |
 | DualShock 4 | Games expecting a DS4, including compatible touchpad/lightbar/audio behaviour | Does not make a physical controller into a DualSense |
 | DualSense / DualSense Edge | Games supporting PlayStation output and native DualSense features | Advanced haptics require a compatible audio path; adaptive resistance needs physical DualSense/Edge triggers |
 | Switch 2 Pro | Software expecting the supported Nintendo output | Nintendo rumble translation does not reproduce adaptive-trigger resistance |
