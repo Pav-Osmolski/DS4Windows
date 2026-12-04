@@ -26,16 +26,6 @@
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="0,0,0,7" />
         </Style>
-        <Style x:Key="PresetButton" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
-            <Setter Property="MinHeight" Value="42" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-        </Style>
-        <Style x:Key="ActivePresetButton" TargetType="Button" BasedOn="{StaticResource BridgePrimaryButtonStyle}">
-            <Setter Property="MinHeight" Value="42" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-        </Style>
         <Style x:Key="ModernToggle" TargetType="CheckBox">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
@@ -153,12 +143,12 @@
                                     <ColumnDefinition Width="10" />
                                     <ColumnDefinition />
                                 </Grid.ColumnDefinitions>
-                                <Button x:Name="lowGainButton" Content="{lex:Loc Strings:UI_F793DE205EAD5AC3}" Tag="50" Style="{StaticResource PresetButton}"
+                                <Button x:Name="lowGainButton" Content="{lex:Loc Strings:UI_F793DE205EAD5AC3}" Tag="50" Style="{StaticResource BridgeChoiceButtonStyle}"
                                         Click="GainPreset_Click" />
                                 <Button x:Name="mediumGainButton" Grid.Column="2" Content="{lex:Loc Strings:UI_8E588CD187741F1C}" Tag="100"
-                                        Style="{StaticResource PresetButton}" Click="GainPreset_Click" />
+                                        Style="{StaticResource BridgeChoiceButtonStyle}" Click="GainPreset_Click" />
                                 <Button x:Name="highGainButton" Grid.Column="4" Content="{lex:Loc Strings:UI_C4EBC6D4A5832CD9}" Tag="150"
-                                        Style="{StaticResource PresetButton}" Click="GainPreset_Click" />
+                                        Style="{StaticResource BridgeChoiceButtonStyle}" Click="GainPreset_Click" />
                             </Grid>
 
                             <TextBlock Text="{lex:Loc Strings:UI_56CCD012FA61DD4B}" Style="{StaticResource FeatureLabel}" />
@@ -167,11 +157,11 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <ComboBox x:Name="sourceCombo" MinHeight="42"
+                                <ComboBox x:Name="sourceCombo"
                                           SelectionChanged="SourceCombo_SelectionChanged"
                                           DisplayMemberPath="DisplayName" />
                                 <Button Grid.Column="1" Content="&#xE72C;" FontFamily="Segoe MDL2 Assets"
-                                        Width="42" Height="42" Margin="8,0,0,0"
+                                        Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Margin="8,0,0,0"
                                         ToolTip="{lex:Loc Strings:UI_1BAF753F2B197388}"
                                         Click="RefreshSources_Click" />
                             </Grid>
@@ -265,13 +255,15 @@
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition />
+                                    <ColumnDefinition Width="10" />
                                     <ColumnDefinition />
                                 </Grid.ColumnDefinitions>
-                                <Button x:Name="mixModeButton" Content="{lex:Loc Strings:UI_DCE6EB4447EF655F}" MinHeight="40"
+                                <Button x:Name="mixModeButton" Content="{lex:Loc Strings:UI_DCE6EB4447EF655F}"
+                                        Style="{StaticResource BridgeChoiceButtonStyle}"
                                         Click="MixMode_Click"
                                         ToolTip="{lex:Loc Strings:UI_4B3DA22AF0A9A20F}" />
-                                <Button x:Name="replaceModeButton" Grid.Column="1" Content="{lex:Loc Strings:UI_95E154398A4BC009}"
-                                        MinHeight="40" Click="ReplaceMode_Click"
+                                <Button x:Name="replaceModeButton" Grid.Column="2" Content="{lex:Loc Strings:UI_95E154398A4BC009}"
+                                        Style="{StaticResource BridgeChoiceButtonStyle}" Click="ReplaceMode_Click"
                                         ToolTip="{lex:Loc Strings:UI_6E683F3EE32BF629}" />
                             </Grid>
                             <TextBlock x:Name="modeHelpText" Margin="0,8,0,0" TextWrapping="Wrap"
@@ -331,7 +323,7 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_14109BAE34F1E570}" Style="{StaticResource FeatureLabel}"
                                                    ToolTip="{lex:Loc Strings:UI_AFF4E1FA5E67A574}" />
-                                        <ComboBox x:Name="bassFocusCombo" MinHeight="38"
+                                        <ComboBox x:Name="bassFocusCombo"
                                                   SelectionChanged="BassFocusCombo_SelectionChanged">
                                             <ComboBoxItem Content="80 Hz" />
                                             <ComboBoxItem Content="160 Hz" />
@@ -342,7 +334,7 @@
                                     <StackPanel Grid.Column="2">
                                         <TextBlock Text="{lex:Loc Strings:UI_9061383B8E228EF3}" Style="{StaticResource FeatureLabel}"
                                                    ToolTip="{lex:Loc Strings:UI_0CA3A6E7FD1C8060}" />
-                                        <ComboBox x:Name="responseCombo" MinHeight="38"
+                                        <ComboBox x:Name="responseCombo"
                                                   SelectionChanged="ResponseCombo_SelectionChanged">
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_3EADECFBD53379B9}" />
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_B6EE7B3E8D9C49D8}" />
@@ -353,7 +345,7 @@
                                     <StackPanel Grid.Row="2">
                                         <TextBlock Text="{lex:Loc Strings:UI_70A5AE4AA40DC35B}" Style="{StaticResource FeatureLabel}"
                                                    ToolTip="{lex:Loc Strings:UI_F08FE5709F5BEB76}" />
-                                        <ComboBox x:Name="attackCombo" MinHeight="38"
+                                        <ComboBox x:Name="attackCombo"
                                                   SelectionChanged="AttackCombo_SelectionChanged">
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_E03B2E6B52C8FB89}" />
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_24BBF5E512D84C9D}" />
@@ -364,7 +356,7 @@
                                     <StackPanel Grid.Row="2" Grid.Column="2">
                                         <TextBlock Text="{lex:Loc Strings:UI_9EFB597C915414FD}" Style="{StaticResource FeatureLabel}"
                                                    ToolTip="{lex:Loc Strings:UI_A0A09846F6C64713}" />
-                                        <ComboBox x:Name="releaseCombo" MinHeight="38"
+                                        <ComboBox x:Name="releaseCombo"
                                                   SelectionChanged="ReleaseCombo_SelectionChanged">
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_827DEB019D72780D}" />
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_1E35938EBC875C2A}" />

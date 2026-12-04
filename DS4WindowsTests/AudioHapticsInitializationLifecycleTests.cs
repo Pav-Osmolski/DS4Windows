@@ -195,6 +195,39 @@ public sealed class AudioHapticsInitializationLifecycleTests
     }
 
     [TestMethod]
+    public void UsbPlaybackStoppedRejectsNewFramesAndRetiresTheFailedWriter()
+    {
+        var device = (DualSenseDevice)RuntimeHelpers.GetUninitializedObject(typeof(DualSenseDevice));
+        typeof(DS4Device).GetField("conType", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(device, ConnectionType.USB);
+        using var f = new Fixture(device: device);
+        var provider = new BufferedWaveProvider(WaveFormat.CreateIeeeFloatWaveFormat(48000, 4));
+        f.Set("usbProvider", provider);
+        Array.Fill(f.Get<byte[]>("writerFrame"), (byte)71);
+
+        f.Invoke("PublishStandaloneSonyFrame", true, 71);
+        int buffered = provider.BufferedBytes;
+        Assert.IsTrue(buffered > 0);
+
+        f.Invoke("OnUsbPlaybackStopped", null, new StoppedEventArgs(new InvalidOperationException("device invalidated")));
+        f.Invoke("OnUsbPlaybackStopped", null, new StoppedEventArgs(new InvalidOperationException("second notification")));
+        f.Invoke("PublishStandaloneSonyFrame", true, 71);
+
+        Assert.AreEqual(buffered, provider.BufferedBytes);
+        Assert.AreEqual(1L, f.Get<long>("standaloneWrites"));
+
+        f.Invoke("RunWriter", (Action)(() =>
+        {
+            try { f.Invoke("ThrowIfUsbPlaybackFailed"); }
+            catch (TargetInvocationException error) { throw error.InnerException; }
+        }));
+        Assert.AreEqual(0, provider.BufferedBytes);
+        Assert.AreEqual(1L, f.Get<long>("standaloneWriteFailures"));
+        Assert.AreEqual(1, f.Get<int>("writerFailed"));
+        StringAssert.Contains(f.Get<string>("writerFailureMessage"), "USB playback failed: device invalidated");
+    }
+
+    [TestMethod]
     public void DisposalContinuesPastFailedCaptureCleanupAndPreservesPrimaryDiagnostic()
     {
         using var f = new Fixture();

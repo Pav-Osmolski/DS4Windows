@@ -244,6 +244,7 @@ namespace DS4Windows
             private MMDevice captureEndpoint;
             private MMDevice usbOutputEndpoint;
             private WasapiOut usbOutput;
+            private Exception usbPlaybackFailure;
             private BufferedWaveProvider usbProvider;
             private byte[] usbScratch = Array.Empty<byte>();
             private int captureFramePosition;
@@ -1214,6 +1215,7 @@ namespace DS4Windows
                     EnsureNintendoOutput();
                     WaitUntil(clock, nextPacketTicks);
                     if (Volatile.Read(ref disposed) != 0) break;
+                    ThrowIfUsbPlaybackFailed();
                     nextPacketTicks += packetIntervalTicks;
                     packetPhaseRemainder += packetIntervalRemainder;
                     if (packetPhaseRemainder >= TargetSampleRate)
@@ -1500,6 +1502,7 @@ namespace DS4Windows
                 usbOutput = new WasapiOut(endpoint,
                     AudioClientShareMode.Shared, true,
                     UsbOutputLatencyMilliseconds);
+                usbOutput.PlaybackStopped += OnUsbPlaybackStopped;
                 usbOutput.Init(usbProvider);
                 usbOutput.Play();
                 string sampleEncoding = IsIeeeFloatFormat(format) ? "IEEE float" : "PCM";
@@ -1522,9 +1525,28 @@ namespace DS4Windows
                      extensible.SubFormat == AudioMediaSubtypes.MEDIASUBTYPE_PCM);
             }
 
+            private void OnUsbPlaybackStopped(object sender, StoppedEventArgs args)
+            {
+                // WasapiOut.Stop joins the playback thread. The callback only
+                // publishes the fault so the writer can retire the output safely.
+                if (Volatile.Read(ref disposed) == 0 && Volatile.Read(ref writerFailed) == 0)
+                    Interlocked.CompareExchange(ref usbPlaybackFailure,
+                        args.Exception ?? new InvalidOperationException("The USB audio stream stopped."), null);
+            }
+
+            private void ThrowIfUsbPlaybackFailed()
+            {
+                Exception failure = Volatile.Read(ref usbPlaybackFailure);
+                if (failure == null)
+                    return;
+
+                Interlocked.Increment(ref standaloneWriteFailures);
+                throw new InvalidOperationException($"USB playback failed: {failure.Message}", failure);
+            }
+
             private bool WriteUsbFrame(byte[] frame)
             {
-                if (usbProvider == null)
+                if (usbProvider == null || Volatile.Read(ref usbPlaybackFailure) != null)
                     return false;
 
                 WaveFormat format = usbProvider.WaveFormat;
@@ -1539,7 +1561,7 @@ namespace DS4Windows
                 }
                 EncodeUsbHapticsFrame(frame, format, usbScratch.AsSpan(0, bytesNeeded));
                 usbProvider.AddSamples(usbScratch, 0, bytesNeeded);
-                return true;
+                return Volatile.Read(ref usbPlaybackFailure) == null;
             }
 
             internal static void EncodeUsbHapticsFrame(ReadOnlySpan<byte> frame,
@@ -1714,6 +1736,8 @@ namespace DS4Windows
                 });
                 lock (standaloneOutputLock)
                 {
+                    if (usbOutput != null)
+                        usbOutput.PlaybackStopped -= OnUsbPlaybackStopped;
                     Cleanup("USB audio renderer", () => usbOutput?.Dispose());
                     Cleanup("USB audio endpoint", () => usbOutputEndpoint?.Dispose());
                     usbOutput = null;

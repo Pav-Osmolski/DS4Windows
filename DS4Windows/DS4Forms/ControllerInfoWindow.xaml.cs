@@ -83,7 +83,7 @@ public partial class ControllerInfoWindow : Window
                 try
                 {
                     var report = await Task.Run(viiper.ReadControllerInfo);
-                    emulated = ControllerInfo.Emulated(report);
+                    emulated = ControllerInfo.Emulated(report, viiper.OutputType);
                 }
                 catch (Exception error) when (error is IOException or JsonException or ObjectDisposedException)
                 {

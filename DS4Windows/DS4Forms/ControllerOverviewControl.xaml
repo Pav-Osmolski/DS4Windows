@@ -117,10 +117,6 @@
         <Style x:Key="OverviewSettingsComboBoxStyle" TargetType="ComboBox"
                BasedOn="{StaticResource BridgeProfileComboBoxStyle}">
             <Setter Property="Width" Value="Auto" />
-            <!-- The shared template is designed around 42 DIP. Compressing it
-                 here clips the lower border/content at fractional DPI. -->
-            <Setter Property="Height" Value="42" />
-            <Setter Property="MinHeight" Value="42" />
             <Setter Property="SnapsToDevicePixels" Value="True" />
             <Setter Property="UseLayoutRounding" Value="True" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -695,7 +691,7 @@
                                             </ComboBox>
                                             <Button x:Name="refreshControllerAudioSourcesButton"
                                                     Grid.Column="1"
-                                                    Width="42" Height="42" Margin="8,0,0,0"
+                                                    Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Margin="8,0,0,0"
                                                     Content="&#xE72C;"
                                                     FontFamily="Segoe MDL2 Assets"
                                                     FontSize="15"
@@ -789,7 +785,7 @@
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{lex:Loc Strings:UI_9A6FCFDB967D821E}" VerticalAlignment="Center"
                                                        ToolTip="{lex:Loc Strings:UI_938EBD0298A1C86B}" />
-                                            <ComboBox Grid.Column="1"
+                                            <ComboBox x:Name="speakerCompressionCombo" Grid.Column="1"
                                                       Style="{StaticResource OverviewSettingsComboBoxStyle}"
                                                       ToolTip="{lex:Loc Strings:UI_938EBD0298A1C86B}"
                                                       SelectedIndex="{Binding SpeakerCompressionIndex, Mode=TwoWay}">
@@ -868,7 +864,7 @@
                                                 <ColumnDefinition Width="3*" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{lex:Loc Strings:UI_A5C124C188C58D67}" VerticalAlignment="Center" />
-                                            <ComboBox Grid.Column="1"
+                                            <ComboBox x:Name="microphoneNoiseSuppressionCombo" Grid.Column="1"
                                                       Style="{StaticResource OverviewSettingsComboBoxStyle}"
                                                       ToolTip="{lex:Loc Strings:UI_EC7D998467B9324A}"
                                                       SelectedIndex="{Binding MicrophoneNoiseSuppressionIndex, Mode=TwoWay}">

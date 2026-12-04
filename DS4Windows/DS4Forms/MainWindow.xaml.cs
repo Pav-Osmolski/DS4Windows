@@ -619,22 +619,12 @@ Suspend support not enabled.", true);
             trayIconVM.PopulateContextMenu();
         }
 
-        private sealed class ColourDialogOwner(IntPtr handle) : System.Windows.Forms.IWin32Window
-        {
-            public IntPtr Handle => handle;
-        }
-
         private void CustomAppAccent_Click(object sender, RoutedEventArgs e)
         {
             var current = Application.Current.TryFindResource("AccentColor") as SolidColorBrush;
-            Color colour = current?.Color ?? Colors.DodgerBlue;
-            using var picker = new System.Windows.Forms.ColorDialog
-            {
-                FullOpen = true, AnyColor = true,
-                Color = System.Drawing.Color.FromArgb(colour.R, colour.G, colour.B)
-            };
-            if (picker.ShowDialog(new ColourDialogOwner(new System.Windows.Interop.WindowInteropHelper(this).Handle)) == System.Windows.Forms.DialogResult.OK)
-                settingsWrapVM.AppAccent = $"#{picker.Color.R:X2}{picker.Color.G:X2}{picker.Color.B:X2}";
+            var picker = new ColorPickerWindow(current?.Color ?? Colors.DodgerBlue) { Owner = this };
+            if (picker.ShowDialog() == true && picker.colorPicker.SelectedColor is Color colour)
+                settingsWrapVM.AppAccent = $"#{colour.R:X2}{colour.G:X2}{colour.B:X2}";
         }
 
         private void SettingsWrapVM_IconChoiceIndexChanged(object sender, EventArgs e)

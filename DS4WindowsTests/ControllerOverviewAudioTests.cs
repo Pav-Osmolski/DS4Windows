@@ -594,11 +594,16 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(Visibility.Collapsed, native.Visibility);
         Assert.AreEqual(Visibility.Visible, managed.Visibility);
         Assert.AreEqual(Visibility.Visible, speaker.Visibility);
-        var audioOutput = (ComboBox)overview.FindName("controllerAudioOutputCombo");
-        var audioSource = (ComboBox)overview.FindName("controllerAudioSourceCombo");
-        Assert.IsGreaterThan(0d, audioSource.ActualHeight);
-        Assert.AreEqual(audioSource.ActualHeight, audioOutput.ActualHeight, 0.1,
-            "Overview audio drop-downs must have the same height.");
+        double dropDownHeight = (double)overview.FindResource("AppDropDownHeight");
+        foreach (string name in new[]
+                 {
+                     "outputControllerCombo", "controllerAudioOutputCombo", "controllerAudioSourceCombo",
+                     "speakerCompressionCombo", "microphoneNoiseSuppressionCombo", "refreshControllerAudioSourcesButton",
+                 })
+        {
+            var field = (FrameworkElement)overview.FindName(name);
+            Assert.AreEqual(dropDownHeight, field.ActualHeight, 0.1, name);
+        }
         overview.DataContext = Model(new PhysicalDevice(InputDeviceType.Switch2JoyConLeft, ConnectionType.BT));
         overview.UpdateLayout();
         Assert.AreEqual(Visibility.Collapsed, native.Visibility);

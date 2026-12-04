@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.90](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.90) - 2026-12-04
+
+- Open the macro recorder in its own resizable window, keep the recorder controls accessible at smaller sizes, and restore recording state when the editor closes. Thanks to [@helloeaw](https://github.com/helloeaw) for the detailed feedback in [#171](https://github.com/Pav-Osmolski/DS4Windows/issues/171).
+- Detect Windows playback failures on the standalone USB Audio Haptics path and stop counting queued frames as successful writes after playback stops. Thanks to [@mrmetal8](https://github.com/mrmetal8) for retesting USB Audio Haptics and sharing the new logs in [#167](https://github.com/Pav-Osmolski/DS4Windows/issues/167).
+- Standardise drop-down heights and align adjacent controls while preserving the Profiles and Auto Profiles layouts. Match Audio Haptics and Trigger Lab button sizing and spacing, centre Button Mapping arrows and Appearance previews, keep controller artwork visible, and hide the empty pressure-control container. Make the Lightbar colour swatches square.
+- Use the themed colour dialog for custom Theme accents, with Apply and Cancel.
+- Restore Controller info for an active Xbox One / Series output. Show the output family consistently for all emulated controllers and preserve the original USB product name for diagnostics.
+
+This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.22).
+
 ### [5.0.89](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.89) - 2026-12-03
 
 - Added an optional Gyro Calibration shortcut to the Overview footer. Enable it in Customize. Thanks to [@pawrequest](https://github.com/pawrequest) for the request. [#173](https://github.com/Pav-Osmolski/DS4Windows/issues/173)

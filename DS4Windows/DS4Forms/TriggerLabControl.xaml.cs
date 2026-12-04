@@ -262,7 +262,7 @@ namespace DS4WinWPF.DS4Forms
             Grid profileRow = new Grid { Margin = new Thickness(0, 18, 0, 12) };
             profileRow.ColumnDefinitions.Add(new ColumnDefinition());
             profileRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            ui.Profile = new ComboBox { MinHeight = 36, MinWidth = 150 };
+            ui.Profile = new ComboBox { MinWidth = 150 };
             ui.Profile.SelectionChanged += (_, _) => ProfileChanged(ui);
             profileRow.Children.Add(ui.Profile);
             StackPanel profileActions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(8, 0, 0, 0) };
@@ -283,10 +283,13 @@ namespace DS4WinWPF.DS4Forms
             root.Children.Add(ui.ProfileDescription);
 
             Grid modes = new Grid();
-            for (int i = 0; i < 3; i++) modes.ColumnDefinitions.Add(new ColumnDefinition());
+            for (int i = 0; i < 5; i++)
+                modes.ColumnDefinitions.Add(i % 2 == 0
+                    ? new ColumnDefinition()
+                    : new ColumnDefinition { Width = new GridLength(10) });
             ui.Feedback = MakeModeButton("Feedback", ui, TriggerLabMode.Feedback, 0);
-            ui.Weapon = MakeModeButton("Weapon", ui, TriggerLabMode.Weapon, 1);
-            ui.Vibration = MakeModeButton("Vibration", ui, TriggerLabMode.Vibration, 2);
+            ui.Weapon = MakeModeButton("Weapon", ui, TriggerLabMode.Weapon, 2);
+            ui.Vibration = MakeModeButton("Vibration", ui, TriggerLabMode.Vibration, 4);
             modes.Children.Add(ui.Feedback); modes.Children.Add(ui.Weapon); modes.Children.Add(ui.Vibration);
             root.Children.Add(modes);
 
@@ -546,14 +549,16 @@ namespace DS4WinWPF.DS4Forms
 
         private Button MakeIconButton(string glyph, string tooltip, RoutedEventHandler click)
         {
-            Button button = new Button { Content = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), Width = 34, Height = 34, Margin = new Thickness(0, 0, 5, 0), ToolTip = tooltip };
+            Button button = new Button { Content = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), Margin = new Thickness(0, 0, 5, 0), ToolTip = tooltip };
+            button.SetResourceReference(WidthProperty, "AppDropDownHeight");
+            button.SetResourceReference(HeightProperty, "AppDropDownHeight");
             button.Click += click;
             return button;
         }
 
         private Button MakeModeButton(string text, SideUi ui, TriggerLabMode mode, int column)
         {
-            Button button = new Button { Content = text, Style = FindResource("LabModeButton") as Style, Margin = new Thickness(column == 0 ? 0 : 4, 0, column == 2 ? 0 : 4, 0) };
+            Button button = new Button { Content = text, Style = FindResource("BridgeChoiceButtonStyle") as Style };
             Grid.SetColumn(button, column);
             button.Click += (_, _) => ChangeMode(ui, mode);
             return button;
@@ -1053,9 +1058,9 @@ namespace DS4WinWPF.DS4Forms
 
         private void SetModeVisuals(SideUi ui, TriggerLabMode mode)
         {
-            ui.Feedback.Style = FindResource(mode == TriggerLabMode.Feedback ? "BridgePrimaryButtonStyle" : "LabModeButton") as Style;
-            ui.Weapon.Style = FindResource(mode == TriggerLabMode.Weapon ? "BridgePrimaryButtonStyle" : "LabModeButton") as Style;
-            ui.Vibration.Style = FindResource(mode == TriggerLabMode.Vibration ? "BridgePrimaryButtonStyle" : "LabModeButton") as Style;
+            ui.Feedback.Style = FindResource(mode == TriggerLabMode.Feedback ? "BridgeSelectedChoiceButtonStyle" : "BridgeChoiceButtonStyle") as Style;
+            ui.Weapon.Style = FindResource(mode == TriggerLabMode.Weapon ? "BridgeSelectedChoiceButtonStyle" : "BridgeChoiceButtonStyle") as Style;
+            ui.Vibration.Style = FindResource(mode == TriggerLabMode.Vibration ? "BridgeSelectedChoiceButtonStyle" : "BridgeChoiceButtonStyle") as Style;
         }
 
         private void UpdateStatus(TriggerLabProfileSettings settings)

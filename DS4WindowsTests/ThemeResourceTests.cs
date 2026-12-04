@@ -98,7 +98,19 @@ namespace DS4WindowsTests
                         Assert.AreEqual(Visibility.Visible, ((Button)editor.FindName("r1ConBtn")).Visibility);
                         Assert.AreEqual(Visibility.Visible, ((Button)editor.FindName("r2ConBtn")).Visibility);
                         if (!visitLightbar)
+                        {
+                            // The selection presenter sits inside a one-DIP inset
+                            // and the combo box's own padding.
+                            double availableHeight = selector.Height -
+                                selector.Padding.Top - selector.Padding.Bottom - 2;
+                            foreach (ComboBoxItem item in selector.Items)
+                            {
+                                var thumbnail = (Image)((StackPanel)item.Content).Children[0];
+                                Assert.IsGreaterThanOrEqualTo(thumbnail.Height, availableHeight,
+                                    $"The selected thumbnail must fit: {thumbnail.Source}.");
+                            }
                             ValidateDualShock3Hover(editor, resultsDirectory, renderedFiles);
+                        }
                         selector.SelectedIndex = 1;
                         StringAssert.Contains(diagram.Source.ToString(), "Controllers/DualShock4/Front.png");
 
@@ -108,7 +120,12 @@ namespace DS4WindowsTests
                         {
                             lightbar.Ready = true;
                             lightbar.EnsureContent();
-                            Assert.IsNotNull(((FrameworkElement)lightbar.Content).FindName("colorGB"));
+                            var lightbarContent = (FrameworkElement)lightbar.Content;
+                            Assert.IsNotNull(lightbarContent.FindName("colorGB"));
+                            ThemeConsistencyValidation.Layout(lightbarContent, 640, 600);
+                            var batterySwatch = (Button)lightbarContent.FindName("flashColorBtn");
+                            Assert.AreEqual(34d, batterySwatch.ActualHeight);
+                            Assert.AreEqual(batterySwatch.ActualHeight, batterySwatch.ActualWidth);
                             var touchpad = (DeferredProfilePage)editor.FindName("touchpadPage");
                             touchpad.Ready = true;
                             touchpad.EnsureContent();

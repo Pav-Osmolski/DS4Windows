@@ -221,17 +221,10 @@ public sealed class SidebarIconTests
                 var model = (SettingsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(SettingsViewModel));
                 model.SidebarIconHueChanged += (_, _) => SidebarIconCatalog.Apply(resources, SidebarIconChoice.BlueTile, model.SidebarIconHue);
                 slider.DataContext = model;
-                var comboMarkup = new XElement(LocalizedSource.Load(SourcePath()).Descendants(wpf + "ComboBox")
-                    .Single(e => (string)e.Attribute(x + "Name") == "sidebarIconCombo"));
-                comboMarkup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
-                var combo = (ComboBox)XamlReader.Parse(LocalizedSource.Markup(comboMarkup));
-                var bridge = LocalizedSource.Load(Path.Combine(Path.GetDirectoryName(SourcePath())!, "Themes", "BridgeShellStyles.xaml")).Root;
-                bridge.AddFirst(new XElement(wpf + "ResourceDictionary.MergedDictionaries",
-                    new XElement(wpf + "ResourceDictionary", new XAttribute("Source", "/DS4Windows;component/DS4Forms/Themes/DarkTheme.xaml"))));
-                combo.Resources.MergedDictionaries.Add((ResourceDictionary)XamlReader.Parse(LocalizedSource.Markup(bridge)));
-                combo.DataContext = model;
-                combo.Measure(new Size(220, 60)); combo.Arrange(new Rect(0, 0, 220, 60)); combo.UpdateLayout();
+                var combo = LayoutAppearanceCombo("sidebarIconCombo", model);
                 var preview = Visuals(combo).OfType<Image>().Single();
+                AssertPreviewFits(combo, preview, new Size(24, 24));
+
                 slider.Measure(new Size(300, 40));
                 System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
                 slider.SetCurrentValue(Slider.ValueProperty, 120d);
@@ -256,6 +249,89 @@ public sealed class SidebarIconTests
                 SidebarIconCatalog.Apply(new ResourceDictionary(), Global.UseSidebarIcon, previousHue);
             }
         });
+    }
+
+    [TestMethod]
+    public void AppearanceThemePreviewFitsAndIsCenteredAtStandardHeight()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var model = (SettingsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(SettingsViewModel));
+            var combo = LayoutAppearanceCombo("appThemeCom", model);
+            combo.ClearValue(ComboBox.SelectedValueProperty);
+            for (int index = 0; index < combo.Items.Count; index++)
+            {
+                combo.SetCurrentValue(ComboBox.SelectedIndexProperty, index);
+                combo.UpdateLayout();
+                var sampleText = Visuals(combo).OfType<TextBlock>().Single(block => block.Text == "Aa");
+                var sample = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(sampleText));
+                AssertPreviewFits(combo, sample, new Size(38, 24));
+            }
+        });
+    }
+
+    [TestMethod]
+    public void TrayIconPreviewsAndLabelsAreCenteredAtStandardHeight()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var model = (SettingsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(SettingsViewModel));
+            var combo = LayoutAppearanceCombo("useIconChoiceCom", model);
+            combo.ClearValue(ComboBox.SelectedIndexProperty);
+            for (int index = 0; index < combo.Items.Count; index++)
+            {
+                // A ComboBoxItem with inline content projects a visual copy into the closed field.
+                var content = (StackPanel)((ComboBoxItem)combo.Items[index]).Content;
+                content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                content.Arrange(new Rect(content.DesiredSize));
+                combo.SelectedIndex = index;
+                combo.UpdateLayout();
+
+                var selection = (FrameworkElement)combo.SelectionBoxItem;
+                AssertPreviewFits(combo, selection, content.RenderSize);
+                var image = Visuals(content).OfType<Image>().Single();
+                var label = Visuals(content).OfType<TextBlock>().Single();
+                Assert.AreEqual(new Size(20, 20), image.RenderSize);
+                AssertVerticallyCentered(content, image);
+                AssertVerticallyCentered(content, label);
+            }
+        });
+    }
+
+    private static ComboBox LayoutAppearanceCombo(string name, SettingsViewModel model)
+    {
+        XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var markup = new XElement(LocalizedSource.Load(SourcePath()).Descendants(wpf + "ComboBox")
+            .Single(e => (string)e.Attribute(x + "Name") == name));
+        markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+        var combo = (ComboBox)XamlReader.Parse(LocalizedSource.Markup(markup));
+        var bridge = LocalizedSource.Load(Path.Combine(Path.GetDirectoryName(SourcePath())!, "Themes", "BridgeShellStyles.xaml")).Root;
+        bridge.AddFirst(new XElement(wpf + "ResourceDictionary.MergedDictionaries",
+            new XElement(wpf + "ResourceDictionary", new XAttribute("Source", "/DS4Windows;component/DS4Forms/Themes/DarkTheme.xaml"))));
+        combo.Resources.MergedDictionaries.Add((ResourceDictionary)XamlReader.Parse(LocalizedSource.Markup(bridge)));
+        combo.DataContext = model;
+        combo.Measure(new Size(300, 60));
+        combo.Arrange(new Rect(0, 0, 300, 60));
+        combo.UpdateLayout();
+        return combo;
+    }
+
+    private static void AssertPreviewFits(ComboBox combo, FrameworkElement preview, Size expectedSize)
+    {
+        var site = (ContentPresenter)combo.Template.FindName("ContentSite", combo);
+        Rect bounds = preview.TransformToAncestor(site).TransformBounds(new Rect(preview.RenderSize));
+        Assert.AreEqual(34, combo.ActualHeight, 0.01);
+        Assert.AreEqual(expectedSize.Width, bounds.Width, 0.01);
+        Assert.AreEqual(expectedSize.Height, bounds.Height, 0.01);
+        Assert.IsTrue(bounds.Top >= 0 && bounds.Bottom <= site.ActualHeight);
+        AssertVerticallyCentered(combo, preview);
+    }
+
+    private static void AssertVerticallyCentered(FrameworkElement parent, FrameworkElement preview)
+    {
+        double center = preview.TransformToAncestor(parent).Transform(new Point(0, preview.ActualHeight / 2)).Y;
+        Assert.AreEqual(parent.ActualHeight / 2, center, 0.5);
     }
 
     private static ResourceDictionary Theme(string name) => new()

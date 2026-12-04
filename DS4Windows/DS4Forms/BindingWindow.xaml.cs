@@ -1833,35 +1833,20 @@ namespace DS4WinWPF.DS4Forms
 
         private void RecordMacroBtn_Click(object sender, RoutedEventArgs e)
         {
-            RecordBox box = new RecordBox(bindingVM.DeviceNum, bindingVM.Settings,
-                bindingVM.ActionBinding.IsShift(), modeShiftScope:
-                    bindingVM.ActionBinding.IsShift() &&
-                    bindingVM.ActionBinding.shiftTrigger ==
-                        Mapping.SWITCH2_MODE_SHIFT_TRIGGER ?
-                        bindingVM.ModeShiftScope : null);
-            box.Visibility = Visibility.Visible;
-            mapBindingPanel.Visibility = Visibility.Collapsed;
-            extrasSidePanel.Visibility = Visibility.Collapsed;
-            fullPanel.Children.Add(box);
-            box.Cancel += (sender2, args) =>
+            bool shift = bindingVM.ActionBinding.IsShift();
+            var window = new RecordBoxWindow(bindingVM.DeviceNum, bindingVM.Settings,
+                shift: shift, modeShiftScope: shift &&
+                    bindingVM.ActionBinding.shiftTrigger == Mapping.SWITCH2_MODE_SHIFT_TRIGGER
+                        ? bindingVM.ModeShiftScope : null)
             {
-                box.Visibility = Visibility.Collapsed;
-                fullPanel.Children.Remove(box);
-                box = null;
-                mapBindingPanel.Visibility = Visibility.Visible;
-                extrasSidePanel.Visibility = Visibility.Visible;
+                Owner = this,
             };
 
-            box.Save += (sender2, args) =>
+            if (window.ShowDialog() == true)
             {
-                box.Visibility = Visibility.Collapsed;
-                fullPanel.Children.Remove(box);
-                box = null;
-                //mapBindingPanel.Visibility = Visibility.Visible;
-                bindingVM.PrepareSaveMacro(bindingVM.ActionBinding,
-                    bindingVM.ActionBinding.IsShift());
+                bindingVM.PrepareSaveMacro(bindingVM.ActionBinding, shift);
                 Close();
-            };
+            }
         }
 
         private void CreateLightbarMacro_Click(object sender, RoutedEventArgs e)
