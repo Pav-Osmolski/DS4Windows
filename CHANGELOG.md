@@ -252,7 +252,7 @@ Changes: [PR #102](https://github.com/Pav-Osmolski/DS4Windows/pull/102).
 
 ### [5.0.58](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.58) - 2026-10-31
 
-- Preserve complete enabled special-action names, including slashes, with structured profile entries and unambiguous recovery of legacy names. Thanks [@lpv11](https://github.com/lpv11) for the report and video, and [@Masterload1975](https://github.com/Masterload1975) for the follow-up ([#99](https://github.com/Pav-Osmolski/DS4Windows/issues/99)).
+- Preserve complete enabled special-action names, including slashes, with structured profile entries and unambiguous recovery of legacy names. Thanks @lpv11 for the report and video, and [@Masterload1975](https://github.com/Masterload1975) for the follow-up ([#99](https://github.com/Pav-Osmolski/DS4Windows/issues/99)).
 
 - Add optional triple-tap macros, configurable hold and tap timing, non-overwriting action import with backups, and a Settings shortcut that offers to save or discard profile edits. Existing multi-actions retain their default timings. Thanks [@Masterload1975](https://github.com/Masterload1975) for the requests ([#100](https://github.com/Pav-Osmolski/DS4Windows/issues/100)).
 
