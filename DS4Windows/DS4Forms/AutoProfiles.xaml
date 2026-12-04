@@ -105,7 +105,7 @@
                                 <CheckBox Content="{lex:Loc Strings:UI_A52ACE420F2175D0}" Margin="10,0,0,0" VerticalAlignment="Center"
                                           IsChecked="{Binding ApplyToAllControllers}" />
                             </StackPanel>
-                            <ComboBox x:Name="cont1AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Column="1" Margin="{StaticResource spaceMargin}"
+                            <ComboBox Height="Auto" x:Name="cont1AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon1}">
                                 <ComboBox.Resources>
                                     <DataTemplate DataType="{x:Type ComboBoxItem}">
@@ -126,7 +126,7 @@
 
                             <Label Content="{lex:Loc Controller2Text}" Grid.Row="1" Margin="{StaticResource spaceMargin}"
                                    Visibility="{Binding ControllerSpecificProfilesVisible}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                            <ComboBox x:Name="cont2AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}"
+                            <ComboBox Height="Auto" x:Name="cont2AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               Visibility="{Binding ControllerSpecificProfilesVisible}"
                               SelectedIndex="{Binding SelectedIndexCon2}">
                                 <ComboBox.Resources>
@@ -148,7 +148,7 @@
 
                             <Label Content="{lex:Loc Controller3Text}" Grid.Row="2" Margin="{StaticResource spaceMargin}"
                                    Visibility="{Binding ControllerSpecificProfilesVisible}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                            <ComboBox x:Name="cont3AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="2" Grid.Column="1" Margin="{StaticResource spaceMargin}"
+                            <ComboBox Height="Auto" x:Name="cont3AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="2" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               Visibility="{Binding ControllerSpecificProfilesVisible}"
                               SelectedIndex="{Binding SelectedIndexCon3}">
                                 <ComboBox.Resources>
@@ -170,7 +170,7 @@
 
                             <Label Content="{lex:Loc Controller4Text}" Grid.Row="3" Margin="{StaticResource spaceMargin}"
                                    Visibility="{Binding ControllerSpecificProfilesVisible}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                            <ComboBox x:Name="cont4AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="3" Grid.Column="1" Margin="{StaticResource spaceMargin}"
+                            <ComboBox Height="Auto" x:Name="cont4AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="3" Grid.Column="1" Margin="{StaticResource spaceMargin}"
                               Visibility="{Binding ControllerSpecificProfilesVisible}"
                               SelectedIndex="{Binding SelectedIndexCon4}">
                                 <ComboBox.Resources>
@@ -191,7 +191,7 @@
                             </ComboBox>
 
                         <Label Content="{lex:Loc Controller5Text}" Grid.Row="4" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                        <ComboBox x:Name="cont5AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="4" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
+                        <ComboBox Height="Auto" x:Name="cont5AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="4" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon5}">
                                 <ComboBox.Resources>
                                     <DataTemplate DataType="{x:Type ComboBoxItem}">
@@ -211,7 +211,7 @@
                             </ComboBox>
 
                         <Label Content="{lex:Loc Controller6Text}" Grid.Row="5" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                        <ComboBox x:Name="cont6AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="5" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
+                        <ComboBox Height="Auto" x:Name="cont6AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="5" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon6}">
                                 <ComboBox.Resources>
                                     <DataTemplate DataType="{x:Type ComboBoxItem}">
@@ -232,7 +232,7 @@
 
 
                         <Label Content="{lex:Loc Controller7Text}" Grid.Row="6" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                        <ComboBox x:Name="cont7AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="6" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
+                        <ComboBox Height="Auto" x:Name="cont7AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="6" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon7}">
                                 <ComboBox.Resources>
                                     <DataTemplate DataType="{x:Type ComboBoxItem}">
@@ -252,7 +252,7 @@
                             </ComboBox>
 
                         <Label Content="{lex:Loc Controller8Text}" Grid.Row="7" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}" VerticalAlignment="Center" Padding="5,0" VerticalContentAlignment="Center" />
-                        <ComboBox x:Name="cont8AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="7" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
+                        <ComboBox Height="Auto" x:Name="cont8AutoProf" theme:InsetComboBox.ShowControllerIcon="True" Grid.Row="7" Grid.Column="1" Visibility="{Binding ExpandedControllerSpecificProfilesVisible}" Margin="{StaticResource spaceMargin}"
                               SelectedIndex="{Binding SelectedIndexCon8}">
                                 <ComboBox.Resources>
                                     <DataTemplate DataType="{x:Type ComboBoxItem}">
@@ -281,7 +281,7 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
                             <Label Content="{lex:Loc Strings:UI_6BA0BDECCB426D7B}" Padding="0" VerticalAlignment="Center" />
-                            <ComboBox Grid.Column="1" ItemsSource="{Binding DataContext.DeviceOptionList, ElementName=outerEditControlsPanel}"
+                            <ComboBox Height="Auto" Grid.Column="1" ItemsSource="{Binding DataContext.DeviceOptionList, ElementName=outerEditControlsPanel}"
                                       DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
                                       SelectedValue="{Binding DeviceOption}" />
                         </Grid>
@@ -323,7 +323,7 @@
                 <StackPanel Orientation="Vertical" Margin="0,8,0,0">
                     <TextBlock Text="{lex:Loc AutoProfiles.DisplaySwitchVia}" TextWrapping="Wrap"
                                Foreground="{DynamicResource MutedForegroundColor}" Margin="0,0,0,5" />
-                    <ComboBox ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
+                    <ComboBox Height="Auto" ItemsSource="{Binding DisplayProfileSwitchList}" DisplayMemberPath="DisplayName" SelectedValuePath="ChoiceValue"
                               SelectedValue="{Binding ProfileSwitchChoice}" />
                 </StackPanel>
 

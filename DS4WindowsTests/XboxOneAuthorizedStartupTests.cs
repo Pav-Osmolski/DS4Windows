@@ -125,6 +125,21 @@ public sealed class XboxOneAuthorizedStartupTests
         await activation.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.AreEqual(31007, stream.UsbipPort);
         Assert.IsTrue(ViiperUsbipPortManager.IsActivePort(31007));
+        var info = stream.DeviceLifetime.XboxOneControllerInfo;
+        Assert.AreEqual(stream.BusId, info.BusId);
+        Assert.AreEqual(stream.DevId, info.DevId);
+        var rows = ControllerInfo.Emulated(info, OutContType.ViiperXboxOne).Sections.SelectMany(section => section.Rows)
+            .ToDictionary(row => row.Name, row => row.Value);
+        Assert.AreEqual("Xbox One / Series", rows["Controller"]);
+        Assert.AreEqual("Authorized controller", rows["USB product name"]);
+        Assert.AreEqual("Bench", rows["Manufacturer"]);
+        Assert.AreEqual("test-instance", rows["Serial number"]);
+        Assert.AreEqual("0xF00D", rows["Vendor ID"]);
+        Assert.AreEqual("0xBEED", rows["Product ID"]);
+        Assert.AreEqual("0x0203", rows["USB device revision"]);
+        Assert.AreEqual("5.2.123.4", rows["Firmware version"]);
+        Assert.AreEqual("3.1", rows["Hardware version"]);
+        Assert.AreEqual("0x000000001234ABCD", rows["Device info"]);
 
         Task disposal = Task.Run(stream.Dispose);
         await fixture.Reply("bus/42/7/remove-authorized-xboxone",
@@ -615,7 +630,16 @@ public sealed class XboxOneAuthorizedStartupTests
     private static XboxOneAuthorizedCreateRequestV1 Request() => new()
     {
         Version = 1, IdentityAuthorizationGranted = true,
-        Identity = new XboxOneAuthorizedIdentity { VendorId = 0xf00d, ProductId = 0xbeed }
+        Identity = new XboxOneAuthorizedIdentity
+        {
+            VendorId = 0xf00d, ProductId = 0xbeed, DeviceReleaseBcd = 0x0203, DeviceId = 0x1234abcd,
+            FirmwareMajor = 5, FirmwareMinor = 2, FirmwareBuild = 123, FirmwareRevision = 4,
+            HardwareMajor = 3, HardwareMinor = 1
+        },
+        Strings = new XboxOneAuthorizedIdentityStrings
+        {
+            Manufacturer = "Bench", Product = "Authorized controller", Serial = "test-instance"
+        }
     };
 
     private static void AssertAuthority(string wire, string path)

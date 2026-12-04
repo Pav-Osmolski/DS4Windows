@@ -48,6 +48,21 @@ namespace DS4WinWPF.DS4Forms
             closeButton.Content = global::DS4Windows.UiText.Get("Close");
         }
 
+        internal ColorPickerWindow(Color initialColor) : this()
+        {
+            colorPicker.SelectedColor = initialColor;
+            hint.Text = global::DS4Windows.UiText.Get("Select Apply to use this colour.");
+            closeButton.Visibility = Visibility.Collapsed;
+            cancelButton.Content = global::DS4Windows.UiText.Get("Cancel");
+            cancelButton.IsCancel = true;
+            cancelButton.Visibility = Visibility.Visible;
+            applyButton.Content = global::DS4Windows.UiText.Get("Apply");
+            applyButton.IsDefault = true;
+            applyButton.Visibility = Visibility.Visible;
+        }
+
+        private void Apply_Click(object sender, RoutedEventArgs e) => DialogResult = true;
+
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
         private void ColorPicker_SelectedColorChanged(object sender, RoutedPropertyChangedEventArgs<Color?> e)

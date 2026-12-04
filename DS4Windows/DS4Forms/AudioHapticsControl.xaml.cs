@@ -290,11 +290,11 @@ namespace DS4WinWPF.DS4Forms
         private void UpdateModeVisuals(AudioHapticsMode mode)
         {
             mixModeButton.Style = mode == AudioHapticsMode.Mix
-                ? FindResource("BridgePrimaryButtonStyle") as Style
-                : FindResource("BridgeSecondaryButtonStyle") as Style;
+                ? FindResource("BridgeSelectedChoiceButtonStyle") as Style
+                : FindResource("BridgeChoiceButtonStyle") as Style;
             replaceModeButton.Style = mode == AudioHapticsMode.Replace
-                ? FindResource("BridgePrimaryButtonStyle") as Style
-                : FindResource("BridgeSecondaryButtonStyle") as Style;
+                ? FindResource("BridgeSelectedChoiceButtonStyle") as Style
+                : FindResource("BridgeChoiceButtonStyle") as Style;
             modeHelpText.Text = mode == AudioHapticsMode.Mix
                 ? global::DS4Windows.UiText.Get("Mix adds audio-driven detail while preserving game-provided advanced haptics.")
                 : IsNintendoAudioHapticsDevice
@@ -314,8 +314,8 @@ namespace DS4WinWPF.DS4Forms
             {
                 return;
             }
-            Style primary = FindResource("ActivePresetButton") as Style;
-            Style secondary = FindResource("PresetButton") as Style;
+            Style primary = FindResource("BridgeSelectedChoiceButtonStyle") as Style;
+            Style secondary = FindResource("BridgeChoiceButtonStyle") as Style;
             lowGainButton.Style = gainPercent == 50 ? primary : secondary;
             mediumGainButton.Style = gainPercent == 100 ? primary : secondary;
             highGainButton.Style = gainPercent == 150 ? primary : secondary;

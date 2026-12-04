@@ -81,7 +81,7 @@
                                 <ComboBoxItem Tag="0" Content="{lex:Loc Dynamic}"/>
                                 <ComboBoxItem Tag="1" Content="{lex:Loc Permanent}"/>
                             </ComboBox>
-                            <Button x:Name="slotChangeAcceptBtn" Content="{lex:Loc Accept}" IsEnabled="{Binding Dirty,FallbackValue=False}" Click="SlotChangeAcceptBtn_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0,0,0,8"/>
+                            <Button Height="{DynamicResource AppDropDownHeight}" x:Name="slotChangeAcceptBtn" Content="{lex:Loc Accept}" IsEnabled="{Binding Dirty,FallbackValue=False}" Click="SlotChangeAcceptBtn_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0,0,0,8"/>
                         </StackPanel>
                     </StackPanel>
                 </WrapPanel>

@@ -6998,4 +6998,10 @@ A háttérben: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Befejeződött a(z) {0} giroszkópjának kalibrálása.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>A giroszkóp kalibrálása megszakadt, mert a(z) {0} levált.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>A(z) {0} giroszkópjának kalibrálása nem fejeződött be. Tartsa mozdulatlanul a vezérlőt, és próbálja újra.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>USB-terméknév</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>A szín használatához válassza az Alkalmaz lehetőséget.</value>
+  </data>
 </root>

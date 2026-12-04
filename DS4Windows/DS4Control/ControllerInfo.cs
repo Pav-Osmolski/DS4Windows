@@ -67,17 +67,44 @@ internal static class ControllerInfo
         return new(UiText.Get("Information reported by your connected physical controller."), sections);
     }
 
-    internal static ControllerInfoPane Emulated(ViiperControllerInfoV1 info)
+    internal static ViiperControllerInfoV1 CaptureXboxOneIdentity(
+        XboxOneAuthorizedRegistrationV1 registration, XboxOneAuthorizedCreateRequestV1 request)
+    {
+        XboxOneAuthorizedIdentity identity = request.Identity;
+        return new()
+        {
+            Version = 1,
+            BusId = registration.BusId,
+            DevId = registration.DevId,
+            Type = "xboxone",
+            VendorId = identity.VendorId,
+            ProductId = identity.ProductId,
+            UsbRevision = identity.DeviceReleaseBcd,
+            Manufacturer = request.Strings?.Manufacturer,
+            Product = request.Strings?.Product,
+            Serial = request.Strings?.Serial,
+            Details = new()
+            {
+                ["firmwareVersion"] = FormattableString.Invariant(
+                    $"{identity.FirmwareMajor}.{identity.FirmwareMinor}.{identity.FirmwareBuild}.{identity.FirmwareRevision}"),
+                ["hardwareVersion"] = FormattableString.Invariant($"{identity.HardwareMajor}.{identity.HardwareMinor}"),
+                ["deviceInfo"] = $"0x{identity.DeviceId:X16}",
+            },
+        };
+    }
+
+    internal static ControllerInfoPane Emulated(ViiperControllerInfoV1 info, OutContType outputType)
     {
         if (info == null) return Unavailable(UiText.Get("Virtual output is not active."));
         if (info.Version != 1) throw new InvalidDataException("Unsupported controller info version.");
         var rows = new List<ControllerInfoRow>
         {
-            Row("Controller", string.IsNullOrWhiteSpace(info.Product) ? info.Type : info.Product),
+            Row("Controller", UiText.Get(outputType.ToDisplayName())),
             Row("Connection", "USB"),
             Row("Vendor ID", Hex(info.VendorId)), Row("Product ID", Hex(info.ProductId)),
             Row("USB device revision", Hex(info.UsbRevision)),
         };
+        if (!string.IsNullOrWhiteSpace(info.Product)) rows.Insert(1, Row("USB product name", info.Product));
         if (!string.IsNullOrWhiteSpace(info.Manufacturer)) rows.Add(Row("Manufacturer", info.Manufacturer));
         if (!string.IsNullOrWhiteSpace(info.Serial)) rows.Add(Row("Serial number", info.Serial));
         if (info.Metadata.ValueKind == JsonValueKind.Object)

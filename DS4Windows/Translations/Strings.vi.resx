@@ -7002,4 +7002,10 @@ Backup : </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Đã hiệu chỉnh xong con quay hồi chuyển của {0}.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Quá trình hiệu chỉnh con quay hồi chuyển đã dừng vì {0} bị ngắt kết nối.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Chưa hoàn tất hiệu chỉnh con quay hồi chuyển của {0}. Hãy giữ yên tay cầm và thử lại.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Tên sản phẩm USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Chọn Áp dụng để sử dụng màu này.</value>
+  </data>
 </root>

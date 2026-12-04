@@ -480,7 +480,7 @@
                                             </Grid>
                                         </Border>
                                         <WrapPanel VerticalAlignment="Center">
-                                            <ComboBox x:Name="profileSortCombo" MinWidth="150" Margin="0,0,10,6"
+                                            <ComboBox Height="Auto" x:Name="profileSortCombo" MinWidth="150" Margin="0,0,10,6"
                                                       Loaded="ProfileSortCombo_Loaded" SelectionChanged="ProfileSortCombo_SelectionChanged" />
                                             <WrapPanel x:Name="profileViewChoices" Loaded="ProfileViewChoices_Loaded" />
                                         </WrapPanel>
@@ -782,12 +782,12 @@
                                             </Grid.ColumnDefinitions>
                                             <Label Content="{lex:Loc AppTheme}" ContentStringFormat="{}{0}:" VerticalAlignment="Center" Padding="0" Margin="0,0,16,0" />
                                             <ComboBox x:Name="appThemeCom" ItemsSource="{Binding AppThemeChoices}" SelectedValuePath="Value"
-                                                      SelectedValue="{Binding AppChoiceIndex}" Margin="0" Grid.Column="1" Width="280"
+                                                      SelectedValue="{Binding AppChoiceIndex}" Margin="0" Grid.Column="1" Width="280" Padding="8,3"
                                                       Style="{DynamicResource BridgeSettingsComboBoxStyle}" TextSearch.TextPath="Name">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Border Width="38" Height="24" Margin="0,0,10,0" Background="{Binding Background}" BorderBrush="{Binding Foreground}" BorderThickness="1" CornerRadius="3">
+                                                            <Border Width="38" Height="24" VerticalAlignment="Center" Margin="0,0,10,0" Background="{Binding Background}" BorderBrush="{Binding Foreground}" BorderThickness="1" CornerRadius="3">
                                                                 <Grid Margin="4"><Border Background="{Binding Accent}" Height="4" VerticalAlignment="Bottom"/><TextBlock Text="Aa" Foreground="{Binding Foreground}" FontSize="10"/></Grid>
                                                             </Border>
                                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
@@ -803,7 +803,7 @@
                                                       Grid.Column="1" Width="180" Style="{DynamicResource BridgeSettingsComboBoxStyle}" TextSearch.TextPath="Name">
                                                 <ComboBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal"><Border Width="18" Height="18" Background="{Binding Preview}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" Margin="0,0,8,0" CornerRadius="3"/><TextBlock Text="{Binding Name}" VerticalAlignment="Center"/></StackPanel></DataTemplate></ComboBox.ItemTemplate>
                                             </ComboBox>
-                                            <Button Grid.Column="2" Content="{lex:Loc Strings:UI_B497C0B77DADE0A6}" Click="CustomAppAccent_Click" Margin="8,0,0,0" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
+                                            <Button Grid.Column="2" Content="{lex:Loc Strings:UI_B497C0B77DADE0A6}" Click="CustomAppAccent_Click" Margin="8,0,0,0" Height="{DynamicResource AppDropDownHeight}" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                         </Grid>
                                         <Grid Margin="{StaticResource spaceMargin}">
                                             <Grid.ColumnDefinitions>
@@ -811,43 +811,43 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <Label Content="{lex:Loc IconChoice}" ContentStringFormat="{}{0}:" VerticalAlignment="Center" Padding="0" Margin="0,0,16,0" />
-                                            <ComboBox x:Name="useIconChoiceCom" SelectedIndex="{Binding IconChoiceIndex,FallbackValue='0'}" Margin="0" Grid.Column="1" Width="220" Style="{DynamicResource BridgeSettingsComboBoxStyle}">
+                                            <ComboBox x:Name="useIconChoiceCom" SelectedIndex="{Binding IconChoiceIndex,FallbackValue='0'}" Margin="0" Grid.Column="1" Width="220" Padding="8,3" Style="{DynamicResource BridgeSettingsComboBoxStyle}">
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Default}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent">
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Default}" VerticalAlignment="Center" />
                                                     </StackPanel>
                                                 </ComboBoxItem>
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Colored}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent">
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/App.ico" Width="20" Height="20" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Colored}" VerticalAlignment="Center" />
                                                     </StackPanel>
                                                 </ComboBoxItem>
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc White}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppWhite.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent">
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppWhite.ico" Width="20" Height="20" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc White}" VerticalAlignment="Center" />
                                                     </StackPanel>
                                                 </ComboBoxItem>
                                                 <ComboBoxItem TextSearch.Text="{lex:Loc Black}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppBlack.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent">
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/AppBlack.ico" Width="20" Height="20" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Black}" VerticalAlignment="Center" />
                                                     </StackPanel>
                                                 </ComboBoxItem>
                                                 <ComboBoxItem ToolTip="{lex:Loc Strings:UI_64784793D71951A9}" TextSearch.Text="{lex:Loc Battery}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Border Width="24" Height="24" Margin="0,0,8,0" Background="Transparent">
-                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/Battery/Level100.ico" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                        <Border Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent">
+                                                            <Image Source="/DS4Windows;component/Resources/Icons/Tray/Battery/Level100.ico" Width="20" Height="20" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                         </Border>
                                                         <TextBlock Text="{lex:Loc Battery}" VerticalAlignment="Center" />
                                                     </StackPanel>
@@ -867,7 +867,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <Label Content="{lex:Loc Strings:UI_4FD953A29F851AAD}" VerticalAlignment="Center" Padding="0" Margin="0,0,16,0" />
-                                            <ComboBox x:Name="sidebarIconCombo" Grid.Column="1" Width="220"
+                                            <ComboBox x:Name="sidebarIconCombo" Grid.Column="1" Width="220" Padding="8,3"
                                                       ItemsSource="{Binding SidebarIconChoices}"
                                                       SelectedIndex="{Binding SidebarIconIndex, Mode=TwoWay}"
                                                       TextSearch.TextPath="Name"
@@ -876,7 +876,8 @@
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Image Source="{Binding Image}" Width="24" Height="24" Margin="0,0,8,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            <Image Source="{Binding Image}" Width="24" Height="24" VerticalAlignment="Center"
+                                                                   Margin="0,0,8,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
                                                         </StackPanel>
                                                     </DataTemplate>

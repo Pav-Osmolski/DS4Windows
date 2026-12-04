@@ -47,6 +47,7 @@ namespace DS4WinWPF.DS4Forms
         public RecordBoxViewModel RecordBoxVM { get => recordBoxVM; }
 
         private bool saved;
+        private bool recordingSessionEnded;
         public bool Saved { get => saved; }
 
         public event EventHandler Save;
@@ -95,22 +96,24 @@ namespace DS4WinWPF.DS4Forms
         {
             macroListBox.SelectionChanged += MacroListBox_SelectionChanged;
             recordBoxVM.MacroSteps.CollectionChanged += MacroSteps_CollectionChanged;
-            Save += RecordBox_Save;
-            Cancel += RecordBox_Cancel;
         }
 
-        private void RecordBox_Cancel(object sender, EventArgs e)
+        internal void EndRecordingSession()
         {
-            recordBoxVM.RevertControlsSettings();
-            ds4.Stop();
-            ds4.Elapsed -= Ds4_Tick;
-        }
+            if (recordingSessionEnded)
+                return;
 
-        private void RecordBox_Save(object sender, EventArgs e)
-        {
-            recordBoxVM.RevertControlsSettings();
+            recordingSessionEnded = true;
+            if (recordBoxVM.Recording)
+            {
+                recordBoxVM.Recording = false;
+                DS4Windows.Program.rootHub.recordingMacro = false;
+                recordBoxVM.Sw.Stop();
+            }
+
             ds4.Stop();
             ds4.Elapsed -= Ds4_Tick;
+            recordBoxVM.RevertControlsSettings();
         }
 
         private void MacroSteps_CollectionChanged(object sender,
@@ -167,12 +170,14 @@ namespace DS4WinWPF.DS4Forms
 
             saved = true;
             recordBoxVM.ExportMacro();
+            EndRecordingSession();
             DataContext = null;
             Save?.Invoke(this, EventArgs.Empty);
         }
 
         private void CancelBtn_Click(object sender, RoutedEventArgs e)
         {
+            EndRecordingSession();
             DataContext = null;
             Cancel?.Invoke(this, EventArgs.Empty);
         }

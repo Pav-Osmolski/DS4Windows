@@ -1044,7 +1044,11 @@ namespace DS4Windows
         {
             ViiperDeviceStream stream = Volatile.Read(ref deviceStream);
             if (stream == null || !IsRuntimeConnected) throw new IOException("Virtual output is not active.");
-            var info = client.ReadControllerInfo(stream.BusId, stream.DevId);
+            // A live Xbox One USB/IP import owns the broker's retained
+            // descriptor lease. Use the identity accepted for this exact
+            // registration, including any per-registration serial and GIP ID.
+            var info = stream.DeviceLifetime.XboxOneControllerInfo ??
+                client.ReadControllerInfo(stream.BusId, stream.DevId);
             if (!ReferenceEquals(stream, Volatile.Read(ref deviceStream)) || !IsRuntimeConnected ||
                 info == null || info.Version != 1 || info.BusId != stream.BusId || info.DevId != stream.DevId)
                 throw new IOException("Virtual controller changed during snapshot.");
@@ -10961,7 +10965,8 @@ namespace DS4Windows
                         busId, request.Identity.VendorId, request.Identity.ProductId);
                 lifetime = new ViiperVirtualDeviceLifetime(registration,
                     value => RemoveAuthorizedXboxOneRegistration(value,
-                        value.RemovalResponseTimeoutMilliseconds));
+                        value.RemovalResponseTimeoutMilliseconds),
+                    ControllerInfo.CaptureXboxOneIdentity(registration, request));
                 stream = OpenStream(busId, registration.DevId, -1, lifetime);
                 return stream;
             }
@@ -12488,9 +12493,11 @@ namespace DS4Windows
         private int disposed;
 
         internal ViiperVirtualDeviceLifetime(XboxOneAuthorizedRegistrationV1 registration,
-            Func<XboxOneAuthorizedRegistrationV1, bool> removeXboxOne)
+            Func<XboxOneAuthorizedRegistrationV1, bool> removeXboxOne,
+            ViiperControllerInfoV1 controllerInfo = null)
         {
             XboxOneRegistration = registration ?? throw new ArgumentNullException(nameof(registration));
+            XboxOneControllerInfo = controllerInfo;
             this.removeXboxOne = removeXboxOne ?? throw new ArgumentNullException(nameof(removeXboxOne));
             xboxOneCleanupDone = new TaskCompletionSource<bool>(
                 TaskCreationOptions.RunContinuationsAsynchronously);
@@ -12500,6 +12507,7 @@ namespace DS4Windows
         }
 
         internal XboxOneAuthorizedRegistrationV1 XboxOneRegistration { get; }
+        internal ViiperControllerInfoV1 XboxOneControllerInfo { get; }
 
         internal XboxOneActivationRequest BeginXboxOneActivationRequest()
         {

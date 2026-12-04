@@ -7001,4 +7001,10 @@ Backup : </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>{0} のジャイロのキャリブレーションが完了しました。</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>{0} が切断されたため、ジャイロのキャリブレーションを中止しました。</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>{0} のジャイロのキャリブレーションが完了しませんでした。コントローラーを動かさずに再試行してください。</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>USB 製品名</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>この色を使用するには「適用」を選択してください。</value>
+  </data>
 </root>

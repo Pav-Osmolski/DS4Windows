@@ -3,13 +3,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              DataContextChanged="OnProfileChanged">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="PressureListVisibility"/>
+    </UserControl.Resources>
     <Border Style="{DynamicResource BridgeCardStyle}" Margin="0,14,0,0">
         <StackPanel>
             <TextBlock Text="DualShock 3 output pressure" Style="{DynamicResource BridgeSectionTitleStyle}"/>
             <TextBlock Text="Set how hard a virtual button is pressed. Hold modifiers for a fixed pressure, use a trigger or stick to vary it, or tap a modifier to adjust it until you change profiles."
                        Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" Margin="0,4,0,12"/>
             <ListBox x:Name="RuleList" DisplayMemberPath="Description" MaxHeight="192"
-                     SelectionChanged="OnRuleSelected" AutomationProperties.Name="Pressure layers"/>
+                     SelectionChanged="OnRuleSelected" AutomationProperties.Name="Pressure layers"
+                     Visibility="{Binding HasItems, RelativeSource={RelativeSource Self}, Converter={StaticResource PressureListVisibility}}"/>
             <WrapPanel Margin="0,12,0,0">
                 <StackPanel Margin="0,0,12,8" MinWidth="140">
                     <Label Content="Output button" Target="{Binding ElementName=TargetBox}" Padding="0,0,0,4"/>

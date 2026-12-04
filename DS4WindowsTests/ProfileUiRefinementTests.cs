@@ -1,4 +1,7 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Windows.Markup;
+using System.Xml.Linq;
 using DS4Windows;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,15 +19,16 @@ public class ProfileUiRefinementTests
     public TestContext TestContext { get; set; }
 
     [TestMethod]
-    public void ColourPickerRendersAndSynchronisesPaletteRgbAndHexInEveryTheme()
+    [DataRow(false)]
+    [DataRow(true)]
+    public void ColourPickerRendersAndSynchronisesPaletteRgbAndHexInEveryTheme(bool confirm)
     {
         HeadlessWpfDispatcher.Invoke(() =>
         {
             foreach (var choice in AppThemeCatalog.Choices.Where(c => c.Value > 0))
             {
-                var window = new ColorPickerWindow();
-                window.Resources.MergedDictionaries.Add(AppThemeCatalog.Create((AppThemeChoice)choice.Value, highContrast: false));
-                window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/DS4Windows;component/DS4Forms/Themes/BridgeShellStyles.xaml", UriKind.Relative) });
+                var window = confirm ? new ColorPickerWindow(Colors.DodgerBlue) : new ColorPickerWindow();
+                AddPickerTheme(window, (AppThemeChoice)choice.Value);
                 try
                 {
                     Assert.AreEqual("Choose colour", window.Title);
@@ -53,13 +57,57 @@ public class ProfileUiRefinementTests
                     Assert.IsTrue(double.IsFinite(position.X) && double.IsFinite(position.Y), "Palette selection must stay visible after RGB/hex edits.");
                     var scroll = Visuals(content).OfType<ScrollViewer>().First();
                     Assert.IsLessThanOrEqualTo(1d, scroll.ScrollableHeight, "The default picker must show all three RGB rows.");
-                    string path = Path.Combine(TestContext.TestResultsDirectory, "colour-picker-" + choice.SourceName + ".png");
+                    string path = Path.Combine(TestContext.TestResultsDirectory, $"colour-picker-{(confirm ? "confirm" : "live")}-{choice.SourceName}.png");
                     var image = new RenderTargetBitmap(400, 510, 96, 96, PixelFormats.Pbgra32);
                     image.Render(content); var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(image));
                     using (var output = File.Create(path)) encoder.Save(output);
                     TestContext.AddResultFile(path);
                 }
                 finally { window.Close(); }
+            }
+        });
+    }
+
+    private static void AddPickerTheme(Window window, AppThemeChoice choice, [CallerFilePath] string caller = "")
+    {
+        var palette = AppThemeCatalog.Create(choice, highContrast: false);
+        XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        var path = Path.Combine(Path.GetDirectoryName(caller)!, "..", "DS4Windows", "DS4Forms", "Themes", "BridgeShellStyles.xaml");
+        var bridge = LocalizedSource.Load(path).Root;
+        bridge.AddFirst(new XElement(wpf + "ResourceDictionary.MergedDictionaries",
+            new XElement(wpf + "ResourceDictionary", new XAttribute("Source", palette.Source))));
+        window.Resources.MergedDictionaries.Add((ResourceDictionary)XamlReader.Parse(LocalizedSource.Markup(bridge)));
+        window.Resources.MergedDictionaries.Add(palette);
+    }
+
+    [TestMethod]
+    public void ThemeAccentPickerStartsAtCurrentColourAndOffersApplyAndCancel()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            Color initial = Color.FromRgb(47, 128, 237);
+            var accent = new ColorPickerWindow(initial);
+            var lightbar = new ColorPickerWindow();
+            try
+            {
+                Assert.AreEqual(initial, accent.colorPicker.SelectedColor.Value);
+                Assert.AreEqual(Visibility.Collapsed, accent.closeButton.Visibility);
+                Assert.AreEqual(Visibility.Visible, accent.applyButton.Visibility);
+                Assert.AreEqual("Apply", accent.applyButton.Content);
+                Assert.IsTrue(accent.applyButton.IsDefault);
+                Assert.AreEqual(Visibility.Visible, accent.cancelButton.Visibility);
+                Assert.AreEqual("Cancel", accent.cancelButton.Content);
+                Assert.IsTrue(accent.cancelButton.IsCancel);
+
+                Assert.AreEqual(Visibility.Visible, lightbar.closeButton.Visibility);
+                Assert.AreEqual(Visibility.Collapsed, lightbar.applyButton.Visibility);
+                Assert.AreEqual(Visibility.Collapsed, lightbar.cancelButton.Visibility);
+                Assert.IsFalse(lightbar.cancelButton.IsCancel);
+            }
+            finally
+            {
+                accent.Close();
+                lightbar.Close();
             }
         });
     }

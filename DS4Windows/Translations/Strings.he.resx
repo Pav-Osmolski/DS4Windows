@@ -7000,4 +7000,10 @@
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>כיול הג׳יירוסקופ של {0} הסתיים.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>כיול הג׳יירוסקופ הופסק כי {0} התנתק.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>כיול הג׳יירוסקופ של {0} לא הושלם. יש להשאיר את הבקר ללא תנועה ולנסות שוב.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>שם מוצר ה-USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>כדי להשתמש בצבע זה, יש לבחור באפשרות החלה.</value>
+  </data>
 </root>

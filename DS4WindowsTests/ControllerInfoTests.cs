@@ -53,13 +53,33 @@ public sealed class ControllerInfoTests
     }
 
     [TestMethod]
+    [DataRow(OutContType.ViiperX360, "Xbox 360", "VIIPER Controller")]
+    [DataRow(OutContType.ViiperXboxOne, "Xbox One / Series", "VIIPER GIP Test Controller")]
+    [DataRow(OutContType.ViiperDS3, "DualShock 3", "VIIPER DualShock 3")]
+    [DataRow(OutContType.ViiperDS4, "DualShock 4", "Wireless Controller")]
+    [DataRow(OutContType.ViiperDualSense, "DualSense", "DualSense Wireless Controller")]
+    [DataRow(OutContType.ViiperDualSenseEdge, "DualSense Edge", "DualSense Edge Wireless Controller")]
+    [DataRow(OutContType.ViiperSwitch2Pro, "Switch 2 Pro", "Switch 2 Pro Controller")]
+    [DataRow(OutContType.ViiperGameCube, "GameCube Controller", "Nintendo GameCube Controller")]
+    [DataRow(OutContType.ViiperGenericJoystick, "Generic Joystick", "VIIPER Generic Joystick")]
+    [DataRow(OutContType.ViiperXboxOne, "Xbox One / Series", "")]
+    public void EmulatedControllerNamesMatchOutputSelection(OutContType outputType, string expectedName, string usbProduct)
+    {
+        // GameCube and Switch 2 Pro share the VIIPER type identifier.
+        var info = new ViiperControllerInfoV1 { Version = 1, Type = "ns2pro", Product = usbProduct };
+        var rows = ControllerInfo.Emulated(info, outputType).Sections[0].Rows;
+        Assert.AreEqual(expectedName, rows.Single(row => row.Name == "Controller").Value);
+        Assert.AreEqual(usbProduct, rows.SingleOrDefault(row => row.Name == "USB product name")?.Value ?? "");
+    }
+
+    [TestMethod]
     public void MissingUsbSerialUsesOnlyAnAvailableMetadataSerial()
     {
         var info=VirtualSample();info.Serial="";
-        var pane=ControllerInfo.Emulated(info);
+        var pane=ControllerInfo.Emulated(info, OutContType.ViiperDualSense);
         Assert.IsFalse(pane.Sections.SelectMany(s=>s.Rows).Any(r=>r.Name=="Serial number"));
         info.Metadata=JsonSerializer.SerializeToElement(new { serial_number="A1B2C3D4" });
-        pane=ControllerInfo.Emulated(info);
+        pane=ControllerInfo.Emulated(info, OutContType.ViiperDualSense);
         Assert.AreEqual("A1B2C3D4",pane.Sections.SelectMany(s=>s.Rows).Single(r=>r.Name=="Serial number").Value);
     }
 
@@ -70,7 +90,7 @@ public sealed class ControllerInfoTests
             Assert.AreEqual(0,ControllerInfo.DecodeFactoryReport(report).Count);
         var invalid=DualSenseReport();invalid[1]=0x01;
         Assert.AreEqual(0,ControllerInfo.DecodeFactoryReport(invalid).Count);
-        Assert.ThrowsExactly<System.IO.InvalidDataException>(()=>ControllerInfo.Emulated(new(){Version=2}));
+        Assert.ThrowsExactly<System.IO.InvalidDataException>(()=>ControllerInfo.Emulated(new(){Version=2}, OutContType.ViiperDualSense));
     }
 
     [TestMethod]
@@ -78,12 +98,12 @@ public sealed class ControllerInfoTests
     {
         var info=new ViiperControllerInfoV1 { Version=1,Type="xboxone",Product="Xbox One Controller",VendorId=0x045e,ProductId=0x02d1,
             Details=new(){["firmwareVersion"]="1.2.3.4",["hardwareVersion"]="5.6",["deviceInfo"]="0x0000FFFB01020304"} };
-        var pane=ControllerInfo.Emulated(info);
+        var pane=ControllerInfo.Emulated(info, OutContType.ViiperXboxOne);
         Assert.IsTrue(pane.Sections.SelectMany(s=>s.Rows).Any(r=>r.Value=="1.2.3.4"));
         Assert.IsFalse(pane.Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.Contains("2025")));
         Assert.IsFalse(pane.Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.Contains("100%")));
         info.Details=null;
-        var fallback=ControllerInfo.Emulated(info);
+        var fallback=ControllerInfo.Emulated(info, OutContType.ViiperXboxOne);
         Assert.IsTrue(fallback.Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.Contains("does not expose")));
     }
 
@@ -93,16 +113,16 @@ public sealed class ControllerInfoTests
     public void VirtualStatusDecodesTheActualSnapshot(int battery,string percent)
     {
         var info=VirtualSample();info.Metadata=JsonSerializer.SerializeToElement(new {battery_status=battery});
-        Assert.IsTrue(ControllerInfo.Emulated(info).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value==percent));
+        Assert.IsTrue(ControllerInfo.Emulated(info, OutContType.ViiperDualSense).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value==percent));
     }
 
     [TestMethod]
     public void UnknownBatteryValuesAreNotReportedAsFull()
     {
         var info=VirtualSample();info.Metadata=JsonSerializer.SerializeToElement(new {battery_status="unknown"});
-        Assert.IsFalse(ControllerInfo.Emulated(info).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.EndsWith("%")));
+        Assert.IsFalse(ControllerInfo.Emulated(info, OutContType.ViiperDualSense).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.EndsWith("%")));
         info.Metadata=JsonSerializer.SerializeToElement(new {battery_status=0xff});
-        Assert.IsFalse(ControllerInfo.Emulated(info).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.EndsWith("%")));
+        Assert.IsFalse(ControllerInfo.Emulated(info, OutContType.ViiperDualSense).Sections.SelectMany(s=>s.Rows).Any(r=>r.Value.EndsWith("%")));
     }
 
     [TestMethod]
@@ -110,7 +130,7 @@ public sealed class ControllerInfoTests
     {
         var info=new ViiperControllerInfoV1 {Version=1,Type="ns2pro",Product="Pro Controller",
             Metadata=JsonSerializer.SerializeToElement(new {battery_level=4,charging=true,external_power=true,battery_volts=3861})};
-        var rows=ControllerInfo.Emulated(info).Sections.SelectMany(s=>s.Rows).ToArray();
+        var rows=ControllerInfo.Emulated(info, OutContType.ViiperSwitch2Pro).Sections.SelectMany(s=>s.Rows).ToArray();
         Assert.IsTrue(rows.Any(r=>r.Value=="4 / 9"));
         Assert.IsTrue(rows.Any(r=>r.Value==3.861.ToString("0.###",CultureInfo.CurrentCulture)+" V"));
         Assert.IsFalse(rows.Any(r=>r.Value.EndsWith("%")),"Do not invent a precise percent from a protocol band.");
@@ -122,7 +142,7 @@ public sealed class ControllerInfoTests
         var device=new CachedDevice();var report=DualSenseReport();device.Store(report);report[1]=0;
         var one=device.GetControllerFactoryReport();Assert.AreEqual((byte)'J',one[1]);one[1]=0;
         Assert.AreEqual((byte)'J',device.GetControllerFactoryReport()[1]);
-        var snapshot=new ControllerInfoSnapshot(ControllerInfo.Physical(device),ControllerInfo.Emulated(VirtualSample()));
+        var snapshot=new ControllerInfoSnapshot(ControllerInfo.Physical(device),ControllerInfo.Emulated(VirtualSample(), OutContType.ViiperDualSense));
         string copy=ControllerInfo.CopyText(snapshot);
         Assert.IsTrue(copy.Contains("Physical controller"));Assert.IsTrue(copy.Contains("Emulated controller"));
         Assert.IsTrue(copy.Contains("DualSense Wireless Controller"));
@@ -153,7 +173,7 @@ internal static class ControllerInfoWindowValidation
                 application.Resources.MergedDictionaries.Add(new ResourceDictionary{Source=new Uri("/DS4Windows;component/DS4Forms/Themes/BridgeShellStyles.xaml",UriKind.Relative)});
                 var snapshot=new ControllerInfoSnapshot(
                     new("Information reported by your connected physical controller.",new[]{new ControllerInfoSection("Identity",new[]{new ControllerInfoRow("Controller","Physical DualSense"),new ControllerInfoRow("Connection","USB")})}),
-                    ControllerInfo.Emulated(ControllerInfoTests.VirtualSample()));
+                    ControllerInfo.Emulated(ControllerInfoTests.VirtualSample(), OutContType.ViiperDualSense));
                 var window=new ControllerInfoWindow();window.SetPreviewSnapshot(snapshot);
                 var tabs=(TabControl)window.FindName("infoTabs");
                 var content=(FrameworkElement)window.Content;

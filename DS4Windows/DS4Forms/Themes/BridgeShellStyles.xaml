@@ -193,12 +193,23 @@
         </Setter>
     </Style>
 
+    <Style x:Key="BridgeChoiceButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="8,4" />
+    </Style>
+
+    <Style x:Key="BridgeSelectedChoiceButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgePrimaryButtonStyle}">
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="8,4" />
+    </Style>
+
     <Style x:Key="BridgeDropDownItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemStyle}" />
     <Style TargetType="ComboBoxItem" BasedOn="{StaticResource BridgeDropDownItemStyle}" />
 
     <Style x:Key="BridgeProfileComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource ComboBoxStyle}">
         <Setter Property="Width" Value="196" />
-        <Setter Property="Height" Value="42" />
         <Setter Property="MaxDropDownHeight" Value="280" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="SemiBold" />

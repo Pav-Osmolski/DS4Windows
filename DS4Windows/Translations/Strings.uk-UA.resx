@@ -6997,4 +6997,10 @@
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Калібрування гіроскопа контролера {0} завершено.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Калібрування гіроскопа зупинено, оскільки контролер {0} від’єднався.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Калібрування гіроскопа контролера {0} не завершено. Не рухайте контролер і спробуйте ще раз.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Назва пристрою USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Щоб використати цей колір, натисніть «Застосувати».</value>
+  </data>
 </root>

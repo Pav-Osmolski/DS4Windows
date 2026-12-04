@@ -111,9 +111,8 @@
                                                Foreground="{DynamicResource MutedForegroundColor}" />
                                 </StackPanel>
                                 <ComboBox x:Name="controllerDiagramSelector" Grid.Column="1"
-                                          Width="218" MinHeight="38" VerticalAlignment="Center"
-                                          SelectionChanged="ControllerDiagramSelector_SelectionChanged"
-                                          >
+                                          Width="218" Height="40" VerticalAlignment="Center"
+                                          SelectionChanged="ControllerDiagramSelector_SelectionChanged">
                                     <ComboBoxItem>
                                         <StackPanel Orientation="Horizontal">
                                             <Image Source="/DS4Windows;component/Resources/Controllers/DualShock3/Front.png"
@@ -488,9 +487,10 @@
                                                     <TextBlock Text="{lex:Loc Strings:EditInControllerMappingList}" FontSize="8" FontWeight="Bold"
                                                                Foreground="{DynamicResource AccentColor}" />
                                                 </Border>
-                                                <TextBlock Text="&#x203A;" FontSize="21"
-                                                           Foreground="{DynamicResource MutedForegroundColor}"
-                                                           VerticalAlignment="Center" />
+                                                <Path Data="M 0,0 L 3,3 L 0,6"
+                                                      Stroke="{DynamicResource MutedForegroundColor}"
+                                                      StrokeThickness="1.6" StrokeLineJoin="Round"
+                                                      VerticalAlignment="Center" />
                                             </StackPanel>
                                         </Grid>
                                     </DataTemplate>
@@ -1520,7 +1520,7 @@
                                                 </ComboBox>
                                                 <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding FlashAt,FallbackValue=0}" MinWidth="80" Minimum="-10" Maximum="100" Increment="10" MinHeight="34" VerticalAlignment="Center"/>
                                                 <Label Content="%" Padding="0" VerticalAlignment="Center" Margin="12,0,12,0" VerticalContentAlignment="Center"/>
-                                                <Button x:Name="flashColorBtn" Width="20" Height="20" Background="{Binding FlashColor,FallbackValue=Blue}" ToolTip="{lex:Loc Resources:FlashAtTip}" Click="FlashColorBtn_Click"/>
+                                                <Button x:Name="flashColorBtn" Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Background="{Binding FlashColor,FallbackValue=Blue}" ToolTip="{lex:Loc Resources:FlashAtTip}" Click="FlashColorBtn_Click"/>
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
@@ -1536,7 +1536,7 @@
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_B1F7B2EED6414EEB}"/>
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_6B73191A0A4B6742}"/>
                                                 </ComboBox>
-                                                <Button x:Name="chargingColorBtn" Width="20" Height="20" Background="{Binding ChargingColor,FallbackValue=Blue}" Visibility="{Binding ChargingColorVisible}" Click="ChargingColorBtn_Click" Margin="20,0,0,0"/>
+                                                <Button x:Name="chargingColorBtn" Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Background="{Binding ChargingColor,FallbackValue=Blue}" Visibility="{Binding ChargingColorVisible}" Click="ChargingColorBtn_Click" Margin="20,0,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
@@ -3099,8 +3099,8 @@
                                                     <TextBlock Text="{lex:Loc Strings:UI_741094AE126893F9}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource MutedForegroundColor}"/>
                                                     <WrapPanel>
                                                         <ComboBox x:Name="Switch2SecondActionControlCombo" DisplayMemberPath="ControlName" MinWidth="180" MinHeight="34" Margin="0,0,8,6" AutomationProperties.Name="Control to give a second action"/>
-                                                        <Button Content="{lex:Loc Strings:UI_36199D50F66A4186}" Click="Switch2EditSecondAction_Click" Padding="12,6" Margin="0,0,8,6"/>
-                                                        <Button Content="{lex:Loc Strings:UI_CAF27F87A4900386}" Click="Switch2OpenButtonMapping_Click" Padding="12,6" Margin="0,0,0,6"/>
+                                                        <Button Height="{DynamicResource AppDropDownHeight}" Content="{lex:Loc Strings:UI_36199D50F66A4186}" Click="Switch2EditSecondAction_Click" Padding="12,6" Margin="0,0,8,6"/>
+                                                        <Button Height="{DynamicResource AppDropDownHeight}" Content="{lex:Loc Strings:UI_CAF27F87A4900386}" Click="Switch2OpenButtonMapping_Click" Padding="12,6" Margin="0,0,0,6"/>
                                                     </WrapPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_D4530414123587EB}" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                                 </StackPanel>

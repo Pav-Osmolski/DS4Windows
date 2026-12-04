@@ -7168,4 +7168,10 @@
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>已完成 {0} 的陀螺仪校准。</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>{0} 已断开连接，陀螺仪校准已停止。</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>{0} 的陀螺仪校准未完成。请保持控制器静止后重试。</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>USB 产品名称</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>选择“应用”以使用此颜色。</value>
+  </data>
 </root>

@@ -29,6 +29,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using DS4Windows;
+using DS4Windows.Switch2;
 
 namespace DS4WinWPF.DS4Forms
 {
@@ -39,11 +41,14 @@ namespace DS4WinWPF.DS4Forms
     {
         public event EventHandler Saved;
 
-        public RecordBoxWindow(int deviceNum, DS4Windows.DS4ControlSettings settings, bool repeatable = true)
+        public RecordBoxWindow(int deviceNum, DS4ControlSettings settings, bool repeatable = true,
+            bool shift = false, Switch2ModeShiftScope? modeShiftScope = null)
         {
             InitializeComponent();
 
-            RecordBox box = new RecordBox(deviceNum, settings, false, repeatable: repeatable);
+            RecordBox box = new RecordBox(deviceNum, settings, shift, repeatable: repeatable,
+                modeShiftScope: modeShiftScope);
+            Closed += (_, _) => box.EndRecordingSession();
             mainPanel.Children.Add(box);
 
             box.Save += RecordBox_Save;
@@ -58,7 +63,7 @@ namespace DS4WinWPF.DS4Forms
         private void RecordBox_Save(object sender, EventArgs e)
         {
             Saved?.Invoke(this, EventArgs.Empty);
-            Close();
+            DialogResult = true;
         }
     }
 }

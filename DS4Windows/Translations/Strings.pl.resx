@@ -7001,4 +7001,10 @@ i backup: </value>
   <data name="UI_F6559A96D2C3300E" xml:space="preserve"><value>Kalibracja żyroskopu kontrolera {0} została zakończona.</value></data>
   <data name="UI_3C891BA40E200D69" xml:space="preserve"><value>Kalibracja żyroskopu została przerwana, ponieważ kontroler {0} został rozłączony.</value></data>
   <data name="UI_C9FE9E3DB1BA7983" xml:space="preserve"><value>Nie udało się ukończyć kalibracji żyroskopu kontrolera {0}. Nie poruszaj kontrolerem i spróbuj ponownie.</value></data>
+  <data name="UI_F13856501C290833" xml:space="preserve">
+    <value>Nazwa produktu USB</value>
+  </data>
+  <data name="UI_BFB138B519F64336" xml:space="preserve">
+    <value>Aby użyć tego koloru, wybierz „Zastosuj”.</value>
+  </data>
 </root>
