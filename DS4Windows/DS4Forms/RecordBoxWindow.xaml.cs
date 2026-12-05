@@ -17,7 +17,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 using System;
-using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,6 +31,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using DS4Windows;
 using DS4Windows.Switch2;
+using DS4WinWPF.DS4Control;
 
 namespace DS4WinWPF.DS4Forms
 {
@@ -53,6 +54,19 @@ namespace DS4WinWPF.DS4Forms
 
             box.Save += RecordBox_Save;
             box.Cancel += Box_Cancel;
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            WindowPlacementHelper.RestoreMacroEditorBounds(this, Global.MacroEditorBounds);
+        }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+            if (!e.Cancel && WindowPlacementHelper.ReadMacroEditorBounds(this) is { } bounds)
+                Global.MacroEditorBounds = bounds;
         }
 
         private void Box_Cancel(object sender, EventArgs e)

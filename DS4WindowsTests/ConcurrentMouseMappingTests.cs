@@ -508,6 +508,80 @@ public sealed class ConcurrentMouseMappingTests
         Assert.IsTrue(handler.Moves.Count > moving);
     }
 
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(1)]
+    [DataRow(9)]
+    public void MixedKeyboardAndControllerMacroWaitsForDualShock4Writes(int delay)
+    {
+        var queue = new ViiperDualShock4InputQueue();
+        var controls = (bool[][])typeof(Mapping).GetField("macroControl",
+            BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+        MethodInfo run = typeof(Mapping).GetMethod("PlayMacroTask",
+            BindingFlags.NonPublic | BindingFlags.Static)!;
+        byte[] neutral = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4, new DS4State(), -1);
+        byte[] down = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4, new DS4State { Cross = true }, -1);
+        long queuedAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        var previousHub = DS4Windows.Program.rootHub;
+        bool previousDInputOnly = Global.useDInputOnly[Slot];
+        DS4Windows.Program.rootHub = service;
+        Global.useDInputOnly[Slot] = false;
+        var macro = Task.Factory.StartNew(() => run.Invoke(null,
+            [Slot, controls[Slot], string.Empty, null, new[] { (int)W, (int)W, 261, 300 + delay, 261 },
+                DS4Controls.None, DS4KeyType.None, null, null]),
+            CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        try
+        {
+            queue.Publish(neutral, queuedAt);
+            ReportPendingEdge(expectedCross: true);
+            Assert.IsTrue(Mapping.HasPendingControllerMacro(Slot));
+            CollectionAssert.AreEqual(neutral, TakePacket());
+            Assert.IsTrue(Mapping.HasPendingControllerMacro(Slot));
+
+            long pressWriteStarted = System.Diagnostics.Stopwatch.GetTimestamp();
+            CollectionAssert.AreEqual(down, TakePacket());
+            ReportPendingEdge(expectedCross: false);
+            if (delay == 9)
+            {
+                Assert.IsTrue(System.Diagnostics.Stopwatch.GetElapsedTime(pressWriteStarted) >=
+                    TimeSpan.FromMilliseconds(8), "The macro must hold the press after writing it.");
+            }
+
+            CollectionAssert.AreEqual(neutral, TakePacket());
+            macro.GetAwaiter().GetResult();
+            Assert.IsFalse(Mapping.HasPendingControllerMacro(Slot));
+            Assert.IsNull(queue.Peek(queuedAt, out _));
+            Assert.IsFalse(handler.Keys.Contains(W));
+        }
+        finally
+        {
+            try { macro.GetAwaiter().GetResult(); }
+            finally
+            {
+                DS4Windows.Program.rootHub = previousHub;
+                Global.useDInputOnly[Slot] = previousDInputOnly;
+            }
+        }
+
+        void ReportPendingEdge(bool expectedCross)
+        {
+            Assert.IsTrue(SpinWait.SpinUntil(() => Mapping.HasPendingControllerMacro(Slot),
+                TimeSpan.FromSeconds(2)));
+            DS4State state = Frame(new DS4State());
+            byte[] packet = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4, state, -1);
+            queue.Publish(packet, queuedAt, Mapping.GetControllerMacroPublication(Slot));
+            Assert.AreEqual(expectedCross, state.Cross);
+        }
+
+        byte[] TakePacket()
+        {
+            byte[] packet = queue.Peek(queuedAt, out _);
+            Assert.IsNotNull(packet);
+            queue.Commit(packet);
+            return packet;
+        }
+    }
+
     private DS4State Frame(DS4State source, int slot = Slot, DS4State physical = null)
     {
         source.elapsedTime = .004;

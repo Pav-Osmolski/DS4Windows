@@ -2023,6 +2023,12 @@ namespace DS4Windows
             return m_Config.minToTaskbar;
         }
 
+        internal static DS4WinWPF.DS4Control.MacroEditorWindowBounds MacroEditorBounds
+        {
+            get => m_Config.macroEditorBounds;
+            set => m_Config.macroEditorBounds = value;
+        }
+
         public static int FormWidth
         {
             set { m_Config.formWidth = value; }
@@ -5175,6 +5181,7 @@ namespace DS4Windows
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
+        internal DS4WinWPF.DS4Control.MacroEditorWindowBounds macroEditorBounds;
         public int formWidth = DEFAULT_FORM_WIDTH;
 
         public const int DEFAULT_FORM_HEIGHT = 550;

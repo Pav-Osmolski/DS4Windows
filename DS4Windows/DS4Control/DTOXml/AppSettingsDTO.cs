@@ -151,6 +151,9 @@ namespace DS4WinWPF.DS4Control.DTOXml
             set => MinimizeToTaskbar = XmlDataUtilities.StrToBool(value);
         }
 
+        [XmlElement("MacroEditorBounds")]
+        public MacroEditorWindowBounds MacroEditorBounds { get; set; }
+
         [XmlElement("formWidth")]
         public int FormWidth { get; set; } = BackingStore.DEFAULT_FORM_WIDTH;
 
@@ -989,6 +992,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             StartMinimized = source.startMinimized;
             MinimizeToTaskbar = source.minToTaskbar;
             ProcessPriority = source.processPriority;
+            MacroEditorBounds = source.macroEditorBounds;
             FormWidth = source.formWidth;
             FormHeight = source.formHeight;
             FormLocationX = source.formLocationX;
@@ -1118,6 +1122,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.startMinimized = StartMinimized;
             destination.minToTaskbar = MinimizeToTaskbar;
             destination.processPriority = ProcessPriority;
+            destination.macroEditorBounds = MacroEditorBounds?.IsValid == true ? MacroEditorBounds : null;
             destination.formWidth = FormWidth;
             destination.formHeight = FormHeight;
             destination.formLocationX = FormLocationX;

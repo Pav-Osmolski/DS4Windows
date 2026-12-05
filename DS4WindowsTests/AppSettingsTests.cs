@@ -22,6 +22,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Serialization;
 using DS4Windows;
+using DS4WinWPF.DS4Control;
 using DS4WinWPF.DS4Control.DTOXml;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -232,6 +233,43 @@ namespace DS4WindowsTests
             var restored = new BackingStore();
             ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
             Assert.IsFalse(restored.deviceOptions.DualSenseOpts.Enabled);
+        }
+
+        [TestMethod]
+        public void MacroEditorBoundsSurviveReloadAndInvalidBoundsAreIgnored()
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var legacy = (AppSettingsDTO)serializer.Deserialize(legacyReader);
+            var store = new BackingStore();
+            legacy.MapTo(store);
+            Assert.IsNull(store.macroEditorBounds);
+
+            store.macroEditorBounds = new MacroEditorWindowBounds
+            {
+                Left = -1300,
+                Top = 60,
+                Right = -120,
+                Bottom = 820,
+            };
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var roundTrip = (AppSettingsDTO)serializer.Deserialize(reader);
+            var restored = new BackingStore();
+            roundTrip.MapTo(restored);
+
+            Assert.IsNotNull(restored.macroEditorBounds);
+            Assert.AreEqual(-1300, restored.macroEditorBounds.Left);
+            Assert.AreEqual(60, restored.macroEditorBounds.Top);
+            Assert.AreEqual(-120, restored.macroEditorBounds.Right);
+            Assert.AreEqual(820, restored.macroEditorBounds.Bottom);
+
+            roundTrip.MacroEditorBounds.Right = roundTrip.MacroEditorBounds.Left;
+            roundTrip.MapTo(restored);
+            Assert.IsNull(restored.macroEditorBounds);
         }
 
         [TestMethod]

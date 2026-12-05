@@ -10,14 +10,18 @@ internal sealed class ViiperDualShock4InputQueue
 {
     private const int TransitionCapacity = 64;
     private static readonly TimeSpan MaximumTransitionAge = TimeSpan.FromMilliseconds(50);
-    private readonly Queue<(byte[] Packet, long Timestamp)> transitions = new(TransitionCapacity);
-    private (byte[] Packet, long Timestamp) latest;
-    private (byte[] Packet, long Timestamp) continuous;
+    private readonly record struct Report(byte[] Packet, long Timestamp,
+        MacroControllerReportProgress.Publication MacroPublication);
 
-    internal bool Publish(byte[] packet, long timestamp)
+    private readonly Queue<Report> transitions = new(TransitionCapacity);
+    private Report latest;
+    private Report continuous;
+
+    internal bool Publish(byte[] packet, long timestamp,
+        MacroControllerReportProgress.Publication macroPublication = default)
     {
         bool boundary = latest.Packet == null || ButtonsChanged(latest.Packet, packet);
-        latest = (packet, timestamp);
+        latest = new Report(packet, timestamp, macroPublication);
         if (boundary)
         {
             bool overflow = transitions.Count == TransitionCapacity;
@@ -52,9 +56,18 @@ internal sealed class ViiperDualShock4InputQueue
     internal void Commit(byte[] packet)
     {
         if (transitions.TryPeek(out var next) && ReferenceEquals(next.Packet, packet))
+        {
             transitions.Dequeue();
+            // Start the macro's next delay after this write, not while the
+            // preceding edge is still in the queue.
+            next.MacroPublication.Complete();
+        }
         else if (ReferenceEquals(continuous.Packet, packet))
+        {
+            var publication = continuous.MacroPublication;
             continuous = default;
+            publication.Complete();
+        }
     }
 
     internal void DiscardHistory()

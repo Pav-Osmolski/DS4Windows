@@ -2806,7 +2806,13 @@ namespace DS4Windows
 
         private readonly DualShock3PressureEvaluator dualShock3Pressure = new();
 
-        public override void ConvertandSendReport(DS4State state, int device)
+        internal bool CompletesMacrosOnWrite => dualShock4InputQueue != null;
+
+        public override void ConvertandSendReport(DS4State state, int device) =>
+            ConvertandSendReport(state, device, default);
+
+        internal void ConvertandSendReport(DS4State state, int device,
+            MacroControllerReportProgress.Publication macroPublication)
         {
             bool usesXbox360EgressScheduler = UsesXbox360EgressScheduler();
             bool usesXboxOneEgressScheduler = UsesXboxOneEgressScheduler();
@@ -2905,7 +2911,8 @@ namespace DS4Windows
                 {
                     QueueStatePacket(viiperType == ViiperVirtualDeviceType.DualShock3
                         ? DualShock3OutputReport.Build(state, device, dualShock3Pressure)
-                        : ViiperStatePacketBuilder.Build(viiperType, state, device));
+                        : ViiperStatePacketBuilder.Build(viiperType, state, device),
+                        macroPublication: macroPublication);
                 }
             }
             catch (IOException ex)
@@ -3042,7 +3049,8 @@ namespace DS4Windows
                 .SupportsVirtualMicrophoneOutput(type);
         }
 
-        private void QueueStatePacket(byte[] data, bool reset = false)
+        private void QueueStatePacket(byte[] data, bool reset = false,
+            MacroControllerReportProgress.Publication macroPublication = default)
         {
             long queuedAt = Stopwatch.GetTimestamp();
             RecordStateQueued(queuedAt);
@@ -3052,7 +3060,7 @@ namespace DS4Windows
                 if (dualShock4InputQueue != null)
                 {
                     if (reset) dualShock4InputQueue.Clear();
-                    if (dualShock4InputQueue.Publish(data, queuedAt))
+                    if (dualShock4InputQueue.Publish(data, queuedAt, macroPublication))
                         Interlocked.Increment(ref replacedPendingPacketCount);
                 }
                 else

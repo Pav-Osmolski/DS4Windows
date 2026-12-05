@@ -21,10 +21,22 @@ using DS4WinWPF.DS4Forms;
 using System;
 using System.Runtime.InteropServices;
 using System.Security;
+using System.Windows;
 using System.Windows.Interop;
 
 namespace DS4WinWPF.DS4Control
 {
+    public sealed class MacroEditorWindowBounds
+    {
+        public int Left { get; set; }
+        public int Top { get; set; }
+        public int Right { get; set; }
+        public int Bottom { get; set; }
+
+        internal bool IsValid => (long)Right - Left is > 0 and <= int.MaxValue &&
+            (long)Bottom - Top is > 0 and <= int.MaxValue;
+    }
+
     [SuppressUnmanagedCodeSecurity]
     internal static class WindowPlacementHelper
     {
@@ -119,7 +131,7 @@ namespace DS4WinWPF.DS4Control
 
         [DllImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetWindowPlacement(IntPtr hWnd, out WINDOWPLACEMENT lpwndpl);
+        private static extern bool GetWindowPlacement(IntPtr hWnd, ref WINDOWPLACEMENT lpwndpl);
 
         private const int SW_SHOWNORMAL = 1;
         private const int SW_SHOWMINIMIZED = 2;
@@ -135,16 +147,9 @@ namespace DS4WinWPF.DS4Control
                 mainWindowHandle = new WindowInteropHelper(mainWindow).Handle;
             }
 
-            var placement = new WINDOWPLACEMENT()
-            {
-                Flags = 0,
-                Length = Marshal.SizeOf(typeof(WINDOWPLACEMENT)),
-                ShowCmd = (startMinimized ? SW_SHOWMINIMIZED : SW_SHOWNORMAL),
-                MaxPosition = new POINT(-1, -1),
-                MinPosition = new POINT(-1, -1),
-                NormalPosition = new RECT(Global.FormLocationX, Global.FormLocationY, 
-                    Global.FormLocationX + Global.FormWidth, Global.FormLocationY + Global.FormHeight)
-            };
+            var placement = CreatePlacement(new RECT(Global.FormLocationX, Global.FormLocationY,
+                Global.FormLocationX + Global.FormWidth, Global.FormLocationY + Global.FormHeight),
+                startMinimized ? SW_SHOWMINIMIZED : SW_SHOWNORMAL);
 
             try
             {
@@ -163,8 +168,51 @@ namespace DS4WinWPF.DS4Control
                 mainWindowHandle = new WindowInteropHelper(mainWindow).Handle;
             }
 
-            GetWindowPlacement(mainWindowHandle, out var placement);
-            return placement.NormalPosition;
+            return TryReadPlacement(mainWindowHandle, out RECT bounds) ? bounds : default;
         }
+
+        internal static void RestoreMacroEditorBounds(Window window, MacroEditorWindowBounds bounds)
+        {
+            if (bounds?.IsValid != true)
+                return;
+
+            IntPtr handle = new WindowInteropHelper(window).Handle;
+            var placement = CreatePlacement(new RECT(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom), SW_SHOWNORMAL);
+            // Keep Win32 workspace coordinates on both sides of the round trip.
+            // Windows relocates placements that no longer intersect a display.
+            SetWindowPlacement(handle, ref placement);
+        }
+
+        internal static MacroEditorWindowBounds ReadMacroEditorBounds(Window window)
+        {
+            if (!TryReadPlacement(new WindowInteropHelper(window).Handle, out RECT rect))
+                return null;
+
+            var bounds = new MacroEditorWindowBounds
+            {
+                Left = rect.Left,
+                Top = rect.Top,
+                Right = rect.Right,
+                Bottom = rect.Bottom,
+            };
+            return bounds.IsValid ? bounds : null;
+        }
+
+        private static bool TryReadPlacement(IntPtr handle, out RECT bounds)
+        {
+            var placement = new WINDOWPLACEMENT { Length = Marshal.SizeOf<WINDOWPLACEMENT>() };
+            bool succeeded = handle != IntPtr.Zero && GetWindowPlacement(handle, ref placement);
+            bounds = placement.NormalPosition;
+            return succeeded;
+        }
+
+        private static WINDOWPLACEMENT CreatePlacement(RECT bounds, int showCommand) => new()
+        {
+            Length = Marshal.SizeOf<WINDOWPLACEMENT>(),
+            ShowCmd = showCommand,
+            MaxPosition = new POINT(-1, -1),
+            MinPosition = new POINT(-1, -1),
+            NormalPosition = bounds,
+        };
     }
 }
