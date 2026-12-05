@@ -51,6 +51,70 @@ public sealed class ViiperDualShock4InputQueueTests
         Assert.IsNull(queue.Peek(now, out _));
     }
 
+    [TestMethod]
+    public void ClearingTheQueueAbandonsUnsentMacroReports()
+    {
+        var progress = new MacroControllerReportProgress();
+        var queue = new ViiperDualShock4InputQueue();
+        long now = Stopwatch.GetTimestamp();
+
+        progress.Request();
+        progress.Capture();
+        byte[] down = Packet(cross: true);
+        queue.Publish(down, now, progress.GetMappedPublication());
+        Assert.AreSame(down, queue.Peek(now, out _));
+        Assert.IsTrue(progress.HasPending);
+
+        queue.Clear();
+        byte[] neutral = Packet(cross: false);
+        queue.Publish(neutral, now);
+        queue.Commit(down);
+        Assert.IsTrue(progress.HasPending, "An old write cannot acknowledge an edge after reset.");
+        Assert.AreSame(neutral, queue.Peek(now, out _));
+        queue.Commit(neutral);
+        Assert.IsTrue(progress.HasPending, "An unrelated neutral report cannot acknowledge the press.");
+    }
+
+    [TestMethod]
+    [DataRow(1, 0, false)]
+    [DataRow(9, 0, true)]
+    [DataRow(9, 12, false)]
+    public void AGameSamplingControllerStateCanMissADeliveredTap(int holdMs, int writerBlockedUntilMs,
+        bool gameSawPress)
+    {
+        var queue = new ViiperDualShock4InputQueue();
+        byte[] neutral = Packet(cross: false);
+        byte[] down = Packet(cross: true);
+        queue.Publish(neutral, Tick(0));
+        queue.Commit(neutral);
+
+        int deliveredEdges = 0;
+        bool hidState = false;
+        bool observedPress = false;
+        for (int ms = 1; ms <= 40; ms++)
+        {
+            if (ms == 4) queue.Publish(down, Tick(ms));
+            if (ms == 4 + holdMs) queue.Publish(neutral, Tick(ms));
+
+            // Serve one HID read per millisecond whenever the writer is available.
+            if (ms >= writerBlockedUntilMs && queue.Peek(Tick(ms), out _) is { } packet)
+            {
+                hidState = ReferenceEquals(packet, down);
+                deliveredEdges++;
+                queue.Commit(packet);
+            }
+
+            // Model a game reading current state once per roughly 60 Hz frame.
+            if (ms == 10 || ms == 27) observedPress |= hidState;
+        }
+
+        Assert.AreEqual(2, deliveredEdges);
+        Assert.IsFalse(hidState);
+        Assert.AreEqual(gameSawPress, observedPress);
+
+        static long Tick(int milliseconds) => milliseconds * Stopwatch.Frequency / 1000;
+    }
+
     private static byte[] Packet(bool cross, byte x = 128) =>
         ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4,
             new DS4State { Cross = cross, LX = x }, -1);

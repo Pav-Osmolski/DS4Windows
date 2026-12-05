@@ -17,14 +17,25 @@ internal sealed class MacroControllerReportProgress
 
     internal void Capture() => mapped = Volatile.Read(ref requested);
 
-    internal void Publish()
+    internal Publication GetMappedPublication() =>
+        unchecked(mapped - Volatile.Read(ref published)) > 0 ? new(this, mapped) : default;
+
+    internal void Publish() => GetMappedPublication().Complete();
+
+    private void Complete(int revision)
     {
-        if (mapped == Volatile.Read(ref published)) return;
         lock (gate)
         {
-            Volatile.Write(ref published, mapped);
+            if (unchecked(revision - published) <= 0) return;
+
+            Volatile.Write(ref published, revision);
             Monitor.PulseAll(gate);
         }
+    }
+
+    internal readonly record struct Publication(MacroControllerReportProgress Progress, int Revision)
+    {
+        internal void Complete() => Progress?.Complete(Revision);
     }
 
     internal void WaitForReport()

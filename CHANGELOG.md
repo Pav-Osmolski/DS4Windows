@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.91](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.91) - 2026-12-05
+
+- Preserve the configured hold for macro taps on virtual DualShock 4 output when the output writer falls behind. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for reporting the last-step timing problem in [#177](https://github.com/Pav-Osmolski/DS4Windows/issues/177).
+- Remember the macro editor window's size and position when it is reopened. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for reporting this in [#180](https://github.com/Pav-Osmolski/DS4Windows/issues/180).
+- Match the Controllers Lightbar swatch width to the Controller info button.
+
+This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.22).
+
 ### [5.0.90](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.90) - 2026-12-04
 
 - Open the macro recorder in its own resizable window, keep the recorder controls accessible at smaller sizes, and restore recording state when the editor closes. Thanks to [@helloeaw](https://github.com/helloeaw) for the detailed feedback in [#171](https://github.com/Pav-Osmolski/DS4Windows/issues/171).

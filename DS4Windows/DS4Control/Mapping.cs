@@ -1162,6 +1162,8 @@ namespace DS4Windows
             .Select(_ => new MacroControllerReportProgress()).ToArray();
         internal static bool HasPendingControllerMacro(int device) => macroReportProgress[device].HasPending;
         internal static void PublishControllerMacroReport(int device) => macroReportProgress[device].Publish();
+        internal static MacroControllerReportProgress.Publication GetControllerMacroPublication(int device) =>
+            macroReportProgress[device].GetMappedPublication();
         static Dictionary<string, Task>[] macroTaskQueue = new Dictionary<string, Task>[Global.MAX_DS4_CONTROLLER_COUNT] { new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>() };
 
         //actions

@@ -6318,8 +6318,16 @@ namespace DS4Windows
                     {
                         if (activeOutDevType[ind].Normalize() == OutContType.ViiperDS3)
                             cState.DS3PressureSource = DualShock3PressureSource.Capture(physicalActionState);
-                        reportOutput.ConvertandSendReport(cState, ind);
-                        Mapping.PublishControllerMacroReport(ind);
+                        if (reportOutput is ViiperOutDevice { CompletesMacrosOnWrite: true } viiperOutput)
+                        {
+                            viiperOutput.ConvertandSendReport(cState, ind,
+                                Mapping.GetControllerMacroPublication(ind));
+                        }
+                        else
+                        {
+                            reportOutput.ConvertandSendReport(cState, ind);
+                            Mapping.PublishControllerMacroReport(ind);
+                        }
                     }
                     //testNewReport(ref x360reports[ind], cState, ind);
                     //x360controls[ind]?.SendReport(x360reports[ind]);

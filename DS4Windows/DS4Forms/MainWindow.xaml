@@ -227,7 +227,9 @@
                                                     ToolTip="{lex:Loc Strings:UI_9B5A5F90BCE01E23}" />
                                         <TextBlock Grid.Column="5" Text="{lex:Loc Strings:UI_19F3DDCFE1D67DA8}" FontSize="10" FontWeight="Bold"
                                                        Foreground="{DynamicResource MutedForegroundColor}" Margin="0,0,0,5" />
-                                        <Button Grid.Row="1" Grid.Column="5" VerticalAlignment="Center" x:Name="LightColorBtn" Width="116" Height="{Binding ActualHeight, ElementName=selectProfCombo}"
+                                        <Button Grid.Row="1" Grid.Column="5" VerticalAlignment="Center" x:Name="LightColorBtn"
+                                                    Width="{Binding ActualWidth, ElementName=controllerCardInfoButton}"
+                                                    Height="{Binding ActualHeight, ElementName=selectProfCombo}"
                                                     Background="{Binding LightColor, Mode=OneWay}" BorderBrush="{DynamicResource BorderColor}"
                                                     Tag="{Binding DevIndex, Mode=OneTime}" Click="LightColorBtn_Click"
                                                     ToolTip="{lex:Loc Strings:UI_0F181154D34FDBC2}" />
