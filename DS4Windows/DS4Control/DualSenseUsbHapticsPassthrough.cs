@@ -288,7 +288,7 @@ internal sealed class DualSenseUsbHapticsPassthrough
         }
     }
 
-    private static MMDevice FindVirtualEndpoint(MMDeviceEnumerator enumerator, int port)
+    internal static MMDevice FindVirtualEndpoint(MMDeviceEnumerator enumerator, int port)
     {
         if (port < 0) return null;
         foreach (MMDevice endpoint in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))

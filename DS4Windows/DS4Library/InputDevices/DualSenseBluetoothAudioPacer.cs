@@ -940,6 +940,7 @@ namespace DS4Windows.InputDevices
                 startInfo.ArgumentList.Add(realtimeHaptics.StopRequestedName);
                 startInfo.ArgumentList.Add(realtimeHaptics.Capacity.ToString());
                 startInfo.ArgumentList.Add(devicePath);
+                HapticsTimingBridge.AttachTo(startInfo);
                 child = Process.Start(startInfo);
                 if (child == null)
                 {
@@ -4858,6 +4859,8 @@ namespace DS4Windows.InputDevices
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, physicalReport, nativeStatePiggybacked,
                                     out transportFault);
+                                if (!accepted)
+                                    TracePresentation(physicalReport, presentedAt, reservoir.Count, transportFault, false);
                                 if (accepted)
                                 {
                                     RecordPresentationTrace(physicalReport,
@@ -4872,6 +4875,7 @@ namespace DS4Windows.InputDevices
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, pairedAudioReport,
                                     out transportFault);
+                                TracePresentation(pairedAudioReport, presentedAt, reservoir.Count, transportFault, accepted);
                                 if (accepted)
                                 {
                                     RecordPresentationTrace(item.Report,
@@ -5804,6 +5808,7 @@ namespace DS4Windows.InputDevices
             private void RecordPresentationTrace(byte[] report,
                 long presentedAt, int reservoirCount)
             {
+                TracePresentation(report, presentedAt, reservoirCount, false, true);
                 int index = presentationTraceCount;
                 if (presentationTraceQpc == null ||
                     index >= PresentationTraceCapacity)
@@ -5920,6 +5925,25 @@ namespace DS4Windows.InputDevices
                     presentationTraceHapticsHash[index] = hash;
                 }
                 presentationTraceCount = index + 1;
+            }
+
+            private static void TracePresentation(byte[] report, long presentedAt, int depth, bool fault, bool accepted)
+            {
+                long window = HapticsTimingBridge.ActiveAt(presentedAt);
+                if (window == 0) return;
+                ReadOnlySpan<byte> rear = default;
+                if (report[0] is 0x32 or 0x36 && report.Length >= 142 && (report[76] & 0x3f) == 0x12 && report[77] == 64)
+                    rear = report.AsSpan(78, 64);
+                else if (report[0] == 0x35 && report.Length >= 277)
+                {
+                    int first = report[3] == 6 ? 10 : 11;
+                    int header = (report[first] & 0x3f) == 0x12 ? first : first + 202;
+                    if ((report[header] & 0x3f) == 0x12 && report[header + 1] == 64)
+                        rear = report.AsSpan(header + 2, 64);
+                }
+                HapticsTimingBridge.Record(window, presentedAt, accepted
+                    ? HapticsTimingTrace.Stage.BluetoothPresented : HapticsTimingTrace.Stage.BluetoothBackpressure,
+                    HapticsTimingTrace.RearFingerprint(rear), report[0], report[1] >> 4, depth, fault ? 1 : 0);
             }
 
             private void WritePresentationTrace()

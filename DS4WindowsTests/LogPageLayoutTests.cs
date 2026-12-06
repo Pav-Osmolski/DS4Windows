@@ -49,7 +49,8 @@ public sealed class LogPageLayoutTests
                 var actions = (WrapPanel)clearLogs.Parent;
                 Assert.AreSame(actions, captureHelp.Parent);
                 Assert.AreEqual(actions.Children.IndexOf(clearLogs) + 1, actions.Children.IndexOf(captureHelp));
-                CollectionAssert.AreEqual(new[] { "Start haptics capture", "Capture instructions" },
+                CollectionAssert.AreEqual(new[] { "Start haptics capture", "Start haptics and Windows timing (administrator)",
+                    "Capture timed vibration pulses", "Export diagnostic ZIP", "Capture instructions" },
                     captureHelp.ContextMenu.Items.OfType<MenuItem>().Select(item => (string)item.Header).ToArray());
                 foreach (string name in new[] { "openLogFolderBtn", "reportIssueBtn", "clearStoredLogsBtn", "copyLogBtn", "exportLogBtn", "clearLogBtn", "logVerboseCk", "logRetentionCombo", "viiperDebugLoggingCk", "viiperDebugHelpBtn", "controllerTimingCapture", "copyControllerTimingBtn" })
                 {

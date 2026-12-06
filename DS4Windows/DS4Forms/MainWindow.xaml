@@ -1388,6 +1388,9 @@
                                     <Button.ContextMenu>
                                         <ContextMenu Placement="Bottom">
                                             <MenuItem x:Name="hapticsTraceMenuItem" Header="Start haptics capture" Click="HapticsTraceBtn_Click" />
+                                            <MenuItem x:Name="hapticsWindowsMenuItem" Header="Start haptics and Windows timing (administrator)" Click="HapticsWindowsBtn_Click" />
+                                            <MenuItem x:Name="hapticsPulseMenuItem" Header="Capture timed vibration pulses" Click="HapticsPulseBtn_Click" />
+                                            <MenuItem x:Name="hapticsExportMenuItem" Header="Export diagnostic ZIP" Click="HapticsExportBtn_Click" IsEnabled="False" />
                                             <MenuItem Header="{lex:Loc Strings:UI_0F1E5C07276841E3}" Click="ViiperDebugHelpBtn_Click" />
                                         </ContextMenu>
                                     </Button.ContextMenu>

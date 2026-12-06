@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
@@ -12,7 +13,7 @@ namespace DS4Windows;
 internal sealed class HapticsTimingTrace
 {
     internal const int DurationSeconds = 60;
-    private const int MaximumRows = 32768;
+    private const int MaximumRows = 131072;
     private static HapticsTimingTrace current;
     private readonly object gate = new();
     private readonly Row[] rows;
@@ -23,16 +24,20 @@ internal sealed class HapticsTimingTrace
     private bool stopped;
     private int count;
     private int dropped;
+    private long bridgeCursor = -1;
 
     internal enum Stage
     {
         PhysicalCross, VirtualCrossWritten, ViiperMotorRequest, ViiperRear,
         ViiperAtomicMedia, UsbLoopback, UsbBuffered, UsbRenderPull, UsbBufferReset,
         UsbHidMotorWrite, BluetoothRearPublished, UsbLoopbackOnset, UsbRenderOnset,
+        ControllerMotion, BluetoothControllerBuffer, BluetoothPresented, BluetoothBackpressure,
+        HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
+        ControllerMode, SystemCpu, GamePages,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
-        int A, int B, int C, int D, long Sequence, long RelatedTimestamp);
+        int A, int B, int C, int D, long Sequence, long RelatedTimestamp, int Pid = 0, int Thread = 0);
 
     internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows)
     {
@@ -56,6 +61,7 @@ internal sealed class HapticsTimingTrace
         var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp());
         if (Interlocked.CompareExchange(ref current, trace, null) != null)
             throw new InvalidOperationException("Save the previous capture first.");
+        trace.bridgeCursor = HapticsTimingBridge.Begin(trace.startedAt, trace.expiresAt);
         return trace;
     }
 
@@ -102,8 +108,9 @@ internal sealed class HapticsTimingTrace
         }
         else if (type == 0x84 && IsRearFrame(payload))
         {
-            Record(timestamp, Stage.ViiperRear, slot, RearBytePeak(payload.Slice(154, 64)),
-                0, 64, source, sequence);
+            ReadOnlySpan<byte> rear = payload.Slice(154, 64);
+            Record(timestamp, Stage.ViiperRear, slot, RearBytePeak(rear),
+                unchecked((int)RearFingerprint(rear)), 64, source, sequence);
         }
         else if (type == 0x83 && payload.Length > 476 &&
                  BinaryPrimitives.ReadUInt16LittleEndian(payload) == 474)
@@ -128,6 +135,14 @@ internal sealed class HapticsTimingTrace
         return peak;
     }
 
+    internal static uint RearFingerprint(ReadOnlySpan<byte> samples)
+    {
+        if (samples.IsEmpty) return 0;
+        uint hash = 2166136261u;
+        foreach (byte sample in samples) hash = unchecked((hash ^ sample) * 16777619u);
+        return hash;
+    }
+
     internal void ObserveUsb(Stage stage, int slot, long timestamp, ReadOnlySpan<byte> block,
         WaveFormat format, int bufferedFrames, long frameOffset = 0)
     {
@@ -147,7 +162,8 @@ internal sealed class HapticsTimingTrace
             right = Math.Max(right, b);
         }
         Record(timestamp, stage, slot, (int)Math.Round(left * 1000),
-            (int)Math.Round(right * 1000), length, bufferedFrames, frameOffset);
+            (int)Math.Round(right * 1000), length, stage == Stage.VirtualEndpoint ? first : bufferedFrames, frameOffset);
+        if (stage == Stage.VirtualEndpoint) return;
         if (first >= 0)
         {
             // A frame index distinguishes signal position within a callback
@@ -164,14 +180,13 @@ internal sealed class HapticsTimingTrace
             if (stopped) return;
             endedAt = Math.Min(timestamp, expiresAt);
             Volatile.Write(ref stopped, true);
+            if (bridgeCursor >= 0) HapticsTimingBridge.End(startedAt);
         }
     }
 
     internal void Save(string path)
     {
         Stop(Stopwatch.GetTimestamp());
-        Array.Sort(rows, 0, count, System.Collections.Generic.Comparer<Row>.Create(
-            (first, second) => first.Timestamp.CompareTo(second.Timestamp)));
         string temporaryPath = path + ".tmp";
         var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write);
         try
@@ -188,22 +203,33 @@ internal sealed class HapticsTimingTrace
     // Called with the capture sealed, so disk I/O never holds the callback lock.
     internal void Write(TextWriter file)
     {
+        var combined = new List<Row>(count);
+        for (int i = 0; i < count; i++) combined.Add(rows[i]);
+        var bridge = HapticsTimingBridge.Read(bridgeCursor, startedAt, endedAt,
+            (ts, stage, sequence, a, b, c, d, related, pid, tid) =>
+                combined.Add(new(ts, stage, 0, a, b, c, d, sequence, related, pid, tid)));
+        combined.Sort((first, second) => first.Timestamp.CompareTo(second.Timestamp));
         file.WriteLine(FormattableString.Invariant(
-            $"# DS4Windows haptics timing, issue 164, format 1, duration_ms={Ms(endedAt):F3}, rows={count}, dropped={dropped}"));
+            $"# DS4Windows haptics timing, issue 164, format 2, duration_ms={Ms(endedAt):F3}, rows={combined.Count}, dropped={dropped}, bridge_available={bridge.Available}, bridge_lost={bridge.Lost}, origin_qpc={startedAt}, qpc_hz={Stopwatch.Frequency}, app_pid={Environment.ProcessId}"));
         file.WriteLine("# Cross: A=pressed; physical B=Bluetooth. Virtual related_ms=queued time.");
-        file.WriteLine("# VIIPER: A/B=motor bytes or A=signed rear peak (0-128, -1=missing); C=flags or frames; D=sidecar.");
+        file.WriteLine("# VIIPER: A/B=motor bytes or A=signed rear peak (0-128, -1=missing), B=rear fingerprint for ViiperRear; C=flags or frames; D=sidecar.");
         file.WriteLine("# USB audio: A/B=rear peaks (0-1000); C=frames; D=buffered frames; sequence=source frame offset for loopback.");
         file.WriteLine("# USB onset: A=first signal frame in block; B=sample rate. USB reset: C=discarded frames.");
         file.WriteLine("# USB buffered: A/B=capture/render sample rates; D=buffered frames; related_ms=callback start.");
         file.WriteLine("# USB HID: A/B=motor bytes; C=flags; D=Windows accepted; related_ms=write start.");
-        file.WriteLine("# Bluetooth publication: A=rear peak (0-128); D=accepted by the parent ring API; related_ms=publish start.");
-        file.WriteLine("ms,stage,controller,a,b,c,d,sequence,related_ms");
-        for (int i = 0; i < count; i++)
+        file.WriteLine("# Bluetooth publication: A=rear peak (0-128), B=rear fingerprint, D=accepted by parent ring; related_ms=publish start.");
+        file.WriteLine("# Motion: A/B/C=raw acceleration XYZ, D=Bluetooth, sequence=controller timestamp. Buffer: A=indicator, B=battery %, sequence=controller timestamp.");
+        file.WriteLine("# BT presentation/backpressure: A=report ID, B=wire sequence, C=reservoir depth, D=fault, sequence=rear fingerprint when recognizable. HID submit: A=report ID, B=wire sequence, C=accepted, D=pending, related_ms=WriteFile return. HID complete: A=status (0=failed/short, 1=completed), B=bytes. Join HID events by PID and sequence.");
+        file.WriteLine("# SystemPressure: A=RAM used %, B=available MiB, C=commit used MiB, D=commit limit MiB. SystemCpu: A=CPU busy, B=DPC, C=interrupt percent x100, D=pages read/sec.");
+        file.WriteLine("# GameCpu/BrokerCpu: A=cores busy x100, B=working set MiB, C=private MiB, D=threads, sequence=PID. GamePages: A=process page faults total, B/C=read/write MiB.");
+        file.WriteLine("# ProbeSource: A=burst index, B=sample rate, C=frames, sequence=sample offset. VirtualEndpoint: A/B=rear peaks, C=frames, D=first active sample frame.");
+        file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");
+        file.WriteLine("ms,stage,controller,a,b,c,d,sequence,related_ms,pid,tid");
+        foreach (Row row in combined)
         {
-            Row row = rows[i];
             string related = row.RelatedTimestamp == 0 ? "" : FormattableString.Invariant($"{Ms(row.RelatedTimestamp):F3}");
             file.WriteLine(FormattableString.Invariant(
-                $"{Ms(row.Timestamp):F3},{row.Stage},{row.Controller},{row.A},{row.B},{row.C},{row.D},{row.Sequence},{related}"));
+                $"{Ms(row.Timestamp):F3},{row.Stage},{row.Controller},{row.A},{row.B},{row.C},{row.D},{row.Sequence},{related},{row.Pid},{row.Thread}"));
         }
     }
 

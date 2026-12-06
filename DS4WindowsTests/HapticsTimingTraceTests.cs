@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NAudio.Wave;
 
@@ -77,7 +78,8 @@ public sealed class HapticsTimingTraceTests
 
         string[] lines = ToLines(trace);
         Assert.AreEqual("ViiperAtomicMedia,1,128,0,480,1,21,", WithoutTimestamp(lines[^2]));
-        Assert.AreEqual("ViiperRear,1,128,0,64,0,22,", WithoutTimestamp(lines[^1]));
+        int fingerprint = unchecked((int)HapticsTimingTrace.RearFingerprint(packet.AsSpan(156, 64)));
+        Assert.AreEqual($"ViiperRear,1,128,{fingerprint},64,0,22,", WithoutTimestamp(lines[^1]));
     }
 
     [TestMethod]
@@ -112,7 +114,98 @@ public sealed class HapticsTimingTraceTests
         return writer.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
     }
 
-    private static string WithoutTimestamp(string line) => line[(line.IndexOf(',') + 1)..];
+    [TestMethod]
+    public void WriterTimestampsSurviveTheSharedCaptureAndPreserveAnInjectedDelay()
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"haptics-io-test-{Guid.NewGuid():N}.csv");
+        HapticsTimingTrace trace = HapticsTimingTrace.Start();
+        try
+        {
+            long at = Stopwatch.GetTimestamp();
+            long window = HapticsTimingBridge.ActiveAt(at);
+            Assert.IsTrue(window > 0);
+            long completed = at + Stopwatch.Frequency / 2;
+            HapticsTimingBridge.Record(window, at, HapticsTimingTrace.Stage.HidSubmit, 17, 0x36, 2, 1, 1);
+            HapticsTimingBridge.Record(window, completed, HapticsTimingTrace.Stage.HidComplete, 17, 1, 141, related: at);
+            trace.Stop(completed);
+            Assert.AreEqual(0, HapticsTimingBridge.ActiveAt(completed));
+            trace.Save(path);
+
+            string[] lines = File.ReadAllLines(path);
+            string submit = Array.Find(lines, line => line.Contains(",HidSubmit,"));
+            string complete = Array.Find(lines, line => line.Contains(",HidComplete,"));
+            Assert.IsNotNull(submit);
+            Assert.IsNotNull(complete);
+            var fields = complete.Split(',');
+            Assert.AreEqual("17", fields[7]);
+            Assert.AreEqual(submit.Split(',')[0], fields[8]);
+            Assert.AreEqual(Environment.ProcessId.ToString(CultureInfo.InvariantCulture), fields[9]);
+            Assert.AreEqual(500, double.Parse(fields[0], CultureInfo.InvariantCulture) -
+                double.Parse(fields[8], CultureInfo.InvariantCulture), 0.002);
+        }
+        finally
+        {
+            if (HapticsTimingTrace.Active != null) trace.Save(path);
+            File.Delete(path);
+        }
+    }
+
+    [TestMethod]
+    public void ProbeProducesThreeRearOnlyBurstsAndAQuietTail()
+    {
+        const int rate = 48000;
+        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp());
+        var source = new HapticsDiagnosticRun.PulseSource(WaveFormat.CreateIeeeFloatWaveFormat(rate, 4), trace, 0);
+        var samples = new float[rate * 8 * 4];
+        Assert.AreEqual(samples.Length, source.Read(samples, 0, samples.Length));
+        Assert.AreEqual(0, source.Read(samples, 0, samples.Length));
+        int bursts = 0;
+        bool wasActive = false;
+        for (int frame = 0; frame < samples.Length / 4; frame++)
+        {
+            int i = frame * 4;
+            if (samples[i] != 0 || samples[i + 1] != 0 || samples[i + 2] != samples[i + 3])
+                Assert.Fail("The synthetic probe must play only on the rear channels.");
+            bool active = frame is >= rate and < rate * 2 || frame is >= rate * 3 and < rate * 4 ||
+                frame is >= rate * 5 and < rate * 6;
+            if (!active && samples[i + 2] != 0)
+                Assert.Fail("The synthetic probe must stay silent between bursts.");
+            if (active && !wasActive) bursts++;
+            wasActive = active;
+        }
+        Assert.AreEqual(3, bursts);
+        Assert.IsTrue(Array.Exists(samples, value => value > .2f));
+        trace.Stop(Stopwatch.GetTimestamp());
+        Assert.AreEqual(3, Array.FindAll(ToLines(trace), line => line.Contains(",ProbeSource,")).Length);
+    }
+
+    [TestMethod]
+    public void ExportIncludesOnlyNumericCapturesAndRunMetadata()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), $"haptics-export-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        try
+        {
+            foreach (string name in new[] { "run-01-BT-game.csv", "run-01-BT-game.txt", "run-01-BT-game.etl", "settings.xml" })
+                File.WriteAllText(Path.Combine(directory, name), "test");
+            using var zip = ZipFile.OpenRead(HapticsDiagnosticRun.Export(directory));
+            Assert.AreEqual(2, zip.Entries.Count);
+            Assert.IsNotNull(zip.GetEntry("run-01-BT-game.csv"));
+            Assert.IsNotNull(zip.GetEntry("run-01-BT-game.txt"));
+        }
+        finally
+        {
+            File.Delete(directory + ".zip");
+            foreach (string file in Directory.EnumerateFiles(directory)) File.Delete(file);
+            Directory.Delete(directory);
+        }
+    }
+
+    private static string WithoutTimestamp(string line)
+    {
+        string[] fields = line.Split(',');
+        return string.Join(",", fields[1..^2]);
+    }
 
     private static void SetSample(Span<byte> sample, int pcmBits, float value)
     {

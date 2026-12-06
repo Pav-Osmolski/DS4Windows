@@ -652,6 +652,8 @@ namespace DS4Windows.InputDevices
         private int profileMicrophoneMuteState;
         private uint hwVersion;
         private uint fwVersion;
+        internal string HapticsDiagnosticIdentity =>
+            $"{SubType} | hardware 0x{hwVersion:X8} | firmware 0x{fwVersion:X8} | update 0x{updateVersion:X4}";
         private uint updateVersion;
         private DeviceSubType subType = DeviceSubType.DualSense;
         public DeviceSubType SubType => subType;
@@ -2806,10 +2808,13 @@ namespace DS4Windows.InputDevices
                             bluetoothRealtimeHapticsPublicationReport,
                             PersistentBluetoothHapticsExpiryQpc);
                         if (trace != null)
+                        {
+                            ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);
                             trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.BluetoothRearPublished,
-                                DeviceSlotNumber, HapticsTimingTrace.RearBytePeak(samples.AsSpan(offset,
-                                    BluetoothCombinedHapticsDataLength)), d: updated ? 1 : 0,
+                                DeviceSlotNumber, HapticsTimingTrace.RearBytePeak(rear),
+                                b: unchecked((int)HapticsTimingTrace.RearFingerprint(rear)), d: updated ? 1 : 0,
                                 relatedTimestamp: publishStart);
+                        }
                     }
                     finally
                     {
@@ -4601,6 +4606,10 @@ namespace DS4Windows.InputDevices
                 }
                 consumedVersion = secondVersion;
 
+                if (HapticsTimingTrace.Active is { } controllerTrace)
+                    controllerTrace.Record(arrivalQpc, HapticsTimingTrace.Stage.BluetoothControllerBuffer,
+                        DeviceSlotNumber, mediaBuffer, Battery, sequence: controllerTimestamp);
+
                 bool clockRatioUpdated = bluetoothControllerClock.Observe(
                     controllerTimestamp, arrivalQpc);
                 long previousPhasePublish = Volatile.Read(
@@ -5531,6 +5540,15 @@ namespace DS4Windows.InputDevices
                         {
                             sixAxis.handleSixaxis(pbGyro, pbAccel, cState, elapsedDeltaTime);
                         }
+                    }
+
+                    if (HapticsTimingTrace.Active is { } motionTrace)
+                    {
+                        motionTrace.Record(physicalReadObservedAt, HapticsTimingTrace.Stage.ControllerMotion,
+                            DeviceSlotNumber, BinaryPrimitives.ReadInt16LittleEndian(accel),
+                            BinaryPrimitives.ReadInt16LittleEndian(accel.AsSpan(2)),
+                            BinaryPrimitives.ReadInt16LittleEndian(accel.AsSpan(4)),
+                            conType == ConnectionType.BT ? 1 : 0, tempStamp);
                     }
 
                     /* Debug output of incoming HID data:
