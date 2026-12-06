@@ -18,18 +18,39 @@ internal sealed class HapticsWindowsTrace
         <?xml version="1.0" encoding="utf-8"?>
         <WindowsPerformanceRecorder Version="1.0" Author="DS4Windows">
           <Profiles>
+            <SystemCollector Id="SchedulerCollector" Name="DS4Windows Haptics Scheduler Collector">
+              <BufferSize Value="128"/>
+              <Buffers Value="512"/>
+            </SystemCollector>
             <EventCollector Id="BluetoothCollector" Name="DS4Windows Haptics Bluetooth Collector">
               <BufferSize Value="64"/>
               <Buffers Value="64"/>
             </EventCollector>
+            <SystemProvider Id="Scheduling">
+              <Keywords>
+                <Keyword Value="ProcessThread"/>
+                <Keyword Value="Loader"/>
+                <Keyword Value="CSwitch"/>
+                <Keyword Value="ReadyThread"/>
+                <Keyword Value="DPC"/>
+                <Keyword Value="Interrupt"/>
+                <Keyword Value="HardFaults"/>
+                <Keyword Value="DiskIO"/>
+              </Keywords>
+            </SystemProvider>
             <EventProvider Id="Bluetooth" Name="8A1F9517-3A8C-4A9E-A018-4F17A200F277" Level="4"/>
             <EventProvider Id="Hid" Name="6465DA78-E7A0-4F39-B084-8F53C7C30DC6" Level="4"/>
-            <Profile Id="DS4Haptics.Light.Memory" Name="DS4Haptics" Description="DS4Windows issue 164 Bluetooth and HID events" LoggingMode="Memory" DetailLevel="Light">
+            <EventProvider Id="FramePresentation" Name="CA11C036-0102-4A2D-A6AD-F03CFED5D3C9" Level="4"/>
+            <Profile Id="DS4Haptics.Light.Memory" Name="DS4Haptics" Description="DS4Windows issue 164 scheduling, presentation, Bluetooth and HID events" LoggingMode="Memory" DetailLevel="Light">
               <Collectors>
+                <SystemCollectorId Value="SchedulerCollector">
+                  <SystemProviderId Value="Scheduling"/>
+                </SystemCollectorId>
                 <EventCollectorId Value="BluetoothCollector">
                   <EventProviders>
                     <EventProviderId Value="Bluetooth"/>
                     <EventProviderId Value="Hid"/>
+                    <EventProviderId Value="FramePresentation"/>
                   </EventProviders>
                 </EventCollectorId>
               </Collectors>
@@ -48,8 +69,7 @@ internal sealed class HapticsWindowsTrace
         File.WriteAllText(profile, Profile);
         try
         {
-            await trace.RunAsync("-start", "CPU.light", "-start", "DiskIO.light", "-start", "GPU.light",
-                "-start", profile + "!DS4Haptics.light").ConfigureAwait(false);
+            await trace.RunAsync("-start", profile + "!DS4Haptics.light").ConfigureAwait(false);
             return trace;
         }
         catch
