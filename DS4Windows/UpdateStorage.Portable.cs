@@ -10,6 +10,7 @@ namespace DS4Windows;
 internal sealed partial class UpdateStorage
 {
     private const string WorkerPrefix = "portable-worker-";
+    private const string TransactionPrefix = "portable-update-";
     private const string RecoveryPrefix = "portable-recovery-";
     private const string WorkerExe = "DS4Updater.exe";
     private const string WorkerRecord = "request.json";
@@ -19,9 +20,10 @@ internal sealed partial class UpdateStorage
 
     private void ScanPortableFolders(string updates, List<StoredFile> files, List<string> warnings)
     {
+        bool pendingRecovery = HasUnresolvedPortableTransaction(updates);
         foreach (string folder in Directory.EnumerateDirectories(updates))
         {
-            try { files.AddRange(ReadPortableFolder(folder)); }
+            try { files.AddRange(ReadPortableFolder(folder, pendingRecovery)); }
             catch (Exception error) when (IsPortableStorageError(error))
             {
                 warnings.Add(folder + ": " + error.Message);
@@ -29,7 +31,10 @@ internal sealed partial class UpdateStorage
         }
     }
 
-    private StoredFile[] ReadPortableFolder(string folder)
+    private static bool HasUnresolvedPortableTransaction(string updates) =>
+        Directory.EnumerateFileSystemEntries(updates, TransactionPrefix + "*").Any();
+
+    private StoredFile[] ReadPortableFolder(string folder, bool pendingRecovery)
     {
         string name = Path.GetFileName(folder);
         bool worker = name.StartsWith(WorkerPrefix, StringComparison.Ordinal) &&
@@ -113,7 +118,7 @@ internal sealed partial class UpdateStorage
                 {
                     var info = new FileInfo(entry);
                     files.Add(new(entry, "DS4Windows", release, Normalize(version), "",
-                        info.Length, info.LastWriteTimeUtc.Ticks, folder));
+                        info.Length, info.LastWriteTimeUtc.Ticks, folder, worker && pendingRecovery));
                 }
             }
         }
@@ -134,11 +139,11 @@ internal sealed partial class UpdateStorage
         try
         {
             PortableLabContext.ValidateNoReparsePoints(folder);
-            string lockPath = Path.Combine(Path.GetDirectoryName(folder), UpdateLock);
-            if (!worker)
-                PortableLabContext.ValidateNoReparsePoints(lockPath);
-            using var transactionLock = worker ? null : new FileStream(lockPath, FileMode.Open, FileAccess.Read, FileShare.None);
-            if (!worker && transactionLock.Length != 0)
+            string updates = Path.GetDirectoryName(folder);
+            string lockPath = Path.Combine(updates, UpdateLock);
+            PortableLabContext.ValidateNoReparsePoints(lockPath);
+            using var transactionLock = new FileStream(lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            if (transactionLock.Length != 0 || worker && HasUnresolvedPortableTransaction(updates))
                 return new(0, 0, files.Length);
 
             IEnumerable<StoredFile> ordered = files.OrderBy(file =>

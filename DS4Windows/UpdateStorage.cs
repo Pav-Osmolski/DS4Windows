@@ -11,7 +11,7 @@ namespace DS4Windows;
 internal sealed partial class UpdateStorage
 {
     internal sealed record StoredFile(string Path, string Component, string Release, Version Version,
-        string Suffix, long Bytes, long LastWriteTicks, string PortableFolder = null);
+        string Suffix, long Bytes, long LastWriteTicks, string PortableFolder = null, bool RecoveryEvidence = false);
     internal sealed record Snapshot(StoredFile[] Files, StoredFile[] Removable, string[] Warnings)
     {
         internal long TotalBytes => Files.Sum(file => file.Bytes);
@@ -115,7 +115,8 @@ internal sealed partial class UpdateStorage
                     .ThenByDescending(group => group.First().Suffix.Length == 0)
                     .ThenByDescending(group => group.Key, StringComparer.OrdinalIgnoreCase)
                     .Take(keep).Select(group => group.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
-                remove.AddRange(older.Where(file => !retained.Contains(file.Release) && !managed.Contains(file.Path)));
+                remove.AddRange(older.Where(file => !retained.Contains(file.Release) &&
+                    !managed.Contains(file.Path) && !file.RecoveryEvidence));
             }
             // Treat a portable folder as one unit if any of its files are protected.
             var protectedFolders = files.Where(file => file.PortableFolder != null && managed.Contains(file.Path))

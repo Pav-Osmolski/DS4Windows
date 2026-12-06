@@ -209,6 +209,7 @@ public sealed class UpdateStorageTests
         var settings = new SettingsStorage(program, Path.Combine(root, "Roaming"), Path.Combine(root, "Preferences"));
         settings.SetUpdateRetention(0, true);
         string unresolved = PutTransaction("portable-update-", "", "applying");
+        string worker = PutWorker("5.0.47");
         string unversioned = PutTransaction("portable-recovery-", "", "prepared");
         string archived = PutTransaction("portable-recovery-", "-5.0.48", "applying");
         string locked = Path.Combine(program, "Updates", ".portable-update.lock");
@@ -223,6 +224,7 @@ public sealed class UpdateStorageTests
         Assert.AreEqual(2, storage.CleanAutomatically(settings, () => true).Deleted);
         Assert.IsFalse(Directory.Exists(archived));
         Assert.IsTrue(Directory.Exists(unresolved));
+        Assert.IsTrue(File.Exists(Path.Combine(worker, "request.json")));
         Assert.IsTrue(Directory.Exists(unversioned));
     }
 
