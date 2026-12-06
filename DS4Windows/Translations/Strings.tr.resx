@@ -7030,6 +7030,9 @@ backup için: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Bu rengi kullanmak için Uygula’yı seçin.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Moonlight / Sunshine Sanal Kontrolörleri</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Orijinal Nintendo Switch Pro kumandası için desteği etkinleştirir. Switch 2 Pro ayrı olarak algılanır.</value>
   </data>

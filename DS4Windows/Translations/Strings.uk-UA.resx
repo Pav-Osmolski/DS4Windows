@@ -7003,6 +7003,9 @@
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Щоб використати цей колір, натисніть «Застосувати».</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Віртуальні контролери Moonlight / Sunshine</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Вмикає підтримку оригінального контролера Nintendo Switch Pro. Контролер Switch 2 Pro виявляється окремо.</value>
   </data>

@@ -7011,6 +7011,9 @@ Backup : </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>اختر تطبيق لاستخدام هذا اللون.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>اتفق مع Moonlight/Sunshine Virtual Controller</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>يتيح دعم وحدة تحكم Nintendo Switch Pro الأصلية. تستخدم Switch 2 Pro آلية اكتشاف منفصلة.</value>
   </data>

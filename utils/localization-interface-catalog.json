@@ -11212,5 +11212,23 @@
     "files": [
       "DS4Windows/DS4Forms/ControllerRegisterOptionsWindow.xaml.cs"
     ]
+  },
+  "UI_F541E9DD0FDFFBCD": {
+    "source": "{0} detected. Enable support in Device Options to use it with DS4Windows.",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.ControllerSupport.cs"
+    ]
+  },
+  "UI_3399EDC7128B0442": {
+    "source": "Enable support",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.ControllerSupport.cs"
+    ]
+  },
+  "UI_48845BFF334A50A5": {
+    "source": "Dismiss",
+    "files": [
+      "DS4Windows/DS4Forms/ActionConfirmationBanner.xaml.cs"
+    ]
   }
 }

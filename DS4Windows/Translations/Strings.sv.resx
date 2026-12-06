@@ -7006,6 +7006,9 @@ och backup: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Välj Verkställ för att använda den här färgen.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Acceptera Moonlight / Sunshine virtuella styrenheter</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Aktiverar stöd för den ursprungliga Nintendo Switch Pro-handkontrollen. Switch 2 Pro identifieras separat.</value>
   </data>

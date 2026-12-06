@@ -46,7 +46,7 @@
                                           ToolTip="{lex:Loc ControllerSupportSwitchProTip}" />
                                 <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding EnableJoyCon}" />
                                 <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding EnableGameCube}" />
-                                <CheckBox x:Name="moonlightSupportCheckBox" Content="{lex:Loc Strings:UI_8DD8CBAABF98A695}"
+                                <CheckBox x:Name="moonlightSupportCheckBox" Content="{lex:Loc Strings:ControllerSupportMoonlightSunshine}"
                                           IsChecked="{Binding UseMoonlight}" ToolTip="{lex:Loc Strings:UI_E326981106F123EC}">
                                     <CheckBox.ContentTemplate>
                                         <DataTemplate>

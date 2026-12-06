@@ -3100,16 +3100,20 @@ Suspend support not enabled.", true);
 
         private sealed class Switch2AssociationListItem
         {
-            internal Switch2AssociationListItem(int id, string label, bool isRemembered = false)
+            internal Switch2AssociationListItem(int id, string label, bool isRemembered = false,
+                Switch2ControllerModel model = Switch2ControllerModel.Unknown)
             {
                 Id = id;
                 Label = label;
                 IsRemembered = isRemembered;
+                Model = model;
             }
 
             internal int Id { get; }
 
             internal bool IsRemembered { get; }
+
+            internal Switch2ControllerModel Model { get; }
 
             public string Label { get; }
         }
@@ -3370,7 +3374,7 @@ Suspend support not enabled.", true);
                 };
                 var item = new Switch2AssociationListItem(candidate.Id,
                     candidate.IsRemembered ? $"{name} — already associated; reconnect available" : name,
-                    candidate.IsRemembered);
+                    candidate.IsRemembered, candidate.Model);
                 switch2AssociationCandidatesList.Items.Add(item);
                 if (candidate.Id == selectedId)
                     switch2AssociationCandidatesList.SelectedItem = item;
@@ -3430,7 +3434,9 @@ Suspend support not enabled.", true);
                     App.rootHub.AssociateSwitch2BluetoothAsync(selected.Id);
                 switch2AssociationStatusText.Text = selected.IsRemembered ?
                     Switch2BluetoothDiscoveryPresentation.DescribeReconnect(result) : result.Succeeded ?
-                    global::DS4Windows.UiText.Format("{0} associated. If it switched off, press a button on the controller to reconnect.", selected.Label) :
+                    global::DS4Windows.UiText.Format(selected.Model == Switch2ControllerModel.GameCube
+                        ? "{0} associated. If it switched off, press a button on the controller to reconnect."
+                        : "{0} associated. It will connect automatically when it resumes advertising.", selected.Label) :
                     global::DS4Windows.UiText.Format("Association failed at {0}: {1}.", result.LastCompletedStep, result.Failure);
             }
             catch (Exception exception)

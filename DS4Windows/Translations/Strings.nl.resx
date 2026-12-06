@@ -7036,6 +7036,9 @@ De backup: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Kies Toepassen om deze kleur te gebruiken.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Accepteer Moonlight / Sunshine virtuele controller</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Schakelt ondersteuning voor de oorspronkelijke Nintendo Switch Pro-controller in. De Switch 2 Pro wordt apart gedetecteerd.</value>
   </data>

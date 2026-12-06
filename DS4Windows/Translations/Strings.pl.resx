@@ -7007,6 +7007,9 @@ i backup: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Aby użyć tego koloru, wybierz „Zastosuj”.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Akceptuj wirtualne sterowniki Moonlight / Sunshine</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Włącza obsługę oryginalnego kontrolera Nintendo Switch Pro. Kontroler Switch 2 Pro jest wykrywany osobno.</value>
   </data>

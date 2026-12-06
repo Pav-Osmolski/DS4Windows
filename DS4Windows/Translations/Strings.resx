@@ -650,6 +650,9 @@ Disabled:
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro Support</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Moonlight / Sunshine Virtual Controller Support</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Enables support for the original Nintendo Switch Pro Controller. Switch 2 Pro uses separate discovery.</value>
   </data>
@@ -4987,7 +4990,7 @@ X axis: {0}, Y axis: {1}</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Forms/BindingWindow.xaml; DS4Windows/DS4Forms/ProfileEditor.xaml; DS4Windows/DS4Forms/ViewModels/MappingListViewModel.cs</comment>
   </data>
   <data name="UI_8DD8CBAABF98A695" xml:space="preserve">
-    <value>Moonlight / Sunshine Virtual Controller Support</value>
+    <value>Accept Moonlight / Sunshine virtual controllers</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Forms/ControllerRegisterOptionsWindow.xaml</comment>
   </data>
   <data name="UI_8DE01A42B4284F18" xml:space="preserve">

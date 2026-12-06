@@ -7174,6 +7174,9 @@
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>选择“应用”以使用此颜色。</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>接受 Moonlight / Sunshine 虚拟控制器</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>启用对初代 Nintendo Switch Pro 手柄的支持。Switch 2 Pro 单独检测。</value>
   </data>

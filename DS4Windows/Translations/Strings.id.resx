@@ -7028,6 +7028,9 @@ Untuk backup: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Pilih Terapkan untuk menggunakan warna ini.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Menggunakan Moonlight / Sunshine Virtual Controller</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Mengaktifkan dukungan untuk pengontrol Nintendo Switch Pro asli. Switch 2 Pro dideteksi secara terpisah.</value>
   </data>

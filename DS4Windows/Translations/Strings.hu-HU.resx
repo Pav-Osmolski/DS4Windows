@@ -7004,6 +7004,9 @@ A háttérben: </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>A szín használatához válassza az Alkalmaz lehetőséget.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Moonlight/Sunshine virtuális vezérlők</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Engedélyezi az eredeti Nintendo Switch Pro vezérlő támogatását. A Switch 2 Pro észlelése külön történik.</value>
   </data>

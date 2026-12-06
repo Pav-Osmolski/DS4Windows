@@ -7032,6 +7032,9 @@ Example: whyme_DS4Windows</value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Επιλέξτε «Εφαρμογή» για να χρησιμοποιήσετε αυτό το χρώμα.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Αποδοχή εικονικών ελεγκτών Moonlight / Sunshine</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Ενεργοποιεί την υποστήριξη για το αρχικό χειριστήριο Nintendo Switch Pro. Το Switch 2 Pro εντοπίζεται ξεχωριστά.</value>
   </data>

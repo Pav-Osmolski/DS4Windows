@@ -7006,6 +7006,9 @@
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>כדי להשתמש בצבע זה, יש לבחור באפשרות החלה.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>שולחנות וירטואליים Moonlight/Sunshine</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>הפעלת תמיכה בבקר Nintendo Switch Pro המקורי. הזיהוי של Switch 2 Pro מתבצע בנפרד.</value>
   </data>

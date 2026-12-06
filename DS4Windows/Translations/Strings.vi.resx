@@ -7008,6 +7008,9 @@ Backup : </value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Chọn Áp dụng để sử dụng màu này.</value>
   </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Ứng dụng Moonlight/Sunshine Virtual Controller</value>
+  </data>
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Bật hỗ trợ cho tay cầm Nintendo Switch Pro đời đầu. Switch 2 Pro được phát hiện riêng.</value>
   </data>
