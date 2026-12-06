@@ -9,6 +9,7 @@ the Free Software Foundation, either version 3 of the License, or
 */
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,21 +44,26 @@ internal static class Switch2BluetoothServiceDiscovery
 
             // Retire this attempt's temporary services before requesting more.
             // The caller retains the device until this entire operation ends.
-            Exception disposalFailure = null;
-            if (result.Items != null)
-            {
-                foreach (var service in result.Items)
-                {
-                    try { service?.Dispose(); }
-                    catch (Exception error) { disposalFailure ??= error; }
-                }
-            }
-            if (disposalFailure != null)
-                ExceptionDispatchInfo.Capture(disposalFailure).Throw();
+            DisposeAll(result.Items);
 
             await (delay == null ? Task.Delay(RetryDelay, cancellationToken) :
                 delay(RetryDelay, cancellationToken)).ConfigureAwait(false);
         }
+    }
+
+    internal static void DisposeAll<T>(IReadOnlyList<T> items) where T : class, IDisposable
+    {
+        if (items == null)
+            return;
+
+        Exception failure = null;
+        foreach (var item in items)
+        {
+            try { item?.Dispose(); }
+            catch (Exception error) { failure ??= error; }
+        }
+        if (failure != null)
+            ExceptionDispatchInfo.Capture(failure).Throw();
     }
 
     private static bool CanRetry(Switch2BluetoothWindowsGattQuery<

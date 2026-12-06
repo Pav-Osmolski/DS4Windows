@@ -222,10 +222,11 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
         Switch2JoyConRuntimeBindingMode joyConBindingMode, ulong pairEpoch,
         ulong leftDeviceGeneration, ulong leftTransportGeneration,
         ulong rightDeviceGeneration, ulong rightTransportGeneration,
-        Func<ulong> audioHapticsClock = null)
+        Func<ulong> audioHapticsClock = null, bool inputOnly = false)
         : base(displayName, inputDeviceType, connectionType)
     {
         this.transport = transport;
+        IsInputOnly = inputOnly;
         this.audioHapticsClock = audioHapticsClock;
         renewLocalRumbleLeases = RenewLocalRumbleLeases;
         // Only the opt-in portable probing session suppresses automatic idle
@@ -268,6 +269,7 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
     };
 
     public ulong RuntimeGeneration { get; }
+    internal bool IsInputOnly { get; }
 
     public override bool IsAlive()
     {
@@ -960,7 +962,7 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
         in Switch2ProUsbOwnedCompositeAuthority authority,
         Switch2ProUsbOwnedFeedbackActivationLifetime feedbackLifetime)
     {
-        if (feedbackLifetime == null || !authority.IsValid ||
+        if (IsInputOnly || feedbackLifetime == null || !authority.IsValid ||
             !feedbackLifetime.Authenticates(authority) ||
             !HasExactProUsbBinding(authority.DeviceGeneration,
                 authority.TransportGeneration))
@@ -1225,21 +1227,22 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
     internal static bool TryCreateFullController(Switch2ControllerModel model,
         ulong deviceGeneration, ulong transportGeneration, Switch2Transport transport,
         out Switch2RuntimeInputDevice device,
-        out Switch2RuntimeInputDeviceCreateFailure failure)
+        out Switch2RuntimeInputDeviceCreateFailure failure, bool inputOnly = false)
     {
         if (deviceGeneration == 0 || transportGeneration == 0)
         {
             return Fail(Switch2RuntimeInputDeviceCreateFailure.
                 InvalidGeneration, out device, out failure);
         }
-        if (transport is not (Switch2Transport.Usb or
-                Switch2Transport.BluetoothLe))
+        if (transport is not (Switch2Transport.Usb or Switch2Transport.BluetoothLe) ||
+            (inputOnly && transport != Switch2Transport.Usb))
         {
             return Fail(Switch2RuntimeInputDeviceCreateFailure.
                 InvalidTransport, out device, out failure);
         }
 
-        if (model is not (Switch2ControllerModel.ProController2 or Switch2ControllerModel.GameCube))
+        if (model is not (Switch2ControllerModel.ProController2 or Switch2ControllerModel.GameCube) ||
+            (inputOnly && model != Switch2ControllerModel.GameCube))
             return Fail(Switch2RuntimeInputDeviceCreateFailure.InvalidModel, out device, out failure);
 
         bool gameCube = model == Switch2ControllerModel.GameCube;
@@ -1247,7 +1250,7 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             gameCube ? InputDeviceType.Switch2GameCube : InputDeviceType.Switch2Pro,
             ConnectionFor(transport), transport,
             deviceGeneration, Switch2JoyConRuntimeBindingMode.Invalid, 0,
-            deviceGeneration, transportGeneration, 0, 0);
+            deviceGeneration, transportGeneration, 0, 0, inputOnly: inputOnly);
         failure = Switch2RuntimeInputDeviceCreateFailure.None;
         return true;
     }

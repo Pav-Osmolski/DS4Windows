@@ -174,6 +174,7 @@ namespace DS4Windows
         public delegate void HotplugControllerHandler(ControlService sender, DS4Device device, int index);
         public event HotplugControllerHandler HotplugController;
         public event HotplugControllerHandler RemovedController;
+        internal event Action<ControllerSupportFamily, string, bool> ControllerSupportDetected;
 
         // Legacy discovery and native Switch 2 preparation run under separate
         // lifecycle gates. Either can report a detected controller to Overview.
@@ -415,7 +416,8 @@ namespace DS4Windows
                     switch2MagnetometerCalibrationStore,
                     switch2JoyConHoldModeStore,
                     switch2GyroCalibrationStore, switch2RawStickCalibrationStore,
-                    BeginJoyConOutputHandoff, () => Global.DeviceOptions.GameCubeDeviceOpts.Enabled);
+                    BeginJoyConOutputHandoff, () => Global.DeviceOptions.GameCubeDeviceOpts.Enabled,
+                    ObserveGameCubeSupport);
             switch2ProUsbProductionCoordinator =
                 new Switch2ProUsbProductionCoordinator(
                     switch2RuntimeRegistrationService,
@@ -425,7 +427,8 @@ namespace DS4Windows
                     switch2PersistentPeerIdentityDeriver,
                     switch2MagnetometerCalibrationStore,
                     switch2GyroCalibrationStore, switch2RawStickCalibrationStore,
-                    () => Global.DeviceOptions.GameCubeDeviceOpts.Enabled);
+                    () => Global.DeviceOptions.GameCubeDeviceOpts.Enabled,
+                    firstDetection => { ObserveGameCubeSupport(firstDetection, allowAutomatic: true); });
 
             Crc32Algorithm.InitializeTable(DS4Device.DefaultPolynomial);
 
@@ -472,6 +475,7 @@ namespace DS4Windows
             DS4Devices.PrepareDS4Init = PrepareDS4DeviceInit;
             DS4Devices.PostDS4Init = PostDS4DeviceInit;
             DS4Devices.PreparePendingDevice = CheckForSupportedDevice;
+            DS4Devices.DisabledControllerDetected = ObserveHidControllerSupport;
 
             Global.UDPServerSmoothingMincutoffChanged += ChangeUdpSmoothingAttrs;
             Global.UDPServerSmoothingBetaChanged += ChangeUdpSmoothingAttrs;
@@ -924,33 +928,32 @@ namespace DS4Windows
         }
 
         public bool CheckForSupportedDevice(HidDevice device, VidPidInfo metaInfo)
-        {
-            bool result = false;
-            switch (metaInfo.inputDevType)
-            {
-                case InputDevices.InputDeviceType.DS4:
-                    result = deviceOptions.DS4DeviceOpts.Enabled;
-                    break;
-                case InputDevices.InputDeviceType.DualSense:
-                    result = deviceOptions.DualSenseOpts.Enabled;
-                    break;
-                case InputDevices.InputDeviceType.SwitchPro:
-                    result = deviceOptions.SwitchProDeviceOpts.Enabled;
-                    break;
-                case InputDevices.InputDeviceType.JoyConL:
-                case InputDevices.InputDeviceType.JoyConR:
-                case InputDevices.InputDeviceType.JoyConGrip:
-                    result = deviceOptions.JoyConDeviceOpts.Enabled;
-                    break;
-                case InputDevices.InputDeviceType.DS3:
-                    result = deviceOptions.DS3DeviceOpts.Enabled;
-                    break;
-                default:
-                    break;
-            }
+            => deviceOptions.IsSupportEnabled(ControlServiceDeviceOptions.GetSupportFamily(metaInfo.inputDevType));
 
-            return result;
+        private bool ObserveHidControllerSupport(VidPidInfo metaInfo, bool firstDetection) =>
+            ObserveControllerSupport(ControlServiceDeviceOptions.GetSupportFamily(metaInfo.inputDevType),
+                metaInfo.name, firstDetection, allowAutomatic: true);
+
+        private bool ObserveGameCubeSupport(bool firstDetection, bool allowAutomatic) =>
+            ObserveControllerSupport(ControllerSupportFamily.GameCube, "GameCube Controller",
+                firstDetection, allowAutomatic);
+
+        private bool ObserveControllerSupport(ControllerSupportFamily family, string name,
+            bool firstDetection, bool allowAutomatic)
+        {
+            if (family == ControllerSupportFamily.None)
+                return false;
+            if (deviceOptions.IsSupportEnabled(family))
+                return true;
+            bool automaticallyEnabled = allowAutomatic && deviceOptions.TryAutomaticallyEnableSupport(family);
+            bool enabled = deviceOptions.IsSupportEnabled(family);
+            if (automaticallyEnabled || (firstDetection && !enabled))
+                ControllerSupportDetected?.Invoke(family, name, automaticallyEnabled);
+            return enabled;
         }
+
+        internal void RefreshGameCubeBluetoothSupport() =>
+            switch2BluetoothProductionCoordinator.RefreshGameCubeSupport();
 
         public void PrepareDS4DeviceInit(DS4Device device)
         {

@@ -636,19 +636,37 @@ Disabled:
     <value>Enable Monitoring Service</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 Controller Support</value>
+    <value>DualShock 4 Support</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense Controller Support</value>
+    <value>DualSense / Edge Support</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon Controller Support</value>
+    <value>Joy-Con Support</value>
   </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
-    <value>GameCube Controller Support</value>
+    <value>GameCube Support</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
-    <value>Switch Pro Controller Support</value>
+    <value>Switch Pro Support</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Enables support for the original Nintendo Switch Pro Controller. Switch 2 Pro uses separate discovery.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Automatically enable controller support</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Enable support for recognized physical controllers when they connect. Controller types you manually disable stay disabled.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} detected. Enable support in Device Options to use it with DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Enable support</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Dismiss</value>
   </data>
   <data name="Copycat" xml:space="preserve">
     <value>Copycat</value>
@@ -699,7 +717,7 @@ Disabled:
     <value>Waking Up From Suspend</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 Controller Support</value>
+    <value>DualShock 3 Support</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Due to other mappers enabling support for multiple device types by default (Steam Input), DS4Windows only enables support for reading from DS4 controllers by default. You can specify mapper support for other supported device types here. Be careful when using DS4Windows with other possible mappers running at the same time.</value>
@@ -4969,7 +4987,7 @@ X axis: {0}, Y axis: {1}</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Forms/BindingWindow.xaml; DS4Windows/DS4Forms/ProfileEditor.xaml; DS4Windows/DS4Forms/ViewModels/MappingListViewModel.cs</comment>
   </data>
   <data name="UI_8DD8CBAABF98A695" xml:space="preserve">
-    <value>Accept Moonlight / Sunshine virtual controllers</value>
+    <value>Moonlight / Sunshine Virtual Controller Support</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Forms/ControllerRegisterOptionsWindow.xaml</comment>
   </data>
   <data name="UI_8DE01A42B4284F18" xml:space="preserve">

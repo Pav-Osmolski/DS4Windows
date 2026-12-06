@@ -25,6 +25,27 @@ public sealed class Switch2ProUsbProductionCoordinatorTests
     }
 
     [TestMethod]
+    public void GameCubeStaysAttachedWhenWinUsbTopologyIsTemporarilyUnavailable()
+    {
+        var container = Candidate().Observation.ContainerIdentity;
+        Assert.IsTrue(Switch2InputProtocolIdentity.TryCreateFullControllerUsb(
+            0x057e, 0x2073, 0x0101, out var identity));
+        var full = new Switch2PhysicalInputRegistration(container, identity);
+        var hid = new Switch2PhysicalInputRegistration(container, identity, inputOnly: true);
+        var token = new InputControllerSlotToken(new object(), 0, 11, 13, default);
+        var active = new Dictionary<Switch2PhysicalInputRegistration, InputControllerSlotToken>
+        {
+            [full] = token,
+        };
+        var present = new HashSet<Switch2PhysicalInputRegistration> { hid };
+
+        Assert.AreEqual(0, Switch2ProUsbProductionCoordinator.FindMissingTokens(active, present).Length);
+        present.Clear();
+        CollectionAssert.AreEqual(new[] { token },
+            Switch2ProUsbProductionCoordinator.FindMissingTokens(active, present));
+    }
+
+    [TestMethod]
     public async Task ProvenUnownedOpenFailureIsRetriedAndStopsCleanly()
     {
         Switch2ProUsbWindowsCandidate candidate = Candidate();
@@ -47,6 +68,47 @@ public sealed class Switch2ProUsbProductionCoordinatorTests
     }
 
     [TestMethod]
+    public async Task DisabledGameCubeIsAnnouncedAgainOnlyAfterAnUnplug()
+    {
+        var discovery = new FakeDiscovery(Candidate(gameCube: true));
+        var opener = new RejectingOpener();
+        var firstDetection = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var repeatScan = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var reconnected = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        int notices = 0;
+        var coordinator = new Switch2ProUsbProductionCoordinator(discovery, opener,
+            new Switch2RuntimeRegistrationService(new InputControllerRegistrationTable(1)),
+            new UnexpectedHost(), null, null, scanIntervalMilliseconds: 5,
+            gameCubeEnabled: () => false, gameCubeDetected: first =>
+            {
+                if (!first)
+                    repeatScan.TrySetResult(true);
+                else if (Interlocked.Increment(ref notices) == 1)
+                    firstDetection.TrySetResult(true);
+                else
+                    reconnected.TrySetResult(true);
+            });
+
+        Assert.IsTrue(coordinator.TryStart(41));
+        try
+        {
+            await firstDetection.Task.WaitAsync(TimeSpan.FromSeconds(2));
+            await repeatScan.Task.WaitAsync(TimeSpan.FromSeconds(2));
+            Assert.AreEqual(1, Volatile.Read(ref notices));
+            discovery.Present = false;
+            await discovery.Missing.Task.WaitAsync(TimeSpan.FromSeconds(2));
+            discovery.Present = true;
+            await reconnected.Task.WaitAsync(TimeSpan.FromSeconds(2));
+            Assert.AreEqual(2, Volatile.Read(ref notices));
+            Assert.AreEqual(0, opener.AttemptCount);
+        }
+        finally
+        {
+            Assert.IsTrue(await coordinator.StopAsync());
+        }
+    }
+
+    [TestMethod]
     public void NonpositiveScanIntervalIsRejected()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
@@ -58,7 +120,7 @@ public sealed class Switch2ProUsbProductionCoordinatorTests
                 scanIntervalMilliseconds: 0));
     }
 
-    private static Switch2ProUsbWindowsCandidate Candidate()
+    private static Switch2ProUsbWindowsCandidate Candidate(bool gameCube = false)
     {
         Assert.IsTrue(Switch2PhysicalContainerIdentity.TryCreate(
             new Guid("7AE24EB1-52D2-40D8-9256-F4F268099034"),
@@ -72,7 +134,8 @@ public sealed class Switch2ProUsbProductionCoordinatorTests
         var command = new Switch2UsbCommandInterfaceObservation(container, 1,
             0, Switch2UsbBoundDriver.WinUsb, 2, output, input);
         var observation = new Switch2ProUsbCompositeObservation(0x057E,
-            0x2069, 0x0201, container, 1, 1, hid, command);
+            gameCube ? (ushort)0x2073 : (ushort)0x2069, gameCube ? (ushort)0x0101 : (ushort)0x0201,
+            container, 1, 1, hid, command);
         return new Switch2ProUsbWindowsCandidate(observation, 17,
             "private-hid-instance", "private-hid-parent",
             "private-hid-path", "HidUsb", 19,
@@ -90,10 +153,15 @@ public sealed class Switch2ProUsbProductionCoordinatorTests
             candidates = new[] { candidate };
         }
 
+        internal volatile bool Present = true;
+        internal TaskCompletionSource<bool> Missing { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public bool TryDiscoverCandidates(
             out IReadOnlyList<Switch2ProUsbWindowsCandidate> candidates)
         {
-            candidates = this.candidates;
+            candidates = Present ? this.candidates : Array.Empty<Switch2ProUsbWindowsCandidate>();
+            if (candidates.Count == 0)
+                Missing.TrySetResult(true);
             return true;
         }
 

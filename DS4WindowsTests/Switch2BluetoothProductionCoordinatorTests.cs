@@ -8,6 +8,38 @@ namespace DS4WindowsTests;
 public sealed class Switch2BluetoothProductionCoordinatorTests
 {
     [TestMethod]
+    public async Task DisabledUnpairedGameCubePromptsOnceAndStillRequiresExplicitAssociation()
+    {
+        var watcher = new FakeWatcher();
+        var options = new ControlServiceDeviceOptions { AutomaticallyEnableControllerSupport = true };
+        var notices = new List<(bool FirstDetection, bool AllowsAutomatic)>();
+        var coordinator = CreateCoordinator(new FakePlatform(watcher),
+            gameCubeEnabled: () => options.GameCubeDeviceOpts.Enabled,
+            gameCubeDetected: (first, automatic) =>
+            {
+                notices.Add((first, automatic));
+                return automatic && options.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube);
+            });
+        Assert.IsTrue(coordinator.TryStart(1, LocalHost, out _));
+        try
+        {
+            watcher.EmitUnassociatedGameCube(1);
+            watcher.EmitUnassociatedGameCube(2);
+            CollectionAssert.AreEqual(new[] { (true, false) }, notices);
+            Assert.IsFalse(options.GameCubeDeviceOpts.Enabled);
+            Assert.AreEqual(0, coordinator.GetAssociationCandidates().Length);
+
+            options.SetManualSupport(ControllerSupportFamily.GameCube, true);
+            coordinator.RefreshGameCubeSupport();
+            Assert.IsFalse(coordinator.GetAssociationCandidates().Single().IsRemembered);
+        }
+        finally
+        {
+            Assert.IsTrue(await coordinator.StopAsync());
+        }
+    }
+
+    [TestMethod]
     public async Task CompletedNullOpenOffersOneFreshRememberedRetryAndStopRetiresIt()
     {
         var watcher = new FakeWatcher();
@@ -416,7 +448,8 @@ public sealed class Switch2BluetoothProductionCoordinatorTests
     }
 
     private static Switch2BluetoothProductionCoordinator CreateCoordinator(
-        FakePlatform platform, Action<string> diagnostic = null)
+        FakePlatform platform, Action<string> diagnostic = null,
+        Func<bool> gameCubeEnabled = null, Func<bool, bool, bool> gameCubeDetected = null)
     {
         var adapter = new Switch2BluetoothWindowsAdapter(
             platform, new Switch2BluetoothCandidateRegistry(),
@@ -424,7 +457,8 @@ public sealed class Switch2BluetoothProductionCoordinatorTests
         return new Switch2BluetoothProductionCoordinator(adapter,
             new Switch2RuntimeRegistrationService(
                 new InputControllerRegistrationTable(1)),
-            new UnusedSlotHost(), null, diagnostic);
+            new UnusedSlotHost(), null, diagnostic, pairCatalog: null, automaticPairingEnabled: null,
+            magnetometerCalibrationStore: null, gameCubeEnabled: gameCubeEnabled, gameCubeDetected: gameCubeDetected);
     }
 
     private static SemaphoreSlim GetConnectionGate(
@@ -487,6 +521,10 @@ public sealed class Switch2BluetoothProductionCoordinatorTests
             0x102030405060, Switch2BluetoothWindowsAddressType.Public,
             Switch2AdvertisementCodec.NintendoBluetoothCompanyId, 1,
             Convert.FromHexString("0100037E0569200001000000000000000F00000000000000"), 1);
+        internal void EmitUnassociatedGameCube(long qpc) => received?.Invoke(
+            0x102030405060, Switch2BluetoothWindowsAddressType.Public,
+            Switch2AdvertisementCodec.NintendoBluetoothCompanyId, 1,
+            Convert.FromHexString("0100037E0573200001000000000000000F00000000000000"), qpc);
         internal void EmitRememberedPro(long qpc) => received?.Invoke(
             0x102030405060, Switch2BluetoothWindowsAddressType.Public,
             Switch2AdvertisementCodec.NintendoBluetoothCompanyId, 1,

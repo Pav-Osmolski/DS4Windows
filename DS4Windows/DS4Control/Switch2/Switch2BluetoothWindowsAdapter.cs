@@ -212,6 +212,7 @@ internal enum Switch2BluetoothWindowsOpenFailure : byte
     CommandResponseSubscriptionFailed,
     NotificationSetupFailed,
     SensorInitializationFailed,
+    GameCubeServiceEnableFailed,
 }
 
 internal readonly struct Switch2BluetoothWindowsOpenResult
@@ -677,6 +678,24 @@ internal sealed class Switch2BluetoothWindowsAdapter
                 return FailedAndDispose(Switch2BluetoothWindowsOpenFailure.PersistentPeerIdentityUnavailable,
                     ref device, ref service, ref characteristic);
             boundedToken.ThrowIfCancellationRequested();
+
+            if (admission.Model == Switch2ControllerModel.GameCube)
+            {
+                exceptionalFailure = Switch2BluetoothWindowsOpenFailure.GameCubeServiceEnableFailed;
+                Task<bool> enableTask = Switch2BluetoothGameCubeService.EnableAsync(device, boundedToken).AsTask();
+                try
+                {
+                    if (!await enableTask.WaitAsync(boundedToken).ConfigureAwait(false))
+                        return FailedAndDispose(exceptionalFailure, ref device, ref service, ref characteristic);
+                }
+                catch (OperationCanceledException) when (!enableTask.IsCompleted)
+                {
+                    var retainedDevice = device;
+                    device = null;
+                    _ = DisposeLateResultAndOwnersAsync(enableTask, static _ => { }, retainedDevice);
+                    throw;
+                }
+            }
 
             exceptionalFailure = Switch2BluetoothWindowsOpenFailure.
                 ServiceQueryFailed;
@@ -1266,7 +1285,8 @@ internal sealed class Switch2BluetoothWindowsAdapter
                 Switch2BluetoothWindowsAssociationOwner.ExecuteAsync(
                 platform, bluetoothAddress, addressType, localHostAddress,
                 startupTimeout, lifetime.Cancellation.Token,
-                cancellationToken).ConfigureAwait(false);
+                cancellationToken, enableGameCubeService:
+                    observation.Model == Switch2ControllerModel.GameCube).ConfigureAwait(false);
             if (!result.Succeeded)
             {
                 lock (sync)
@@ -1274,12 +1294,18 @@ internal sealed class Switch2BluetoothWindowsAdapter
                     if (ReferenceEquals(activeScan, lifetime) &&
                         observation.ScanGeneration == lifetime.Generation)
                     {
-                        registry.TryRejectAssociation(observation);
+                        if (result.Failure != Switch2BluetoothWindowsAssociationFailure.DeviceOpenFailed ||
+                            !registry.TryReleaseUnopenedGameCubeAssociation(observation))
+                        {
+                            registry.TryRejectAssociation(observation);
+                        }
                     }
                 }
                 return result;
             }
 
+            Switch2BluetoothCandidateObservation reconnect;
+            Action<Switch2BluetoothCandidateObservation> callback = null;
             lock (sync)
             {
                 if (!ReferenceEquals(activeScan, lifetime) ||
@@ -1289,14 +1315,18 @@ internal sealed class Switch2BluetoothWindowsAdapter
                         Switch2BluetoothWindowsAssociationFailure.StaleScan,
                         Switch2BluetoothAssociationStep.Commit);
                 }
-                if (!registry.TryCommitSuccessfulAssociation(observation))
+                if (!registry.TryCommitSuccessfulAssociation(observation, out reconnect))
                 {
                     return Switch2BluetoothWindowsAssociationResult.Failed(
                         Switch2BluetoothWindowsAssociationFailure.
                             PostCommitPromotionRejected,
                         Switch2BluetoothAssociationStep.Commit);
                 }
+                if (reconnect.IsConnectionCandidate &&
+                    lifetime.TryAddAddress(reconnect.PeerToken, bluetoothAddress, addressType))
+                    callback = lifetime.Candidate;
             }
+            PublishCandidate(callback, reconnect);
             return result;
         }
         finally
@@ -1317,7 +1347,6 @@ internal sealed class Switch2BluetoothWindowsAdapter
 
         Switch2BluetoothCandidateObservation observation = default;
         Action<Switch2BluetoothCandidateObservation> callback = null;
-        bool publish = false;
         try
         {
             lock (sync)
@@ -1351,25 +1380,24 @@ internal sealed class Switch2BluetoothWindowsAdapter
                     }
                 }
                 callback = lifetime.Candidate;
-                publish = callback != null;
             }
 
-            if (publish)
-            {
-                try
-                {
-                    callback(observation);
-                }
-                catch
-                {
-                    Interlocked.Increment(ref candidateCallbackFailureCount);
-                }
-            }
+            PublishCandidate(callback, observation);
         }
         finally
         {
             lifetime.CallbackGate.Exit();
         }
+    }
+
+    private void PublishCandidate(Action<Switch2BluetoothCandidateObservation> callback,
+        Switch2BluetoothCandidateObservation observation)
+    {
+        if (callback == null)
+            return;
+
+        try { callback(observation); }
+        catch { Interlocked.Increment(ref candidateCallbackFailureCount); }
     }
 
     private void OnWatcherStopped(ScanLifetime lifetime)

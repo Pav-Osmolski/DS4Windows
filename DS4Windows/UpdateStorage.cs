@@ -7,13 +7,11 @@ using System.Text.RegularExpressions;
 
 namespace DS4Windows;
 
-// Only versioned packages in these known, non-recursive locations are eligible.
-// Never remove installed drivers, live binaries, transaction journals, backups,
-// user downloads outside our own folders, or unknown names/directories.
-internal sealed class UpdateStorage
+// Only recognized packages and resolved portable update files are eligible.
+internal sealed partial class UpdateStorage
 {
     internal sealed record StoredFile(string Path, string Component, string Release, Version Version,
-        string Suffix, long Bytes, long LastWriteTicks);
+        string Suffix, long Bytes, long LastWriteTicks, string PortableFolder = null);
     internal sealed record Snapshot(StoredFile[] Files, StoredFile[] Removable, string[] Warnings)
     {
         internal long TotalBytes => Files.Sum(file => file.Bytes);
@@ -77,6 +75,7 @@ internal sealed class UpdateStorage
         ReadManagedFiles();
         var files = new List<StoredFile>();
         var warnings = new List<string>();
+        string portableUpdates = Path.Combine(program, "Updates");
         foreach (string folder in folders)
         {
             try
@@ -95,6 +94,8 @@ internal sealed class UpdateStorage
                     files.Add(new(path, match.Groups["component"].Value, release,
                         version, match.Groups["suffix"].Value, info.Length, info.LastWriteTimeUtc.Ticks));
                 }
+                if (PortablePaths.Equals(folder, portableUpdates))
+                    ScanPortableFolders(folder, files, warnings);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             { warnings.Add(folder + ": " + error.Message); }
@@ -116,6 +117,10 @@ internal sealed class UpdateStorage
                     .Take(keep).Select(group => group.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 remove.AddRange(older.Where(file => !retained.Contains(file.Release) && !managed.Contains(file.Path)));
             }
+            // Treat a portable folder as one unit if any of its files are protected.
+            var protectedFolders = files.Where(file => file.PortableFolder != null && managed.Contains(file.Path))
+                .Select(file => file.PortableFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            remove.RemoveAll(file => file.PortableFolder != null && protectedFolders.Contains(file.PortableFolder));
         }
         return new(files.ToArray(), remove.OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase).ToArray(), warnings.ToArray());
     }
@@ -127,7 +132,7 @@ internal sealed class UpdateStorage
         var allowed = Scan(keep).Removable.ToDictionary(file => file.Path, StringComparer.OrdinalIgnoreCase);
         int deleted = 0, skipped = 0;
         long bytes = 0;
-        foreach (var file in approved.Removable)
+        foreach (var file in approved.Removable.Where(file => file.PortableFolder == null))
         {
             try
             {
@@ -136,13 +141,29 @@ internal sealed class UpdateStorage
                 // Exclusive access skips downloads/in-use packages. Delete the exact
                 // opened file by handle, so a path replacement cannot change the target.
                 using var handle = VerifiedFileDeletion.OpenExclusive(file.Path);
-                if (!VerifiedFileDeletion.TryGetInfo(handle, out long size, out long written) || size != file.Bytes ||
-                    DateTime.FromFileTimeUtc(written).Ticks != file.LastWriteTicks) { skipped++; continue; }
+                if (!MatchesStoredFile(handle, file)) { skipped++; continue; }
                 if (!VerifiedFileDeletion.MarkForDeletion(handle)) { skipped++; continue; }
-                deleted++; bytes += size;
+                deleted++; bytes += file.Bytes;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             { skipped++; }
+        }
+        var allowedFolders = allowed.Values.Where(file => file.PortableFolder != null)
+            .ToLookup(file => file.PortableFolder, StringComparer.OrdinalIgnoreCase);
+        foreach (var group in approved.Removable.Where(file => file.PortableFolder != null)
+            .GroupBy(file => file.PortableFolder, StringComparer.OrdinalIgnoreCase))
+        {
+            var files = group.ToArray();
+            if (files.Length != allowedFolders[group.Key].Count() ||
+                files.Any(file => !allowed.TryGetValue(file.Path, out var now) || now != file))
+            {
+                skipped += files.Length;
+                continue;
+            }
+            var outcome = CleanPortableFolder(group.Key, files);
+            deleted += outcome.Deleted;
+            bytes += outcome.Bytes;
+            skipped += outcome.Skipped;
         }
         return new(deleted, bytes, skipped);
     }

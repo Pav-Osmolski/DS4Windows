@@ -612,13 +612,13 @@
     <value>モニタリングサービスの提供</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 コントローラーサポート</value>
+    <value>DualShock 4 コントローラーサポート</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense コントローラのサポート</value>
+    <value>DualSense / Edge コントローラのサポート</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon コントローラーサポート</value>
+    <value>Joy-Con コントローラーサポート</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro Controller サポート</value>
@@ -672,7 +672,7 @@
     <value>Wake Up From Suspend</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 コントローラーサポート</value>
+    <value>DualShock 3 コントローラーサポート</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>他のマッパーが既定で複数のデバイスタイプ(Steam Input)のサポートを可能にしているため、DS4WindowsはデフォルトでDS4コントローラからの読書のサポートのみを有効にします。</value>
@@ -7006,5 +7006,23 @@ Backup : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>この色を使用するには「適用」を選択してください。</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>初代 Nintendo Switch Pro コントローラーのサポートを有効にします。Switch 2 Pro は別の方法で検出されます。</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>コントローラーのサポートを自動で有効にする</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>認識された物理コントローラーの接続時にサポートを有効にします。手動で無効にした種類は無効のままです。</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} が検出されました。DS4Windows で使用するには「デバイスオプション」でサポートを有効にしてください。</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>サポートを有効にする</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>閉じる</value>
   </data>
 </root>

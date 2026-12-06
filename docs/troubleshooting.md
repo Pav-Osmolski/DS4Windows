@@ -422,8 +422,9 @@ was fixed in **5.0.59**. See [Special Actions](profile-editor.md#special-actions
 Use **Settings > Updates & tools > Updates > Update storage**. It shows recognised
 stored files and reclaimable space; **Clean up now** previews removal. The
 default keeps one previous version per component, with cleanup after a successful
-updated start. Current files, profiles/settings and backups are preserved;
-unknown or busy files are left alone. Avoid manually deleting active backend
+updated start. It also covers older portable updater workers and verified
+recovery archives. Current files, profiles, settings, and unresolved recovery
+folders are preserved. Avoid manually deleting active backend
 files to reduce storage ([#83](https://github.com/Pav-Osmolski/DS4Windows/issues/83)).
 
 ## Game prompts, controller metadata or pressure readings look wrong

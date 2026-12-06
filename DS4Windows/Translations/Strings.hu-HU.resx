@@ -610,13 +610,13 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Felügyeleti szolgáltatás lehetővé tétele</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 Controller támogatás</value>
+    <value>DualShock 4 Controller támogatás</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense vezérlő támogatás</value>
+    <value>DualSense / Edge vezérlő támogatás</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon Controller támogatás</value>
+    <value>Joy-Con Controller támogatás</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro Controller támogatás</value>
@@ -670,7 +670,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Felébredés a felfüggesztésből</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 Controller támogatás</value>
+    <value>DualShock 3 Controller támogatás</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Mivel az egyéb mappers alapértelmezés szerint több eszköztípus támogatását teszik lehetővé (Steam Input), a DS4Windows alapértelmezés szerint csak a DS4 vezérlőktől származó olvasás támogatását teszi lehetővé. Itt megadhatja a más támogatott eszköztípusok mappertámogatását.</value>
@@ -7003,5 +7003,23 @@ A háttérben: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>A szín használatához válassza az Alkalmaz lehetőséget.</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Engedélyezi az eredeti Nintendo Switch Pro vezérlő támogatását. A Switch 2 Pro észlelése külön történik.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Vezérlőtámogatás automatikus engedélyezése</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Csatlakozáskor engedélyezi a felismert fizikai vezérlők támogatását. A manuálisan letiltott típusok letiltva maradnak.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>A(z) {0} észlelve. A DS4Windowsban való használathoz engedélyezze a támogatását itt: „készülék opciók”.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Támogatás engedélyezése</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Bezárás</value>
   </data>
 </root>

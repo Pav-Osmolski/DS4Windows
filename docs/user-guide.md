@@ -211,12 +211,12 @@ Automatic cleanup runs in the background after the controller service starts
 and VIIPER/USB/IP readiness checks pass. Failed startup/repair does not trigger
 pruning. It covers recognised versioned DS4Windows/updater downloads and old
 VIIPER/USB/IP support packages in the application folder, its **Updates** and
-**extras** folders, and `%LOCALAPPDATA%\DS4Windows\Updates`. Files belonging to
-the current package, current/newer versions, live executables, installed drivers,
-profiles, settings, backups, transaction folders and unknown/nested content are
-preserved. Unrecognised files are excluded from the displayed totals and are
-not removed; this is not a general disk cleaner. Keeping a download does not
-provide an automatic downgrade or guarantee that an older driver can be restored.
+**extras** folders, and `%LOCALAPPDATA%\DS4Windows\Updates`. Older portable
+updater workers and resolved recovery archives count toward the DS4Windows
+versions you keep. Current and newer versions, files belonging to the current
+package, profiles, settings and unresolved recovery folders are preserved.
+Keeping a download does not provide an automatic downgrade or guarantee that
+an older driver can be restored.
 
 If saving fails, the editor stays open and the last valid profile file is kept.
 Check Log for the file error, resolve permissions or free space, and retry.

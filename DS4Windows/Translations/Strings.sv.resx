@@ -612,13 +612,13 @@ Exempel: whyme_DS4Windows</value>
     <value>Möjliggör övervakningstjänst</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Stöd för DS4 Controller</value>
+    <value>Stöd för DualShock 4 Controller</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense Controller Stöd</value>
+    <value>DualSense / Edge Controller Stöd</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Stöd för JoyCon Controller</value>
+    <value>Stöd för Joy-Con Controller</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Stöd för Switch Pro Controller</value>
@@ -672,7 +672,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Vaknar upp från suspensionen</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 Controller Stöd</value>
+    <value>DualShock 3 Controller Stöd</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>På grund av att andra mappers kan stödja flera enhetstyper som standard (Steam Input) aktiverar DS4Windows endast stöd för läsning från DS4-kontroller som standard. Du kan ange mappersupport för andra typer av enheter som stöds här.</value>
@@ -7005,5 +7005,23 @@ och backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Välj Verkställ för att använda den här färgen.</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Aktiverar stöd för den ursprungliga Nintendo Switch Pro-handkontrollen. Switch 2 Pro identifieras separat.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Aktivera stöd för handkontroller automatiskt</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Aktiverar stöd för identifierade fysiska handkontroller när de ansluts. Typer som du inaktiverar manuellt förblir inaktiverade.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} upptäckt. Aktivera stöd under ”Enhetsalternativ” för att använda handkontrollen med DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Aktivera stöd</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Stäng</value>
   </data>
 </root>

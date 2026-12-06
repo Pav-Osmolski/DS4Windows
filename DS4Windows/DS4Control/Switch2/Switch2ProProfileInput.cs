@@ -112,9 +112,9 @@ public readonly struct Switch2ProProfileInputFrame
             if (Model == Switch2ControllerModel.GameCube)
             {
                 LeftAnalogTrigger = ScaleTrigger((byte)common.Opaque3CTo3ERaw,
-                    canonical.Calibration.LeftTriggerZero);
+                    canonical.Calibration.LeftTriggerZero, Transport);
                 RightAnalogTrigger = ScaleTrigger((byte)(common.Opaque3CTo3ERaw >> 8),
-                    canonical.Calibration.RightTriggerZero);
+                    canonical.Calibration.RightTriggerZero, Transport);
             }
         }
         LeftCalibrationStatus = canonical.Calibration.Left.Status;
@@ -304,9 +304,18 @@ public readonly struct Switch2ProProfileInputFrame
         IsGameCube = Model == Switch2ControllerModel.GameCube,
     };
 
-    private static byte ScaleTrigger(byte value, byte zero) =>
-        value <= zero || zero >= 232 ? (byte)0 :
-            (byte)((Math.Min(value, (byte)232) - zero) * 255 / (232 - zero));
+    private static byte ScaleTrigger(byte value, byte zero, Switch2Transport transport)
+    {
+        // USB uses model defaults for the trigger rest points. Allow for a
+        // small per-controller offset while keeping the shape of the travel.
+        const int usbRestTolerance = 6;
+        const int fullyPressed = 232;
+        int rest = zero + (transport == Switch2Transport.Usb ? usbRestTolerance : 0);
+        if (value <= rest || rest >= fullyPressed)
+            return 0;
+
+        return (byte)((Math.Min((int)value, fullyPressed) - rest) * 255 / (fullyPressed - rest));
+    }
 
     private static bool Has(Switch2ProButton buttons,
         Switch2ProButton control) => (buttons & control) != 0;

@@ -612,13 +612,13 @@
     <value>Permite o serviço de monitoramento</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Suporte ao controlador DS4</value>
+    <value>Suporte ao controlador DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Suporte ao controlador DualSense</value>
+    <value>Suporte ao controlador DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Suporte ao controlador JoyCon</value>
+    <value>Suporte ao controlador Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Suporte ao controlador Switch Pro</value>
@@ -672,7 +672,7 @@
     <value>Despertar da suspensão</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Suporte ao controlador DS3</value>
+    <value>Suporte ao controlador DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Devido a outros mappers que permitem suporte para vários tipos de dispositivo por padrão (Steam Input), o DS4Windows só permite suporte para leitura de controladores DS4 por padrão. Você pode especificar suporte para mappers para outros tipos de dispositivo suportados aqui.</value>
@@ -7005,5 +7005,23 @@ O backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Selecione Aplicar para usar esta cor.</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Ativa o suporte ao controle Nintendo Switch Pro original. O Switch 2 Pro é detectado separadamente.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Ativar automaticamente o suporte a controles</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Ativa o suporte a controles físicos reconhecidos quando são conectados. Os tipos desativados manualmente permanecem desativados.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} detectado. Ative o suporte em “Opções de dispositivos” para usá-lo com o DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Ativar suporte</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Fechar</value>
   </data>
 </root>

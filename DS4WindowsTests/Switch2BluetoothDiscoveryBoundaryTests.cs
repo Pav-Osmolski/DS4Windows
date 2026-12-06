@@ -315,7 +315,7 @@ public sealed class Switch2BluetoothDiscoveryBoundaryTests
 
         Switch2BluetoothCandidateObservation candidate = registry.Observe(
             18, peer, 1, unassociated);
-        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate),
+        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate, out _),
             "Commit cannot precede consumption of the association admission.");
         Assert.IsTrue(registry.TryCreateAssociationConnectionAdmission(
             candidate, out _));
@@ -324,8 +324,9 @@ public sealed class Switch2BluetoothDiscoveryBoundaryTests
             Switch2BluetoothObservationDisposition.AssociationInProgress,
             registry.Observe(18, peer, 2, local).Disposition,
             "A post-Commit advertisement cannot outrun command-owner cleanup.");
-        Assert.IsTrue(registry.TryCommitSuccessfulAssociation(candidate));
-        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate),
+        Assert.IsTrue(registry.TryCommitSuccessfulAssociation(candidate, out var early));
+        Assert.IsFalse(early.IsConnectionCandidate);
+        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate, out _),
             "The clean command commit is a one-shot capability.");
 
         Assert.AreEqual(Switch2BluetoothObservationDisposition.Duplicate,
@@ -342,6 +343,59 @@ public sealed class Switch2BluetoothDiscoveryBoundaryTests
             promoted, out _));
         Assert.AreEqual(Switch2BluetoothObservationDisposition.Duplicate,
             registry.Observe(18, peer, 5, local).Disposition);
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void GameCubeReconnectDuringAssociationWaitsForCleanCommit(bool completed)
+    {
+        var registry = new Switch2BluetoothCandidateRegistry();
+        Assert.IsTrue(registry.TryBeginScan(20));
+        var peer = Token(20, 1);
+        var unassociated = DecodeAdvertisement(Switch2AdvertisementCodec.GameCubeProductId, null);
+        var local = DecodeAdvertisement(Switch2AdvertisementCodec.GameCubeProductId, LocalHost);
+        var candidate = registry.Observe(20, peer, 1, unassociated);
+        Assert.IsTrue(registry.TryCreateAssociationConnectionAdmission(candidate, out _));
+
+        var early = registry.Observe(20, peer, 2, local);
+        Assert.AreEqual(Switch2BluetoothObservationDisposition.AssociationInProgress, early.Disposition);
+        Assert.IsFalse(registry.TryCreateRememberedConnectionAdmission(early, out _));
+
+        if (!completed)
+        {
+            Assert.IsTrue(registry.TryRejectAssociation(candidate));
+            Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate, out var rejected));
+            Assert.IsFalse(rejected.IsConnectionCandidate);
+            return;
+        }
+
+        Assert.IsTrue(registry.TryCommitSuccessfulAssociation(candidate, out var reconnect));
+        Assert.AreEqual(Switch2BluetoothObservationDisposition.RememberedThisHost, reconnect.Disposition);
+        Assert.AreEqual(early.ObservedQpc, reconnect.ObservedQpc);
+        Assert.IsTrue(registry.TryCreateRememberedConnectionAdmission(reconnect, out _));
+        Assert.AreEqual(Switch2BluetoothObservationDisposition.Duplicate,
+            registry.Observe(20, peer, 3, local).Disposition);
+    }
+
+    [TestMethod]
+    public void UnopenedGameCubeCanBeOfferedAgainByAFreshAdvertisement()
+    {
+        var registry = new Switch2BluetoothCandidateRegistry();
+        Assert.IsTrue(registry.TryBeginScan(20));
+        var peer = Token(20, 1);
+        var advertisement = DecodeAdvertisement(Switch2AdvertisementCodec.GameCubeProductId, null);
+        var first = registry.Observe(20, peer, 1, advertisement);
+        Assert.IsTrue(registry.TryCreateAssociationConnectionAdmission(first, out _));
+        Assert.IsTrue(registry.TryReleaseUnopenedGameCubeAssociation(first));
+        Assert.IsFalse(registry.TryCreateAssociationConnectionAdmission(first, out _));
+
+        var retry = registry.Observe(20, peer, 2, advertisement);
+        Assert.AreEqual(Switch2BluetoothObservationDisposition.RequiresExplicitAssociation, retry.Disposition);
+        Assert.IsTrue(registry.TryCreateAssociationConnectionAdmission(retry, out _));
+        Assert.IsTrue(registry.TryRejectAssociation(retry));
+        Assert.AreEqual(Switch2BluetoothObservationDisposition.IdentityConflict,
+            registry.Observe(20, peer, 3, advertisement).Disposition);
     }
 
     [TestMethod]
@@ -363,7 +417,7 @@ public sealed class Switch2BluetoothDiscoveryBoundaryTests
             registry.Observe(20, peer, 2, local).Disposition);
 
         Assert.IsTrue(registry.TryRejectAssociation(candidate));
-        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate));
+        Assert.IsFalse(registry.TryCommitSuccessfulAssociation(candidate, out _));
         Assert.AreEqual(
             Switch2BluetoothObservationDisposition.IdentityConflict,
             registry.Observe(20, peer, 3, local).Disposition);

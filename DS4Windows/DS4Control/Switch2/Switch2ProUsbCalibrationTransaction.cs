@@ -38,11 +38,14 @@ internal readonly struct Switch2ProUsbCalibrationReadResult
     internal Switch2ProUsbCalibrationReadResult(
         Switch2ProUsbCalibrationReadFailure failure,
         Switch2ProUsbStartupRetirementFailure retirementFailure,
-        in Switch2InputCalibrationSnapshot calibration)
+        in Switch2InputCalibrationSnapshot calibration,
+        Switch2UsbCalibrationRead? failedRead = null, bool commandLaneRetired = false)
     {
         Failure = failure;
         RetirementFailure = retirementFailure;
         Calibration = calibration;
+        FailedRead = failedRead;
+        CommandLaneRetired = commandLaneRetired;
     }
 
     internal Switch2ProUsbCalibrationReadFailure Failure { get; }
@@ -53,6 +56,8 @@ internal readonly struct Switch2ProUsbCalibrationReadResult
     }
 
     internal Switch2InputCalibrationSnapshot Calibration { get; }
+    internal Switch2UsbCalibrationRead? FailedRead { get; }
+    internal bool CommandLaneRetired { get; }
 
     internal bool Succeeded =>
         Failure == Switch2ProUsbCalibrationReadFailure.None;
@@ -153,15 +158,12 @@ internal sealed class Switch2ProUsbCalibrationTransaction
         byte[] rightFactory = null;
         byte[] leftUser = null;
         byte[] rightUser = null;
-        byte[] triggerZero = null;
         var model = lifetime.Registration.Model;
         long deadline = StartDeadline(timeoutMilliseconds);
         Span<byte> request = stackalloc byte[
             Switch2UsbCommandCodec.CalibrationReadRequestLength];
 
-        int readCount = model == Switch2ControllerModel.GameCube ?
-            RequiredReadCount + 1 : RequiredReadCount;
-        for (int index = 0; index < readCount; index++)
+        for (int index = 0; index < RequiredReadCount; index++)
         {
             Switch2UsbCalibrationRead read = (Switch2UsbCalibrationRead)
                 (index + (int)Switch2UsbCalibrationRead.FactoryPrimary);
@@ -216,9 +218,10 @@ internal sealed class Switch2ProUsbCalibrationTransaction
                     RetireUncertain(deadline);
                 result = retirementFailure ==
                         Switch2ProUsbStartupRetirementFailure.None ?
-                    Failed(commandFailure, retirementFailure) :
+                    new Switch2ProUsbCalibrationReadResult(commandFailure,
+                        retirementFailure, default, read, commandLaneRetired: true) :
                     Failed(Switch2ProUsbCalibrationReadFailure.
-                        RetirementFailed, retirementFailure);
+                        RetirementFailed, retirementFailure, read);
                 return false;
             }
 
@@ -233,9 +236,6 @@ internal sealed class Switch2ProUsbCalibrationTransaction
                     break;
                 case Switch2UsbCalibrationRead.UserPrimary:
                     leftUser = payload;
-                    break;
-                case Switch2UsbCalibrationRead.GameCubeTriggerZero:
-                    triggerZero = payload;
                     break;
                 case Switch2UsbCalibrationRead.UserSecondary:
                     rightUser = payload;
@@ -256,8 +256,10 @@ internal sealed class Switch2ProUsbCalibrationTransaction
             return false;
         }
 
-        if (triggerZero != null)
-            calibration = calibration.WithGameCubeTriggerZero(triggerZero[0], triggerZero[1]);
+        // GameCube trigger-zero reads are supported by the Bluetooth setup.
+        // Its USB firmware can reject that read after the four stick reads.
+        if (model == Switch2ControllerModel.GameCube)
+            calibration = calibration.WithGameCubeUsbTriggerDefaults();
         result = new Switch2ProUsbCalibrationReadResult(
             Switch2ProUsbCalibrationReadFailure.None,
             Switch2ProUsbStartupRetirementFailure.None, calibration);
@@ -297,7 +299,6 @@ internal sealed class Switch2ProUsbCalibrationTransaction
                 {
                     Switch2UsbCalibrationRead.FactoryPrimary or
                     Switch2UsbCalibrationRead.FactorySecondary => Switch2CalibrationCodec.StickCalibrationLength,
-                    Switch2UsbCalibrationRead.GameCubeTriggerZero => 2,
                     _ => Switch2CalibrationCodec.UserStickCalibrationLength,
                 };
                 return completion.ResponsePayload.Length == expectedLength ?
@@ -367,8 +368,9 @@ internal sealed class Switch2ProUsbCalibrationTransaction
 
     private static Switch2ProUsbCalibrationReadResult Failed(
         Switch2ProUsbCalibrationReadFailure failure,
-        Switch2ProUsbStartupRetirementFailure retirementFailure = default) =>
-        new(failure, retirementFailure, default);
+        Switch2ProUsbStartupRetirementFailure retirementFailure = default,
+        Switch2UsbCalibrationRead? failedRead = null) =>
+        new(failure, retirementFailure, default, failedRead);
 
     private static Switch2ProUsbStartupStep MapStep(
         Switch2UsbCalibrationRead read) => read switch
@@ -379,8 +381,6 @@ internal sealed class Switch2ProUsbCalibrationTransaction
                 Switch2ProUsbStartupStep.ReadFactorySecondaryCalibration,
             Switch2UsbCalibrationRead.UserPrimary =>
                 Switch2ProUsbStartupStep.ReadUserPrimaryCalibration,
-            Switch2UsbCalibrationRead.GameCubeTriggerZero =>
-                Switch2ProUsbStartupStep.ReadGameCubeTriggerZero,
             Switch2UsbCalibrationRead.UserSecondary =>
                 Switch2ProUsbStartupStep.ReadUserSecondaryCalibration,
             _ => Switch2ProUsbStartupStep.Invalid,

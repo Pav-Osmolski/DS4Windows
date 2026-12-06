@@ -11,6 +11,7 @@ the Free Software Foundation, either version 3 of the License, or
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -44,6 +45,7 @@ internal sealed class Switch2ProUsbProductionCoordinator
     private readonly ISwitch2RawStickCalibrationStore rawStickCalibrationStore;
     private readonly HashSet<Switch2PhysicalInputRegistration> attempted =
         new();
+    private readonly HashSet<Switch2PhysicalInputRegistration> gameCubeHidFallbacks = new();
     private readonly Dictionary<Switch2PhysicalInputRegistration,
         InputControllerSlotToken> active = new();
     private readonly List<object> retainedTerminalAttention = new();
@@ -53,6 +55,8 @@ internal sealed class Switch2ProUsbProductionCoordinator
     private ulong serviceGeneration;
     private long generationCounter = DateTime.UtcNow.Ticks;
     private readonly Func<bool> gameCubeEnabled;
+    private readonly Action<bool> gameCubeDetected;
+    private readonly HashSet<Switch2PhysicalContainerIdentity> observedGameCubeControllers = new();
 
     internal Switch2ProUsbProductionCoordinator(
         Switch2RuntimeRegistrationService registrations,
@@ -74,12 +78,12 @@ internal sealed class Switch2ProUsbProductionCoordinator
         ISwitch2MagnetometerCalibrationStore magnetometerCalibrationStore,
         ISwitch2GyroCalibrationStore gyroCalibrationStore = null,
         ISwitch2RawStickCalibrationStore rawStickCalibrationStore = null,
-        Func<bool> gameCubeEnabled = null) :
+        Func<bool> gameCubeEnabled = null, Action<bool> gameCubeDetected = null) :
         this(new Switch2ProUsbWindowsNativePlatform(),
             new Switch2ProUsbWindowsOwnedCompositeAdapter(), registrations,
             host, attached, diagnostic, ScanIntervalMilliseconds,
             identityDeriver, magnetometerCalibrationStore,
-            gyroCalibrationStore, rawStickCalibrationStore, gameCubeEnabled)
+            gyroCalibrationStore, rawStickCalibrationStore, gameCubeEnabled, gameCubeDetected)
     {
     }
 
@@ -96,7 +100,7 @@ internal sealed class Switch2ProUsbProductionCoordinator
             magnetometerCalibrationStore = null,
         ISwitch2GyroCalibrationStore gyroCalibrationStore = null,
         ISwitch2RawStickCalibrationStore rawStickCalibrationStore = null,
-        Func<bool> gameCubeEnabled = null)
+        Func<bool> gameCubeEnabled = null, Action<bool> gameCubeDetected = null)
     {
         this.discovery = discovery ?? throw new ArgumentNullException(
             nameof(discovery));
@@ -111,6 +115,7 @@ internal sealed class Switch2ProUsbProductionCoordinator
         this.gyroCalibrationStore = gyroCalibrationStore;
         this.rawStickCalibrationStore = rawStickCalibrationStore;
         this.gameCubeEnabled = gameCubeEnabled;
+        this.gameCubeDetected = gameCubeDetected;
         if (scanIntervalMilliseconds <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -221,6 +226,8 @@ internal sealed class Switch2ProUsbProductionCoordinator
                 cancellation = null;
                 serviceGeneration = 0;
                 attempted.Clear();
+                gameCubeHidFallbacks.Clear();
+                observedGameCubeControllers.Clear();
                 exactCancellation.Dispose();
             }
         }
@@ -287,7 +294,12 @@ internal sealed class Switch2ProUsbProductionCoordinator
             missing = FindMissingTokens(active, present);
             attempted.RemoveWhere(registration =>
                 !present.Contains(registration) &&
+                (registration.Model != Switch2ControllerModel.GameCube ||
+                    !present.Contains(AlternateGameCubeRegistration(registration))) &&
                 !active.ContainsKey(registration));
+            gameCubeHidFallbacks.RemoveWhere(registration =>
+                !present.Contains(registration) &&
+                !present.Contains(AlternateGameCubeRegistration(registration)));
         }
         if (!discovered || token.IsCancellationRequested)
         {
@@ -311,8 +323,15 @@ internal sealed class Switch2ProUsbProductionCoordinator
         for (int index = 0; index < candidates.Count &&
                 !token.IsCancellationRequested; index++)
         {
+            if (gameCubeDetected != null && candidates[index] != null &&
+                candidates[index].TryGetAdmittedRegistration(out var registration) &&
+                registration.Model == Switch2ControllerModel.GameCube)
+                gameCubeDetected(observedGameCubeControllers.Add(registration.ContainerIdentity));
+
             TryAttach(candidates[index]);
         }
+        observedGameCubeControllers.RemoveWhere(container => !present.Any(registration =>
+            registration.Model == Switch2ControllerModel.GameCube && registration.ContainerIdentity.Equals(container)));
     }
 
     internal static InputControllerSlotToken[] FindMissingTokens(
@@ -322,13 +341,21 @@ internal sealed class Switch2ProUsbProductionCoordinator
         var missing = new List<InputControllerSlotToken>();
         foreach (var pair in attachedDevices)
         {
-            if (!present.Contains(pair.Key))
+            if (!present.Contains(pair.Key) &&
+                (pair.Key.Model != Switch2ControllerModel.GameCube ||
+                    !present.Contains(AlternateGameCubeRegistration(pair.Key))))
             {
                 missing.Add(pair.Value);
             }
         }
         return missing.ToArray();
     }
+
+    // The same HID interface remains present when the owned WinUSB handle
+    // prevents discovery from opening a second command handle.
+    private static Switch2PhysicalInputRegistration AlternateGameCubeRegistration(
+        in Switch2PhysicalInputRegistration registration) =>
+        new(registration.ContainerIdentity, registration.ProtocolIdentity, !registration.IsInputOnly);
 
     private static bool TryCreateCenteredFallback(Switch2ControllerModel model,
         ulong deviceGeneration, out Switch2InputCalibrationSnapshot calibration)
@@ -337,9 +364,8 @@ internal sealed class Switch2ProUsbProductionCoordinator
         {
             bool created = Switch2InputCalibrationSnapshot.TryCreateFallback(model,
                 deviceGeneration, out calibration);
-            // Use the known factory-idle neighborhood if a read was proven
-            // unconsumed. Never infer rest from the first possibly-held sample.
-            calibration = calibration.WithGameCubeTriggerZero(30, 36);
+            if (created)
+                calibration = calibration.WithGameCubeUsbTriggerDefaults();
             return created;
         }
         return Switch2InputCalibrationSnapshot.TryCreateProUsbCenteredFallback(
@@ -357,7 +383,18 @@ internal sealed class Switch2ProUsbProductionCoordinator
         }
         lock (gate)
         {
+            bool gameCube = registration.Model == Switch2ControllerModel.GameCube;
+            bool useHidFallback = gameCube && gameCubeHidFallbacks.Contains(
+                registration.IsInputOnly ? AlternateGameCubeRegistration(registration) : registration);
+            if (useHidFallback && !registration.IsInputOnly)
+            {
+                candidate = candidate.AsGameCubeHid();
+                if (candidate == null || !candidate.TryGetAdmittedRegistration(out registration))
+                    return;
+            }
             if (serviceGeneration == 0 || active.ContainsKey(registration) ||
+                (gameCube && (active.ContainsKey(AlternateGameCubeRegistration(registration)) ||
+                    (!useHidFallback && attempted.Contains(AlternateGameCubeRegistration(registration))))) ||
                 !attempted.Add(registration))
             {
                 return;
@@ -382,6 +419,12 @@ internal sealed class Switch2ProUsbProductionCoordinator
         Switch2ProUsbOwnedCompositeRegistrationParticipant participant = null;
         try
         {
+            if (registration.IsInputOnly)
+            {
+                TryAttachGameCubeHid(candidate, lifetime, deviceGeneration);
+                return;
+            }
+
             bool opened = opener.TryOpenOwnedComposite(registration, lifetime,
                 out lease);
             if (!opened || lease == null)
@@ -460,10 +503,27 @@ internal sealed class Switch2ProUsbProductionCoordinator
                     if (!calibrationRead.CanUseCenteredFallback ||
                         !TryCreateCenteredFallback(registration.Model, deviceGeneration, out calibration))
                     {
-                        Retain(bundle);
                         Diagnostic("Switch 2 Pro USB calibration read " +
                             $"failed closed: {calibrationRead.Failure}/" +
-                            $"{calibrationRead.RetirementFailure}.");
+                            $"{calibrationRead.RetirementFailure} " +
+                            $"(step: {calibrationRead.FailedRead?.ToString() ?? "unknown"}).");
+                        if (registration.Model == Switch2ControllerModel.GameCube &&
+                            discovery is ISwitch2ProUsbWindowsPlatform &&
+                            calibrationRead.CommandLaneRetired &&
+                            lease.TryWaitForInputQuiescence(LifecycleTimeoutMilliseconds))
+                        {
+                            // No runtime or feedback owner has been published. Retire the
+                            // whole composite before opening a new input-only lifetime.
+                            lease.DisposeQuiesced();
+                            lock (gate)
+                                gameCubeHidFallbacks.Add(registration);
+                            Diagnostic("GameCube Controller USB command interface retired; " +
+                                "retrying with Windows HID input. Wired rumble is unavailable in this mode.");
+                        }
+                        else
+                        {
+                            Retain(bundle);
+                        }
                         return;
                     }
                     Diagnostic("Switch 2 Pro USB calibration command was " +
@@ -622,6 +682,53 @@ internal sealed class Switch2ProUsbProductionCoordinator
                     "retained for terminal attention.");
             }
         }
+    }
+
+    private void TryAttachGameCubeHid(Switch2ProUsbWindowsCandidate candidate,
+        in Switch2PhysicalInputLifetime lifetime, ulong deviceGeneration)
+    {
+        Switch2PhysicalInputRegistration registration = lifetime.Registration;
+        if (discovery is not ISwitch2ProUsbWindowsPlatform windows ||
+            !TryCreateCenteredFallback(registration.Model, deviceGeneration, out var calibration))
+        {
+            return;
+        }
+
+        var adapter = new Switch2ProUsbWindowsAdapter(windows);
+        adapter.SelectExactGameCubeHid(candidate);
+        if (!Switch2ProUsbRuntimeOwner.TryCreateGameCubeHid(adapter, lifetime, calibration,
+                LifecycleTimeoutMilliseconds, out var owner, out var createFailure))
+        {
+            if (createFailure.RequiresQuarantine)
+                Retain((object)createFailure.QuarantinedOwner ?? createFailure.TransportFailure.QuarantinedLeaseOwner);
+            else
+                RearmProvenUnownedAttempt(registration);
+            Diagnostic($"GameCube Controller USB HID open failed: {createFailure.Kind}.");
+            return;
+        }
+
+        if (identityDeriver != null && identityDeriver.TryDerive(registration.ContainerIdentity,
+                registration.Model, registration.ProtocolIdentity.ProductId, out var peerId))
+        {
+            owner.RuntimeInputDevice.TryBindProfileIdentity(peerId);
+        }
+
+        if (!registrations.TryAttachToHost(owner, host, LifecycleTimeoutMilliseconds,
+                out var token, out var attachFailure))
+        {
+            if (attachFailure.RequiresQuarantine || !owner.TryAbortUnpublished(
+                    owner.Registration, LifecycleTimeoutMilliseconds, out _))
+                Retain(owner);
+            else if (attachFailure.Kind != Switch2RuntimeRegistrationTransactionFailureKind.DependencyThrew)
+                RearmProvenUnownedAttempt(registration);
+            Diagnostic($"GameCube Controller USB HID registration failed: {attachFailure.Kind}.");
+            return;
+        }
+
+        lock (gate)
+            active[registration] = token;
+        attached?.Invoke(token);
+        Diagnostic("GameCube Controller USB connected through Windows HID.");
     }
 
     private bool TryNextGeneration(out ulong generation)

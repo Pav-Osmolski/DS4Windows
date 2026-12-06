@@ -618,13 +618,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>允許監控服務</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 控制器支援</value>
+    <value>DualShock 4 控制器支援</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense 控制器支援</value>
+    <value>DualSense / Edge 控制器支援</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon 控制器支援</value>
+    <value>Joy-Con 控制器支援</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>支援Switch Pro控制器</value>
@@ -678,7 +678,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>從暫停中醒來</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3控制器支援</value>
+    <value>DualShock 3控制器支援</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>由於其他地圖器支援多個裝置型別預設情況下(Steam 入口) DS4Windows 預設情況下僅允許從 DS4 控制器讀取支援. 您可以在這裡指定對其他受支援的裝置型別的 Mapper 支援。 DS4Windows 與其他可能的地圖同時執行。</value>
@@ -7012,5 +7012,23 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>選取「套用」以使用此色彩。</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>啟用對初代 Nintendo Switch Pro 控制器的支援。Switch 2 Pro 會另外偵測。</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>自動啟用控制器支援</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>連接已辨識的實體控制器時自動啟用支援。手動停用的控制器類型會保持停用。</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>偵測到 {0}。請在「裝置選項」中啟用支援，以便在 DS4Windows 中使用。</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>啟用支援</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>關閉</value>
   </data>
 </root>

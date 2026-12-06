@@ -546,6 +546,8 @@ namespace DS4WinWPF.DS4Forms
             App root = Application.Current as App;
             App.rootHub.ServiceStarted += ControlServiceStarted;
             App.rootHub.RunningChanged += ControlServiceChanged;
+            App.rootHub.ControllerSupportDetected += ControllerSupport_Detected;
+            controllerSupportBanner.Dismissed += ControllerSupportBanner_Dismissed;
             App.rootHub.PreServiceStop += PrepareForServiceStop;
             App.rootHub.OutputslotMan.SlotAssigned += OutputSlot_RuntimeChanged;
             App.rootHub.OutputslotMan.SlotUnassigned += OutputSlot_RuntimeChanged;
@@ -1372,6 +1374,13 @@ Suspend support not enabled.", true);
             Dispatcher.BeginInvoke((Action)(() =>
             {
                 footerControl.UpdateService(service.running);
+                if (service.running)
+                    ShowNextControllerSupportNotice();
+                else
+                {
+                    pendingControllerSupport.Clear();
+                    controllerSupportBanner.Dismiss();
+                }
                 mainWinVM.RefreshOverviewConnection(service);
 
                 StartStopBtn.IsEnabled = true;
@@ -1863,7 +1872,7 @@ Suspend support not enabled.", true);
                 ControlService service = App.rootHub;
                 if (device != null && service?.running == true)
                 {
-                    ShowCalibrationMessage(global::DS4Windows.UiText.Format(
+                    ShowActionMessage(global::DS4Windows.UiText.Format(
                         "Gyro calibration started for {0}. Keep the controller still.", device.DisplayName),
                         ActionConfirmationKind.Status);
                 }
@@ -1881,7 +1890,7 @@ Suspend support not enabled.", true);
                         "Gyro calibration did not complete for {0}. Keep the controller still and try again.", device.DisplayName),
                     _ => global::DS4Windows.UiText.Get("Connect and select a controller before calibrating its gyro."),
                 };
-                ShowCalibrationMessage(message, result == GyroCalibrationResult.Completed
+                ShowActionMessage(message, result == GyroCalibrationResult.Completed
                     ? ActionConfirmationKind.Success : ActionConfirmationKind.Failure);
             }
             catch (OperationCanceledException) when (request.IsCancellationRequested) { }
@@ -1892,7 +1901,7 @@ Suspend support not enabled.", true);
             }
         }
 
-        private void ShowCalibrationMessage(string message, ActionConfirmationKind kind)
+        private void ShowActionMessage(string message, ActionConfirmationKind kind)
         {
             AppLogger.LogToGui(message, warning: kind == ActionConfirmationKind.Failure,
                 temporary: false, requiresAttention: false);
@@ -2254,6 +2263,9 @@ Suspend support not enabled.", true);
 
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
+            controllerSupportNoticesClosed = true;
+            App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
+            controllerSupportBanner.Dismissed -= ControllerSupportBanner_Dismissed;
             gyroCalibrationRequest?.Cancel();
             // The window is closed: finish only its outstanding presentation
             // preference write, with a bound, before the process can exit.
@@ -3353,6 +3365,7 @@ Suspend support not enabled.", true);
                         "Switch 2 Pro Controller",
                     Switch2ControllerModel.JoyCon2Left => "Joy-Con 2 (Left)",
                     Switch2ControllerModel.JoyCon2Right => "Joy-Con 2 (Right)",
+                    Switch2ControllerModel.GameCube => "GameCube Controller",
                     _ => "Switch 2 controller",
                 };
                 var item = new Switch2AssociationListItem(candidate.Id,
@@ -3417,7 +3430,7 @@ Suspend support not enabled.", true);
                     App.rootHub.AssociateSwitch2BluetoothAsync(selected.Id);
                 switch2AssociationStatusText.Text = selected.IsRemembered ?
                     Switch2BluetoothDiscoveryPresentation.DescribeReconnect(result) : result.Succeeded ?
-                    global::DS4Windows.UiText.Format("{0} associated. It will connect automatically when it resumes advertising.", selected.Label) :
+                    global::DS4Windows.UiText.Format("{0} associated. If it switched off, press a button on the controller to reconnect.", selected.Label) :
                     global::DS4Windows.UiText.Format("Association failed at {0}: {1}.", result.LastCompletedStep, result.Failure);
             }
             catch (Exception exception)
@@ -4183,6 +4196,9 @@ Suspend support not enabled.", true);
                 if (!Global.Save())
                     MessageBox.Show(this, UiText.Get("Controller support settings could not be saved."),
                         UiText.Get("Device Options"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                if (Global.DeviceOptions.IsSupportEnabled(displayedControllerSupport))
+                    controllerSupportBanner.Dismiss();
+                RefreshControllerSupportDetection();
             };
             optsWindow.Show();
         }

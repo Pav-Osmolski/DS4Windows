@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.92](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.92) - 2026-12-06
+
+- Improve USB startup for the Nintendo Switch 2 GameCube controller. Preserve stick calibration, tolerate small variations in the resting trigger values, allow input-only USB fallback, and let GameCube emulation start with the physical controller. Improve Bluetooth reconnect handling and logging while hardware verification continues. Thanks to [@Julinkk](https://github.com/Julinkk) for testing USB and Bluetooth and sending logs in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).
+- Restore the correct light and heavy rumble motor order on virtual DualShock 3 output. Thanks to [@HRTMC](https://github.com/HRTMC) for the report and logs in [#182](https://github.com/Pav-Osmolski/DS4Windows/issues/182).
+- Notify users when DS4Windows detects a controller whose device support is disabled. Add an off-by-default option to enable supported physical controller types automatically, and clarify the names and order in Device Options.
+- Apply Update storage retention to old portable updater workers and verified recovery archives. Unresolved recovery folders stay available for diagnosis. Thanks to [@2mg](https://github.com/2mg) for the update logs and recovery records in [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).
+
+This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.22).
+
 ### [5.0.91](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.91) - 2026-12-05
 
 - Preserve the configured hold for macro taps on virtual DualShock 4 output when the output writer falls behind. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for reporting the last-step timing problem in [#177](https://github.com/Pav-Osmolski/DS4Windows/issues/177).

@@ -517,13 +517,13 @@
     <value>Проверять каждые</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Поддержка контроллера DS4</value>
+    <value>Поддержка контроллера DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Поддержка контроллера DualSense</value>
+    <value>Поддержка контроллера DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Поддержка контроллера JoyCon</value>
+    <value>Поддержка контроллера Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Поддержка контроллера Switch Pro</value>
@@ -577,7 +577,7 @@
     <value>Пробуждение от режима ожидания</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Поддержка контроллера DS3</value>
+    <value>Поддержка контроллера DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Из-за того, что другие мапперы по умолчанию поддерживают использование нескольких типов устройств (Steam Input), DS4Windows по умолчанию активирует поддержку только для чтения с контроллеров DS4. Вы можете указать поддержку маппера для других поддерживаемых типов устройств здесь. Будьте осторожны при использовании DS4Windows с возможным одновременным запуском других мапперов.</value>
@@ -7043,5 +7043,23 @@
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Чтобы использовать этот цвет, нажмите «Применить».</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Включает поддержку оригинального контроллера Nintendo Switch Pro. Контроллер Switch 2 Pro обнаруживается отдельно.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Автоматически включать поддержку контроллеров</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Включает поддержку распознанных физических контроллеров при подключении. Типы, отключённые вручную, остаются отключёнными.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Обнаружен контроллер {0}. Чтобы использовать его в DS4Windows, включите поддержку в разделе «Параметры устройства».</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Включить поддержку</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Закрыть</value>
   </data>
 </root>

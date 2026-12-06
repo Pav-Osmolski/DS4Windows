@@ -33,6 +33,15 @@ enable **GameCube Controller Support** to allow new physical USB and Bluetooth
 connections. Physical GameCube support is off by default. The virtual output
 remains available independently.
 
+On USB, the standard Windows HID driver provides the buttons, sticks, and
+analog L/R travel. DS4Windows uses the WinUSB command interface (MI_01) when
+available for wired rumble and factory stick calibration. USB uses default
+trigger rest values. If the stick calibration exchange fails and the command
+interface can be released, DS4Windows reconnects through HID with default
+calibration and can still present virtual controller input. Wired rumble
+requires the command interface.
+Bluetooth discovery and pairing are handled in DS4Windows.
+
 GameCube input supports the gyroscope and accelerometer over Bluetooth and USB.
 For USB, DS4Windows uses motion once the controller reports valid sensor data
 with an advancing timestamp. GameCube emulation can forward motion from a

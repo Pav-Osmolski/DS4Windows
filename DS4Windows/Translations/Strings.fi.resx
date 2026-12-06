@@ -624,13 +624,13 @@ Liikuntarajoitteinen:
     <value>Ota Valvontapalvelu Käyttöön</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4-Ohjaintuki</value>
+    <value>DualShock 4-Ohjaintuki</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense-Ohjaimen Tuki</value>
+    <value>DualSense / Edge-Ohjaimen Tuki</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon-Ohjaintuki</value>
+    <value>Joy-Con-Ohjaintuki</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro-Ohjaimen Tuki</value>
@@ -696,7 +696,7 @@ Liikuntarajoitteinen:
     <value>Suositeltava. Lähettää rumblia, muunnettua DualSense-haptistia, yhteensopivia adaptiivisia käynnistysvaikutuksia ja ohjaimen valaistusta peleistä liitetylle fyysiselle ohjaimelle. Sammuta tämä vain, kun ohjain ei voi vastaanottaa tulosta; sen poistaminen käytöstä poistaa pelivastevaikutukset. Yhdistä ohjain uudelleen tämän asetuksen muuttamisen jälkeen.</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 ohjaimen tuki</value>
+    <value>DualShock 3 ohjaimen tuki</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Koska muut karttaohjelmat tukevat oletusarvoisesti useita laitetyyppejä (Steam Input), DS4Windows tukee vain lukemista DS4-ohjaimista oletusarvoisesti. Voit määrittää karttaohjelmien tuen muille tuetuille laitetyypeille täältä.</value>
@@ -7029,5 +7029,23 @@ Varmuuskopiointi : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Käytä tätä väriä valitsemalla Käytä.</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Ottaa alkuperäisen Nintendo Switch Pro -ohjaimen tuen käyttöön. Switch 2 Pro tunnistetaan erikseen.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Ota ohjaintuki käyttöön automaattisesti</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Ottaa tunnistettujen fyysisten ohjainten tuen käyttöön yhdistettäessä. Käsin poistetut ohjaintyypit pysyvät poissa käytöstä.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} tunnistettu. Ota tuki käyttöön kohdassa ”Laitteen Asetukset”, jotta voit käyttää ohjainta DS4Windowsissa.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Ota tuki käyttöön</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Sulje</value>
   </data>
 </root>

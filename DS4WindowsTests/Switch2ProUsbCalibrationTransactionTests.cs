@@ -7,9 +7,11 @@ namespace DS4WinWPF.DS4WindowsTests;
 public sealed class Switch2ProUsbCalibrationTransactionTests
 {
     [TestMethod]
-    public void CompletedStartupReadsFourExactRecordsAndAdoptsUserOverride()
+    [DataRow(false)]
+    [DataRow(true)]
+    public void CompletedStartupReadsFourExactRecordsAndAdoptsUserOverride(bool gameCube)
     {
-        Switch2PhysicalInputLifetime lifetime = CreateLifetime(31, 37);
+        Switch2PhysicalInputLifetime lifetime = CreateLifetime(31, 37, gameCube);
         var lease = new CalibrationLease(lifetime);
         Switch2ProUsbStartupTransaction startup = CompleteStartup(lease,
             lifetime);
@@ -27,6 +29,8 @@ public sealed class Switch2ProUsbCalibrationTransactionTests
             result.Calibration.Right.Status);
         Assert.AreEqual((ushort)0x820,
             result.Calibration.Right.EffectiveCalibration.NeutralX);
+        Assert.AreEqual((byte)(gameCube ? 30 : 0), result.Calibration.LeftTriggerZero);
+        Assert.AreEqual((byte)(gameCube ? 36 : 0), result.Calibration.RightTriggerZero);
         Assert.AreEqual(9, lease.ExecutionCount);
         CollectionAssert.AreEqual(new[]
         {
@@ -89,6 +93,8 @@ public sealed class Switch2ProUsbCalibrationTransactionTests
             Switch2ProUsbCalibrationReadFailure.WrongResponseProof,
             result.Failure);
         Assert.IsTrue(result.RequiresQuarantine);
+        Assert.IsTrue(result.CommandLaneRetired);
+        Assert.AreEqual(Switch2UsbCalibrationRead.FactoryPrimary, result.FailedRead);
         Assert.AreEqual(1, lease.RetirementCount);
         Assert.AreEqual(
             Switch2ProUsbStartupRetirementReason.CommandOutcomeUncertain,
@@ -111,7 +117,7 @@ public sealed class Switch2ProUsbCalibrationTransactionTests
     }
 
     private static Switch2PhysicalInputLifetime CreateLifetime(
-        ulong deviceGeneration, ulong transportGeneration)
+        ulong deviceGeneration, ulong transportGeneration, bool gameCube = false)
     {
         Assert.IsTrue(Switch2PhysicalContainerIdentity.TryCreate(
             new Guid("3154455A-5F1A-4B59-960A-9412E065C86E"),
@@ -125,7 +131,8 @@ public sealed class Switch2ProUsbCalibrationTransactionTests
             new Switch2UsbPipeObservation(0x82,
                 Switch2UsbPipeTransferType.Bulk, 64, 0));
         var observation = new Switch2ProUsbCompositeObservation(0x057E,
-            0x2069, 0x0201, container, 1, 1, input, command);
+            gameCube ? (ushort)0x2073 : (ushort)0x2069, gameCube ? (ushort)0x0101 : (ushort)0x0201,
+            container, 1, 1, input, command);
         Assert.IsTrue(Switch2PhysicalDeviceFactory.TryAdmitProUsb(observation,
             out var registration, out var admission), admission.ToString());
         Assert.IsTrue(Switch2PhysicalInputLifetime.TryCreate(registration,

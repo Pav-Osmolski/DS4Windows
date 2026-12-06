@@ -624,13 +624,13 @@ Devre Dışı:
     <value>İzleme Servisini Etkinleştir</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 Denetleyici Desteği</value>
+    <value>DualShock 4 Denetleyici Desteği</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense Denetleyici Desteği</value>
+    <value>DualSense / Edge Denetleyici Desteği</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon Denetleyici Desteği</value>
+    <value>Joy-Con Denetleyici Desteği</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro Denetleyici Desteği</value>
@@ -684,7 +684,7 @@ Devre Dışı:
     <value>Uykudan Uyanma</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 Denetleyici Desteği</value>
+    <value>DualShock 3 Denetleyici Desteği</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Diğer eşleyicilerin (örneğin Steam Input gibi) varsayılan olarak birden fazla cihaz türünü desteklemesinden dolayı, DS4Windows yalnızca varsayılan olarak DS4 denetleyicilerinden okuma desteği sağlar. Diğer desteklenen cihaz türleri için burada eşleyici desteğini belirtebilirsiniz. DS4Windows'ı aynı anda çalıştıran diğer olası eşleyicileri kullanırken dikkatli olun.</value>
@@ -7029,5 +7029,23 @@ backup için: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Bu rengi kullanmak için Uygula’yı seçin.</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Orijinal Nintendo Switch Pro kumandası için desteği etkinleştirir. Switch 2 Pro ayrı olarak algılanır.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Kumanda desteğini otomatik olarak etkinleştir</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Tanınan fiziksel kumandalar bağlandığında desteği etkinleştirir. Elle devre dışı bıraktığınız türler devre dışı kalır.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} algılandı. DS4Windows ile kullanmak için “Cihaz Ayarları” bölümünden desteği etkinleştirin.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Desteği etkinleştir</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Kapat</value>
   </data>
 </root>

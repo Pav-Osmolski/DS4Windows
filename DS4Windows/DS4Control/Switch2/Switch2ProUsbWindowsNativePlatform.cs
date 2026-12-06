@@ -117,10 +117,9 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
                 // container suppress a different, independently valid pad.
                 HidToken[] containerHids = containerGroup.Take(2).ToArray();
                 if (containerHids.Length != 1 ||
-                    hidSnapshot.InvalidContainers.Contains(
-                        containerGroup.Key) ||
-                    commandSnapshot.InvalidContainers.Contains(
-                        containerGroup.Key))
+                    hidSnapshot.InvalidContainers.Contains(containerGroup.Key) ||
+                    !Switch2PhysicalContainerIdentity.TryCreate(
+                        containerGroup.Key, out var containerIdentity))
                 {
                     continue;
                 }
@@ -128,55 +127,50 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
                 try
                 {
                     HidToken hid = containerHids[0];
-                    CommandNode[] commandNodes = commandSnapshot.Nodes.Where(
-                        node => node.ContainerId == hid.ContainerId).Take(2).
-                        ToArray();
-                    if (commandNodes.Length != 1)
+                    var inputObservation = new Switch2UsbHidInterfaceObservation(
+                        containerIdentity,
+                        Switch2PhysicalInputRegistration.ProUsbInputInterfaceNumber,
+                        Switch2PhysicalDeviceFactory.ProUsbAlternateSetting,
+                        Switch2UsbBoundDriver.HidClass, hid.Caps.UsagePage, hid.Caps.Usage,
+                        hid.Caps.InputReportByteLength, hid.Caps.OutputReportByteLength,
+                        hid.Caps.FeatureReportByteLength);
+                    var commandNodes = commandSnapshot.Nodes.Where(
+                        node => node.ContainerId == hid.ContainerId).Take(2).ToArray();
+
+                    if (commandNodes.Length == 1 &&
+                        !commandSnapshot.InvalidContainers.Contains(containerGroup.Key))
                     {
-                        continue;
-                    }
-                    CommandToken command = ResolveUniqueCommand(
-                        commandNodes[0]);
-                    if (!TryObserveCommandTopology(command.Path,
-                            out CommandTopology topology) ||
-                        !Switch2PhysicalContainerIdentity.TryCreate(
-                            hid.ContainerId, out var containerIdentity))
-                    {
-                        continue;
+                        CommandToken command = ResolveUniqueCommand(commandNodes[0]);
+                        if (TryObserveCommandTopology(command.Path, out CommandTopology topology))
+                        {
+                            var commandObservation = new Switch2UsbCommandInterfaceObservation(
+                                containerIdentity, topology.InterfaceNumber, topology.AlternateSetting,
+                                Switch2UsbBoundDriver.WinUsb, topology.EndpointCount, topology.Pipe0, topology.Pipe1);
+                            var observation = new Switch2ProUsbCompositeObservation(
+                                hid.VendorId, hid.ProductId, hid.VersionNumber,
+                                containerIdentity, 1, 1, inputObservation, commandObservation);
+                            var candidate = new Switch2ProUsbWindowsCandidate(
+                                observation, hid.DevInst, hid.InstanceId, hid.ParentInstanceId,
+                                hid.Path, hid.ParentService, command.DevInst, command.InstanceId,
+                                command.Path, command.Service);
+                            if (candidate.TryGetAdmittedRegistration(out _))
+                            {
+                                discovered.Add(candidate);
+                                continue;
+                            }
+                        }
                     }
 
-                    var inputObservation =
-                        new Switch2UsbHidInterfaceObservation(
-                            containerIdentity,
-                            Switch2PhysicalInputRegistration.
-                                ProUsbInputInterfaceNumber,
-                            Switch2PhysicalDeviceFactory.
-                                ProUsbAlternateSetting,
-                            Switch2UsbBoundDriver.HidClass,
-                            hid.Caps.UsagePage, hid.Caps.Usage,
-                            hid.Caps.InputReportByteLength,
-                            hid.Caps.OutputReportByteLength,
-                            hid.Caps.FeatureReportByteLength);
-                    var commandObservation =
-                        new Switch2UsbCommandInterfaceObservation(
-                            containerIdentity, topology.InterfaceNumber,
-                            topology.AlternateSetting,
-                            Switch2UsbBoundDriver.WinUsb,
-                            topology.EndpointCount, topology.Pipe0,
-                            topology.Pipe1);
-                    var observation = new Switch2ProUsbCompositeObservation(
+                    // The GameCube controller sends Common05 on the default Windows
+                    // HID driver before any command-interface initialization.
+                    var hidObservation = new Switch2ProUsbCompositeObservation(
                         hid.VendorId, hid.ProductId, hid.VersionNumber,
-                        containerIdentity, 1, 1, inputObservation,
-                        commandObservation);
-
-                    var candidate = new Switch2ProUsbWindowsCandidate(
-                        observation, hid.DevInst, hid.InstanceId,
-                        hid.ParentInstanceId, hid.Path, hid.ParentService,
-                        command.DevInst, command.InstanceId, command.Path,
-                        command.Service);
-                    if (candidate.TryGetAdmittedRegistration(out _))
+                        containerIdentity, 1, 0, inputObservation, default);
+                    if (Switch2PhysicalDeviceFactory.TryAdmitGameCubeHid(hidObservation, out _))
                     {
-                        discovered.Add(candidate);
+                        discovered.Add(new Switch2ProUsbWindowsCandidate(
+                            hidObservation, hid.DevInst, hid.InstanceId, hid.ParentInstanceId,
+                            hid.Path, hid.ParentService, 0, null, null, null, inputOnly: true));
                     }
                 }
                 catch (Switch2ProUsbWindowsCleanupAmbiguousException)
@@ -660,7 +654,8 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
                         parentContainerId == containerId &&
                         Switch2InputProtocolIdentity.TryCreateFullControllerUsb(
                             vendorId, productId, versionNumber, out _) &&
-                        IsExactHidCaps(caps);
+                        IsExactHidCaps(caps,
+                            productId == Switch2AdvertisementCodec.GameCubeProductId);
                     if (!admittedShape)
                     {
                         invalidContainers.Add(containerId);
@@ -1244,17 +1239,18 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
             caps.InputReportByteLength == expected.InputReportByteLength &&
             caps.OutputReportByteLength == expected.OutputReportByteLength &&
             caps.FeatureReportByteLength == expected.FeatureReportByteLength &&
-            IsExactHidCaps(caps);
+            IsExactHidCaps(caps, observation.MatchingCommandInterfaceCount == 0 &&
+                productId == Switch2AdvertisementCodec.GameCubeProductId);
     }
 
-    private static bool IsExactHidCaps(in HidCapsFact caps) =>
+    private static bool IsExactHidCaps(in HidCapsFact caps, bool allowInputOnly = false) =>
         caps.UsagePage == Switch2PhysicalDeviceFactory.
             GenericDesktopUsagePage &&
         caps.Usage == Switch2PhysicalDeviceFactory.GamePadUsage &&
         caps.InputReportByteLength == Switch2PhysicalInputRegistration.
             ProUsbReportByteLength &&
-        caps.OutputReportByteLength == Switch2PhysicalInputRegistration.
-            ProUsbReportByteLength &&
+        (caps.OutputReportByteLength == Switch2PhysicalInputRegistration.ProUsbReportByteLength ||
+         allowInputOnly && caps.OutputReportByteLength == 0) &&
         caps.FeatureReportByteLength == 0;
 
     private static bool SameCommandTopology(
