@@ -97,6 +97,12 @@ public sealed class Switch2ProUsbWindowsAdapter :
         }
     }
 
+    internal void SelectExactGameCubeHid(Switch2ProUsbWindowsCandidate candidate)
+    {
+        lock (gate)
+            observedCandidate = candidate is { IsInputOnly: true } ? candidate : null;
+    }
+
     public bool TryOpenReadOnlyComposite(
         in Switch2PhysicalInputRegistration registration,
         out ISwitch2ProUsbReadOnlyCompositeLease lease)
@@ -187,29 +193,32 @@ public sealed class Switch2ProUsbWindowsAdapter :
                 return false;
             }
             inputReleased = false;
-            bool presenceOpened;
-            try
+            if (!registration.IsInputOnly)
             {
-                presenceOpened = platform.TryOpenPresence(current,
-                    out presence);
+                bool presenceOpened;
+                try
+                {
+                    presenceOpened = platform.TryOpenPresence(current,
+                        out presence);
+                }
+                catch (Switch2ProUsbWindowsCleanupAmbiguousException ex)
+                {
+                    reservation.RetainAcquisitionQuarantine(ex.RetainedOwner);
+                    acquisitionAmbiguous = true;
+                    return false;
+                }
+                catch
+                {
+                    acquisitionAmbiguous = true;
+                    return false;
+                }
+                if (!presenceOpened || presence == null)
+                {
+                    acquisitionAmbiguous = presenceOpened && presence == null;
+                    return false;
+                }
+                presenceReleased = false;
             }
-            catch (Switch2ProUsbWindowsCleanupAmbiguousException ex)
-            {
-                reservation.RetainAcquisitionQuarantine(ex.RetainedOwner);
-                acquisitionAmbiguous = true;
-                return false;
-            }
-            catch
-            {
-                acquisitionAmbiguous = true;
-                return false;
-            }
-            if (!presenceOpened || presence == null)
-            {
-                acquisitionAmbiguous = presenceOpened && presence == null;
-                return false;
-            }
-            presenceReleased = false;
 
             // Validate the complete device-tree identity again while both
             // handles are retained. A path reuse, device removal/rearrival,
@@ -351,7 +360,7 @@ public sealed class Switch2ProUsbWindowsAdapter :
         {
             int index = (cursorIndex + offset) % candidates.Count;
             Switch2ProUsbWindowsCandidate candidate = candidates[index];
-            if (candidate == null ||
+            if (candidate == null || candidate.IsInputOnly ||
                 !candidate.Observation.ContainerIdentity.IsValid ||
                 multiplicity[candidate.Observation.ContainerIdentity] != 1 ||
                 !candidate.TryGetAdmittedRegistration(out _) ||
@@ -389,10 +398,10 @@ public sealed class Switch2ProUsbWindowsAdapter :
                 continue;
             }
             containerMatches++;
-            exact = candidate;
+            exact = expected.IsInputOnly ? candidate.AsGameCubeHid() : candidate;
         }
 
-        return containerMatches == 1 && exact.SameIdentity(expected) &&
+        return containerMatches == 1 && exact != null && exact.SameIdentity(expected) &&
             exact.TryGetAdmittedRegistration(out var exactRegistration) &&
             exactRegistration.Equals(registration);
     }
@@ -833,21 +842,23 @@ internal sealed class Switch2ProUsbWindowsCandidate
         uint hidDevInst, string hidInstanceId, string hidParentInstanceId,
         string hidPath, string hidParentService,
         uint commandDevInst, string commandInstanceId, string commandPath,
-        string commandService)
+        string commandService, bool inputOnly = false)
     {
         Observation = observation;
+        IsInputOnly = inputOnly;
         HidDevInst = hidDevInst;
         HidInstanceId = RequirePrivateIdentity(hidInstanceId);
         HidParentInstanceId = RequirePrivateIdentity(hidParentInstanceId);
         HidPath = RequirePrivateIdentity(hidPath);
         HidParentService = RequirePrivateIdentity(hidParentService);
         CommandDevInst = commandDevInst;
-        CommandInstanceId = RequirePrivateIdentity(commandInstanceId);
-        CommandPath = RequirePrivateIdentity(commandPath);
-        CommandService = RequirePrivateIdentity(commandService);
+        CommandInstanceId = inputOnly ? null : RequirePrivateIdentity(commandInstanceId);
+        CommandPath = inputOnly ? null : RequirePrivateIdentity(commandPath);
+        CommandService = inputOnly ? null : RequirePrivateIdentity(commandService);
     }
 
     internal Switch2ProUsbCompositeObservation Observation { get; }
+    internal bool IsInputOnly { get; }
     internal uint HidDevInst { get; }
     internal string HidInstanceId { get; }
     internal string HidParentInstanceId { get; }
@@ -858,13 +869,29 @@ internal sealed class Switch2ProUsbWindowsCandidate
     internal string CommandPath { get; }
     internal string CommandService { get; }
 
+    internal Switch2ProUsbWindowsCandidate AsGameCubeHid()
+    {
+        if (IsInputOnly)
+            return this;
+
+        var hid = new Switch2ProUsbCompositeObservation(Observation.VendorId,
+            Observation.ProductId, Observation.BcdDevice, Observation.ContainerIdentity,
+            Observation.MatchingInputInterfaceCount, 0, Observation.InputInterface, default);
+        if (!Switch2PhysicalDeviceFactory.TryAdmitGameCubeHid(hid, out _))
+            return null;
+
+        return new(hid, HidDevInst, HidInstanceId, HidParentInstanceId, HidPath,
+            HidParentService, 0, null, null, null, inputOnly: true);
+    }
+
     internal bool TryGetAdmittedRegistration(
         out Switch2PhysicalInputRegistration registration) =>
-        Switch2PhysicalDeviceFactory.TryAdmitProUsb(Observation,
-            out registration, out _);
+        IsInputOnly
+            ? Switch2PhysicalDeviceFactory.TryAdmitGameCubeHid(Observation, out registration)
+            : Switch2PhysicalDeviceFactory.TryAdmitProUsb(Observation, out registration, out _);
 
     internal bool SameIdentity(Switch2ProUsbWindowsCandidate other) =>
-        other != null && HidDevInst == other.HidDevInst &&
+        other != null && IsInputOnly == other.IsInputOnly && HidDevInst == other.HidDevInst &&
         CommandDevInst == other.CommandDevInst &&
         PrivateEquals(HidInstanceId, other.HidInstanceId) &&
         PrivateEquals(HidParentInstanceId, other.HidParentInstanceId) &&
@@ -980,8 +1007,11 @@ internal sealed class Switch2ProUsbWindowsReadOnlyCompositeLease :
         }
         Registration = registration;
         this.input = input ?? throw new ArgumentNullException(nameof(input));
-        this.presence = presence ?? throw new ArgumentNullException(
-            nameof(presence));
+        if ((presence == null) != registration.IsInputOnly)
+            throw new ArgumentException("Presence handle must match the registration.", nameof(presence));
+
+        this.presence = presence;
+        presenceDisposed = registration.IsInputOnly;
         this.terminalFence = terminalFence ?? throw new ArgumentNullException(
             nameof(terminalFence));
         this.reservation = reservation;

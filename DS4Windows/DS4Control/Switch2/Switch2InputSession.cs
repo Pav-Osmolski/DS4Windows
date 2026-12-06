@@ -343,6 +343,11 @@ public readonly struct Switch2InputCalibrationSnapshot :
     internal Switch2InputCalibrationSnapshot WithGameCubeTriggerZero(byte left, byte right) =>
         new(Model, DeviceGeneration, Left, Right, left, right);
 
+    // Keep the existing conservative factory-idle defaults without learning
+    // from the first input report, which may already contain a held trigger.
+    internal Switch2InputCalibrationSnapshot WithGameCubeUsbTriggerDefaults() =>
+        WithGameCubeTriggerZero(30, 36);
+
     public bool IsValid => DeviceGeneration != 0 &&
         Model is Switch2ControllerModel.JoyCon2Left or
             Switch2ControllerModel.JoyCon2Right or

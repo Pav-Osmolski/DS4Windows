@@ -125,6 +125,8 @@ namespace DS4Windows
         public static PrepareInitDelegate PrepareDS4Init = null;
         public static PrepareInitDelegate PostDS4Init = null;
         public static CheckPendingDevice PreparePendingDevice = null;
+        internal static Func<VidPidInfo, bool, bool> DisabledControllerDetected;
+        private static HashSet<string> disabledSupportPaths = new(StringComparer.OrdinalIgnoreCase);
         public static bool isExclusiveMode = false;
         internal const int SONY_VID = 0x054C;
         internal const int RAZER_VID = 0x1532;
@@ -437,12 +439,24 @@ namespace DS4Windows
         {
             lock (Devices)
             {
+                var observedDisabledPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 IEnumerable<HidDevice> hDevices = HidDevices.EnumerateDS4(knownDevices);
                 hDevices = hDevices.Where(d =>
                 {
                     VidPidInfo metainfo = knownDevices.Single(x => x.vid == d.Attributes.VendorId &&
                         x.pid == d.Attributes.ProductId);
-                    return PreparePendingDevice(d, metainfo);
+                    if (PreparePendingDevice(d, metainfo))
+                        return true;
+
+                    if (DisabledControllerDetected == null || DevicePaths.Contains(d.DevicePath) ||
+                        (!metainfo.featureSet.HasFlag(VidPidFeatureSet.VendorDefinedDevice) &&
+                            d.Capabilities.UsagePage >= 0xFF00) ||
+                        !IsPhysicalSupportCandidate(d))
+                        return false;
+
+                    bool firstDetection = observedDisabledPaths.Add(d.DevicePath) &&
+                        !disabledSupportPaths.Contains(d.DevicePath);
+                    return DisabledControllerDetected(metainfo, firstDetection);
                 });
 
                 hDevices = hDevices.Where(IsRealDS4).Select(dev => dev);
@@ -461,6 +475,7 @@ namespace DS4Windows
                 });
 
                 List<HidDevice> tempList = hDevices.ToList();
+                disabledSupportPaths = observedDisabledPaths;
                 purgeHiddenExclusiveDevices();
                 tempList.AddRange(DisabledDevices);
                 int devCount = tempList.Count();
@@ -641,10 +656,24 @@ namespace DS4Windows
 
                 Devices.Clear();
                 DevicePaths.Clear();
+                disabledSupportPaths.Clear();
                 deviceSerials.Clear();
                 DisabledDevices.Clear();
                 serialDevices.Clear();
             }
+        }
+
+        private static bool IsPhysicalSupportCandidate(HidDevice device)
+        {
+            string parent = device.ParentPath;
+            return !string.IsNullOrEmpty(parent) &&
+                (parent.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase) ||
+                 parent.StartsWith(@"BTHENUM\", StringComparison.OrdinalIgnoreCase) ||
+                 parent.StartsWith(@"BTHLEDEVICE\", StringComparison.OrdinalIgnoreCase) ||
+                 parent.StartsWith(@"BTH\", StringComparison.OrdinalIgnoreCase)) &&
+                !IsOwnVirtualDevice(device.DevicePath) &&
+                !Global.CheckIfUsbIpWin2Device(device.DevicePath) &&
+                !Global.CheckIfVirtualDevice(device.DevicePath);
         }
 
         // Called when devices is disconnected, timed out or has input reading failure

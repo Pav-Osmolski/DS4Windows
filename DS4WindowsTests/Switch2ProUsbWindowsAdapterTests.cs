@@ -70,6 +70,67 @@ public sealed class Switch2ProUsbWindowsAdapterTests
     }
 
     [TestMethod]
+    [DataRow(0)]
+    [DataRow(64)]
+    [DataRow(64, true)]
+    public void GameCubeCanOpenAndRetireUsingOnlyItsWindowsHidInterface(
+        int outputReportLength, bool discoverFullComposite = false)
+    {
+        var candidate = GameCubeHidCandidate(0x0101, 0x2073, (ushort)outputReportLength);
+        var input = new FakeInputHandle();
+        var presence = new FakePresenceHandle();
+        var discovered = discoverFullComposite
+            ? Candidate(bcdDevice: 0x0101, productId: 0x2073)
+            : candidate;
+        var platform = new FakePlatform(input, presence, discovered, discovered);
+        var adapter = IsolatedAdapter(platform);
+        adapter.SelectExactGameCubeHid(candidate);
+
+        Assert.IsTrue(candidate.TryGetAdmittedRegistration(out var registration));
+        Assert.IsTrue(registration.IsInputOnly);
+        Assert.IsTrue(Switch2PhysicalInputLifetime.TryCreate(registration, 10, 20,
+            System.Diagnostics.Stopwatch.Frequency, out var lifetime));
+        Assert.IsTrue(Switch2InputCalibrationSnapshot.TryCreateFallback(
+            Switch2ControllerModel.GameCube, 10, out var calibration));
+        Assert.IsTrue(Switch2ProUsbRuntimeOwner.TryCreateGameCubeHid(adapter, lifetime, calibration,
+            1000, out var owner, out var failure), failure.Kind.ToString());
+        Assert.AreEqual(DS4Windows.InputDevices.InputDeviceType.Switch2GameCube,
+            owner.RuntimeInputDevice.DeviceType);
+        Assert.IsTrue(owner.RuntimeInputDevice.IsInputOnly);
+
+        Assert.AreEqual(2, platform.DiscoverCalls);
+        Assert.AreEqual(1, platform.InputOpenCalls);
+        Assert.AreEqual(0, platform.PresenceOpenCalls);
+        Assert.IsTrue(owner.TryAbortUnpublished(owner.Registration, 1000, out var abortFailure),
+            abortFailure.ToString());
+        Assert.AreEqual(1, input.DisposeCalls);
+        Assert.AreEqual(0, presence.DisposeCalls);
+    }
+
+    [TestMethod]
+    [DataRow(0x0100, 0x2073)]
+    [DataRow(0x0201, 0x2069)]
+    public void GameCubeHidFallbackRejectsVirtualGameCubeAndSwitch2Pro(int revision, int product)
+    {
+        Assert.IsFalse(GameCubeHidCandidate((ushort)revision, (ushort)product, 64)
+            .TryGetAdmittedRegistration(out _));
+    }
+
+    private static Switch2ProUsbWindowsCandidate GameCubeHidCandidate(ushort revision, ushort product,
+        ushort outputReportLength)
+    {
+        var exact = Candidate();
+        var container = exact.Observation.ContainerIdentity;
+        var hid = new Switch2UsbHidInterfaceObservation(container, 0, 0,
+            Switch2UsbBoundDriver.HidClass, 1, 5, 64, outputReportLength, 0);
+        var observation = new Switch2ProUsbCompositeObservation(
+            0x057e, product, revision, container, 1, 0, hid, default);
+        return new Switch2ProUsbWindowsCandidate(observation, exact.HidDevInst,
+            exact.HidInstanceId, exact.HidParentInstanceId, exact.HidPath, exact.HidParentService,
+            0, null, null, null, inputOnly: true);
+    }
+
+    [TestMethod]
     public void Open_ConsumesObservationAndRejectsReplay()
     {
         Switch2ProUsbWindowsCandidate candidate = Candidate();
@@ -1372,7 +1433,7 @@ public sealed class Switch2ProUsbWindowsAdapterTests
     private static Switch2ProUsbWindowsCandidate Candidate(string suffix = "A",
         byte commandInterval = 0, ushort bcdDevice = 0x0201,
         byte matchingInputCount = 1, byte matchingCommandCount = 1,
-        Guid? containerGuid = null)
+        Guid? containerGuid = null, ushort productId = 0x2069)
     {
         Guid candidateContainer = containerGuid ??
             new Guid("E455F721-86CA-4CF3-91AF-BC7DD3552C93");
@@ -1387,7 +1448,7 @@ public sealed class Switch2ProUsbWindowsAdapterTests
             Switch2UsbBoundDriver.HidClass, 0x01, 0x05, 64, 64, 0);
         var command = new Switch2UsbCommandInterfaceObservation(container, 1,
             0, Switch2UsbBoundDriver.WinUsb, 2, outPipe, inPipe);
-        var observation = new Switch2ProUsbCompositeObservation(0x057E, 0x2069,
+        var observation = new Switch2ProUsbCompositeObservation(0x057E, productId,
             bcdDevice, container, matchingInputCount, matchingCommandCount,
             hid, command);
         return new Switch2ProUsbWindowsCandidate(observation, 11,

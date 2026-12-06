@@ -297,13 +297,14 @@ public readonly struct Switch2PhysicalInputRegistration :
 
     internal Switch2PhysicalInputRegistration(
         Switch2PhysicalContainerIdentity containerIdentity,
-        in Switch2InputProtocolIdentity protocolIdentity)
+        in Switch2InputProtocolIdentity protocolIdentity, bool inputOnly = false)
     {
         Version = CurrentVersion;
+        IsInputOnly = inputOnly;
         ContainerIdentity = containerIdentity;
         ProtocolIdentity = protocolIdentity;
         InputInterfaceNumber = ProUsbInputInterfaceNumber;
-        CommandInterfaceNumber = ProUsbCommandInterfaceNumber;
+        CommandInterfaceNumber = inputOnly ? byte.MaxValue : ProUsbCommandInterfaceNumber;
         InputReportByteLength = ProUsbReportByteLength;
     }
 
@@ -327,6 +328,8 @@ public readonly struct Switch2PhysicalInputRegistration :
 
     public ushort InputReportByteLength { get; }
 
+    internal bool IsInputOnly { get; }
+
     public bool IsValid => Version == CurrentVersion &&
         ContainerIdentity.IsValid && ProtocolIdentity.IsValid &&
         Switch2InputProtocolIdentity.TryCreateFullControllerUsb(
@@ -334,7 +337,9 @@ public readonly struct Switch2PhysicalInputRegistration :
             ProtocolIdentity.BcdDevice, out var expectedIdentity) &&
         ProtocolIdentity.Equals(expectedIdentity) &&
         InputInterfaceNumber == ProUsbInputInterfaceNumber &&
-        CommandInterfaceNumber == ProUsbCommandInterfaceNumber &&
+        (IsInputOnly
+            ? Model == Switch2ControllerModel.GameCube && CommandInterfaceNumber == byte.MaxValue
+            : CommandInterfaceNumber == ProUsbCommandInterfaceNumber) &&
         InputReportByteLength == ProUsbReportByteLength;
 
     public bool Equals(Switch2PhysicalInputRegistration other) =>
@@ -366,6 +371,37 @@ public static class Switch2PhysicalDeviceFactory
     public const byte CommandBulkOutEndpoint = 0x02;
     public const byte CommandBulkInEndpoint = 0x82;
     public const ushort CommandMaximumPacketSize = 64;
+
+    internal static bool TryAdmitGameCubeHid(
+        in Switch2ProUsbCompositeObservation observation,
+        out Switch2PhysicalInputRegistration registration)
+    {
+        registration = default;
+        Switch2UsbHidInterfaceObservation input = observation.InputInterface;
+        if (!Switch2InputProtocolIdentity.TryCreateFullControllerUsb(
+                observation.VendorId, observation.ProductId, observation.BcdDevice,
+                out var identity) ||
+            identity.Model != Switch2ControllerModel.GameCube ||
+            !observation.ContainerIdentity.IsValid ||
+            !input.ContainerIdentity.Equals(observation.ContainerIdentity) ||
+            observation.MatchingInputInterfaceCount != 1 ||
+            observation.MatchingCommandInterfaceCount != 0 ||
+            input.BoundDriver != Switch2UsbBoundDriver.HidClass ||
+            input.InterfaceNumber != Switch2PhysicalInputRegistration.ProUsbInputInterfaceNumber ||
+            input.AlternateSetting != ProUsbAlternateSetting ||
+            input.UsagePage != GenericDesktopUsagePage ||
+            input.Usage != GamePadUsage ||
+            input.InputReportByteLength != Switch2PhysicalInputRegistration.ProUsbReportByteLength ||
+            input.OutputReportByteLength is not (0 or Switch2PhysicalInputRegistration.ProUsbReportByteLength) ||
+            input.FeatureReportByteLength != 0)
+        {
+            return false;
+        }
+
+        registration = new Switch2PhysicalInputRegistration(observation.ContainerIdentity,
+            identity, inputOnly: true);
+        return true;
+    }
 
     public static bool TryAdmitProUsb(
         in Switch2ProUsbCompositeObservation observation,

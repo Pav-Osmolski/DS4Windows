@@ -51,14 +51,59 @@ public class Switch2GameCubeTests
         Assert.IsTrue(state.Cross && state.R1 && state.Options && state.PS && state.Capture && state.DpadUp);
         Assert.IsFalse(state.L1);
         Assert.IsTrue(state.Switch2RawInputStatus.IsGameCube && state.Switch2RawInputStatus.CButton);
-        Assert.AreEqual((byte)113, state.L2);
+        Assert.AreEqual(usb ? (byte)109 : (byte)113, state.L2);
         Assert.AreEqual((byte)0, state.R2);
         Assert.IsTrue(state.L2Btn && state.R2Btn);
         Assert.IsFalse(profile.HasCommonMotion);
         byte[] output = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.GameCube, state, -1);
         Assert.AreEqual(0x00132872u, BinaryPrimitives.ReadUInt32LittleEndian(output));
-        Assert.AreEqual((byte)103, output[24]);
+        Assert.AreEqual(usb ? (byte)99 : (byte)103, output[24]);
         Assert.AreEqual((byte)0, output[25]);
+    }
+
+    [TestMethod]
+    public void UsbRestToleranceClearsIdleWithoutLosingTravelOrClicks()
+    {
+        Assert.IsTrue(Switch2InputProtocolIdentity.TryCreateFullControllerUsb(
+            0x057e, 0x2073, 0x0101, out var identity));
+        Assert.IsTrue(Switch2InputSessionDescriptor.TryCreate(identity, 7, 8,
+            1_000_000, out var descriptor));
+        Assert.IsTrue(Switch2InputCalibrationSnapshot.TryCreateFallback(
+            Switch2ControllerModel.GameCube, 7, out var calibration));
+        var session = new Switch2InputSession(descriptor, calibration.WithGameCubeUsbTriggerDefaults());
+        byte[] report = new byte[64];
+        report[0] = 5;
+        report[7] = 0x40; // The L click is independent of analog travel.
+        byte last = 0;
+        for (int raw = 30; raw <= 232; raw++)
+        {
+            report[1]++;
+            report[61] = (byte)raw;
+            report[62] = 36;
+            Assert.IsTrue(session.TryProcess(descriptor, report, report[1],
+                out var input, out var error), error.ToString());
+            Assert.IsTrue(Switch2ProProfileInputMapper.TryMap(input, out var profile,
+                out var mapping), mapping.ToString());
+            var state = new DS4State();
+            Assert.IsTrue(profile.TryWriteLegacyState(state));
+            Assert.IsTrue(state.L2Btn);
+            Assert.AreEqual((byte)0, state.R2);
+            Assert.IsTrue(state.L2 >= last);
+            Assert.AreEqual(raw > 36, state.L2 > 0);
+            last = state.L2;
+        }
+        Assert.AreEqual(byte.MaxValue, last);
+    }
+
+    [TestMethod]
+    public void VirtualGameCubeUsesScalarFeedbackWithSwitch2Input()
+    {
+        Assert.AreEqual(ControllerFeedbackSource.Invalid,
+            ViiperOutDevice.GetSwitch2VirtualFeedbackSource(ViiperVirtualDeviceType.GameCube));
+        Assert.AreEqual(ControllerFeedbackSource.Xbox360VirtualDevice,
+            ViiperOutDevice.GetSwitch2VirtualFeedbackSource(ViiperVirtualDeviceType.Xbox360));
+        Assert.AreEqual(ControllerFeedbackSource.Invalid,
+            ViiperOutDevice.GetSwitch2VirtualFeedbackSource(ViiperVirtualDeviceType.GenericJoystick));
     }
 
     [TestMethod]

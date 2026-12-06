@@ -39,6 +39,43 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
     }
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task GameCubeEnablesItsControlServiceBeforeAssociation(bool hasExactControl)
+    {
+        var graph = FakeGraph.Valid();
+        var control = FakeCharacteristic.GameCubeControl();
+        if (!hasExactControl)
+            control.UuidOverride = Guid.Empty;
+        var enableService = new FakeService(control, graph.Response)
+        {
+            Uuid = Switch2BluetoothGameCubeService.ServiceUuid,
+        };
+        graph.Device.GameCubeEnableService = enableService;
+        graph.Device.ServiceQueryOverride = _ =>
+        {
+            CollectionAssert.AreEqual(new byte[] { 1, 0 }, control.Writes.Single());
+            Assert.IsTrue(enableService.Disposed);
+            return ValueTask.FromResult(new Switch2BluetoothWindowsGattQuery<
+                ISwitch2BluetoothWindowsGattService>(true, new[] { graph.Service }));
+        };
+
+        var result = await Switch2BluetoothWindowsAssociationOwner.ExecuteAsync(
+            graph.Platform, 1, Switch2BluetoothWindowsAddressType.Public,
+            HostAddress, TimeSpan.FromSeconds(5), CancellationToken.None,
+            CancellationToken.None, enableGameCubeService: true);
+
+        Assert.AreEqual(hasExactControl, result.Succeeded);
+        Assert.AreEqual(hasExactControl ? 4 : 0, graph.Command.Writes.Count);
+        if (!hasExactControl)
+        {
+            Assert.AreEqual(Switch2BluetoothWindowsAssociationFailure.GameCubeServiceEnableFailed, result.Failure);
+            Assert.AreEqual(0, control.Writes.Count);
+        }
+        Assert.IsTrue(control.Disposed && enableService.Disposed && graph.Device.Disposed);
+    }
+
+    [TestMethod]
     public async Task CancelledRetryRetainsAssociationDeviceUntilLateServiceResult()
     {
         var graph = FakeGraph.Valid();
@@ -334,6 +371,7 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
         internal bool Disposed { get; private set; }
         internal bool Connected { get; set; } = true;
         internal int ServiceQueries { get; private set; }
+        internal FakeService GameCubeEnableService { get; set; }
         internal Func<CancellationToken, ValueTask<Switch2BluetoothWindowsGattQuery<
             ISwitch2BluetoothWindowsGattService>>> ServiceQueryOverride { get; set; }
         public bool IsConnected => Connected && !Disposed;
@@ -361,6 +399,12 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
                 CancellationToken cancellationToken)
         {
             ServiceQueries++;
+            if (serviceUuid == Switch2BluetoothGameCubeService.ServiceUuid)
+            {
+                return ValueTask.FromResult(new Switch2BluetoothWindowsGattQuery<
+                    ISwitch2BluetoothWindowsGattService>(true, new[] { GameCubeEnableService }));
+            }
+
             return ServiceQueryOverride?.Invoke(cancellationToken) ?? ValueTask.FromResult(
                 new Switch2BluetoothWindowsGattQuery<
                     ISwitch2BluetoothWindowsGattService>(true,
@@ -386,7 +430,7 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
             Switch2BluetoothWindowsGattQuery<
                 ISwitch2BluetoothWindowsGattCharacteristic>>> QueryOverride
             { get; set; }
-        public Guid Uuid => Switch2BluetoothAssociationCodec.ServiceUuid;
+        public Guid Uuid { get; init; } = Switch2BluetoothAssociationCodec.ServiceUuid;
 
         public ValueTask<Switch2BluetoothWindowsGattQuery<
             ISwitch2BluetoothWindowsGattCharacteristic>>
@@ -404,7 +448,8 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
         {
             ISwitch2BluetoothWindowsGattCharacteristic item = uuid ==
                 Switch2BluetoothAssociationCodec.
-                    CommandWriteCharacteristicUuid ? command : response;
+                    CommandWriteCharacteristicUuid ||
+                uuid == Switch2BluetoothGameCubeService.EnableCharacteristicUuid ? command : response;
             return ValueTask.FromResult(new Switch2BluetoothWindowsGattQuery<
                 ISwitch2BluetoothWindowsGattCharacteristic>(true,
                 new[] { item }));
@@ -424,6 +469,9 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
             EvidencedProperties = properties;
             this.response = response;
         }
+        internal static FakeCharacteristic GameCubeControl() => new(
+            Switch2BluetoothGameCubeService.EnableCharacteristicUuid, Switch2GattProperty.Write);
+
         internal static FakeCharacteristic Response() => new(
             Switch2BluetoothAssociationCodec.CommandResponseCharacteristicUuid,
             Switch2GattProperty.Notify);
@@ -461,7 +509,9 @@ public class Switch2BluetoothWindowsAssociationOwnerTests
             bool writeWithoutResponse, CancellationToken cancellationToken)
         {
             Writes.Add(value.ToArray());
-            response.valueChanged?.Invoke(ResponseForCall(Writes.Count), 1);
+            if (Uuid == Switch2BluetoothGameCubeService.EnableCharacteristicUuid)
+                Assert.IsFalse(writeWithoutResponse);
+            response?.valueChanged?.Invoke(ResponseForCall(Writes.Count), 1);
             return ValueTask.FromResult(true);
         }
         public void Dispose() => Disposed = true;

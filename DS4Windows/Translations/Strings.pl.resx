@@ -613,13 +613,13 @@ Przykład: 1_DS4Windows</value>
     <value>Umożliwiamy serwis monitoringu</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Obsługa kontrolera DS4</value>
+    <value>Obsługa kontrolera DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Obsługa kontrolerów DualSense</value>
+    <value>Obsługa kontrolerów DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Obsługa kontrolera JoyCon</value>
+    <value>Obsługa kontrolera Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Wsparcie dla Switch Pro Controller</value>
@@ -673,7 +673,7 @@ Przykład: 1_DS4Windows</value>
     <value>Budzenie się z zawieszenia</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Obsługa kontrolera DS3</value>
+    <value>Obsługa kontrolera DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Ze względu na inne mapery, które domyślnie umożliwiają obsługę wielu typów urządzeń (Steam Input), DS4Windows domyślnie umożliwia tylko obsługę odczytu z kontrolerów DS4. Można tutaj określić obsługę maperów dla innych obsługiwanych typów urządzeń.</value>
@@ -7006,5 +7006,26 @@ i backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Aby użyć tego koloru, wybierz „Zastosuj”.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Akceptuj wirtualne sterowniki Moonlight / Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Włącza obsługę oryginalnego kontrolera Nintendo Switch Pro. Kontroler Switch 2 Pro jest wykrywany osobno.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Automatycznie włączaj obsługę kontrolerów</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Włącza obsługę rozpoznanych kontrolerów fizycznych po ich podłączeniu. Typy wyłączone ręcznie pozostają wyłączone.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Wykryto kontroler {0}. Włącz jego obsługę w sekcji „Opcje urządzeń”, aby używać go z DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Włącz obsługę</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Zamknij</value>
   </data>
 </root>

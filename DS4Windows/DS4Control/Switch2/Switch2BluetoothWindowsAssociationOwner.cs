@@ -38,6 +38,7 @@ internal enum Switch2BluetoothWindowsAssociationFailure : byte
     PostCommitPromotionRejected,
     RuntimePreparationRejected,
     SlotActivationRejected,
+    GameCubeServiceEnableFailed,
 }
 
 internal readonly struct Switch2BluetoothWindowsAssociationResult
@@ -84,7 +85,8 @@ internal static class Switch2BluetoothWindowsAssociationOwner
         Switch2BluetoothWindowsAddressType addressType,
         ReadOnlyMemory<byte> localHostAddress, TimeSpan timeout,
         CancellationToken scanCancellationToken,
-        CancellationToken callerCancellationToken)
+        CancellationToken callerCancellationToken,
+        bool enableGameCubeService = false)
     {
         if (platform == null || bluetoothAddress == 0 ||
             !Switch2BluetoothAssociationCodec.IsValidHostAddress(
@@ -115,6 +117,23 @@ internal static class Switch2BluetoothWindowsAssociationOwner
                 return Failed(
                     Switch2BluetoothWindowsAssociationFailure.DeviceOpenFailed);
             }
+            if (enableGameCubeService)
+            {
+                Task<bool> enableTask = Switch2BluetoothGameCubeService.EnableAsync(device, boundedToken).AsTask();
+                try
+                {
+                    if (!await enableTask.WaitAsync(boundedToken).ConfigureAwait(false))
+                        return Failed(Switch2BluetoothWindowsAssociationFailure.GameCubeServiceEnableFailed);
+                }
+                catch (OperationCanceledException) when (!enableTask.IsCompleted)
+                {
+                    var retainedDevice = device;
+                    device = null;
+                    _ = DisposeLateResultAndOwnersAsync(enableTask, static _ => { }, retainedDevice);
+                    throw;
+                }
+            }
+
             Task<Switch2BluetoothWindowsGattQuery<
                 ISwitch2BluetoothWindowsGattService>> serviceTask =
                 Switch2BluetoothServiceDiscovery.QueryAsync(device,

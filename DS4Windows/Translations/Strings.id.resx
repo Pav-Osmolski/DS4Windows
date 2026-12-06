@@ -622,13 +622,13 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Aktifkan Layanan Pemantauan</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Dukungan  Kontroler DS4</value>
+    <value>Dukungan  Kontroler DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Dukungan Kontroler DualSense</value>
+    <value>Dukungan Kontroler DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Dukungan Kontroler JoyCon</value>
+    <value>Dukungan Kontroler Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Dukungan Kontroler Switch Pro</value>
@@ -682,7 +682,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Mengaktifkan Dari Mode Tidur</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Dukungan Kontroler DS3</value>
+    <value>Dukungan Kontroler DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Dikarenakan mapper lain secara bawaan mengaktifkan dukungan untuk beberapa jenis perangkat (Steam Input), DS4Windows hanya mengaktifkan dukungan untuk membaca dari kontroler DS4 secara bawaan. Anda dapat menentukan dukungan mapper untuk jenis perangkat lain yang didukung di sini. Hati-hati saat menggunakan DS4Windows bersama mapper lain yang mungkin berjalan pada saat yang sama</value>
@@ -7027,5 +7027,26 @@ Untuk backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Pilih Terapkan untuk menggunakan warna ini.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Menggunakan Moonlight / Sunshine Virtual Controller</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Mengaktifkan dukungan untuk pengontrol Nintendo Switch Pro asli. Switch 2 Pro dideteksi secara terpisah.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Aktifkan dukungan pengontrol secara otomatis</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Mengaktifkan dukungan saat pengontrol fisik yang dikenali terhubung. Jenis yang dinonaktifkan secara manual tetap dinonaktifkan.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} terdeteksi. Aktifkan dukungan di “Opsi Perangkat” untuk menggunakannya dengan DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Aktifkan dukungan</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Tutup</value>
   </data>
 </root>

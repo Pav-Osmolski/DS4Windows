@@ -353,6 +353,11 @@ public sealed class Switch2BluetoothCandidateRegistry
                     entry.Host == Switch2AdvertisedHost.None &&
                     advertisement.Host == Switch2AdvertisedHost.ThisHost)
                 {
+                    if (entry.Model == Switch2ControllerModel.GameCube &&
+                        observedQpc >= entry.PendingReconnect.ObservedQpc)
+                        entry.PendingReconnect = CreateObservation(
+                            Switch2BluetoothObservationDisposition.RememberedThisHost,
+                            generation, peerToken, advertisement, observedQpc);
                     return CreateObservation(
                         Switch2BluetoothObservationDisposition.
                             AssociationInProgress,
@@ -368,12 +373,7 @@ public sealed class Switch2BluetoothCandidateRegistry
                     entry.Host == Switch2AdvertisedHost.None &&
                     advertisement.Host == Switch2AdvertisedHost.ThisHost)
                 {
-                    entry.Host = Switch2AdvertisedHost.ThisHost;
-                    entry.LastObservedQpc = observedQpc;
-                    entry.ConnectionAdmissionIssued = false;
-                    entry.ConnectionCandidatePublished = true;
-                    entry.ActiveAdmission = default;
-                    entry.AssociationCommitAuthorized = false;
+                    entry.PromoteRememberedHost(observedQpc);
                     return CreateObservation(
                         Switch2BluetoothObservationDisposition.
                             RememberedThisHost,
@@ -389,15 +389,21 @@ public sealed class Switch2BluetoothCandidateRegistry
                 }
 
                 entry.LastObservedQpc = observedQpc;
-                if (advertisement.Host == Switch2AdvertisedHost.ThisHost &&
-                    !entry.ConnectionAdmissionIssued &&
-                    !entry.ConnectionCandidatePublished)
+                if (!entry.ConnectionAdmissionIssued && !entry.ConnectionCandidatePublished)
                 {
-                    entry.ConnectionCandidatePublished = true;
-                    return CreateObservation(
-                        Switch2BluetoothObservationDisposition.
-                            RememberedThisHost,
-                        generation, peerToken, advertisement, observedQpc);
+                    if (advertisement.Host == Switch2AdvertisedHost.ThisHost)
+                    {
+                        entry.ConnectionCandidatePublished = true;
+                        return CreateObservation(Switch2BluetoothObservationDisposition.RememberedThisHost,
+                            generation, peerToken, advertisement, observedQpc);
+                    }
+                    if (entry.Model == Switch2ControllerModel.GameCube &&
+                        advertisement.Host == Switch2AdvertisedHost.None)
+                    {
+                        entry.ConnectionCandidatePublished = true;
+                        return CreateObservation(Switch2BluetoothObservationDisposition.RequiresExplicitAssociation,
+                            generation, peerToken, advertisement, observedQpc);
+                    }
                 }
                 return CreateObservation(
                     Switch2BluetoothObservationDisposition.Duplicate,
@@ -470,13 +476,15 @@ public sealed class Switch2BluetoothCandidateRegistry
     /// Records the exact successful association capability after the command
     /// ceremony's Commit response and cleanup are both known complete. This
     /// does not itself promote or connect the peer. It authorizes only the
-    /// next matching advertisement to move from no remembered host to this
-    /// scan's selected host; every uncommitted or contradictory transition
-    /// remains an identity conflict.
+    /// matching advertisement to move from no remembered host to this scan's
+    /// selected host. For GameCube, this includes a matching advertisement
+    /// received while command-owner cleanup was still in progress.
     /// </summary>
     internal bool TryCommitSuccessfulAssociation(
-        in Switch2BluetoothCandidateObservation observation)
+        in Switch2BluetoothCandidateObservation observation,
+        out Switch2BluetoothCandidateObservation reconnect)
     {
+        reconnect = default;
         lock (sync)
         {
             if (!scanActive || observation.Disposition !=
@@ -506,8 +514,47 @@ public sealed class Switch2BluetoothCandidateRegistry
                     return false;
                 }
 
-                entry.AssociationCommitAuthorized = true;
+                if (entry.PendingReconnect.IsConnectionCandidate &&
+                    entry.PendingReconnect.ObservedQpc >= entry.LastObservedQpc)
+                {
+                    reconnect = entry.PendingReconnect;
+                    entry.PromoteRememberedHost(reconnect.ObservedQpc);
+                }
+                else
+                    entry.AssociationCommitAuthorized = true;
                 return true;
+            }
+
+            return false;
+        }
+    }
+
+    // A completed open that returned no device has no GATT lifetime or
+    // persistent association to retire. A fresh advertisement can reoffer it.
+    internal bool TryReleaseUnopenedGameCubeAssociation(
+        in Switch2BluetoothCandidateObservation observation)
+    {
+        lock (sync)
+        {
+            if (!scanActive || observation.ScanGeneration != scanGeneration ||
+                observation.Model != Switch2ControllerModel.GameCube ||
+                observation.Disposition != Switch2BluetoothObservationDisposition.RequiresExplicitAssociation)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < entries.Length; i++)
+            {
+                ref CandidateEntry entry = ref entries[i];
+                if (entry.InUse && entry.PeerToken == observation.PeerToken &&
+                    !entry.Quarantined && entry.ConnectionAdmissionIssued &&
+                    !entry.AssociationCommitAuthorized && entry.Host == Switch2AdvertisedHost.None &&
+                    entry.Model == observation.Model && entry.ProductId == observation.ProductId)
+                {
+                    entry.ConnectionAdmissionIssued = false;
+                    entry.ActiveAdmission = default;
+                    return true;
+                }
             }
 
             return false;
@@ -822,6 +869,17 @@ public sealed class Switch2BluetoothCandidateRegistry
             AssociationCommitAuthorized = false;
         }
 
+        internal void PromoteRememberedHost(long observedQpc)
+        {
+            Host = Switch2AdvertisedHost.ThisHost;
+            LastObservedQpc = observedQpc;
+            ConnectionAdmissionIssued = false;
+            ConnectionCandidatePublished = true;
+            ActiveAdmission = default;
+            AssociationCommitAuthorized = false;
+            PendingReconnect = default;
+        }
+
         internal Switch2BluetoothPeerToken PeerToken;
         internal Switch2ControllerModel Model;
         internal ushort ProductId;
@@ -834,5 +892,6 @@ public sealed class Switch2BluetoothCandidateRegistry
         internal Switch2BluetoothConnectionAdmission ActiveAdmission;
         internal Switch2BluetoothConnectionAdmission LastReleasedAdmission;
         internal bool AssociationCommitAuthorized;
+        internal Switch2BluetoothCandidateObservation PendingReconnect;
     }
 }

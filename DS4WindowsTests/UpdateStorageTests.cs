@@ -163,4 +163,96 @@ public sealed class UpdateStorageTests
         Assert.AreEqual(1, storage.CleanAutomatically(settings, () => true).Deleted);
         Assert.IsFalse(File.Exists(old));
     }
+
+    [TestMethod]
+    public void PortableWorkersShareAppVersionRetentionWithDownloadedPackages()
+    {
+        string old = PutWorker("5.0.47");
+        string previous = PutWorker("5.0.49");
+        string current = PutWorker("5.0.50");
+        string future = PutWorker("5.0.51");
+        string package = Put("Updates/DS4Windows_5.0.48_x64.zip");
+
+        Assert.AreEqual(0, storage.Scan(-1).Removable.Length);
+        var plan = storage.Scan(1);
+        Assert.AreEqual(4, plan.Removable.Length);
+        Assert.IsTrue(plan.Removable.Any(file => file.Path == Path.GetFullPath(package)));
+        Assert.AreEqual(4, storage.Clean(plan, 1).Deleted);
+        Assert.IsFalse(Directory.Exists(old));
+        Assert.IsTrue(Directory.Exists(previous));
+        Assert.IsTrue(Directory.Exists(current));
+        Assert.IsTrue(Directory.Exists(future));
+    }
+
+    [TestMethod]
+    public void BusyAndUnrecognizedWorkersAreKeptAsWholeFolders()
+    {
+        string busy = PutWorker("5.0.47");
+        string changed = PutWorker("5.0.48");
+        string unrecognized = PutWorker("5.0.46", target: root);
+        var plan = storage.Scan(0);
+        File.WriteAllText(Path.Combine(changed, "other.txt"), "Keep");
+        using var handle = File.Open(Path.Combine(busy, "DS4Updater.exe"), FileMode.Open,
+            FileAccess.Read, FileShare.Read);
+        var result = storage.Clean(plan, 0);
+
+        Assert.AreEqual(0, result.Deleted);
+        Assert.AreEqual(6, result.Skipped);
+        Assert.IsTrue(File.Exists(Path.Combine(busy, "package.zip")));
+        Assert.IsTrue(File.Exists(Path.Combine(changed, "request.json")));
+        Assert.IsTrue(File.Exists(Path.Combine(unrecognized, "request.json")));
+    }
+
+    [TestMethod]
+    public void AutomaticCleanupPrunesResolvedArchivesAndPreservesActiveRecovery()
+    {
+        var settings = new SettingsStorage(program, Path.Combine(root, "Roaming"), Path.Combine(root, "Preferences"));
+        settings.SetUpdateRetention(0, true);
+        string unresolved = PutTransaction("portable-update-", "", "applying");
+        string worker = PutWorker("5.0.47");
+        string unversioned = PutTransaction("portable-recovery-", "", "prepared");
+        string archived = PutTransaction("portable-recovery-", "-5.0.48", "applying");
+        string locked = Path.Combine(program, "Updates", ".portable-update.lock");
+        File.WriteAllBytes(locked, []);
+
+        using (var handle = File.Open(locked, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var busy = storage.CleanAutomatically(settings, () => true);
+            Assert.AreEqual(0, busy.Deleted);
+            Assert.AreEqual(2, busy.Skipped);
+        }
+        Assert.AreEqual(2, storage.CleanAutomatically(settings, () => true).Deleted);
+        Assert.IsFalse(Directory.Exists(archived));
+        Assert.IsTrue(Directory.Exists(unresolved));
+        Assert.IsTrue(File.Exists(Path.Combine(worker, "request.json")));
+        Assert.IsTrue(Directory.Exists(unversioned));
+    }
+
+    private string PutWorker(string version, string target = null)
+    {
+        string folder = "Updates/portable-worker-" + Guid.NewGuid().ToString("N");
+        string request = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            Format = 1,
+            LauncherPath = Path.Combine(program, "DS4Updater.exe"),
+            WorkerSha256 = new string('a', 64),
+            Request = new { TargetDirectory = target ?? program, ReleaseTag = version, IsWorker = true }
+        });
+        File.WriteAllText(Put(folder + "/request.json"), request);
+        Put(folder + "/DS4Updater.exe");
+        Put(folder + "/package.zip");
+        return Path.GetDirectoryName(Path.Combine(program, folder, "request.json"));
+    }
+
+    private string PutTransaction(string prefix, string suffix, string phase)
+    {
+        string folder = "Updates/" + prefix + Guid.NewGuid().ToString("N") + suffix;
+        File.WriteAllText(Put(folder + "/transaction.json"), System.Text.Json.JsonSerializer.Serialize(new
+        {
+            format = 1, targetRoot = program, state = phase, changes = Array.Empty<object>()
+        }));
+        Put(folder + "/backup/Runtime/old.dll");
+        Directory.CreateDirectory(Path.Combine(program, folder, "stage"));
+        return Path.GetDirectoryName(Path.Combine(program, folder, "transaction.json"));
+    }
 }

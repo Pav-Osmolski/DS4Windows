@@ -617,13 +617,13 @@
     <value>تتيح خدمة مراقبة</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>دعم DS4 Controller</value>
+    <value>دعم DualShock 4 Controller</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>دعم DualSense Controller</value>
+    <value>دعم DualSense / Edge Controller</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>دعم JoyCon Controller</value>
+    <value>دعم Joy-Con Controller</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>دعم Switch Pro Controller</value>
@@ -677,7 +677,7 @@
     <value>الاستيقاظ من التوقف</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>دعم DS3 Controller</value>
+    <value>دعم DualShock 3 Controller</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>في حين أن الملفات الأخرى التي تتيح دعم مجموعة متنوعة من أنواع الأجهزة على أساس التحديد (Steam الدخول ، DS4Windows تتيح دعم القراءة من محركات DS4 فقط حسب الحاجة. يمكنك تحديد دعم محركات للعديد من أنواع الأجهزة المستخدمة هنا. DS4Windows مع الأقمار الصناعية الأخرى المحتملة تعمل في نفس الوقت.</value>
@@ -7010,5 +7010,26 @@ Backup : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>اختر تطبيق لاستخدام هذا اللون.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>اتفق مع Moonlight/Sunshine Virtual Controller</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>يتيح دعم وحدة تحكم Nintendo Switch Pro الأصلية. تستخدم Switch 2 Pro آلية اكتشاف منفصلة.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>تمكين دعم وحدات التحكم تلقائيًا</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>يُمكّن دعم وحدات التحكم الفعلية المعروفة عند توصيلها. تبقى الأنواع التي تعطلها يدويًا معطلة.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>تم اكتشاف {0}. فعّل دعمها في «خيارات الأجهزة» لاستخدامها مع DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>تمكين الدعم</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>إغلاق</value>
   </data>
 </root>

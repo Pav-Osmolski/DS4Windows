@@ -1629,7 +1629,7 @@ namespace DS4Windows
                     physicalIndex < Program.rootHub.DS4Controllers.Length ?
                         Program.rootHub.DS4Controllers[physicalIndex] as
                             Switch2RuntimeInputDevice : null;
-                if (switch2Target != null)
+                if (switch2Target is { IsInputOnly: false })
                 {
                     if (!switch2Target.TryGetFeedbackBinding(
                             out ulong deviceGeneration,
@@ -1927,10 +1927,16 @@ namespace DS4Windows
                         Program.rootHub.DS4Controllers.Length ?
                 Program.rootHub.DS4Controllers[physicalIndex] as
                     Switch2RuntimeInputDevice : null;
-            if (target == null)
+            if (target == null || target.IsInputOnly)
             {
                 return;
             }
+            ControllerFeedbackSource source = GetSwitch2VirtualFeedbackSource(viiperType);
+            // GameCube and DualShock 3 use the existing scalar feedback path.
+            // Generic Joystick has no motor output.
+            if (source == ControllerFeedbackSource.Invalid)
+                return;
+
             if (!target.TryGetFeedbackBinding(out ulong deviceGeneration,
                     out ulong transportGeneration))
             {
@@ -1938,7 +1944,20 @@ namespace DS4Windows
                     "The bound Switch 2 controller has no active, generation-authenticated feedback output lifetime.");
             }
 
-            ControllerFeedbackSource source = viiperType switch
+            if (!target.TryCreateVirtualFeedbackSession(source,
+                    deviceGeneration, transportGeneration,
+                    out Switch2VirtualFeedbackSession session))
+            {
+                throw new IOException(
+                    $"The bound Switch 2 controller rejected the {viiperType} feedback session.");
+            }
+
+            Interlocked.Exchange(ref switch2FeedbackSession, session)?
+                .TryRetire();
+        }
+
+        internal static ControllerFeedbackSource GetSwitch2VirtualFeedbackSource(
+            ViiperVirtualDeviceType type) => type switch
             {
                 ViiperVirtualDeviceType.Xbox360 =>
                     ControllerFeedbackSource.Xbox360VirtualDevice,
@@ -1952,18 +1971,6 @@ namespace DS4Windows
                     ControllerFeedbackSource.Switch2VirtualDevice,
                 _ => ControllerFeedbackSource.Invalid,
             };
-            if (source == ControllerFeedbackSource.Invalid ||
-                !target.TryCreateVirtualFeedbackSession(source,
-                    deviceGeneration, transportGeneration,
-                    out Switch2VirtualFeedbackSession session))
-            {
-                throw new IOException(
-                    $"The bound Switch 2 controller rejected the {viiperType} feedback session.");
-            }
-
-            Interlocked.Exchange(ref switch2FeedbackSession, session)?
-                .TryRetire();
-        }
 
         internal static string GetV5RawInputDeviceName(
             ViiperVirtualDeviceType type, bool audioOnlySidecar,
@@ -6956,6 +6963,9 @@ namespace DS4Windows
             {
                 return;
             }
+            if (viiperType != ViiperVirtualDeviceType.XboxOne &&
+                device is Switch2RuntimeInputDevice { IsInputOnly: true })
+                return;
             // A base virtual persona does not change the physical Edge's
             // interpretation of its configuration bits. Apply the same atomic
             // guard to that cross-model path before any scalar fallback.
@@ -7033,8 +7043,11 @@ namespace DS4Windows
                 case ViiperVirtualDeviceType.DualShock3:
                     if (feedbackLength == 2)
                     {
-                        Program.rootHub.SetDevRumble(device, feedback[1], feedback[0], deviceIndex);
-                        ApplyGameRumbleTriggerVibration(device, deviceIndex, feedback[1], feedback[0]);
+                        // The VIIPER DualShock 3 stream sends the big motor first.
+                        byte heavySlow = feedback[0];
+                        byte lightFast = feedback[1];
+                        Program.rootHub.SetDevRumble(device, heavySlow, lightFast, deviceIndex);
+                        ApplyGameRumbleTriggerVibration(device, deviceIndex, lightFast, heavySlow);
                     }
                     break;
 
@@ -8010,6 +8023,11 @@ namespace DS4Windows
             {
                 return false;
             }
+
+            // Keep the authorized broker feedback stream synchronized without
+            // writing rumble to an input-only controller.
+            if (device is Switch2RuntimeInputDevice { IsInputOnly: true })
+                return true;
 
             // This publishes to the existing sole physical output owner; it
             // does not perform or acknowledge a hardware HID flush.

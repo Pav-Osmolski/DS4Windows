@@ -612,13 +612,13 @@
     <value>Permite el servicio de monitoreo</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Soporte para controladores DS4</value>
+    <value>Soporte para controladores DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Soporte para controladores DualSense</value>
+    <value>Soporte para controladores DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Soporte para controladores JoyCon</value>
+    <value>Soporte para controladores Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Soporte de controlador Switch Pro</value>
@@ -672,7 +672,7 @@
     <value>Despertar de la suspensión</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Soporte para controladores DS3</value>
+    <value>Soporte para controladores DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Debido a que otros mappers permiten el soporte de varios tipos de dispositivos por defecto (Steam Input), DS4Windows solo permite el soporte de lectura de los controladores DS4 por defecto. Puede especificar el soporte de mappers para otros tipos de dispositivos compatibles aquí.</value>
@@ -7005,5 +7005,26 @@ El backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Selecciona «Aplicar» para usar este color.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Aceptar controladores virtuales Moonlight / Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Activa la compatibilidad con el mando Nintendo Switch Pro original. El Switch 2 Pro se detecta por separado.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Activar automáticamente la compatibilidad con mandos</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Activa la compatibilidad con mandos físicos reconocidos al conectarlos. Los tipos que desactives manualmente seguirán desactivados.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Se ha detectado {0}. Activa su compatibilidad en «Opciones de dispositivos» para usarlo con DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Activar compatibilidad</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Cerrar</value>
   </data>
 </root>

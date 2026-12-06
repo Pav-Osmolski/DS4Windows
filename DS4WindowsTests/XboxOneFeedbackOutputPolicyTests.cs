@@ -1,5 +1,7 @@
 using DS4Windows;
 using DS4Windows.InputDevices;
+using DS4Windows.Switch2;
+using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -8,6 +10,121 @@ namespace DS4WindowsTests;
 [TestClass]
 public sealed class XboxOneFeedbackOutputPolicyTests
 {
+    [TestMethod]
+    [DoNotParallelize]
+    public void Xbox360FeedbackSetupAllowsOnlyAnExplicitInputOnlyFallbackWithoutFeedbackOwnership()
+    {
+        const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+        var previousHub = DS4Windows.Program.rootHub;
+        try
+        {
+            var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+            hub.DS4Controllers = new DS4Device[1];
+            DS4Windows.Program.rootHub = hub;
+            var output = new ViiperOutDevice(OutContType.ViiperX360, ViiperVirtualDeviceType.Xbox360);
+            typeof(ViiperOutDevice).GetField("lastInputDeviceIndex", members).SetValue(output, 0);
+            var prepare = typeof(ViiperOutDevice).GetMethod("PrepareSwitch2VirtualFeedbackSession", members)
+                .CreateDelegate<Action>(output);
+
+            Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateFullController(
+                Switch2ControllerModel.GameCube, 1, 2, Switch2Transport.Usb,
+                out var inputOnly, out _, inputOnly: true));
+            hub.DS4Controllers[0] = inputOnly;
+            prepare();
+
+            Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateFullController(
+                Switch2ControllerModel.GameCube, 3, 4, Switch2Transport.Usb,
+                out var full, out _));
+            hub.DS4Controllers[0] = full;
+            Assert.ThrowsExactly<IOException>(prepare);
+        }
+        finally
+        {
+            DS4Windows.Program.rootHub = previousHub;
+        }
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
+    public void XboxOneInputOnlyGameCubeAcknowledgesExactFeedbackAndRejectsReplays()
+    {
+        const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+        var previousHub = DS4Windows.Program.rootHub;
+        XboxOnePhysicalFeedbackSession session = null;
+        try
+        {
+            Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateFullController(
+                Switch2ControllerModel.GameCube, 5, 6, Switch2Transport.Usb,
+                out var target, out _, inputOnly: true));
+            var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+            hub.DS4Controllers = new DS4Device[] { target };
+            DS4Windows.Program.rootHub = hub;
+            var output = new ViiperOutDevice(OutContType.ViiperXboxOne, ViiperVirtualDeviceType.XboxOne);
+            Assert.IsTrue(output.TryCreateXboxOnePhysicalFeedbackSession(new()
+            {
+                Source = (byte)ControllerFeedbackSource.XboxOneVirtualDevice,
+                PersonaGeneration = 1, DeviceGeneration = 5, TransportGeneration = 6,
+                OwnershipEpoch = 7, TimeToLiveMicroseconds = 250_000,
+            }, target, 0, out session));
+            typeof(ViiperOutDevice).GetField("lastInputDeviceIndex", members).SetValue(output, 0);
+            typeof(ViiperOutDevice).GetField("xboxOnePhysicalFeedbackSession", members).SetValue(output, session);
+            var apply = typeof(ViiperOutDevice).GetMethod("TryApplyXboxOneFeedback", members)
+                .CreateDelegate<Func<byte[], int, bool>>(output);
+            Assert.IsTrue(ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now));
+            var wire = new byte[ControllerFeedbackFrame.SerializedLength];
+            Assert.IsTrue(Frame(1, timestamp: now, ttl: 250_000).TryWriteTo(wire));
+            Assert.IsTrue(apply(wire, wire.Length));
+            Assert.IsFalse(apply(wire, wire.Length));
+            Assert.IsFalse(target.TryGetFeedbackBinding(out _, out _));
+        }
+        finally
+        {
+            session?.TryRetire();
+            DS4Windows.Program.rootHub = previousHub;
+        }
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
+    [DataRow(0, 255, false, 255, 0)]
+    [DataRow(173, 0, false, 0, 173)]
+    [DataRow(0, 0, false, 0, 0)]
+    [DataRow(173, 0, true, 173, 0)]
+    public void DualShock3FeedbackPreservesMotorOrder(int bigMotor, int smallMotor,
+        bool inverseMotors, int expectedLight, int expectedHeavy)
+    {
+        const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+        var previousHub = DS4Windows.Program.rootHub;
+        bool previousOutput = Global.EnableOutputDataToDS4[0];
+        byte previousBoost = Global.RumbleBoost[0];
+        bool previousInverse = Global.InverseRumbleMotors[0];
+        try
+        {
+            var target = new TestPhysicalDevice();
+            var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+            hub.DS4Controllers = new DS4Device[] { target };
+            DS4Windows.Program.rootHub = hub;
+            Global.EnableOutputDataToDS4[0] = true;
+            Global.RumbleBoost[0] = 100;
+            Global.InverseRumbleMotors[0] = inverseMotors;
+            var output = new ViiperOutDevice(OutContType.ViiperDS3, ViiperVirtualDeviceType.DualShock3);
+            typeof(ViiperOutDevice).GetField("lastInputDeviceIndex", members).SetValue(output, 0);
+            typeof(ViiperOutDevice).GetMethod("ApplyFeedback", members).Invoke(output,
+                new object[] { new byte[] { (byte)bigMotor, (byte)smallMotor }, 2, 0, true, null, 0L });
+
+            Assert.AreEqual(1, target.RumbleCalls);
+            Assert.AreEqual((byte)expectedLight, target.LastLight);
+            Assert.AreEqual((byte)expectedHeavy, target.LastHeavy);
+        }
+        finally
+        {
+            DS4Windows.Program.rootHub = previousHub;
+            Global.EnableOutputDataToDS4[0] = previousOutput;
+            Global.RumbleBoost[0] = previousBoost;
+            Global.InverseRumbleMotors[0] = previousInverse;
+        }
+    }
+
     [TestMethod]
     [DoNotParallelize]
     public void NonSwitch2ProfileOutputDisableWakesCurrentEffectWithoutNewPacket()

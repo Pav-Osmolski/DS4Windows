@@ -948,6 +948,9 @@
                                         <CheckBox x:Name="gameBarBluetoothRecoveryCk" Content="{lex:Loc Strings:GameBarBluetoothInputRecoveryLabel}" IsChecked="{Binding GameBarBluetoothInputRecovery}" ToolTip="{lex:Loc Strings:GameBarBluetoothInputRecoveryDescription}" Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc DisconnectFromBtWhenStopping}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding DisconnectBTStop}" ToolTip="{lex:Loc Strings:UI_27C4E6B16BC97DCA}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc QuickCharge}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding QuickCharge}" ToolTip="{lex:Loc Resources:QuickCharge}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox Content="{lex:Loc AutomaticallyEnableControllerSupport}" Margin="{StaticResource spaceMargin}"
+                                                  IsChecked="{Binding AutomaticallyEnableControllerSupport, Mode=OneWay}" Click="AutomaticallyEnableControllerSupport_Click"
+                                                  ToolTip="{lex:Loc AutomaticallyEnableControllerSupportTip}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <Button x:Name="deviceOptionSettingsBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0" MinWidth="140" Content="{lex:Loc DeviceOptions}" Click="DeviceOptionSettingsBtn_Click" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
@@ -1465,8 +1468,10 @@
 
         </TabControl>
     </DockPanel>
-        <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Panel.ZIndex="10"
-                                        HorizontalAlignment="Center" VerticalAlignment="Top"
-                                        Margin="24,16,24,0" MaxWidth="560"/>
+        <StackPanel Panel.ZIndex="10" HorizontalAlignment="Center" VerticalAlignment="Top"
+                    Margin="24,16,24,0" MaxWidth="560">
+            <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Margin="0,0,0,8"/>
+            <local:ActionConfirmationBanner x:Name="controllerSupportBanner"/>
+        </StackPanel>
     </Grid>
 </Window>

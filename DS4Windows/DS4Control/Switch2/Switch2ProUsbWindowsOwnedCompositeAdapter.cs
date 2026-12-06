@@ -2182,9 +2182,6 @@ internal sealed class Switch2ProUsbWindowsOwnedCompositeLease :
             Switch2ProUsbStartupStep.ReadUserPrimaryCalibration =>
                 Switch2UsbCommandCodec.TryValidateCalibrationReadRequest(
                     request, Switch2UsbCalibrationRead.UserPrimary, out _),
-            Switch2ProUsbStartupStep.ReadGameCubeTriggerZero =>
-                Switch2UsbCommandCodec.TryValidateCalibrationReadRequest(
-                    request, Switch2UsbCalibrationRead.GameCubeTriggerZero, out _),
             Switch2ProUsbStartupStep.ReadUserSecondaryCalibration =>
                 Switch2UsbCommandCodec.TryValidateCalibrationReadRequest(
                     request, Switch2UsbCalibrationRead.UserSecondary, out _),
@@ -2219,8 +2216,6 @@ internal sealed class Switch2ProUsbWindowsOwnedCompositeLease :
             Switch2ProUsbStartupStep.ReadUserPrimaryCalibration =>
                 GetCalibrationResponseLength(
                     Switch2UsbCalibrationRead.UserPrimary),
-            Switch2ProUsbStartupStep.ReadGameCubeTriggerZero =>
-                GetCalibrationResponseLength(Switch2UsbCalibrationRead.GameCubeTriggerZero),
             Switch2ProUsbStartupStep.ReadUserSecondaryCalibration =>
                 GetCalibrationResponseLength(
                     Switch2UsbCalibrationRead.UserSecondary),
@@ -2270,9 +2265,6 @@ internal sealed class Switch2ProUsbWindowsOwnedCompositeLease :
                 return TryCopyCalibrationResponse(response,
                     Switch2UsbCalibrationRead.UserPrimary, out proof,
                     out payload);
-            case Switch2ProUsbStartupStep.ReadGameCubeTriggerZero:
-                return TryCopyCalibrationResponse(response,
-                    Switch2UsbCalibrationRead.GameCubeTriggerZero, out proof, out payload);
             case Switch2ProUsbStartupStep.ReadUserSecondaryCalibration:
                 return TryCopyCalibrationResponse(response,
                     Switch2UsbCalibrationRead.UserSecondary, out proof,

@@ -217,6 +217,37 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void ControllerSupportAutoEnableIsOptInAndRestoresManualOptOuts()
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var store = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(legacyReader)).MapTo(store);
+            var options = store.deviceOptions;
+            Assert.IsFalse(options.AutomaticallyEnableControllerSupport);
+            Assert.IsFalse(options.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube));
+
+            options.AutomaticallyEnableControllerSupport = true;
+            Assert.IsTrue(options.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube));
+            Assert.IsFalse(options.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube));
+            options.SetManualSupport(ControllerSupportFamily.GameCube, false);
+            Assert.IsFalse(options.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube));
+
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            Assert.IsTrue(restored.deviceOptions.AutomaticallyEnableControllerSupport);
+            Assert.IsFalse(restored.deviceOptions.TryAutomaticallyEnableSupport(ControllerSupportFamily.GameCube));
+            restored.deviceOptions.SetManualSupport(ControllerSupportFamily.GameCube, true);
+            Assert.IsTrue(restored.deviceOptions.IsSupportEnabled(ControllerSupportFamily.GameCube));
+            Assert.AreEqual(0, restored.deviceOptions.ManuallyDisabledSupport & (int)ControllerSupportFamily.GameCube);
+        }
+
+        [TestMethod]
         public void DualSenseIsEnabledByDefaultAndAnExplicitOptOutSurvivesReload()
         {
             var store = new BackingStore();

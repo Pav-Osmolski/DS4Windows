@@ -609,13 +609,13 @@
     <value>Дозволяється обслуговування</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Підтримка контролера DS4</value>
+    <value>Підтримка контролера DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Підтримка контролера DualSense</value>
+    <value>Підтримка контролера DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Підтримка JoyCon Controller</value>
+    <value>Підтримка Joy-Con Controller</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Підтримка контролера Switch Pro</value>
@@ -669,7 +669,7 @@
     <value>Прокидаючись від суспензії</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Підтримка контролера DS3</value>
+    <value>Підтримка контролера DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Завдяки іншим картриджерам, що дозволяють підтримувати декілька типів пристроїв за замовчуванням (Steam Input), DS4Windows дозволяє підтримувати тільки читання з контролерів DS4 за замовчуванням. Ви можете вказати підтримку картриджера для інших підтримуваних типів пристроїв тут.</value>
@@ -7002,5 +7002,26 @@
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Щоб використати цей колір, натисніть «Застосувати».</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Віртуальні контролери Moonlight / Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Вмикає підтримку оригінального контролера Nintendo Switch Pro. Контролер Switch 2 Pro виявляється окремо.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Автоматично вмикати підтримку контролерів</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Вмикає підтримку розпізнаних фізичних контролерів під час підключення. Типи, вимкнені вручну, залишаються вимкненими.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Виявлено контролер {0}. Щоб використовувати його з DS4Windows, увімкніть підтримку в розділі «Вибір пристрою».</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Увімкнути підтримку</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Закрити</value>
   </data>
 </root>

@@ -18,6 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,19 +31,33 @@ using JoinedGyroProvider = DS4Windows.JoyConDeviceOptions.JoinedGyroProvider;
 
 namespace DS4WinWPF.DS4Forms.ViewModels
 {
-    public class ControllerRegDeviceOptsViewModel
+    public class ControllerRegDeviceOptsViewModel : INotifyPropertyChanged
     {
         private ControlServiceDeviceOptions serviceDeviceOpts;
 
-        public bool EnableDS4 { get => serviceDeviceOpts.DS4DeviceOpts.Enabled; }
+        public bool EnableDS4 { get => serviceDeviceOpts.DS4DeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualShock4, value); }
 
-        public bool EnableDualSense { get => serviceDeviceOpts.DualSenseOpts.Enabled; }
+        public bool EnableDualSense { get => serviceDeviceOpts.DualSenseOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualSense, value); }
 
-        public bool EnableSwitchPro { get => serviceDeviceOpts.SwitchProDeviceOpts.Enabled; }
+        public bool EnableSwitchPro { get => serviceDeviceOpts.SwitchProDeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.SwitchPro, value); }
 
-        public bool EnableJoyCon { get => serviceDeviceOpts.JoyConDeviceOpts.Enabled; }
+        public bool EnableJoyCon { get => serviceDeviceOpts.JoyConDeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.JoyCon, value); }
 
-        public bool EnableDS3 { get => serviceDeviceOpts.DS3DeviceOpts.Enabled; }
+        public bool EnableDS3 { get => serviceDeviceOpts.DS3DeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualShock3, value); }
+        public bool EnableGameCube { get => serviceDeviceOpts.GameCubeDeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.GameCube, value); }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        internal void RefreshSupportSetting(ControllerSupportFamily family) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(family switch
+            {
+                ControllerSupportFamily.DualShock3 => nameof(EnableDS3),
+                ControllerSupportFamily.DualShock4 => nameof(EnableDS4),
+                ControllerSupportFamily.DualSense => nameof(EnableDualSense),
+                ControllerSupportFamily.SwitchPro => nameof(EnableSwitchPro),
+                ControllerSupportFamily.JoyCon => nameof(EnableJoyCon),
+                ControllerSupportFamily.GameCube => nameof(EnableGameCube),
+                _ => null,
+            }));
 
         public DS4DeviceOptions DS4DeviceOpts { get => serviceDeviceOpts.DS4DeviceOpts; }
         public DS3DeviceOptions DS3DeviceOpts { get => serviceDeviceOpts.DS3DeviceOpts; }

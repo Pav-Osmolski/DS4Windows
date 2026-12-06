@@ -612,13 +612,13 @@
     <value>מאפשר שירות מעקב</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>תמיכה ב- DS4 Controller</value>
+    <value>תמיכה ב- DualShock 4 Controller</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense Controller תמיכה</value>
+    <value>DualSense / Edge Controller תמיכה</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>תמיכה ב- JoyCon Controller</value>
+    <value>תמיכה ב- Joy-Con Controller</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>תמיכה ב-Switch Pro Controller</value>
@@ -672,7 +672,7 @@
     <value>להתעורר מההתפוצצות</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>תמיכה ב- DS3 Controller</value>
+    <value>תמיכה ב- DualShock 3 Controller</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>בגלל מפות אחרות המאפשרות תמיכה במספר סוגים של מכשירים כברירת מחדל (Steam Input), DS4Windows מאפשרת תמיכה לקריאה רק ממפקדי DS4 כברירת מחדל.</value>
@@ -7005,5 +7005,26 @@
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>כדי להשתמש בצבע זה, יש לבחור באפשרות החלה.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>שולחנות וירטואליים Moonlight/Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>הפעלת תמיכה בבקר Nintendo Switch Pro המקורי. הזיהוי של Switch 2 Pro מתבצע בנפרד.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>הפעלה אוטומטית של תמיכה בבקרים</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>מופעלת תמיכה בבקרים פיזיים מזוהים בעת התחברותם. סוגים שהושבתו ידנית יישארו מושבתים.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>הבקר {0} זוהה. יש להפעיל תמיכה דרך ״אפשרויות מכשיר״ כדי להשתמש בו עם DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>הפעלת תמיכה</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>סגירה</value>
   </data>
 </root>

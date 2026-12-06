@@ -39,14 +39,22 @@
                                         <Setter Property="Margin" Value="0,0,0,8"/>
                                     </Style>
                                 </StackPanel.Resources>
-                                <CheckBox Content="{lex:Loc ControllerSupportDS4}" IsChecked="{Binding DS4DeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportDualSense}" IsChecked="{Binding DSDeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportSwitchPro}" IsChecked="{Binding SwitchProDeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding GameCubeDeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding JoyConDeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding DS3DeviceOpts.Enabled}" />
-                                <CheckBox Content="{lex:Loc Strings:UI_8DD8CBAABF98A695}"
-                                          IsChecked="{Binding UseMoonlight}" ToolTip="{lex:Loc Strings:UI_E326981106F123EC}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding EnableDS3}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDS4}" IsChecked="{Binding EnableDS4}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDualSense}" IsChecked="{Binding EnableDualSense}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportSwitchPro}" IsChecked="{Binding EnableSwitchPro}"
+                                          ToolTip="{lex:Loc ControllerSupportSwitchProTip}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding EnableJoyCon}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding EnableGameCube}" />
+                                <CheckBox x:Name="moonlightSupportCheckBox" Content="{lex:Loc Strings:ControllerSupportMoonlightSunshine}"
+                                          IsChecked="{Binding UseMoonlight}" ToolTip="{lex:Loc Strings:UI_E326981106F123EC}">
+                                    <CheckBox.ContentTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="3,0,0,0" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource ForegroundColor}"/>
+                                        </DataTemplate>
+                                    </CheckBox.ContentTemplate>
+                                </CheckBox>
                             </StackPanel>
                             <TextBlock TextWrapping="Wrap">
                                 <Hyperlink NavigateUri="https://github.com/Pav-Osmolski/DS4Windows/blob/main/docs/moonlight-support.md"

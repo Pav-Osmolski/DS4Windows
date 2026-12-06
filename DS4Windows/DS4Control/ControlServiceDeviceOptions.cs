@@ -30,8 +30,91 @@ using DS4WinWPF.DS4Control.DTOXml;
 
 namespace DS4Windows
 {
+    [Flags]
+    internal enum ControllerSupportFamily
+    {
+        None = 0,
+        DualShock3 = 1,
+        DualShock4 = 2,
+        DualSense = 4,
+        SwitchPro = 8,
+        JoyCon = 16,
+        GameCube = 32,
+        All = DualShock3 | DualShock4 | DualSense | SwitchPro | JoyCon | GameCube,
+    }
+
     public class ControlServiceDeviceOptions
     {
+        private readonly object supportGate = new();
+        private ControllerSupportFamily manuallyDisabledSupport;
+        internal volatile bool AutomaticallyEnableControllerSupport;
+        internal event Action<ControllerSupportFamily> SupportChanged;
+
+        internal int ManuallyDisabledSupport
+        {
+            get { lock (supportGate) return (int)manuallyDisabledSupport; }
+            set { lock (supportGate) manuallyDisabledSupport = (ControllerSupportFamily)value & ControllerSupportFamily.All; }
+        }
+
+        internal static ControllerSupportFamily GetSupportFamily(InputDeviceType type) => type switch
+        {
+            InputDeviceType.DS3 => ControllerSupportFamily.DualShock3,
+            InputDeviceType.DS4 => ControllerSupportFamily.DualShock4,
+            InputDeviceType.DualSense => ControllerSupportFamily.DualSense,
+            InputDeviceType.SwitchPro => ControllerSupportFamily.SwitchPro,
+            InputDeviceType.JoyConL or InputDeviceType.JoyConR or InputDeviceType.JoyConGrip => ControllerSupportFamily.JoyCon,
+            InputDeviceType.Switch2GameCube => ControllerSupportFamily.GameCube,
+            _ => ControllerSupportFamily.None,
+        };
+
+        internal bool IsSupportEnabled(ControllerSupportFamily family) => family switch
+        {
+            ControllerSupportFamily.DualShock3 => DS3DeviceOpts.Enabled,
+            ControllerSupportFamily.DualShock4 => DS4DeviceOpts.Enabled,
+            ControllerSupportFamily.DualSense => DualSenseOpts.Enabled,
+            ControllerSupportFamily.SwitchPro => SwitchProDeviceOpts.Enabled,
+            ControllerSupportFamily.JoyCon => JoyConDeviceOpts.Enabled,
+            ControllerSupportFamily.GameCube => GameCubeDeviceOpts.Enabled,
+            _ => false,
+        };
+
+        internal bool TryAutomaticallyEnableSupport(ControllerSupportFamily family)
+        {
+            lock (supportGate)
+            {
+                if (!AutomaticallyEnableControllerSupport || family == ControllerSupportFamily.None ||
+                    (manuallyDisabledSupport & family) != 0 || IsSupportEnabled(family))
+                    return false;
+
+                SetSupportEnabled(family, true);
+            }
+            SupportChanged?.Invoke(family);
+            return true;
+        }
+
+        internal void SetManualSupport(ControllerSupportFamily family, bool enabled)
+        {
+            lock (supportGate)
+            {
+                manuallyDisabledSupport = enabled ? manuallyDisabledSupport & ~family : manuallyDisabledSupport | family;
+                SetSupportEnabled(family, enabled);
+            }
+            SupportChanged?.Invoke(family);
+        }
+
+        private void SetSupportEnabled(ControllerSupportFamily family, bool enabled)
+        {
+            switch (family)
+            {
+                case ControllerSupportFamily.DualShock3: DS3DeviceOpts.Enabled = enabled; break;
+                case ControllerSupportFamily.DualShock4: DS4DeviceOpts.Enabled = enabled; break;
+                case ControllerSupportFamily.DualSense: DualSenseOpts.Enabled = enabled; break;
+                case ControllerSupportFamily.SwitchPro: SwitchProDeviceOpts.Enabled = enabled; break;
+                case ControllerSupportFamily.JoyCon: JoyConDeviceOpts.Enabled = enabled; break;
+                case ControllerSupportFamily.GameCube: GameCubeDeviceOpts.Enabled = enabled; break;
+            }
+        }
+
         private DS4DeviceOptions dS4DeviceOpts = new DS4DeviceOptions();
         public DS4DeviceOptions DS4DeviceOpts { get => dS4DeviceOpts; }
 

@@ -586,13 +586,13 @@ Le modifiche a questa opzione hanno effetto al momento della connessione del gam
     <value>Controlla ogni</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Supporto per controller DS4</value>
+    <value>Supporto per controller DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Supporto per controller DualSense</value>
+    <value>Supporto per controller DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon Controller di supporto</value>
+    <value>Joy-Con Controller di supporto</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Supporto per controller Switch Pro</value>
@@ -670,7 +670,7 @@ Le modifiche a questa opzione hanno effetto al momento della connessione del gam
     <value>svegliarsi dalla sospensione</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Supporto per controller DS3</value>
+    <value>Supporto per controller DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>A causa di altri mappers che consentono il supporto per più tipi di dispositivi per impostazione predefinita (Steam Input), DS4Windows consente solo il supporto per la lettura dai controller DS4 per impostazione predefinita. Puoi specificare il supporto per i mappers per altri tipi di dispositivi supportati qui.</value>
@@ -7003,5 +7003,26 @@ Il backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Seleziona «Applica» per usare questo colore.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Controllori virtuali Moonlight/Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Abilita il supporto per il controller Nintendo Switch Pro originale. Switch 2 Pro viene rilevato separatamente.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Abilita automaticamente il supporto dei controller</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Abilita il supporto per i controller fisici riconosciuti quando si connettono. I tipi disabilitati manualmente rimangono disabilitati.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Rilevato {0}. Abilita il supporto in «Opzioni Dispositivo» per usarlo con DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Abilita supporto</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Chiudi</value>
   </data>
 </root>

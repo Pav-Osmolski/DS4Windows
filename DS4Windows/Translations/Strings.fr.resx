@@ -624,13 +624,13 @@ Désactivé:
     <value>Activer le service de surveillance</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Support manette DS4</value>
+    <value>Support manette DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Support manette DualSense</value>
+    <value>Support manette DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Support manette JoyCon</value>
+    <value>Support manette Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Support manette Switch Pro</value>
@@ -684,7 +684,7 @@ Désactivé:
     <value>Sortie de veille</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Support manette DS3</value>
+    <value>Support manette DualShock 3</value>
   </data>
   <data name="AddWindowTitleRule" xml:space="preserve">
     <value>Ajoutez la règle du titre de fenêtre</value>
@@ -7029,5 +7029,26 @@ Le backup : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Sélectionnez « Appliquer » pour utiliser cette couleur.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Accepter les contrôleurs virtuels Moonlight/Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Active la prise en charge de la manette Nintendo Switch Pro d’origine. La Switch 2 Pro est détectée séparément.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Activer automatiquement la prise en charge des manettes</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Active la prise en charge des manettes physiques reconnues lors de leur connexion. Les types désactivés manuellement restent désactivés.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} détecté. Activez sa prise en charge dans « Options de périphérique » pour l’utiliser avec DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Activer la prise en charge</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Fermer</value>
   </data>
 </root>

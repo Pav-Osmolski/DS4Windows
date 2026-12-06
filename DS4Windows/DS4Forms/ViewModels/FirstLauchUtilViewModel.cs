@@ -32,31 +32,31 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public bool EnableDS4
         {
             get => serviceDeviceOpts.DS4DeviceOpts.Enabled;
-            set => serviceDeviceOpts.DS4DeviceOpts.Enabled = value;
+            set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualShock4, value);
         }
 
         public bool EnableDualSense
         {
             get => serviceDeviceOpts.DualSenseOpts.Enabled;
-            set => serviceDeviceOpts.DualSenseOpts.Enabled = value;
+            set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualSense, value);
         }
 
         public bool EnableSwitchPro
         {
             get => serviceDeviceOpts.SwitchProDeviceOpts.Enabled;
-            set => serviceDeviceOpts.SwitchProDeviceOpts.Enabled = value;
+            set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.SwitchPro, value);
         }
 
         public bool EnableJoyCon
         {
             get => serviceDeviceOpts.JoyConDeviceOpts.Enabled;
-            set => serviceDeviceOpts.JoyConDeviceOpts.Enabled = value;
+            set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.JoyCon, value);
         }
 
         public bool EnableDS3
         {
             get => serviceDeviceOpts.DS3DeviceOpts.Enabled;
-            set => serviceDeviceOpts.DS3DeviceOpts.Enabled = value;
+            set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualShock3, value);
         }
 
         public FirstLauchUtilViewModel(ControlServiceDeviceOptions serviceDeviceOpts)

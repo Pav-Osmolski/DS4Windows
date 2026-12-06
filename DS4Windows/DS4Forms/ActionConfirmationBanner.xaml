@@ -6,6 +6,14 @@
             BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
             CornerRadius="6" Padding="14,9">
         <DockPanel>
+            <Button x:Name="dismissButton" DockPanel.Dock="Right" Content="&#x2715;"
+                    ToolTip="{Binding Path=Tag, RelativeSource={RelativeSource Self}}"
+                    AutomationProperties.Name="{Binding Path=Tag, RelativeSource={RelativeSource Self}}"
+                    Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                    Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Dismiss_Click"/>
+            <Button x:Name="actionButton" DockPanel.Dock="Right"
+                    Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                    Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Action_Click"/>
             <TextBlock x:Name="icon" FontFamily="Segoe MDL2 Assets" FontSize="16"
                        Margin="0,0,10,0" VerticalAlignment="Center"/>
             <TextBlock x:Name="messageText" AutomationProperties.LiveSetting="Polite"

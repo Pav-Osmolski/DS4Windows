@@ -293,6 +293,12 @@ namespace DS4WindowsTests
                         controllerList.ItemsSource = new[] { new { IdText = "DualSense" } };
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
+                        var moonlight = (CheckBox)devices.FindName("moonlightSupportCheckBox");
+                        const string moonlightLabel = "Moonlight / Sunshine Virtual Controller Support";
+                        Assert.AreEqual(moonlightLabel, moonlight.Content);
+                        Assert.IsTrue(ThemeConsistencyValidation.Visuals(moonlight).OfType<TextBlock>()
+                            .Any(label => label.Text == moonlightLabel && label.TextWrapping == TextWrapping.Wrap),
+                            "The themed checkbox must render the label and allow it to wrap at smaller widths.");
                         Assert.AreEqual(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight, 0.1,
                             "The default window size must include both diagnostics options without scrolling.");
                         Assert.AreEqual(Visibility.Visible, controllerList.Visibility);

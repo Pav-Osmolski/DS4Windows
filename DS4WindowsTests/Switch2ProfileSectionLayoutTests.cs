@@ -74,7 +74,8 @@ public sealed class Switch2ProfileSectionLayoutTests
         Assert.AreEqual(1, joyCon.Descendants(Wpf + "CheckBox").Count(node =>
             ((string)node.Attribute("IsChecked"))?.Contains("Options.EnableHomeLED", StringComparison.Ordinal) == true));
         Assert.IsTrue(window.Descendants(Wpf + "CheckBox").Any(node =>
-            (string)node.Attribute("IsChecked") == "{Binding JoyConDeviceOpts.Enabled}"));
+            (string)node.Attribute("Content") == "{lex:Loc ControllerSupportJoyCon}" &&
+            (string)node.Attribute("IsChecked") == "{Binding EnableJoyCon}"));
         var dualSense = window.Descendants(Wpf + "TabItem").Single(node =>
             (string)node.Attribute(Xaml + "Name") == "dualSenseOptsTabItem");
         CollectionAssert.AreEquivalent(new[] { "{Binding Options.LedMode}", "{Binding Options.MuteLedMode}" },

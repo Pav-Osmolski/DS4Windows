@@ -34,6 +34,7 @@ namespace DS4WinWPF.DS4Forms
     {
         private readonly ControllerRegDeviceOptsViewModel deviceOptsVM;
         private readonly ControlService service;
+        private readonly ControlServiceDeviceOptions deviceOptions;
         private readonly ControllerListViewModel controllerList;
         private bool closed;
 
@@ -41,6 +42,7 @@ namespace DS4WinWPF.DS4Forms
             SettingsViewModel settings = null, ControllerListViewModel controllerList = null)
         {
             this.service = service;
+            this.deviceOptions = deviceOptions;
             this.controllerList = controllerList;
             InitializeComponent();
 
@@ -52,6 +54,7 @@ namespace DS4WinWPF.DS4Forms
             if (controllerList != null)
                 controllerList.ControllerCol.CollectionChanged += DetectedControllers_CollectionChanged;
             service.RunningChanged += ControllerService_RunningChanged;
+            deviceOptions.SupportChanged += ControllerSupportChanged;
             RefreshDetectedControllers();
         }
 
@@ -60,6 +63,12 @@ namespace DS4WinWPF.DS4Forms
 
         private void ControllerService_RunningChanged(object sender, EventArgs e) =>
             Dispatcher.InvokeAsync(RefreshDetectedControllers);
+
+        private void ControllerSupportChanged(ControllerSupportFamily family) => Dispatcher.InvokeAsync(() =>
+        {
+            if (!closed)
+                deviceOptsVM.RefreshSupportSetting(family);
+        });
 
         internal void RefreshDetectedControllers()
         {
@@ -116,6 +125,7 @@ namespace DS4WinWPF.DS4Forms
         {
             closed = true;
             service.RunningChanged -= ControllerService_RunningChanged;
+            deviceOptions.SupportChanged -= ControllerSupportChanged;
             if (controllerList != null)
                 controllerList.ControllerCol.CollectionChanged -= DetectedControllers_CollectionChanged;
             deviceOptsVM.SaveControllerConfigs();

@@ -31,7 +31,6 @@ public enum Switch2ProUsbStartupStep : byte
     ReadFactorySecondaryCalibration,
     ReadUserPrimaryCalibration,
     ReadUserSecondaryCalibration,
-    ReadGameCubeTriggerZero,
 }
 
 /// <summary>
@@ -226,7 +225,7 @@ public readonly struct Switch2ProUsbStartupCommandClaim :
 
     private static bool IsSupportedStep(Switch2ProUsbStartupStep step) =>
         step is >= Switch2ProUsbStartupStep.EnableUsbHidReports and
-            <= Switch2ProUsbStartupStep.ReadGameCubeTriggerZero;
+            <= Switch2ProUsbStartupStep.ReadUserSecondaryCalibration;
 }
 
 /// <summary>

@@ -624,13 +624,13 @@ Dilumpuhkan:
     <value>Dayakan Perkhidmatan Pemantauan</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Sokongan Alat Kawalan DS4</value>
+    <value>Sokongan Alat Kawalan DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Sokongan Alat Kawalan DualSense</value>
+    <value>Sokongan Alat Kawalan DualSense / Edge</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Sokongan Alat Kawalan JoyCon</value>
+    <value>Sokongan Alat Kawalan Joy-Con</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Sokongan Alat Kawalan SwitchPro</value>
@@ -684,7 +684,7 @@ Dilumpuhkan:
     <value>Bangun Dari Penggantungan</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Sokongan Alat Kawalan DS3</value>
+    <value>Sokongan Alat Kawalan DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Disebabkan oleh pemeta lain yang mendayakan sokongan untuk berbilang jenis peranti secara lalai (Input Steam), DS4Windows hanya mendayakan sokongan untuk membaca daripada alat kawalan DS4 secara lalai. Anda boleh menentukan sokongan pemeta untuk jenis peranti lain yang disokong di sini. Berhati-hati apabila menggunakan DS4Windows dengan pemeta lain yang mungkin berjalan pada masa yang sama.</value>
@@ -7029,5 +7029,26 @@ Sokongan : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Pilih Guna untuk menggunakan warna ini.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Menerima pengawal maya Moonlight / Sunshine</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Mendayakan sokongan untuk pengawal Nintendo Switch Pro asal. Switch 2 Pro dikesan secara berasingan.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Dayakan sokongan pengawal secara automatik</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Mendayakan sokongan apabila pengawal fizikal yang dikenali disambungkan. Jenis yang dinyahdayakan secara manual kekal dinyahdayakan.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} dikesan. Dayakan sokongan dalam “Pilihan Peranti” untuk menggunakannya dengan DS4Windows.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Dayakan sokongan</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Tutup</value>
   </data>
 </root>

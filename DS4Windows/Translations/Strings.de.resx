@@ -635,13 +635,13 @@ Beispiel: whyme_DS4Windows</value>
     <value>dauerhaft</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4 Controller unterstützt</value>
+    <value>DualShock 4 Controller unterstützt</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense Controller unterstützt</value>
+    <value>DualSense / Edge Controller unterstützt</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon Controller unterstützt</value>
+    <value>Joy-Con Controller unterstützt</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro Controller unterstützt</value>
@@ -671,7 +671,7 @@ Beispiel: whyme_DS4Windows</value>
     <value>Aufwachen aus der Suspension</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 Controller unterstützt</value>
+    <value>DualShock 3 Controller unterstützt</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Da andere Mappers standardmäßig Unterstützung für mehrere Gerätetypen ermöglichen (Steam Input), ermöglicht DS4Windows standardmäßig nur die Unterstützung für das Lesen von DS4-Controllern.</value>
@@ -7004,5 +7004,26 @@ Das Backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Wählen Sie „Anwenden“, um diese Farbe zu verwenden.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Akzeptieren Sie Moonlight / Sunshine virtuelle Controller</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Aktiviert die Unterstützung für den ursprünglichen Nintendo Switch Pro Controller. Der Switch 2 Pro Controller wird separat erkannt.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Controllerunterstützung automatisch aktivieren</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Aktiviert die Unterstützung für erkannte physische Controller beim Verbinden. Manuell deaktivierte Typen bleiben deaktiviert.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} erkannt. Aktiviere die Unterstützung unter „Geräteoptionen“, um den Controller mit DS4Windows zu verwenden.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Unterstützung aktivieren</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Schließen</value>
   </data>
 </root>

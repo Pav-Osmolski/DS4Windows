@@ -742,6 +742,28 @@ public sealed class Switch2ProUsbRuntimeOwner :
             readRetirementTimeoutMilliseconds, out owner, out registration,
             out failure);
 
+    internal static bool TryCreateGameCubeHid(
+        Switch2ProUsbWindowsAdapter adapter,
+        in Switch2PhysicalInputLifetime lifetime,
+        in Switch2InputCalibrationSnapshot calibration,
+        int retirementTimeout,
+        out Switch2ProUsbRuntimeOwner owner,
+        out Switch2ProUsbRuntimeCreateFailure failure)
+    {
+        owner = null;
+        if (!lifetime.Registration.IsInputOnly)
+        {
+            failure = CreateFailure(Switch2ProUsbRuntimeCreateFailureKind.InvalidGeneration);
+            return false;
+        }
+
+        var descriptor = lifetime.SessionDescriptor;
+        return TryCreateCore(discovery: null, adapter, Switch2ProUsbRuntimePumpFactory.Instance,
+            Switch2ProUsbRuntimeTerminalScheduler.Instance, inputAdoptionBinder: null,
+            lifetime, descriptor.DeviceGeneration, descriptor.TransportGeneration,
+            descriptor.QpcFrequency, calibration, retirementTimeout, out owner, out _, out failure);
+    }
+
     internal static bool TryCreateCore(
         ISwitch2ProUsbOsDiscoveryAdapter discovery,
         ISwitch2ProUsbNativeAdapter nativeAdapter,
@@ -879,7 +901,8 @@ public sealed class Switch2ProUsbRuntimeOwner :
         if (!Switch2RuntimeInputDevice.TryCreateFullController(model, deviceGeneration,
                 transportGeneration, Switch2Transport.Usb,
                 out Switch2RuntimeInputDevice runtimeDevice,
-                out Switch2RuntimeInputDeviceCreateFailure runtimeFailure))
+                out Switch2RuntimeInputDeviceCreateFailure runtimeFailure,
+                inputOnly: admittedOwnedLifetime?.Registration.IsInputOnly == true))
         {
             failure = new Switch2ProUsbRuntimeCreateFailure(
                 Switch2ProUsbRuntimeCreateFailureKind.RuntimeDeviceRejected,

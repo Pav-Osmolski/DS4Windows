@@ -142,6 +142,9 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
     private readonly Switch2JoyConPairAssociationService pairAssociation;
     private readonly Func<bool> automaticPairingEnabled;
     private readonly Func<bool> gameCubeEnabled;
+    private readonly Func<bool, bool, bool> gameCubeDetected;
+    private readonly Dictionary<Switch2BluetoothPeerToken, Switch2BluetoothCandidateObservation>
+        disabledGameCubeCandidates = new();
     private readonly Func<InputControllerSlotToken, ISwitch2JoyConOutputHandoff> beginOutputHandoff;
     private readonly ISwitch2MagnetometerCalibrationStore
         magnetometerCalibrationStore;
@@ -223,7 +226,7 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
         ISwitch2GyroCalibrationStore gyroCalibrationStore = null,
         ISwitch2RawStickCalibrationStore rawStickCalibrationStore = null,
         Func<InputControllerSlotToken, ISwitch2JoyConOutputHandoff> beginOutputHandoff = null,
-        Func<bool> gameCubeEnabled = null)
+        Func<bool> gameCubeEnabled = null, Func<bool, bool, bool> gameCubeDetected = null)
     {
         this.adapter = adapter ?? throw new ArgumentNullException(
             nameof(adapter));
@@ -236,6 +239,7 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
         this.pairCatalog = pairCatalog;
         this.automaticPairingEnabled = automaticPairingEnabled;
         this.gameCubeEnabled = gameCubeEnabled;
+        this.gameCubeDetected = gameCubeDetected;
         this.magnetometerCalibrationStore = magnetometerCalibrationStore;
         this.joyConHoldModeStore = joyConHoldModeStore;
         this.gyroCalibrationStore = gyroCalibrationStore;
@@ -287,6 +291,7 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
             registrationService.RuntimeRemoved += OnJoyConRuntimeRemoved;
             lastStartFailure = Switch2BluetoothWindowsScanStartFailure.None;
             associationCandidates.Clear();
+            disabledGameCubeCandidates.Clear();
             failedRememberedPeers.Clear();
             quarantinedRememberedPeers.Clear();
             pendingJoyCons.Clear();
@@ -764,6 +769,7 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
         scanGeneration = 0;
         CancellationTokenSource cancellation = lifetimeCancellation;
         associationCandidates.Clear();
+        disabledGameCubeCandidates.Clear();
         failedRememberedPeers.Clear();
         quarantinedRememberedPeers.Clear();
         activePeerRegistrations.Clear();
@@ -868,10 +874,50 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
         model != Switch2ControllerModel.GameCube ||
         (gameCubeEnabled?.Invoke() ?? GameCubeDeviceOptions.DefaultEnable);
 
+    internal void RefreshGameCubeSupport()
+    {
+        Switch2BluetoothCandidateObservation[] candidates;
+        lock (sync)
+        {
+            candidates = new Switch2BluetoothCandidateObservation[disabledGameCubeCandidates.Count];
+            disabledGameCubeCandidates.Values.CopyTo(candidates, 0);
+        }
+        foreach (var candidate in candidates)
+        {
+            // Reconnect only from a fresh advertisement. An unassociated
+            // candidate can be surfaced for the user's normal pairing action.
+            if (candidate.Disposition == Switch2BluetoothObservationDisposition.RememberedThisHost)
+                adapter.TryDeferRememberedInputCandidate(candidate);
+            else if (CanUseModel(candidate.Model))
+                OnCandidate(candidate);
+        }
+    }
+
     private void OnCandidate(Switch2BluetoothCandidateObservation observation)
     {
         if (!CanUseModel(observation.Model))
-            return;
+        {
+            if (gameCubeDetected == null || !observation.IsConnectionCandidate)
+                return;
+
+            bool firstDetection;
+            lock (sync)
+            {
+                if (!running || observation.ScanGeneration != scanGeneration)
+                    return;
+                firstDetection = !disabledGameCubeCandidates.ContainsKey(observation.PeerToken);
+                disabledGameCubeCandidates[observation.PeerToken] = observation;
+            }
+            if (!gameCubeDetected(firstDetection, observation.Disposition ==
+                    Switch2BluetoothObservationDisposition.RememberedThisHost))
+                return;
+        }
+        if (observation.Model == Switch2ControllerModel.GameCube)
+        {
+            lock (sync)
+                if (observation.ScanGeneration == scanGeneration)
+                    disabledGameCubeCandidates.Remove(observation.PeerToken);
+        }
         if (observation.Disposition ==
             Switch2BluetoothObservationDisposition.RequiresExplicitAssociation)
         {
@@ -914,8 +960,12 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
                 return;
             }
             failedRememberedPeers.Add(observation.PeerToken);
-            task = Task.Run(() => OpenRememberedAsync(observation, token),
-                CancellationToken.None);
+            task = Task.Run(async () =>
+            {
+                if (observation.Model == Switch2ControllerModel.GameCube)
+                    ReportDiagnostic("GameCube Bluetooth reconnect advertisement matched this host.");
+                await OpenRememberedAsync(observation, token).ConfigureAwait(false);
+            }, CancellationToken.None);
             connectionTasks.Add(task);
         }
         _ = task.ContinueWith(RemoveCompletedTask,

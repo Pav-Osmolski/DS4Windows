@@ -609,13 +609,13 @@
     <value>Umožnit monitorovací službu</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>Podpora ovladače DS4</value>
+    <value>Podpora ovladače DualShock 4</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>Podpora DualSense Controller</value>
+    <value>Podpora DualSense / Edge Controller</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>Podpora JoyCon Controller</value>
+    <value>Podpora Joy-Con Controller</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Podpora Switch Pro Controller</value>
@@ -669,7 +669,7 @@
     <value>Probuzení z pozastavení</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>Podpora ovladače DS3</value>
+    <value>Podpora ovladače DualShock 3</value>
   </data>
   <data name="FirstLaunch.DeviceIntroText" xml:space="preserve">
     <value>Vzhledem k tomu, že ostatní mapy podporují ve výchozím nastavení více typů zařízení (Steam Input), systém DS4Windows podporuje čtení z ovladačů DS4 pouze ve výchozím nastavení.</value>
@@ -7002,5 +7002,26 @@ Zálohování : </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Chcete-li použít tuto barvu, zvolte Použít.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Přijmout Moonlight / Sunshine virtuální ovladače</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Zapne podporu původního ovladače Nintendo Switch Pro. Switch 2 Pro se vyhledává samostatně.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Automaticky zapínat podporu ovladačů</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Zapne podporu rozpoznaných fyzických ovladačů po připojení. Ručně vypnuté typy zůstanou vypnuté.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>Byl rozpoznán ovladač {0}. Chcete-li jej používat v DS4Windows, zapněte jeho podporu v nabídce „Přístrojové možnosti“.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Zapnout podporu</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Zavřít</value>
   </data>
 </root>

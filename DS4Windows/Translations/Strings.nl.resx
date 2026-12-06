@@ -1080,13 +1080,13 @@ Uitgeschakeld:
     <value>Schakel monitoring service in</value>
   </data>
   <data name="ControllerSupportDS4" xml:space="preserve">
-    <value>DS4-controller ondersteuning</value>
+    <value>DualShock 4-controller ondersteuning</value>
   </data>
   <data name="ControllerSupportDualSense" xml:space="preserve">
-    <value>DualSense controller ondersteuning</value>
+    <value>DualSense / Edge controller ondersteuning</value>
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
-    <value>JoyCon controller ondersteuning</value>
+    <value>Joy-Con controller ondersteuning</value>
   </data>
   <data name="ControllerSupportSwitchPro" xml:space="preserve">
     <value>Switch Pro controller ondersteuning</value>
@@ -1137,7 +1137,7 @@ Uitgeschakeld:
     <value>Limiteer het onderste deel van de curve om rekening te houden met beweging van het apparaat</value>
   </data>
   <data name="ControllerSupportDS3" xml:space="preserve">
-    <value>DS3 controller ondersteuning</value>
+    <value>DualShock 3 controller ondersteuning</value>
   </data>
   <data name="WakeupFromSuspend" xml:space="preserve">
     <value>Wakker worden van sluimeren</value>
@@ -7035,5 +7035,26 @@ De backup: </value>
   </data>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Kies Toepassen om deze kleur te gebruiken.</value>
+  </data>
+  <data name="ControllerSupportMoonlightSunshine" xml:space="preserve">
+    <value>Accepteer Moonlight / Sunshine virtuele controller</value>
+  </data>
+  <data name="ControllerSupportSwitchProTip" xml:space="preserve">
+    <value>Schakelt ondersteuning voor de oorspronkelijke Nintendo Switch Pro-controller in. De Switch 2 Pro wordt apart gedetecteerd.</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
+    <value>Controllerondersteuning automatisch inschakelen</value>
+  </data>
+  <data name="AutomaticallyEnableControllerSupportTip" xml:space="preserve">
+    <value>Schakelt ondersteuning in zodra een herkende fysieke controller wordt verbonden. Handmatig uitgeschakelde typen blijven uitgeschakeld.</value>
+  </data>
+  <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
+    <value>{0} gedetecteerd. Schakel ondersteuning in via ‘Apparaatopties’ om de controller met DS4Windows te gebruiken.</value>
+  </data>
+  <data name="UI_3399EDC7128B0442" xml:space="preserve">
+    <value>Ondersteuning inschakelen</value>
+  </data>
+  <data name="UI_48845BFF334A50A5" xml:space="preserve">
+    <value>Sluiten</value>
   </data>
 </root>
