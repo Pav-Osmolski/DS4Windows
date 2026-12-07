@@ -2635,7 +2635,7 @@ namespace DS4Windows
                 {
             DualShock4BluetoothAudioState.Snapshot bluetoothAudio =
                 audioLease.Snapshot;
-            MergeStatesAndGetRumbleGeneration(out var xboxFeedbackTiming);
+            MergeStatesAndCaptureRumbleTiming(out var xboxFeedbackTiming);
             //setTestRumble();
             //setHapticState();
 
@@ -3201,9 +3201,9 @@ namespace DS4Windows
         /// writer to acknowledge N+1 while it actually carries N.
         /// </summary>
         protected long MergeStatesAndGetRumbleGeneration()
-            => MergeStatesAndGetRumbleGeneration(out _);
+            => MergeStatesAndCaptureRumbleTiming(out _);
 
-        private long MergeStatesAndGetRumbleGeneration(out XboxOneFeedbackTiming xboxFeedbackTiming)
+        private long MergeStatesAndCaptureRumbleTiming(out XboxOneFeedbackTiming xboxFeedbackTiming)
         {
             lock (rumbleStateLock)
             {

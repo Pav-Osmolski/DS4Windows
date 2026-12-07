@@ -14,6 +14,8 @@ archives, checksums, and build records are available on [Releases](https://githu
 - Record publication, dispatch and acknowledgement-write timing for slow or failed Xbox One / Series feedback when **Controller timing diagnostics** is enabled. Direct DualShock 4 HID writes can be correlated in the DS4Windows log. Enable **VIIPER debug logging** to collect the backend's acknowledgement receipt time in the separate VIIPER log.
 - Add **Firmware updates…** beside **Refresh** in **Controller info → Physical controller**. Open PlayStation Accessories or the manufacturer's update instructions for supported models. The manufacturer's updater checks for and installs firmware. Thanks to [@Masterload1975](https://github.com/Masterload1975) for the suggestion in [#187](https://github.com/Pav-Osmolski/DS4Windows/issues/187).
 
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23). See [DS4Windows PR #188](https://github.com/Pav-Osmolski/DS4Windows/pull/188) and [VIIPER PR #17](https://github.com/Pav-Osmolski/VIIPER/pull/17).
+
 ### [5.0.93](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.93) - 2026-12-07
 
 - Pass motion data through from a physical DualShock 3 in DsHidMini SXS mode to virtual DualShock 3 output. Thanks to [@HRTMC](https://github.com/HRTMC) for the report and motion logs in [#184](https://github.com/Pav-Osmolski/DS4Windows/issues/184).
