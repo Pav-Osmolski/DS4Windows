@@ -7,6 +7,13 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.94](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.94) - 2026-12-07
+
+- Keep Xbox One / Series emulated input connected when a short system stall delays rumble acknowledgement. Expired rumble is cleared through the physical output owner without replaying the effect. Thanks to [u/Afraid_Moose596](https://www.reddit.com/user/Afraid_Moose596/) for reporting intermittent dropouts in Forza Motorsport and sharing DS4Windows and VIIPER logs, and to the other Reddit users who reported similar dropouts in Forza. A simulated USB/IP test reproduced and verified this timeout fix.
+- Add **Firmware updates…** beside **Refresh** in **Controller info → Physical controller**. Open PlayStation Accessories or the manufacturer's update instructions for supported models. The manufacturer's updater checks for and installs firmware. Thanks to [@Masterload1975](https://github.com/Masterload1975) for the suggestion in [#187](https://github.com/Pav-Osmolski/DS4Windows/issues/187).
+
+This release bundles [VIIPER 0.1.22](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.22).
+
 ### [5.0.93](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.93) - 2026-12-07
 
 - Pass motion data through from a physical DualShock 3 in DsHidMini SXS mode to virtual DualShock 3 output. Thanks to [@HRTMC](https://github.com/HRTMC) for the report and motion logs in [#184](https://github.com/Pav-Osmolski/DS4Windows/issues/184).
