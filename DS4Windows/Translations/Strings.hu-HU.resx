@@ -7049,4 +7049,13 @@ A háttérben: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Áttekintés testreszabása</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-frissítések…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Azon az eszközön keressen firmware-frissítéseket, amelyhez a fizikai vezérlő csatlakozik.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>A firmware-frissítő eszköz vagy az útmutató nem nyitható meg.</value>
+  </data>
 </root>

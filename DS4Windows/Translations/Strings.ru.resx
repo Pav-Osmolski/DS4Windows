@@ -7089,4 +7089,13 @@
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Настроить обзор</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Обновления прошивки…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Проверьте наличие обновлений прошивки на устройстве, к которому подключён физический контроллер.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть программу или инструкцию по обновлению прошивки.</value>
+  </data>
 </root>

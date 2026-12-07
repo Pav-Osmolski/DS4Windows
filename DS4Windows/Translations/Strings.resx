@@ -8765,4 +8765,13 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_BFB138B519F64336" xml:space="preserve">
     <value>Select Apply to use this colour.</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware updates…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Check for firmware updates on the device the physical controller is connected to.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Could not open the firmware update tool or instructions.</value>
+  </data>
 </root>

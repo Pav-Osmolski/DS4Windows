@@ -7075,4 +7075,13 @@ backup için: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Genel Bakışı Özelleştir</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Donanım yazılımı güncellemeleri…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Donanım yazılımı güncellemelerini fiziksel kumandanın bağlı olduğu cihazda kontrol edin.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Donanım yazılımı güncelleme aracı veya yönergeleri açılamadı.</value>
+  </data>
 </root>

@@ -2635,7 +2635,7 @@ namespace DS4Windows
                 {
             DualShock4BluetoothAudioState.Snapshot bluetoothAudio =
                 audioLease.Snapshot;
-            MergeStates();
+            MergeStatesAndCaptureRumbleTiming(out var xboxFeedbackTiming);
             //setTestRumble();
             //setHapticState();
 
@@ -2802,7 +2802,17 @@ namespace DS4Windows
                         }
                         else
                         {
-                            outputWritten = writeOutput();
+                            if (!profileStopRequired && xboxFeedbackTiming != null &&
+                                ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong hidStarted))
+                            {
+                                outputWritten = false;
+                                try { outputWritten = writeOutput(); }
+                                finally { xboxFeedbackTiming.RecordDirectHidWrite(hidStarted, outputWritten); }
+                            }
+                            else
+                            {
+                                outputWritten = writeOutput();
+                            }
                         }
                         if (outputWritten && !reportHasRumble)
                             dualShock4RumbleMayBeActive = false;
@@ -3035,6 +3045,7 @@ namespace DS4Windows
         private byte previewHeavyRumbleStrength;
         private bool previewRumbleDirty;
         private long rumbleCommandGeneration;
+        private XboxOneFeedbackTiming pendingXboxOneRumbleTiming;
 
         protected long RumbleCommandGeneration =>
             Interlocked.Read(ref rumbleCommandGeneration);
@@ -3079,6 +3090,8 @@ namespace DS4Windows
                 testRumble.rumbleState.RumbleMotorStrengthLeftHeavySlow = leftHeavySlowMotor;
                 testRumble.rumbleState.RumbleMotorsExplicitlyOff = rightLightFastMotor == 0 && leftHeavySlowMotor == 0;
                 testRumble.dirty = true;
+                pendingXboxOneRumbleTiming = DeviceType == InputDevices.InputDeviceType.DS4
+                    ? XboxOneFeedbackTiming.Dispatching : null;
                 Interlocked.Increment(ref rumbleCommandGeneration);
 
                 // If rumble autostop timer (msecs) is enabled for this device then restart autostop timer everytime rumble is modified (or stop the timer if rumble is set to zero)
@@ -3125,6 +3138,7 @@ namespace DS4Windows
                 previewLightRumbleStrength = lightMotorStrength;
                 previewHeavyRumbleStrength = heavyMotorStrength;
                 previewRumbleDirty = true;
+                pendingXboxOneRumbleTiming = null;
                 if (!lightMotorActive && !heavyMotorActive)
                 {
                     // Releasing the final preview motor is an explicit stop,
@@ -3159,6 +3173,7 @@ namespace DS4Windows
             previewLightRumbleStrength = 0;
             previewHeavyRumbleStrength = 0;
             previewRumbleDirty = true;
+            pendingXboxOneRumbleTiming = null;
             Interlocked.Increment(ref rumbleCommandGeneration);
 
             // Clearing a preview is also an explicit physical stop. A
@@ -3186,9 +3201,15 @@ namespace DS4Windows
         /// writer to acknowledge N+1 while it actually carries N.
         /// </summary>
         protected long MergeStatesAndGetRumbleGeneration()
+            => MergeStatesAndCaptureRumbleTiming(out _);
+
+        private long MergeStatesAndCaptureRumbleTiming(out XboxOneFeedbackTiming xboxFeedbackTiming)
         {
             lock (rumbleStateLock)
             {
+                xboxFeedbackTiming = previewLightRumbleActive || previewHeavyRumbleActive
+                    ? null : pendingXboxOneRumbleTiming;
+                pendingXboxOneRumbleTiming = null;
                 if (testRumble.IsRumbleSet())
                 {
                     if (testRumble.rumbleState.RumbleMotorsExplicitlyOff)

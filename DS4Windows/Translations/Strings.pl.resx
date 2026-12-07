@@ -7052,4 +7052,13 @@ i backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Dostosuj przegląd</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Aktualizacje oprogramowania sprzętowego…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Sprawdź aktualizacje oprogramowania sprzętowego na urządzeniu, z którym połączony jest fizyczny kontroler.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Nie udało się otworzyć narzędzia ani instrukcji aktualizacji oprogramowania sprzętowego.</value>
+  </data>
 </root>

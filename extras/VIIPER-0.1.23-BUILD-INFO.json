@@ -1,21 +1,21 @@
 {
   "SchemaVersion": 1,
-  "SourceCommit": "f9af6cfcfe455397b4a71553b392b8aeb1f8f853",
-  "Version": "v0.1.22",
-  "ProductVersion": "0.1.22",
-  "FileVersion": "0.1.22.0",
-  "BuildDate": "2026-12-03T19:19:03Z",
-  "GitHubRunId": "47183070053",
+  "SourceCommit": "1116ea9e90fae7fd985c0bb4bf9d46236357cfb2",
+  "Version": "v0.1.23",
+  "ProductVersion": "0.1.23",
+  "FileVersion": "0.1.23.0",
+  "BuildDate": "2026-12-07T19:54:34Z",
+  "GitHubRunId": "47904348524",
   "GitHubRunAttempt": "1",
   "Binary": {
     "Name": "viiper.exe",
-    "Size": 9664000,
-    "Sha256": "97807294664145748A3A6E9377381035CD049B16A4932D4A7889A27CE1ABCFC1"
+    "Size": 9668096,
+    "Sha256": "C0B4AB3BD69410BD4E127552BB0194AB070B737437BD0ACA518CA0CC0B0BE67E"
   },
   "LicenseFiles": [
     {
       "Name": "licenses.txt",
-      "Sha256": "8D01304F7E268FE481EA7452EA8462AB7D60C4C1D16B7C6590E8C4C606EF48B5"
+      "Sha256": "BAFAEA0F39838127AFEB1F8B7F7A794419D154441AC347999865D69B9BA70B89"
     },
     {
       "Name": "LICENSE.txt",
@@ -39,7 +39,7 @@
     "Path": "github.com/Alia5/VIIPER/cmd/viiper",
     "Main": {
       "Path": "github.com/Alia5/VIIPER",
-      "Version": "v0.1.22"
+      "Version": "v0.1.23"
     },
     "Deps": [
       {
@@ -127,11 +127,11 @@
       },
       {
         "Key": "vcs.revision",
-        "Value": "f9af6cfcfe455397b4a71553b392b8aeb1f8f853"
+        "Value": "1116ea9e90fae7fd985c0bb4bf9d46236357cfb2"
       },
       {
         "Key": "vcs.time",
-        "Value": "2026-12-03T19:15:51Z"
+        "Value": "2026-12-07T19:44:43Z"
       },
       {
         "Key": "vcs.modified",
@@ -144,8 +144,8 @@
     "",
     "Virtual Input over IP EmulatoR",
     "",
-    "    Version: v0.1.22 (f9af6cf)",
-    "             2026-12-03T19:19:03Z",
+    "    Version: v0.1.23 (1116ea9)",
+    "             2026-12-07T19:54:34Z",
     "    Source:  https://github.com/hbashton/VIIPER",
     "    License: GPLv3",
     "",

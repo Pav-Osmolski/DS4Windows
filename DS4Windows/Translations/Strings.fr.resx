@@ -7075,4 +7075,13 @@ Le backup : </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Personnaliser la vue d’ensemble</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Mises à jour du micrologiciel…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Recherchez les mises à jour du micrologiciel sur l’appareil auquel la manette physique est connectée.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir l’outil ou les instructions de mise à jour du micrologiciel.</value>
+  </data>
 </root>

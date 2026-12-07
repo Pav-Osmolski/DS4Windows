@@ -6369,19 +6369,24 @@ namespace DS4Windows
                 activeStreamSupportsDirectSpeaker ?
                     MultimediaThreadRegistration.EnterProAudio() :
                     MultimediaThreadRegistration.EnterGames();
+            XboxOneFeedbackTiming xboxTiming = null;
             using XboxOneFeedbackDeliveryDispatcher xboxOneFeedbackDispatcher =
                 viiperType == ViiperVirtualDeviceType.XboxOne ?
                     new XboxOneFeedbackDeliveryDispatcher(
                         (payload, length) =>
                             DeliverXboxOneFeedback(stream,
-                                readStreamGeneration, payload, length),
+                                readStreamGeneration, payload, length, out xboxTiming),
                         stream.AcknowledgeXboxOneFeedback,
                         stream.CloseTransport,
                         $"VIIPER {viiperType} physical feedback delivery",
                         (payload, length, correlation, delivered, acknowledged) =>
+                        {
+                            xboxTiming?.RecordAcknowledgement(correlation, delivered, acknowledged);
+                            xboxTiming = null;
                             OnXboxOneFeedbackDispatchCompleted(stream,
                                 readStreamGeneration, payload, length,
-                                correlation, delivered, acknowledged),
+                                correlation, delivered, acknowledged);
+                        },
                         feedbackControlSignal, ProcessXboxFeedbackPolicyRefresh) :
                     null;
             int bufferLength = IsDualSenseType() ? Math.Max(feedbackLength, DualSenseCombinedExtendedFeedbackLength) : feedbackLength;
@@ -6665,8 +6670,10 @@ namespace DS4Windows
         }
 
         private bool DeliverXboxOneFeedback(ViiperDeviceStream stream,
-            long readStreamGeneration, byte[] feedback, int feedbackLength)
+            long readStreamGeneration, byte[] feedback, int feedbackLength,
+            out XboxOneFeedbackTiming timing)
         {
+            timing = XboxOneFeedbackTiming.Start(feedback.AsSpan(0, feedbackLength));
             if (!TryBeginFeedbackReaderCallback(stream, readStreamGeneration))
             {
                 return false;
@@ -6674,6 +6681,7 @@ namespace DS4Windows
 
             try
             {
+                XboxOneFeedbackTiming.Dispatching = timing;
                 bool accepted = TryApplyXboxOneFeedback(feedback, feedbackLength);
                 if (!accepted)
                 {
@@ -6702,6 +6710,7 @@ namespace DS4Windows
             }
             finally
             {
+                XboxOneFeedbackTiming.Dispatching = null;
                 EndFeedbackCallback();
             }
         }
@@ -7909,22 +7918,25 @@ namespace DS4Windows
             // resurrected when output is re-enabled. Stop must remain Stop.
             bool outputEnabled = Volatile.Read(
                 ref Global.EnableOutputDataToDS4[deviceIndex]);
-            if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
-                    outputEnabled, out ControllerFeedbackFrame effectiveFrame))
-            {
-                return false;
-            }
-            Span<byte> effectiveFeedback = stackalloc byte[
-                ControllerFeedbackFrame.SerializedLength];
-            if (!effectiveFrame.TryWriteTo(effectiveFeedback))
-            {
-                return false;
-            }
-
             Switch2VirtualFeedbackSession switch2Session =
                 Volatile.Read(ref switch2FeedbackSession);
             if (switch2Session != null)
             {
+                bool expiredApply = false;
+                if (canonicalFrame.Command == ControllerFeedbackCommand.Apply &&
+                    ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now) &&
+                    TryNeutralizeExpiredXboxOneApply(canonicalFrame, now, out var neutral))
+                {
+                    canonicalFrame = neutral;
+                    expiredApply = true;
+                }
+                if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
+                        outputEnabled, out var effectiveFrame))
+                    return false;
+                Span<byte> effectiveFeedback = stackalloc byte[ControllerFeedbackFrame.SerializedLength];
+                if (!effectiveFrame.TryWriteTo(effectiveFeedback))
+                    return false;
+
                 bool mapImpulseTriggers = outputEnabled && deviceIndex <
                         Global.Switch2MapXboxImpulseTriggersToHdRumble.Length &&
                     Volatile.Read(ref Global.
@@ -7949,7 +7961,7 @@ namespace DS4Windows
                     GetSwitch2XboxBodyRumbleMode(deviceIndex);
                 int xboxBodyFrequencyLevel =
                     GetSwitch2XboxBodyRumbleFrequency(deviceIndex);
-                int rumbleDelayMilliseconds = outputEnabled ?
+                int rumbleDelayMilliseconds = outputEnabled && !expiredApply ?
                     GetSwitch2RumbleDelayMilliseconds(deviceIndex) : 0;
                 long feedbackProfileRevision =
                     GetSwitch2FeedbackProfileRevision(deviceIndex);
@@ -7978,7 +7990,7 @@ namespace DS4Windows
             XboxOnePhysicalFeedbackSession physicalSession =
                 Volatile.Read(ref xboxOnePhysicalFeedbackSession);
             if (physicalSession == null || !physicalSession.Targets(device) ||
-                !physicalSession.TryPublish(effectiveFeedback))
+                !physicalSession.TryPublishBrokerFrame(canonicalFrame, outputEnabled))
             {
                 return false;
             }
@@ -8061,6 +8073,26 @@ namespace DS4Windows
                 }
             }
             return true;
+        }
+
+        // The incoming Apply has reached no physical owner yet. Consume its
+        // original binding and sequence with a new zero-output command. The
+        // owner must accept that Neutral before the broker gets a positive ACK.
+        internal static bool TryNeutralizeExpiredXboxOneApply(
+            in ControllerFeedbackFrame frame, ulong now,
+            out ControllerFeedbackFrame neutral)
+        {
+            neutral = default;
+            return frame.Command == ControllerFeedbackCommand.Apply &&
+                now >= frame.TimestampMicroseconds &&
+                !frame.IsFreshAt(now) &&
+                frame.HasValidInvariants() &&
+                frame.Source == ControllerFeedbackSource.XboxOneVirtualDevice &&
+                ControllerFeedbackFrame.TryCreate(frame.Source,
+                    ControllerFeedbackCommand.Neutral, frame.Actuators,
+                    0, 0, 0, 0, frame.Sequence, frame.DeviceGeneration,
+                    frame.TransportGeneration, frame.OwnershipEpoch,
+                    now, frame.TimeToLiveMicroseconds, out neutral);
         }
 
         /// <summary>
