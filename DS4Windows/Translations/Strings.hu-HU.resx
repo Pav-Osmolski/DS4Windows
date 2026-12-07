@@ -7025,4 +7025,28 @@ A háttérben: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Bezárás</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Felismeri a kompatibilis illesztőprogramot, például a DsHidMinit használó fizikai DualShock 3 vezérlőket, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Felismeri a DualShock 4 vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Felismeri a DualSense és DualSense Edge vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Felismeri a Nintendo Switch 2 GameCube vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Felismeri az eredeti Nintendo Switch Joy-Con vezérlőket, és lehetővé teszi a gombok átkiosztását külön vagy párban.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>A vezérlő következő csatlakoztatásakor világít a Home gomb.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Rögzíti a bemeneti jelentések közötti időközöket és az emulált kimenet időzítését. Az összegzés a Napló oldalról másolható.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Áttekintés testreszabása</value>
+  </data>
 </root>

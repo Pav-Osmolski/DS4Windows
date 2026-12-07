@@ -7051,4 +7051,28 @@ Le backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Détecte les manettes DualShock 3 physiques qui utilisent un pilote compatible comme DsHidMini et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Détecte les manettes DualShock 4 via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Détecte les manettes DualSense et DualSense Edge via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Détecte les manettes GameCube pour Nintendo Switch 2 via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Détecte les Joy-Con d’origine de la Nintendo Switch et permet de réaffecter leurs commandes, seuls ou par paire.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Allume le bouton Home à la prochaine connexion de cette manette.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Enregistre les intervalles entre les rapports d’entrée et la cadence de la sortie émulée. Vous pouvez copier un résumé depuis la page du journal.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personnaliser la vue d’ensemble</value>
+  </data>
 </root>

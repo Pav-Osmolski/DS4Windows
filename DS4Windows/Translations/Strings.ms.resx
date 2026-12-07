@@ -7051,4 +7051,28 @@ Sokongan : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Tutup</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Kesan dan petakan semula alat kawalan fizikal DualShock 3 dengan pemacu yang serasi seperti DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Kesan dan petakan semula alat kawalan DualShock 4 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Kesan dan petakan semula alat kawalan DualSense dan DualSense Edge melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Kesan dan petakan semula alat kawalan GameCube untuk Nintendo Switch 2 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Kesan dan petakan semula Joy-Con asal Nintendo Switch, secara berasingan atau berpasangan.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Nyalakan lampu butang Home apabila alat kawalan ini disambungkan semula.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Rakam sela antara laporan input dan pemasaan output emulasi. Ringkasan boleh disalin daripada halaman Log.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Sesuaikan Gambaran Keseluruhan</value>
+  </data>
 </root>

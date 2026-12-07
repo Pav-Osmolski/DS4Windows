@@ -7027,4 +7027,28 @@ O backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Fechar</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Detecta controles físicos DualShock 3 que usam um driver compatível, como o DsHidMini, e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Detecta controles DualShock 4 por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Detecta controles DualSense e DualSense Edge por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Detecta controles GameCube para Nintendo Switch 2 por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Detecta os Joy-Con originais do Nintendo Switch e permite remapear os botões, separadamente ou em par.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Acende o botão Home na próxima vez que este controle se conectar.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registra os intervalos entre relatórios de entrada e os tempos da saída emulada. Você pode copiar um resumo na página de log.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personalizar a visão geral</value>
+  </data>
 </root>

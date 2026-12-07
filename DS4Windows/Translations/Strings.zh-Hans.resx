@@ -7195,4 +7195,28 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>关闭</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>检测使用 DsHidMini 等兼容驱动程序的实体 DualShock 3 手柄，并允许重新映射按键。</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>检测通过 USB 或 Bluetooth 连接的 DualShock 4 手柄，并允许重新映射按键。</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>检测通过 USB 或 Bluetooth 连接的 DualSense 和 DualSense Edge 手柄，并允许重新映射按键。</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>检测通过 USB 或 Bluetooth 连接的 Nintendo Switch 2 GameCube 手柄，并允许重新映射按键。</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>检测初代 Nintendo Switch 的 Joy-Con，并允许单独或成对重新映射按键。</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>此手柄下次连接时点亮 HOME 键。</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>记录输入报告之间的间隔和模拟输出的时序。可在日志页面复制摘要。</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>自定义概览</value>
+  </data>
 </root>

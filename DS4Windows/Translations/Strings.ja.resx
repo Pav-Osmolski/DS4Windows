@@ -7028,4 +7028,28 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>DsHidMini などの互換ドライバーを使用する実機の DualShock 3 を検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したDualShock 4を検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したDualSense および DualSense Edgeを検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したNintendo Switch 2 用のゲームキューブ コントローラーを検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>初代 Nintendo Switch の Joy-Con を検出し、片方ずつ、またはペアでボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>このコントローラーを次に接続したときに HOME ボタンを点灯させます。</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>入力レポートの間隔とエミュレートされた出力のタイミングを記録します。ログページから概要をコピーできます。</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>概要をカスタマイズ</value>
+  </data>
 </root>

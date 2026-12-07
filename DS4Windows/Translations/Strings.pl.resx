@@ -7028,4 +7028,28 @@ i backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Zamknij</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Wykrywa fizyczne kontrolery DualShock 3 korzystające ze zgodnego sterownika, np. DsHidMini, i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Wykrywa kontrolery DualShock 4 przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Wykrywa kontrolery DualSense i DualSense Edge przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Wykrywa kontrolery GameCube do Nintendo Switch 2 przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Wykrywa oryginalne kontrolery Joy-Con do Nintendo Switch i pozwala zmieniać mapowanie przycisków, osobno lub po sparowaniu.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Włącza podświetlenie przycisku HOME przy następnym połączeniu tego kontrolera.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Rejestruje odstępy między raportami wejściowymi i czasy emulowanego wyjścia. Podsumowanie można skopiować na stronie dziennika.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Dostosuj przegląd</value>
+  </data>
 </root>

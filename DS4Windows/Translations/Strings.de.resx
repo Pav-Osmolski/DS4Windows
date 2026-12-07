@@ -7026,4 +7026,28 @@ Das Backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Erkennt physische DualShock 3-Controller mit einem kompatiblen Treiber wie DsHidMini und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Erkennt DualShock 4-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Erkennt DualSense- und DualSense Edge-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Erkennt Nintendo Switch 2 GameCube-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Erkennt die ursprünglichen Joy-Con der Nintendo Switch und ermöglicht die Neubelegung einzeln oder als Paar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Beleuchtet die Home-Taste bei der nächsten Verbindung dieses Controllers.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Zeichnet Abstände zwischen Eingabeberichten und die zeitlichen Abläufe der emulierten Ausgabe auf. Die Zusammenfassung lässt sich auf der Protokollseite kopieren.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Übersicht anpassen</value>
+  </data>
 </root>

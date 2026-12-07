@@ -7049,4 +7049,28 @@ Untuk backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Tutup</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualShock 3 fisik dengan driver yang kompatibel seperti DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualShock 4 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualSense dan DualSense Edge melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol GameCube Nintendo Switch 2 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang Joy-Con Nintendo Switch asli, secara terpisah atau berpasangan.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Menyalakan lampu tombol Home saat pengontrol ini tersambung lagi.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Merekam jeda antar laporan input dan waktu output emulasi. Ringkasannya dapat disalin dari halaman Log.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Sesuaikan Ikhtisar</value>
+  </data>
 </root>

@@ -7027,4 +7027,28 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>סגירה</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 3 פיזיים שמשתמשים במנהל התקן תואם כגון DsHidMini ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 4 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>מזהה בקרי DualSense ו-DualSense Edge דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>מזהה בקרי GameCube של Nintendo Switch 2 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>מזהה את בקרי ה-Joy-Con המקוריים של Nintendo Switch ומאפשר למפות אותם מחדש בנפרד או כזוג.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>מדליק את נורית לחצן Home בפעם הבאה שבקר זה מתחבר.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>מתעד את המרווחים בין דיווחי הקלט ואת תזמון הפלט המדומה. ניתן להעתיק סיכום מדף היומן.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>התאמה אישית של הסקירה</value>
+  </data>
 </root>

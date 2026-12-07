@@ -7034,4 +7034,28 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>關閉</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>偵測使用 DsHidMini 等相容驅動程式的實體 DualShock 3 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 DualShock 4 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 DualSense 和 DualSense Edge 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 Nintendo Switch 2 GameCube 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>偵測初代 Nintendo Switch 的 Joy-Con，並允許個別或成對重新對應按鍵。</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>此控制器下次連線時點亮 HOME 鍵。</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>記錄輸入報告之間的間隔和模擬輸出的時序。可從記錄頁面複製摘要。</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>自訂概覽</value>
+  </data>
 </root>

@@ -7025,4 +7025,28 @@ Il backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Chiudi</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Rileva i controller DualShock 3 fisici con un driver compatibile come DsHidMini e permette di rimapparli.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Rileva e rimappa i controller DualShock 4 tramite USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Rileva e rimappa i controller DualSense e DualSense Edge tramite USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Rileva e rimappa i controller GameCube per Nintendo Switch 2 tramite USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Rileva e rimappa i Joy-Con originali per Nintendo Switch, singolarmente o in coppia.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Accende il pulsante Home alla prossima connessione del controller.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registra gli intervalli tra i report di input e i tempi dell’output emulato. Puoi copiare un riepilogo dalla pagina del registro.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personalizza la panoramica</value>
+  </data>
 </root>
