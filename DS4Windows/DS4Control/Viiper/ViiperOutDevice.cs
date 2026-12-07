@@ -6369,19 +6369,24 @@ namespace DS4Windows
                 activeStreamSupportsDirectSpeaker ?
                     MultimediaThreadRegistration.EnterProAudio() :
                     MultimediaThreadRegistration.EnterGames();
+            XboxOneFeedbackTiming xboxTiming = null;
             using XboxOneFeedbackDeliveryDispatcher xboxOneFeedbackDispatcher =
                 viiperType == ViiperVirtualDeviceType.XboxOne ?
                     new XboxOneFeedbackDeliveryDispatcher(
                         (payload, length) =>
                             DeliverXboxOneFeedback(stream,
-                                readStreamGeneration, payload, length),
+                                readStreamGeneration, payload, length, out xboxTiming),
                         stream.AcknowledgeXboxOneFeedback,
                         stream.CloseTransport,
                         $"VIIPER {viiperType} physical feedback delivery",
                         (payload, length, correlation, delivered, acknowledged) =>
+                        {
+                            xboxTiming?.RecordAcknowledgement(correlation, delivered, acknowledged);
+                            xboxTiming = null;
                             OnXboxOneFeedbackDispatchCompleted(stream,
                                 readStreamGeneration, payload, length,
-                                correlation, delivered, acknowledged),
+                                correlation, delivered, acknowledged);
+                        },
                         feedbackControlSignal, ProcessXboxFeedbackPolicyRefresh) :
                     null;
             int bufferLength = IsDualSenseType() ? Math.Max(feedbackLength, DualSenseCombinedExtendedFeedbackLength) : feedbackLength;
@@ -6665,8 +6670,10 @@ namespace DS4Windows
         }
 
         private bool DeliverXboxOneFeedback(ViiperDeviceStream stream,
-            long readStreamGeneration, byte[] feedback, int feedbackLength)
+            long readStreamGeneration, byte[] feedback, int feedbackLength,
+            out XboxOneFeedbackTiming timing)
         {
+            timing = XboxOneFeedbackTiming.Start(feedback.AsSpan(0, feedbackLength));
             if (!TryBeginFeedbackReaderCallback(stream, readStreamGeneration))
             {
                 return false;
@@ -6674,6 +6681,7 @@ namespace DS4Windows
 
             try
             {
+                XboxOneFeedbackTiming.Dispatching = timing;
                 bool accepted = TryApplyXboxOneFeedback(feedback, feedbackLength);
                 if (!accepted)
                 {
@@ -6702,6 +6710,7 @@ namespace DS4Windows
             }
             finally
             {
+                XboxOneFeedbackTiming.Dispatching = null;
                 EndFeedbackCallback();
             }
         }
