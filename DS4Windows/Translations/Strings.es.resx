@@ -7027,4 +7027,28 @@ El backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Cerrar</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos físicos DualShock 3 con un controlador compatible como DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos DualShock 4 por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos DualSense y DualSense Edge por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos Nintendo Switch 2 GameCube por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Detecta y permite reasignar los Joy-Con originales de Nintendo Switch, por separado o en pareja.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Ilumina el botón Home la próxima vez que se conecte este mando.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registra los intervalos entre informes de entrada y la temporización de la salida emulada. Puedes copiar un resumen desde la página del registro.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personalizar la vista general</value>
+  </data>
 </root>

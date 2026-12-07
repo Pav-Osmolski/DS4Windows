@@ -49,7 +49,9 @@ namespace DS4WinWPF.DS4Forms
             deviceOptsVM = new ControllerRegDeviceOptsViewModel(deviceOptions, service);
 
             devOptionsDockPanel.DataContext = deviceOptsVM;
+            autoEnableControllerSupportCheckBox.DataContext = settings;
             viiperDebugLoggingCheckBox.DataContext = settings;
+            controllerTimingCaptureCheckBox.IsChecked = ViiperLatencyHistogram.Enabled;
             deviceOptsVM.ControllerSelectedIndexChanged += ChangeActiveDeviceTab;
             if (controllerList != null)
                 controllerList.ControllerCol.CollectionChanged += DetectedControllers_CollectionChanged;

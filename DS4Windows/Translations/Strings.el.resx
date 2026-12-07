@@ -7053,4 +7053,28 @@ Example: whyme_DS4Windows</value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Κλείσιμο</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Εντοπίζει φυσικά χειριστήρια DualShock 3 με συμβατό πρόγραμμα οδήγησης, όπως το DsHidMini, και επιτρέπει την αλλαγή αντιστοίχισης.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Εντοπίζει χειριστήρια DualShock 4 μέσω USB ή Bluetooth και επιτρέπει την αλλαγή αντιστοίχισης.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Εντοπίζει χειριστήρια DualSense και DualSense Edge μέσω USB ή Bluetooth και επιτρέπει την αλλαγή αντιστοίχισης.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Εντοπίζει χειριστήρια Nintendo Switch 2 GameCube μέσω USB ή Bluetooth και επιτρέπει την αλλαγή αντιστοίχισης.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Εντοπίζει τα αρχικά Joy-Con του Nintendo Switch και επιτρέπει την αλλαγή αντιστοίχισης μεμονωμένα ή ως ζεύγος.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Ανάβει το κουμπί Home την επόμενη φορά που συνδέεται αυτό το χειριστήριο.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Καταγράφει τα διαστήματα μεταξύ αναφορών εισόδου και τον χρονισμό της εξομοιωμένης εξόδου. Μπορείτε να αντιγράψετε τη σύνοψη από τη σελίδα καταγραφής.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Προσαρμογή επισκόπησης</value>
+  </data>
 </root>

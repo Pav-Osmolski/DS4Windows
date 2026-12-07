@@ -12,7 +12,7 @@ namespace DS4Windows;
 
 internal enum SettingsFolder { AppData, Program }
 
-internal sealed record OverviewLayoutPreferences
+public sealed record OverviewLayoutPreferences
 {
     public int Version { get; init; } = 1;
     public bool ShowQuickProfileHeading { get; init; } = true;

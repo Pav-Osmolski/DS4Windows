@@ -276,7 +276,26 @@ namespace DS4WindowsTests
                     try
                     {
                         var logging = (CheckBox)devices.FindName("viiperDebugLoggingCheckBox");
+                        var autoSupport = (CheckBox)devices.FindName("autoEnableControllerSupportCheckBox");
+                        var timing = (CheckBox)devices.FindName("controllerTimingCaptureCheckBox");
                         Assert.AreSame(loggingSettings, logging.DataContext, "Both entry points must share the existing logging preference.");
+                        Assert.AreSame(loggingSettings, autoSupport.DataContext);
+                        Assert.AreEqual(loggingSettings.AutomaticallyEnableControllerSupport, autoSupport.IsChecked);
+                        Assert.AreEqual(DS4Windows.ViiperLatencyHistogram.Enabled, timing.IsChecked);
+                        bool wasCapturing = DS4Windows.ViiperLatencyHistogram.Enabled;
+                        try
+                        {
+                            DS4Windows.ViiperLatencyHistogram.SetEnabled(!wasCapturing);
+                            var reopened = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
+                            try
+                            {
+                                Assert.AreEqual(!wasCapturing, ((CheckBox)reopened.FindName("controllerTimingCaptureCheckBox")).IsChecked);
+                            }
+                            finally { reopened.Close(); }
+                        }
+                        finally { DS4Windows.ViiperLatencyHistogram.SetEnabled(wasCapturing); }
+                        var supportOptions = (StackPanel)autoSupport.Parent;
+                        Assert.IsInstanceOfType<TextBlock>(supportOptions.Children[supportOptions.Children.IndexOf(autoSupport) - 1]);
                         Assert.AreEqual("ViiperDebugLogging", logging.GetBindingExpression(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty).ParentBinding.Path.Path);
                         Assert.IsFalse(string.IsNullOrWhiteSpace(logging.ToolTip?.ToString()));
                         var controllerList = (ListBox)devices.FindName("controllerListBox");
@@ -300,7 +319,13 @@ namespace DS4WindowsTests
                             .Any(label => label.Text == moonlightLabel && label.TextWrapping == TextWrapping.Wrap),
                             "The themed checkbox must render the label and allow it to wrap at smaller widths.");
                         Assert.AreEqual(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight, 0.1,
-                            "The default window size must include both diagnostics options without scrolling.");
+                            "The default window size must include the controller and diagnostics options without scrolling.");
+                        var optionCheckBoxes = ThemeConsistencyValidation.Visuals((FrameworkElement)devices.Content)
+                            .OfType<CheckBox>().Where(checkBox => checkBox.Visibility == Visibility.Visible).ToArray();
+                        Assert.HasCount(11, optionCheckBoxes);
+                        foreach (var checkBox in optionCheckBoxes)
+                            Assert.IsFalse(string.IsNullOrWhiteSpace(checkBox.ToolTip?.ToString()),
+                                $"Device Options checkbox '{checkBox.Content}' must have a tooltip.");
                         Assert.AreEqual(Visibility.Visible, controllerList.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, emptyGuidance.Visibility);
                         Assert.AreEqual(Visibility.Visible, selectGuidance.Visibility);
@@ -391,6 +416,7 @@ namespace DS4WindowsTests
                     Assert.IsNotNull(overview.Resources[
                         "InverseBoolConverter"]);
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
+                    new ContextualHeaderTests().ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
                     Assert.AreEqual(Visibility.Collapsed, banner.Visibility);
                     banner.Show("Gyro calibration started.", ActionConfirmationKind.Status);
@@ -478,7 +504,7 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main theme coverage, six DirectInput views, and both DualShock 3 hover surfaces.
-            Assert.AreEqual(371, renderedFiles.Count);
+            Assert.AreEqual(359, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

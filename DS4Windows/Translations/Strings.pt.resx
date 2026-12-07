@@ -7028,4 +7028,28 @@ O backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Fechar</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Deteta comandos físicos DualShock 3 com um controlador de dispositivo compatível, como o DsHidMini, e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Deteta comandos DualShock 4 por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Deteta comandos DualSense e DualSense Edge por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Deteta comandos GameCube para Nintendo Switch 2 por USB ou Bluetooth e permite remapear os botões.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Deteta os Joy-Con originais da Nintendo Switch e permite remapear os botões, individualmente ou em par.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Acende o botão Home na próxima ligação deste comando.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Regista os intervalos entre relatórios de entrada e os tempos da saída emulada. Pode copiar um resumo na página do registo.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personalizar a visão geral</value>
+  </data>
 </root>

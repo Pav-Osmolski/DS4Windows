@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
+using System.Windows.Controls;
 using DS4Windows;
 using DS4Windows.InputDevices;
 
@@ -15,9 +16,10 @@ public partial class MainWindow
 
     private void ControllerTimingCapture_Click(object sender, RoutedEventArgs e)
     {
-        bool capturing = controllerTimingCapture.IsChecked == true;
+        bool capturing = ((CheckBox)sender).IsChecked == true;
         completedControllerTimingSummary = capturing ? null : BuildControllerTimingSummary();
         ViiperLatencyHistogram.SetEnabled(capturing);
+        controllerTimingCapture.IsChecked = capturing;
         copyControllerTimingBtn.IsEnabled = capturing || completedControllerTimingSummary != null;
         logActionStatus.Text = string.Empty;
     }

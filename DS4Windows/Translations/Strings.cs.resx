@@ -7024,4 +7024,28 @@ Zálohování : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Zavřít</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Rozpozná a umožní přemapovat fyzické ovladače DualShock 3 s kompatibilním ovladačem, například DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Rozpozná a umožní přemapovat ovladače DualShock 4 připojené přes USB nebo Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Rozpozná a umožní přemapovat ovladače DualSense a DualSense Edge připojené přes USB nebo Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Rozpozná a umožní přemapovat ovladače Nintendo Switch 2 GameCube připojené přes USB nebo Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Rozpozná a umožní přemapovat původní ovladače Joy-Con pro Nintendo Switch jednotlivě nebo v páru.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Při příštím připojení tohoto ovladače rozsvítí tlačítko Home.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Zaznamenává mezery mezi vstupními hlášeními a časování emulovaného výstupu. Přehled lze zkopírovat ze stránky protokolu.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Přizpůsobit přehled</value>
+  </data>
 </root>

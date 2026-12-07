@@ -7057,4 +7057,28 @@ De backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Sluiten</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Herkent fysieke DualShock 3-controllers met een compatibel stuurprogramma zoals DsHidMini en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Herkent DualShock 4-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Herkent DualSense- en DualSense Edge-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Herkent Nintendo Switch 2 GameCube-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Herkent originele Nintendo Switch Joy-Con en maakt het toewijzen van knoppen mogelijk, afzonderlijk of als paar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Laat de Home-knop oplichten wanneer deze controller opnieuw verbinding maakt.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registreert de intervallen tussen invoerrapporten en de timing van de geëmuleerde uitvoer. Op de logboekpagina kun je een overzicht kopiëren.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Overzicht aanpassen</value>
+  </data>
 </root>

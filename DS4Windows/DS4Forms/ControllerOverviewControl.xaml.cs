@@ -33,14 +33,26 @@ namespace DS4WinWPF.DS4Forms
         private OutContType? initialOutputController;
         private OutContType? pendingOutputController;
         private MainWindowsViewModel outputControllerViewModel;
-        private LatestPreferenceWriter<OverviewLayoutPreferences> overviewLayoutWriter;
-        private ToggleButton customizationAnchor;
+        public static readonly DependencyProperty LayoutProperty = DependencyProperty.Register(
+            nameof(Layout), typeof(OverviewLayoutPreferences), typeof(ControllerOverviewControl),
+            new PropertyMetadata(new OverviewLayoutPreferences(), OnLayoutChanged));
+
+        public OverviewLayoutPreferences Layout
+        {
+            get => (OverviewLayoutPreferences)GetValue(LayoutProperty);
+            set => SetValue(LayoutProperty, value);
+        }
+
+        private static void OnLayoutChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        {
+            var overview = (ControllerOverviewControl)sender;
+            overview.ArrangeOverviewCards();
+            overview.RefreshWindowsAudioOutput();
+        }
 
         public ControllerOverviewControl()
         {
             InitializeComponent();
-            emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(VisualTreeHelper.GetDpi(this));
-            overviewCustomization.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             controllerStatusPopup.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             DataContextChanged += ControllerOverviewControl_DataContextChanged;
             Unloaded += ControllerOverviewControl_Unloaded;
@@ -50,7 +62,6 @@ namespace DS4WinWPF.DS4Forms
             {
                 if (!IsVisible)
                 {
-                    overviewCustomization.SetCurrentValue(Popup.IsOpenProperty, false);
                     CloseControllerStatus();
                 }
             };
@@ -68,77 +79,14 @@ namespace DS4WinWPF.DS4Forms
             rotation.BeginAnimation(RotateTransform.AngleProperty, spin);
         }
 
-        internal static Thickness GetEmptyCustomizeMargin(DpiScale dpi) =>
-            new(0, 32 / dpi.DpiScaleY, 32 / dpi.DpiScaleX, 0);
-
-        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
-        {
-            base.OnDpiChanged(oldDpi, newDpi);
-            if (emptyOverviewCustomizeButton != null)
-                emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(newDpi);
-        }
-
         private void ControllerOverviewControl_Loaded(object sender, RoutedEventArgs e)
         {
-            emptyOverviewCustomizeButton.Margin = GetEmptyCustomizeMargin(VisualTreeHelper.GetDpi(this));
             WindowsPlaybackProtection.OutputChanged -= WindowsAudioOutput_Changed;
             WindowsPlaybackProtection.OutputChanged += WindowsAudioOutput_Changed;
             WindowsPlaybackProtection.EnsureStarted();
             RefreshWindowsAudioOutput();
             HookOutputControllerViewModel(DataContext as MainWindowsViewModel, true);
-            if (overviewLayoutWriter != null) return;
-
-            var layout = new OverviewLayoutPreferences();
-            var logger = NLog.LogManager.GetLogger(nameof(ControllerOverviewControl));
-            try { layout = SettingsStorage.Current.OverviewLayout; }
-            catch (Exception error) { logger.Warn(error, "Could not load Overview layout preferences."); }
-
-            showQuickProfileHeading.IsChecked = layout.ShowQuickProfileHeading;
-            showFeedback.IsChecked = layout.ShowFeedback;
-            showAudio.IsChecked = layout.ShowAudio;
-            showLevels.IsChecked = layout.ShowLevels;
-            showMicrophone.IsChecked = layout.ShowMicrophone;
-            showInputRate.IsChecked = layout.ShowInputRate;
-            showFactTitles.IsChecked = layout.ShowFactTitles;
-            showWindowsAudioOutput.IsChecked = layout.ShowWindowsAudioOutput;
-            showQuickActions.IsChecked = layout.ShowQuickActions;
-            showEditProfileAction.IsChecked = layout.ShowEditProfileAction;
-            showDeviceOptionsAction.IsChecked = layout.ShowDeviceOptionsAction;
-            showControlPanelAction.IsChecked = layout.ShowControlPanelAction;
-            showLightbarAction.IsChecked = layout.ShowLightbarAction;
-            showGyroCalibrationAction.IsChecked = layout.ShowGyroCalibrationAction;
-            showDisconnectAction.IsChecked = layout.ShowDisconnectAction;
-            compactSpacing.IsChecked = layout.CompactSpacing;
-            overviewLayoutWriter = new(value => SettingsStorage.Current.SetOverviewLayout(value),
-                error => logger.Warn(error, "Could not remember Overview layout preferences."));
-            overviewLayoutWriter.Initialize(layout);
             ArrangeOverviewCards();
-        }
-
-        private void OverviewLayout_Changed(object sender, RoutedEventArgs e)
-        {
-            ArrangeOverviewCards();
-            RefreshWindowsAudioOutput();
-            if (overviewLayoutWriter == null) return;
-            overviewLayoutWriter.Queue(new OverviewLayoutPreferences
-            {
-                ShowQuickProfileHeading = showQuickProfileHeading.IsChecked == true,
-                ShowFeedback = showFeedback.IsChecked == true,
-                ShowAudio = showAudio.IsChecked == true,
-                ShowLevels = showLevels.IsChecked == true,
-                ShowMicrophone = showMicrophone.IsChecked == true,
-                ShowInputRate = showInputRate.IsChecked == true,
-                ShowFactTitles = showFactTitles.IsChecked == true,
-                ShowWindowsAudioOutput = showWindowsAudioOutput.IsChecked == true,
-                ShowQuickActions = showQuickActions.IsChecked == true,
-                ShowEditProfileAction = showEditProfileAction.IsChecked == true,
-                ShowDeviceOptionsAction = showDeviceOptionsAction.IsChecked == true,
-                ShowControlPanelAction = showControlPanelAction.IsChecked == true,
-                ShowLightbarAction = showLightbarAction.IsChecked == true,
-                ShowGyroCalibrationAction = showGyroCalibrationAction.IsChecked == true,
-                ShowDisconnectAction = showDisconnectAction.IsChecked == true,
-                CompactSpacing = compactSpacing.IsChecked == true
-            });
         }
 
         private void ControllerOverviewControl_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -153,16 +101,15 @@ namespace DS4WinWPF.DS4Forms
         {
             if (!IsInitialized || overviewMicrophoneCard == null) return;
 
-            // Hidden labels reclaim space; the shared toolbar keeps both actions anchored.
-            quickProfileHeading.Visibility = showQuickProfileHeading.IsChecked == true &&
-                (showFeedback.IsChecked == true || showAudio.IsChecked == true ||
-                 showLevels.IsChecked == true || showMicrophone.IsChecked == true)
+            // A hidden heading leaves the cards immediately below the summary.
+            quickProfileHeading.Visibility = Layout.ShowQuickProfileHeading &&
+                (Layout.ShowFeedback || Layout.ShowAudio ||
+                 Layout.ShowLevels || Layout.ShowMicrophone)
                 ? Visibility.Visible : Visibility.Collapsed;
-            ArrangeOverviewToolbar();
             bool hasAudio = managedAudioLevelsPanel.Visibility == Visibility.Visible;
-            bool hasLeftCards = showFeedback.IsChecked == true ||
-                (showAudio.IsChecked == true && (hasAudio || nativeUsbHeadsetCard.Visibility == Visibility.Visible));
-            bool hasRightCards = hasAudio && (showLevels.IsChecked == true || showMicrophone.IsChecked == true);
+            bool hasLeftCards = Layout.ShowFeedback ||
+                (Layout.ShowAudio && (hasAudio || nativeUsbHeadsetCard.Visibility == Visibility.Visible));
+            bool hasRightCards = hasAudio && (Layout.ShowLevels || Layout.ShowMicrophone);
             bool split = ActualWidth >= ControllerPageLayout.SplitWidth && hasLeftCards && hasRightCards;
             overviewSecondaryColumn.Width = split ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
             Grid.SetColumn(overviewSecondaryCards, split ? 1 : 0);
@@ -170,59 +117,10 @@ namespace DS4WinWPF.DS4Forms
             overviewPrimaryCards.Margin = split ? new Thickness(0, 0, 6, 0) : default;
             overviewSecondaryCards.Margin = split ? new Thickness(6, 0, 0, 0) : default;
             bool alignAudioCards = split && hasAudio &&
-                showAudio.IsChecked == true && showMicrophone.IsChecked == true;
+                Layout.ShowAudio && Layout.ShowMicrophone;
             var audioAlignment = alignAudioCards ? VerticalAlignment.Stretch : VerticalAlignment.Top;
             overviewAudioCard.VerticalAlignment = audioAlignment;
             overviewMicrophoneCard.VerticalAlignment = audioAlignment;
-        }
-
-        private void ArrangeOverviewToolbar()
-        {
-            if (quickProfileHeading == null || windowsAudioRoute == null) return;
-            bool showAudioRoute = windowsAudioRoute.Visibility == Visibility.Visible;
-            Grid.SetRow(quickProfileHeading, showAudioRoute ? 3 : 1);
-            Grid.SetColumnSpan(quickProfileHeading, showAudioRoute ? 2 : 1);
-            quickProfileHeading.Margin = showAudioRoute
-                ? new Thickness(0, 0, 0, 12) : new Thickness(0, 0, 12, 0);
-        }
-
-        private void OverviewCustomize_Click(object sender, RoutedEventArgs e)
-        {
-            var anchor = (ToggleButton)sender;
-            if (anchor.IsChecked != true)
-            {
-                overviewCustomization.IsOpen = false;
-                return;
-            }
-
-            customizationAnchor = anchor;
-            overviewCustomization.PlacementTarget = anchor;
-            anchor.SetCurrentValue(IsHitTestVisibleProperty, false);
-            overviewCustomization.IsOpen = true;
-        }
-
-        private void OverviewCustomize_VisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            if (e.NewValue is false && ReferenceEquals(sender, customizationAnchor))
-                overviewCustomization.IsOpen = false;
-        }
-
-        private void OverviewCustomization_Opened(object sender, EventArgs e)
-        {
-            if (controllerCustomizationOptions.Visibility == Visibility.Visible)
-                showQuickProfileHeading.Focus();
-            else
-                showQuickActions.Focus();
-        }
-
-        private void OverviewCustomization_Closed(object sender, EventArgs e)
-        {
-            if (customizationAnchor != null)
-            {
-                customizationAnchor.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
-                customizationAnchor.SetCurrentValue(IsHitTestVisibleProperty, true);
-            }
-            customizationAnchor = null;
         }
 
         private static CustomPopupPlacement[] PlaceOverviewCustomization(Size popup, Size target, Point offset) =>
@@ -230,15 +128,6 @@ namespace DS4WinWPF.DS4Forms
                 new(new Point(target.Width - popup.Width, target.Height + 4), PopupPrimaryAxis.Horizontal),
                 new(new Point(target.Width - popup.Width, -popup.Height - 4), PopupPrimaryAxis.Horizontal)
             ];
-
-        private void OverviewCustomization_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key != Key.Escape) return;
-            ToggleButton anchor = customizationAnchor;
-            overviewCustomization.IsOpen = false;
-            anchor?.Focus();
-            e.Handled = true;
-        }
 
         private void ControllerOverviewControl_DataContextChanged(object sender,
             DependencyPropertyChangedEventArgs e)
@@ -255,7 +144,6 @@ namespace DS4WinWPF.DS4Forms
             RoutedEventArgs e)
         {
             CloseControllerStatus();
-            overviewCustomization.IsOpen = false;
             WindowsPlaybackProtection.OutputChanged -= WindowsAudioOutput_Changed;
             HookOutputControllerViewModel(outputControllerViewModel, false);
         }
@@ -322,12 +210,9 @@ namespace DS4WinWPF.DS4Forms
 
         internal void ApplyWindowsAudioOutput(WindowsPlaybackProtection.Output output)
         {
-            windowsAudioRoute.Visibility = showWindowsAudioOutput.IsChecked != true || string.IsNullOrEmpty(output?.Name)
+            windowsAudioRoute.Visibility = !Layout.ShowWindowsAudioOutput || string.IsNullOrEmpty(output?.Name)
                 ? Visibility.Collapsed : Visibility.Visible;
-            ArrangeOverviewToolbar();
             windowsAudioOutputText.Text = UiText.Format("Windows audio output: {0}", output?.Name ?? "");
-            windowsSoundSettingsButton.Content = UiText.Get("Sound settings");
-            windowsSoundSettingsButton.ToolTip = UiText.Get("Choose the Windows playback device used by your games and apps.");
             int slot = output?.ControllerIndex ?? -1;
             bool forwarding = slot >= 0 && slot < ControlService.MAX_DS4_CONTROLLER_COUNT &&
                 Global.DualSenseEnableSpeakerOutput[slot];
@@ -340,11 +225,6 @@ namespace DS4WinWPF.DS4Forms
                 : UiText.Get("Windows is sending audio to a virtual controller. Choose your usual speakers or headphones in Sound settings, or enable controller audio forwarding for that controller.");
         }
 
-        private void WindowsSoundSettings_Click(object sender, RoutedEventArgs e)
-        {
-            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:sound") { UseShellExecute = true }); }
-            catch (Exception error) { NLog.LogManager.GetCurrentClassLogger().Warn(error, "Could not open Windows Sound settings."); }
-        }
 
         private void OverviewInputRate_ToolTipOpening(object sender, ToolTipEventArgs e)
         {

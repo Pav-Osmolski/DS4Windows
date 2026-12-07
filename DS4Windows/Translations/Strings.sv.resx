@@ -7027,4 +7027,28 @@ och backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Stäng</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Identifierar fysiska DualShock 3-handkontroller med en kompatibel drivrutin som DsHidMini och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Identifierar DualShock 4-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Identifierar DualSense- och DualSense Edge-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Identifierar Nintendo Switch 2 GameCube-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Identifierar ursprungliga Nintendo Switch Joy-Con och gör det möjligt att mappa om knapparna var för sig eller i par.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Tänder Home-knappen nästa gång den här handkontrollen ansluts.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registrerar intervallen mellan inmatningsrapporter och tidpunkterna för den emulerade utmatningen. En sammanfattning kan kopieras från loggsidan.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Anpassa översikten</value>
+  </data>
 </root>

@@ -294,7 +294,9 @@ namespace DS4Windows.InputDevices
                     cState.ds4Timestamp = (ushort)((tempStamp / 16) % ushort.MaxValue);
                     timeStampPrevious = tempStamp;
 
-                    fixed (byte* pbInput = &featureReport[41+reportOffset], pbGyro = gyro, pbAccel = accel)
+                    int sensorOffset = reportOffset + DS3MotionSample.ReportOffset;
+                    cState.DS3Motion = DS3MotionSample.ReadSxs(featureReport.AsSpan(sensorOffset));
+                    fixed (byte* pbInput = &featureReport[sensorOffset], pbGyro = gyro, pbAccel = accel)
                     {
                         for (int i = 0; i < 6; i++)
                         {

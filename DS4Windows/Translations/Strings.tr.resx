@@ -7051,4 +7051,28 @@ backup için: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>DsHidMini gibi uyumlu bir sürücü kullanan fiziksel DualShock 3 kumandalarını algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>DualShock 4 kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>DualSense ve DualSense Edge kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Nintendo Switch 2 GameCube kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Orijinal Nintendo Switch Joy-Con kumandalarını algılar ve düğmelerin tek tek veya çift olarak yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Bu kumanda bir daha bağlandığında Home düğmesinin ışığını yakar.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Giriş raporları arasındaki süreyi ve emüle edilen çıkışın zamanlamasını kaydeder. Günlük sayfasından bir özet kopyalayabilirsiniz.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Genel Bakışı Özelleştir</value>
+  </data>
 </root>

@@ -1351,6 +1351,7 @@ namespace DS4WinWPF.DS4Forms
             Closed += ProfileEditor_Closed;
             profileSettingsVM.JoyConPresentationChanged += JoyConPresentationChanged;
             profileSettingsVM.MainColorEdited += PreviewMainLightbarColor;
+            profileSettingsVM.RumbleBoostChanged += RefreshRumblePreview;
 
             profileSettingsVM.LSDeadZoneChanged += UpdateReadingsLsDeadZone;
             profileSettingsVM.RSDeadZoneChanged += UpdateReadingsRsDeadZone;
@@ -1368,6 +1369,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void UnregisterEvents()
         {
+            profileSettingsVM.RumbleBoostChanged -= RefreshRumblePreview;
             if (gyroOutModeCombo != null) gyroOutModeCombo.SelectionChanged -= GyroOutModeCombo_SelectionChanged;
             if (outConTypeCombo != null) outConTypeCombo.SelectionChanged -= OutConTypeCombo_SelectionChanged;
             mappingListBox.SelectionChanged -= MappingListBox_SelectionChanged;
@@ -2595,6 +2597,17 @@ namespace DS4WinWPF.DS4Forms
             device.SetRumblePreview(
                 profileSettingsVM.LightRumbleActive, strength,
                 profileSettingsVM.HeavyRumbleActive, strength);
+        }
+
+        private void RefreshRumblePreview(object sender, EventArgs e)
+        {
+            if (!profileSettingsVM.LightRumbleActive &&
+                !profileSettingsVM.HeavyRumbleActive) return;
+
+            DS4Device device = ResolveControllerContext(profileSettingsVM.Device,
+                triggerPreviewDeviceIndex);
+            if (device != null)
+                PublishRumblePreview(device, ResolvePreviewRumbleBoost(device));
         }
 
         private int ResolvePreviewRumbleBoost(DS4Device device)

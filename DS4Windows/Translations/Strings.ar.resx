@@ -7032,4 +7032,28 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>إغلاق</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualShock 3 الفعلية وأعد تعيين أزرارها باستخدام برنامج تشغيل متوافق مثل DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualShock 4 وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualSense وDualSense Edge وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>اكتشف وحدة تحكم Nintendo Switch 2 GameCube وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم Joy-Con الأصلية لجهاز Nintendo Switch وأعد تعيين أزرارها، منفردة أو كزوج.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>أضئ زر Home عند توصيل وحدة التحكم هذه في المرة القادمة.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>سجّل الفواصل بين تقارير إدخال وحدة التحكم وتوقيت الإخراج المحاكى. يمكنك نسخ ملخص من صفحة السجل.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>تخصيص النظرة العامة</value>
+  </data>
 </root>

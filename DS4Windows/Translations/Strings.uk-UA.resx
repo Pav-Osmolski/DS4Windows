@@ -7024,4 +7024,28 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Закрити</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Виявляє фізичні контролери DualShock 3 із сумісним драйвером, як-от DsHidMini, і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Виявляє контролери DualShock 4 через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Виявляє контролери DualSense і DualSense Edge через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Виявляє контролери GameCube для Nintendo Switch 2 через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Виявляє оригінальні контролери Joy-Con для Nintendo Switch і дає змогу перепризначати кнопки окремо або в парі.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Вмикає підсвічування кнопки Home під час наступного під’єднання цього контролера.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Записує інтервали між звітами введення й часові показники емульованого виведення. Підсумок можна скопіювати зі сторінки журналу.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Налаштувати огляд</value>
+  </data>
 </root>

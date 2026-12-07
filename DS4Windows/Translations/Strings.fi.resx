@@ -7051,4 +7051,28 @@ Varmuuskopiointi : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Sulje</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Tunnistaa fyysiset DualShock 3 -ohjaimet, jotka käyttävät yhteensopivaa ajuria, kuten DsHidMiniä, ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Tunnistaa DualShock 4 -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Tunnistaa DualSense- ja DualSense Edge -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Tunnistaa Nintendo Switch 2 GameCube -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Tunnistaa alkuperäiset Nintendo Switchin Joy-Con-ohjaimet ja mahdollistaa painikkeiden uudelleenmäärityksen erikseen tai parina.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Sytyttää Home-painikkeen valon, kun ohjain yhdistetään seuraavan kerran.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Tallentaa syöteraporttien välit ja emuloidun lähdön ajoituksen. Yhteenvedon voi kopioida lokisivulta.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Mukauta yleiskatsausta</value>
+  </data>
 </root>

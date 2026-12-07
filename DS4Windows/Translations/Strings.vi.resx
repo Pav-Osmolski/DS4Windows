@@ -7029,4 +7029,28 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualShock 3 vật lý dùng trình điều khiển tương thích, chẳng hạn như DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualShock 4 qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualSense và DualSense Edge qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm GameCube cho Nintendo Switch 2 qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại Joy-Con đời đầu của Nintendo Switch, dùng riêng lẻ hoặc theo cặp.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Bật đèn nút HOME vào lần kết nối tiếp theo của tay cầm này.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Ghi lại khoảng cách giữa các báo cáo đầu vào và thời gian đầu ra giả lập. Bạn có thể sao chép bản tóm tắt từ trang nhật ký.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Tùy chỉnh tổng quan</value>
+  </data>
 </root>

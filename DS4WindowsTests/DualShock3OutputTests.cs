@@ -33,6 +33,27 @@ public sealed class DualShock3OutputTests
     }
 
     [TestMethod]
+    public void SxsMotionSurvivesMappedStateCopiesAndUsesNativeUsbByteOrder()
+    {
+        byte[] sxs = [0x12, 0x01, 0x34, 0x02, 0x56, 0x03, 0x78, 0x00];
+        var source = new DS4State { DS3Motion = DS3MotionSample.ReadSxs(sxs) };
+        var mapped = new DS4State { LX = 91 };
+        source.Clone().CopyExtrasTo(mapped);
+        var output = new DS4State();
+        mapped.CopyTo(output);
+
+        byte[] report = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock3, output, -1);
+        CollectionAssert.AreEqual(new byte[] { 1, 0x12, 2, 0x34, 3, 0x56, 0, 0x78 }, report[41..49]);
+        Assert.AreEqual((byte)91, report[6]);
+        sxs[1] = byte.MaxValue;
+        source.DS3Motion = DS3MotionSample.ReadSxs(sxs);
+        source.CopyExtrasTo(mapped);
+        Assert.IsNull(mapped.DS3Motion);
+        CollectionAssert.AreEqual(new byte[] { 2, 0, 2, 0, 2, 113, 2, 0 },
+            DualShock3OutputReport.Build(mapped, -1)[41..49]);
+    }
+
+    [TestMethod]
     public void TwoButtonChordWinsAndAxisUsesTheCurrentInput()
     {
         var layers = new[]

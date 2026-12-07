@@ -37,6 +37,9 @@
 
         <local:AppFooterControl x:Name="footerControl" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" />
         <TabControl x:Name="mainTabCon" DockPanel.Dock="Top" SelectionChanged="MainTabCon_SelectionChanged" Style="{StaticResource BridgeMainTabControlStyle}">
+            <TabControl.Tag>
+                <local:OverviewHeaderActionsControl x:Name="overviewHeaderActions" />
+            </TabControl.Tag>
             <TabItem x:Name="overviewTab" Header="{lex:Loc Strings:UI_D4B1EA5708DD5329}" Tag="&#xE80F;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_A063C90272AC00A9}">
                 <DockPanel>
                     <Border x:Name="overviewSaveFailurePanel" DockPanel.Dock="Top" Visibility="Collapsed" Margin="24,12,24,0" Padding="16" BorderThickness="1" BorderBrush="{DynamicResource BorderColor}">
@@ -47,6 +50,7 @@
                         </DockPanel>
                     </Border>
                 <local:ControllerOverviewControl x:Name="controllerOverviewControl"
+                                                 Layout="{Binding Layout, ElementName=overviewHeaderActions}"
                                                  EditProfileRequested="ControllerOverview_EditProfileRequested"
                                                  ControllerDetailsRequested="ControllerOverview_ControllerDetailsRequested"
                                                  ControllerInfoRequested="ControllerOverview_ControllerInfoRequested"
@@ -147,25 +151,28 @@
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                    <Border Background="{DynamicResource CardBackgroundColor}"
-                                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                                            CornerRadius="3" Padding="10,5" Height="28" VerticalAlignment="Top">
-                                        <Border.RenderTransform>
-                                            <TranslateTransform Y="0.5" />
-                                        </Border.RenderTransform>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
-                                            <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SuccessColor}" />
-                                        </StackPanel>
-                                    </Border>
-<Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}" ToolTip="{lex:Loc Strings:ControllerInfoHelp}"
-                                    HorizontalAlignment="Right" Margin="0,9,0,0" Click="ControllerCardInfo_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                                    <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                        <Border x:Name="controllerCardBattery" Background="{DynamicResource CardBackgroundColor}"
+                                                BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
+                                                CornerRadius="3" Padding="10,4" VerticalAlignment="Top"
+                                                Height="{Binding ActualHeight, ElementName=controllerCardInfoButton}">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform Y="0.5" />
+                                            </Border.RenderTransform>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
+                                                <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SuccessColor}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}"
+                                                ToolTip="{lex:Loc Strings:ControllerInfoHelp}" HorizontalAlignment="Right"
+                                                Margin="0,9,0,0" Click="ControllerCardInfo_Click">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14"
+                                                           VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
                                     </StackPanel>
 
                                     <Separator Grid.Row="1" Grid.ColumnSpan="2" Margin="0,15,0,14"
@@ -948,7 +955,7 @@
                                         <CheckBox x:Name="gameBarBluetoothRecoveryCk" Content="{lex:Loc Strings:GameBarBluetoothInputRecoveryLabel}" IsChecked="{Binding GameBarBluetoothInputRecovery}" ToolTip="{lex:Loc Strings:GameBarBluetoothInputRecoveryDescription}" Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc DisconnectFromBtWhenStopping}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding DisconnectBTStop}" ToolTip="{lex:Loc Strings:UI_27C4E6B16BC97DCA}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc QuickCharge}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding QuickCharge}" ToolTip="{lex:Loc Resources:QuickCharge}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
-                                        <CheckBox Content="{lex:Loc AutomaticallyEnableControllerSupport}" Margin="{StaticResource spaceMargin}"
+                                        <CheckBox x:Name="automaticallyEnableControllerSupportCk" Content="{lex:Loc AutomaticallyEnableControllerSupport}" Margin="{StaticResource spaceMargin}"
                                                   IsChecked="{Binding AutomaticallyEnableControllerSupport, Mode=OneWay}" Click="AutomaticallyEnableControllerSupport_Click"
                                                   ToolTip="{lex:Loc AutomaticallyEnableControllerSupportTip}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <Button x:Name="deviceOptionSettingsBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0" MinWidth="140" Content="{lex:Loc DeviceOptions}" Click="DeviceOptionSettingsBtn_Click" VerticalAlignment="Center" />
@@ -1401,6 +1408,7 @@
                                           VerticalAlignment="Center" VerticalContentAlignment="Center"
                                           ToolTip="{lex:Loc Strings:UI_635661E968564E2C}" />
                                 <CheckBox x:Name="controllerTimingCapture" Content="{lex:Loc Strings:ControllerTimingDiagnostics}"
+                                          ToolTip="{lex:Loc Strings:ControllerTimingDiagnosticsTip}"
                                           Click="ControllerTimingCapture_Click" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"
                                           MinHeight="34" Margin="0,0,0,8" VerticalAlignment="Center" VerticalContentAlignment="Center" />
                             </WrapPanel>

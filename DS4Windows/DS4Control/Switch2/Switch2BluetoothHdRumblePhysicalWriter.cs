@@ -185,7 +185,7 @@ internal sealed class Switch2BluetoothHdRumblePhysicalWriter :
     private readonly ulong transportGeneration;
     private readonly Func<ulong> submissionClock;
     private readonly byte[] pendingPayload = new byte[
-        Switch2BluetoothHdRumbleCodec.ProControllerPayloadLength];
+        Switch2GameCubeRumble.BluetoothReportLength];
 
     private Switch2HdRumblePhysicalSubmission pendingSubmission;
     private byte nextCounter;
@@ -285,7 +285,7 @@ internal sealed class Switch2BluetoothHdRumblePhysicalWriter :
                 !SubmissionEquals(pendingSubmission, submission))
             {
                 Span<byte> encoded = stackalloc byte[
-                    Switch2BluetoothHdRumbleCodec.ProControllerPayloadLength];
+                    Switch2GameCubeRumble.BluetoothReportLength];
                 byte counter = nextCounter;
                 bool encodedOk;
                 int length = PayloadLengthFor(model);
@@ -367,7 +367,7 @@ internal sealed class Switch2BluetoothHdRumblePhysicalWriter :
     internal static int PayloadLengthFor(Switch2ControllerModel model) =>
         model switch
         {
-            Switch2ControllerModel.GameCube => Switch2GameCubeRumble.BluetoothCommandLength,
+            Switch2ControllerModel.GameCube => Switch2GameCubeRumble.BluetoothReportLength,
             Switch2ControllerModel.ProController2 =>
                 Switch2BluetoothHdRumbleCodec.ProControllerPayloadLength,
             Switch2ControllerModel.JoyCon2Left or
@@ -379,7 +379,7 @@ internal sealed class Switch2BluetoothHdRumblePhysicalWriter :
     internal static Guid CharacteristicUuidFor(
         Switch2ControllerModel model) => model switch
         {
-            Switch2ControllerModel.GameCube => new Guid("af95885e-44b3-4a24-9cf0-483cc129469a"),
+            Switch2ControllerModel.GameCube => Switch2GameCubeRumble.BluetoothCharacteristicUuid,
             Switch2ControllerModel.ProController2 =>
                 ProController2CharacteristicUuid,
             Switch2ControllerModel.JoyCon2Left =>

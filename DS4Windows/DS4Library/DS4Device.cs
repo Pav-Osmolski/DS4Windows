@@ -2549,20 +2549,16 @@ namespace DS4Windows
                     btPollRate, Volatile.Read(ref
                         bluetoothAudioDefaultInputIntervalOverride) != 0);
                 outReportBuffer[1] = (byte)(0xC0 | effectivePollRate);
-                // The upper transport bits are mandatory on ordinary DS4 BT
-                // effects. Preserve mode 1 while microphone streaming is
-                // armed; sending a later A0 effect would otherwise switch the
-                // controller back to speaker-only input. Mode 2 (A2), used by
-                // the speaker-only references, starves ordinary HID input on
-                // genuine CUH-ZCT2 hardware.
-                outReportBuffer[2] = bluetoothAudio.MicrophoneEnabled ?
-                    (byte)0xA1 : (byte)0xA0;
+                bool sonyEffects = IsGenuineBluetoothDualShock4();
+                // The Copycat option selects the legacy effects header for
+                // controllers that advertise Sony IDs but use different firmware.
+                outReportBuffer[2] = GetBluetoothEffectsMode(nativeOptionsStore?.IsCopyCat == true,
+                    bluetoothAudio.MicrophoneEnabled);
 
                 // Headphone volume L (0x10), Headphone volume R (0x20), Mic volume (0x40), Speaker volume (0x80)
                 // enable rumble (0x01), lightbar (0x02), flash (0x04). Default: 0x07
                 outReportBuffer[3] = outputFeaturesByte;
-                outReportBuffer[4] = IsGenuineBluetoothDualShock4() ?
-                    (byte)0x00 : (byte)0x04;
+                outReportBuffer[4] = sonyEffects ? (byte)0x00 : (byte)0x04;
 
                 outReportBuffer[6] = currentHap.rumbleState.RumbleMotorStrengthRightLightFast; // fast motor
                 outReportBuffer[7] = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow; // slow motor
@@ -2616,6 +2612,12 @@ namespace DS4Windows
                 change = change || currentHap.dirty;
                 haptime = haptime || change;
             }
+        }
+
+        internal static byte GetBluetoothEffectsMode(bool copycat, bool microphoneEnabled)
+        {
+            if (copycat) return 0;
+            return microphoneEnabled ? (byte)0xA1 : (byte)0xA0;
         }
 
         private bool sendOutputReport(bool synchronous, bool force = false,
