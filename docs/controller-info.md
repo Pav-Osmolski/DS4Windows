@@ -33,6 +33,18 @@ If the output controller changes, refresh to read its new information. If the
 physical controller disconnects, the last snapshot remains available to copy.
 Review identifiers such as serial numbers before sharing copied information.
 
+## Firmware updates
+
+On **Physical controller**, select **Firmware updates…** beside **Refresh**.
+DualSense and DualSense Edge open PlayStation Accessories when installed, or
+Sony's download page. Supported Switch controllers open Nintendo's instructions
+for updating from the console. Some third-party controllers open their
+manufacturer's support page.
+
+Use the manufacturer's updater to check what's available and install it.
+DS4Windows shows the firmware details the connected controller reports. The
+button appears for physical controllers with a known manufacturer update route.
+
 ## Backend requirement
 
 Controller info was introduced with DS4Windows 5.0.49 and VIIPER 0.1.16. Use the

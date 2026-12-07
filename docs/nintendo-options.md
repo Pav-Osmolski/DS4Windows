@@ -28,8 +28,9 @@ Choose **GameCube Controller** in the Overview or Profile Editor output
 selector to present Nintendo's wireless Switch 2 controller to Windows.
 On controllers such as DualSense, full L2/R2 travel produces the GameCube
 trigger's digital click. Partial travel stays analog. A physical GameCube
-controller sends travel and clicks separately. Open **Device Options** and
-enable **GameCube Controller Support** to allow new physical USB and Bluetooth
+controller sends travel and clicks separately. If its analog reading falls just
+short at full pull, the physical click brings the trigger to full output. Open
+**Device Options** and enable **GameCube Support** to allow new physical USB and Bluetooth
 connections. Physical GameCube support is off by default. The virtual output
 remains available independently.
 

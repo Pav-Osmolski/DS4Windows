@@ -186,6 +186,26 @@ briefly while an active backend is repaired.
 Setup logs are under `%ProgramData%\DS4Windows\Installer`; use Open log or
 Copy diagnostics from the installer when available.
 
+### Controller input drops or pauses during play
+
+Use **Controller info** to identify the emulated output. DS4Windows 5.0.94 and
+VIIPER 0.1.23 address delays in the Xbox One / Series feedback acknowledgement
+and stalls in the Xbox 360, legacy DualShock 4, Switch 2 Pro and GameCube
+feedback streams. The Xbox One / Series fix applies to any physical controller
+using that emulated output.
+
+If it still happens, turn on **Controller timing diagnostics** in **Log** or
+**Device Options**, and follow the [VIIPER debug capture steps](#capture-viipers-own-debug-log).
+Note the approximate time of the dropout and whether restarting the controller,
+the game or the service restores input. Copy the timing summary and attach
+both logs.
+
+For Xbox One / Series, match `sequence` and `publishedUs` in the two logs.
+The DS4Windows log records dispatcher start and acknowledgement write time for
+slow or failed feedback. It can also report a direct DualShock 4 HID write when
+one was observed. The VIIPER log records receipt of slow or rejected
+acknowledgements. Some feedback changes are accepted without a direct HID write.
+
 ## Setup stops after the USB/IP replacement reboot
 
 Driver replacement has two phases: remove the old package, restart Windows, then
@@ -426,6 +446,14 @@ updated start. It also covers older portable updater workers and verified
 recovery archives. Current files, profiles, settings, and unresolved recovery
 folders are preserved. Avoid manually deleting active backend
 files to reduce storage ([#83](https://github.com/Pav-Osmolski/DS4Windows/issues/83)).
+
+### A portable update reports an interrupted transaction
+
+Retry from the existing portable copy. DS4Updater 2.0.12 can recover a
+partially applied update after DS4Windows closes when the transaction journal
+and the affected files can be verified. If it still stops, keep the journal
+named in the error and share the error text. **Update storage** can remove older
+verified recovery archives once they fall outside your retention setting.
 
 ## Game prompts, controller metadata or pressure readings look wrong
 

@@ -192,6 +192,13 @@ options are in **Settings > Controllers > Device Options**; optional Moonlight/S
 must be enabled separately. Some devices, including DualShock 3, need their
 own compatible driver setup.
 
+If DS4Windows recognizes a physical controller whose family is disabled, it can
+show a reminder to enable that family in **Device Options**. To let DS4Windows
+enable recognized physical controller families as they connect, tick
+**Automatically enable controller support** in **Settings → Controllers** or
+under **Controllers** in **Device Options**. The option starts off. Controller
+families you manually disable stay disabled.
+
 For **Switch 2 Pro**, use USB or DS4Windows' Bluetooth discovery and
 association controls in **Settings → Controllers**. For **Joy-Con 2**, use those Bluetooth
 controls. Put the controller into pairing mode and associate it there. See
@@ -243,6 +250,9 @@ Current fork builds check this repository and use the matching fork DS4Updater
 (2.0.10 or newer) for supported installed/portable updates. Configure checks under
 **Settings → Updates & tools**, or install manually from
 [Pav-Osmolski/DS4Windows Releases](https://github.com/Pav-Osmolski/DS4Windows/releases).
+When you start a portable update from DS4Windows, it downloads and verifies
+DS4Updater for you. The updater runs separately so it can finish replacing the
+application files after DS4Windows closes.
 
 ## If something isn't working
 

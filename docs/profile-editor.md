@@ -243,6 +243,10 @@ enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
 Your selected gyro mode and activation settings still apply. Quick hand
 movements can affect the estimate because it uses the accelerometer.
 
+With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
+emulated output, DS4Windows also passes the physical motion readings to the
+virtual controller for software that reads them.
+
 ### Stick-based gyro activation
 
 Under **Gyro > Stick-based gyro activation**, choose a mode, stick and movement
@@ -289,6 +293,10 @@ you use it.
 Choose **Generic Joystick** under **Emulated controller** to configure axis
 layout, trigger behaviour and numbered button assignments. See the
 [Generic Joystick setup guide](directinput-preview-guide.md).
+
+Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
+to preview the motors at the profile's current rumble strength. Changes to the
+strength apply while a test is running.
 
 ### DualShock 3 output pressure
 

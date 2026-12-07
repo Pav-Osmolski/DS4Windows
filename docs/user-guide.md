@@ -10,15 +10,17 @@ selected by your profile. Available settings depend on the controller and connec
 ![Overview dashboard](images/site/overview.webp)
 
 Start here for a summary of your connected controller, active profile and backend status.
-Use **Customize** beside **Sound settings** to choose which cards to
+**Sound settings** and **Customize** are in the main window header, including
+when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
 show, hide the input report rate or the titles beside its summary icons, or use
 compact spacing. Icons and their tooltips remain available when titles are hidden, and the layout
 keeps exactly the same spacing and height.
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
-when it appears below the toolbar and reclaim that row. **Show Windows audio output** hides the output description;
-**Sound settings** and **Customize** remain available in the same position. When the audio description is hidden, toggling the heading beside these buttons preserves the card positions and the spacing above and below the buttons. The heading also hides automatically when all four
-quick-control sections are unticked; your heading preference is preserved.
+when it appears above the quick controls. The heading also hides automatically
+when all four quick-control sections are unticked. **Show Windows audio output**
+toggles the Windows playback device name at the top of **Output levels &
+processing**, above **Controller speaker**.
 Overview remembers these choices separately from your controller profiles.
 
 The controller status badge and battery sit on the same line. The battery percentage reserves space for `100%+`, so changing digit counts or charging state keeps the badge and battery icon in place. Status labels share one baseline, including labels with descending letters such as Ready. Select the status
@@ -26,8 +28,8 @@ badge to read the full status message in a popover; messages do not increase the
 controller card height. Select it again, press Escape, or click outside to close.
 The badge background highlights on hover; the arrow keeps its status colour and rotates when opened, following Windows’ animation setting.
 
-**Controller info** on the controller summary card opens information for that
-selected controller.
+[**Controller info**](controller-info.md) on the summary card opens physical and
+virtual device information and provides firmware update guidance where available.
 
 The **Overview footer** stays above the app-wide service footer as you scroll.
 **Device Options** and the Windows Game Controllers **Control Panel** are
@@ -665,12 +667,17 @@ reopen DS4Windows normally. Use **Capture instructions** for the steps and
 after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
 
 For an input-delay comparison, turn on **Controller timing diagnostics** in
-**Log**, reproduce the problem, then turn it off and choose **Copy timing
+**Log** or in the **Diagnostics** section of **Device Options**, reproduce the
+problem, then turn it off and choose **Copy timing
 summary**. Keep the controller connected until you have copied the results.
 The summary lists gaps between reports observed by DS4Windows and, when
 available, delays along the virtual output path. Each new capture starts a fresh
 sample. On Overview, hover over **Input rate** to see the longest recent input
 gap without starting a capture.
+
+For Xbox One / Series output, the same capture adds details about slow and
+failed feedback to the app log. Pair it with the VIIPER debug log to compare
+[the feedback timestamps](troubleshooting.md#controller-input-drops-or-pauses-during-play).
 
 **Keep stored logs for up to** offers 1, 7, 14, 30 or 90 days; the default is
 **30 days**. The preference persists across restarts. Archives also rotate daily
