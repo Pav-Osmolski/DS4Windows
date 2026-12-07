@@ -236,7 +236,10 @@ public sealed class XboxOneFeedbackOutputPolicyTests
 
     [TestMethod]
     [DoNotParallelize]
-    public void ProductionXboxFeedbackCallbackConsumesDisabledOutputWithoutBypassingSession()
+    [DataRow(false)]
+    [DataRow(true)]
+    public void ProductionXboxFeedbackCallbackNeutralizesSuppressedApplyThroughItsOwner(
+        bool expired)
     {
         const BindingFlags privateInstance = BindingFlags.Instance |
             BindingFlags.NonPublic;
@@ -270,12 +273,13 @@ public sealed class XboxOneFeedbackOutputPolicyTests
                 CreateDelegate(typeof(Func<byte[], int, bool>), output);
 
             bool Publish(ulong sequence, ControllerFeedbackCommand command =
-                ControllerFeedbackCommand.Apply, ulong generation = 5)
+                ControllerFeedbackCommand.Apply, ulong generation = 5, bool stale = false)
             {
                 Assert.IsTrue(ControllerFeedbackClock.TryGetTimestampMicroseconds(
                     out ulong now));
                 ControllerFeedbackFrame frame = Frame(sequence, command,
-                    deviceGeneration: generation, timestamp: now, ttl: 250_000);
+                    deviceGeneration: generation,
+                    timestamp: stale ? now - 250_000 : now, ttl: 250_000);
                 byte[] wire = new byte[ControllerFeedbackFrame.SerializedLength];
                 Assert.IsTrue(frame.TryWriteTo(wire));
                 return apply(wire, wire.Length);
@@ -285,14 +289,16 @@ public sealed class XboxOneFeedbackOutputPolicyTests
             Assert.IsTrue(Publish(1));
             Assert.IsTrue(target.LastHeavy != 0 && target.LastLight != 0);
 
-            Global.EnableOutputDataToDS4[0] = false;
-            Assert.IsTrue(Publish(2),
-                "A valid disabled-output command must not reject the broker.");
+            Global.EnableOutputDataToDS4[0] = expired;
+            Assert.IsTrue(Publish(2, stale: expired),
+                "A valid suppressed Apply must be consumed by its physical owner.");
             Assert.AreEqual((byte)0, target.LastHeavy);
             Assert.AreEqual((byte)0, target.LastLight);
             int writesAfterSuppression = target.RumbleCalls;
-            Assert.IsFalse(Publish(2));
-            Assert.IsFalse(Publish(3, generation: 55));
+            Assert.IsFalse(Publish(2, stale: expired));
+            Assert.IsFalse(Publish(3, generation: 55, stale: expired));
+            Assert.IsFalse(Publish(3, ControllerFeedbackCommand.Neutral, stale: true));
+            Assert.IsFalse(Publish(3, ControllerFeedbackCommand.Stop, stale: true));
             Assert.AreEqual(writesAfterSuppression, target.RumbleCalls,
                 "Replays and wrong-lifetime frames must not reach the target.");
 
