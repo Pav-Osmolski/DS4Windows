@@ -7075,4 +7075,13 @@ Sokongan : </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Sesuaikan Gambaran Keseluruhan</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Kemas kini perisian tegar…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Semak kemas kini perisian tegar pada peranti yang disambungkan kepada alat kawalan fizikal.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Alat atau arahan kemas kini perisian tegar tidak dapat dibuka.</value>
+  </data>
 </root>

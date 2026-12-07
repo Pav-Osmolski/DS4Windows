@@ -7052,4 +7052,13 @@ Backup : </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>概要をカスタマイズ</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>ファームウェアの更新…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>実機のコントローラーを接続している機器で、ファームウェアの更新を確認してください。</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>ファームウェアの更新ツールまたは手順を開けませんでした。</value>
+  </data>
 </root>

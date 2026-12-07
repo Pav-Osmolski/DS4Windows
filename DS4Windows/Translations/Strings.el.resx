@@ -7077,4 +7077,13 @@ Example: whyme_DS4Windows</value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Προσαρμογή επισκόπησης</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Ενημερώσεις υλικολογισμικού…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Ελέγξτε για ενημερώσεις υλικολογισμικού στη συσκευή με την οποία είναι συνδεδεμένο το φυσικό χειριστήριο.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό να ανοίξει το εργαλείο ή οι οδηγίες ενημέρωσης του υλικολογισμικού.</value>
+  </data>
 </root>

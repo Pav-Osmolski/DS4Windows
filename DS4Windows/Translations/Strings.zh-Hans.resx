@@ -7219,4 +7219,13 @@
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>自定义概览</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>固件更新…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>请在实体手柄所连接的设备上检查固件更新。</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>无法打开固件更新工具或说明。</value>
+  </data>
 </root>

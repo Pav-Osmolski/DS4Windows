@@ -7081,4 +7081,13 @@ De backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Overzicht aanpassen</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-updates…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Controleer op firmware-updates op het apparaat waarmee de fysieke controller is verbonden.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Het programma of de instructies voor firmware-updates konden niet worden geopend.</value>
+  </data>
 </root>

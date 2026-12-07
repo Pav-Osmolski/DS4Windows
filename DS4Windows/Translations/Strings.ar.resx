@@ -7056,4 +7056,13 @@ Backup : </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>تخصيص النظرة العامة</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>تحديثات البرنامج الثابت…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>تحقّق من تحديثات البرنامج الثابت على الجهاز المتصل بوحدة التحكم الفعلية.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>تعذّر فتح أداة تحديث البرنامج الثابت أو تعليماتها.</value>
+  </data>
 </root>

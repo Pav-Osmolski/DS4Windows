@@ -7051,4 +7051,13 @@ El backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Personalizar la vista general</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Actualizaciones de firmware…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Busca actualizaciones de firmware en el dispositivo al que está conectado el mando físico.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la herramienta o las instrucciones de actualización del firmware.</value>
+  </data>
 </root>

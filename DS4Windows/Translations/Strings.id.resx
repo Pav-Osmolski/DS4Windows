@@ -7073,4 +7073,13 @@ Untuk backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Sesuaikan Ikhtisar</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Pembaruan firmware…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Periksa pembaruan firmware di perangkat yang terhubung ke pengontrol fisik.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Alat atau petunjuk pembaruan firmware tidak dapat dibuka.</value>
+  </data>
 </root>

@@ -7051,4 +7051,13 @@
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>התאמה אישית של הסקירה</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>עדכוני קושחה…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>בדקו אם יש עדכוני קושחה במכשיר שאליו מחובר הבקר הפיזי.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את כלי עדכון הקושחה או את ההוראות.</value>
+  </data>
 </root>

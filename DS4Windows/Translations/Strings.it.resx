@@ -7049,4 +7049,13 @@ Il backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Personalizza la panoramica</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Aggiornamenti firmware…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Verifica la disponibilità di aggiornamenti firmware sul dispositivo a cui è collegato il controller fisico.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Impossibile aprire lo strumento o le istruzioni per l’aggiornamento del firmware.</value>
+  </data>
 </root>

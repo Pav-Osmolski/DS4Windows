@@ -7051,4 +7051,13 @@ och backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Anpassa översikten</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmwareuppdateringar…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Sök efter firmwareuppdateringar på enheten som den fysiska handkontrollen är ansluten till.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Det gick inte att öppna verktyget eller instruktionerna för firmwareuppdatering.</value>
+  </data>
 </root>

@@ -7048,4 +7048,13 @@ Zálohování : </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Přizpůsobit přehled</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Aktualizace firmwaru…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Zkontrolujte aktualizace firmwaru na zařízení, ke kterému je fyzický ovladač připojen.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Nepodařilo se otevřít nástroj nebo pokyny k aktualizaci firmwaru.</value>
+  </data>
 </root>

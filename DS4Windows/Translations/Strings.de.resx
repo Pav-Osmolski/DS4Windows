@@ -7050,4 +7050,13 @@ Das Backup: </value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>Übersicht anpassen</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-Updates…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Prüfe auf dem Gerät, mit dem der physische Controller verbunden ist, ob ein Firmware-Update verfügbar ist.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Das Programm oder die Anleitung für Firmware-Updates konnte nicht geöffnet werden.</value>
+  </data>
 </root>

@@ -7058,4 +7058,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="OverviewCustomizeTitle" xml:space="preserve">
     <value>自訂概覽</value>
   </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>韌體更新…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>請在實體控制器所連線的裝置上檢查韌體更新。</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>無法開啟韌體更新工具或說明。</value>
+  </data>
 </root>
