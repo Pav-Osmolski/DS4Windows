@@ -59,6 +59,20 @@ public class Switch2GameCubeTests
         Assert.AreEqual(0x00132872u, BinaryPrimitives.ReadUInt32LittleEndian(output));
         Assert.AreEqual(usb ? (byte)99 : (byte)103, output[24]);
         Assert.AreEqual((byte)0, output[25]);
+
+        // Slightly short of the nominal ceiling on both triggers, with only
+        // the left clicked. The right keeps its own analog value.
+        body[1]++;
+        body[5] &= 0xbf;
+        body[61] = body[62] = 223;
+        Assert.IsTrue(session.TryProcess(descriptor, body.AsSpan(usb ? 0 : 1), 200,
+            out input, out error), error.ToString());
+        Assert.IsTrue(Switch2ProProfileInputMapper.TryMap(input, out profile, out mapping), mapping.ToString());
+        Assert.IsTrue(profile.TryWriteLegacyState(state));
+        Assert.AreEqual(byte.MaxValue, state.L2);
+        Assert.IsTrue(state.L2Btn);
+        Assert.IsTrue(state.R2 < byte.MaxValue);
+        Assert.IsFalse(state.R2Btn);
     }
 
     [TestMethod]
@@ -224,18 +238,23 @@ public class Switch2GameCubeTests
     {
         byte[] usb = new byte[64];
         Switch2GameCubeRumble.WriteUsb(7, false, usb);
-        CollectionAssert.AreEqual(new byte[] { 3, 0x57, 1 }, usb[..3]);
+        CollectionAssert.AreEqual(new byte[] { 3, 0x67, 0, 1, 0 }, usb[..5]);
+        Assert.IsTrue(Switch2GameCubeRumble.IsValidUsbReport(Switch2ControllerModel.GameCube, usb));
         Switch2GameCubeRumble.WriteUsb(8, true, usb);
-        CollectionAssert.AreEqual(new byte[] { 3, 0x58, 2 }, usb[..3]);
+        CollectionAssert.AreEqual(new byte[] { 3, 0x58, 0, 0, 0 }, usb[..5]);
         Assert.IsTrue(Switch2GameCubeRumble.IsValidUsbReport(Switch2ControllerModel.GameCube, usb));
         Assert.IsFalse(Switch2GameCubeRumble.IsValidUsbReport(Switch2ControllerModel.ProController2, usb));
+        usb[2] = 1;
+        Assert.IsFalse(Switch2GameCubeRumble.IsValidUsbReport(Switch2ControllerModel.GameCube, usb));
 
-        byte[] bluetooth = new byte[Switch2GameCubeRumble.BluetoothCommandLength];
+        byte[] bluetooth = new byte[Switch2GameCubeRumble.BluetoothReportLength];
         Switch2GameCubeRumble.WriteBluetooth(9, false, bluetooth);
-        CollectionAssert.AreEqual(new byte[] { 0, 0x59, 1 }, bluetooth[..3]);
-        Assert.IsTrue(bluetooth.AsSpan(3).IndexOfAnyExcept((byte)0) < 0);
+        CollectionAssert.AreEqual(new byte[] { 0, 0x69, 0, 1, 0 }, bluetooth[..5]);
+        Assert.IsTrue(bluetooth.AsSpan(4).IndexOfAnyExcept((byte)0) < 0);
         Switch2GameCubeRumble.WriteBluetooth(10, true, bluetooth);
-        CollectionAssert.AreEqual(new byte[] { 0, 0x5A, 0 }, bluetooth[..3]);
-        Assert.AreEqual(21, Switch2BluetoothHdRumblePhysicalWriter.PayloadLengthFor(Switch2ControllerModel.GameCube));
+        CollectionAssert.AreEqual(new byte[] { 0, 0x5A, 0, 0, 0 }, bluetooth[..5]);
+        Assert.AreEqual(42, Switch2BluetoothHdRumblePhysicalWriter.PayloadLengthFor(Switch2ControllerModel.GameCube));
+        Assert.AreEqual(new Guid("3f8fb670-ab25-45bf-b540-38c72834d064"),
+            Switch2BluetoothHdRumblePhysicalWriter.CharacteristicUuidFor(Switch2ControllerModel.GameCube));
     }
 }

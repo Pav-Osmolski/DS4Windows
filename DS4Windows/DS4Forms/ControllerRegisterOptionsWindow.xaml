@@ -9,7 +9,7 @@
         lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
         lex:ResxLocalizationProvider.DefaultDictionary="Strings"
         mc:Ignorable="d"
-        Title="{lex:Loc ControllerRegOptWin.WinTitle}" Height="538" Width="760" MinHeight="414" MinWidth="560"
+        Title="{lex:Loc ControllerRegOptWin.WinTitle}" Height="590" Width="760" MinHeight="414" MinWidth="560"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Style="{DynamicResource WindowStyle}" Closed="Window_Closed">
     <Window.Resources>
@@ -39,13 +39,18 @@
                                         <Setter Property="Margin" Value="0,0,0,8"/>
                                     </Style>
                                 </StackPanel.Resources>
-                                <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding EnableDS3}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportDS4}" IsChecked="{Binding EnableDS4}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportDualSense}" IsChecked="{Binding EnableDualSense}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding EnableDS3}"
+                                          ToolTip="{lex:Loc ControllerSupportDS3Tip}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDS4}" IsChecked="{Binding EnableDS4}"
+                                          ToolTip="{lex:Loc ControllerSupportDS4Tip}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportDualSense}" IsChecked="{Binding EnableDualSense}"
+                                          ToolTip="{lex:Loc ControllerSupportDualSenseTip}" />
                                 <CheckBox Content="{lex:Loc ControllerSupportSwitchPro}" IsChecked="{Binding EnableSwitchPro}"
                                           ToolTip="{lex:Loc ControllerSupportSwitchProTip}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding EnableJoyCon}" />
-                                <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding EnableGameCube}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding EnableJoyCon}"
+                                          ToolTip="{lex:Loc ControllerSupportJoyConTip}" />
+                                <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding EnableGameCube}"
+                                          ToolTip="{lex:Loc ControllerSupportGameCubeTip}" />
                                 <CheckBox x:Name="moonlightSupportCheckBox" Content="{lex:Loc Strings:ControllerSupportMoonlightSunshine}"
                                           IsChecked="{Binding UseMoonlight}" ToolTip="{lex:Loc Strings:UI_E326981106F123EC}">
                                     <CheckBox.ContentTemplate>
@@ -62,6 +67,10 @@
                                     <Run Text="{lex:Loc Strings:UI_7EAD29233D4E2E15}"/>
                                 </Hyperlink>
                             </TextBlock>
+                            <CheckBox x:Name="autoEnableControllerSupportCheckBox" Content="{lex:Loc AutomaticallyEnableControllerSupport}"
+                                      IsChecked="{Binding AutomaticallyEnableControllerSupport, Mode=OneWay}"
+                                      ToolTip="{lex:Loc AutomaticallyEnableControllerSupportTip}"
+                                      Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,8,0,0"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{DynamicResource BridgeCardStyle}" Margin="0">
@@ -72,6 +81,9 @@
                             <CheckBox x:Name="viiperDebugLoggingCheckBox" Content="{lex:Loc Strings:UI_08E5FA182E781596}"
                                       IsChecked="{Binding ViiperDebugLogging}" IsEnabled="{Binding SystemIntegrationEnabled}"
                                       ToolTip="{lex:Loc Strings:UI_635661E968564E2C}"
+                                      Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="controllerTimingCaptureCheckBox" Content="{lex:Loc ControllerTimingDiagnostics}"
+                                      ToolTip="{lex:Loc ControllerTimingDiagnosticsTip}"
                                       Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                         </StackPanel>
                     </Border>
@@ -160,7 +172,8 @@
 
                                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                         <TextBlock Text="*" Foreground="Red" />
-                                        <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue='False'}" Margin="8,0,0,0" />
+                                        <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue='False'}"
+                                                  ToolTip="{lex:Loc ControllerHomeLightTip}" Margin="8,0,0,0" />
                                     </StackPanel>
                                 </StackPanel>
                             </TabItem>
@@ -174,7 +187,8 @@
 
                                     <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                                         <TextBlock Text="*" Foreground="Red" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                        <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue='False'}" />
+                                        <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue='False'}"
+                                                  ToolTip="{lex:Loc ControllerHomeLightTip}" />
                                     </StackPanel>
                                 </StackPanel>
                             </TabItem>

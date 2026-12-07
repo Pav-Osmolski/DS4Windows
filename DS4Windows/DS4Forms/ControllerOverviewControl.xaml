@@ -6,6 +6,7 @@
              xmlns:runtime="clr-namespace:DS4Windows"
              xmlns:theme="clr-namespace:DS4WinWPF.DS4Forms.Themes"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             x:Name="overviewRoot"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="940"
         xmlns:lex="http://wpflocalizeextension.codeplex.com"
@@ -69,7 +70,7 @@
             <Setter Property="CornerRadius" Value="5" />
             <Setter Property="Padding" Value="16" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsChecked, ElementName=compactSpacing}" Value="True">
+                <DataTrigger Binding="{Binding Layout.CompactSpacing, ElementName=overviewRoot}" Value="True">
                     <Setter Property="Padding" Value="10" />
                 </DataTrigger>
             </Style.Triggers>
@@ -107,7 +108,7 @@
             <Setter Property="Padding" Value="15" />
             <Setter Property="Margin" Value="0,0,0,12" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsChecked, ElementName=compactSpacing}" Value="True">
+                <DataTrigger Binding="{Binding Layout.CompactSpacing, ElementName=overviewRoot}" Value="True">
                     <Setter Property="Padding" Value="10" />
                     <Setter Property="Margin" Value="0,0,0,8" />
                 </DataTrigger>
@@ -189,7 +190,7 @@
         <Style x:Key="OverviewFactTitleStyle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedForegroundColor}" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsChecked, ElementName=showFactTitles}" Value="False">
+                <DataTrigger Binding="{Binding Layout.ShowFactTitles, ElementName=overviewRoot}" Value="False">
                     <!-- Keep the text's width and line height when hiding titles. -->
                     <Setter Property="Visibility" Value="Hidden" />
                 </DataTrigger>
@@ -199,38 +200,6 @@
             <Setter Property="Margin" Value="0,1,24,0" />
             <Setter Property="MinWidth" Value="106" />
             <Setter Property="Background" Value="Transparent" />
-        </Style>
-        <Style x:Key="OverviewToolbarButtonStyle" TargetType="ButtonBase">
-            <Setter Property="Padding" Value="10,5" />
-            <Setter Property="MinHeight" Value="32" />
-            <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
-            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ButtonBase">
-                        <Border x:Name="Chrome" CornerRadius="5" BorderThickness="1"
-                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="OverviewCustomizeStyle" TargetType="ToggleButton" BasedOn="{StaticResource OverviewToolbarButtonStyle}">
-            <Style.Triggers>
-                <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
-                    <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}" />
-                </Trigger>
-            </Style.Triggers>
         </Style>
     </UserControl.Resources>
 
@@ -293,30 +262,10 @@
             </StackPanel>
         </Border>
 
-        <ToggleButton x:Name="emptyOverviewCustomizeButton" HorizontalAlignment="Right" VerticalAlignment="Top"
-                      Margin="0,32,32,0" Padding="10,5" MinHeight="32" Panel.ZIndex="1"
-                      Click="OverviewCustomize_Click" IsVisibleChanged="OverviewCustomize_VisibilityChanged"
-                      ToolTip="{lex:Loc Strings:OverviewCustomizeHelp}" AutomationProperties.Name="{lex:Loc Strings:OverviewCustomize}">
-            <ToggleButton.Style>
-                <Style TargetType="ToggleButton" BasedOn="{StaticResource OverviewCustomizeStyle}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasSelectedController}" Value="False">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </ToggleButton.Style>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE713;" />
-                <TextBlock Text="{lex:Loc Strings:OverviewCustomize}" VerticalAlignment="Center" />
-            </StackPanel>
-        </ToggleButton>
-
         <ScrollViewer x:Name="overviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                       Visibility="{Binding HasSelectedController, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Margin="0,0,8,2">
-                <Border x:Name="overviewControllerCard" Style="{StaticResource OverviewCardStyle}" Margin="0">
+                <Border x:Name="overviewControllerCard" Style="{StaticResource OverviewCardStyle}" Margin="0,0,0,12">
                     <StackPanel>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -437,7 +386,8 @@
                         <DockPanel Margin="0,12,0,0">
                             <Button x:Name="overviewControllerInfoButton" DockPanel.Dock="Right" Style="{StaticResource BridgeSecondaryButtonStyle}"
                                     ToolTip="{lex:Loc Strings:ControllerInfoHelp}" Click="ControllerInfoBtn_Click" AutomationProperties.Name="{lex:Loc Strings:UI_55026208AB1964FE}"
-                                    VerticalAlignment="Bottom" MinHeight="30" Padding="10,4" Margin="6,0,0,0">
+                                    VerticalAlignment="Bottom" MinHeight="{DynamicResource ControllerInfoButtonHeight}"
+                                    Padding="10,4" Margin="6,0,0,0">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE946;" />
                                     <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center" />
@@ -468,7 +418,7 @@
                                     <TextBlock Text="{Binding SelectedControllerConnection}" FontWeight="SemiBold" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OverviewFactStyle}" ToolTipOpening="OverviewInputRate_ToolTipOpening"
-                                            Visibility="{Binding IsChecked, ElementName=showInputRate, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            Visibility="{Binding Layout.ShowInputRate, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <StackPanel.ToolTip>
                                         <ToolTip>
                                             <StackPanel MaxWidth="300">
@@ -517,42 +467,9 @@
                     <Button x:Name="selectProfileButton" Content="{lex:Loc Strings:UI_D42C2434603D234A}" HorizontalAlignment="Left"
                             Style="{StaticResource BridgePrimaryButtonStyle}" Click="ControllerDetailsBtn_Click" />
                 </StackPanel>
-                <Grid x:Name="overviewToolbar">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <!-- Keep equal toolbar gutters even when the shared heading is collapsed. -->
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="16" />
-                        <RowDefinition Height="Auto" MinHeight="32" />
-                        <RowDefinition Height="16" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <StackPanel x:Name="windowsAudioRoute" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="Collapsed">
-                        <TextBlock x:Name="windowsAudioOutputText" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}" />
-                        <TextBlock x:Name="windowsAudioRouteHelp" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"
-                                   Foreground="{DynamicResource WarningColor}" />
-                    </StackPanel>
-                    <TextBlock x:Name="quickProfileHeading" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,0,0,12"
-                               VerticalAlignment="Center" HorizontalAlignment="Left" Text="{lex:Loc Strings:UI_FAFBA7D222C9E997}"
-                               FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"
-                               ToolTip="{lex:Loc Strings:UI_73633F28FF75F010}" />
-                    <StackPanel x:Name="overviewToolbarActions" Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                        <Button x:Name="windowsSoundSettingsButton" Style="{StaticResource OverviewToolbarButtonStyle}"
-                                VerticalAlignment="Top" Click="WindowsSoundSettings_Click" />
-                    <ToggleButton x:Name="customizeOverviewButton" Margin="12,0,0,0" Padding="10,5" MinHeight="32"
-                                  Style="{StaticResource OverviewCustomizeStyle}"
-                                  ToolTip="{lex:Loc Strings:OverviewCustomizeHelp}"
-                                  VerticalAlignment="Top" AutomationProperties.Name="{lex:Loc Strings:OverviewCustomize}"
-                                  Click="OverviewCustomize_Click" IsVisibleChanged="OverviewCustomize_VisibilityChanged">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE713;" />
-                            <TextBlock Text="{lex:Loc Strings:OverviewCustomize}" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </ToggleButton>
-                    </StackPanel>
-                </Grid>
+                <TextBlock x:Name="quickProfileHeading" Margin="0,0,0,12" HorizontalAlignment="Left"
+                           Text="{lex:Loc Strings:UI_FAFBA7D222C9E997}" FontSize="18" FontWeight="SemiBold"
+                           TextWrapping="Wrap" ToolTip="{lex:Loc Strings:UI_73633F28FF75F010}" />
 
                 <Grid x:Name="quickProfileControls" IsEnabled="{Binding HasSelectedProfile}">
                     <Grid.ColumnDefinitions>
@@ -565,7 +482,7 @@
                     </Grid.RowDefinitions>
                     <DockPanel x:Name="overviewPrimaryCards" Margin="0,0,6,0">
                         <Border DockPanel.Dock="Top" Style="{StaticResource OverviewInsetCardStyle}"
-                                Visibility="{Binding IsChecked, ElementName=showFeedback, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                Visibility="{Binding Layout.ShowFeedback, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel>
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Left" Style="{StaticResource OverviewCardGlyphStyle}" Text="&#xE7FC;" />
@@ -625,7 +542,7 @@
                             </StackPanel>
                         </Border>
                         <Grid x:Name="overviewAudioCard" VerticalAlignment="Top"
-                              Visibility="{Binding IsChecked, ElementName=showAudio, Converter={StaticResource BooleanToVisibilityConverter}}">
+                              Visibility="{Binding Layout.ShowAudio, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Border x:Name="managedSpeakerRouteCard" Style="{StaticResource OverviewInsetCardStyle}"
                                     Visibility="{Binding SelectedControllerSupportsAudio, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <Grid Style="{StaticResource OverviewSpeakerPanelStyle}">
@@ -729,12 +646,17 @@
                                     IsVisibleChanged="OverviewCapabilityVisibility_Changed"
                                     Visibility="{Binding SelectedControllerSupportsAudio, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Border x:Name="overviewLevelsCard" DockPanel.Dock="Top" Style="{StaticResource OverviewInsetCardStyle}"
-                                    Visibility="{Binding IsChecked, ElementName=showLevels, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    Visibility="{Binding Layout.ShowLevels, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <StackPanel>
                                     <DockPanel>
                                         <TextBlock DockPanel.Dock="Left" Style="{StaticResource OverviewCardGlyphStyle}" Text="&#xE9E9;" />
                                         <TextBlock Text="{lex:Loc Strings:OverviewLevelsProcessing}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     </DockPanel>
+                                    <StackPanel x:Name="windowsAudioRoute" Margin="0,13,0,0" Visibility="Collapsed">
+                                        <TextBlock x:Name="windowsAudioOutputText" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}" />
+                                        <TextBlock x:Name="windowsAudioRouteHelp" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"
+                                                   Foreground="{DynamicResource WarningColor}" />
+                                    </StackPanel>
                                     <StackPanel>
                                         <Grid Margin="0,13,0,0">
                                             <Grid.RowDefinitions>
@@ -812,7 +734,7 @@
                                 </StackPanel>
                             </Border>
                             <Grid x:Name="overviewMicrophoneCard" VerticalAlignment="Top"
-                                  Visibility="{Binding IsChecked, ElementName=showMicrophone, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                  Visibility="{Binding Layout.ShowMicrophone, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <Border x:Name="overviewMicrophoneCardBorder" Style="{StaticResource OverviewInsetCardStyle}">
                                     <StackPanel>
                                         <DockPanel>
@@ -885,68 +807,6 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Popup x:Name="overviewCustomization" AllowsTransparency="True" Placement="Custom" StaysOpen="False"
-               Opened="OverviewCustomization_Opened" Closed="OverviewCustomization_Closed">
-            <Border Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource AccentColor}"
-                    BorderThickness="1" CornerRadius="6" Padding="14" MinWidth="230" KeyboardNavigation.TabNavigation="Cycle"
-                    TextElement.Foreground="{DynamicResource ForegroundColor}"
-                    PreviewKeyDown="OverviewCustomization_PreviewKeyDown">
-                <ScrollViewer MaxHeight="540" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel>
-                    <TextBlock Text="{lex:Loc Strings:OverviewCustomize}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />
-                    <StackPanel x:Name="controllerCustomizationOptions">
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding HasSelectedController}" Value="True">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
-                        <CheckBox x:Name="showQuickProfileHeading" Content="{lex:Loc Strings:OverviewShowQuickProfileHeading}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showFeedback" Content="{lex:Loc Strings:OverviewOutputFeedback}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showAudio" Content="{lex:Loc Strings:UI_82DED80528D9A9C1}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showLevels" Content="{lex:Loc Strings:OverviewLevelsProcessing}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showMicrophone" Content="{lex:Loc Strings:UI_186352A881D0550E}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,1,0,0" Margin="0,3,0,8" />
-                        <CheckBox x:Name="showInputRate" Content="{lex:Loc Strings:OverviewShowInputRate}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showFactTitles" Content="{lex:Loc Strings:OverviewShowFactTitles}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showWindowsAudioOutput" Content="{lex:Loc Strings:OverviewShowWindowsAudioOutput}" IsChecked="True" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="compactSpacing" Content="{lex:Loc Strings:OverviewCompactSpacing}" IsChecked="False" Margin="0,0,0,6"
-                                  Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,1,0,0" Margin="0,3,0,8" />
-                    </StackPanel>
-                    <CheckBox x:Name="showQuickActions" Content="{lex:Loc Strings:OverviewShowQuickActions}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <StackPanel Margin="16,0,0,0" IsEnabled="{Binding IsChecked, ElementName=showQuickActions}">
-                    <CheckBox x:Name="showEditProfileAction" Content="{lex:Loc Strings:UI_936A2401794924E0}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <CheckBox x:Name="showDeviceOptionsAction" Content="{lex:Loc Strings:DeviceOptions}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <CheckBox x:Name="showControlPanelAction" Content="{lex:Loc Strings:ControlPanel}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <CheckBox x:Name="showLightbarAction" Content="{lex:Loc Strings:Lightbar}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <CheckBox x:Name="showGyroCalibrationAction" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" IsChecked="False" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    <CheckBox x:Name="showDisconnectAction" Content="{lex:Loc Strings:UI_ACFC5BE785A9BB3D}" IsChecked="True" Margin="0,0,0,6"
-                              Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                    </StackPanel>
-                </StackPanel>
-                </ScrollViewer>
-            </Border>
-        </Popup>
-
         <WrapPanel x:Name="overviewQuickActions" Grid.Row="1" HorizontalAlignment="Center" Margin="0,16"
                    AutomationProperties.Name="{lex:Loc Strings:UI_1810407F5AB7093C}"
                    >
@@ -954,13 +814,13 @@
                 <Style TargetType="WrapPanel">
                     <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsChecked, ElementName=showQuickActions}" Value="True">
+                        <DataTrigger Binding="{Binding Layout.ShowQuickActions, ElementName=overviewRoot}" Value="True">
                             <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </WrapPanel.Style>
-            <Button x:Name="overviewEditProfileButton" Visibility="{Binding IsChecked, ElementName=showEditProfileAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewEditProfileButton" Visibility="{Binding Layout.ShowEditProfileAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_936A2401794924E0}" ToolTip="{lex:Loc Strings:OverviewEditProfileHelp}"
                     Style="{StaticResource BridgePrimaryButtonStyle}" Click="EditProfileBtn_Click" IsEnabled="{Binding HasSelectedProfile}">
                 <StackPanel Orientation="Horizontal">
@@ -968,7 +828,7 @@
                     <TextBlock Text="{lex:Loc Strings:UI_936A2401794924E0}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewDeviceOptionsButton" Visibility="{Binding IsChecked, ElementName=showDeviceOptionsAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewDeviceOptionsButton" Visibility="{Binding Layout.ShowDeviceOptionsAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:DeviceOptions}" ToolTip="{lex:Loc Strings:OverviewDeviceOptionsHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="DeviceOptionsBtn_Click">
                 <StackPanel Orientation="Horizontal">
@@ -976,7 +836,7 @@
                     <TextBlock Text="{lex:Loc Strings:DeviceOptions}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewControlPanelButton" Visibility="{Binding IsChecked, ElementName=showControlPanelAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewControlPanelButton" Visibility="{Binding Layout.ShowControlPanelAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:ControlPanel}" ToolTip="{lex:Loc Strings:OverviewControlPanelHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="ControlPanelBtn_Click">
                 <StackPanel Orientation="Horizontal">
@@ -984,7 +844,7 @@
                     <TextBlock Text="{lex:Loc Strings:ControlPanel}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewLightbarButton" Visibility="{Binding IsChecked, ElementName=showLightbarAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewLightbarButton" Visibility="{Binding Layout.ShowLightbarAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:Lightbar}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="LightbarBtn_Click" IsEnabled="{Binding HasSelectedProfile}"
                     ToolTip="{lex:Loc Strings:UI_FAA486CB307449D7}">
@@ -993,7 +853,7 @@
                     <TextBlock Text="{lex:Loc Strings:Lightbar}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewGyroCalibrationButton" Visibility="{Binding IsChecked, ElementName=showGyroCalibrationAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewGyroCalibrationButton" Visibility="{Binding Layout.ShowGyroCalibrationAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_6F4255D4666918CE}"
                     ToolTip="{lex:Loc Strings:OverviewGyroCalibrationHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="GyroCalibrationBtn_Click" IsEnabled="{Binding HasSelectedController}">
@@ -1002,7 +862,7 @@
                     <TextBlock Text="{lex:Loc Strings:UI_6F4255D4666918CE}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewDisconnectButton" Visibility="{Binding IsChecked, ElementName=showDisconnectAction, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewDisconnectButton" Visibility="{Binding Layout.ShowDisconnectAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_ACFC5BE785A9BB3D}"
                     ToolTip="{lex:Loc Strings:OverviewDisconnectHelp}" ToolTipService.ShowOnDisabled="True"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="DisconnectBtn_Click" IsEnabled="{Binding SelectedControllerIsWireless}">

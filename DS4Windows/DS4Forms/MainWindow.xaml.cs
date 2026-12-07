@@ -4197,6 +4197,8 @@ Suspend support not enabled.", true);
                 new ControllerRegisterOptionsWindow(Program.rootHub.DeviceOptions, Program.rootHub, settingsWrapVM, conLvViewModel);
 
             optsWindow.Owner = this;
+            optsWindow.autoEnableControllerSupportCheckBox.Click += AutomaticallyEnableControllerSupport_Click;
+            optsWindow.controllerTimingCaptureCheckBox.Click += ControllerTimingCapture_Click;
             optsWindow.Closed += (_, _) =>
             {
                 if (!Global.Save())

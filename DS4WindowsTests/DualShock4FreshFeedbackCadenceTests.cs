@@ -14,6 +14,14 @@ public sealed class DualShock4FreshFeedbackCadenceTests
         Crc32Algorithm.InitializeTable(DS4Device.DefaultPolynomial);
 
     [TestMethod]
+    public void AftermarketEffectsUseLegacyModeWhileSonyAudioKeepsItsTransportMode()
+    {
+        Assert.AreEqual((byte)0x00, DS4Device.GetBluetoothEffectsMode(true, false));
+        Assert.AreEqual((byte)0xA0, DS4Device.GetBluetoothEffectsMode(false, false));
+        Assert.AreEqual((byte)0xA1, DS4Device.GetBluetoothEffectsMode(false, true));
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void ChangedMotorsAndFinalZeroReachAudioMailboxInsideMaintenanceWindow(bool microphone)

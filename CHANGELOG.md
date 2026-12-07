@@ -7,6 +7,17 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.93](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.93) - 2026-12-07
+
+- Pass motion data through from a physical DualShock 3 in DsHidMini SXS mode to virtual DualShock 3 output. Thanks to [@HRTMC](https://github.com/HRTMC) for the report and motion logs in [#184](https://github.com/Pav-Osmolski/DS4Windows/issues/184).
+- Apply the profile's rumble strength to the Light and Heavy feedback tests and refresh the vibration when the slider changes. Thanks to [@philtuff](https://github.com/philtuff) for the report and test steps in [#185](https://github.com/Pav-Osmolski/DS4Windows/issues/185).
+- Let the Nintendo Switch 2 GameCube triggers reach full output at the physical click when the analog reading is slightly short. Correct the USB and Bluetooth rumble reports. Thanks to [@Julinkk](https://github.com/Julinkk) for testing both connections and following up in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).
+- Move Sound settings and Customize into the main header and keep them accessible when DS4Windows is stopped. Show the Windows audio output in Output levels & processing and match the Controllers card's Battery and Controller info heights to Overview.
+- Add automatic controller support and timing diagnostics to Device Options, with tooltips for every checkbox in the dialog. Thanks to [@2mg](https://github.com/2mg) for the Device Options feedback in [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).
+- [DS4Updater 2.0.12](https://github.com/Pav-Osmolski/DS4Updater/releases/tag/v2.0.12) can recover a partially applied portable update when its journal and package files can be verified. Thanks to [@2mg](https://github.com/2mg) for sending the follow-up transaction in [#166](https://github.com/Pav-Osmolski/DS4Windows/issues/166).
+
+This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.22).
+
 ### [5.0.92](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.92) - 2026-12-06
 
 - Improve USB startup for the Nintendo Switch 2 GameCube controller. Preserve stick calibration, tolerate small variations in the resting trigger values, allow input-only USB fallback, and let GameCube emulation start with the physical controller. Improve Bluetooth reconnect handling and logging while hardware verification continues. Thanks to [@Julinkk](https://github.com/Julinkk) for testing USB and Bluetooth and sending logs in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).

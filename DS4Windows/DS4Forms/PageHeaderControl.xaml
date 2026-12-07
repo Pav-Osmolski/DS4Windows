@@ -5,7 +5,12 @@
     <Border x:Name="headerSurface" MinHeight="72" Padding="28,10"
             Background="{DynamicResource SurfaceBackgroundColor}"
             BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
-        <StackPanel x:Name="headingGroup" VerticalAlignment="Center">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel x:Name="headingGroup" VerticalAlignment="Center">
             <TextBlock x:Name="headingTitle" Text="{Binding Title, ElementName=headerRoot}"
                        FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"
                        Foreground="{DynamicResource ForegroundColor}" />
@@ -26,6 +31,9 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-        </StackPanel>
+            </StackPanel>
+            <ContentPresenter x:Name="headerActions" Grid.Column="1" VerticalAlignment="Center"
+                              Content="{Binding Actions, ElementName=headerRoot}" />
+        </Grid>
     </Border>
 </UserControl>

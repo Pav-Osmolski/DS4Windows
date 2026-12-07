@@ -44,6 +44,7 @@ namespace DS4Windows
         public byte L2, R2;
         public byte L2Raw, R2Raw;
         public DS3ButtonPressure DS3Pressure;
+        internal DS3MotionSample? DS3Motion;
         internal DS3ButtonPressure DS3MappedPressure;
         internal DualShock3PressureSource DS3PressureSource;
         public byte FrameCounter; // 0, 1, 2...62, 63, 0....
@@ -191,6 +192,7 @@ namespace DS4Windows
             totalMicroSec = state.totalMicroSec;
             ds4Timestamp = state.ds4Timestamp;
             DS3Pressure = state.DS3Pressure;
+            DS3Motion = state.DS3Motion;
             DualSenseRawInputStatus = state.DualSenseRawInputStatus;
             Switch2RawInputStatus = state.Switch2RawInputStatus;
             Switch2JoyConRawInputStatus = state.Switch2JoyConRawInputStatus;
@@ -271,6 +273,7 @@ namespace DS4Windows
             state.totalMicroSec = totalMicroSec;
             state.ds4Timestamp = ds4Timestamp;
             state.DS3Pressure = DS3Pressure;
+            state.DS3Motion = DS3Motion;
             state.DualSenseRawInputStatus = DualSenseRawInputStatus;
             state.Switch2RawInputStatus = Switch2RawInputStatus;
             state.Switch2JoyConRawInputStatus = Switch2JoyConRawInputStatus;
@@ -300,6 +303,7 @@ namespace DS4Windows
             state.FrameCounter = FrameCounter;
             state.TouchPacketCounter = TouchPacketCounter;
             state.DS3Pressure = DS3Pressure;
+            state.DS3Motion = DS3Motion;
             state.DualSenseRawInputStatus = DualSenseRawInputStatus;
             state.Switch2RawInputStatus = Switch2RawInputStatus;
             state.Switch2JoyConRawInputStatus = Switch2JoyConRawInputStatus;

@@ -679,8 +679,15 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public int RumbleBoost
         {
             get => Global.RumbleBoost[device];
-            set => Global.RumbleBoost[device] = (byte)value;
+            set
+            {
+                if (Global.RumbleBoost[device] == value) return;
+                Global.RumbleBoost[device] = (byte)value;
+                RumbleBoostChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
+
+        public event EventHandler RumbleBoostChanged;
 
         public int RumbleAutostopTime
         {

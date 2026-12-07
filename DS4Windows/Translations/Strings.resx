@@ -656,6 +656,24 @@ Disabled:
   <data name="ControllerSupportSwitchProTip" xml:space="preserve">
     <value>Enables support for the original Nintendo Switch Pro Controller. Switch 2 Pro uses separate discovery.</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Detect and remap physical DualShock 3 controllers that use a compatible driver such as DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Detect and remap physical DualShock 4 controllers over USB or Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Detect and remap physical DualSense and DualSense Edge controllers over USB or Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Detect and remap original Nintendo Switch Joy-Con controllers individually or as a pair.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Detect and remap the Nintendo Switch 2 GameCube controller over USB or Bluetooth.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Light the Home button the next time this controller connects.</value>
+  </data>
   <data name="AutomaticallyEnableControllerSupport" xml:space="preserve">
     <value>Automatically enable controller support</value>
   </data>
@@ -8553,6 +8571,9 @@ X axis: {0}, Y axis: {1}</value>
   <data name="OverviewCustomize" xml:space="preserve">
     <value>Customize</value>
   </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Customize Overview</value>
+  </data>
   <data name="OverviewOutputFeedback" xml:space="preserve">
     <value>Output &amp; feedback</value>
   </data>
@@ -8694,7 +8715,10 @@ X axis: {0}, Y axis: {1}</value>
   </data>
   <data name="ControllerTimingDiagnostics" xml:space="preserve">
     <value>Controller timing diagnostics</value>
-    <comment>Log page checkbox</comment>
+    <comment>Log page and Device Options checkbox</comment>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Record controller input gaps and emulated output timing. Use Copy timing summary on the Log page to share the results.</value>
   </data>
   <data name="ControllerTimingCopySummary" xml:space="preserve">
     <value>Copy timing summary</value>
