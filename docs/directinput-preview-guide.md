@@ -1,12 +1,12 @@
 # Generic Joystick setup and game testing
 
 The **Generic Joystick** output presents an input-only USB HID joystick to games
-using DirectInput or WinMM. It is available in the standard installer and
-portable ZIP from DS4Windows 5.0.84 with its bundled VIIPER 0.1.19 backend.
+using DirectInput or WinMM. Use the current DS4Windows installer or portable ZIP
+with its bundled VIIPER backend. [Download and setup](getting-started.md)
 Windows sees **VIIPER Generic Joystick** with USB VID:PID
 [1209:D10C](https://pid.codes/1209/D10C/). The device provides six absolute
-axes, sixteen buttons and one eight-direction POV hat. It is input-only and
-has no XInput, force feedback or audio interfaces. The USB identity applies
+axes, sixteen buttons and one eight-direction POV hat. It has no XInput, force
+feedback or audio interfaces. The USB identity applies
 to this fixed device and compatible revisions. Profile settings leave the
 advertised layout intact.
 
@@ -14,9 +14,9 @@ advertised layout intact.
 
 Start DS4Windows from the Start menu for an installed copy or run
 `DS4Windows.exe` for a portable copy. Create a gamepad profile and select
-**Generic Joystick** under **Emulated controller**. In the Profile Editor,
-choose the layout and trigger mode, save, and assign the profile. Keep Output
-Slots **Dynamic**. Use **Overview > Control Panel** to check the joystick
+**Generic Joystick** in **Profile Editor > Advanced > Output > Emulated
+controller**. Choose the layout and trigger mode, save, and assign the profile.
+Keep Output Slots **Dynamic**. Use **Overview > Control Panel** to check the joystick
 before binding it in a game.
 
 The normal DS4Windows startup flow verifies and starts the bundled VIIPER

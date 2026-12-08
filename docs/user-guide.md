@@ -13,8 +13,7 @@ Start here for a summary of your connected controller, active profile and backen
 **Sound settings** and **Customize** are in the main window header, including
 when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
 show, hide the input report rate or the titles beside its summary icons, or use
-compact spacing. Icons and their tooltips remain available when titles are hidden, and the layout
-keeps exactly the same spacing and height.
+compact spacing. Hover over a summary icon to see its label.
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
 when it appears above the quick controls. The heading also hides automatically
@@ -23,10 +22,8 @@ toggles the Windows playback device name at the top of **Output levels &
 processing**, above **Controller speaker**.
 Overview remembers these choices separately from your controller profiles.
 
-The controller status badge and battery sit on the same line. The battery percentage reserves space for `100%+`, so changing digit counts or charging state keeps the badge and battery icon in place. Status labels share one baseline, including labels with descending letters such as Ready. Select the status
-badge to read the full status message in a popover; messages do not increase the
-controller card height. Select it again, press Escape, or click outside to close.
-The badge background highlights on hover; the arrow keeps its status colour and rotates when opened, following Windows’ animation setting.
+Select the controller status badge to read the full status message. Select it
+again, press Escape, or click outside to close it.
 
 [**Controller info**](controller-info.md) on the summary card opens physical and
 virtual device information and provides firmware update guidance where available.
@@ -470,16 +467,11 @@ diagnose it instead of repeatedly adding more outputs.
 
 ![Settings: General section](images/site/settings.webp)
 
-The image shows the General section of the redesigned Settings page. The checked
-options are illustrative; your saved preferences may differ.
-
-Settings fills the available window width and groups related options into cards.
-
 | Section | What you can change |
 | --- | --- |
 | General | Startup, window behavior, notifications and latency warnings |
 | Appearance | App theme, sidebar icon, tray icon, language and tooltips |
-| Controllers | Virtual output status, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
+| Controllers | Device Options, automatic controller support, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
 | Components | VIIPER setup and logs, USB/IP removal and restoration, and optional HidHide and FakerInput drivers |
 | Updates & tools | Update checks, profile folder, diagnostic utilities, verbose logging and optional profile-editor timing logs (off by default) |
 | Integrations | DSX game mods, UDP motion output and OSC control/monitoring |

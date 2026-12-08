@@ -157,10 +157,15 @@ native USB headset path remains separate, as described below.
 
 ## DualSense mute button
 
-**Mute Button Mutes Input/Output** is the master control for the profile's
-mute-button routing behaviour. The speaker and microphone mute options depend
-on that master toggle. **Enable mute button light** controls the LED; the LED
-setting alone does not configure Windows microphone routing.
+In **Profile Editor > Advanced > Audio**, turn on **Mute Button Mutes
+Input/Output** and **Mute controller microphone with mute button**, then save
+the active profile. The speaker mute option also depends on the master toggle.
+**Enable mute button light** controls the indicator separately.
+
+Check which microphone your game uses, then test that same input in Windows
+Sound settings with the button muted and unmuted. If the input meter still
+moves while muted, include the input device name and whether the controller is
+connected by USB or Bluetooth when reporting the issue.
 
 If **Mute button switches profiles** is enabled, choose the mute-on and mute-off
 profiles. Ensure those profiles use the intended output/audio settings before

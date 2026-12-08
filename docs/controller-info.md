@@ -1,8 +1,8 @@
 # Controller info
 
-Open **Controller info** below the battery indicator in **Overview**, or on the
-relevant card in **Controllers**. Both buttons open the same window for that
-physical controller. You can keep separate windows open for different devices.
+Open **Controller info** on the controller summary card in **Overview** or on
+the relevant card in **Controllers**. You can keep separate windows open for
+different controllers.
 
 ![Controller info window with Physical controller and Emulated controller tabs](images/site/controller-info-dialog.webp)
 
@@ -14,14 +14,19 @@ send new physical HID requests. Some devices do not provide firmware details.
 **Emulated controller** shows what the virtual device reports, using a read-only
 VIIPER request. This is distinct from the physical controller: its firmware date
 and versions describe emulated controller firmware, not DS4Windows or your pad.
+**Controller** matches the output type in the profile. **USB product name**,
+when available, shows the device name reported by the virtual USB device.
 
 | Emulated controller | Available information |
 | --- | --- |
+| DualShock 3 | USB identity |
 | DualShock 4 | USB identity, factory build date/time and version fields, battery/status |
 | DualSense / DualSense Edge | USB identity, factory build date/time, hardware/device/firmware fields, battery/status |
-| Xbox 360 | USB identity and available public metadata; no invented firmware date |
-| Xbox One | USB identity and public hardware/firmware/device versions |
+| Xbox 360 | USB identity and available public metadata |
+| Xbox One / Series | USB identity and reported hardware, firmware and device versions |
 | Switch 2 Pro | USB identity, battery band, charging, external power and voltage when available |
+| GameCube Controller | USB identity |
+| Generic Joystick | USB identity |
 
 Exact fields depend on the controller and current backend state. Unsupported
 fields are omitted or marked unavailable. Switch 2 battery bands are displayed

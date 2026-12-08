@@ -29,6 +29,8 @@ unsaved Overview changes.
    activation condition is met.
 4. Save, then test the result in the target game or application.
 
+The macro editor can be resized and remembers its last window size.
+
 The DualSense Edge diagram includes the Fn buttons on the front and both
 paddles in a rear view. For a control marked **Edit in list**, double-click
 its row in **Button mappings**. With **DualSense Edge** selected as the

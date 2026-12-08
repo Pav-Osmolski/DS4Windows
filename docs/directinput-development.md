@@ -2,12 +2,11 @@
 
 ## Fixed sixteen-button design (2026-10-26)
 
-The current DS4Windows feature uses one fixed shape: six axes, sixteen buttons
-and one POV hat. Standard 5.0.84 packages pair with VIIPER 0.1.19 and use
-[1209:D10C](https://pid.codes/1209/D10C/). See the
-[release checklist](directinput-release-checklist.md) for the current evidence
-and pending Windows and game checks. Dated results below describe their
-original test builds.
+Generic Joystick uses six axes, sixteen buttons and one POV hat, with USB
+identity [1209:D10C](https://pid.codes/1209/D10C/). Use the backend bundled with
+your DS4Windows package. The [release checklist](directinput-release-checklist.md)
+records the original 5.0.84 and VIIPER 0.1.19 validation. Dated results below
+refer to the builds tested at the time.
 
 New profiles retain buttons 1–12 in their existing order, with PS/Guide on 13,
 touchpad click on 14 and 15–16 unassigned. The numbered-button editor can assign
