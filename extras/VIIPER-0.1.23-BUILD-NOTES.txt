@@ -6,21 +6,21 @@ Source commit: 1116ea9e90fae7fd985c0bb4bf9d46236357cfb2
 Toolchain: Go 1.27.2 windows/amd64
 Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
 Embedded commit: 1116ea9e90fae7fd985c0bb4bf9d46236357cfb2
-Embedded build date: 2026-12-07T19:54:34Z
+Embedded build date: 2026-12-07T19:56:10Z
 Embedded VCS revision: 1116ea9e90fae7fd985c0bb4bf9d46236357cfb2
 Embedded VCS time: 2026-12-07T19:44:43Z
 Embedded VCS modified: false
 PE file version: 0.1.23.0
 PE product version: 0.1.23
 Binary: VIIPER-0.1.23-x64.exe
-Binary SHA-256: C0B4AB3BD69410BD4E127552BB0194AB070B737437BD0ACA518CA0CC0B0BE67E
+Binary SHA-256: 87C21AB80547AF41EE2E12A862DC9FA69AA829B1DDCE1BA4FF8FC186AAB2001D
 Authenticode status at packaging: NotSigned
 License notice: VIIPER-0.1.23-LICENSES.txt
 License notice SHA-256: BAFAEA0F39838127AFEB1F8B7F7A794419D154441AC347999865D69B9BA70B89
 
 VIIPER 0.1.23 corresponding-source and build record
 
-Build origin: VIIPER Release workflow run 47904348524 attempt 1.
+Build origin: VIIPER Release workflow run 47904641176 attempt 1.
 Source archive: VIIPER-0.1.23-SOURCE.zip
 Source archive SHA-256: D0F21218C6C25BBF27D0B7F00DEA5693D556EDB031F15AC55D50F0FB7BF9B1C0
 

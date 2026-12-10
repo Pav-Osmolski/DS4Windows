@@ -248,11 +248,12 @@ public class Switch2GameCubeTests
         Assert.IsFalse(Switch2GameCubeRumble.IsValidUsbReport(Switch2ControllerModel.GameCube, usb));
 
         byte[] bluetooth = new byte[Switch2GameCubeRumble.BluetoothReportLength];
-        Switch2GameCubeRumble.WriteBluetooth(9, false, bluetooth);
-        CollectionAssert.AreEqual(new byte[] { 0, 0x69, 0, 1, 0 }, bluetooth[..5]);
-        Assert.IsTrue(bluetooth.AsSpan(4).IndexOfAnyExcept((byte)0) < 0);
+        Switch2GameCubeRumble.WriteBluetooth(0x19, false, bluetooth);
+        CollectionAssert.AreEqual(new byte[] { 0, 0x59, 1, 0, 0 }, bluetooth[..5]);
+        Assert.IsTrue(bluetooth.AsSpan(3).IndexOfAnyExcept((byte)0) < 0);
         Switch2GameCubeRumble.WriteBluetooth(10, true, bluetooth);
         CollectionAssert.AreEqual(new byte[] { 0, 0x5A, 0, 0, 0 }, bluetooth[..5]);
+        Assert.IsTrue(bluetooth.AsSpan(2).IndexOfAnyExcept((byte)0) < 0);
         Assert.AreEqual(42, Switch2BluetoothHdRumblePhysicalWriter.PayloadLengthFor(Switch2ControllerModel.GameCube));
         Assert.AreEqual(new Guid("3f8fb670-ab25-45bf-b540-38c72834d064"),
             Switch2BluetoothHdRumblePhysicalWriter.CharacteristicUuidFor(Switch2ControllerModel.GameCube));

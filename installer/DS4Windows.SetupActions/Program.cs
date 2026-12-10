@@ -447,7 +447,7 @@ namespace DS4Windows.SetupActions
             try { Installation.StartupSetupRecovery.ClearAll(); }
             catch (Exception ex) { WriteFallbackLog("Setup resume cleanup was deferred: " + ex.Message); }
             RemoveOwnedTask("RunVIIPER", Path.Combine(installRoot, "VIIPER", "viiper.exe"),
-                Installation.InstallerStartupTaskPolicy.ViiperArguments);
+                Installation.ManagedViiperPorts.Read().ServerArguments);
             RemoveOwnedTask("RunDS4Windows", Path.Combine(installRoot, "DS4Windows.exe"), "-m");
             RemoveObsoleteBundledViiperPayloads(installRoot,
                 preserveCurrent: false);
@@ -463,6 +463,7 @@ namespace DS4Windows.SetupActions
             using (var key = OpenMachineKey64(RegistryKeyPath, writable: true))
             {
                 key?.DeleteValue("InfrastructureVersion", false);
+                key?.DeleteValue(Installation.ManagedViiperPorts.RegistryValue, false);
                 key?.DeleteValue("CreateStartMenuShortcut", false);
                 key?.SetValue("InfrastructureState", "Uninstalled",
                     RegistryValueKind.String);

@@ -4,14 +4,24 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using DS4Windows.Installation;
 
 namespace DS4Windows;
 
 internal sealed record PortableBrokerPorts(int Usb, int Api)
 {
-    internal const int DefaultUsbPort = 3241;
+    internal const int DefaultUsbPort = ManagedViiperPorts.DefaultUsb;
     internal static readonly PortableBrokerPorts Default = new(DefaultUsbPort, ViiperSetupManager.ApiPort);
-    internal static PortableBrokerPorts Current => PortableBrokerContext.Current?.Ports ?? Default;
+    internal static PortableBrokerPorts Current
+    {
+        get
+        {
+            if (PortableBrokerContext.Current?.Ports is { } portable) return portable;
+            if (PortableLabContext.IsActive) return Default;
+            var managed = ManagedViiperPorts.Read();
+            return new(managed.Usb, managed.Api);
+        }
+    }
 
     private const string UsbArgument = "--usb.addr=127.0.0.1:";
     private const string ApiArgument = "--api.addr=127.0.0.1:";

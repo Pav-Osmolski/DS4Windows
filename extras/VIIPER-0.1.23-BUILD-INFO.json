@@ -4,13 +4,13 @@
   "Version": "v0.1.23",
   "ProductVersion": "0.1.23",
   "FileVersion": "0.1.23.0",
-  "BuildDate": "2026-12-07T19:54:34Z",
-  "GitHubRunId": "47904348524",
+  "BuildDate": "2026-12-07T19:56:10Z",
+  "GitHubRunId": "47904641176",
   "GitHubRunAttempt": "1",
   "Binary": {
     "Name": "viiper.exe",
     "Size": 9668096,
-    "Sha256": "C0B4AB3BD69410BD4E127552BB0194AB070B737437BD0ACA518CA0CC0B0BE67E"
+    "Sha256": "87C21AB80547AF41EE2E12A862DC9FA69AA829B1DDCE1BA4FF8FC186AAB2001D"
   },
   "LicenseFiles": [
     {
@@ -145,7 +145,7 @@
     "Virtual Input over IP EmulatoR",
     "",
     "    Version: v0.1.23 (1116ea9)",
-    "             2026-12-07T19:54:34Z",
+    "             2026-12-07T19:56:10Z",
     "    Source:  https://github.com/hbashton/VIIPER",
     "    License: GPLv3",
     "",

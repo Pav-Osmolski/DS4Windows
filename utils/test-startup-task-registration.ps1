@@ -38,14 +38,15 @@ $argumentAssignments = @($ast.FindAll({
     param($node)
     $node -is [Management.Automation.Language.AssignmentStatementAst] -and
         $node.Left -is [Management.Automation.Language.VariableExpressionAst] -and
-        $node.Left.VariablePath.UserPath -eq 'script:ViiperServerArguments'
+        $node.Left.VariablePath.UserPath -eq 'script:ViiperDefaultServerArguments'
 }, $true))
 if ($argumentAssignments.Count -ne 1 -or
         $argumentAssignments[0].Right -isnot [Management.Automation.Language.CommandExpressionAst] -or
         $argumentAssignments[0].Right.Expression -isnot [Management.Automation.Language.StringConstantExpressionAst]) {
     throw 'Backend startup arguments must have one literal definition.'
 }
-$script:ViiperServerArguments = $argumentAssignments[0].Right.Expression.Value
+$script:ViiperDefaultServerArguments = $argumentAssignments[0].Right.Expression.Value
+$script:ViiperServerArguments = $script:ViiperDefaultServerArguments
 if ($script:ViiperServerArguments -ne
         'server --usb.retained-import-authority-id=4923336367393615921') {
     throw 'Backend startup arguments lost the required retained-import authority.'
@@ -1301,14 +1302,83 @@ $registrationGate = $ast.Find({
 }, $true)
 if (-not $registrationGate) { throw "Task registration is not inside the runtime ABI gate." }
 function Stop-ViiperProcesses { return $true }
+function Configure-ViiperLoopbackPorts { $script:portConfigurationCalls++ }
 foreach ($ready in @($false, $true)) {
     Reset-FakeTaskState
+    $script:portConfigurationCalls = 0
     $script:UsbipRuntimeReady = $ready
     $script:RebootRecommended = -not $ready
     $script:Ds4WindowsRestartPath = $ds4Path
     Invoke-Expression $registrationGate.Extent.Text
+    Assert-Equal $script:portConfigurationCalls ([int]$ready) "Port selection crossed the ABI gate."
     Assert-Equal $script:RegisterCalls $(if ($ready) { 2 } else { 0 }) "ABI gate registered tasks at the wrong time."
 }
+
+foreach ($functionName in @('Set-ViiperLoopbackPorts', 'Open-ViiperLoopbackProbe', 'Select-ViiperLoopbackPorts')) {
+    Invoke-Expression (Get-BackendFunctionDefinition $functionName)
+}
+$initial = @(Select-ViiperLoopbackPorts 0 0)
+Assert-Equal $initial.Count 2 "Port selection did not return a pair."
+Assert-Equal ($initial[0] -ne $initial[1]) $true "Selected ports must be distinct."
+$healthy = @(Select-ViiperLoopbackPorts $initial[0] $initial[1])
+Assert-Equal ($healthy -join ':') ($initial -join ':') "A healthy saved pair was changed."
+
+# A real exclusive listener covers the occupied-port path without touching
+# VIIPER, Windows reservations or network services.
+foreach ($blocked in $initial) {
+    $listener = Open-ViiperLoopbackProbe $blocked
+    try {
+        $fallback = @(Select-ViiperLoopbackPorts $initial[0] $initial[1])
+        Assert-Equal ($fallback -contains $blocked) $false "Fallback reused an occupied port."
+        Assert-Equal ($fallback[0] -ne $fallback[1]) $true "Fallback ports must be distinct."
+    }
+    finally { $listener.Dispose() }
+}
+
+# Simulate an excluded port with no listener. This covers WSAEACCES without
+# mutating WinNAT or requiring administrator privileges.
+$realLoopbackProbe = ${function:Open-ViiperLoopbackProbe}
+function Open-ViiperLoopbackProbe([int]$port) {
+    if ($port -eq 3242) { throw [Net.Sockets.SocketException]::new(10013) }
+    & $realLoopbackProbe $port
+}
+$fallback = @(Select-ViiperLoopbackPorts $initial[0] 3242)
+Assert-Equal ($fallback[1] -ne 3242) $true "An excluded API port did not use a fallback."
+Set-ViiperLoopbackPorts $fallback[0] $fallback[1]
+Assert-Equal $script:ViiperServerArguments (
+    "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:$($fallback[0]) --api.addr=127.0.0.1:$($fallback[1])"
+) "Fallback startup arguments must name both loopback endpoints."
+Set-ViiperLoopbackPorts 3241 3242
+Assert-Equal $script:ViiperServerArguments $script:ViiperDefaultServerArguments "The original startup contract changed."
+
+& {
+    Invoke-Expression (Get-BackendFunctionDefinition 'Test-ManagedViiperReady')
+    $script:ViiperUsbPort = 43127
+    $script:ViiperApiPort = 43128
+    $fixture = @{ UsbOwner = 7; ApiOwner = 7; Path = $viiperPath }
+    function Test-ViiperApi { return $true }
+    function Get-NetTCPConnection {
+        [CmdletBinding()]
+        param($LocalAddress, $LocalPort, $State)
+        Assert-Equal $LocalAddress "127.0.0.1" "Readiness inspected a non-loopback listener."
+        Assert-Equal ($LocalPort -join ':') "43127:43128" "Readiness did not inspect the configured pair."
+        Assert-Equal $State "Listen" "Readiness inspected non-listening sockets."
+        [pscustomobject]@{ LocalPort = 43127; OwningProcess = $fixture.UsbOwner }
+        [pscustomobject]@{ LocalPort = 43128; OwningProcess = $fixture.ApiOwner }
+    }
+    function Get-Process {
+        [CmdletBinding()]
+        param($Id)
+        [pscustomobject]@{ Path = $fixture.Path }
+    }
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $true "An owned pair failed readiness."
+    $fixture.ApiOwner = 8
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "Different listener owners passed readiness."
+    $fixture.ApiOwner = 7
+    $fixture.Path = 'C:\unrelated\viiper.exe'
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "An unrelated backend passed readiness."
+}
+Set-ViiperLoopbackPorts 3241 3242
 
 if ($backendText.Contains('DS4Windows.RunVIIPER') -or $backendText.Contains('DS4Windows.RunDS4Windows')) {
     throw "Setup introduced alternate task names."

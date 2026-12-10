@@ -152,6 +152,16 @@ Read the startup error and follow the requested Install / Repair VIIPER action.
 Restart Windows if setup requests it. Keep the app and bundled backend together;
 do not substitute a newer USB/IP or unrelated VIIPER binary.
 
+### Setup reports a blocked VIIPER port
+
+Managed VIIPER normally listens on loopback TCP ports **3241** (USB/IP) and
+**3242** (API). Windows can exclude a port from use even when no process is
+listening. **Install / Repair VIIPER** checks both ports and saves an available
+pair if either is blocked. The setup log records the blocked port and the
+selected pair. If a previously working pair becomes unavailable after a reboot,
+run Install / Repair again. Setup leaves Windows port reservations and networking
+services alone. [Reported Windows port conflict](https://github.com/Pav-Osmolski/DS4Windows/issues/190)
+
 ### Connected, Select a profile, or Needs attention
 
 If **Select a profile** is shown, open **Controllers > Active Profile** and

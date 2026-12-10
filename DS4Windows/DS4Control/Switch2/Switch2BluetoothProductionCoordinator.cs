@@ -1062,6 +1062,9 @@ internal sealed partial class Switch2BluetoothProductionCoordinator
                 ReportDiagnostic(motion == Switch2BluetoothSensorInitializationFailure.None ?
                     "GameCube Controller Bluetooth motion feature startup acknowledged." :
                     $"GameCube Controller Bluetooth motion startup was not acknowledged ({motion}); continuing with controller input.");
+                if (lease.ReadConnectionInterval() is ushort interval)
+                    ReportDiagnostic(FormattableString.Invariant(
+                        $"GameCube Controller Bluetooth link interval at startup: {interval * 1.25:F2} ms."));
             }
             Switch2InputCalibrationSnapshot calibration = calibrationRead.
                 Calibration;

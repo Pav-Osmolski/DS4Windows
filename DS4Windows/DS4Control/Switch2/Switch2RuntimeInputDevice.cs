@@ -1403,6 +1403,15 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             }
             ObservePhysicalInputNoLock(frame.CompletionTimestampQpc,
                 frame.QpcFrequency);
+            if (FullControllerModel == Switch2ControllerModel.GameCube &&
+                transport == Switch2Transport.BluetoothLe &&
+                ViiperLatencyHistogram.Enabled && frame.QpcFrequency == Stopwatch.Frequency)
+            {
+                bluetoothNotificationTiming.Observe(frame.CompletionTimestampQpc);
+                bluetoothPublicationDelay.Observe(
+                    Stopwatch.GetTimestamp() - frame.CompletionTimestampQpc,
+                    frame.CompletionTimestampQpc);
+            }
         }
 
         bool published = InvokeAndCommitPublication(subscribers,
@@ -3235,6 +3244,17 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             {
                 return false;
             }
+        }
+
+        // GameCube profile mappings can start or stop rumble from the Bluetooth
+        // input drain thread. A GATT write can wait up to 100 ms. Let the
+        // existing feedback worker deliver the published state or pending stop.
+        if (bluetoothFeedback != null && FullControllerModel == Switch2ControllerModel.GameCube)
+        {
+            var worker = rumbleMaintenanceWorker;
+            if (worker == null || worker.IsStopped) return false;
+            worker.Wake();
+            return true;
         }
 
         for (int attempt = 0; attempt < 3; attempt++)

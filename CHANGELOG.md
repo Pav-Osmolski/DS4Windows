@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.95](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.95) - 2026-12-10
+
+- Correct the Bluetooth rumble command for Nintendo's GameCube Controller for Switch 2, deliver profile rumble off the Bluetooth input thread, and add Bluetooth timing details. Thanks to [@Julinkk](https://github.com/Julinkk) for testing USB and Bluetooth and sharing the timing captures in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).
+- Let managed VIIPER setup and repair select and save alternate local ports when Windows reserves or another listener uses the configured USB/IP or API port. Thanks to [@pawrequest](https://github.com/pawrequest) for finding the Windows exclusion and sharing setup logs in [#190](https://github.com/Pav-Osmolski/DS4Windows/issues/190).
+- Remove the hard-coded gold DualSense Bluetooth startup colour and reapply the active profile's lightbar colour after the controller's startup animation. Thanks to [u/SekiroDeity](https://www.reddit.com/user/SekiroDeity/) for [reporting the yellow lightbar and profile-switch workaround](https://www.reddit.com/r/DS4Windows/comments/1yftppk/comment/19tvjelvncshx/).
+- Keep the scheduled Actions cleanup running when GitHub lists an artifact without a linked workflow run. Those artifacts remain preserved.
+
+This release bundles the published [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23) Windows x64 binary. See [PR #191](https://github.com/Pav-Osmolski/DS4Windows/pull/191).
+
 ### [5.0.94](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.94) - 2026-12-07
 
 - Keep Xbox One / Series emulated input connected when a short system stall delays rumble acknowledgement. Expired rumble is cleared through the physical output owner without replaying the effect. Thanks to [u/Afraid_Moose596](https://www.reddit.com/user/Afraid_Moose596/) for reporting intermittent dropouts in Forza Motorsport and sharing DS4Windows and VIIPER logs, and to the other Reddit users who reported similar dropouts in Forza. A simulated USB/IP test reproduced and verified this timeout fix.
