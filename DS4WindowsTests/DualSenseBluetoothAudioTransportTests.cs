@@ -1613,6 +1613,87 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void StartupBluetoothControlReportDoesNotClaimAnUnconfiguredLightbarColour()
+        {
+            byte[] report = BuildCombinedControlReport(0, 0, false);
+            Assert.AreEqual(0, report[14] & 0x04,
+                "The first Bluetooth packet must not write a colour before the profile is loaded.");
+            AssertRangeIsZero(report, 57, 3, "The startup report must have no fixed RGB colour.");
+        }
+
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void BluetoothStartupRefreshReappliesUnchangedColourOnceInNormalMode(bool profileOwnsLightbar)
+        {
+            DualSenseDevice device = CreateBluetoothDevice();
+            SetFieldValue(OutputReportField, device, new byte[78]);
+            using var pacer = new QueueOnlyPacerFixture();
+            SetFieldValue(BluetoothAudioPacerField, device, pacer.Owner);
+            try
+            {
+                device.LightBarColor = new DS4Color(12, 34, 56);
+                device.SetProfileLightbarOwnership(profileOwnsLightbar);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                var filter = new DualSenseNativeStateTransitionFilter();
+                var template = GetQueuedCommands(pacer.Owner).Single(command =>
+                    command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateTemplate);
+                filter.Filter((byte[])template.Payload.Buffer.Clone(), sizeof(long) + 13);
+                int refreshCount = 0;
+                device.BluetoothCombinedControlEnqueuedTestHook = () =>
+                {
+                    refreshCount++;
+                    var command = GetQueuedCommands(pacer.Owner).Last();
+                    Assert.AreEqual(DualSenseBluetoothAudioPacer.MessageKind.QueueReport, command.Kind);
+                    Assert.AreEqual(QueuedReportPayloadOffset +
+                        DualSenseBluetoothAudioPacer.ReportLength + 1, command.PayloadLength);
+                    bool refreshLightbar = command.Payload.Buffer[command.PayloadLength - 1] == 1;
+                    Assert.IsTrue(refreshLightbar, "The physical writer must re-arm unchanged LED state.");
+
+                    byte[] report = GetQueuedReport(command);
+                    byte[] duplicate = (byte[])report.Clone();
+                    filter.Filter(duplicate, 13);
+                    Assert.AreEqual(0, duplicate[14] & 0x04,
+                        "The original colour was already latched by the writer.");
+                    filter.Filter(report, 13, refreshLightbar);
+                    Assert.AreEqual((byte)0x36, report[0]);
+                    Assert.AreEqual(0x04, report[14] & 0x04);
+                    Assert.AreEqual(0x02, report[51] & 0x02);
+                    Assert.AreEqual((byte)0x02, report[54],
+                        "Release the startup animation and reapply RGB.");
+                    CollectionAssert.AreEqual(new byte[] { 12, 34, 56 }, CopyRange(report, 57, 3));
+
+                    byte[] ack = new byte[sizeof(byte) + 19 * sizeof(long)];
+                    BinaryPrimitives.WriteInt64LittleEndian(ack, command.ReportId);
+                    ack[sizeof(long)] = (byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented;
+                    typeof(DualSenseBluetoothAudioPacer).GetMethod("ProcessAcknowledgement",
+                        BindingFlags.Instance | BindingFlags.NonPublic).Invoke(pacer.Owner, new object[] { ack });
+                };
+
+                bool awaitingReady = true;
+                device.ObserveBluetoothStartupLightbar(10_199_999, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.IsTrue(awaitingReady);
+                Assert.AreEqual(0, refreshCount);
+
+                device.ObserveBluetoothStartupLightbar(10_200_000, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.IsFalse(awaitingReady);
+                int expectedCount = profileOwnsLightbar ? 1 : 0;
+                Assert.AreEqual(expectedCount, refreshCount);
+
+                device.ObserveBluetoothStartupLightbar(10_210_000, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.AreEqual(expectedCount, refreshCount);
+            }
+            finally
+            {
+                device.BluetoothCombinedControlEnqueuedTestHook = null;
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+            }
+        }
+
+        [TestMethod]
         public void AudioOnlyCombinedCarrierPreservesProfileLightbarAndHaptics()
         {
             DualSenseDevice device = CreateBluetoothDevice();
@@ -2202,7 +2283,8 @@ namespace DS4WindowsTests
             byte[] pendingExact = GetFieldValue<byte[]>(
                 PendingNativeGameExactStateField, device);
             Assert.AreEqual((byte)0xF2, pendingExact[13]);
-            Assert.AreEqual((byte)0xF7, pendingExact[14]);
+            Assert.AreEqual((byte)0xF3, pendingExact[14],
+                "A native rumble command must preserve the unconfigured lightbar.");
 
             // The exact command/cache retains game mode even for zero motors.
             // This full template also selects improved rumble (flag2/04),
@@ -3075,7 +3157,7 @@ namespace DS4WindowsTests
             Assert.AreEqual((byte)63, report[12]);
             CollectionAssert.AreEqual(BuildExpectedDefaultState(),
                 CopyRange(report, 13, 63),
-                "Packet 0x10 did not contain the known-good vDS default state.");
+                "Packet 0x10 did not contain the expected local Bluetooth startup state.");
 
             Assert.AreEqual((byte)0x92, report[76]);
             Assert.AreEqual((byte)64, report[77]);
@@ -3154,12 +3236,12 @@ namespace DS4WindowsTests
             byte[] state = new byte[63];
             byte[] knownState =
             {
-                0xFD, 0xF7, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
+                0xFD, 0xF3, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
                 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x07, 0x00,
-                0x00, 0x02, 0x01, 0x00, 0xFF, 0xD7, 0x00,
+                0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00,
             };
             Array.Copy(knownState, state, knownState.Length);
             return state;
