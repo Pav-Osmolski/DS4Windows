@@ -1380,6 +1380,36 @@ Assert-Equal $script:ViiperServerArguments $script:ViiperDefaultServerArguments 
 }
 Set-ViiperLoopbackPorts 3241 3242
 
+& {
+    Invoke-Expression (Get-BackendFunctionDefinition 'Get-ViiperApplicationControlFailure')
+    Invoke-Expression (Get-BackendFunctionDefinition 'Start-AndVerifyViiperDirectly')
+    function Test-ManagedViiperReady { return $false }
+    function Start-Process {
+        $native = [System.ComponentModel.Win32Exception]::new($fixture.Code)
+        throw [System.InvalidOperationException]::new('Wrapped launch failure', $native)
+    }
+
+    $fixture = @{ Code = 0 }
+    foreach ($code in @(577, 1260, 4551, 4556, 4557, 4558, 4559)) {
+        $fixture.Code = $code
+        $failure = $null
+        try { $null = Start-AndVerifyViiperDirectly $viiperPath }
+        catch { $failure = $_.Exception.Message }
+        $expected = if ($code -eq 577) { 'could not verify the digital signature' }
+            else { 'application control blocked viiper.exe' }
+        if ($failure -notlike "*$expected*" -or $failure -notlike "*error $code*" -or
+                $failure -notlike '*CodeIntegrity*') {
+            throw "Windows launch error $code did not reach setup with the correct diagnostic."
+        }
+    }
+
+    foreach ($code in @(2, 5, 1223, 10013, 10048)) {
+        $fixture.Code = $code
+        Assert-Equal (Start-AndVerifyViiperDirectly $viiperPath) $false `
+            "Windows error $code was incorrectly classified as an application-control block."
+    }
+}
+
 if ($backendText.Contains('DS4Windows.RunVIIPER') -or $backendText.Contains('DS4Windows.RunDS4Windows')) {
     throw "Setup introduced alternate task names."
 }

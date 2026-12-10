@@ -42,6 +42,7 @@ namespace DS4Windows
         internal bool ViiperProcessRunning { get; set; }
         internal bool PortableViiperCanStart { get; set; }
         public string ServerProbeMessage { get; set; }
+        internal string ServerLaunchBlockMessage { get; set; }
         public bool UsbipInstalled { get; set; }
         public bool UsbipExecutableSafe { get; set; }
         public bool UsbipDriverFilesSafe { get; set; }
@@ -152,6 +153,11 @@ namespace DS4Windows
                     return "packaged VIIPER update required";
                 }
 
+                if (!ServerRunning && ServerLaunchBlockMessage != null)
+                {
+                    return ServerLaunchBlockMessage;
+                }
+
                 if (!ServerRunning && !string.IsNullOrEmpty(ServerProbeMessage))
                 {
                     return ServerProbeMessage;
@@ -226,6 +232,8 @@ namespace DS4Windows
             return new(driver.Safe, driver.Message, conflict.Conflict, conflict.Message);
         });
         private static DateTime lastServerStartAttemptUtc = DateTime.MinValue;
+        private sealed record ServerLaunchBlock(string Path, string Message);
+        private static ServerLaunchBlock lastServerLaunchBlock;
         private static DateTime lastForeignViiperTerminationAttemptUtc =
             DateTime.MinValue;
         private static string lastForeignViiperTerminationFailure;
@@ -366,6 +374,12 @@ namespace DS4Windows
                 canonicalViiperRunning && ProbeServer(ApiHost, portable?.Ports.Api ?? PortableBrokerPorts.Current.Api,
                     authenticated: lab != null || portable != null, out serverProbeFailure);
 
+            ServerLaunchBlock launchBlock = Volatile.Read(ref lastServerLaunchBlock);
+            bool currentLaunchBlock = launchBlock != null && lab == null && portable == null &&
+                string.Equals(viiperPath, launchBlock.Path, StringComparison.OrdinalIgnoreCase);
+            if (viiperServerRunning && currentLaunchBlock)
+                Interlocked.CompareExchange(ref lastServerLaunchBlock, null, launchBlock);
+
             ViiperPrerequisiteStatus status = new ViiperPrerequisiteStatus
             {
                 UsbipPauseState = usbipPauseState,
@@ -397,6 +411,9 @@ namespace DS4Windows
                 ServerProbeMessage = serverProbeFailure == null ? null :
                     "VIIPER is running, but its " + (lab != null || portable != null ? "authenticated " : "") +
                     $"connection check failed ({serverProbeFailure})",
+                ServerLaunchBlockMessage = currentLaunchBlock && !canonicalViiperRunning &&
+                    viiperProcessOwnershipReady && viiperPackageCurrent && usbipRuntimeReady &&
+                    !citrixUsbMonitorConflict ? launchBlock.Message : null,
                 CitrixUsbMonitorConflict = citrixUsbMonitorConflict,
                 CitrixUsbMonitorConflictMessage =
                     citrixUsbMonitorConflictMessage,
@@ -832,7 +849,7 @@ namespace DS4Windows
                     ? "VIIPER was installed, but Windows is not reporting every component as ready yet. Restart Windows once, then click Refresh."
                     : exitCode == 1223
                     ? "Setup was canceled. Select Install / Repair VIIPER in Settings when you're ready to try again."
-                    : BuildInstallerFailureMessage(exitCode, logPath);
+                    : refreshed.ServerLaunchBlockMessage ?? BuildInstallerFailureMessage(exitCode, logPath);
                 ShowInstallerMessage(owner, message, "VIIPER setup",
                     exitCode == 1223 ? MessageBoxImage.Information :
                     exitCode == 0 ? MessageBoxImage.Warning :
@@ -3007,8 +3024,9 @@ namespace DS4Windows
             }
         }
 
-        internal static bool TryStartRepairedServer(string viiperPath)
+        internal static bool TryStartRepairedServer(string viiperPath, out string launchBlockMessage)
         {
+            launchBlockMessage = null;
             // Recheck after the elevated replacement, not only when its UI
             // began: never bypass the ordinary driver's startup safety gate.
             if (!HasSafeRuntimePrerequisites(GetFreshDependencyStatus())) return false;
@@ -3019,7 +3037,10 @@ namespace DS4Windows
                     !FileHasSha256(viiperPath, SupportedViiperSha256) ||
                     !InspectViiperProcessOwnership(viiperPath, out bool running, out _))
                     return false;
-                return running || TryStartServer(viiperPath);
+                if (running) return true;
+                bool started = TryStartServer(viiperPath);
+                launchBlockMessage = Volatile.Read(ref lastServerLaunchBlock)?.Message;
+                return started;
             }
         }
 
@@ -3076,6 +3097,7 @@ namespace DS4Windows
         private static bool TryStartServer(string viiperPath)
         {
             if (PortableLabContext.IsActive || PortableBrokerContext.IsActive) return false;
+            Volatile.Write(ref lastServerLaunchBlock, null);
             try
             {
                 // The installed task may target a different backend than the
@@ -3092,7 +3114,8 @@ namespace DS4Windows
                     ViiperDiagnostics.PrepareLogFile(ViiperDiagnostics.LogPath);
                     AppLogger.LogToGui("VIIPER debug capture: " + ViiperDiagnostics.LogPath, false);
                 }
-                using Process process = Process.Start(startInfo);
+                var taskBefore = taskReady ? ReadViiperTaskLastRun() : null;
+                using Process process = LaunchViiperServer(startInfo, taskReady, viiperPath);
                 if (process == null)
                 {
                     return false;
@@ -3105,14 +3128,50 @@ namespace DS4Windows
                 }
 
                 Thread.Sleep(750);
-                return InspectViiperProcessOwnership(viiperPath,
+                bool running = InspectViiperProcessOwnership(viiperPath,
                         out bool canonicalProcessRunning, out _) &&
                     canonicalProcessRunning;
+                if (!running && taskBefore is { } before &&
+                    IsViiperStartupTaskValid(viiperPath, out _) &&
+                    ReadViiperTaskLastRun() is { } after && after.StartedAt > before.StartedAt)
+                {
+                    RecordServerLaunchBlock(viiperPath, after.Result);
+                }
+                return running;
             }
             catch
             {
                 return false;
             }
+        }
+
+        private static Process LaunchViiperServer(ProcessStartInfo startInfo, bool viaTask, string viiperPath)
+        {
+            try { return Process.Start(startInfo); }
+            catch (Win32Exception error) when (!viaTask)
+            {
+                RecordServerLaunchBlock(viiperPath, error.NativeErrorCode);
+                return null;
+            }
+        }
+
+        private static (DateTime StartedAt, int Result)? ReadViiperTaskLastRun()
+        {
+            try
+            {
+                using TaskService service = new TaskService();
+                using Microsoft.Win32.TaskScheduler.Task task =
+                    service.GetTask(@"\" + ViiperStartupTaskName);
+                return task == null ? null : (task.LastRunTime, task.LastTaskResult);
+            }
+            catch { return null; }
+        }
+
+        private static void RecordServerLaunchBlock(string path, int result)
+        {
+            string message = ViiperStartupDiagnostics.DescribeApplicationControlBlock(result);
+            if (message != null)
+                Volatile.Write(ref lastServerLaunchBlock, new ServerLaunchBlock(path, message));
         }
 
         internal static ProcessStartInfo CreateViiperServerStartInfo(

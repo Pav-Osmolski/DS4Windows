@@ -1199,6 +1199,10 @@ namespace DS4Windows
             ViiperPrerequisiteStatus status = ViiperSetupManager.GetStatus(tryStartServer: true);
             if (!status.Ready)
             {
+                if (status.ServerLaunchBlockMessage != null &&
+                    status.ServerLaunchBlockMessage == status.DisplayText)
+                    throw new IOException(status.ServerLaunchBlockMessage);
+
                 throw new IOException(
                     status.UsbipPaused
                         ? $"{status.DisplayText}. Manage USB/IP in Settings > Components."

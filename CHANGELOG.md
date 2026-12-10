@@ -5,6 +5,8 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- Report Windows application-control and signature failures when starting VIIPER, including in setup and portable startup. Thanks to [@jrnunes82](https://github.com/jrnunes82) for sharing the Windows Code Integrity events in [upstream #161](https://github.com/hbashton/DS4Windows/issues/161).
+
 ## Released
 
 ### [5.0.95](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.95) - 2026-12-10

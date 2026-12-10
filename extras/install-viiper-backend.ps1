@@ -2303,6 +2303,20 @@ function Start-AndVerifyViiper([string]$taskName, [string]$viiperPath) {
     return $false
 }
 
+function Get-ViiperApplicationControlFailure([System.Exception]$exception) {
+    for ($cause = $exception; $null -ne $cause; $cause = $cause.InnerException) {
+        if ($cause -isnot [System.ComponentModel.Win32Exception]) { continue }
+        $code = $cause.NativeErrorCode
+        if ($code -eq 577) {
+            return "Windows could not verify the digital signature of viiper.exe (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+        if ($code -in @(1260, 4551, 4556, 4557, 4558, 4559)) {
+            return "Windows application control blocked viiper.exe from starting (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+    }
+    return $null
+}
+
 function Start-AndVerifyViiperDirectly([string]$viiperPath) {
     if (Test-ManagedViiperReady $viiperPath) { return $true }
     try {
@@ -2312,6 +2326,8 @@ function Start-AndVerifyViiperDirectly([string]$viiperPath) {
             -WindowStyle Hidden -ErrorAction Stop | Out-Null
     }
     catch {
+        $applicationControlFailure = Get-ViiperApplicationControlFailure $_.Exception
+        if ($applicationControlFailure) { throw $applicationControlFailure }
         Write-SetupLog (
             "Could not start VIIPER for this session: " +
             $_.Exception.Message
