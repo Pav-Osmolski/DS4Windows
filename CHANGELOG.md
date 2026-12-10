@@ -5,6 +5,9 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- Correct the Bluetooth rumble command for Nintendo's GameCube Controller for Switch 2, deliver profile rumble off the Bluetooth input thread, and add Bluetooth timing details. Thanks to [@Julinkk](https://github.com/Julinkk) for testing USB and Bluetooth and sharing the timing captures in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).
+- Let managed VIIPER setup and repair select and save alternate local ports when Windows reserves or another listener uses the configured USB/IP or API port. Thanks to [@pawrequest](https://github.com/pawrequest) for identifying both port conflicts and sharing setup logs in [#190](https://github.com/Pav-Osmolski/DS4Windows/issues/190).
+
 ## Released
 
 ### [5.0.94](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.94) - 2026-12-07

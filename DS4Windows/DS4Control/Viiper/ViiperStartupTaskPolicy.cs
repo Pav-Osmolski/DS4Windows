@@ -113,6 +113,8 @@ internal static class ViiperStartupTaskPolicy
             task.ExecutableAction && task.LogonTrigger && task.Highest &&
             task.InteractiveToken &&
             (string.Equals(task.Arguments?.Trim(), "server", StringComparison.Ordinal) ||
+             string.Equals(task.Arguments?.Trim(), Installation.ManagedViiperPorts.DefaultServerArguments,
+                 StringComparison.Ordinal) ||
              string.Equals(task.Arguments?.Trim(), ViiperSetupManager.ViiperServerArguments,
                  StringComparison.Ordinal)) &&
             ViiperSetupManager.IsExactViiperExecutablePath(

@@ -98,7 +98,7 @@ namespace DS4Windows.Bootstrapper
                         return false;
                     }
                 }
-                return ViiperApiReady();
+                return ViiperApiReady(port: Installation.ManagedViiperPorts.Read().Api);
             }
             catch { return false; }
         }

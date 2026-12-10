@@ -169,7 +169,7 @@ namespace DS4Windows
     public static partial class ViiperSetupManager
     {
         public const string ApiHost = "127.0.0.1";
-        public const int ApiPort = 3242;
+        public const int ApiPort = Installation.ManagedViiperPorts.DefaultApi;
         internal static readonly Version RequiredUsbipVersion = new Version(0, 9, 8, 1);
 
         private const string InstallerScriptName = "install-viiper-backend.ps1";
@@ -200,9 +200,7 @@ namespace DS4Windows
         // request payload; it reads the exact server opt-in instead.
         internal const ulong ViiperRetainedImportAuthorityId =
             0x4453345758423031UL;
-        internal const string ViiperServerArguments =
-            "server --usb.retained-import-authority-id=" +
-            "4923336367393615921";
+        internal static string ViiperServerArguments => Installation.ManagedViiperPorts.Read().ServerArguments;
         private const int ForeignViiperHelperTimeoutMilliseconds = 15000;
         private const string UsbipRelativePath = @"USBip\usbip.exe";
         private const int UsbipProbeTimeoutMilliseconds = 3000;
@@ -365,7 +363,7 @@ namespace DS4Windows
 
             string serverProbeFailure = null;
             bool viiperServerRunning = viiperProcessOwnershipReady &&
-                canonicalViiperRunning && ProbeServer(ApiHost, portable?.Ports.Api ?? ApiPort,
+                canonicalViiperRunning && ProbeServer(ApiHost, portable?.Ports.Api ?? PortableBrokerPorts.Current.Api,
                     authenticated: lab != null || portable != null, out serverProbeFailure);
 
             ViiperPrerequisiteStatus status = new ViiperPrerequisiteStatus
@@ -3137,6 +3135,12 @@ namespace DS4Windows
                 diagnostic.ArgumentList.Add("server");
                 diagnostic.ArgumentList.Add("--usb.retained-import-authority-id=" +
                     ViiperRetainedImportAuthorityId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                var ports = Installation.ManagedViiperPorts.Read();
+                if (ports.ServerArguments != Installation.ManagedViiperPorts.DefaultServerArguments)
+                {
+                    diagnostic.ArgumentList.Add(ports.UsbAddressArgument);
+                    diagnostic.ArgumentList.Add(ports.ApiAddressArgument);
+                }
                 ViiperDiagnostics.AddArguments(diagnostic, true, logPath ?? ViiperDiagnostics.LogPath);
                 ViiperTrayPreference.AddArgument(diagnostic, Global.ShowViiperTrayIcon);
                 return diagnostic;
@@ -3163,7 +3167,7 @@ namespace DS4Windows
         }
 
         private static bool CanPingServer(bool authenticated = false)
-            => ProbeServer(ApiHost, ApiPort, authenticated);
+            => ProbeServer(ApiHost, PortableBrokerPorts.Current.Api, authenticated);
 
         internal static bool ProbeServer(string host, int port, bool authenticated)
             => ProbeServer(host, port, authenticated, out _);

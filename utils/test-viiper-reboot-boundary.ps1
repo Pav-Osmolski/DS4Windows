@@ -35,7 +35,7 @@ $argumentAssignments = @($ast.FindAll({
     param($node)
     $node -is [Management.Automation.Language.AssignmentStatementAst] -and
         $node.Left -is [Management.Automation.Language.VariableExpressionAst] -and
-        $node.Left.VariablePath.UserPath -eq 'script:ViiperServerArguments'
+        $node.Left.VariablePath.UserPath -eq 'script:ViiperDefaultServerArguments'
 }, $true))
 if ($argumentAssignments.Count -ne 1 -or
         $argumentAssignments[0].Right -isnot [Management.Automation.Language.CommandExpressionAst] -or
@@ -77,6 +77,15 @@ foreach ($case in @(
         if ((Test-Ds4WindowsOwnedUsbipPort $block) -ne $expected) {
             throw "USB-IP cleanup ownership mismatch: $location / $($case.Line)"
         }
+    }
+}
+foreach ($serial in @('', 'foreign', 'DS4W0123456789A')) {
+    $block = "Port 07: device in use at high-speed`n -> usbip://localhost:13241/17-4`n -> serial: $serial"
+    if ((Test-Ds4WindowsOwnedUsbipPort $block 13241) -ne ($serial -eq 'DS4W0123456789A')) {
+        throw "Alternate USB/IP endpoint ownership did not require a DS4Windows serial."
+    }
+    if (Test-Ds4WindowsOwnedUsbipPort $block 13242) {
+        throw "USB/IP cleanup accepted an unconfigured alternate port."
     }
 }
 Write-Host "USB-IP cleanup rejects foreign imports in both port-output formats."

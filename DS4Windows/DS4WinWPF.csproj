@@ -72,6 +72,7 @@
 
 	<ItemGroup>
 		<Compile Include="..\installer\StartupSetupState.cs" Link="StartupSetupState.cs" />
+		<Compile Include="..\installer\ManagedViiperPorts.cs" Link="ManagedViiperPorts.cs" />
 		<Compile Include="..\installer\UsbipComponentState.cs" Link="UsbipComponentState.cs" />
 		<None Remove="libs\x64\**" Condition="'$(Platform)' != 'x64'" />
 		<None Remove="libs\x86\**" Condition="'$(Platform)' != 'x86'" />
