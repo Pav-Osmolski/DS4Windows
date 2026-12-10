@@ -2,560 +2,215 @@
 
 [Documentation index](README.md) · [Getting started](getting-started.md)
 
-Back up profiles and settings before changing your installation. Change one
-setting at a time and note which physical controller, connection and virtual
-output reproduce the problem.
+Start with what you can see. A controller missing from **Controllers**, a virtual controller missing from Windows, and a game that ignores a working virtual controller each call for different checks. Change one setting at a time. Back up your profiles and settings before reinstalling or changing their storage location.
+
+## Find your symptom
+
+| What you see | Where to start |
+| --- | --- |
+| The installer says **Setup needs attention**, or asks you to restart again | [Read the setup log](#setup-needs-attention) · [Finish USB/IP replacement](#setup-stops-after-the-usbip-replacement-reboot) |
+| The physical pad is missing, stays hidden after exit, or a second Bluetooth pad will not connect | [Check detection and pairing](#controller-is-not-detected) |
+| DS4Windows sees the pad, but there is no virtual output | [Check the profile and VIIPER](#viiper-cannot-start-or-no-virtual-output-appears) |
+| A game sees two pads, receives stray mouse or keyboard input, or loses input on Alt+Tab | [Check HidHide and profile switching](#duplicate-input-or-unexpected-keyboardmouse-output) |
+| Input pauses mid-game, or Stop and reconnect hang | [Capture an input dropout](#controller-input-drops-or-pauses-during-play) · [Check Stop and reconnect](#stop-or-reconnect-gets-stuck) |
+| The touchpad freezes when a Windows gaming overlay is open | [Compare Game Bar and touch keyboard behaviour](#touchpad-mouse-stops-with-game-bar-or-the-gamepad-touch-keyboard) |
+| Audio, the microphone, haptics or triggers fail | [Check the audio and feedback paths](#haptics-triggers-or-audio-do-not-work) |
+| An update failed, profiles will not save, or old downloads are taking up space | [Check update and settings storage](#updates-or-profile-settings-are-missing) |
+| Icons, firmware dates, pressure, lightbar colour or readings look wrong | [Check what the controller reports](#game-prompts-controller-metadata-or-pressure-readings-look-wrong) |
+
+## Setup needs attention
+
+In the installer, choose **Open log** or **Copy diagnostics** before retrying. The summary tells you which stage failed. The log has the child-process error that identifies the next step. In `%ProgramData%\DS4Windows\Installer`, see `setup-actions.log` for installer actions and `infrastructure-actions.log` for VIIPER and USB/IP.
+
+| What the log or installer reports | What to do |
+| --- | --- |
+| An older USB/IP driver was removed and Setup asks for a reboot | Use Windows **Restart**, then rerun the same Setup EXE. [USB/IP replacement steps](#setup-stops-after-the-usbip-replacement-reboot) |
+| The VIIPER ports are occupied or reserved | Run **Install / Repair VIIPER** to check and save an available pair. [Blocked port details](#setup-reports-a-blocked-viiper-port) |
+| Windows blocked `viiper.exe` or its signature | Check the Code Integrity event for the executable. [Application control details](#windows-application-control-blocked-viiper) |
+| VIIPER/USB-IP setup failed with `0x80070001` | Read the child-process log. If you are using 5.0.95 and it failed the VIIPER listener check on the standard ports, retry with a current installer. That listener check was fixed in 5.0.96. [Release notes](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.96) |
+
+### Setup stops after the USB/IP replacement reboot
+
+Setup removes the old package, then checks after a Windows restart that it is safe to install the matching replacement. Run the same installer and complete **Install / Repair** after the reboot. Non-present Windows device records can remain after a successful removal. Present or unclassified devices, a running USB/IP driver, or a retained driver package can still block setup. Keep the replacement-state file for recovery and let Setup perform the verification.
+
+If repair remains blocked, share `infrastructure-actions.log`, including the `USBIP post-reboot device` and `USBIP post-reboot driver` lines. Include the previous USB/IP version if you know it and whether you used **Restart**. [Existing drivers and migration](getting-started.md#existing-usbip-drivers)
 
 ## Controller is not detected
 
-1. Confirm Windows sees the physical controller. Test a data-capable USB cable
-   and another port before changing drivers.
-2. Check Settings > Controllers > Device Options for the controller family. For Switch 2
-   Bluetooth, use DS4Windows discovery and association as described in the setup guide.
-3. If HidHide hides the controller, ensure this DS4Windows executable is allowed
-   to see it. This matters after changing folders or executable names.
-4. If Device Manager shows the controller disabled, verify its identity before
-   enabling that device. Avoid disabling unrelated HID devices.
+1. **Check Windows first.** For USB, try a data-capable cable and another port. For Bluetooth, check whether Windows shows the controller connected. Use DS4Windows’ discovery and association controls for supported Switch 2 devices. [Nintendo pairing](nintendo-options.md#connect-and-pair)
+2. **Check the controller family.** In **Settings → Controllers → Device Options**, enable the matching controller family. Some controllers also need a device-specific driver. [Controller compatibility](controller-compatibility.md)
+3. **Check HidHide access.** When you move or rename the app, make sure HidHide allows the new executable to see the physical controller. If Device Manager shows a disabled controller, verify its identity before enabling it.
+4. **Look for the pad in Controllers.** Once it appears, check its profile and virtual output below if the game still has no input. [Check the virtual output](#viiper-cannot-start-or-no-virtual-output-appears)
 
 ### Controller stays hidden after Stop or exit
 
-Normal **Stop** or tray-menu **Exit** releases DS4Windows-managed hiding rules,
-including rules retained by **Keep controllers hidden between reconnects**.
-Closing the window may only minimize the app, depending on your settings.
+Use **Stop** or **Exit** from the tray. This releases DS4Windows-managed hiding rules, including those kept between reconnects. Closing the window can minimize the app depending on your settings.
 
-A crash, forced termination or older build can leave persistent HidHide rules
-behind. Builds with ownership recovery restore confirmed abandoned rules at
-Start. For older or untracked rules, use **Stop**, then **Settings > Components >
-Recover hidden controllers…**. Select only your physical controller's entries
-and choose **Restore selected controllers**. Nothing is selected automatically.
-Unselected rules and application permissions are preserved, with a backup saved
-before changes. Reconnect the controller if Windows has not refreshed its list.
-
-There is no need to uninstall HidHide to perform recovery. If another DS4Windows
-session owns a rule, stop that session too. Rules created by another mapper or
-a manual setup require explicit selection because DS4Windows cannot safely
-assume they are abandoned. See [HidHide recovery](hidhide-device-lifecycle.md).
+If the controller stays hidden after a crash, forced termination or older build, stop any other DS4Windows sessions first. At **Start**, DS4Windows can recover confirmed abandoned rules. To recover remaining entries, choose **Stop**, then open **Settings → Components → Recover hidden controllers…**. Select only the affected physical controller’s entries and choose **Restore selected controllers**. DS4Windows backs up the rules before updating the selected entries. Reconnect the controller if Windows has not refreshed the list. [HidHide recovery details](hidhide-device-lifecycle.md)
 
 ### A second Bluetooth controller will not connect
 
-Check **Windows > Bluetooth & devices** during the failed attempt. If Windows
-never shows it connected, record that separately from a controller Windows
-connects but DS4Windows cannot open. With Steam and DS4Windows fully exited,
-compare both connection orders, then repeat with DS4Windows running. Note
-whether VIIPER remains running and capture a verbose log of the app-running test.
-
-In [issue #95](https://github.com/Pav-Osmolski/DS4Windows/issues/95#issuecomment-6525380415),
-the later tests also failed with DS4Windows exited. A different adapter worked
-in the reported comparison, but that test also included a reboot and fresh
-pairing. It was a workaround, not proof of faulty hardware, a particular
-power-saving setting or a confirmed app fix. Do not assume the same cause for
-every second-controller failure.
-
-## Touchpad mouse stops with Game Bar or the Gamepad touch keyboard
-
-First compare touchpad mouse movement on the desktop, with Game Bar or the
-Windows touch keyboard's **Gamepad** layout open, and again after closing it.
-Record whether controller buttons also stop reaching DS4Windows. Repeat over
-USB using the same profile; a working USB test does not rule out a Bluetooth
-interaction.
-
-In [issue #107](https://github.com/Pav-Osmolski/DS4Windows/issues/107), a local
-DualSense test showed Windows temporarily withholding streaming Bluetooth input
-while a gaming overlay was open. Touchpad mapping remained enabled. Direct
-current-state requests still returned changing, valid controller reports. This
-explains that captured freeze; it does not establish a cause for every Game Bar
-or Bluetooth problem, including the reporter's separate USB observation.
-
-Builds containing the #107 fix keep the usual streaming reader and use a bounded
-current-state fallback during interruptions on supported Sony DualShock 4,
-DualSense and DualSense Edge Bluetooth identities. They validate checksums and
-reject older queued state when streaming resumes. Unsupported devices and USB
-retain their usual input path. Current-state sampling cannot recover a history
-of very short presses that occurred between samples. The local physical test
-used DualSense; DS4/Edge paths also have synthetic regression coverage.
-
-The default-on **Keep Bluetooth controller input working in Game Bar** checkbox
-in **Settings > Controllers > Connection and device options** controls this
-recovery. Changes apply after **Stop/Start**; reconnects within the same running
-session keep the previous choice. Turning it off restores the original input
-reader without current-state queries. This is separate from **Profile Editor >
-Advanced > Output > Game Bar**, whose optional controller compatibility routes
-mapped input through an Xbox-compatible companion for overlay navigation.
-
-If the problem persists, attach the affected **profile XML** (for example
-`Pc.xml`, rather than application settings `Profiles.xml`) and a **Verbose** log
-including startup, the failure time and the keyboard/mouse output handler.
-State the physical controller, connection, virtual output, Windows build and
-whether a physical mouse still works. An old Bluetooth-pause warning alone does
-not prove that it coincides with the touchpad problem.
-
-## Switch 2 controller is reached but its slot cannot activate
-
-Starting in 5.0.31, an unassigned Switch 2 input slot loads the existing
-**Default** profile. It does not create or overwrite that profile. Explicitly
-selected or linked custom profiles are never silently replaced.
-
-The log now identifies the input slot, profile selection source and profile
-name. `failure=Missing`, `Invalid` or `Unreadable` means profile preparation
-failed. Restore the selected profile, fix its contents/access, or correct its
-saved/linked selection before reconnecting. An unassigned slot also needs a
-valid `Default` profile in the active settings folder. Back up settings before
-editing saved selections; deleting all settings or re-pairing is unnecessary
-for a profile-loading failure.
-
-`virtual-output-unavailable` means the profile loaded but its requested virtual
-controller could not activate. Include the preceding VIIPER/output errors in
-your report. This is separate from Bluetooth association; the association is
-preserved. Wake and retry after correcting the cause and completing cleanup.
-
-If you migrated from another fork or merged an old backup, first review the
-[migration guidance](getting-started.md#moving-from-another-fork). In
-[issue #48](https://github.com/Pav-Osmolski/DS4Windows/issues/48#issuecomment-6252913392),
-the reporter resolved their problem with a clean install after mixing very old
-settings; the exact conflicting configuration could not be reproduced. The
-profile-loading safeguards above remain useful independently of that report.
-
-For a new activation-failure report, include the full log from startup through
-failure, app version, the affected
-Joy-Con half, selected profile and whether **Link profile** or automatic
-profiles are enabled. Test each half alone, both connection orders, and a few
-sleep/wake reconnects. Share successful results too. A full log is always best:
-earlier startup/profile/backend lines can explain the final rejection. For this
-test, enable **Log > Verbose logging**, fully exit/restart DS4Windows and
-reproduce once. Use **Log > Copy Text** to paste the whole retained log from
-startup through failure, then disable verbose logging. If startup has left the
-1,000-entry view, or extra saved diagnostics are needed, use **Open log folder**
-and attach `ds4windows_log.txt`. The saved file can contain additional markers.
-This release addresses
-reproduced profile failures; it does not establish the cause on every machine.
-
-## Duplicate input or unexpected keyboard/mouse output
-
-Configure HidHide so the game sees the virtual controller without also seeing
-the physical one. Review Steam Input for the affected game and desktop layout:
-another mapper can reinterpret the virtual controller as keyboard/mouse input.
-Steam's interface changes, so use its current controller settings rather than
-the legacy Big Picture checkbox instructions.
-
-For button conflicts, see [Mouse-click troubleshooting](troubleshooting-mouse-clicks.md).
-
-If a game loses its controller when you Alt+Tab, check **Auto Profiles** as well
-as the active profile's **Emulated Controller**. Switching between Xbox and
-DualSense output when the game loses focus recreates the virtual controller.
-Keep output types consistent when the game needs the same device throughout
-the session; [issue #95's follow-up](https://github.com/Pav-Osmolski/DS4Windows/issues/95#issuecomment-6525380415)
-resolved this separately from the Bluetooth connection problem.
+With Steam and DS4Windows fully exited, try each connection order and watch **Windows Settings → Bluetooth & devices**. Repeat with DS4Windows running. Note whether Windows connected the second pad, whether it appeared in **Controllers**, and whether VIIPER stayed running. Include a verbose log of the app-running test. These observations distinguish a Windows connection failure from a pad DS4Windows cannot open. [Example comparison](https://github.com/Pav-Osmolski/DS4Windows/issues/95#issuecomment-6525380415)
 
 ## VIIPER cannot start or no virtual output appears
 
-Read the startup error and follow the requested Install / Repair VIIPER action.
-Restart Windows if setup requests it. Keep the app and bundled backend together;
-do not substitute a newer USB/IP or unrelated VIIPER binary.
-
-### Setup reports a blocked VIIPER port
-
-Managed VIIPER normally listens on loopback TCP ports **3241** (USB/IP) and
-**3242** (API). Windows can exclude a port from use even when no process is
-listening. **Install / Repair VIIPER** checks both ports and saves an available
-pair if either is blocked. The setup log records the blocked port and the
-selected pair. If a previously working pair becomes unavailable after a reboot,
-run Install / Repair again. Setup leaves Windows port reservations and networking
-services alone. [Reported Windows port conflict](https://github.com/Pav-Osmolski/DS4Windows/issues/190)
-
-### Windows application control blocked VIIPER
-
-If setup or DS4Windows reports that Windows blocked `viiper.exe` or could not
-verify its digital signature, open **Event Viewer → Applications and
-Services Logs → Microsoft → Windows → CodeIntegrity → Operational**. Look
-for an event naming `viiper.exe` at the time of the launch. Include its
-event ID, policy name, and Windows error code in your report. If the device
-is managed by your organization, share the event with your administrator.
-[Example report](https://github.com/hbashton/DS4Windows/issues/161)
+1. **Read the controller status on Overview.** If it says **Select a profile**, select an active profile. If it reports a backend error, follow the suggested action. **Settings → Components → Install / Repair VIIPER** restores the matching backend.
+2. **Check the selected output.** Use **Overview → Emulated controller** to see what the profile asks for and **Controller info → Emulated controller** to inspect the resulting device. If the profile is meant to create one, make sure **Disable virtual controller** is unchecked in **Profile Editor → Advanced → Output**.
+3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. For Xbox output, you can also use the built-in [XInput controller test](user-guide.md#xinput-controller-test). If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
+4. **Deal with backend conflicts if reported.** Quit the conflicting VIIPER instance through its tray icon. If you use a portable copy, extract the whole release ZIP, including backend files and `Lang`. Keep the app and its bundled backend together.
 
 ### Connected, Select a profile, or Needs attention
 
-If **Select a profile** is shown, open **Controllers > Active Profile** and
-choose the intended profile. Create one under **Profiles** first if the list is
-empty. Physical input can be present while no virtual controller is created
-because no profile is selected. This was one of the separate findings in
-[issue #66](https://github.com/Pav-Osmolski/DS4Windows/issues/66#issuecomment-6347132764).
+For **Select a profile**, choose **Controllers → Active Profile**. If the list is empty, create one in **Profiles** first. A physical connection can be present before a profile requests a virtual device.
 
-With a profile selected, read the **Controller status** explanation and compare
-the virtual device in `joy.cpl`. Update the complete app/backend package before
-repeatedly reinstalling drivers. Intermittent VIIPER confirmation/connection-check
-failures in [#66](https://github.com/Pav-Osmolski/DS4Windows/issues/66#issuecomment-6381990559)
-were addressed in **5.0.47** with its matching backend; that report did not prove
-a laptop hardware, Windows-version or antivirus fault. For a recurrence, capture
-the failed attempt with both application and VIIPER debug logs before restarting.
+For **Needs attention**, open **Controller status** and read the explanation before changing drivers. If output creation or confirmation fails intermittently, reproduce it with both logs before restarting. [Capture VIIPER’s debug log](#capture-viipers-own-debug-log)
+
+### Switch 2 controller is reached but its slot cannot activate
+
+Look for the input slot, profile name and selection source in the log.
+
+| Log entry | Next step |
+| --- | --- |
+| `failure=Missing`, `Invalid` or `Unreadable` | Check that the profile exists and is readable, or correct the saved or linked selection. An unassigned slot uses the existing **Default** profile. |
+| `virtual-output-unavailable` | The profile loaded. Check the preceding output and VIIPER errors, then retry once cleanup finishes. The Bluetooth association is preserved. |
+
+If you migrated from another fork, compare with fresh settings. For Joy-Cons, test each half alone, both connection orders and a sleep/wake reconnect. Include the full startup-to-failure log and whether linked profiles or Auto Profiles are enabled. [Migration steps](getting-started.md#moving-from-another-fork) · [Report checklist](#report-a-reproducible-issue)
+
+### Setup reports a blocked VIIPER port
+
+Run **Settings → Components → Install / Repair VIIPER**, or use the installer’s repair action. The managed backend normally uses loopback TCP ports **3241** for USB/IP and **3242** for its API. Windows can reserve a port even when no process is listening. Repair checks both ports and saves an available pair if either is blocked. The setup log shows the blocked port and the pair selected. If the pair becomes unavailable after a reboot, run repair again. [Reported port conflict](https://github.com/Pav-Osmolski/DS4Windows/issues/190)
+
+### Windows application control blocked VIIPER
+
+Open **Event Viewer → Applications and Services Logs → Microsoft → Windows → CodeIntegrity → Operational**. Find an event naming `viiper.exe` at the time of the attempted launch. Include the event ID, policy name and Windows error code with the setup log or application log. On a managed device, share the event with your administrator. [Example Code Integrity report](https://github.com/hbashton/DS4Windows/issues/161)
+
+## Duplicate input or unexpected keyboard/mouse output
+
+For double input, configure HidHide so DS4Windows can read the physical controller and the game sees the virtual one. Check whether Steam Input or another mapper is also remapping the virtual controller. If the issue is stray keyboard or mouse input, check the game and desktop layouts in Steam and the active DS4Windows mappings. [HidHide lifecycle](hidhide-device-lifecycle.md) · [Mouse-click troubleshooting](troubleshooting-mouse-clicks.md)
+
+If a game loses input when you Alt+Tab, check whether **Auto Profiles** switches to a profile with a different **Emulated controller**. Switching output types recreates the virtual device. Keep the output type the same across those profiles if the game needs a stable device.
+
+## Controller input drops or pauses during play
+
+1. **Check which side stopped.** During the next pause, look for the physical pad in **Controllers**, then use **Controller info** to identify the virtual output. If practical, check whether the virtual pad responds in `joy.cpl`. Note which check you were able to make during the drop.
+2. **Update the complete package.** DS4Windows 5.0.94 and VIIPER 0.1.23 fixed slow feedback acknowledgement for Xbox One / Series output and feedback-stream stalls for Xbox 360, legacy DualShock 4, Switch 2 Pro and GameCube output. The Xbox One / Series fix applies to any physical pad using that virtual output. [5.0.94 release notes](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.94)
+3. **Capture the next failure.** Enable **Controller timing diagnostics** in **Log** or **Device Options** and turn on VIIPER debug logging for the session. Note the approximate time, game, physical controller and connection, emulated output, and what restored input. Copy the timing summary and attach both logs. [VIIPER capture steps](#capture-viipers-own-debug-log)
+
+For Xbox One / Series output, `sequence` and `publishedUs` identify the same feedback request across the logs. DS4Windows can record dispatch start, a direct DualShock 4 HID write when observed, and the acknowledgement write. VIIPER records receipt of a slow or rejected acknowledgement. Some feedback requests are accepted without a direct HID write.
 
 ### Stop or reconnect gets stuck
 
-Update the complete package first. The DS3 Stop/Start and reconnect defects in
-[#25](https://github.com/Pav-Osmolski/DS4Windows/issues/25#issuecomment-6166743185)
-were confirmed resolved in **5.0.23**; no controller-driver reinstall was needed.
-For a new failure, distinguish **Stop while connected** from **disconnect, then
-reconnect**, note whether the window still responds, and capture the full verbose
-log through shutdown. The last visible cleanup message alone does not establish
-which cleanup step stalled.
+Use a current app and its matching backend. Distinguish **Stop while connected** from **disconnect, then reconnect**, and note whether the window still responds. Capture a full verbose log through the stall or shutdown. If a conflicting VIIPER appeared, note whether it remained running after exit. [Report checklist](#report-a-reproducible-issue)
 
-Quit a conflicting VIIPER instance through its tray icon before retrying.
-Portable users must extract the complete package, including backend files and
-the Lang folder. Repair retains the portable folder; controller output pauses
-briefly while an active backend is repaired.
+## Touchpad mouse stops with Game Bar or the Gamepad touch keyboard
 
-Setup logs are under `%ProgramData%\DS4Windows\Installer`; use Open log or
-Copy diagnostics from the installer when available.
+Compare touchpad movement on the desktop, with Game Bar or the Windows touch keyboard’s **Gamepad** layout open, and after closing it. Check whether buttons and a separate mouse still respond. Repeat over USB with the same profile if possible.
 
-### Controller input drops or pauses during play
+Leave **Settings → Controllers → Connection and device options → Keep Bluetooth controller input working in Game Bar** enabled for the normal recovery behaviour. It is on by default. Apply changes with **Stop/Start**. For supported Sony Bluetooth controllers, DS4Windows can sample current input state during a streaming interruption. Very short presses between samples may be missed. [Investigation](https://github.com/Pav-Osmolski/DS4Windows/issues/107)
 
-Use **Controller info** to identify the emulated output. DS4Windows 5.0.94 and
-VIIPER 0.1.23 address delays in the Xbox One / Series feedback acknowledgement
-and stalls in the Xbox 360, legacy DualShock 4, Switch 2 Pro and GameCube
-feedback streams. The Xbox One / Series fix applies to any physical controller
-using that emulated output.
-
-If it still happens, turn on **Controller timing diagnostics** in **Log** or
-**Device Options**, and follow the [VIIPER debug capture steps](#capture-viipers-own-debug-log).
-Note the approximate time of the dropout and whether restarting the controller,
-the game or the service restores input. Copy the timing summary and attach
-both logs.
-
-For Xbox One / Series, match `sequence` and `publishedUs` in the two logs.
-The DS4Windows log records dispatcher start and acknowledgement write time for
-slow or failed feedback. It can also report a direct DualShock 4 HID write when
-one was observed. The VIIPER log records receipt of slow or rejected
-acknowledgements. Some feedback changes are accepted without a direct HID write.
-
-## Setup stops after the USB/IP replacement reboot
-
-Driver replacement has two phases: remove the old package, restart Windows, then
-run Install / Repair again to verify removal before installing the matching
-replacement. A retained device record is not necessarily a live root device;
-Windows can keep non-present records after uninstall.
-
-The post-reboot check distinguishes confirmed non-present records from present
-or unclassified devices. Running USB/IP drivers or retained driver packages still
-block replacement. Do not delete the replacement-state file or force a driver
-overlay to bypass this boundary.
-
-If Repair remains blocked, collect **Open log / Copy diagnostics**, especially
-`infrastructure-actions.log` under `%ProgramData%\DS4Windows\Installer`.
-Include the `USBIP post-reboot device` lines (instance ID, presence and problem
-code) and `USBIP post-reboot driver` lines, the previous USB/IP version if known,
-and whether Windows was actually restarted. These identify whether the remaining
-item is a phantom record, a live device or an incomplete driver removal.
+To navigate the overlay with a virtual controller, use **Profile Editor → Advanced → Output → Game Bar**, which provides a separate Xbox-compatible companion. If the touchpad freeze persists, share the affected profile XML and a verbose log from startup through the failure. [Game Bar setup](integrations.md#xbox-game-bar)
 
 ## Haptics, triggers or audio do not work
 
-First confirm ordinary input works. Check the game's controller support,
-profile output type, controller audio/speaker settings, physical connection,
-and overlapping Steam Input. Restart the game after changing output type.
-Disable profile Trigger Lab effects while testing game-authored triggers.
-Test native game haptics separately from Audio Haptics capture. Use the
-[controller audio guide](controller-audio.md) for endpoint/mute setup and
-[compatibility guide](controller-compatibility.md) for hardware limits.
+Check ordinary input first. Confirm the game supports the selected output and feedback feature, then relaunch it if you changed emulation. Test game-authored trigger effects with local **Trigger Lab** overrides off. Compare native game haptics and **Audio Haptics** separately. [Controller audio](controller-audio.md) · [Hardware and connection limits](controller-compatibility.md)
 
 ### Game audio goes silent when the virtual controller appears
 
-Check **Windows audio output** in **Overview > Output levels & processing**. If
-Windows selected **DS4Windows Controller N Audio**, use **Sound settings** in the
-main header to select your usual speakers or headphones, or enable controller
-audio forwarding and check its source and route.
-Creating a virtual sound device does not automatically enable forwarding.
-You can hide this status under **Customize > Show Windows
-audio output**. Hiding it does not turn off playback protection.
+Use **Sound settings** in the header to restore your usual Windows playback device. In **Overview → Output levels & processing**, **Windows audio output** shows the current selection. If you want sound through the controller, enable **Stream audio to controller** and check its source and routing.
 
-**Settings > Components > Keep my current Windows audio output** is on by
-default. It captures the current console and multimedia playback defaults before
-creating a virtual device, then restores each at most once if Windows selects
-that device within two seconds of its arrival during startup/reconnect. The
-previous device must still be available. Microphone and communications defaults
-are not changed. Other devices, existing endpoints and later selections are left
-alone. If you want to select a newly appearing controller output yourself,
-turn the option off: Windows notifications do not distinguish an automatic
-selection from a manual selection made at the same instant.
-
-The protection cannot recover an unknown previous output if Windows already
-switched to a physical USB controller before DS4Windows started. Use Sound
-settings in that case. Keep the virtual playback endpoint **enabled** for native
-DualSense game haptics; it does not have to be the default output. Disabling
-**Audio Haptics** stops audio-to-vibration processing, not audio-device creation.
+**Settings → Components → Keep my current Windows audio output** is on by default. If Windows makes the newly created virtual controller the default within two seconds, DS4Windows can restore the previous available output once for each main playback role. Microphone and communications defaults are unaffected. Use **Sound settings** if Windows changed its default before DS4Windows started. Turn protection off if you want newly connected controllers to become the default. **Customize → Show Windows audio output** controls whether the status is visible.
 
 ### Triggers work, but native DualSense speaker/haptics are silent
 
-A game can send trigger/lightbar commands without sending its separate audio
-haptics. For a game with native DualSense support, fully exit the game, select
-**Disable Steam Input** in its Steam controller override, start DS4Windows and
-wait for **Ready**, then relaunch the game. Keep the virtual controller playback
-device enabled and your usual speakers/headphones as the default main output.
-This resolved [Ratchet & Clank in issue #103](https://github.com/Pav-Osmolski/DS4Windows/issues/103#issuecomment-6560777205).
-
-If input stops working with Steam Input disabled, report that detection problem
-rather than assuming every game requires the same setting. In a new report,
-include the game, active profile, USB/Bluetooth connection and full logs; check
-whether the virtual controller playback meter moves. A successful Windows
-speaker test or adaptive trigger effect alone does not verify game haptics.
+For a Steam game with native DualSense support, exit the game and try **Disable Steam Input** in that game’s controller override. Start DS4Windows with the appropriate DualSense output, wait for **Ready**, and relaunch the game. Keep the virtual controller playback device enabled. If there is still no feedback, check whether its Windows playback meter moves. Include the game, active profile and connection in your report. Trigger effects, the Windows speaker test and manual rumble can work independently of the game’s audio haptics. [Example game test](https://github.com/Pav-Osmolski/DS4Windows/issues/103#issuecomment-6560777205)
 
 ### Microphone is listed but silent, or a recording contains game echo
 
-Check the recording app's **exact selected input**, Windows microphone privacy
-permissions, and the profile's microphone-enable/mute settings. The physical
-controller microphone and **DS4Windows Controller N Microphone** are distinct
-devices. Forwarding starts when a recording client opens the virtual input;
-an idle input is not a failed listening test. A Windows microphone test result
-of **0%** means no level was recorded, not necessarily that input volume is 0.
-See the [microphone routing guide](controller-audio.md).
+Select the exact input in your recording app. Windows lists the physical controller microphone and **DS4Windows Controller N Microphone** separately. Check Windows microphone privacy permissions and the profile’s microphone-enable and mute settings. Start an actual recording to test the virtual microphone because forwarding starts when a client opens it. A **0%** test result means Windows recorded no signal during the test.
 
-For echo, record system sound and microphone on **separate tracks**. Keep game
-audio playing, stay quiet briefly, then speak. Inspect the microphone track on
-its own. Check **Listen to this device**, monitoring/loopback settings and the
-selected input before changing controller drivers. If game audio is on the
-microphone track, compare a second compatible headset directly connected to the
-same controller, if one is available. In
-[#90](https://github.com/Pav-Osmolski/DS4Windows/issues/90#issuecomment-6551225577),
-changing headsets removed the unwanted audio; that result does not establish
-that every echo report is a hardware fault.
-
-For a silent DS4 Bluetooth microphone on older builds, update first:
-[#80](https://github.com/Pav-Osmolski/DS4Windows/issues/80) identified a separate
-virtual-microphone status request defect, subsequently fixed and confirmed by
-the reporter. Share both logs during an actual recording attempt if it persists.
+For echo, record the game and microphone on separate tracks. Leave the game playing, stay quiet briefly, then speak. Listen to the microphone track by itself. If it contains game audio, check **Listen to this device**, monitoring and loopback settings. Compare another compatible headset if available. For a silent DualShock 4 Bluetooth microphone, update before retesting and capture both logs during recording if it persists. [Microphone routing](controller-audio.md)
 
 ### Headphone routing or battery-alert previews are silent
 
-For managed controller audio, enable **Stream audio to controller**, select the
-intended source, and use **Audio output > Follow headphone jack** to switch
-between speaker and connected headphones automatically. This covers managed
-DualSense/Edge USB/Bluetooth and genuine DS4 Bluetooth routes; DS4 USB audio is
-handled by Windows. An Audio Haptics route override can retain a different
-choice ([#74](https://github.com/Pav-Osmolski/DS4Windows/issues/74)).
+For managed controller audio, enable **Stream audio to controller**, select its source, and choose **Audio output → Follow headphone jack**. An Audio Haptics override can keep a different route. Windows handles DualShock 4 USB audio directly. [Controller routing](controller-audio.md)
 
-**Battery alerts** are off by default under **Settings > Controllers**. For a
-silent preview, check its selected output, speech/sound selection and volume;
-a specifically selected missing device is reported rather than replaced
-silently. Controller-speaker previews also require an enabled, unmuted speaker
-route in **Profile Editor > Advanced > Audio**. Controllers without a supported
-speaker can use PC/headphone audio. See [battery alerts](user-guide.md#battery-alerts)
-for Windows voices, supported sound files and repeat settings added through
-[#45](https://github.com/Pav-Osmolski/DS4Windows/issues/45). Preview/on-demand
-checks do not count toward automatic reminder totals.
+For **Settings → Controllers → Battery alerts**, check the selected device, voice or sound, and volume. If the selected device is unavailable, the preview reports it. Controller-speaker previews need an enabled, unmuted speaker route in **Profile Editor → Advanced → Audio**. You can use PC speakers or headphones when the pad has no supported speaker. Preview and on-demand checks leave the automatic reminder count unchanged. [Battery alert setup](user-guide.md#battery-alerts)
 
 ### DualSense haptics stop after disabling a Windows audio device
 
-Keep **DS4Windows Controller N Audio** enabled in Windows Sound when using
-virtual DualSense or DualSense Edge output, over USB or Bluetooth. Native game
-haptics use the actuator channels of this virtual playback device; disabling it
-also prevents those haptics from reaching DS4Windows. Ordinary buttons and sticks,
-and manual rumble tests, can still work.
+1. In **Windows Sound settings → More sound settings → Playback**, right-click the list and enable **Show Disabled Devices**. You can also open it with `mmsys.cpl`.
+2. Enable **DS4Windows Controller N Audio** for the affected virtual DualSense or Edge. Games send native haptics through this playback device over USB or Bluetooth.
+3. Keep your usual speakers or headphones as **Default Device** and **Default Communications Device**. If the game has its own controller audio selector, assign the matching controller device there. Restart the game if it needs to discover the device again.
 
-1. Open **Windows Sound settings > More sound settings > Playback** (or run
-   `mmsys.cpl`). Right-click the device list and enable **Show Disabled Devices**.
-2. Enable the **DS4Windows Controller N Audio** device for the affected controller.
-3. Keep your usual headphones or speakers selected as both **Default Device** and
-   **Default Communications Device**. The controller playback device does not need
-   to be either default for game-authored haptics. If the game has a separate
-   controller-audio selector, keep it assigned to the matching controller device.
-4. Restart the game if it does not rediscover the enabled playback device.
-
-The **DS4Windows Controller N Microphone** recording device is separate. It can
-remain disabled when you do not use controller microphone forwarding; it is not
-required for game haptics. Do not disable the playback device to silence or avoid
-using the microphone.
-
-The missing haptics in [issue #98](https://github.com/Pav-Osmolski/DS4Windows/issues/98#issuecomment-6578485972)
-were resolved by re-enabling playback. The before/after capture used the same
-profile and showed rear-channel haptics returning with playback enabled. No
-Bluetooth adapter replacement, driver reinstall or power-setting change was
-needed for that case.
+The **DS4Windows Controller N Microphone** is a separate recording device. It can stay disabled if you do not use microphone forwarding. [Confirmed playback device fix](https://github.com/Pav-Osmolski/DS4Windows/issues/98#issuecomment-6578485972)
 
 ### Delayed or weak DualSense vibration
 
-Update to **5.0.34 or later**, including its matching bundled VIIPER backend.
-The delayed haptics problem reported in
-[issue #47](https://github.com/Pav-Osmolski/DS4Windows/issues/47) was fixed through
-changes in both DS4Windows and VIIPER. Maintainer testing confirmed normal
-feedback in DEATHLOOP and GTA V Enhanced over USB and Bluetooth, and
-[the original reporter also confirmed the fix on both connections](https://github.com/Pav-Osmolski/DS4Windows/issues/47#issuecomment-6274412583).
-The investigation also covered the related upstream
-[issue #119](https://github.com/hbashton/DS4Windows/issues/119). See the
-[validation record and reporter confirmation](validation/dualsense-native-command-pressure-test.md#reporter-confirmation-after-release).
-
-If feedback still feels delayed or weak, check the profile's rumble strength
-and disable local Trigger Lab effects while comparing game-authored feedback.
-Test native game haptics separately from Audio Haptics. For a useful report,
-enable **Log > Verbose logging**, restart DS4Windows and
-play for 1–2 minutes, including the problem and releasing all controls. Use
-**Log > Copy Text** to paste the whole retained log and label it **USB** or
-**Bluetooth**. Include the affected profile and roughly when the problem occurs.
-The full log is always best. If startup is no longer visible, use **Open log
-folder** and attach the saved log too. Turn verbose logging off after testing.
+Use a current release with its matching backend. Check rumble strength and turn off local Trigger Lab effects for the comparison. Test game haptics with **Audio Haptics** disabled, then test Audio Haptics on its own if that is the feature affected. For persistent delays, capture 1–2 minutes of verbose logging, including the delay and the moment you release all controls. Label the log **USB** or **Bluetooth**, and include the profile and approximate time. [Native feedback validation](validation/dualsense-native-command-pressure-test.md#reporter-confirmation-after-release)
 
 #### Reading the feedback diagnostics
 
-In verbose logs, `DualSense native feedback` lines report the physical queue's
-pending/high-water counts, admission retries, queue/head age, owner processing
-time, completed commands and explicit motor-stop receipt revisions. These reach
-the copyable Log page even while controller-speaker streaming defers larger
-writer statistics. `USB-write` means a physical HID write completed;
-`BT-owner-handoff` means the Bluetooth transport accepted ownership, not that a
-radio write or actuator effect has completed. Timings are lifetime maxima for
-the physical device; they are not vibration-strength measurements. Profile
-and other local overrides can affect the final output.
+| Verbose log field or value | What it measures |
+| --- | --- |
+| `DualSense native feedback` | Physical queue depth and peak, retries, queue and head age, owner processing, completed commands and explicit motor-stop receipt revisions |
+| `USB-write` | A physical HID write completed |
+| `BT-owner-handoff` | The Bluetooth transport accepted responsibility for the write. This is earlier than radio transmission or actuator feedback. |
+| `nativePhysicalPendingRepeats` and `nativeRepeatsSuppressed` | Consecutive identical state reports shared in the physical output queue and earlier VIIPER queue, respectively. Distinct effects and final stops retain their order. |
 
-The released fixes combine corrected feedback pacing in VIIPER with reduced
-redundant queue traffic in DS4Windows. Only consecutive identical, unclaimed,
-recognized state reports can be suppressed. Since 5.0.34, this includes
-documented DualSense power settings on USB and Bluetooth and reports waiting
-in the physical-output queue.
-`nativePhysicalPendingRepeats` counts redundant pending occurrences shared in
-that queue; `nativeRepeatsSuppressed` counts sharing in the earlier VIIPER queue.
-Neither counter counts discarded distinct effects. Alternating rumble/trigger
-commands, changed values, final stops, media, unknown commands and ownership
-changes retain their order.
-
-See [Log and diagnostics](user-guide.md#log-and-diagnostics) for stored-log
-retention, clearing and the Report an issue button.
+The recorded timing maxima are for the lifetime of the physical device in that session. Adjusted rumble strength and other local overrides can affect the final output. [Log and diagnostics](user-guide.md#log-and-diagnostics)
 
 ## Updates or profile settings are missing
 
-Use [this fork's releases](https://github.com/Pav-Osmolski/DS4Windows/releases).
-Installed users run the matching Setup EXE; portable users replace the complete
-packaged app files in their existing folder. Keep profiles, settings and
-portable-data. Check both `%APPDATA%\DS4Windows` and the app folder for settings.
+Check the active data folder in **Profiles → Settings & profiles**. Settings can live in `%APPDATA%\DS4Windows` or beside the application. When updating or changing installs, preserve the data folder and use the complete matching package. [Update steps](getting-started.md#update-without-losing-your-profiles)
 
 ### Access denied when saving a profile
 
-Open **Profiles > Settings & profiles** to see the current folder and whether
-it is writable. Installed copies using `Program Files` can fail to save when
-running normally, even though controller input works. Use **Change location**
-to copy settings to AppData, review any destination conflicts, then restart as
-requested. Use **Back up all** first; original files are retained. Do not solve
-a settings-location problem by disabling Windows folder protection. The saving
-and microphone problems in [#80](https://github.com/Pav-Osmolski/DS4Windows/issues/80)
-had separate causes.
+In **Profiles → Settings & profiles**, check whether the current folder is writable. An installed copy using **Program Files** for settings can still read profiles while being unable to save them. Select **Back up all**, then **Change location** to copy settings to AppData. Review destination conflicts and restart when requested. The original files are retained.
 
 ### Special Actions will not stay enabled, or multiple tap macros fire
 
-Save the action itself, enable its checkbox for **each intended profile**, then
-save that profile. Creating or importing an action does not enable it in every
-profile. After updating an affected older build, re-enable selections that were
-not previously saved; the app cannot reconstruct every lost choice.
+Save the action, enable its checkbox in each intended profile, then save the profile. Re-enable any selections an older build failed to save. If a multimedia key still fails after the selection survives reopening, include the affected profile and `Actions.xml`.
 
-The earlier selection-saving problem in
-[#33](https://github.com/Pav-Osmolski/DS4Windows/issues/33) and the separate slash
-in action names problem in
-[#99](https://github.com/Pav-Osmolski/DS4Windows/issues/99#issuecomment-6547849251)
-were fixed; use **5.0.58 or later** for names such as **Play/Pause**. There is no
-need to recreate actions or edit XML manually just to avoid that delimiter bug.
-If a multimedia key still fails after the selection survives reopening, capture
-that separately with the affected profile and `Actions.xml`.
-
-For single/double/triple/hold shortcuts, prefer one **Multi-action button** with
-the gestures named and enabled individually. Separate actions sharing the same
-buttons must also use identical hold/tap timing to share recognition. Enabling
-triple tap means double tap waits for the tap interval; that wait is expected.
-The separate-action triple-tap overlap in
-[#100](https://github.com/Pav-Osmolski/DS4Windows/issues/100#issuecomment-6557362696)
-was fixed in **5.0.59**. See [Special Actions](profile-editor.md#special-actions).
+For single, double, triple and hold gestures on the same shortcut, use one **Multi-action button** with the gestures enabled individually. Separate actions on the same buttons need matching hold and tap timings to share recognition. When triple tap is enabled, DS4Windows waits through the tap interval before firing a double tap. [Special Actions](profile-editor.md#special-actions)
 
 ### Old update downloads take up space
 
-Use **Settings > Updates & tools > Updates > Update storage**. It shows recognised
-stored files and reclaimable space; **Clean up now** previews removal. The
-default keeps one previous version per component, with cleanup after a successful
-updated start. It also covers older portable updater workers and verified
-recovery archives. Current files, profiles, settings, and unresolved recovery
-folders are preserved. Avoid manually deleting active backend
-files to reduce storage ([#83](https://github.com/Pav-Osmolski/DS4Windows/issues/83)).
+Open **Settings → Updates & tools → Updates → Update storage**. **Clean up now** previews what will be removed. The default keeps one previous version per component and cleans up after a successful updated start. Cleanup also covers older portable workers and verified recovery archives. Current files, profiles, settings and unresolved recovery folders are preserved.
 
 ### A portable update reports an interrupted transaction
 
-Retry from the existing portable copy. DS4Updater 2.0.12 can recover a
-partially applied update after DS4Windows closes when the transaction journal
-and the affected files can be verified. If it still stops, keep the journal
-named in the error and share the error text. **Update storage** can remove older
-verified recovery archives once they fall outside your retention setting.
+Retry from the existing portable copy so the updater can recover in place. DS4Updater 2.0.12 and later can recover a partially applied update when the journal and affected files can be verified. If the retry stops again, keep the journal and share the exact error and transaction details. **Update storage** can remove verified recovery archives that are outside your retention setting.
 
 ## Game prompts, controller metadata or pressure readings look wrong
 
-- **Xbox One output still shows Xbox 360 icons:** verify the selected output in
-  Controller info or a compatible tester, then check the game's own prompt
-  options and Steam Input. Artwork alone does not identify the emulated device.
-  [#71](https://github.com/Pav-Osmolski/DS4Windows/issues/71) confirmed Xbox One
-  detection while the game retained its older artwork.
-- **Factory dates differ from the app version:** choose the correct Physical or
-  Emulated tab in [Controller info](controller-info.md). Emulated firmware dates
-  describe the virtual device. The specific DS4 `20211` timestamp encoding error
-  was corrected in **5.0.48**, rather than being a tester limitation
-  ([#75](https://github.com/Pav-Osmolski/DS4Windows/issues/75#issuecomment-6384927640)).
-  Battery percentages can also be quantised into protocol bands; Xbox USB outputs
-  may report wired/no battery instead of the physical percentage.
-- **DS3 buttons act digital when mapped to an axis:** use **SXS mode in DsHidMini**,
-  reconnect, and map pressure-sensitive buttons to analogue triggers or stick
-  directions. Keyboard/button assignments remain on/off, and Switch 2 Pro
-  triggers are digital. Pressure support was added in **5.0.56** and confirmed on
-  real hardware in [#92](https://github.com/Pav-Osmolski/DS4Windows/issues/92).
-
-For lights left on by an application, use **Lightbar > Indicator LEDs > Off** and
-**Apply** or **Reapply indicators**; close any app still changing them. Normal
-lightbar mode keeps the profile colour, while **Passthru + Device settings**
-allows application control. The colour-ownership fix in
-[#28](https://github.com/Pav-Osmolski/DS4Windows/issues/28) and indicator controls
-in [#40](https://github.com/Pav-Osmolski/DS4Windows/issues/40) are separate changes.
-
-For clipped readings or inaccessible editor controls, include Windows display
-scaling and the approximate window size with a screenshot. **Axis Config > Show
-controller readings** provides live readings while tuning; narrow layouts stack
-the panels. The scrolling/card-width issues in
-[#19](https://github.com/Pav-Osmolski/DS4Windows/issues/19) were addressed in
-5.0.21–5.0.22. The displayed report interval is a smoothed observation of physical
-input reports, not a measurement of end-to-end game latency
-([#59](https://github.com/Pav-Osmolski/DS4Windows/issues/59)).
+| Symptom | What to check |
+| --- | --- |
+| The game uses Xbox 360 icons with Xbox One / Series output | Verify the emulated device in **Controller info**, then check the game’s artwork options and Steam Input. Some games reuse the same icons. |
+| Firmware date or battery percentage differs between views | Check the **Physical controller** and **Emulated controller** tabs. A virtual device reports its own firmware data. Protocols may report battery in bands or identify a wired output with no battery. [Controller info](controller-info.md) |
+| DualShock 3 pressure acts like a digital button | Use **SXS mode** in DsHidMini, reconnect, then map pressure-sensitive buttons to analogue triggers or stick directions. Keyboard and digital button assignments use on/off values. |
+| The DualSense lightbar starts yellow over Bluetooth | Update if you are on a build older than 5.0.95. Reconnect and wait for the startup animation to finish so the active profile colour can be reapplied. [Lightbar fix](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.95) |
+| Indicator LEDs stay on, or another app changes the lightbar | Select **Lightbar → Indicator LEDs → Off** and **Apply** or **Reapply indicators**. Close any app still changing them. Normal lightbar mode uses the profile colour. **Passthru + Device settings** allows app control. |
+| The report interval looks high | The value measures the smoothed gap between physical input reports. End-to-end game latency also includes processing and feedback from the game and display. |
+| Readings are clipped | Use **Axis Config → Show controller readings** for live tuning. Attach a screenshot, Windows scaling and the approximate app window size if controls still clip. |
 
 ## Report a reproducible issue
 
-Before reporting, read the relevant sections above and
-[search open and closed issues](https://github.com/Pav-Osmolski/DS4Windows/issues?q=is%3Aissue).
-Add useful findings to an existing matching report rather than opening a duplicate.
-If a closed issue's fix does not work for your setup, explain what is different.
+[Search open and closed issues](https://github.com/Pav-Osmolski/DS4Windows/issues?q=is%3Aissue) first. Add new findings to an existing matching report where possible. If a fix did not work for your setup, include what differs. For a new problem, [open a bug report](https://github.com/Pav-Osmolski/DS4Windows/issues/new?template=bug_report.yml).
 
-[Open a bug report](https://github.com/Pav-Osmolski/DS4Windows/issues/new?template=bug_report.yml) with:
+- **Setup.** Include the DS4Windows version, full Windows build, and whether the copy is installed or portable.
+- **Controller path.** Include the physical model, USB or Bluetooth connection, emulated controller type and any other mapper in use.
+- **Steps and results.** Include what you expected, what happened, the approximate time and any comparison you tried.
+- **Logs.** Use **Log → Copy Text** if it covers the full test. Use **Open log folder** and attach `ds4windows_log.txt` if startup has scrolled out of the Log view or you need the saved details. For installer errors, use **Open log** or **Copy diagnostics**. Review logs and profile XML for personal information before sharing.
 
-- App version and full Windows build.
-- Controller model, USB/Bluetooth connection and virtual output type.
-- Installed or portable setup, and any overlapping mapping software.
-- Steps, expected behaviour and observed behaviour.
-- Relevant exported log or installer diagnostics, reviewed for personal data.
+Turn on **Verbose logging** for a reproduction when requested, then turn it off. Attach the affected profile’s own XML from the `Profiles` folder if relevant. The separate `Profiles.xml` file stores application settings.
 
-Use the [feature request form](https://github.com/Pav-Osmolski/DS4Windows/issues/new?template=feature_request.yml)
-for proposed improvements, or [Discussions](https://github.com/Pav-Osmolski/DS4Windows/discussions)
-for setup questions. If a required detail or log is unavailable, explain why;
-there is no need to delete profiles or reinstall drivers just to file a report.
+For slow editor opening, enable **Settings → Updates & tools → Profile editor timing logs** for the test. Share the `[ProfileEditorTiming]` lines and which page was opened. They report construction, layout and dispatch phases. Turn the option off after collecting the report.
 
-Enable verbose logging only when needed to reproduce a problem, then turn it off.
+Use [Discussions](https://github.com/Pav-Osmolski/DS4Windows/discussions) for setup questions or the [feature request form](https://github.com/Pav-Osmolski/DS4Windows/issues/new?template=feature_request.yml) for suggestions.
 
 ### Capture VIIPER's own debug log
 
-In **Log**, enable **VIIPER debug logging**. Fully exit DS4Windows and VIIPER
-(including its tray icon, if present), then reopen DS4Windows normally. If
-VIIPER remains running with its icon hidden, end `viiper.exe` in Task Manager. Do not
-launch VIIPER with a separate command. Reproduce the problem and use **Open log
-folder** to find `viiper-debug.log`; attach it together with `ds4windows_log.txt`.
-The preceding capture is preserved as `viiper-debug-previous.log`. The active
-capture is replaced only when another diagnostic VIIPER session starts.
-
-Turn the option off, fully exit both applications and reopen DS4Windows when
-finished. Changing the checkbox does not interrupt a running controller session.
-The setting is separate from DS4Windows' **Verbose logging** and does not enable
-raw packet logging. Installed copies use a direct session launch (Windows may
-ask for permission) without changing the startup task. A VIIPER instance already
-running at logon must be closed first. Development lab launches continue to
-manage their own logging.
-For slow profile-editor opening, enable **Settings > Updates & tools > Profile
-editor timing logs**. This separate option records `[ProfileEditorTiming]` phases
-and is off by default. It separates XAML/template construction, the profile view
-model, controller artwork, workspace attachment, initial layout/Loaded callbacks
-and the render queue. Opening a settings page for the first time adds a page
-construction measurement. Dispatcher timing does not measure when the monitor
-actually presents a frame. Turn the option off after collecting the log.
-Hardware-specific support is not established by a passing unit test alone.
+1. In **Log** or **Device Options**, enable **VIIPER debug logging**. This is separate from DS4Windows **Verbose logging**.
+2. Fully exit DS4Windows and VIIPER from their tray menus. If VIIPER remains running without an icon, end `viiper.exe` in Task Manager. Reopen DS4Windows normally so it starts VIIPER with logging enabled. Windows may ask for permission.
+3. Reproduce the problem, then use **Open log folder**. Attach `viiper-debug.log` and `ds4windows_log.txt` from that session. The preceding capture is kept as `viiper-debug-previous.log`.
+4. Turn off the debug option, exit both apps, and reopen DS4Windows to resume normal logging.

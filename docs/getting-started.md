@@ -1,280 +1,113 @@
 # Getting started with DS4Windows 5
 
-[Back to the overview](../README.md)
+[Documentation index](README.md) · [Troubleshooting](troubleshooting.md)
 
-Pav-Osmolski publishes this fork through its [GitHub releases](https://github.com/Pav-Osmolski/DS4Windows/releases/latest).
-Each stable release includes the installer, portable ZIP, corresponding source, checksums and build records.
+For a first installation, download Setup, connect one controller, and check that Windows sees the emulated controller before opening a game. [Download the latest stable release](https://github.com/Pav-Osmolski/DS4Windows/releases/latest)
 
 ## What you need
 
-- Windows **x64**, with a Windows edition supported by the bundled .NET 10
-  runtime. Windows 11 is the current desktop starting point; check the
-  [Windows 10 edition limits](development.md#net-10-compatibility) before using
-  Windows 10. The VIIPER packages do not support x86 Windows.
-- A supported controller and a USB connection or suitable Bluetooth adapter.
-- The [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-- Administrator permission for driver installation and repair.
+- **64-bit Windows.** Windows 11 is the starting point. If you use Windows 10, check which editions support the bundled .NET 10 runtime. [Windows 10 compatibility](development.md#net-10-compatibility)
+- **A supported controller** and a data-capable USB cable or compatible Bluetooth adapter. [Controller compatibility](controller-compatibility.md)
+- **The Microsoft Visual C++ x64 runtime** and administrator permission to install or repair drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
-The release packages include the .NET runtime, matching VIIPER backend,
-USB/IP driver, and optional HidHide and FakerInput installers. You do not need
-to find a separate VIIPER download or choose a driver version yourself.
-The Visual C++ runtime remains a separate system prerequisite.
+Both downloads include .NET, the matching VIIPER backend and the USB/IP driver used to create virtual controllers. HidHide and FakerInput are included as optional drivers. Install the Visual C++ runtime separately.
 
 ## Install
 
-Download only from [this repository's Releases page](https://github.com/Pav-Osmolski/DS4Windows/releases).
-Starting with **5.0.14**, new releases use numeric versions and are marked
-**Latest**. Check the release notes for limitations and signing status;
-this fork currently publishes unsigned builds.
+On the [latest stable release](https://github.com/Pav-Osmolski/DS4Windows/releases/latest), open **Assets** and choose your download. The release notes describe signing status and any known limitations. [Verify your download](#verify-a-download)
 
-For a standard installation, download the **Setup_x64.exe** asset and run it.
-Setup shows the application/backend versions and checks the shared drivers.
-Choose whether to create desktop and Start menu shortcuts, review the optional
-HidHide and FakerInput selections, then choose **Install**. Setup remembers
-your Start menu choice for later repairs and updates.
-Healthy existing driver installations are kept; follow any repair or restart
-instructions shown before testing your controller.
+| Choose | Download | Where it runs |
+| --- | --- | --- |
+| [Recommended: all-in-one installer](#recommended-all-in-one-installer) | The asset ending in `Setup_x64.exe` | From the standard Windows installation folder, with optional shortcuts |
+| [Portable ZIP](#portable-zip) | The asset ending in `_x64.zip` | From a writable folder of your choice, with the driver setup still required |
 
-![DS4Windows Setup showing component versions, installation status and optional drivers](images/site/installer.webp)
-
-*Installer example. Displayed versions, detected drivers and available actions
-depend on the release and what is already installed on your PC.*
-
-### Uninstalling the standard installation
-
-Run **DS4Windows Setup** from Windows Installed apps and choose Uninstall.
-The confirmation shows what will be removed and what will be kept:
-
-- DS4Windows and its managed VIIPER copy are removed, along with their owned
-  shortcuts and startup tasks.
-- USB/IP, HidHide and FakerInput are kept because other applications may use them.
-- Profiles, application settings and user-created files are preserved.
-
-**Open profiles folder** opens an existing Profiles folder for the current
-Windows user or the installed program folder. If both exist, choose which one
-to open. This shortcut does not create folders or change the storage location.
-**Manage shared drivers…** opens Windows Installed apps; remove a shared driver
-through its own uninstaller only if you no longer need it for any application.
-
-### Moving from another fork
-
-If you are moving from another DS4Windows distribution, including forks by
-schmaldeo or hbashton, start with a clean set of application files and the
-matching bundled backend. Different releases may use different VIIPER and USB/IP
-versions.
-For a routine update of **this fork**, follow
-[Update without losing your profiles](#update-without-losing-your-profiles)
-instead; you do not need to uninstall a working installation first.
-
-1. **Back up your profiles and settings.** Check both `%APPDATA%\DS4Windows`
-   and the old application folder, including any `portable-data` folder.
-   Keep the backup until you have verified your controllers and profiles in
-   the new installation.
-2. **Disable the old copy's startup entry**, then close games, exit every
-   DS4Windows copy, and quit VIIPER from its tray icon. Remove old launch
-   shortcuts so you do not accidentally start both distributions.
-3. **Remove the old application installation.** For an installed copy, use
-   its registered uninstaller in Windows' installed-apps list. For a portable
-   copy, keep its folder as a backup but stop launching it; extract this fork
-   into a fresh folder. Do not overlay a different fork's program files.
-4. **Run this fork's x64 Setup EXE** and follow the USB/IP replacement and
-   restart instructions below. Portable users must also complete driver
-   setup when prompted.
-5. **Test with fresh settings before restoring a backup.** Reinstalling the
-   program or extracting a new portable folder can still reuse settings in
-   `%APPDATA%\DS4Windows`. If the new copy picks up old settings, close it
-   and rename that settings folder to a backup name instead of deleting it.
-   Keep old portable configuration files in the backed-up application folder;
-   do not copy them into the fresh installation for this first test.
-6. **Restore profiles gradually.** Start with the individual profile XML files
-   from the backup's `Profiles` folder, select a profile in Controllers, and
-   test it. `Profiles.xml` beside the app or in its settings folder is an
-   application-settings file, not the folder containing your individual profiles.
-   Avoid merging whole configuration folders from different forks or very old
-   backups. Re-create application settings, linked profiles, Auto Profiles and
-   permanent Output Slots assignments as needed, testing after each change.
-7. Test each controller alone, then together, including connecting Joy-Cons
-   after another physical controller is already recognized. Enable startup
-   for the new copy once the setup works.
-
-Do not restore old executables, DLLs, runtimes, updater files, VIIPER or driver
-installers over the new installation. Keep your backup until you are satisfied
-with the restored profiles and settings.
-
-In [issue #48](https://github.com/Pav-Osmolski/DS4Windows/issues/48#issuecomment-6252913392),
-a user reported Joy-Con 2 slot-activation failures after merging very old
-backups and confirmed that a clean install allowed the Joy-Cons to connect
-after a DualSense Edge. The exact conflicting configuration was no longer
-reproducible. This is a good reason to test with fresh settings after migrating
-from another fork.
-
-#### Existing USB/IP drivers
-
-An incompatible old USB/IP package must be removed before the bundled
-replacement is installed. **Let Setup perform this check and removal**:
-it can reuse an exact, verified supported package, so manually uninstalling
-USB/IP is not required for every installation or update.
-
-When replacing a recognized older package, Setup removes it and asks you to
-**restart Windows** before installing the replacement. Use **Restart**, then
-rerun the same Setup EXE and complete Install / Repair as directed. Complete
-any further requested restart before testing controller output. Copying new
-application files alone does not replace a system driver.
-
-If Setup cannot safely identify or remove the existing package, use that
-package's original uninstaller or its entry in Windows' installed-apps list,
-restart Windows, and rerun Setup. If removal still fails, use **Open log** or
-**Copy diagnostics** and follow the
-[USB/IP recovery guidance](troubleshooting.md#setup-stops-after-the-usbip-replacement-reboot). Do not force-delete driver
-files, DriverStore entries, or Setup's replacement-state file to bypass the
-checks. If another application uses USB/IP, coordinate its requirements
-before removing a shared installation.
-
-Keep working, compatible HidHide, FakerInput, and controller-specific drivers
-such as those used by DualShock 3; migrating DS4Windows does not require
-removing every controller driver. Use the USB/IP version bundled with this
-fork rather than independently upgrading or downgrading it.
+Already using this fork? Follow the [update steps](#update-without-losing-your-profiles). Coming from another fork? Back up your settings and follow the [migration steps](#moving-from-another-fork) before starting.
 
 ### Recommended: all-in-one installer
 
-1. Close games, exit DS4Windows, and quit any running VIIPER from its tray icon.
-2. Run the release's **x64 Setup EXE** and follow the prompts.
-3. Review the **Installation status** list, including **HidHide** and
-   **FakerInput**. Missing HidHide is selected by default to prevent double
-   input; an existing installation is shown as **Installed — kept unchanged**
-   and left unticked. Setup also recognises HidHide driver installations from
-   other releases. **FakerInput** remains opt-in when missing. Existing optional
-   drivers are preserved during application installation and repair, and a
-   newer related FakerInput MSI is not replaced by the bundled older package.
-   The status list shows the DS4Windows version being installed. Optional
-   drivers show their detected installed version when kept, or their bundled
-   version when missing. If installed-version metadata is unavailable, setup
-   says so rather than showing the bundled version as the installed version.
-4. Restart Windows if setup requests it, then complete any requested repair.
+1. Close any games. If you have DS4Windows running, exit from its tray menu and quit VIIPER from its tray icon.
+2. Run the x64 Setup EXE. Review **Installation status**, choose your desktop and Start menu shortcuts, and check the optional drivers.
+   - **HidHide** prevents double input by letting DS4Windows see the physical pad while the game sees the virtual one. Setup selects it by default if it is missing.
+   - **FakerInput** is optional and starts unticked when missing. Select it if you need its keyboard and mouse output. [Driver options](user-guide.md#manage-controller-components)
+3. Choose **Install**. Setup preserves compatible drivers it finds and remembers your Start menu choice for later repair or updates.
+4. Restart Windows if Setup asks. If Setup removed an older USB/IP package, rerun the same EXE after restarting to finish the replacement.
 
-The installer places DS4Windows and VIIPER under
-`%ProgramFiles%\DS4Windows`. It includes the required driver payloads;
-avoid independently upgrading or downgrading USB/IP for this installation.
+DS4Windows and its matching VIIPER copy are installed under `%ProgramFiles%\DS4Windows`. If Setup reports **Setup needs attention**, use **Open log** or **Copy diagnostics** on that screen. [Setup troubleshooting](troubleshooting.md#setup-needs-attention)
+
+![DS4Windows Setup showing component versions, installation status and optional drivers](images/site/installer.webp)
 
 ### Portable ZIP
 
-1. Extract **all** of the release's `DS4Windows_<version>_x64.zip` (older RCs use `DS4Windows_VIIPER_x64.zip`) into a permanent, writable folder.
-   Do not launch from inside the ZIP or copy only `DS4Windows.exe`.
-   Keep the `Lang` folder with the application; it contains the translations.
-2. Run `DS4Windows.exe` from that folder. On a new PC, complete driver setup
-   when prompted; portable does not mean driver-free.
-3. DS4Windows starts its bundled VIIPER when needed. A verified matching
-   running copy can be reused. If a conflicting copy is reported, quit that
-   VIIPER instance before relaunching DS4Windows.
+1. Extract the **entire** ZIP into a permanent folder you can write to. Keep the app, backend files and `Lang` folder together.
+2. Open `DS4Windows.exe` from the extracted folder. Complete driver setup if prompted and restart Windows if requested.
+3. DS4Windows starts its bundled VIIPER when needed and can reuse a verified matching copy. If it reports a conflict, quit the other VIIPER instance from its tray icon and reopen DS4Windows.
 
-The marked portable package does not create or retarget the installed
-DS4Windows/VIIPER startup tasks just by launching.
-VIIPER stays beside DS4Windows. Install / Repair restores the matching version
-in that folder, downloading it only if needed, without moving your files or
-closing DS4Windows. Controller output pauses briefly during an active repair.
+Launching the marked portable package leaves the installed copy’s startup tasks alone. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses briefly during an active repair.
+
+## Connect and choose a profile
+
+1. **Start DS4Windows and connect one controller.** If the service is stopped, click **Start** in the footer. Use a data-capable USB cable or follow the pairing method for your controller below. Look for the controller in **Controllers**.
+2. **Enable its family if prompted.** Open **Settings → Controllers → Device Options** and check the matching controller. Moonlight / Sunshine virtual input has a separate switch. Supported devices with additional drivers, such as DualShock 3, still need their own setup. [Physical controller requirements](controller-compatibility.md)
+3. **Select a profile.** In **Controllers → Active Profile**, choose **Default** for the first test if it is available. If the list is empty, create a profile under **Profiles** and then select it.
+4. **Choose the controller your game should see.** On **Overview**, use **Emulated controller**. Xbox 360 is a starting point for games that support XInput. If the game supports PlayStation features, check its supported output before choosing DualShock 4 or DualSense. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
+5. **Check the output before launching the game.** Open **Overview → Controller info → Emulated controller** to check which device is active. To test input, press <kbd>Win</kbd> + <kbd>R</kbd>, enter `joy.cpl`, and open **Properties** for the virtual controller if it is listed. Move a stick and press a button. For Xbox output, you can also use the [built-in XInput test](user-guide.md#xinput-controller-test). If you changed emulation with the game open, restart it.
+
+For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2**, use USB or the Bluetooth discovery and association controls under **Settings → Controllers**. Pair **Joy-Con 2** through those controls too. In **Controllers**, use **Link/Unlink** or automatic pairing for opposite-side Joy-Cons of the same generation. Choose an upright or sideways orientation for a single Joy-Con. [Nintendo connection and pairing](nintendo-options.md#connect-and-pair)
+
+To enable detected physical controller families as they connect, turn on **Automatically enable controller support** in **Settings → Controllers** or **Device Options**. It starts off, and families you manually disable stay disabled.
+
+Once the first game works, use **Auto Profiles** to select profiles by game. For native DualSense haptics, use **DualSense** output with a game that supports it, enable controller audio or speaker support, and check for overlapping Steam Input. [Controller audio](controller-audio.md) · [Profile Editor](profile-editor.md) · [Generic Joystick for DirectInput and WinMM](directinput-preview-guide.md)
+
+## Update without losing your profiles
+
+For a routine update, back up profiles and settings, then use **Settings → Updates & tools**. DS4Windows checks this fork’s releases and verifies the separate updater it downloads for portable updates. Let the updater finish after the app closes.
+
+If you update manually, close games, DS4Windows and VIIPER first.
+
+- **Installed.** Run the new release’s Setup EXE. It keeps your profiles and settings.
+- **Portable.** Extract the complete new ZIP over the packaged files in the current portable folder. Keep your profiles, settings and `portable-data`. Leave the replacement app, dependency and backend files in place.
+
+Settings may be in `%APPDATA%\DS4Windows` or beside the application. Check both before removing an old portable folder. If a portable update reports an interrupted transaction, follow the recovery steps and keep the journal named in the error. [Portable update recovery](troubleshooting.md#a-portable-update-reports-an-interrupted-transaction)
+
+## Changing or removing an installation
+
+### Moving from another fork
+
+1. **Back up profiles and settings.** Check `%APPDATA%\DS4Windows` and the old application folder, including any `portable-data` folder.
+2. **Stop the old copy.** Disable its startup entry, close games, and exit DS4Windows and VIIPER from their tray menus. Remove shortcuts that still launch the old copy.
+3. **Start with fresh program files.** Uninstall an installed fork through Windows **Installed apps**. Keep an old portable copy as a backup and extract the new one into a separate folder.
+4. **Install the matching backend and drivers.** Use this fork’s Setup EXE or complete the driver prompts from the portable copy. Follow any USB/IP restart instructions below.
+5. **Test with fresh settings.** A fresh app folder can still load settings from `%APPDATA%\DS4Windows`. If it does, close the app and rename that settings folder to keep it as a backup. Leave the old portable settings with their backup.
+6. **Restore individual profiles first.** Copy the individual XML files from the backup’s `Profiles` folder. `Profiles.xml` at the root stores application settings. Recreate linked profiles, Auto Profiles and permanent Output Slots assignments as needed. Test after each change.
+7. **Test each controller alone, then together.** If you use Joy-Cons, try connecting them after another controller is active. Enable startup for the new copy once setup works.
+
+Keep the old program files and driver installers in the backup folder. Reuse the new package’s matching app, updater and backend.
+
+#### Existing USB/IP drivers
+
+Let Setup check the installed USB/IP driver. It can keep a verified compatible package. If it removes an older package and asks for a reboot, use Windows **Restart**, rerun the same EXE and complete **Install / Repair**. Finish any further restart it requests before testing game input.
+
+If Setup cannot remove the old package safely, use its original uninstaller or Windows **Installed apps**, restart, and run Setup again. Check whether another application needs the shared USB/IP driver before removing it. Keep compatible HidHide, FakerInput and controller-specific drivers. If Setup is still blocked, use **Open log** or **Copy diagnostics** and follow the recovery steps. [USB/IP replacement troubleshooting](troubleshooting.md#setup-stops-after-the-usbip-replacement-reboot)
+
+### Uninstalling the standard installation
+
+In Windows **Installed apps**, open the DS4Windows entry and choose **Uninstall**. Setup removes the application, its managed VIIPER copy, and their shortcuts and startup tasks. It keeps profiles, settings and shared drivers.
+
+Setup also keeps user-created files. Use **Open profiles folder** in Setup to find an existing folder for the current user or the installation. If both exist, choose which to open. **Manage shared drivers…** opens Windows **Installed apps**, where each shared driver has its own uninstall entry.
 
 ## Verify a download
 
-To verify packages published through the attested release workflow, install
-[GitHub CLI](https://cli.github.com/) and run this command for the installer or
-portable ZIP. Use the actual downloaded filename.
+For releases with build attestations, install [GitHub CLI](https://cli.github.com/) and run the following with the filename of the installer or portable ZIP you downloaded. Older releases provide checksums and build records on their release pages.
 
 ```powershell
 gh attestation verify '<downloaded package>' --repo Pav-Osmolski/DS4Windows --signer-workflow Pav-Osmolski/DS4Windows/.github/workflows/ci-build.yml --source-ref refs/heads/main
 ```
 
-Older releases use the checksums and build records supplied with their downloads.
-
-## Connect and choose a profile
-
-Connect a supported controller and select it in DS4Windows. Controller-family
-options are in **Settings > Controllers > Device Options**; optional Moonlight/Sunshine input
-must be enabled separately. Some devices, including DualShock 3, need their
-own compatible driver setup.
-
-If DS4Windows recognizes a physical controller whose family is disabled, it can
-show a reminder to enable that family in **Device Options**. To let DS4Windows
-enable recognized physical controller families as they connect, tick
-**Automatically enable controller support** in **Settings → Controllers** or
-under **Controllers** in **Device Options**. The option starts off. Controller
-families you manually disable stay disabled.
-
-For **Switch 2 Pro**, use USB or DS4Windows' Bluetooth discovery and
-association controls in **Settings → Controllers**. For **Joy-Con 2**, use those Bluetooth
-controls. Put the controller into pairing mode and associate it there. See
-[Nintendo setup](nintendo-options.md#connect-and-pair) for reconnecting, pairing
-and hardware-specific options.
-
-In **Controllers**, use Link/Unlink for Joy-Cons, or enable automatic pairing.
-Pairs require an opposite-side controller from the same generation. Choose a
-single Joy-Con's upright or sideways holding style manually.
-
-Create or edit a profile and choose the emulated controller the game should
-see. **Auto Profiles** can select profiles when a matching game or application
-is active. Restart a game after changing emulation if it does not detect the
-new controller.
-
-See [Compatibility](controller-compatibility.md) to choose an output and check
-hardware/connection limits. For older games that accept DirectInput or WinMM,
-use the [Generic Joystick setup guide](directinput-preview-guide.md).
-[Profile Editor](profile-editor.md) explains its
-controls, and [Controller audio](controller-audio.md) covers speakers and microphones.
-
-For native DualSense advanced haptics, select **DualSense** output and enable
-controller audio/speaker support. The game must support advanced haptics.
-Disable overlapping Steam Input remapping for that game so it can see the
-emulated DualSense. Trigger Lab overrides game trigger effects only on the
-triggers where it is enabled.
-
-Nintendo HD-rumble translation adapts the source feedback to Nintendo motors;
-it is not identical to a physical DualSense and cannot add adaptive-trigger
-resistance. Original Joy-Cons do not have Joy-Con 2 optical mouse hardware.
-
-## Update without losing your profiles
-
-Close games, DS4Windows, and VIIPER first. Back up profiles and settings before
-updating, especially when moving between versions or installation types.
-
-- **Installed:** run the new release's Setup EXE. Existing profiles are retained.
-- **Portable:** extract the whole new ZIP into your existing portable folder,
-  replacing the packaged app files. Keep your profiles, settings and
-  `portable-data` folder. Do not copy old program or dependency files back over
-  the updated ones.
-
-Settings may be in `%APPDATA%\DS4Windows` **or beside the application**, depending
-on your configuration. Check both before removing an old portable folder.
-Follow the release's update instructions when a matching backend update is
-required.
-
-Current fork builds check this repository and use the matching fork DS4Updater
-(2.0.10 or newer) for supported installed/portable updates. Configure checks under
-**Settings → Updates & tools**, or install manually from
-[Pav-Osmolski/DS4Windows Releases](https://github.com/Pav-Osmolski/DS4Windows/releases).
-When you start a portable update from DS4Windows, it downloads and verifies
-DS4Updater for you. The updater runs separately so it can finish replacing the
-application files after DS4Windows closes.
-
 ## If something isn't working
 
-- **Double input:** check HidHide is installed and enabled for the physical
-  controller, then disable overlapping remapping software for the game.
-- **No virtual controller / backend not ready:** follow the displayed startup
-  error. Use **Settings > Components > Install / Repair VIIPER** when requested, and restart
-  only if setup asks. Keep DS4Windows and its bundled VIIPER version together.
-- **No native haptics:** confirm the game supports them, the profile emulates
-  DualSense, controller audio/speaker support is enabled, and Steam Input is
-  not replacing the virtual pad. Restart the game after changing these settings.
-- **Game Bar navigation:** enable compatibility under **Profile Editor → Advanced → Output**
-  and run DS4Windows elevated. Xbox Game Bar must be installed. See
-  [Game Bar setup](integrations.md#xbox-game-bar).
+- **Setup needs attention.** Open the installer log and find the failing component. [Setup troubleshooting](troubleshooting.md#setup-needs-attention)
+- **The controller is missing from Controllers.** Check whether Windows sees it, then check the controller family in Device Options. [Detection and pairing](troubleshooting.md#controller-is-not-detected)
+- **DS4Windows sees the pad, but the game has no input or sees two pads.** Check the active profile and its output first, then check HidHide and Steam Input. [Virtual controller](troubleshooting.md#viiper-cannot-start-or-no-virtual-output-appears) · [Double input](troubleshooting.md#duplicate-input-or-unexpected-keyboardmouse-output)
+- **Audio, microphone or haptics are missing.** Check the game's supported output, the selected Windows sound device and controller audio settings. [Audio and feedback troubleshooting](troubleshooting.md#haptics-triggers-or-audio-do-not-work)
 
-Still stuck? [Open an issue](https://github.com/Pav-Osmolski/DS4Windows/issues) with
-your DS4Windows version, physical controller, USB/Bluetooth connection,
-emulated controller, and steps to reproduce. Attach the relevant log from your
-DS4Windows settings folder's `Logs` directory; check it for personal information
-before sharing. If requested, enable verbose logging and reproduce the problem
-once, then turn it off again.
-
-For setup failures, use the installer's **Open log** or **Copy diagnostics**
-buttons. Detailed setup logs are also under
-`%ProgramData%\DS4Windows\Installer`.
+[Find another symptom](troubleshooting.md#find-your-symptom) · [Report a reproducible issue](troubleshooting.md#report-a-reproducible-issue)
