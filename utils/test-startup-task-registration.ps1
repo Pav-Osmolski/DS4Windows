@@ -46,10 +46,15 @@ if ($argumentAssignments.Count -ne 1 -or
     throw 'Backend startup arguments must have one literal definition.'
 }
 $script:ViiperDefaultServerArguments = $argumentAssignments[0].Right.Expression.Value
-$script:ViiperServerArguments = $script:ViiperDefaultServerArguments
-if ($script:ViiperServerArguments -ne
+if ($script:ViiperDefaultServerArguments -ne
         'server --usb.retained-import-authority-id=4923336367393615921') {
     throw 'Backend startup arguments lost the required retained-import authority.'
+}
+Invoke-Expression (Get-BackendFunctionDefinition 'Set-ViiperLoopbackPorts')
+Set-ViiperLoopbackPorts 3241 3242
+$defaultLoopbackArguments = "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:3241 --api.addr=127.0.0.1:3242"
+if ($script:ViiperServerArguments -cne $defaultLoopbackArguments) {
+    throw 'The standard VIIPER launch did not explicitly bind both ports to loopback.'
 }
 $legacyPin = @($ast.FindAll({
     param($node)
@@ -706,7 +711,7 @@ if (-not $legacyNearMissForContainment.Settings.Enabled) {
 
 # Legacy VIIPER ownership is narrower still: both the requested and observed
 # executable must be the canonical managed path and recognized product.
-foreach ($legacyArguments in @("server", $script:ViiperServerArguments)) {
+foreach ($legacyArguments in @("server", $script:ViiperDefaultServerArguments, $script:ViiperServerArguments)) {
     Reset-FakeTaskState
     $script:RecognizedProductPaths = @($viiperPath)
     $legacyViiper = New-FakeScheduledTask "\" "RunVIIPER" `
@@ -1349,7 +1354,7 @@ Assert-Equal $script:ViiperServerArguments (
     "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:$($fallback[0]) --api.addr=127.0.0.1:$($fallback[1])"
 ) "Fallback startup arguments must name both loopback endpoints."
 Set-ViiperLoopbackPorts 3241 3242
-Assert-Equal $script:ViiperServerArguments $script:ViiperDefaultServerArguments "The original startup contract changed."
+Assert-Equal $script:ViiperServerArguments $defaultLoopbackArguments "Returning to standard ports must keep both loopback bindings."
 
 & {
     Invoke-Expression (Get-BackendFunctionDefinition 'Test-ManagedViiperReady')

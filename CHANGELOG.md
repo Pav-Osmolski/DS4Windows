@@ -5,9 +5,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+## Released
+
+### [5.0.96](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.96) - 2026-12-10
+
+- Fix VIIPER setup verification on the standard ports by binding the managed local API and USB/IP listeners explicitly to loopback. Setup still verifies that both listeners belong to the expected process. Thanks to [@VoxiBe](https://github.com/VoxiBe) for reporting the failed update and clean install in [#193](https://github.com/Pav-Osmolski/DS4Windows/issues/193).
 - Report Windows application-control and signature failures when starting VIIPER, including in setup and portable startup. Thanks to [@jrnunes82](https://github.com/jrnunes82) for sharing the Windows Code Integrity events in [upstream #161](https://github.com/hbashton/DS4Windows/issues/161).
 
-## Released
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23). See [PR #192](https://github.com/Pav-Osmolski/DS4Windows/pull/192).
 
 ### [5.0.95](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.95) - 2026-12-10
 

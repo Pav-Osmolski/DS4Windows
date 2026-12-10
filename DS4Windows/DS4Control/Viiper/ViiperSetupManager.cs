@@ -3195,11 +3195,8 @@ namespace DS4Windows
                 diagnostic.ArgumentList.Add("--usb.retained-import-authority-id=" +
                     ViiperRetainedImportAuthorityId.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 var ports = Installation.ManagedViiperPorts.Read();
-                if (ports.ServerArguments != Installation.ManagedViiperPorts.DefaultServerArguments)
-                {
-                    diagnostic.ArgumentList.Add(ports.UsbAddressArgument);
-                    diagnostic.ArgumentList.Add(ports.ApiAddressArgument);
-                }
+                diagnostic.ArgumentList.Add(ports.UsbAddressArgument);
+                diagnostic.ArgumentList.Add(ports.ApiAddressArgument);
                 ViiperDiagnostics.AddArguments(diagnostic, true, logPath ?? ViiperDiagnostics.LogPath);
                 ViiperTrayPreference.AddArgument(diagnostic, Global.ShowViiperTrayIcon);
                 return diagnostic;

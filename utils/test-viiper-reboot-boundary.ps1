@@ -42,11 +42,13 @@ if ($argumentAssignments.Count -ne 1 -or
         $argumentAssignments[0].Right.Expression -isnot [Management.Automation.Language.StringConstantExpressionAst]) {
     throw 'Backend startup arguments must have one literal definition.'
 }
-$script:ViiperServerArguments = $argumentAssignments[0].Right.Expression.Value
-if ($script:ViiperServerArguments -ne
+$script:ViiperDefaultServerArguments = $argumentAssignments[0].Right.Expression.Value
+if ($script:ViiperDefaultServerArguments -ne
         'server --usb.retained-import-authority-id=4923336367393615921') {
     throw 'Backend startup arguments lost the required retained-import authority.'
 }
+Invoke-Expression (Get-BackendFunctionDefinition 'Set-ViiperLoopbackPorts')
+Set-ViiperLoopbackPorts 3241 3242
 
 foreach ($functionName in @(
         "ConvertTo-VersionFromObject",

@@ -17,7 +17,7 @@ internal readonly record struct ManagedViiperPorts(int Usb, int Api)
 
     internal string UsbAddressArgument => FormattableString.Invariant($"--usb.addr=127.0.0.1:{Usb}");
     internal string ApiAddressArgument => FormattableString.Invariant($"--api.addr=127.0.0.1:{Api}");
-    internal string ServerArguments => this == Default ? DefaultServerArguments :
+    internal string ServerArguments =>
         $"{DefaultServerArguments} {UsbAddressArgument} {ApiAddressArgument}";
 
     internal static ManagedViiperPorts Read()
