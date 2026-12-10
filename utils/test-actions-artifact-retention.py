@@ -26,6 +26,17 @@ class Retention(unittest.TestCase):
   rs=[run(1),run(2,conclusion='failure')]
   aa=[artifact(1,1,'DS4Windows_Test_Results',6),artifact(2,1,'DS4Windows_Test_Results',8),artifact(3,2,'DS4Windows_Test_Results',13),artifact(4,2,'DS4Windows_Test_Results',15)]
   d=self.decide(aa,rs,set());self.assertEqual([False,True,False,True],[d[i]['delete'] for i in range(1,5)])
+ def test_null_or_missing_workflow_run_preserves_artifact_without_blocking_cleanup(self):
+  null_run = artifact(1,1,'DS4Windows_Test_Results')
+  null_run['workflow_run'] = None
+  missing_run = artifact(2,1,'DS4Windows_Test_Results')
+  del missing_run['workflow_run']
+  d = self.decide([null_run, missing_run, artifact(3,3)], [run(3)], set())
+  for i in [1,2]:
+   self.assertFalse(d[i]['delete'])
+   self.assertIsNone(d[i]['run'])
+   self.assertEqual('run metadata unavailable', d[i]['reason'])
+  self.assertTrue(d[3]['delete'])
  def test_superseded_now_does_not_bypass_failed_evidence_or_unknown(self):
   rs=[run(1),run(2,conclusion='failure')]
   aa=[artifact(1,1,age=1),artifact(2,2,age=1),artifact(3,1,'unrecognized',age=20)]
