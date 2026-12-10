@@ -10,18 +10,17 @@ internal static class Switch2GameCubeRumble
 
     internal static void WriteBluetooth(byte counter, bool stop, Span<byte> destination)
     {
-        // Bluetooth carries the same motor fields on its dedicated vibration
-        // characteristic, with report ID zero and shorter reserved padding.
-        WriteMotorReport(0, counter, stop, destination);
+        // The dedicated BLE channel uses a 0x50 sequence byte for both motor
+        // states and carries the on/off flag at byte 2.
+        destination.Clear();
+        destination[1] = (byte)(0x50 | (counter & 0x0F));
+        destination[2] = stop ? (byte)0 : (byte)1;
     }
 
     internal static void WriteUsb(byte counter, bool stop, Span<byte> destination)
-        => WriteMotorReport(0x03, counter, stop, destination);
-
-    private static void WriteMotorReport(byte reportId, byte counter, bool stop, Span<byte> destination)
     {
         destination.Clear();
-        destination[0] = reportId;
+        destination[0] = 0x03;
         // USB console capture rumble-procon-gccon: 03 61 00 01 00
         // starts the motor, and 03 5b 00 00 00 is its final stop.
         destination[1] = (byte)((stop ? 0x50 : 0x60) | (counter & 0x0F));

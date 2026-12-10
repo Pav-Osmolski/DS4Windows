@@ -667,6 +667,12 @@ available, delays along the virtual output path. Each new capture starts a fresh
 sample. On Overview, hover over **Input rate** to see the longest recent input
 gap without starting a capture.
 
+For the Switch 2 GameCube controller over Bluetooth, the summary also shows
+notification spacing for published reports and the time from the Windows
+Bluetooth callback to input publication. Compare these with the input report
+gaps to see whether spacing was already irregular before mapping and output.
+The Bluetooth link interval at startup appears in the log when Windows exposes it.
+
 For Xbox One / Series output, the same capture adds details about slow and
 failed feedback to the app log. Pair it with the VIIPER debug log to compare
 [the feedback timestamps](troubleshooting.md#controller-input-drops-or-pauses-during-play).

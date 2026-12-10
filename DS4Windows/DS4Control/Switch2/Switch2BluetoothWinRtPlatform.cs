@@ -310,6 +310,12 @@ internal sealed class Switch2BluetoothWinRtPlatform :
         public bool IsConnected => !disposed && device.ConnectionStatus ==
             BluetoothConnectionStatus.Connected;
 
+        public ushort? ReadConnectionInterval()
+        {
+            lock (sync)
+                return disposed ? null : Switch2BluetoothThroughputPreference.TryReadConnectionInterval(device);
+        }
+
         public bool TryRequestThroughputOptimized()
         {
             lock (sync)
@@ -898,6 +904,7 @@ internal sealed class Switch2BluetoothWinRtPlatform :
         private void OnValueChanged(GattCharacteristic sender,
             GattValueChangedEventArgs args)
         {
+            long callbackTimestampQpc = Stopwatch.GetTimestamp();
             if (!callbackGate.TryEnter())
             {
                 return;
@@ -909,12 +916,12 @@ internal sealed class Switch2BluetoothWinRtPlatform :
                 if (length > MaximumNotificationLength)
                 {
                     valueChanged?.Invoke(ReadOnlySpan<byte>.Empty,
-                        Stopwatch.GetTimestamp());
+                        callbackTimestampQpc);
                     return;
                 }
                 Span<byte> value = stackalloc byte[(int)length];
                 buffer?.CopyTo(value);
-                valueChanged?.Invoke(value, Stopwatch.GetTimestamp());
+                valueChanged?.Invoke(value, callbackTimestampQpc);
             }
             catch
             {
