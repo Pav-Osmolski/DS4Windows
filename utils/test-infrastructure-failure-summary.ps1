@@ -121,4 +121,16 @@ Assert-Summary (Invoke-Summary $failedRun $runId.ToUpperInvariant()) `
 Assert-Summary (Invoke-Summary $failedRun.Replace("`r`n", "`n")) `
     $viiperExpected 'Log line endings must not change the parsed result.'
 
+$policy = 'Setup could not finish: Windows application control blocked viiper.exe from starting (Windows error 4551).'
+$signature = 'Setup could not finish: Windows could not verify the digital signature of viiper.exe (Windows error 577).'
+$eventDetails = 'Open Log includes the Windows error code and where to find the Code Integrity event.'
+Assert-Summary (Invoke-Summary (Invocation $runId "$policy private log data")) `
+    "Windows application control blocked VIIPER from starting.`r`n$eventDetails" `
+    'A policy denial must surface without echoing any raw log suffix.'
+Assert-Summary (Invoke-Summary (Invocation $runId $signature)) `
+    "Windows could not verify the digital signature of VIIPER.`r`n$eventDetails" `
+    'A signature validation failure must surface without assuming which policy applied.'
+Assert-Summary (Invoke-Summary ((Invocation $runId $policy) + (Invocation $runId 'Setup could not finish: a port was unavailable'))) `
+    $generic 'A retry must not reuse an earlier application-control denial.'
+
 Write-Output "Infrastructure failure summary regression checks passed ($script:CaseCount cases)."

@@ -162,6 +162,16 @@ selected pair. If a previously working pair becomes unavailable after a reboot,
 run Install / Repair again. Setup leaves Windows port reservations and networking
 services alone. [Reported Windows port conflict](https://github.com/Pav-Osmolski/DS4Windows/issues/190)
 
+### Windows application control blocked VIIPER
+
+If setup or DS4Windows reports that Windows blocked `viiper.exe` or could not
+verify its digital signature, open **Event Viewer → Applications and
+Services Logs → Microsoft → Windows → CodeIntegrity → Operational**. Look
+for an event naming `viiper.exe` at the time of the launch. Include its
+event ID, policy name, and Windows error code in your report. If the device
+is managed by your organization, share the event with your administrator.
+[Example report](https://github.com/hbashton/DS4Windows/issues/161)
+
 ### Connected, Select a profile, or Needs attention
 
 If **Select a profile** is shown, open **Controllers > Active Profile** and

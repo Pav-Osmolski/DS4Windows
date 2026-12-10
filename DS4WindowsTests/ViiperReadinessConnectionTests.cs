@@ -21,9 +21,8 @@ public sealed class ViiperReadinessConnectionTests
         var ports = ManagedViiperPorts.Parse(stored);
         Assert.AreEqual(expectedUsb, ports.Usb);
         Assert.AreEqual(expectedApi, ports.Api);
-        string expectedArguments = ManagedViiperPorts.DefaultServerArguments;
-        if (expectedUsb != 3241)
-            expectedArguments += $" --usb.addr=127.0.0.1:{expectedUsb} --api.addr=127.0.0.1:{expectedApi}";
+        string expectedArguments = $"{ManagedViiperPorts.DefaultServerArguments}" +
+            $" --usb.addr=127.0.0.1:{expectedUsb} --api.addr=127.0.0.1:{expectedApi}";
         Assert.AreEqual(expectedArguments, ports.ServerArguments);
     }
 

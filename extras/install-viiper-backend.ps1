@@ -91,9 +91,13 @@ $script:SetupTransactionStarted = $false
 $script:RequiredUsbipVersion = [Version]"0.9.8.1"
 $script:ViiperDefaultServerArguments =
     "server --usb.retained-import-authority-id=4923336367393615921"
-$script:ViiperServerArguments = $script:ViiperDefaultServerArguments
-$script:ViiperUsbPort = 3241
-$script:ViiperApiPort = 3242
+function Set-ViiperLoopbackPorts([int]$usbPort, [int]$apiPort) {
+    $script:ViiperUsbPort = $usbPort
+    $script:ViiperApiPort = $apiPort
+    $script:ViiperServerArguments =
+        "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:$usbPort --api.addr=127.0.0.1:$apiPort"
+}
+Set-ViiperLoopbackPorts 3241 3242
 # RC4.5 / RC4.5.1-4 shipped this exact VIIPER executable. Their in-app
 # startup writer could retarget RunVIIPER to a portable copy without the
 # ownership marker. Keep this historical recovery pin independent of the
@@ -2119,15 +2123,6 @@ function Stop-ViiperProcesses([string]$operation, [switch]$ManagedOnly) {
     return $false
 }
 
-function Set-ViiperLoopbackPorts([int]$usbPort, [int]$apiPort) {
-    $script:ViiperUsbPort = $usbPort
-    $script:ViiperApiPort = $apiPort
-    $script:ViiperServerArguments = $script:ViiperDefaultServerArguments
-    if ($usbPort -ne 3241 -or $apiPort -ne 3242) {
-        $script:ViiperServerArguments += " --usb.addr=127.0.0.1:$usbPort --api.addr=127.0.0.1:$apiPort"
-    }
-}
-
 function Import-ViiperLoopbackPorts {
     $machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
         [Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry64)
@@ -2303,6 +2298,20 @@ function Start-AndVerifyViiper([string]$taskName, [string]$viiperPath) {
     return $false
 }
 
+function Get-ViiperApplicationControlFailure([System.Exception]$exception) {
+    for ($cause = $exception; $null -ne $cause; $cause = $cause.InnerException) {
+        if ($cause -isnot [System.ComponentModel.Win32Exception]) { continue }
+        $code = $cause.NativeErrorCode
+        if ($code -eq 577) {
+            return "Windows could not verify the digital signature of viiper.exe (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+        if ($code -in @(1260, 4551, 4556, 4557, 4558, 4559)) {
+            return "Windows application control blocked viiper.exe from starting (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+    }
+    return $null
+}
+
 function Start-AndVerifyViiperDirectly([string]$viiperPath) {
     if (Test-ManagedViiperReady $viiperPath) { return $true }
     try {
@@ -2312,6 +2321,8 @@ function Start-AndVerifyViiperDirectly([string]$viiperPath) {
             -WindowStyle Hidden -ErrorAction Stop | Out-Null
     }
     catch {
+        $applicationControlFailure = Get-ViiperApplicationControlFailure $_.Exception
+        if ($applicationControlFailure) { throw $applicationControlFailure }
         Write-SetupLog (
             "Could not start VIIPER for this session: " +
             $_.Exception.Message
@@ -2534,11 +2545,12 @@ function Test-LegacyManagedStartupTask($registered, [string]$taskName) {
             "DS4Windows.exe"
         }
         $expectedArguments = if ($isViiper) {
-            # Pre-authority releases used exactly "server". Recognize that
-            # historical action only after the same canonical-path/product
+            # Older releases used "server" or the authority argument without
+            # explicit addresses. Keep the same canonical-path/product
             # checks below; registration still requests the current contract.
-            if ([string]::Equals([string]$action.Arguments, "server",
-                    [StringComparison]::Ordinal)) { "server" }
+            if ($action.Arguments -cin @("server", $script:ViiperDefaultServerArguments)) {
+                [string]$action.Arguments
+            }
             else { $script:ViiperServerArguments }
         } else { "-m" }
         $expectedProduct = if ($isViiper) { "VIIPER" } else { "DS4Windows" }

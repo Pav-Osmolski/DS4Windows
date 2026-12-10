@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
@@ -336,6 +337,23 @@ public class PortableBrokerContextTests
         Assert.ThrowsExactly<PortableBrokerStartupException>(() => context.Start());
         Assert.ThrowsExactly<PortableBrokerStartupException>(() => context.Start());
         Assert.AreEqual(1, host.Starts);
+    }
+
+    [TestMethod]
+    [DataRow(4551, "Windows application control blocked viiper.exe")]
+    [DataRow(577, "Windows could not verify the digital signature of viiper.exe")]
+    public void WindowsLaunchBlockReachesPortableStartupWithoutPortRetry(int errorCode, string expected)
+    {
+        Open();
+        host.NativeStartFailure = errorCode;
+
+        var error = Assert.ThrowsExactly<PortableBrokerStartupException>(() => context.StartAndWaitUntilReady());
+        StringAssert.Contains(error.Message, expected);
+        StringAssert.Contains(error.Message, "CodeIntegrity");
+        Assert.AreEqual(errorCode, ((Win32Exception)error.InnerException).NativeErrorCode);
+        Assert.IsFalse(error.ListenerFailed);
+        Assert.AreEqual(1, host.Starts);
+        Assert.AreEqual(0, host.Child.StopCalls);
     }
 
     [TestMethod]
@@ -703,6 +721,7 @@ public class PortableBrokerContextTests
         internal readonly FakeProcess Child;
         internal int Snapshots, Starts, ArgumentReads;
         internal bool SnapshotFailure, StartFailure, ArgumentFailure;
+        internal int? NativeStartFailure;
         internal Action AfterStart, AfterReadArguments;
         internal ProcessStartInfo StartInfo;
         internal string[] Arguments;
@@ -724,6 +743,7 @@ public class PortableBrokerContextTests
         public IPortableBrokerProcess Start(ProcessStartInfo startInfo)
         {
             Starts++;
+            if (NativeStartFailure is int nativeError) throw new Win32Exception(nativeError);
             if (StartFailure) throw new IOException("Injected launch failure");
             StartInfo = startInfo;
             Child.Running = true;
