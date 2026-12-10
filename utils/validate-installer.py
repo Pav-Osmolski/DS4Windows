@@ -61,7 +61,7 @@ VIIPER_RELEASE = {
 # Preserve the strict machine-readable provenance tuple and independently bind
 # the complete, unabridged build notes and license documents to this artifact.
 VIIPER_NOTICE_HASHES = {
-    "VIIPER-0.1.23-BUILD-NOTES.txt": "0CFAF07019D5334D415D8DC27E8643B74CCA0C4755A16681BFC6C2A7540586F3",
+    "VIIPER-0.1.23-BUILD-NOTES.txt": "51962049E0C2B597EBF50529317DF4DE9FB7F7DEC23863AD37529297D5B5B2EB",
     "LICENSE.txt": "F24EE094842DC3347A7A06B71373573CE18F6DCB935C81E95623723EE22E6CA6",
     "VIIPER-SYSTRAY-NOTICE.md": "6126849BBF404E8172729DAF992DDF7BE43C84F30721883F51C0FA52CC4CD192",
     "VIIPER-SYSTRAY-LICENSE.txt": "05C55BD8834035C143C17AA218BFF08E22B7A66C5603CBA8F070DCAAFC974B8F",
@@ -809,7 +809,7 @@ def main() -> int:
         'BeginOutputReadLine()',
         'BeginErrorReadLine()',
         'RegistryView.Registry64',
-        'ViiperApiReady()',
+        'ViiperApiReady(port: Installation.ManagedViiperPorts.Read().Api)',
         'ExpectedUsbipHash',
         'IsCompatibleUsbipProbe',
     ]:
