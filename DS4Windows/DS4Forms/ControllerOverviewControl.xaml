@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:runtime="clr-namespace:DS4Windows"
+             xmlns:local="clr-namespace:DS4WinWPF.DS4Forms"
              xmlns:theme="clr-namespace:DS4WinWPF.DS4Forms.Themes"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              x:Name="overviewRoot"
@@ -1014,11 +1015,10 @@
             </StackPanel>
         </ScrollViewer>
 
-        <WrapPanel x:Name="overviewQuickActions" Grid.Row="1" HorizontalAlignment="Center" Margin="0,16"
-                   AutomationProperties.Name="{lex:Loc Strings:UI_1810407F5AB7093C}"
-                   >
-            <WrapPanel.Style>
-                <Style TargetType="WrapPanel">
+        <local:OverviewActionPanel x:Name="overviewQuickActions" Grid.Row="1" Margin="4,16"
+                                   AutomationProperties.Name="{lex:Loc Strings:UI_1810407F5AB7093C}">
+            <local:OverviewActionPanel.Style>
+                <Style TargetType="local:OverviewActionPanel">
                     <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Layout.ShowQuickActions, ElementName=overviewRoot}" Value="True">
@@ -1026,8 +1026,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </WrapPanel.Style>
-            <Button x:Name="overviewEditProfileButton" Visibility="{Binding Layout.ShowEditProfileAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            </local:OverviewActionPanel.Style>
+            <Button x:Name="overviewEditProfileButton" Visibility="{Binding Layout.ShowEditProfileAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_936A2401794924E0}" ToolTip="{lex:Loc Strings:OverviewEditProfileHelp}"
                     Style="{StaticResource BridgePrimaryButtonStyle}" Click="EditProfileBtn_Click" IsEnabled="{Binding HasSelectedProfile}">
                 <StackPanel Orientation="Horizontal">
@@ -1036,7 +1036,7 @@
                 </StackPanel>
             </Button>
             <Button Visibility="{Binding Layout.ShowButtonMappingAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}"
-                    Margin="4,0" Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:UI_028927CC41EA641C}"
+                    Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:UI_028927CC41EA641C}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="OpenQuickEditor_Click" Tag="1" IsEnabled="{Binding HasSelectedProfile}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE765;" />
@@ -1044,7 +1044,7 @@
                 </StackPanel>
             </Button>
             <Button Visibility="{Binding Layout.ShowSpecialActionsAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}"
-                    Margin="4,0" Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:UI_37B4B063C4A48D21}"
+                    Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:UI_37B4B063C4A48D21}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="OpenQuickEditor_Click" Tag="2" IsEnabled="{Binding HasSelectedProfile}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE945;" />
@@ -1052,14 +1052,14 @@
                 </StackPanel>
             </Button>
             <Button Visibility="{Binding Layout.ShowAxisConfigAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}"
-                    Margin="4,0" Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:AxisConfig}"
+                    Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:AxisConfig}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="OpenQuickEditor_Click" Tag="4" IsEnabled="{Binding HasSelectedProfile}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE9E9;" />
                     <TextBlock Text="{lex:Loc Strings:AxisConfig}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewDeviceOptionsButton" Visibility="{Binding Layout.ShowDeviceOptionsAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewDeviceOptionsButton" Visibility="{Binding Layout.ShowDeviceOptionsAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:DeviceOptions}" ToolTip="{lex:Loc Strings:OverviewDeviceOptionsHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="DeviceOptionsBtn_Click">
                 <StackPanel Orientation="Horizontal">
@@ -1067,7 +1067,7 @@
                     <TextBlock Text="{lex:Loc Strings:DeviceOptions}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewControlPanelButton" Visibility="{Binding Layout.ShowControlPanelAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewControlPanelButton" Visibility="{Binding Layout.ShowControlPanelAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:ControlPanel}" ToolTip="{lex:Loc Strings:OverviewControlPanelHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="ControlPanelBtn_Click">
                 <StackPanel Orientation="Horizontal">
@@ -1075,7 +1075,7 @@
                     <TextBlock Text="{lex:Loc Strings:ControlPanel}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewLightbarButton" Visibility="{Binding Layout.ShowLightbarAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewLightbarButton" Visibility="{Binding Layout.ShowLightbarAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:Lightbar}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="LightbarBtn_Click" IsEnabled="{Binding HasSelectedProfile}"
                     ToolTip="{lex:Loc Strings:UI_FAA486CB307449D7}">
@@ -1084,7 +1084,7 @@
                     <TextBlock Text="{lex:Loc Strings:Lightbar}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewGyroCalibrationButton" Visibility="{Binding Layout.ShowGyroCalibrationAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewGyroCalibrationButton" Visibility="{Binding Layout.ShowGyroCalibrationAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_6F4255D4666918CE}"
                     ToolTip="{lex:Loc Strings:OverviewGyroCalibrationHelp}"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="GyroCalibrationBtn_Click" IsEnabled="{Binding HasSelectedController}">
@@ -1093,7 +1093,7 @@
                     <TextBlock Text="{lex:Loc Strings:UI_6F4255D4666918CE}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <Button x:Name="overviewDisconnectButton" Visibility="{Binding Layout.ShowDisconnectAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="4,0" Padding="10,5" MinHeight="32"
+            <Button x:Name="overviewDisconnectButton" Visibility="{Binding Layout.ShowDisconnectAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}" Padding="10,5" MinHeight="32"
                     AutomationProperties.Name="{lex:Loc Strings:UI_ACFC5BE785A9BB3D}"
                     ToolTip="{lex:Loc Strings:OverviewDisconnectHelp}" ToolTipService.ShowOnDisabled="True"
                     Style="{StaticResource BridgeSecondaryButtonStyle}" Click="DisconnectBtn_Click" IsEnabled="{Binding SelectedControllerIsWireless}">
@@ -1102,6 +1102,6 @@
                     <TextBlock Text="{lex:Loc Strings:UI_ACFC5BE785A9BB3D}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-        </WrapPanel>
+        </local:OverviewActionPanel>
     </Grid>
 </UserControl>

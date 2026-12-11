@@ -247,8 +247,34 @@ public sealed class ControllerOverviewAudioTests
             footer.Children.OfType<Button>().Count(button => button.Visibility == Visibility.Visible));
         foreach (var (button, size) in originalButtons)
             Assert.AreEqual(size, button.RenderSize);
-        foreach (Button button in footer.Children.OfType<Button>().Where(button => button.Visibility == Visibility.Visible))
+        var visibleButtons = footer.Children.OfType<Button>()
+            .Where(button => button.Visibility == Visibility.Visible).ToArray();
+        foreach (var button in visibleButtons)
             Assert.AreEqual(footerHeight, button.ActualHeight, 0.1);
+
+        const double gap = 8;
+        double narrowWidth = visibleButtons.Sum(button => button.ActualWidth)
+            + gap * (visibleButtons.Length - 1) + footer.Margin.Left + footer.Margin.Right
+            - visibleButtons[^1].ActualWidth / 2;
+        ThemeConsistencyValidation.Layout(overview, narrowWidth, 950);
+        var rows = visibleButtons.GroupBy(button => button.TranslatePoint(new Point(), footer).Y)
+            .Select(row => row.ToArray()).ToArray();
+        Assert.AreEqual(2, rows.Length);
+        Assert.AreEqual(1, rows[1].Length, "The fixture should wrap to an uneven second row.");
+        foreach (var row in rows)
+        {
+            double Left(Button button) => button.TranslatePoint(new Point(), footer).X;
+            double right = Left(row[^1]) + row[^1].ActualWidth;
+            Assert.AreEqual(Left(row[0]), footer.ActualWidth - right, 0.1, "Each row should be centred.");
+            for (int i = 1; i < row.Length; i++)
+                Assert.AreEqual(gap, Left(row[i]) - Left(row[i - 1]) - row[i - 1].ActualWidth, 0.1);
+        }
+
+        double secondRowTop = rows[1][0].TranslatePoint(new Point(), footer).Y;
+        Assert.AreEqual(gap, secondRowTop - rows[0][0].ActualHeight, 0.1);
+        Assert.AreEqual(secondRowTop + rows[1][0].ActualHeight, footer.ActualHeight, 0.1);
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
 
         Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Top - microphone.Margin.Bottom,
             microphone.ActualHeight, 0.1, "Additional cards must not stretch the microphone card.");
