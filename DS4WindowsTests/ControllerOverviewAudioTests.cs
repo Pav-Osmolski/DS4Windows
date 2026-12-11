@@ -260,13 +260,41 @@ public sealed class ControllerOverviewAudioTests
         double TitleTop(DockPanel header) =>
             ((TextBlock)header.Children[^1]).TranslatePoint(new Point(), header).Y;
         var referenceHeader = Header(feedback);
+        var hoverKey = (DependencyPropertyKey)typeof(UIElement)
+            .GetField("IsMouseOverPropertyKey", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
         foreach (var card in new[] { haptics, (Border)overview.FindName("overviewGyroCard"), (Border)overview.FindName("overviewReadingsCard") })
         {
             var header = Header(card);
             Assert.AreEqual(referenceHeader.ActualHeight, header.ActualHeight, 0.1,
                 "A shortcut must not increase the height of a card header.");
             Assert.AreEqual(TitleTop(referenceHeader), TitleTop(header), 0.1);
+
+            var shortcut = header.Children.OfType<Button>().Single();
+            var glyph = (System.Windows.Shapes.Path)shortcut.Template.FindName("OpenGlyph", shortcut);
+            var title = (TextBlock)header.Children[^1];
+            Assert.AreEqual(title.FontSize, glyph.ActualHeight, 0.1);
+            Assert.AreEqual(glyph.ActualWidth, glyph.ActualHeight, 0.1);
+            Assert.AreEqual(header.ActualHeight / 2,
+                glyph.TranslatePoint(new Point(0, glyph.ActualHeight / 2), header).Y, 0.1);
+            Assert.AreEqual(Colors.Transparent, ((SolidColorBrush)((Grid)glyph.Parent).Background).Color);
+            Assert.AreEqual(shortcut.FindResource("ForegroundColor"), glyph.Stroke);
+            Assert.AreEqual(shortcut.FindResource("ThemeFocusVisual"), shortcut.FocusVisualStyle);
+            shortcut.SetValue(hoverKey, true);
+            Assert.AreEqual(shortcut.FindResource("AccentColor"), glyph.Stroke);
+            shortcut.SetValue(hoverKey, false);
         }
+
+        var mode = (ComboBox)overview.FindName("overviewHapticsMode");
+        var modeRow = (Grid)mode.Parent;
+        var modeLabel = modeRow.Children.OfType<TextBlock>().Single();
+        var dynamicRange = (ComboBox)overview.FindName("speakerCompressionCombo");
+        var dynamicRangeRow = (Grid)dynamicRange.Parent;
+        Assert.AreEqual(DS4WinWPF.Translations.Strings.ResourceManager.GetString("Mode"), modeLabel.Text);
+        Assert.AreEqual(mode.ActualHeight, dynamicRange.ActualHeight, 0.1);
+        Assert.AreEqual(dynamicRange.TranslatePoint(new Point(), dynamicRangeRow).X / dynamicRangeRow.ActualWidth,
+            mode.TranslatePoint(new Point(), modeRow).X / modeRow.ActualWidth, 0.001);
+        Assert.AreEqual(mode.ActualHeight / 2,
+            modeLabel.TranslatePoint(new Point(0, modeLabel.ActualHeight / 2), mode).Y, 0.1);
 
         var readings = (FrameworkElement)overview.FindName("overviewReadingsValues");
         readings.Visibility = Visibility.Visible;

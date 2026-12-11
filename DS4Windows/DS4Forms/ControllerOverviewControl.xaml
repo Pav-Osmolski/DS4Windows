@@ -127,22 +127,38 @@
 
         <Style x:Key="OverviewQuickSliderStyle" TargetType="Slider" BasedOn="{StaticResource AppSliderStyle}" />
 
-        <Style x:Key="OverviewOpenButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
+        <Style x:Key="OverviewOpenButtonStyle" TargetType="Button">
             <Setter Property="Width" Value="24" />
             <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="0,1" />
-            <Setter Property="VerticalAlignment" Value="Top" />
-            <Setter Property="Content" Value="&#xE8A7;" />
-            <Setter Property="ContentTemplate">
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="Template">
                 <Setter.Value>
-                    <DataTemplate>
-                        <Viewbox Width="12" Height="12">
-                            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="13" Text="{Binding}" />
-                        </Viewbox>
-                    </DataTemplate>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Path x:Name="OpenGlyph" Width="15" Height="15" Stretch="Uniform"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Data="M 8,1 H 14 V 7 M 14,1 L 7,8 M 5,2 H 1 V 14 H 13 V 10" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="OpenGlyph" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource MutedForegroundColor}" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
                 </Setter.Value>
             </Setter>
-            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         </Style>
 
         <Style x:Key="OverviewTriggerMeterStyle" TargetType="ProgressBar">
@@ -631,11 +647,19 @@
                                             SmallChange="1" LargeChange="10" IsMoveToPointEnabled="True"
                                             ValueChanged="OverviewHapticsGain_Changed" Thumb.DragStarted="OverviewHapticsGain_DragStarted"
                                             Thumb.DragCompleted="OverviewHapticsGain_DragCompleted" />
-                                    <ComboBox x:Name="overviewHapticsMode" AutomationProperties.Name="{lex:Loc Strings:OverviewHapticsModeLabel}"
-                                              Style="{StaticResource OverviewSettingsComboBoxStyle}" SelectionChanged="OverviewHapticsMode_Changed">
-                                        <ComboBoxItem Content="{lex:Loc Strings:UI_DCE6EB4447EF655F}" />
-                                        <ComboBoxItem Content="{lex:Loc Strings:UI_95E154398A4BC009}" />
-                                    </ComboBox>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{lex:Loc Strings:Mode}" VerticalAlignment="Center" />
+                                        <ComboBox x:Name="overviewHapticsMode" Grid.Column="1"
+                                                  AutomationProperties.Name="{lex:Loc Strings:OverviewHapticsModeLabel}"
+                                                  Style="{StaticResource OverviewSettingsComboBoxStyle}" SelectionChanged="OverviewHapticsMode_Changed">
+                                            <ComboBoxItem Content="{lex:Loc Strings:UI_DCE6EB4447EF655F}" />
+                                            <ComboBoxItem Content="{lex:Loc Strings:UI_95E154398A4BC009}" />
+                                        </ComboBox>
+                                    </Grid>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
