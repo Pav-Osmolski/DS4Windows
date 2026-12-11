@@ -100,7 +100,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ArrangeOverviewCards()
         {
-            if (!IsInitialized || overviewMicrophoneCard == null) return;
+            if (!IsInitialized || overviewSecondaryCards == null) return;
 
             bool hasAudio = managedAudioLevelsPanel.Visibility == Visibility.Visible;
             bool hasLeftCards = Layout.ShowFeedback ||
@@ -117,16 +117,6 @@ namespace DS4WinWPF.DS4Forms
             Grid.SetRow(overviewSecondaryCards, split ? 0 : 1);
             overviewPrimaryCards.Margin = split ? new Thickness(0, 0, 6, 0) : default;
             overviewSecondaryCards.Margin = split ? new Thickness(6, 0, 0, 0) : default;
-            bool hasOptionalCards = overviewAudioHapticsCard.Visibility == Visibility.Visible ||
-                overviewGyroCard.Visibility == Visibility.Visible || overviewReadingsCard.Visibility == Visibility.Visible;
-            // The default audio cards share a baseline. Extra cards lay out at their
-            // natural heights so a taller column cannot stretch its neighbour.
-            overviewSecondaryCards.VerticalAlignment = hasOptionalCards ? VerticalAlignment.Top : VerticalAlignment.Stretch;
-            bool alignAudioCards = split && hasAudio && !hasOptionalCards &&
-                Layout.ShowAudio && Layout.ShowMicrophone;
-            var audioAlignment = alignAudioCards ? VerticalAlignment.Stretch : VerticalAlignment.Top;
-            overviewAudioCard.VerticalAlignment = audioAlignment;
-            overviewMicrophoneCard.VerticalAlignment = audioAlignment;
         }
 
         private static CustomPopupPlacement[] PlaceOverviewCustomization(Size popup, Size target, Point offset) =>

@@ -234,6 +234,7 @@ public sealed class BindingWindowLiveInputLayoutTests
                 }
                 ValidateRenderedBindingWindow(theme, BindingWindow.ExposeMode.Full,
                     false, false, resultsDirectory, renderedFiles, genericJoystick: true);
+                if (theme == "Dark") ValidateDualShock4TouchpadChoices();
             }
         }
         finally
@@ -242,6 +243,42 @@ public sealed class BindingWindowLiveInputLayoutTests
             foreach (ResourceDictionary dictionary in original)
                 application.Resources.MergedDictionaries.Add(dictionary);
         }
+    }
+
+    private static void ValidateDualShock4TouchpadChoices()
+    {
+        const int slot = Global.TEST_PROFILE_INDEX;
+        var previous = Global.outDevTypeTemp[slot];
+        try
+        {
+            Global.outDevTypeTemp[slot] = OutContType.ViiperDS4;
+            foreach (var (name, label, output) in new[]
+            {
+                ("touchpadClickLeftBtn", "Left Touchpad Click", X360Controls.TouchpadClickLeft),
+                ("touchpadClickRightBtn", "Right Touchpad Click", X360Controls.TouchpadClickRight),
+            })
+            {
+                var settings = new DS4ControlSettings(DS4Controls.Share);
+                var window = new BindingWindow(slot, settings, BindingWindow.ExposeMode.Full);
+                bool closed = false;
+                window.Closed += (_, _) => closed = true;
+                try
+                {
+                    Assert.AreEqual(Visibility.Visible,
+                        ((FrameworkElement)window.FindName("touchpadSideOutputButtons")).Visibility);
+                    var button = (Button)window.FindName(name);
+                    Assert.AreEqual(UiText.Get(label), button.Content);
+                    button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.IsTrue(closed);
+                    Assert.AreEqual(output, settings.action.actionBtn);
+                }
+                finally
+                {
+                    if (!closed) window.Close();
+                }
+            }
+        }
+        finally { Global.outDevTypeTemp[slot] = previous; }
     }
 
     private static void ValidateRenderedBindingWindow(string theme, BindingWindow.ExposeMode mode,

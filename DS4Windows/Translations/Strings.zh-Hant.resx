@@ -7139,4 +7139,10 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>滑鼠敏感性</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>按下觸控板左側</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>按下觸控板右側</value>
+  </data>
 </root>

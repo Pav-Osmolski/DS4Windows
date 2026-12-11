@@ -13663,8 +13663,22 @@ namespace DS4Windows
             packet[6] = BuildDPadBits(state);
             packet[7] = l2;
             packet[8] = r2;
-            WriteTouch(packet, 9, state.TrackPadTouch0, 1920, 942);
-            WriteTouch(packet, 14, state.TrackPadTouch1, 1920, 942);
+            DS4State.TrackPadTouch firstTouch = state.TrackPadTouch0;
+            DS4State.TrackPadTouch secondTouch = state.TrackPadTouch1;
+            TouchpadClickSides clickSides = state.OutputTouchpadClickSides;
+            if (clickSides != TouchpadClickSides.None)
+            {
+                // A mapped click supplies its own contact positions. Raw touches
+                // from the physical pad resume as soon as the binding is released.
+                const short leftCenter = 480, rightCenter = 1440, verticalCenter = 471;
+                bool hasLeft = (clickSides & TouchpadClickSides.Left) != 0;
+                firstTouch = new() { IsActive = true, X = hasLeft ? leftCenter : rightCenter, Y = verticalCenter };
+                secondTouch = clickSides == (TouchpadClickSides.Left | TouchpadClickSides.Right)
+                    ? new() { IsActive = true, X = rightCenter, Y = verticalCenter }
+                    : default;
+            }
+            WriteTouch(packet, 9, firstTouch, 1920, 942);
+            WriteTouch(packet, 14, secondTouch, 1920, 942);
             WriteSonyMotion(packet, 19, state, 0, 0);
             return packet;
         }
@@ -13926,7 +13940,8 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x8000;
             if (state.PS) buttons |= 0x0001;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x0002;
+            if (state.OutputTouchButton || state.OutputTouchpadClickSides != TouchpadClickSides.None)
+                buttons |= 0x0002;
             return buttons;
         }
 

@@ -2113,7 +2113,8 @@ namespace DS4WinWPF.DS4Forms
             else
             {
                 currentProfile = null;
-                PresetOptionWindow presetWin = new PresetOptionWindow();
+                var presetWin = new PresetOptionWindow();
+                if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
                 presetWin.SetupData(deviceNum);
                 presetWin.ShowDialog();
                 if (presetWin.Result == MessageBoxResult.Cancel)
@@ -3364,7 +3365,8 @@ namespace DS4WinWPF.DS4Forms
         {
             sidebarTabControl.SelectedIndex = 0;
 
-            PresetOptionWindow presetWin = new PresetOptionWindow();
+            var presetWin = new PresetOptionWindow();
+            if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
             presetWin.SetupData(deviceNum);
             presetWin.ToPresetsScreen();
             presetWin.DelayPresetApply = true;

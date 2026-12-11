@@ -2956,6 +2956,7 @@ namespace DS4Windows
             absMouseOut.Dirty = false;
             int mouseDeltaX = 0;
             int mouseDeltaY = 0;
+            MappedState.OutputTouchpadClickSides = TouchpadClickSides.None;
             flickCalibrationTurns[device].BeginFrame();
             switch2MappedStickMouseFrames[device] = default;
 
@@ -4253,7 +4254,8 @@ namespace DS4Windows
             X360Controls output = (X360Controls)action.actionBtn;
             return output >= X360Controls.LXNeg &&
                     output <= X360Controls.Start ||
-                output == X360Controls.TouchpadClick ||
+                output is X360Controls.TouchpadClick or X360Controls.TouchpadClickLeft or
+                    X360Controls.TouchpadClickRight ||
                 output is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR ||
                 output >= X360Controls.LeftMouse &&
                     output <= X360Controls.FifthMouse;
@@ -4631,6 +4633,19 @@ namespace DS4Windows
                             switch2DirectionTapEligible);
                         if (value)
                             outputfieldMapping.outputTouchButton = value;
+                    }
+                    else if (xboxControl is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
+                    {
+                        if (Global.OutContType[device].Normalize() != OutContType.ViiperDS4)
+                            return;
+
+                        if (GetBoolMappingForMappedAction(device, dcs.control, cState, eState,
+                            tp, fieldMapping, switch2DirectionTapEligible))
+                        {
+                            MappedState.OutputTouchpadClickSides |= xboxControl == X360Controls.TouchpadClickLeft
+                                ? TouchpadClickSides.Left
+                                : TouchpadClickSides.Right;
+                        }
                     }
                     else if ((xboxControl >= X360Controls.LeftMouse &&
                                   xboxControl <= X360Controls.WDOWN) ||

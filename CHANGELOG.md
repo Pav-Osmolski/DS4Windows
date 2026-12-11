@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.98](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.98) - 2026-12-11
+
+- Add **Left Touchpad Click** and **Right Touchpad Click** bindings for emulated DualShock 4. Buttons such as DualShock 3 Select can now send a click with the selected touch position. Thanks to [@HRTMC](https://github.com/HRTMC) for reporting the Starfield POV binding in [#194](https://github.com/Pav-Osmolski/DS4Windows/issues/194).
+- Size Overview cards to their content. Showing Controller Readings or other optional cards keeps the DualSense audio and Microphone cards at their natural height.
+- Redesign **Profile Editor → Select Preset** with aligned dropdowns, a description panel and standard Apply and Cancel buttons that follow the app theme.
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.97](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.97) - 2026-12-11
 
 - Add **Bluetooth automatic shut-off** under **Settings → General**. **Global** applies one idle timeout to supported Bluetooth controllers across profiles, and **0 minutes** disables automatic shut-off in that mode. **Follow profile** remains the default. Thanks to [@Julinkk](https://github.com/Julinkk) for the suggestion and for testing the Switch 2 GameCube Controller over USB and Bluetooth in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).

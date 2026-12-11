@@ -11296,5 +11296,17 @@
     "files": [
       "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
     ]
+  },
+  "UI_9A2A9889C3A08D20": {
+    "source": "Left Touchpad Click",
+    "files": [
+      "DS4Windows/DS4Forms/BindingWindow.xaml.cs"
+    ]
+  },
+  "UI_ACAFB30C2F08968F": {
+    "source": "Right Touchpad Click",
+    "files": [
+      "DS4Windows/DS4Forms/BindingWindow.xaml.cs"
+    ]
   }
 }

@@ -22,6 +22,14 @@ using DS4Windows.Switch2;
 
 namespace DS4Windows
 {
+    [Flags]
+    internal enum TouchpadClickSides : byte
+    {
+        None = 0,
+        Left = 1,
+        Right = 2,
+    }
+
     public class DS4State
     {
         public uint PacketCounter;
@@ -32,6 +40,7 @@ namespace DS4Windows
         public bool Share, Options, PS, Mute, Touch1, Touch2, TouchButton, TouchRight,
             TouchLeft, Touch1Finger, Touch2Fingers, OutputTouchButton,
             Capture, SideL, SideR, FnL, FnR, BLP, BRP;
+        internal TouchpadClickSides OutputTouchpadClickSides;
         public byte Touch1Identifier, Touch2Identifier;
         // Mapping-owned coordinates. Byte access remains source-compatible for
         // existing readers/writers; assigning a byte explicitly replaces any
@@ -171,6 +180,7 @@ namespace DS4Windows
             Touch2Identifier = state.Touch2Identifier;
             TouchButton = state.TouchButton;
             OutputTouchButton = state.OutputTouchButton;
+            OutputTouchpadClickSides = state.OutputTouchpadClickSides;
             TouchPacketCounter = state.TouchPacketCounter;
             Touch1Finger = state.Touch1Finger;
             Touch2Fingers = state.Touch2Fingers;
@@ -252,6 +262,7 @@ namespace DS4Windows
             state.TouchRight = TouchRight;
             state.TouchButton = TouchButton;
             state.OutputTouchButton = OutputTouchButton;
+            state.OutputTouchpadClickSides = OutputTouchpadClickSides;
             state.TouchPacketCounter = TouchPacketCounter;
             state.Touch1Finger = Touch1Finger;
             state.Touch2Fingers = Touch2Fingers;

@@ -17,6 +17,72 @@ namespace DS4WindowsTests
     {
         public TestContext TestContext { get; set; }
 
+        private static void ValidatePresetDialog(Application application)
+        {
+            var palettes = application.Resources.MergedDictionaries;
+            ResourceDictionary light = palettes[0];
+            try
+            {
+                foreach (ResourceDictionary theme in new[]
+                {
+                    light,
+                    new ResourceDictionary { Source = new Uri("/DS4Windows;component/DS4Forms/Themes/DarkTheme.xaml", UriKind.Relative) },
+                    DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Create(DS4Windows.AppThemeChoice.HighContrast, highContrast: false),
+                })
+                {
+                    palettes[0] = theme;
+                    var dialog = new PresetOptionWindow { DelayPresetApply = true };
+                    bool closed = false;
+                    dialog.Closed += (_, _) => closed = true;
+                    try
+                    {
+                        dialog.SetupData(DS4Windows.Global.TEST_PROFILE_INDEX);
+                        var content = (FrameworkElement)dialog.Content;
+                        var intro = (FrameworkElement)dialog.FindName("presetIntroPanel");
+                        var options = (FrameworkElement)dialog.FindName("presetOptionsPanel");
+                        var preset = (ComboBox)dialog.FindName("presetComboBox");
+                        var output = (ComboBox)dialog.FindName("outputControllerComboBox");
+                        var outputLabel = (FrameworkElement)dialog.FindName("outputControllerLabel");
+                        var description = (TextBlock)dialog.FindName("presetDescriptionText");
+                        var cancel = (Button)dialog.FindName("presetCancelBtn");
+                        var apply = (Button)dialog.FindName("presetApplyBtn");
+
+                        Assert.AreEqual(Visibility.Visible, intro.Visibility);
+                        ((Button)dialog.FindName("yesPresetBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        ThemeConsistencyValidation.Layout(content, 464, 360);
+                        Assert.AreEqual(Visibility.Collapsed, intro.Visibility);
+                        Assert.AreEqual(Visibility.Visible, options.Visibility);
+                        Assert.AreEqual(dialog.FindResource("SurfaceBackgroundColor"), dialog.Background);
+                        Assert.AreEqual(dialog.FindResource("AccentColor"), apply.Background);
+                        Assert.AreEqual(dialog.FindResource("CardBackgroundColor"), cancel.Background);
+                        Assert.AreEqual(36d, apply.ActualHeight, 0.1);
+                        Assert.AreEqual(apply.ActualHeight, cancel.ActualHeight, 0.1);
+                        Assert.AreEqual((double)dialog.FindResource("AppDropDownHeight"), preset.ActualHeight, 0.1);
+                        Assert.AreEqual(preset.ActualWidth, output.ActualWidth, 0.1);
+                        Assert.AreEqual(preset.TranslatePoint(new Point(), content).X,
+                            output.TranslatePoint(new Point(), content).X, 0.1);
+                        Assert.IsTrue(apply.IsDefault);
+                        Assert.IsTrue(cancel.IsCancel);
+
+                        string gamepadDescription = description.Text;
+                        preset.SelectedIndex = 4; // Keyboard and mouse has no output controller.
+                        Assert.AreEqual(Visibility.Collapsed, output.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, outputLabel.Visibility);
+                        Assert.AreNotEqual(gamepadDescription, description.Text);
+
+                        apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Assert.IsTrue(closed);
+                        Assert.AreEqual(MessageBoxResult.OK, dialog.Result);
+                    }
+                    finally
+                    {
+                        if (!closed) dialog.Close();
+                    }
+                }
+            }
+            finally { palettes[0] = light; }
+        }
+
         private static void ValidateViiperSetupWindows(Application application, ViiperSetupPrompt repair,
             ViiperSetupPrompt missing, ViiperSetupProgress progress)
         {
@@ -416,6 +482,7 @@ namespace DS4WindowsTests
                     Assert.IsNotNull(overview.Resources[
                         "InverseBoolConverter"]);
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
+                    ValidatePresetDialog(application);
                     new ContextualHeaderTests().ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
                     Assert.AreEqual(Visibility.Collapsed, banner.Visibility);

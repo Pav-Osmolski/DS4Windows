@@ -7156,4 +7156,10 @@ Sokongan : </value>
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>Sensitiviti tikus</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Klik sebelah kiri pad sentuh</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Klik sebelah kanan pad sentuh</value>
+  </data>
 </root>

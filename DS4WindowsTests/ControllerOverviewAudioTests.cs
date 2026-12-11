@@ -224,14 +224,24 @@ public sealed class ControllerOverviewAudioTests
             DataContext = Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB, sony: true))
         };
         var footer = (Panel)overview.FindName("overviewQuickActions");
+        var audio = (Border)overview.FindName("managedSpeakerRouteCard");
         var microphone = (Border)overview.FindName("overviewMicrophoneCardBorder");
         var haptics = (Border)overview.FindName("overviewAudioHapticsCard");
         var originalLayout = overview.Layout;
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        double audioHeight = audio.ActualHeight;
+        double microphoneHeight = microphone.ActualHeight;
+        Assert.AreEqual(audio.DesiredSize.Height - audio.Margin.Bottom, audioHeight, 0.1);
+        Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Bottom, microphoneHeight, 0.1);
         var originalButtons = footer.Children.OfType<Button>()
             .Where(button => button.Visibility == Visibility.Visible)
             .ToDictionary(button => button, button => button.RenderSize);
         double footerHeight = footer.ActualHeight;
+
+        overview.Layout = originalLayout with { ShowControllerReadings = true };
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(audioHeight, audio.ActualHeight, 0.1, "Controller Readings must not resize DualSense audio.");
+        Assert.AreEqual(microphoneHeight, microphone.ActualHeight, 0.1, "Controller Readings must not resize Microphone.");
 
         overview.Layout = originalLayout with
         {
@@ -276,11 +286,13 @@ public sealed class ControllerOverviewAudioTests
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
         Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
 
-        Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Top - microphone.Margin.Bottom,
-            microphone.ActualHeight, 0.1, "Additional cards must not stretch the microphone card.");
+        Assert.AreEqual(audioHeight, audio.ActualHeight, 0.1, "Additional cards must not resize DualSense audio.");
+        Assert.AreEqual(microphoneHeight, microphone.ActualHeight, 0.1, "Additional cards must not resize Microphone.");
         // The fixture provides a managed audio device without a live haptics transport.
         haptics.Visibility = Visibility.Visible;
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(audioHeight, audio.ActualHeight, 0.1);
+        Assert.AreEqual(microphoneHeight, microphone.ActualHeight, 0.1);
         var feedback = (Border)((Panel)overview.FindName("overviewPrimaryCards")).Children[0];
         DockPanel Header(Border card) => (DockPanel)((Panel)card.Child).Children[0];
         double TitleTop(DockPanel header) =>
@@ -572,7 +584,8 @@ public sealed class ControllerOverviewAudioTests
             var audioCard = (Border)themedOverview.FindName("managedSpeakerRouteCard");
             var microphoneCard = (Border)themedOverview.FindName("overviewMicrophoneCardBorder");
             double Bottom(Border card) => card.TranslatePoint(new Point(0, card.ActualHeight), themedOverview).Y;
-            Assert.AreEqual(Bottom(audioCard), Bottom(microphoneCard), 0.1);
+            Assert.AreEqual(audioCard.DesiredSize.Height - audioCard.Margin.Bottom, audioCard.ActualHeight, 0.1);
+            Assert.AreEqual(microphoneCard.DesiredSize.Height - microphoneCard.Margin.Bottom, microphoneCard.ActualHeight, 0.1);
 
             themedOverview.Measure(new Size(660, 430));
             themedOverview.Arrange(new Rect(0, 0, 660, 430));
