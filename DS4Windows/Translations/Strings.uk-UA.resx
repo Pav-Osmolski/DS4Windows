@@ -7057,4 +7057,76 @@
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Не вдалося відкрити засіб або інструкції з оновлення прошивки.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Заголовок контролера</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Показати вибір активного профілю</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Картки</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Кнопки внизу</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Відкрити тактильну віддачу від звуку</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Відкрити показники контролера</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Інтенсивність</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Максимальна зона стіка під керуванням гіроскопа</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Активація: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Автопрофіль: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Тимчасовий профіль: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Відкрийте активний профіль у редакторі, щоб змінити ці налаштування.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Автоматичне вимкнення контролерів Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>За профілем</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Глобально</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Установіть єдиний час бездіяльності для підтримуваних контролерів Bluetooth у всіх профілях. Укажіть 0 хвилин, щоб вимкнути цю функцію в глобальному режимі.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Час бездіяльності (хвилини)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Глобальне налаштування автоматичного вимкнення контролерів Bluetooth має пріоритет.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Режим тактильної віддачі від звуку</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Вимкнено під час: {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Дані введення в реальному часі недоступні</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Режим вимкнення</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Не вдалося зберегти налаштування автоматичного вимкнення контролерів Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Чутливість миші</value>
+  </data>
 </root>

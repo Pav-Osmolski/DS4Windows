@@ -8774,4 +8774,76 @@ X axis: {0}, Y axis: {1}</value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Could not open the firmware update tool or instructions.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Controller header</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Show active profile picker</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Footer buttons</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Open Audio Haptics</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Open Controller Readings</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensity</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Mouse sensitivity</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Gyro stick max zone</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activation: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Auto Profile: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Temporary profile: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Open the active profile in the editor to change these settings.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth automatic shut-off</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Follow profile</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Set a single idle timeout for supported Bluetooth controllers across all profiles. Use 0 minutes to turn off automatic shut-off in Global mode.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Idle timeout (minutes)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>The global Bluetooth automatic shut-off setting takes precedence.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Audio Haptics mode</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Off while {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Live input is unavailable</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Shut-off mode</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>The Bluetooth automatic shut-off preference could not be saved.</value>
+  </data>
 </root>

@@ -231,7 +231,7 @@ HeadlessWpfDispatcher.Invoke(thread);         if (failure != null) ExceptionDisp
             }
             foreach (XAttribute attribute in element.Attributes().ToArray())
             {
-                if (attribute.Name.LocalName is "Click" or "Checked" or "SelectionChanged" or "TextChanged" or "PreviewKeyDown" ||
+                if (attribute.Name.LocalName is "Click" or "Checked" or "SelectionChanged" or "TextChanged" or "PreviewKeyDown" or "Loaded" or "ValueChanged" ||
                     attribute.Name.NamespaceName == "http://schemas.microsoft.com/expression/blend/2008") attribute.Remove();
                 else if (attribute.Value.StartsWith("{lex:Loc ")) attribute.Value = LocalizedSource.Resolve(attribute.Value);
                 else if (attribute.Value.StartsWith("{Binding") && element.Name.LocalName != "DataTrigger" && !attribute.Value.Contains("ElementName=settings"))

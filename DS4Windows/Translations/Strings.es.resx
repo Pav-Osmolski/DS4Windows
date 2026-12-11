@@ -7060,4 +7060,76 @@ El backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>No se pudo abrir la herramienta o las instrucciones de actualización del firmware.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Encabezado del mando</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Mostrar selector de perfil activo</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Tarjetas</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Botones del pie</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Abrir háptica de audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Abrir lecturas del mando</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zona máxima de la palanca con giroscopio</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activación: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Perfil automático: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Perfil temporal: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Abre el perfil activo en el editor para cambiar estos ajustes.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Apagado automático por Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Seguir perfil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Establece un único tiempo de inactividad para los mandos Bluetooth compatibles en todos los perfiles. Usa 0 minutos para desactivar el apagado automático en el modo Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Tiempo de inactividad (minutos)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>El ajuste global de apagado automático por Bluetooth tiene prioridad.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modo de háptica de audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Desactivado mientras {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>La entrada en directo no está disponible</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Modo de apagado</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>No se pudo guardar el ajuste de apagado automático por Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilidad del ratón</value>
+  </data>
 </root>

@@ -7060,4 +7060,76 @@
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>לא ניתן לפתוח את כלי עדכון הקושחה או את ההוראות.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>כותרת הבקר</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>הצגת בורר הפרופיל הפעיל</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>כרטיסים</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>כפתורים בתחתית</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>פתיחת משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>פתיחת נתוני הבקר</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>עוצמה</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>טווח מרבי של מקלון הג׳יירו</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>הפעלה: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>פרופיל אוטומטי: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>פרופיל זמני: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>כדי לשנות הגדרות אלה, יש לפתוח את הפרופיל הפעיל בעורך.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>כיבוי אוטומטי דרך Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>לפי הפרופיל</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>הגדרת זמן חוסר פעילות אחיד לבקרי Bluetooth נתמכים בכל הפרופילים. בחירה ב־0 דקות מבטלת את הכיבוי האוטומטי במצב כללי.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>זמן חוסר פעילות (דקות)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>הגדרת הכיבוי האוטומטי הכללית של Bluetooth מקבלת עדיפות.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>מצב משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>כבוי כאשר {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>קלט בזמן אמת אינו זמין</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>מצב כיבוי</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הגדרת הכיבוי האוטומטי דרך Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>רגישות עכבר</value>
+  </data>
 </root>

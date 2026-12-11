@@ -7090,4 +7090,76 @@ De backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Het programma of de instructies voor firmware-updates konden niet worden geopend.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Controllerkop</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Actieve profielkiezer tonen</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kaarten</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Voettekstknoppen</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Audiohaptiek openen</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Controllerwaarden openen</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensiteit</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maximale zone gyrostick</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activering: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatisch profiel: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tijdelijk profiel: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Open het actieve profiel in de editor om deze instellingen te wijzigen.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth automatisch uitschakelen</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profiel volgen</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globaal</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Stel één inactiviteitstime-out in voor ondersteunde Bluetooth-controllers in alle profielen. Gebruik 0 minuten om automatisch uitschakelen in de globale modus uit te zetten.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Inactiviteitstime-out (minuten)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>De globale instelling voor automatisch uitschakelen van Bluetooth-controllers heeft voorrang.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modus voor audiohaptiek</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Uit tijdens {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Live-invoer is niet beschikbaar</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Uitschakelmodus</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>De voorkeur voor het automatisch uitschakelen van Bluetooth-controllers kon niet worden opgeslagen.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Muis gevoeligheid</value>
+  </data>
 </root>

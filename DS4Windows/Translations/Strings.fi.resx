@@ -7084,4 +7084,76 @@ Varmuuskopiointi : </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Laiteohjelmiston päivitystyökalua tai ohjeita ei voitu avata.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Ohjaimen otsake</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Näytä aktiivisen profiilin valitsin</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kortit</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Alatunnisteen painikkeet</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Avaa äänihaptiikka</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Avaa ohjaimen lukemat</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Voimakkuus</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Gyroskooppisauvan enimmäisalue</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivointi: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automaattinen profiili: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tilapäinen profiili: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Muuta näitä asetuksia avaamalla aktiivinen profiili editorissa.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automaattinen Bluetooth-sammutus</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profiilin mukaan</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Yleinen</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Aseta yksi aikakatkaisu tuetuille Bluetooth-ohjaimille kaikissa profiileissa. Arvo 0 minuuttia poistaa automaattisen sammutuksen käytöstä yleisessä tilassa.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Käyttämättömyysaika (minuuttia)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Yleinen automaattinen Bluetooth-sammutusasetus on ensisijainen.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Äänihaptiikan tila</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Pois käytöstä ehdolla {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Reaaliaikaista syötettä ei ole saatavilla</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Sammutustila</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Automaattisen Bluetooth-sammutuksen asetusta ei voitu tallentaa.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Hiiren herkkyys</value>
+  </data>
 </root>

@@ -358,7 +358,7 @@ namespace DS4WinWPF.DS4Forms
                 : FindBrush("AccentColor", Brushes.DodgerBlue);
         }
 
-        private static string SourceDisplayName(AudioHapticsProfileSettings settings) => settings.Source switch
+        internal static string SourceDisplayName(AudioHapticsProfileSettings settings) => settings.Source switch
         {
             AudioHapticsSourceKind.ControllerAudio => global::DS4Windows.UiText.Get("Controller audio"),
             AudioHapticsSourceKind.AppSession when

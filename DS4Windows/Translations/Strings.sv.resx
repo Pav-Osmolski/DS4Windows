@@ -7060,4 +7060,76 @@ och backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Det gick inte att öppna verktyget eller instruktionerna för firmwareuppdatering.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Handkontrollens sidhuvud</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Visa väljaren för aktiv profil</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kort</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Knappar i sidfoten</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Öppna ljudhaptik</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Öppna kontrollavläsningar</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensitet</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maxzon för gyrostyrd spak</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivering: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatisk profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tillfällig profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Öppna den aktiva profilen i redigeraren för att ändra dessa inställningar.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatisk avstängning av Bluetooth-handkontroller</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Följ profil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globalt</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Ange en gemensam inaktivitetstid för Bluetooth-handkontroller som stöds, i alla profiler. Använd 0 minuter för att stänga av funktionen i globalt läge.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Inaktivitetstid (minuter)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Den globala inställningen för automatisk avstängning av Bluetooth-handkontroller har företräde.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Läge för ljudhaptik</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Av under {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Liveavläsning är inte tillgänglig</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Avstängningsläge</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Det gick inte att spara inställningen för automatisk avstängning av Bluetooth-handkontroller.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Muskänslighet</value>
+  </data>
 </root>

@@ -7060,4 +7060,76 @@ O backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Não foi possível abrir a ferramenta ou as instruções de atualização de firmware.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Cabeçalho do controle</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Mostrar seletor de perfil ativo</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Cartões</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Botões do rodapé</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Abrir háptica de áudio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Abrir leituras do controle</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensidade</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zona máxima do analógico por giroscópio</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Ativação: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Perfil automático: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Perfil temporário: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Abra o perfil ativo no editor para alterar essas configurações.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Desligamento automático de controles Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Seguir perfil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Defina um único tempo de inatividade para os controles Bluetooth compatíveis em todos os perfis. Use 0 minutos para desativar essa função no modo Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Tempo de inatividade (minutos)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>A configuração global de desligamento automático de controles Bluetooth tem prioridade.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modo de háptica de áudio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Desativado durante {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>A entrada em tempo real está indisponível</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Modo de desligamento</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Não foi possível salvar a preferência de desligamento automático de controles Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilidade do rato</value>
+  </data>
 </root>

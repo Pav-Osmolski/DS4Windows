@@ -46,13 +46,14 @@ namespace DS4WinWPF.DS4Forms
         private static void OnLayoutChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
             var overview = (ControllerOverviewControl)sender;
-            overview.ArrangeOverviewCards();
+            overview.RefreshQuickSettings();
             overview.RefreshWindowsAudioOutput();
         }
 
         public ControllerOverviewControl()
         {
             InitializeComponent();
+            InitializeQuickSettings();
             controllerStatusPopup.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             DataContextChanged += ControllerOverviewControl_DataContextChanged;
             Unloaded += ControllerOverviewControl_Unloaded;
@@ -86,7 +87,7 @@ namespace DS4WinWPF.DS4Forms
             WindowsPlaybackProtection.EnsureStarted();
             RefreshWindowsAudioOutput();
             HookOutputControllerViewModel(DataContext as MainWindowsViewModel, true);
-            ArrangeOverviewCards();
+            RefreshQuickSettings();
         }
 
         private void ControllerOverviewControl_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -101,22 +102,27 @@ namespace DS4WinWPF.DS4Forms
         {
             if (!IsInitialized || overviewMicrophoneCard == null) return;
 
-            // A hidden heading leaves the cards immediately below the summary.
-            quickProfileHeading.Visibility = Layout.ShowQuickProfileHeading &&
-                (Layout.ShowFeedback || Layout.ShowAudio ||
-                 Layout.ShowLevels || Layout.ShowMicrophone)
-                ? Visibility.Visible : Visibility.Collapsed;
             bool hasAudio = managedAudioLevelsPanel.Visibility == Visibility.Visible;
             bool hasLeftCards = Layout.ShowFeedback ||
-                (Layout.ShowAudio && (hasAudio || nativeUsbHeadsetCard.Visibility == Visibility.Visible));
-            bool hasRightCards = hasAudio && (Layout.ShowLevels || Layout.ShowMicrophone);
+                (Layout.ShowAudio && (hasAudio || nativeUsbHeadsetCard.Visibility == Visibility.Visible)) ||
+                overviewAudioHapticsCard.Visibility == Visibility.Visible ||
+                overviewGyroCard.Visibility == Visibility.Visible;
+            bool hasRightCards = (hasAudio && (Layout.ShowLevels || Layout.ShowMicrophone)) ||
+                overviewReadingsCard.Visibility == Visibility.Visible;
+            quickProfileHeading.Visibility = Layout.ShowQuickProfileHeading && (hasLeftCards || hasRightCards)
+                ? Visibility.Visible : Visibility.Collapsed;
             bool split = ActualWidth >= ControllerPageLayout.SplitWidth && hasLeftCards && hasRightCards;
             overviewSecondaryColumn.Width = split ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
             Grid.SetColumn(overviewSecondaryCards, split ? 1 : 0);
             Grid.SetRow(overviewSecondaryCards, split ? 0 : 1);
             overviewPrimaryCards.Margin = split ? new Thickness(0, 0, 6, 0) : default;
             overviewSecondaryCards.Margin = split ? new Thickness(6, 0, 0, 0) : default;
-            bool alignAudioCards = split && hasAudio &&
+            bool hasOptionalCards = overviewAudioHapticsCard.Visibility == Visibility.Visible ||
+                overviewGyroCard.Visibility == Visibility.Visible || overviewReadingsCard.Visibility == Visibility.Visible;
+            // The default audio cards share a baseline. Extra cards lay out at their
+            // natural heights so a taller column cannot stretch its neighbour.
+            overviewSecondaryCards.VerticalAlignment = hasOptionalCards ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+            bool alignAudioCards = split && hasAudio && !hasOptionalCards &&
                 Layout.ShowAudio && Layout.ShowMicrophone;
             var audioAlignment = alignAudioCards ? VerticalAlignment.Stretch : VerticalAlignment.Top;
             overviewAudioCard.VerticalAlignment = audioAlignment;
@@ -138,10 +144,10 @@ namespace DS4WinWPF.DS4Forms
             HookOutputControllerViewModel(e.NewValue as MainWindowsViewModel,
                 true);
             RefreshOutputControllerSelection();
+            RefreshQuickSettings();
         }
 
-        private void ControllerOverviewControl_Unloaded(object sender,
-            RoutedEventArgs e)
+        private void ControllerOverviewControl_Unloaded(object sender, RoutedEventArgs e)
         {
             CloseControllerStatus();
             WindowsPlaybackProtection.OutputChanged -= WindowsAudioOutput_Changed;
@@ -189,6 +195,7 @@ namespace DS4WinWPF.DS4Forms
             }
             CloseControllerStatus();
             RefreshWindowsAudioOutput();
+            RefreshQuickSettings();
         }
 
         private void WindowsAudioOutput_Changed(object sender, EventArgs e)

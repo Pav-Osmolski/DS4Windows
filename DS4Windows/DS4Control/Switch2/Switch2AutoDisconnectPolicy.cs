@@ -56,6 +56,16 @@ internal static class Switch2AutoDisconnectPolicyResolver
     internal static long NormalizeTimeoutSeconds(long timeoutSeconds) =>
         timeoutSeconds < 0 ? 0 : timeoutSeconds;
 
+    internal static Switch2AutoDisconnectPolicy ResolveBluetooth(
+        Switch2AutoDisconnectMode profileMode, long profileSeconds,
+        int legacySeconds, BluetoothIdleShutdownPreference preference)
+    {
+        if (preference.UseGlobal)
+            return Resolve(Switch2AutoDisconnectMode.Inactive, preference.GlobalSeconds, 0);
+
+        return Resolve(profileMode, profileSeconds, legacySeconds);
+    }
+
     internal static Switch2AutoDisconnectPolicy Resolve(
         Switch2AutoDisconnectMode configuredMode,
         long configuredTimeoutSeconds, int legacyIdleTimeoutSeconds)

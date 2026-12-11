@@ -144,6 +144,211 @@ public sealed class ControllerOverviewAudioTests
         Assert.IsFalse(native.Descendants(wpf + "Slider").Any());
     }
 
+    private static void ValidateOptionalOverviewCards()
+    {
+        var overview = new ControllerOverviewControl
+        {
+            DataContext = Model(new PhysicalDevice(InputDeviceType.Switch2Pro, ConnectionType.USB))
+        };
+        var haptics = (FrameworkElement)overview.FindName("overviewAudioHapticsCard");
+        var gyro = (FrameworkElement)overview.FindName("overviewGyroCard");
+        var readings = (FrameworkElement)overview.FindName("overviewReadingsCard");
+        Assert.AreEqual(Visibility.Collapsed, haptics.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, gyro.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
+
+        overview.Layout = new OverviewLayoutPreferences
+        {
+            ShowAudioHaptics = true,
+            ShowGyro = true,
+            ShowControllerReadings = true
+        };
+        Assert.AreEqual(Visibility.Collapsed, haptics.Visibility, "A synthetic device without an Audio Haptics transport must not expose its settings.");
+        Assert.AreEqual(Visibility.Visible, gyro.Visibility);
+        Assert.AreEqual(Visibility.Visible, readings.Visibility);
+        overview.DataContext = new MainWindowsViewModel();
+        Assert.AreEqual(Visibility.Collapsed, gyro.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
+    }
+
+    private static void ValidateProfilePickerPortraitAlignment()
+    {
+        var model = Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB, sony: true));
+        model.SelectedController.ProfileListCol.Add(new DS4WinWPF.ProfileEntity { Name = "Test profile" });
+        var overview = new ControllerOverviewControl { DataContext = model };
+        var portrait = (Border)overview.FindName("overviewControllerPortrait");
+        var picker = (ComboBox)overview.FindName("overviewProfilePicker");
+        var pickerRow = (FrameworkElement)overview.FindName("overviewProfilePickerRow");
+        var profileStatus = (TextBlock)overview.FindName("overviewProfileStatus");
+        double Bottom(FrameworkElement element) =>
+            element.TranslatePoint(new Point(0, element.ActualHeight), overview).Y;
+
+        bool originalTemporary = Global.useTempProfile[0];
+        try
+        {
+            Global.useTempProfile[0] = false;
+            ThemeConsistencyValidation.Layout(overview, 1100, 950);
+            Assert.AreEqual(62d, portrait.ActualHeight, 0.1);
+
+            foreach (int width in new[] { 660, 1100 })
+            {
+                foreach (bool temporary in new[] { false, true })
+                {
+                    Global.useTempProfile[0] = temporary;
+                    overview.Layout = overview.Layout with
+                    {
+                        ShowProfilePicker = true,
+                        CompactSpacing = width == 660,
+                    };
+                    ThemeConsistencyValidation.Layout(overview, width, 950);
+                    Assert.AreEqual(Visibility.Visible, pickerRow.Visibility);
+                    Assert.IsTrue(portrait.ActualHeight > 62);
+                    Assert.AreEqual(Bottom(picker), Bottom(portrait), 0.1);
+                    Assert.AreEqual(temporary ? Visibility.Visible : Visibility.Collapsed, profileStatus.Visibility);
+                    if (temporary) Assert.IsTrue(Bottom(profileStatus) > Bottom(portrait));
+                }
+            }
+
+            overview.Layout = overview.Layout with { ShowProfilePicker = false };
+            ThemeConsistencyValidation.Layout(overview, 1100, 950);
+            Assert.AreEqual(62d, portrait.ActualHeight, 0.1);
+            Assert.AreEqual(Visibility.Collapsed, profileStatus.Visibility);
+        }
+        finally { Global.useTempProfile[0] = originalTemporary; }
+    }
+
+    private static void ValidateOverviewCardAlignmentAndFooter()
+    {
+        var overview = new ControllerOverviewControl
+        {
+            DataContext = Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB, sony: true))
+        };
+        var footer = (Panel)overview.FindName("overviewQuickActions");
+        var microphone = (Border)overview.FindName("overviewMicrophoneCardBorder");
+        var haptics = (Border)overview.FindName("overviewAudioHapticsCard");
+        var originalLayout = overview.Layout;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        var originalButtons = footer.Children.OfType<Button>()
+            .Where(button => button.Visibility == Visibility.Visible)
+            .ToDictionary(button => button, button => button.RenderSize);
+        double footerHeight = footer.ActualHeight;
+
+        overview.Layout = originalLayout with
+        {
+            ShowGyro = true,
+            ShowControllerReadings = true,
+            ShowButtonMappingAction = true,
+            ShowSpecialActionsAction = true,
+            ShowAxisConfigAction = true
+        };
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
+        Assert.AreEqual(originalButtons.Count + 3,
+            footer.Children.OfType<Button>().Count(button => button.Visibility == Visibility.Visible));
+        foreach (var (button, size) in originalButtons)
+            Assert.AreEqual(size, button.RenderSize);
+        var visibleButtons = footer.Children.OfType<Button>()
+            .Where(button => button.Visibility == Visibility.Visible).ToArray();
+        foreach (var button in visibleButtons)
+            Assert.AreEqual(footerHeight, button.ActualHeight, 0.1);
+
+        const double gap = 8;
+        double narrowWidth = visibleButtons.Sum(button => button.ActualWidth)
+            + gap * (visibleButtons.Length - 1) + footer.Margin.Left + footer.Margin.Right
+            - visibleButtons[^1].ActualWidth / 2;
+        ThemeConsistencyValidation.Layout(overview, narrowWidth, 950);
+        var rows = visibleButtons.GroupBy(button => button.TranslatePoint(new Point(), footer).Y)
+            .Select(row => row.ToArray()).ToArray();
+        Assert.AreEqual(2, rows.Length);
+        Assert.AreEqual(1, rows[1].Length, "The fixture should wrap to an uneven second row.");
+        foreach (var row in rows)
+        {
+            double Left(Button button) => button.TranslatePoint(new Point(), footer).X;
+            double right = Left(row[^1]) + row[^1].ActualWidth;
+            Assert.AreEqual(Left(row[0]), footer.ActualWidth - right, 0.1, "Each row should be centred.");
+            for (int i = 1; i < row.Length; i++)
+                Assert.AreEqual(gap, Left(row[i]) - Left(row[i - 1]) - row[i - 1].ActualWidth, 0.1);
+        }
+
+        double secondRowTop = rows[1][0].TranslatePoint(new Point(), footer).Y;
+        Assert.AreEqual(gap, secondRowTop - rows[0][0].ActualHeight, 0.1);
+        Assert.AreEqual(secondRowTop + rows[1][0].ActualHeight, footer.ActualHeight, 0.1);
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
+
+        Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Top - microphone.Margin.Bottom,
+            microphone.ActualHeight, 0.1, "Additional cards must not stretch the microphone card.");
+        // The fixture provides a managed audio device without a live haptics transport.
+        haptics.Visibility = Visibility.Visible;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        var feedback = (Border)((Panel)overview.FindName("overviewPrimaryCards")).Children[0];
+        DockPanel Header(Border card) => (DockPanel)((Panel)card.Child).Children[0];
+        double TitleTop(DockPanel header) =>
+            ((TextBlock)header.Children[^1]).TranslatePoint(new Point(), header).Y;
+        var referenceHeader = Header(feedback);
+        var hoverKey = (DependencyPropertyKey)typeof(UIElement)
+            .GetField("IsMouseOverPropertyKey", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
+        foreach (var card in new[] { haptics, (Border)overview.FindName("overviewGyroCard"), (Border)overview.FindName("overviewReadingsCard") })
+        {
+            var header = Header(card);
+            Assert.AreEqual(referenceHeader.ActualHeight, header.ActualHeight, 0.1,
+                "A shortcut must not increase the height of a card header.");
+            Assert.AreEqual(TitleTop(referenceHeader), TitleTop(header), 0.1);
+
+            var shortcut = header.Children.OfType<Button>().Single();
+            var glyph = (System.Windows.Shapes.Path)shortcut.Template.FindName("OpenGlyph", shortcut);
+            var title = (TextBlock)header.Children[^1];
+            Assert.AreEqual(title.FontSize, glyph.ActualHeight, 0.1);
+            Assert.AreEqual(glyph.ActualWidth, glyph.ActualHeight, 0.1);
+            Assert.AreEqual(header.ActualHeight / 2,
+                glyph.TranslatePoint(new Point(0, glyph.ActualHeight / 2), header).Y, 0.1);
+            Assert.AreEqual(Colors.Transparent, ((SolidColorBrush)((Grid)glyph.Parent).Background).Color);
+            Assert.AreEqual(shortcut.FindResource("ForegroundColor"), glyph.Stroke);
+            Assert.AreEqual(shortcut.FindResource("ThemeFocusVisual"), shortcut.FocusVisualStyle);
+            shortcut.SetValue(hoverKey, true);
+            Assert.AreEqual(shortcut.FindResource("AccentColor"), glyph.Stroke);
+            shortcut.SetValue(hoverKey, false);
+        }
+
+        var mode = (ComboBox)overview.FindName("overviewHapticsMode");
+        var modeRow = (Grid)mode.Parent;
+        var modeLabel = modeRow.Children.OfType<TextBlock>().Single();
+        var dynamicRange = (ComboBox)overview.FindName("speakerCompressionCombo");
+        var dynamicRangeRow = (Grid)dynamicRange.Parent;
+        Assert.AreEqual(DS4WinWPF.Translations.Strings.ResourceManager.GetString("Mode"), modeLabel.Text);
+        Assert.AreEqual(mode.ActualHeight, dynamicRange.ActualHeight, 0.1);
+        Assert.AreEqual(dynamicRange.TranslatePoint(new Point(), dynamicRangeRow).X / dynamicRangeRow.ActualWidth,
+            mode.TranslatePoint(new Point(), modeRow).X / modeRow.ActualWidth, 0.001);
+        Assert.AreEqual(mode.ActualHeight / 2,
+            modeLabel.TranslatePoint(new Point(0, modeLabel.ActualHeight / 2), mode).Y, 0.1);
+
+        var readings = (FrameworkElement)overview.FindName("overviewReadingsValues");
+        readings.Visibility = Visibility.Visible;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        foreach (string side in new[] { "Left", "Right" })
+        {
+            var stick = (Canvas)((FrameworkElement)overview.FindName($"overview{side}Stick")).Parent;
+            var trigger = (ProgressBar)overview.FindName($"overview{side}Trigger");
+            double CenterX(FrameworkElement element) =>
+                element.TranslatePoint(new Point(element.ActualWidth / 2, 0), overview).X;
+            Assert.AreEqual(CenterX(stick), CenterX(trigger), 0.1);
+            trigger.Value = 128;
+            var fill = (FrameworkElement)trigger.Template.FindName("PART_Indicator", trigger);
+            Assert.AreEqual(trigger.ActualWidth * 128 / 255, fill.Width, 0.1);
+        }
+
+        var gyroMode = (ComboBox)overview.FindName("overviewGyroMode");
+        CollectionAssert.AreEqual(
+            new[] { GyroOutMode.Controls, GyroOutMode.Mouse, GyroOutMode.MouseJoystick, GyroOutMode.DirectionalSwipe, GyroOutMode.Passthru },
+            gyroMode.Items.OfType<ComboBoxItem>().Select(item => (GyroOutMode)item.Tag).ToArray());
+        var calibration = (Button)overview.FindName("overviewGyroCardCalibrationButton");
+        int calibrationRequests = 0;
+        overview.GyroCalibrationRequested += (_, _) => calibrationRequests++;
+        calibration.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.AreEqual(1, calibrationRequests);
+        Assert.AreEqual(200d, ((Slider)overview.FindName("overviewHapticsGain")).Maximum);
+    }
+
     private static void WaitForStatusArrow(RotateTransform rotation, double expected)
     {
         // Popup dismissal can schedule the return transition after the first
@@ -178,6 +383,9 @@ public sealed class ControllerOverviewAudioTests
     {
         ValidateDiscoveryCard(overview);
         ValidateImmediateSliderLabels(overview);
+        ValidateOptionalOverviewCards();
+        ValidateOverviewCardAlignmentAndFooter();
+        ValidateProfilePickerPortraitAlignment();
         var resources = Application.Current.Resources.MergedDictionaries;
         var originalTheme = resources[0];
         foreach (string name in new[] { "DefaultTheme", "DarkTheme", "Graphite", "Paper", "Midnight", "HighContrast" })

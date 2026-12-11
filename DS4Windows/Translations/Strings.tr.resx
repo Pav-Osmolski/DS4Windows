@@ -7084,4 +7084,76 @@ backup için: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Donanım yazılımı güncelleme aracı veya yönergeleri açılamadı.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Kontrolcü başlığı</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Etkin profil seçiciyi göster</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kartlar</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Alt bölüm düğmeleri</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Ses Titreşimini aç</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Kontrolcü Okumalarını aç</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Yoğunluk</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Jiroskop çubuğu maksimum bölgesi</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Etkinleştirme: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Otomatik Profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Geçici profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Bu ayarları değiştirmek için etkin profili düzenleyicide açın.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profili izle</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Desteklenen Bluetooth kontrolcüleri için tüm profillerde tek bir boşta kalma süresi ayarlayın. Genel modda otomatik kapatmayı devre dışı bırakmak için 0 dakika kullanın.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Boşta kalma süresi (dakika)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma için genel ayar önceliklidir.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Ses Titreşimi modu</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>{0} sırasında kapalı</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Canlı giriş kullanılamıyor</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Kapatma modu</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma tercihi kaydedilemedi.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>fare hassasiyet</value>
+  </data>
 </root>

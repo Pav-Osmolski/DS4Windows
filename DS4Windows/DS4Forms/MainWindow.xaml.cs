@@ -1791,7 +1791,25 @@ Suspend support not enabled.", true);
             mainWinVM.RefreshSelectedControllerProperties(refreshControllerAudioChoices: false);
         }
 
-        private void ControllerOverview_EditProfileRequested(object sender, EventArgs e)
+        private void ControllerOverview_EditProfileRequested(object sender, EventArgs e) =>
+            OpenOverviewProfileEditor(1);
+
+        private void ControllerOverview_ProfileSectionRequested(object sender, int section) =>
+            OpenOverviewProfileEditor(section);
+
+        private void ControllerOverview_ProfileSelectionRequested(object sender, int profileIndex)
+        {
+            if (mainWinVM.SelectedController is { } controller)
+                ApplyProfileSelection(controller, () => controller.SelectAndApplyProfile(profileIndex));
+        }
+
+        private void ControllerOverview_QuickProfileSettingsChanged(object sender, ProfileFeatureSettingsChangedEventArgs e)
+        {
+            overviewDirtyControllerIndices.Add(e.DeviceIndex);
+            FlushOverviewQuickSettings(e.DeviceIndex);
+        }
+
+        private void OpenOverviewProfileEditor(int section)
         {
             CompositeDeviceModel controller = mainWinVM.SelectedController;
             if (controller == null) return;
@@ -1801,7 +1819,7 @@ Suspend support not enabled.", true);
                 .SingleOrDefault(item => item.Name == controller.SelectedProfile);
             if (profile != null)
             {
-                ShowProfileEditor(controller.DevIndex, profile);
+                ShowProfileEditor(controller.DevIndex, profile, section);
             }
         }
 
@@ -2180,13 +2198,17 @@ Suspend support not enabled.", true);
 
         private void LightColorBtn_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
-            int idx = Convert.ToInt32(button.Tag);
-            CompositeDeviceModel item = conLvViewModel.ControllerDict[idx];
-            //(button.ContextMenu.Items[0] as MenuItem).IsChecked = conLvViewModel.ControllerCol[idx].UseCustomColor;
-            //(button.ContextMenu.Items[1] as MenuItem).IsChecked = !conLvViewModel.ControllerCol[idx].UseCustomColor;
-            button.ContextMenu = item.LightContext;
-            button.ContextMenu.IsOpen = true;
+            if (sender is not Button button ||
+                button.DataContext is not CompositeDeviceModel controller ||
+                controller.LightContext is not ContextMenu menu)
+            {
+                return;
+            }
+
+            button.ContextMenu = menu;
+            menu.PlacementTarget = button;
+            menu.Placement = PlacementMode.Bottom;
+            menu.IsOpen = true;
         }
 
         private void Switch2JoyConHoldModeBtn_Click(object sender,
@@ -3925,7 +3947,8 @@ Suspend support not enabled.", true);
             ShowProfileEditor(Global.TEST_PROFILE_INDEX, null);
         }
 
-        private async void ShowProfileEditor(int device, ProfileEntity entity = null)
+        private async void ShowProfileEditor(int device, ProfileEntity entity = null,
+            int initialSection = 1)
         {
             if (entity != null && HasPendingOverviewSave(entity.Name)) return;
             if (editor != null || profileEditorLoading)
@@ -3979,7 +4002,7 @@ Suspend support not enabled.", true);
             mainWinVM.ProfileEditorMode = true;
             mainTabCon.SelectedItem = profilesTab;
             profileEditorNavigationChanging = true;
-            mainWinVM.ProfileEditorNavigationIndex = 1;
+            mainWinVM.ProfileEditorNavigationIndex = initialSection;
             profileEditorNavigationChanging = false;
             LogOpenPhase("workspace prepared");
 
@@ -4021,7 +4044,7 @@ Suspend support not enabled.", true);
                 profDockPanel.Children.Add(editor);
                 LogOpenPhase("editor attached to workspace");
                 mainWinVM.EditingProfileName = editor.ProfileName;
-                NavigateProfileEditor(1);
+                NavigateProfileEditor(initialSection);
                 await Dispatcher.Yield(DispatcherPriority.Loaded);
                 LogOpenPhase("initial layout and Loaded callbacks completed");
                 await Dispatcher.Yield(DispatcherPriority.Background);

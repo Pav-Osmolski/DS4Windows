@@ -217,6 +217,31 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void BluetoothIdleShutdownFollowsExistingProfilesAndRoundTripsGlobalOverride()
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var store = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(legacyReader)).MapTo(store);
+            Assert.IsFalse(store.deviceOptions.BluetoothIdleShutdown.UseGlobal);
+            Assert.AreEqual(180, store.deviceOptions.BluetoothIdleShutdown.ResolveSeconds(180, bluetooth: true));
+
+            store.deviceOptions.BluetoothIdleShutdown = new BluetoothIdleShutdownPreference(true, 11);
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            var preference = restored.deviceOptions.BluetoothIdleShutdown;
+            Assert.AreEqual(store.deviceOptions.BluetoothIdleShutdown, preference);
+            Assert.AreEqual(660, preference.ResolveSeconds(180, bluetooth: true));
+            Assert.AreEqual(180, preference.ResolveSeconds(180, bluetooth: false));
+            Assert.AreEqual(0, (preference with { Minutes = 0 }).ResolveSeconds(180, bluetooth: true));
+        }
+
+        [TestMethod]
         public void ControllerSupportAutoEnableIsOptInAndRestoresManualOptOuts()
         {
             var serializer = new XmlSerializer(typeof(AppSettingsDTO));

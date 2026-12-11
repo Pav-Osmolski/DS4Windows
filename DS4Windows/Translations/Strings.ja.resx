@@ -7061,4 +7061,76 @@ Backup : </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>ファームウェアの更新ツールまたは手順を開けませんでした。</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>コントローラーのヘッダー</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>アクティブなプロファイルの選択欄を表示</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>フッターのボタン</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>オーディオハプティクスを開く</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>コントローラーの測定値を開く</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>強度</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>ジャイロスティックの最大ゾーン</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>有効化：{0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>自動プロファイル：{0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>一時プロファイル：{0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>これらの設定を変更するには、アクティブなプロファイルをエディターで開いてください。</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth 自動電源オフ</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>プロファイルに従う</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>共通</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>対応する Bluetooth コントローラーに対し、全プロファイル共通の無操作時間を設定します。共通モードで 0 分に設定すると自動電源オフが無効になります。</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>無操作時間（分）</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>共通の Bluetooth 自動電源オフ設定が優先されます。</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>オーディオハプティクスモード</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>{0} の間は無効</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>リアルタイム入力を利用できません</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>電源オフモード</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Bluetooth 自動電源オフの設定を保存できませんでした。</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>マウス感度</value>
+  </data>
 </root>

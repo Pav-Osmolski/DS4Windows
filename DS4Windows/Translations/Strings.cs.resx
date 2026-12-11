@@ -7057,4 +7057,76 @@ Zálohování : </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Nepodařilo se otevřít nástroj nebo pokyny k aktualizaci firmwaru.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Záhlaví ovladače</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Zobrazit výběr aktivního profilu</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Karty</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Tlačítka v zápatí</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Otevřít zvukovou haptiku</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Otevřít údaje ovladače</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intenzita</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maximální zóna páčky gyroskopu</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivace: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatický profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Dočasný profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Chcete-li změnit tato nastavení, otevřete aktivní profil v editoru.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatické vypnutí přes Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Podle profilu</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globální</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Nastavte jednu dobu nečinnosti pro podporované ovladače Bluetooth ve všech profilech. Hodnota 0 minut v globálním režimu vypne automatické vypnutí.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Doba nečinnosti (minuty)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Globální nastavení automatického vypnutí přes Bluetooth má přednost.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Režim zvukové haptiky</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Vypnuto při {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Živý vstup není k dispozici</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Režim vypnutí</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Nastavení automatického vypnutí přes Bluetooth se nepodařilo uložit.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Myšová citlivost</value>
+  </data>
 </root>

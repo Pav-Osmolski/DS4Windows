@@ -7061,4 +7061,76 @@ i backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Nie udało się otworzyć narzędzia ani instrukcji aktualizacji oprogramowania sprzętowego.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Nagłówek kontrolera</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Pokaż wybór aktywnego profilu</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Karty</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Przyciski stopki</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Otwórz haptykę dźwiękową</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Otwórz odczyty kontrolera</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensywność</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Strefa maksymalna drążka sterowanego żyroskopem</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktywacja: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profil automatyczny: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profil tymczasowy: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Otwórz aktywny profil w edytorze, aby zmienić te ustawienia.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatyczne wyłączanie kontrolerów Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Według profilu</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globalnie</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Ustaw jeden czas bezczynności dla obsługiwanych kontrolerów Bluetooth we wszystkich profilach. Ustaw 0 minut, aby wyłączyć tę funkcję w trybie globalnym.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Czas bezczynności (minuty)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Globalne ustawienie automatycznego wyłączania kontrolerów Bluetooth ma pierwszeństwo.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Tryb haptyki dźwiękowej</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Wyłączone podczas: {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Odczyt wejścia na żywo jest niedostępny</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Tryb wyłączania</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Nie udało się zapisać ustawienia automatycznego wyłączania kontrolerów Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>wrażliwość myszy</value>
+  </data>
 </root>

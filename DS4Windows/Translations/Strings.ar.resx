@@ -7065,4 +7065,76 @@ Backup : </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>تعذّر فتح أداة تحديث البرنامج الثابت أو تعليماتها.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>رأس وحدة التحكم</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>إظهار محدد الملف النشط</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>البطاقات</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>أزرار التذييل</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>فتح الاهتزاز الصوتي</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>فتح قراءات وحدة التحكم</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>الشدة</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>الحد الأقصى لنطاق عصا الجيروسكوب</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>التفعيل: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>ملف تلقائي: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>ملف مؤقت: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>افتح الملف النشط في المحرر لتغيير هذه الإعدادات.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>الإيقاف التلقائي عبر Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>اتباع الملف</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>حدد مهلة خمول واحدة لوحدات تحكم Bluetooth المدعومة في جميع الملفات. استخدم 0 دقيقة لتعطيل الإيقاف التلقائي في الوضع العام.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>مهلة الخمول (بالدقائق)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>لإعداد الإيقاف التلقائي العام عبر Bluetooth الأولوية.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>وضع الاهتزاز الصوتي</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>متوقف أثناء {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>الإدخال المباشر غير متاح</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>وضع الإيقاف</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>تعذر حفظ إعداد الإيقاف التلقائي عبر Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>حساسية الفئران</value>
+  </data>
 </root>
