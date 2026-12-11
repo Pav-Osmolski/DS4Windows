@@ -171,6 +171,52 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
     }
 
+    private static void ValidateProfilePickerPortraitAlignment()
+    {
+        var model = Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB, sony: true));
+        model.SelectedController.ProfileListCol.Add(new DS4WinWPF.ProfileEntity { Name = "Test profile" });
+        var overview = new ControllerOverviewControl { DataContext = model };
+        var portrait = (Border)overview.FindName("overviewControllerPortrait");
+        var picker = (ComboBox)overview.FindName("overviewProfilePicker");
+        var pickerRow = (FrameworkElement)overview.FindName("overviewProfilePickerRow");
+        var profileStatus = (TextBlock)overview.FindName("overviewProfileStatus");
+        double Bottom(FrameworkElement element) =>
+            element.TranslatePoint(new Point(0, element.ActualHeight), overview).Y;
+
+        bool originalTemporary = Global.useTempProfile[0];
+        try
+        {
+            Global.useTempProfile[0] = false;
+            ThemeConsistencyValidation.Layout(overview, 1100, 950);
+            Assert.AreEqual(62d, portrait.ActualHeight, 0.1);
+
+            foreach (int width in new[] { 660, 1100 })
+            {
+                foreach (bool temporary in new[] { false, true })
+                {
+                    Global.useTempProfile[0] = temporary;
+                    overview.Layout = overview.Layout with
+                    {
+                        ShowProfilePicker = true,
+                        CompactSpacing = width == 660,
+                    };
+                    ThemeConsistencyValidation.Layout(overview, width, 950);
+                    Assert.AreEqual(Visibility.Visible, pickerRow.Visibility);
+                    Assert.IsTrue(portrait.ActualHeight > 62);
+                    Assert.AreEqual(Bottom(picker), Bottom(portrait), 0.1);
+                    Assert.AreEqual(temporary ? Visibility.Visible : Visibility.Collapsed, profileStatus.Visibility);
+                    if (temporary) Assert.IsTrue(Bottom(profileStatus) > Bottom(portrait));
+                }
+            }
+
+            overview.Layout = overview.Layout with { ShowProfilePicker = false };
+            ThemeConsistencyValidation.Layout(overview, 1100, 950);
+            Assert.AreEqual(62d, portrait.ActualHeight, 0.1);
+            Assert.AreEqual(Visibility.Collapsed, profileStatus.Visibility);
+        }
+        finally { Global.useTempProfile[0] = originalTemporary; }
+    }
+
     private static void ValidateOverviewCardAlignmentAndFooter()
     {
         var overview = new ControllerOverviewControl
@@ -179,6 +225,7 @@ public sealed class ControllerOverviewAudioTests
         };
         var footer = (Panel)overview.FindName("overviewQuickActions");
         var microphone = (Border)overview.FindName("overviewMicrophoneCardBorder");
+        var haptics = (Border)overview.FindName("overviewAudioHapticsCard");
         var originalLayout = overview.Layout;
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
         var originalButtons = footer.Children.OfType<Button>()
@@ -205,6 +252,22 @@ public sealed class ControllerOverviewAudioTests
 
         Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Top - microphone.Margin.Bottom,
             microphone.ActualHeight, 0.1, "Additional cards must not stretch the microphone card.");
+        // The fixture provides a managed audio device without a live haptics transport.
+        haptics.Visibility = Visibility.Visible;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        var feedback = (Border)((Panel)overview.FindName("overviewPrimaryCards")).Children[0];
+        DockPanel Header(Border card) => (DockPanel)((Panel)card.Child).Children[0];
+        double TitleTop(DockPanel header) =>
+            ((TextBlock)header.Children[^1]).TranslatePoint(new Point(), header).Y;
+        var referenceHeader = Header(feedback);
+        foreach (var card in new[] { haptics, (Border)overview.FindName("overviewGyroCard"), (Border)overview.FindName("overviewReadingsCard") })
+        {
+            var header = Header(card);
+            Assert.AreEqual(referenceHeader.ActualHeight, header.ActualHeight, 0.1,
+                "A shortcut must not increase the height of a card header.");
+            Assert.AreEqual(TitleTop(referenceHeader), TitleTop(header), 0.1);
+        }
+
         var readings = (FrameworkElement)overview.FindName("overviewReadingsValues");
         readings.Visibility = Visibility.Visible;
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
@@ -268,6 +331,7 @@ public sealed class ControllerOverviewAudioTests
         ValidateImmediateSliderLabels(overview);
         ValidateOptionalOverviewCards();
         ValidateOverviewCardAlignmentAndFooter();
+        ValidateProfilePickerPortraitAlignment();
         var resources = Application.Current.Resources.MergedDictionaries;
         var originalTheme = resources[0];
         foreach (string name in new[] { "DefaultTheme", "DarkTheme", "Graphite", "Paper", "Midnight", "HighContrast" })

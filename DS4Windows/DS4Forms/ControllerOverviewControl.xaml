@@ -128,14 +128,20 @@
         <Style x:Key="OverviewQuickSliderStyle" TargetType="Slider" BasedOn="{StaticResource AppSliderStyle}" />
 
         <Style x:Key="OverviewOpenButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
-            <Setter Property="Width" Value="28" />
-            <Setter Property="Height" Value="28" />
+            <Setter Property="Width" Value="24" />
             <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="0" />
+            <Setter Property="Padding" Value="0,1" />
             <Setter Property="VerticalAlignment" Value="Top" />
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
-            <Setter Property="FontSize" Value="13" />
             <Setter Property="Content" Value="&#xE8A7;" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <Viewbox Width="12" Height="12">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="13" Text="{Binding}" />
+                        </Viewbox>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
             <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         </Style>
 
@@ -301,11 +307,27 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="96" Height="62" CornerRadius="6" Margin="0,0,12,0" VerticalAlignment="Top"
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border x:Name="overviewControllerPortrait" Width="96" CornerRadius="6" Margin="0,0,12,0"
                                     Background="{DynamicResource RaisedBackgroundColor}"
                                     BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" Padding="5">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Height" Value="62" />
+                                        <Setter Property="VerticalAlignment" Value="Top" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Visibility, ElementName=overviewProfilePickerRow}" Value="Visible">
+                                                <Setter Property="Height" Value="Auto" />
+                                                <Setter Property="VerticalAlignment" Value="Stretch" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
                                 <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform"
-                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                       MaxHeight="50" RenderOptions.BitmapScalingMode="HighQuality" />
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,0,12,0">
                                 <TextBlock Text="{Binding SelectedControllerNumber}" Style="{StaticResource OverviewEyebrowStyle}" />
@@ -332,10 +354,11 @@
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
                                     </ComboBox>
-                                    <TextBlock x:Name="overviewProfileStatus" TextWrapping="Wrap" Margin="0,4,0,0"
-                                               Foreground="{DynamicResource MutedForegroundColor}" />
                                 </StackPanel>
                             </StackPanel>
+                            <TextBlock x:Name="overviewProfileStatus" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"
+                                       TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="310" Margin="0,4,12,0"
+                                       Foreground="{DynamicResource MutedForegroundColor}" />
                             <StackPanel x:Name="overviewStatusBatteryRow" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                                 <!-- While open, clicking the badge dismisses through Popup's outside-click path.
                                      Suppress pointer hit testing to prevent that same click from reopening it.

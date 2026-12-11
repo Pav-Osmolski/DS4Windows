@@ -68,7 +68,7 @@ public partial class ControllerOverviewControl
             }
 
             bool automatic = temporary && ProfileSwipePolicy.IsAutoProfile(slot, controller.SelectedProfile);
-            overviewProfileStatus.Visibility = VisibleWhen(temporary);
+            overviewProfileStatus.Visibility = VisibleWhen(showPicker && temporary);
             overviewProfileStatus.Text = temporary
                 ? UiText.Format(automatic ? "Auto Profile: {0}" : "Temporary profile: {0}", controller.SelectedProfile)
                 : string.Empty;
