@@ -1006,6 +1006,7 @@ namespace DS4Windows.InputDevices
 
                     PublishPhysicalMotion();
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (ProfileConnection != null)
                     {
                         // Joined idle activity belongs to both halves and all
@@ -1018,7 +1019,7 @@ namespace DS4Windows.InputDevices
                     }
                     else if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -1034,12 +1035,12 @@ namespace DS4Windows.InputDevices
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }

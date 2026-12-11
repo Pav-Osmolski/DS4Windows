@@ -62,7 +62,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public IReadOnlyList<FlickCalibrationTriggerChoice> FlickCalibrationTriggerChoices =>
             flickCalibrationTriggerChoices;
 
-        private List<string> gyroTriggerItems = new List<string>()
+        private static readonly List<string> gyroTriggerItems = new()
         {
             "Cross", "Circle", "Square", "Triangle",
             "L1", "L2", "R1", "R2",
@@ -1169,6 +1169,8 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler OutputDS4TriggerModeChanged;
+
+        public bool UsesGlobalBluetoothIdleShutdown => Global.DeviceOptions.BluetoothIdleShutdown.UseGlobal;
 
         public bool IdleDisconnectExists
         {
@@ -4562,6 +4564,13 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public event EventHandler MicrophoneCaptureEndpointChoicesChanged;
         public event EventHandler MicrophoneOutputEndpointChoicesChanged;
+
+        internal static string DescribeGyroTrigger(int token) =>
+            token == -1 ? global::DS4Windows.UiText.Get("Always On") :
+            (uint)token < gyroTriggerItems.Count &&
+                token != Switch2GyroTriggerTuningTable.AlwaysOnTriggerIndex
+                ? global::DS4Windows.UiText.Get(gyroTriggerItems[token])
+                : global::DS4Windows.UiText.Get("Unsupported trigger");
 
         public void CreateGyroTriggerMenuItems(ContextMenu menu, RoutedEventHandler itemClickHandler)
         {

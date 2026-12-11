@@ -52,6 +52,9 @@
                 <local:ControllerOverviewControl x:Name="controllerOverviewControl"
                                                  Layout="{Binding Layout, ElementName=overviewHeaderActions}"
                                                  EditProfileRequested="ControllerOverview_EditProfileRequested"
+                                                 ProfileSectionRequested="ControllerOverview_ProfileSectionRequested"
+                                                 ProfileSelectionRequested="ControllerOverview_ProfileSelectionRequested"
+                                                 QuickProfileSettingsChanged="ControllerOverview_QuickProfileSettingsChanged"
                                                  ControllerDetailsRequested="ControllerOverview_ControllerDetailsRequested"
                                                  ControllerInfoRequested="ControllerOverview_ControllerInfoRequested"
                                                  DeviceOptionsRequested="ControllerOverview_DeviceOptionsRequested"
@@ -238,7 +241,7 @@
                                                     Width="{Binding ActualWidth, ElementName=controllerCardInfoButton}"
                                                     Height="{Binding ActualHeight, ElementName=selectProfCombo}"
                                                     Background="{Binding LightColor, Mode=OneWay}" BorderBrush="{DynamicResource BorderColor}"
-                                                    Tag="{Binding DevIndex, Mode=OneTime}" Click="LightColorBtn_Click"
+                                                    Click="LightColorBtn_Click"
                                                     ToolTip="{lex:Loc Strings:UI_0F181154D34FDBC2}" />
                                     </Grid>
                                 </Grid>
@@ -766,6 +769,30 @@
                                                 <Label Content="ms" VerticalAlignment="Center" Padding="0" Margin="8,0,0,0"  VerticalContentAlignment="Center"/>
                                             </StackPanel>
                                         </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource BridgeCardStyle}" Loaded="BluetoothIdleShutdown_Loaded">
+                                    <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleShutOff}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleShutOffHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" />
+                                        <DockPanel Margin="{StaticResource spaceMargin}">
+                                            <ComboBox x:Name="bluetoothIdleShutdownMode" DockPanel.Dock="Right" Width="220"
+                                                      Style="{DynamicResource BridgeSettingsComboBoxStyle}"
+                                                      AutomationProperties.Name="{lex:Loc Strings:GlobalIdleMode}"
+                                                      SelectionChanged="BluetoothIdleShutdownMode_Changed">
+                                                <ComboBoxItem Content="{lex:Loc Strings:GlobalIdleFollowProfile}" />
+                                                <ComboBoxItem Content="{lex:Loc Strings:GlobalIdleOverride}" />
+                                            </ComboBox>
+                                            <TextBlock Text="{lex:Loc Strings:GlobalIdleMode}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </DockPanel>
+                                        <DockPanel x:Name="bluetoothIdleShutdownTimeout" Margin="{StaticResource spaceMargin}">
+                                            <xctk:IntegerUpDown x:Name="bluetoothIdleShutdownMinutes" DockPanel.Dock="Right"
+                                                                MinWidth="80" MinHeight="34" Minimum="0" Maximum="60"
+                                                                UpdateValueOnEnterKey="True" ClipValueToMinMax="True"
+                                                                ValueChanged="BluetoothIdleShutdownMinutes_Changed"
+                                                                AutomationProperties.Name="{lex:Loc Strings:GlobalIdleTimeout}" />
+                                            <TextBlock Text="{lex:Loc Strings:GlobalIdleTimeout}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </DockPanel>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

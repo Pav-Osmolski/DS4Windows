@@ -1676,7 +1676,8 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             idleQpcFrequency = qpcFrequency;
             idleActivityTimestampInitialized = true;
         }
-        else if (!noPhysicalButtons || !AreLegacySticksIdle(state))
+        else if (!noPhysicalButtons || !AreLegacySticksIdle(state) ||
+            (FullControllerModel == Switch2ControllerModel.GameCube && (state.L2 != 0 || state.R2 != 0)))
         {
             idleLastActivityTimestampQpc = timestampQpc;
         }
@@ -1703,8 +1704,8 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
         }
 
         Switch2AutoDisconnectPolicy policy =
-            Switch2AutoDisconnectPolicyResolver.Resolve(configuredMode,
-                configuredTimeoutSeconds, Volatile.Read(ref idleTimeout));
+            Switch2AutoDisconnectPolicyResolver.ResolveBluetooth(configuredMode,
+                configuredTimeoutSeconds, Volatile.Read(ref idleTimeout), Global.DeviceOptions.BluetoothIdleShutdown);
         if (!policy.Enabled)
         {
             return false;

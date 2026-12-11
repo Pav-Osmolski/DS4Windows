@@ -8,6 +8,24 @@ namespace DS4WindowsTests;
 public sealed class LegacyJoyConIdlePolicyTests
 {
     [TestMethod]
+    public void GlobalBluetoothShutdownOverridesAbsoluteAndOffWithAnIdleTimer()
+    {
+        var global = new BluetoothIdleShutdownPreference(true, 1);
+        var policy = Switch2AutoDisconnectPolicyResolver.ResolveBluetooth(
+            Switch2AutoDisconnectMode.Absolute, 10, 300, global);
+        Assert.AreEqual(Switch2AutoDisconnectMode.Inactive, policy.Mode);
+        Assert.AreEqual(60L, policy.TimeoutSeconds);
+        Assert.IsFalse(Switch2AutoDisconnectPolicyResolver.ResolveBluetooth(
+            Switch2AutoDisconnectMode.Absolute, 10, 300, global with { Minutes = 0 }).Enabled);
+        Assert.IsFalse(LegacyJoyConIdlePolicy.ShouldDisconnect(Switch2AutoDisconnectMode.Absolute,
+            10, 300, true, 1_000, 60_000, 69_000, 1_000, preference: global));
+        Assert.IsTrue(LegacyJoyConIdlePolicy.ShouldDisconnect(Switch2AutoDisconnectMode.Off,
+            0, 300, true, 1_000, 60_000, 120_000, 1_000, preference: global));
+        Assert.IsFalse(LegacyJoyConIdlePolicy.ShouldDisconnect(Switch2AutoDisconnectMode.Off,
+            0, 300, false, 1_000, 60_000, 120_000, 1_000, preference: global));
+    }
+
+    [TestMethod]
     public void NintendoOffAndUsbNeverDisconnectEvenAfterDeadline()
     {
         Assert.IsFalse(Check(Switch2AutoDisconnectMode.Off, 100_000));

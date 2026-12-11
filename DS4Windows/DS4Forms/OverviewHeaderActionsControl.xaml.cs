@@ -44,6 +44,13 @@ public partial class OverviewHeaderActionsControl : UserControl
         try { layout = SettingsStorage.Current.OverviewLayout; }
         catch (Exception error) { logger.Warn(error, "Could not load Overview layout preferences."); }
 
+        showProfilePicker.IsChecked = layout.ShowProfilePicker;
+        showAudioHaptics.IsChecked = layout.ShowAudioHaptics;
+        showGyro.IsChecked = layout.ShowGyro;
+        showControllerReadings.IsChecked = layout.ShowControllerReadings;
+        showButtonMappingAction.IsChecked = layout.ShowButtonMappingAction;
+        showSpecialActionsAction.IsChecked = layout.ShowSpecialActionsAction;
+        showAxisConfigAction.IsChecked = layout.ShowAxisConfigAction;
         showQuickProfileHeading.IsChecked = layout.ShowQuickProfileHeading;
         showFeedback.IsChecked = layout.ShowFeedback;
         showAudio.IsChecked = layout.ShowAudio;
@@ -71,6 +78,13 @@ public partial class OverviewHeaderActionsControl : UserControl
         if (overviewLayoutWriter == null) return;
         Layout = new OverviewLayoutPreferences
         {
+            ShowProfilePicker = showProfilePicker.IsChecked == true,
+            ShowAudioHaptics = showAudioHaptics.IsChecked == true,
+            ShowGyro = showGyro.IsChecked == true,
+            ShowControllerReadings = showControllerReadings.IsChecked == true,
+            ShowButtonMappingAction = showButtonMappingAction.IsChecked == true,
+            ShowSpecialActionsAction = showSpecialActionsAction.IsChecked == true,
+            ShowAxisConfigAction = showAxisConfigAction.IsChecked == true,
             ShowQuickProfileHeading = showQuickProfileHeading.IsChecked == true,
             ShowFeedback = showFeedback.IsChecked == true,
             ShowAudio = showAudio.IsChecked == true,
@@ -99,10 +113,7 @@ public partial class OverviewHeaderActionsControl : UserControl
 
     private void OverviewCustomization_Opened(object sender, EventArgs e)
     {
-        if (controllerCustomizationOptions.Visibility == Visibility.Visible)
-            showQuickProfileHeading.Focus();
-        else
-            showQuickActions.Focus();
+        showProfilePicker.Focus();
     }
 
     private void OverviewCustomization_Closed(object sender, EventArgs e)

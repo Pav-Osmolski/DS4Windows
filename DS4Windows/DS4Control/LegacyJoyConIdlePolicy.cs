@@ -28,12 +28,14 @@ internal static class LegacyJoyConIdlePolicy
 
     internal static bool ShouldDisconnect(Switch2AutoDisconnectMode mode, long timeoutSeconds,
         int legacySeconds, bool wireless, long firstReportQpc, long lastActivityQpc, long now, long frequency,
-        bool charging = false)
+        bool charging = false, BluetoothIdleShutdownPreference preference = null)
     {
         if (!wireless || firstReportQpc <= 0 || lastActivityQpc <= 0 || now <= 0 || frequency <= 0) return false;
-        if (charging && Switch2AutoDisconnectPolicyResolver.NormalizeMode(mode) ==
-                Switch2AutoDisconnectMode.LegacyProfile) return false;
-        var policy = Switch2AutoDisconnectPolicyResolver.Resolve(mode, timeoutSeconds, legacySeconds);
+        if (charging && (preference?.UseGlobal == true ||
+            Switch2AutoDisconnectPolicyResolver.NormalizeMode(mode) == Switch2AutoDisconnectMode.LegacyProfile)) return false;
+        var policy = preference == null
+            ? Switch2AutoDisconnectPolicyResolver.Resolve(mode, timeoutSeconds, legacySeconds)
+            : Switch2AutoDisconnectPolicyResolver.ResolveBluetooth(mode, timeoutSeconds, legacySeconds, preference);
         if (!policy.Enabled) return false;
         long start = policy.Mode == Switch2AutoDisconnectMode.Absolute ? firstReportQpc : lastActivityQpc;
         long duration = Switch2AutoDisconnectPolicyResolver.ToQpcTicks(policy.TimeoutSeconds, frequency);

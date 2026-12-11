@@ -3785,6 +3785,9 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_BB890992799C1E85}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                         <TextBlock Text="{lex:Loc Strings:UI_22819DF3AE2C1F9F}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleProfileOverrideTip}"
+                                                   Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap"
+                                                   Visibility="{Binding UsesGlobalBluetoothIdleShutdown, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                             <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc IdleDisconnect}" VerticalAlignment="Center" IsChecked="{Binding IdleDisconnectExists}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,0" VerticalContentAlignment="Center"/>
                                             <xctk:IntegerUpDown x:Name="idleDisconnectUD" d:IsHidden="True" Value="{Binding IdleDisconnect,FallbackValue=5}" IsEnabled="{Binding IdleDisconnectExists}" MinWidth="50" Minimum="0" Maximum="60" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center"/>

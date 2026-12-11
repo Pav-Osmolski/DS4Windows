@@ -65,11 +65,20 @@ public sealed class SettingsStorageTests
     {
         Assert.AreEqual(new OverviewLayoutPreferences(), storage.OverviewLayout);
         Assert.IsFalse(storage.OverviewLayout.ShowGyroCalibrationAction);
+        Assert.IsFalse(storage.OverviewLayout.ShowProfilePicker);
+        Assert.IsFalse(storage.OverviewLayout.ShowAudioHaptics);
+        Assert.IsFalse(storage.OverviewLayout.ShowGyro);
+        Assert.IsFalse(storage.OverviewLayout.ShowControllerReadings);
+        Assert.IsFalse(storage.OverviewLayout.ShowButtonMappingAction);
+        Assert.IsFalse(storage.OverviewLayout.ShowSpecialActionsAction);
+        Assert.IsFalse(storage.OverviewLayout.ShowAxisConfigAction);
         storage.Remember(SettingsFolder.Program);
         var layout = new OverviewLayoutPreferences { ShowLevels = false, ShowInputRate = false, CompactSpacing = true,
             ShowQuickProfileHeading = false, ShowFactTitles = false, ShowWindowsAudioOutput = false, ShowQuickActions = false, ShowEditProfileAction = false,
             ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false,
-            ShowGyroCalibrationAction = true, ShowDisconnectAction = false };
+            ShowGyroCalibrationAction = true, ShowDisconnectAction = false,
+            ShowProfilePicker = true, ShowAudioHaptics = true, ShowGyro = true, ShowControllerReadings = true,
+            ShowButtonMappingAction = true, ShowSpecialActionsAction = true, ShowAxisConfigAction = true };
         storage.SetOverviewLayout(layout);
         storage.Remember(SettingsFolder.AppData);
 

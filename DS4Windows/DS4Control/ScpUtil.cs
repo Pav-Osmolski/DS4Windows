@@ -3729,7 +3729,7 @@ namespace DS4Windows
                     if (loaded)
                     {
                         tempprofilename[device] = temporaryName ?? string.Empty;
-                        ProfileSwipePolicy.PublishTemporarySelection(device, false);
+                        ProfileSwipePolicy.PublishTemporarySelection(device, false, temporaryName);
                         useTempProfile[device] = temporaryName != null;
                         tempprofileDistance[device] = temporaryName?.Contains("distance",
                             StringComparison.OrdinalIgnoreCase) == true;

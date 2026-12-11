@@ -144,6 +144,33 @@ public sealed class ControllerOverviewAudioTests
         Assert.IsFalse(native.Descendants(wpf + "Slider").Any());
     }
 
+    private static void ValidateOptionalOverviewCards()
+    {
+        var overview = new ControllerOverviewControl
+        {
+            DataContext = Model(new PhysicalDevice(InputDeviceType.Switch2Pro, ConnectionType.USB))
+        };
+        var haptics = (FrameworkElement)overview.FindName("overviewAudioHapticsCard");
+        var gyro = (FrameworkElement)overview.FindName("overviewGyroCard");
+        var readings = (FrameworkElement)overview.FindName("overviewReadingsCard");
+        Assert.AreEqual(Visibility.Collapsed, haptics.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, gyro.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
+
+        overview.Layout = new OverviewLayoutPreferences
+        {
+            ShowAudioHaptics = true,
+            ShowGyro = true,
+            ShowControllerReadings = true
+        };
+        Assert.AreEqual(Visibility.Collapsed, haptics.Visibility, "A synthetic device without an Audio Haptics transport must not expose its settings.");
+        Assert.AreEqual(Visibility.Visible, gyro.Visibility);
+        Assert.AreEqual(Visibility.Visible, readings.Visibility);
+        overview.DataContext = new MainWindowsViewModel();
+        Assert.AreEqual(Visibility.Collapsed, gyro.Visibility);
+        Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
+    }
+
     private static void WaitForStatusArrow(RotateTransform rotation, double expected)
     {
         // Popup dismissal can schedule the return transition after the first
@@ -178,6 +205,7 @@ public sealed class ControllerOverviewAudioTests
     {
         ValidateDiscoveryCard(overview);
         ValidateImmediateSliderLabels(overview);
+        ValidateOptionalOverviewCards();
         var resources = Application.Current.Resources.MergedDictionaries;
         var originalTheme = resources[0];
         foreach (string name in new[] { "DefaultTheme", "DarkTheme", "Graphite", "Paper", "Midnight", "HighContrast" })

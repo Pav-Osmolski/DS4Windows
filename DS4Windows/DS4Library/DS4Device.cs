@@ -573,6 +573,8 @@ namespace DS4Windows
 
         // behavior only active when > 0
         protected int idleTimeout = 0;
+        protected int EffectiveIdleTimeout => Global.DeviceOptions.BluetoothIdleShutdown
+            .ResolveSeconds(System.Threading.Volatile.Read(ref idleTimeout), conType == ConnectionType.BT);
         public int IdleTimeout
         {
             get { return idleTimeout; }
@@ -2401,9 +2403,10 @@ namespace DS4Windows
                         isRemoved = false;
                     }
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -2419,12 +2422,12 @@ namespace DS4Windows
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }

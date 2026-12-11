@@ -203,7 +203,8 @@ namespace DS4Windows
                     }
                 }
 
-                int idleDisconnectTimeout = getIdleDisconnectTimeout(deviceNum);
+                int idleDisconnectTimeout = DeviceOptions.BluetoothIdleShutdown.ResolveSeconds(
+                    getIdleDisconnectTimeout(deviceNum), device.ConnectionType == ConnectionType.BT);
                 if (idleDisconnectTimeout > 0 && lightModeInfo.ledAsBattery &&
                     (!device.isCharging() || device.getBattery() >= 100))
                 {

@@ -48,6 +48,7 @@ namespace DS4Windows
         private readonly object supportGate = new();
         private ControllerSupportFamily manuallyDisabledSupport;
         internal volatile bool AutomaticallyEnableControllerSupport;
+        internal volatile BluetoothIdleShutdownPreference BluetoothIdleShutdown = new();
         internal event Action<ControllerSupportFamily> SupportChanged;
 
         internal int ManuallyDisabledSupport
