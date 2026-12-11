@@ -7058,4 +7058,79 @@ Il backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Impossibile aprire lo strumento o le istruzioni per l’aggiornamento del firmware.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Intestazione del controller</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Mostra il selettore del profilo attivo</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Schede</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Pulsanti a piè di pagina</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Apri aptica audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Apri letture del controller</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensità</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zona massima della levetta del giroscopio</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>Modalità di uscita: {0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Attivazione: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profilo automatico: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profilo temporaneo: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Apri il profilo attivo nell’editor per modificare queste impostazioni.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Spegnimento automatico via Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Segui profilo</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globale</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Imposta un unico tempo di inattività per i controller Bluetooth supportati in tutti i profili. Usa 0 minuti per disattivare lo spegnimento automatico in modalità Globale.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Tempo di inattività (minuti)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>L’impostazione globale di spegnimento automatico via Bluetooth ha la precedenza.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modalità aptica audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Disattivato durante {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Input in tempo reale non disponibile</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Modalità di spegnimento</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Impossibile salvare l’impostazione di spegnimento automatico via Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilità del mouse</value>
+  </data>
 </root>

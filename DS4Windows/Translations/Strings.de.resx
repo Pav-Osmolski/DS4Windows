@@ -7059,4 +7059,79 @@ Das Backup: </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Das Programm oder die Anleitung für Firmware-Updates konnte nicht geöffnet werden.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Controller-Kopfbereich</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Auswahl des aktiven Profils anzeigen</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Schaltflächen in der Fußleiste</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Audio-Haptik öffnen</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Controller-Messwerte öffnen</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensität</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maximalzone des Gyro-Sticks</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>Ausgabemodus: {0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivierung: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Autoprofil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Temporäres Profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Öffne das aktive Profil im Editor, um diese Einstellungen zu ändern.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatisches Ausschalten per Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profil folgen</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Lege eine gemeinsame Leerlaufzeit für unterstützte Bluetooth-Controller in allen Profilen fest. Mit 0 Minuten schaltest du das automatische Ausschalten im globalen Modus aus.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Leerlaufzeit (Minuten)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Die globale Einstellung zum automatischen Ausschalten per Bluetooth hat Vorrang.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modus der Audio-Haptik</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Aus bei {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Live-Eingabe nicht verfügbar</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Ausschaltmodus</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Die Einstellung zum automatischen Ausschalten per Bluetooth konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Maus Empfindlichkeit</value>
+  </data>
 </root>

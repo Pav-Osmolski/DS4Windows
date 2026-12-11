@@ -8786,23 +8786,8 @@ X axis: {0}, Y axis: {1}</value>
   <data name="OverviewFooterButtons" xml:space="preserve">
     <value>Footer buttons</value>
   </data>
-  <data name="OverviewAudioHaptics" xml:space="preserve">
-    <value>Audio Haptics</value>
-  </data>
-  <data name="OverviewControllerReadings" xml:space="preserve">
-    <value>Controller Readings</value>
-  </data>
-  <data name="OverviewButtonMapping" xml:space="preserve">
-    <value>Button Mapping</value>
-  </data>
-  <data name="OverviewSpecialActions" xml:space="preserve">
-    <value>Special Actions</value>
-  </data>
   <data name="OverviewOpenAudioHaptics" xml:space="preserve">
     <value>Open Audio Haptics</value>
-  </data>
-  <data name="OverviewOpenGyro" xml:space="preserve">
-    <value>Open Gyro settings</value>
   </data>
   <data name="OverviewOpenReadings" xml:space="preserve">
     <value>Open Controller Readings</value>
@@ -8821,9 +8806,6 @@ X axis: {0}, Y axis: {1}</value>
   </data>
   <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
     <value>Activation: {0}</value>
-  </data>
-  <data name="UI_82102BABDA166A85" xml:space="preserve">
-    <value>Waiting for controller input</value>
   </data>
   <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
     <value>Auto Profile: {0}</value>
@@ -8852,23 +8834,8 @@ X axis: {0}, Y axis: {1}</value>
   <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
     <value>The global Bluetooth automatic shut-off setting takes precedence.</value>
   </data>
-  <data name="OverviewHapticsMix" xml:space="preserve">
-    <value>Mix</value>
-  </data>
-  <data name="OverviewHapticsReplace" xml:space="preserve">
-    <value>Replace</value>
-  </data>
   <data name="OverviewHapticsModeLabel" xml:space="preserve">
     <value>Audio Haptics mode</value>
-  </data>
-  <data name="OverviewActiveProfile" xml:space="preserve">
-    <value>Active profile</value>
-  </data>
-  <data name="OverviewLeftStick" xml:space="preserve">
-    <value>Left stick</value>
-  </data>
-  <data name="OverviewRightStick" xml:space="preserve">
-    <value>Right stick</value>
   </data>
   <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
     <value>Off while {0}</value>

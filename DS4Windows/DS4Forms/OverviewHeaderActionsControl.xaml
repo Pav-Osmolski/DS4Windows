@@ -83,11 +83,11 @@
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                         <CheckBox x:Name="showMicrophone" Content="{lex:Loc Strings:UI_186352A881D0550E}" IsChecked="True" Margin="0,0,0,6"
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showAudioHaptics" Content="{lex:Loc Strings:OverviewAudioHaptics}" Margin="0,0,0,6"
+                        <CheckBox x:Name="showAudioHaptics" Content="{lex:Loc Strings:UI_7100F6A2F74F84AE}" Margin="0,0,0,6"
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                         <CheckBox x:Name="showGyro" Content="{lex:Loc Strings:Gyro}" Margin="0,0,0,6"
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                        <CheckBox x:Name="showControllerReadings" Content="{lex:Loc Strings:OverviewControllerReadings}" Margin="0,0,0,6"
+                        <CheckBox x:Name="showControllerReadings" Content="{lex:Loc Strings:UI_CC65C9F2BFA624AF}" Margin="0,0,0,6"
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                         <CheckBox x:Name="compactSpacing" Content="{lex:Loc Strings:OverviewCompactSpacing}" IsChecked="False" Margin="0,0,0,6"
                                   Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
@@ -97,9 +97,9 @@
                         <StackPanel Margin="16,0,0,0" IsEnabled="{Binding IsChecked, ElementName=showQuickActions}">
                             <CheckBox x:Name="showEditProfileAction" Content="{lex:Loc Strings:UI_936A2401794924E0}" IsChecked="True" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                            <CheckBox x:Name="showButtonMappingAction" Content="{lex:Loc Strings:OverviewButtonMapping}" Margin="0,0,0,6"
+                            <CheckBox x:Name="showButtonMappingAction" Content="{lex:Loc Strings:UI_028927CC41EA641C}" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                            <CheckBox x:Name="showSpecialActionsAction" Content="{lex:Loc Strings:OverviewSpecialActions}" Margin="0,0,0,6"
+                            <CheckBox x:Name="showSpecialActionsAction" Content="{lex:Loc Strings:UI_37B4B063C4A48D21}" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                             <CheckBox x:Name="showAxisConfigAction" Content="{lex:Loc Strings:AxisConfig}" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />

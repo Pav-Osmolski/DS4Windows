@@ -7067,4 +7067,79 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>無法開啟韌體更新工具或說明。</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>控制器頁首</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>顯示目前設定檔選擇器</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>頁尾按鈕</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>開啟音訊觸覺回饋</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>開啟控制器讀數</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>強度</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>陀螺儀搖桿最大區</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>輸出模式：{0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>啟用方式：{0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>自動設定檔：{0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>暫時設定檔：{0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>在編輯器中開啟目前的設定檔以變更這些設定。</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>藍牙控制器自動關閉</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>跟隨設定檔</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>全域</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>為所有設定檔中支援的藍牙控制器設定統一的閒置逾時。全域模式下設為 0 分鐘可停用自動關閉。</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>閒置逾時（分鐘）</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>全域藍牙控制器自動關閉設定優先。</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>音訊觸覺回饋模式</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>在 {0} 時關閉</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>即時輸入無法使用</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>關閉模式</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>無法儲存藍牙控制器自動關閉設定。</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>滑鼠敏感性</value>
+  </data>
 </root>

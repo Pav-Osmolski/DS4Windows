@@ -7086,4 +7086,79 @@ Example: whyme_DS4Windows</value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατό να ανοίξει το εργαλείο ή οι οδηγίες ενημέρωσης του υλικολογισμικού.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Κεφαλίδα χειριστηρίου</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Εμφάνιση επιλογέα ενεργού προφίλ</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Κάρτες</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Κουμπιά υποσέλιδου</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Άνοιγμα απτικής ανάδρασης ήχου</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Άνοιγμα ενδείξεων χειριστηρίου</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Ένταση</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Μέγιστη ζώνη μοχλού γυροσκοπίου</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>Λειτουργία εξόδου: {0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Ενεργοποίηση: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Αυτόματο προφίλ: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Προσωρινό προφίλ: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Ανοίξτε το ενεργό προφίλ στον επεξεργαστή για να αλλάξετε αυτές τις ρυθμίσεις.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Αυτόματη απενεργοποίηση μέσω Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Σύμφωνα με το προφίλ</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Καθολική</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Ορίστε έναν κοινό χρόνο αδράνειας για τα υποστηριζόμενα χειριστήρια Bluetooth σε όλα τα προφίλ. Χρησιμοποιήστε 0 λεπτά για να απενεργοποιήσετε την αυτόματη απενεργοποίηση στην καθολική λειτουργία.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Χρόνος αδράνειας (λεπτά)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Η καθολική ρύθμιση αυτόματης απενεργοποίησης μέσω Bluetooth έχει προτεραιότητα.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Λειτουργία απτικής ανάδρασης ήχου</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Ανενεργό κατά το {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Η ζωντανή είσοδος δεν είναι διαθέσιμη</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Λειτουργία απενεργοποίησης</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση της ρύθμισης αυτόματης απενεργοποίησης μέσω Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Ευαισθησία του ποντικιού</value>
+  </data>
 </root>

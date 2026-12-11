@@ -7228,4 +7228,79 @@
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>无法打开固件更新工具或说明。</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>控制器页眉</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>显示当前配置选择器</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>页脚按钮</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>打开音频触觉反馈</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>打开控制器读数</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>强度</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>陀螺仪摇杆最大区</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>输出模式：{0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>激活方式：{0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>自动配置：{0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>临时配置：{0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>在编辑器中打开当前配置以更改这些设置。</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>蓝牙控制器自动关机</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>跟随配置</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>全局</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>为所有配置中受支持的蓝牙控制器设置统一的空闲超时。全局模式下设为 0 分钟可关闭自动关机。</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>空闲超时（分钟）</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>全局蓝牙控制器自动关机设置优先。</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>音频触觉反馈模式</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>在 {0} 时关闭</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>实时输入不可用</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>关机模式</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>无法保存蓝牙控制器自动关机设置。</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>鼠标灵明度</value>
+  </data>
 </root>

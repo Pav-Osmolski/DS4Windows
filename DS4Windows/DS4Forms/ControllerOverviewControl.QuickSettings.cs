@@ -269,7 +269,7 @@ public partial class ControllerOverviewControl
         overviewReadingsStatus.Visibility = VisibleWhen(!live);
         if (!live)
             overviewReadingsStatus.Text = UiText.Get(status == MappingLiveInputStatus.Waiting
-                ? "Waiting for controller input" : "Live input is unavailable");
+                ? "Waiting for controller input…" : "Live input is unavailable");
     }
 
     private static void SetStickDot(Ellipse dot, byte x, byte y)

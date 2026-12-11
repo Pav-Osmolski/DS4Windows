@@ -564,7 +564,9 @@
     "source": "Audio Haptics",
     "files": [
       "DS4Windows/DS4Forms/AudioHapticsControl.xaml",
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml",
       "DS4Windows/DS4Forms/MainWindow.xaml",
+      "DS4Windows/DS4Forms/OverviewHeaderActionsControl.xaml",
       "DS4Windows/DS4Forms/ProfileEditor.xaml"
     ]
   },
@@ -675,7 +677,8 @@
   "UI_DCE6EB4447EF655F": {
     "source": "Mix",
     "files": [
-      "DS4Windows/DS4Forms/AudioHapticsControl.xaml"
+      "DS4Windows/DS4Forms/AudioHapticsControl.xaml",
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml"
     ]
   },
   "UI_4B3DA22AF0A9A20F": {
@@ -687,7 +690,8 @@
   "UI_95E154398A4BC009": {
     "source": "Replace",
     "files": [
-      "DS4Windows/DS4Forms/AudioHapticsControl.xaml"
+      "DS4Windows/DS4Forms/AudioHapticsControl.xaml",
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml"
     ]
   },
   "UI_6E683F3EE32BF629": {
@@ -3616,6 +3620,8 @@
   "UI_37B4B063C4A48D21": {
     "source": "Special actions",
     "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml",
+      "DS4Windows/DS4Forms/OverviewHeaderActionsControl.xaml",
       "DS4Windows/DS4Forms/ProfileEditor.xaml"
     ]
   },
@@ -3652,6 +3658,8 @@
   "UI_CC65C9F2BFA624AF": {
     "source": "Controller Readings",
     "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml",
+      "DS4Windows/DS4Forms/OverviewHeaderActionsControl.xaml",
       "DS4Windows/DS4Forms/ProfileEditor.xaml"
     ]
   },
@@ -4841,6 +4849,7 @@
   "UI_477B24F05D765374": {
     "source": "Open full Gyro settings…",
     "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml",
       "DS4Windows/DS4Forms/ProfileEditor.xaml"
     ]
   },
@@ -7686,6 +7695,7 @@
   "UI_6C201E303DD98B5D": {
     "source": "Waiting for controller input…",
     "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs",
       "DS4Windows/DS4Forms/MappingLiveInputControl.xaml.cs"
     ]
   },
@@ -8882,6 +8892,8 @@
   "UI_028927CC41EA641C": {
     "source": "Button Mapping",
     "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.xaml",
+      "DS4Windows/DS4Forms/OverviewHeaderActionsControl.xaml",
       "DS4Windows/DS4Forms/ViewModels/MainWindowsViewModel.cs"
     ]
   },
@@ -11229,6 +11241,66 @@
     "source": "Dismiss",
     "files": [
       "DS4Windows/DS4Forms/ActionConfirmationBanner.xaml.cs"
+    ]
+  },
+  "UI_04CDF6F867DCCD1E": {
+    "source": "Gyro stick max zone",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_6C6FF18CFFD78AF3": {
+    "source": "Output mode: {0}",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_19EC8E4F8A5B10CE": {
+    "source": "Activation: {0}",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_FC1FA211E6BDB3F8": {
+    "source": "Auto Profile: {0}",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_779577FC0CAD813F": {
+    "source": "Temporary profile: {0}",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_F50DCF47E6F2132B": {
+    "source": "Open the active profile in the editor to change these settings.",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_6C3B2F33A23AA27D": {
+    "source": "Off while {0}",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_A44C9FECA321769E": {
+    "source": "Live input is unavailable",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
+    ]
+  },
+  "UI_ECF3891B19128A3B": {
+    "source": "The Bluetooth automatic shut-off preference could not be saved.",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.BluetoothIdleShutdown.cs"
+    ]
+  },
+  "UI_73BA9F3D3B7FDE79": {
+    "source": "Mouse sensitivity",
+    "files": [
+      "DS4Windows/DS4Forms/ControllerOverviewControl.QuickSettings.cs"
     ]
   }
 }

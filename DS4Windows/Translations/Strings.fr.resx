@@ -7084,4 +7084,79 @@ Le backup : </value>
   <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
     <value>Impossible d’ouvrir l’outil ou les instructions de mise à jour du micrologiciel.</value>
   </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>En-tête de la manette</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Afficher le sélecteur de profil actif</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Cartes</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Boutons de pied de page</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Ouvrir l’haptique audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Ouvrir les relevés de la manette</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensité</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zone maximale du stick gyroscopique</value>
+  </data>
+  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
+    <value>Mode de sortie : {0}</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activation : {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profil automatique : {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profil temporaire : {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Ouvrez le profil actif dans l’éditeur pour modifier ces réglages.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Arrêt automatique Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Suivre le profil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Définissez un délai d’inactivité commun aux manettes Bluetooth compatibles pour tous les profils. Choisissez 0 minute pour désactiver l’arrêt automatique en mode Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Délai d’inactivité (minutes)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Le réglage global d’arrêt automatique Bluetooth est prioritaire.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Mode haptique audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Désactivé pendant {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Entrée en direct indisponible</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Mode d’arrêt</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Impossible d’enregistrer le réglage d’arrêt automatique Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilité de souris</value>
+  </data>
 </root>
