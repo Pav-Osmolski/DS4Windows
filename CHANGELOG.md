@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.97](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.97) - 2026-12-11
+
+- Add **Bluetooth automatic shut-off** under **Settings → General**. **Global** applies one idle timeout to supported Bluetooth controllers across profiles, and **0 minutes** disables automatic shut-off in that mode. **Follow profile** remains the default. Thanks to [@Julinkk](https://github.com/Julinkk) for the suggestion and for testing the Switch 2 GameCube Controller over USB and Bluetooth in [#154](https://github.com/Pav-Osmolski/DS4Windows/issues/154).
+- Add an optional active profile picker and three optional Overview cards for Audio Haptics intensity and mode, Gyro output mode and calibration, and live stick and trigger readings. Add optional footer shortcuts for Button Mapping, Special actions and Axis Config. All new options start off.
+- Centre each Overview footer row after wrapping and use even spacing between buttons and rows. Keep Customize Overview focused on the footer while DS4Windows is stopped or no controller is selected.
+- Fix the Controllers Lightbar menu by opening it from the clicked controller row and anchoring it to that row's swatch.
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23). See [PR #195](https://github.com/Pav-Osmolski/DS4Windows/pull/195).
+
 ### [5.0.96](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.96) - 2026-12-10
 
 - Fix VIIPER setup verification on the standard ports by binding the managed local API and USB/IP listeners explicitly to loopback. Setup still verifies that both listeners belong to the expected process. Thanks to [@VoxiBe](https://github.com/VoxiBe) for reporting the failed update and clean install in [#193](https://github.com/Pav-Osmolski/DS4Windows/issues/193).
