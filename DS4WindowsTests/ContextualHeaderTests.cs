@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using DS4Windows;
 using DS4WinWPF.DS4Forms;
 using DS4WinWPF.DS4Forms.Themes;
+using DS4WinWPF.DS4Forms.ViewModels;
 
 namespace DS4WindowsTests;
 
@@ -110,8 +111,10 @@ public class ContextualHeaderTests
                 shell.Tag = actions;
                 var sound = (Button)actions.FindName("windowsSoundSettingsButton");
                 var customize = (System.Windows.Controls.Primitives.ToggleButton)actions.FindName("customizeOverviewButton");
+                var controllerOptions = (StackPanel)actions.FindName("controllerCustomizationOptions");
+                var footerOptions = (CheckBox)actions.FindName("showQuickActions");
                 var device = new { ControllerDisplayName = "DualSense", SelectedProfile = "Windows Control", BatteryState = "100%" };
-                object State(bool editor) => new ShellState { ControllerCol = new object[] { device }, SelectedController = device,
+                ShellState State(bool editor) => new() { ControllerCol = new object[] { device }, SelectedController = device,
                     ProfileEditorMode = editor, ProfileEditorSectionTitle = "Button mapping",
                     ProfileEditorSectionDescription = "Assign controller buttons and shortcuts." };
                 shell.DataContext = State(false);
@@ -147,11 +150,21 @@ public class ContextualHeaderTests
                 Assert.AreEqual("Button mapping", ordinary.Title);
                 AssertCentred(ordinary);
                 AssertActions(ordinary, actions, sound, customize);
-                shell.DataContext = new ShellState();
+                Assert.AreEqual(Visibility.Visible, controllerOptions.Visibility);
+                var stopped = State(false);
+                stopped.OverviewConnection = new OverviewConnectionStatus("Stopped", "", false, IsStopped: true);
+                shell.DataContext = stopped;
                 ThemeConsistencyValidation.Layout(shell, 940, 620);
                 AssertActions(ordinary, actions, sound, customize);
+                Assert.AreEqual(Visibility.Collapsed, controllerOptions.Visibility);
+                Assert.AreEqual(Visibility.Visible, footerOptions.Visibility);
+                Assert.AreSame(controllerOptions.Parent, footerOptions.Parent);
+                shell.DataContext = new ShellState();
+                ThemeConsistencyValidation.Layout(shell, 940, 620);
+                Assert.AreEqual(Visibility.Collapsed, controllerOptions.Visibility);
                 shell.DataContext = State(false);
                 ThemeConsistencyValidation.Layout(shell, 1180, 680);
+                Assert.AreEqual(Visibility.Visible, controllerOptions.Visibility);
                 DisclosureAnimationTests.Pump(250);
                 shell.UpdateLayout();
                 Save(shell, $"shell-contextual-{theme}", 1);
@@ -222,6 +235,7 @@ public class ContextualHeaderTests
         public object[] ControllerCol { get; set; }
         public object SelectedController { get; set; }
         public bool HasSelectedController => SelectedController != null;
+        public OverviewConnectionStatus OverviewConnection { get; set; } = new("", "", false);
         public bool ProfileEditorMode { get; set; }
         public string ProfileEditorSectionTitle { get; set; }
         public string ProfileEditorSectionDescription { get; set; }

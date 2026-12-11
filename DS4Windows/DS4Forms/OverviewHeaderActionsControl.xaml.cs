@@ -113,7 +113,10 @@ public partial class OverviewHeaderActionsControl : UserControl
 
     private void OverviewCustomization_Opened(object sender, EventArgs e)
     {
-        showProfilePicker.Focus();
+        if (controllerCustomizationOptions.Visibility == Visibility.Visible)
+            showProfilePicker.Focus();
+        else
+            showQuickActions.Focus();
     }
 
     private void OverviewCustomization_Closed(object sender, EventArgs e)
