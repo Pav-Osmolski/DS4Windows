@@ -7132,4 +7132,10 @@
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>רגישות עכבר</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>לחיצה בצד שמאל של משטח המגע</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>לחיצה בצד ימין של משטח המגע</value>
+  </data>
 </root>

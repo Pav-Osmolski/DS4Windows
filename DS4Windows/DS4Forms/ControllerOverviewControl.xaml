@@ -564,7 +564,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <DockPanel x:Name="overviewPrimaryCards" Margin="0,0,6,0">
+                    <DockPanel x:Name="overviewPrimaryCards" Margin="0,0,6,0" VerticalAlignment="Top" LastChildFill="False">
                         <Border DockPanel.Dock="Top" Style="{StaticResource OverviewInsetCardStyle}"
                                 Visibility="{Binding Layout.ShowFeedback, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel>
@@ -798,7 +798,7 @@
                             </Border>
                         </Grid>
                     </DockPanel>
-                    <DockPanel x:Name="overviewSecondaryCards" Grid.Column="1" Margin="6,0,0,0">
+                    <DockPanel x:Name="overviewSecondaryCards" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Top" LastChildFill="False">
                         <Border x:Name="overviewReadingsCard" DockPanel.Dock="Bottom" Style="{StaticResource OverviewInsetCardStyle}" Visibility="Collapsed">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,10">
@@ -850,7 +850,7 @@
                                 </Grid>
                             </StackPanel>
                         </Border>
-                        <DockPanel x:Name="managedAudioLevelsPanel" DockPanel.Dock="Top"
+                        <DockPanel x:Name="managedAudioLevelsPanel" DockPanel.Dock="Top" LastChildFill="False"
                                     IsVisibleChanged="OverviewCapabilityVisibility_Changed"
                                     Visibility="{Binding SelectedControllerSupportsAudio, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Border x:Name="overviewLevelsCard" DockPanel.Dock="Top" Style="{StaticResource OverviewInsetCardStyle}"

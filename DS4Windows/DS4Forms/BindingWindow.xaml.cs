@@ -417,6 +417,10 @@ namespace DS4WinWPF.DS4Forms
             }
 
             OutBinding binding = bindingVM.ActionBinding;
+            touchpadClickLeftBtn.Tag = binding.outputType == OutBinding.OutType.Button &&
+                binding.control == X360Controls.TouchpadClickLeft;
+            touchpadClickRightBtn.Tag = binding.outputType == OutBinding.OutType.Button &&
+                binding.control == X360Controls.TouchpadClickRight;
             if (binding.outputType == OutBinding.OutType.Default)
             {
                 DS4Windows.X360Controls defaultBind = DS4Windows.Global.defaultButtonMapping[(int)binding.input];
@@ -439,6 +443,12 @@ namespace DS4WinWPF.DS4Forms
             }
             else if (binding.outputType == OutBinding.OutType.Button)
             {
+                if (binding.control is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
+                {
+                    OutConBtn_MouseLeave(null, null);
+                    return;
+                }
+
                 if (!binding.IsMouse())
                 {
                     if (conBtnMap.TryGetValue(binding.control, out Button tempBtn))
@@ -575,19 +585,21 @@ namespace DS4WinWPF.DS4Forms
                 new BindAssociation() { outputType = BindAssociation.OutType.Button, control = DS4Windows.X360Controls.TouchpadClick });
             touchpadClickBtn.Click += OutputButtonBtn_Click;
 
-            AddEdgeOutputButton(edgeFnLeftBtn, X360Controls.DualSenseEdgeFnL);
-            AddEdgeOutputButton(edgeFnRightBtn, X360Controls.DualSenseEdgeFnR);
-            AddEdgeOutputButton(edgeLeftPaddleBtn, X360Controls.DualSenseEdgePaddleL);
-            AddEdgeOutputButton(edgeRightPaddleBtn, X360Controls.DualSenseEdgePaddleR);
+            AddNamedOutputButton(touchpadClickLeftBtn, X360Controls.TouchpadClickLeft);
+            AddNamedOutputButton(touchpadClickRightBtn, X360Controls.TouchpadClickRight);
+            AddNamedOutputButton(edgeFnLeftBtn, X360Controls.DualSenseEdgeFnL);
+            AddNamedOutputButton(edgeFnRightBtn, X360Controls.DualSenseEdgeFnR);
+            AddNamedOutputButton(edgeLeftPaddleBtn, X360Controls.DualSenseEdgePaddleL);
+            AddNamedOutputButton(edgeRightPaddleBtn, X360Controls.DualSenseEdgePaddleR);
 
-            void AddEdgeOutputButton(Button button, X360Controls control)
+            void AddNamedOutputButton(Button button, X360Controls control)
             {
                 associatedBindings.Add(button, new BindAssociation
                 {
                     outputType = BindAssociation.OutType.Button,
                     control = control
                 });
-                button.Content = UiText.Get(Global.getX360ControlString(control, OutContType.ViiperDualSenseEdge));
+                button.Content = UiText.Get(Global.getX360ControlString(control));
             }
 
             associatedBindings.Add(mouseUpBtn,
@@ -1159,6 +1171,8 @@ namespace DS4WinWPF.DS4Forms
             outputControllerRasterHighlight.Visibility = Visibility.Collapsed;
             outputType = outputType.Normalize();
             configuredOutputType = outputType;
+            touchpadSideOutputButtons.Visibility = outputType == OutContType.ViiperDS4
+                ? Visibility.Visible : Visibility.Collapsed;
             edgeOutputButtons.Visibility = outputType == OutContType.ViiperDualSenseEdge
                 ? Visibility.Visible : Visibility.Collapsed;
             genericJoystickMappingHint.Text = GenericJoystickOutputLabels.DiagramHint;

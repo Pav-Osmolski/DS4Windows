@@ -7129,4 +7129,10 @@ Zálohování : </value>
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>Myšová citlivost</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kliknutí na levou stranu touchpadu</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kliknutí na pravou stranu touchpadu</value>
+  </data>
 </root>

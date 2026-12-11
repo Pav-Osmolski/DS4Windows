@@ -61,7 +61,7 @@ namespace DS4Windows
     public enum DS4Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, L1, L2, L3, R1, R2, R3, Square, Triangle, Circle, Cross, DpadUp, DpadRight, DpadDown, DpadLeft, PS, TouchLeft, TouchUpper, TouchMulti, TouchRight, Share, Options, Mute, FnL, FnR, BLP, BRP, GyroXPos, GyroXNeg, GyroZPos, GyroZNeg, SwipeLeft, SwipeRight, SwipeUp, SwipeDown, L2FullPull, R2FullPull, GyroSwipeLeft, GyroSwipeRight, GyroSwipeUp, GyroSwipeDown, Capture, SideL, SideR, LSOuter, RSOuter, TouchStarted, TouchEnded, Switch2C, Switch2JoyConLeftPaddle1, Switch2JoyConLeftPaddle2, Switch2JoyConRightPaddle1, Switch2JoyConRightPaddle2, Switch2JoyConLeftIrSensor, Switch2JoyConRightIrSensor, Switch2JoyConLeftSL, Switch2JoyConLeftSR, Switch2JoyConRightSL, Switch2JoyConRightSR };
     // Append new output actions after Unbound. Existing profile XML normally
     // uses names, but byte values also escape through mapping aliases.
-    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR };
+    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR, TouchpadClickLeft, TouchpadClickRight };
 
     public enum SASteeringWheelEmulationAxisType : byte { None = 0, LX, LY, RX, RY, L2R2, VJoy1X, VJoy1Y, VJoy1Z, VJoy2X, VJoy2Y, VJoy2Z };
     public enum OutContType : uint
@@ -1032,7 +1032,8 @@ namespace DS4Windows
 
         public static string getX360ControlString(X360Controls key, OutContType conType)
         {
-            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR)
+            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR ||
+                key is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
                 return getX360ControlString(key);
 
             conType = conType.Normalize();
@@ -6680,6 +6681,8 @@ namespace DS4Windows
                 case "Left Trigger": return X360Controls.LT;
                 case "Right Trigger": return X360Controls.RT;
                 case "Touchpad Click": return X360Controls.TouchpadClick;
+                case "Left Touchpad Click": return X360Controls.TouchpadClickLeft;
+                case "Right Touchpad Click": return X360Controls.TouchpadClickRight;
                 case "Function Left": return X360Controls.DualSenseEdgeFnL;
                 case "Function Right": return X360Controls.DualSenseEdgeFnR;
                 case "Bottom Left Paddle": return X360Controls.DualSenseEdgePaddleL;
@@ -6743,6 +6746,8 @@ namespace DS4Windows
                 case X360Controls.LT: return "Left Trigger";
                 case X360Controls.RT: return "Right Trigger";
                 case X360Controls.TouchpadClick: return "Touchpad Click";
+                case X360Controls.TouchpadClickLeft: return "Left Touchpad Click";
+                case X360Controls.TouchpadClickRight: return "Right Touchpad Click";
                 case X360Controls.DualSenseEdgeFnL: return "Function Left";
                 case X360Controls.DualSenseEdgeFnR: return "Function Right";
                 case X360Controls.DualSenseEdgePaddleL: return "Bottom Left Paddle";

@@ -7133,4 +7133,10 @@ i backup: </value>
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>wrażliwość myszy</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kliknięcie po lewej stronie panelu dotykowego</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kliknięcie po prawej stronie panelu dotykowego</value>
+  </data>
 </root>

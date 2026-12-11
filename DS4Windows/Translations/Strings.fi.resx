@@ -7156,4 +7156,10 @@ Varmuuskopiointi : </value>
   <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
     <value>Hiiren herkkyys</value>
   </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kosketuslevyn vasemman puolen painallus</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kosketuslevyn oikean puolen painallus</value>
+  </data>
 </root>
