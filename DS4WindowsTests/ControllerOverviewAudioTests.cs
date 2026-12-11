@@ -171,6 +171,67 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(Visibility.Collapsed, readings.Visibility);
     }
 
+    private static void ValidateOverviewCardAlignmentAndFooter()
+    {
+        var overview = new ControllerOverviewControl
+        {
+            DataContext = Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB, sony: true))
+        };
+        var footer = (Panel)overview.FindName("overviewQuickActions");
+        var microphone = (Border)overview.FindName("overviewMicrophoneCardBorder");
+        var originalLayout = overview.Layout;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        var originalButtons = footer.Children.OfType<Button>()
+            .Where(button => button.Visibility == Visibility.Visible)
+            .ToDictionary(button => button, button => button.RenderSize);
+        double footerHeight = footer.ActualHeight;
+
+        overview.Layout = originalLayout with
+        {
+            ShowGyro = true,
+            ShowControllerReadings = true,
+            ShowButtonMappingAction = true,
+            ShowSpecialActionsAction = true,
+            ShowAxisConfigAction = true
+        };
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
+        Assert.AreEqual(originalButtons.Count + 3,
+            footer.Children.OfType<Button>().Count(button => button.Visibility == Visibility.Visible));
+        foreach (var (button, size) in originalButtons)
+            Assert.AreEqual(size, button.RenderSize);
+        foreach (Button button in footer.Children.OfType<Button>().Where(button => button.Visibility == Visibility.Visible))
+            Assert.AreEqual(footerHeight, button.ActualHeight, 0.1);
+
+        Assert.AreEqual(microphone.DesiredSize.Height - microphone.Margin.Top - microphone.Margin.Bottom,
+            microphone.ActualHeight, 0.1, "Additional cards must not stretch the microphone card.");
+        var readings = (FrameworkElement)overview.FindName("overviewReadingsValues");
+        readings.Visibility = Visibility.Visible;
+        ThemeConsistencyValidation.Layout(overview, 1280, 950);
+        foreach (string side in new[] { "Left", "Right" })
+        {
+            var stick = (Canvas)((FrameworkElement)overview.FindName($"overview{side}Stick")).Parent;
+            var trigger = (ProgressBar)overview.FindName($"overview{side}Trigger");
+            double CenterX(FrameworkElement element) =>
+                element.TranslatePoint(new Point(element.ActualWidth / 2, 0), overview).X;
+            Assert.AreEqual(CenterX(stick), CenterX(trigger), 0.1);
+            trigger.Value = 128;
+            var fill = (FrameworkElement)trigger.Template.FindName("PART_Indicator", trigger);
+            Assert.AreEqual(trigger.ActualWidth * 128 / 255, fill.Width, 0.1);
+        }
+
+        var gyroMode = (ComboBox)overview.FindName("overviewGyroMode");
+        CollectionAssert.AreEqual(
+            new[] { GyroOutMode.Controls, GyroOutMode.Mouse, GyroOutMode.MouseJoystick, GyroOutMode.DirectionalSwipe, GyroOutMode.Passthru },
+            gyroMode.Items.OfType<ComboBoxItem>().Select(item => (GyroOutMode)item.Tag).ToArray());
+        var calibration = (Button)overview.FindName("overviewGyroCardCalibrationButton");
+        int calibrationRequests = 0;
+        overview.GyroCalibrationRequested += (_, _) => calibrationRequests++;
+        calibration.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.AreEqual(1, calibrationRequests);
+        Assert.AreEqual(200d, ((Slider)overview.FindName("overviewHapticsGain")).Maximum);
+    }
+
     private static void WaitForStatusArrow(RotateTransform rotation, double expected)
     {
         // Popup dismissal can schedule the return transition after the first
@@ -206,6 +267,7 @@ public sealed class ControllerOverviewAudioTests
         ValidateDiscoveryCard(overview);
         ValidateImmediateSliderLabels(overview);
         ValidateOptionalOverviewCards();
+        ValidateOverviewCardAlignmentAndFooter();
         var resources = Application.Current.Resources.MergedDictionaries;
         var originalTheme = resources[0];
         foreach (string name in new[] { "DefaultTheme", "DarkTheme", "Graphite", "Paper", "Midnight", "HighContrast" })

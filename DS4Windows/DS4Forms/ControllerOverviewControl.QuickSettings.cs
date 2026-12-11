@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Shapes;
 using System.Windows.Threading;
@@ -18,6 +19,7 @@ public partial class ControllerOverviewControl
     private DS4Device readingsDevice;
     private int readingsSlot = -1;
     private bool refreshingQuickSettings;
+    private (CompositeDeviceModel Controller, string Profile)? hapticsGainDrag;
     private CompositeDeviceModel profilePickerController;
     private ProfileEntity profilePickerChoice;
     private string profilePickerInitialProfile;
@@ -77,7 +79,8 @@ public partial class ControllerOverviewControl
             {
                 var settings = Global.store.audioHapticsSettings[slot];
                 overviewHapticsSource.Text = AudioHapticsControl.SourceDisplayName(settings);
-                overviewHapticsGain.Value = settings.GainPercent;
+                if (hapticsGainDrag != (controller, controller.SelectedProfile))
+                    overviewHapticsGain.Value = settings.GainPercent;
                 overviewHapticsMode.SelectedIndex = settings.Mode == AudioHapticsMode.Replace ? 1 : 0;
                 overviewHapticsEditor.IsEnabled = !temporary;
                 overviewHapticsEditor.ToolTip = temporary ? UiText.Get("Open the active profile in the editor to change these settings.") : null;
@@ -99,6 +102,7 @@ public partial class ControllerOverviewControl
             UpdateReadingsTimer();
         }
         finally { refreshingQuickSettings = false; }
+        ArrangeOverviewCards();
     }
 
     private static Visibility VisibleWhen(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
@@ -153,11 +157,31 @@ public partial class ControllerOverviewControl
             ProfileSectionRequested?.Invoke(this, section);
     }
 
-    private void OverviewHapticsGain_Changed(object sender, RoutedPropertyChangedEventArgs<object> e)
+    private void OverviewHapticsGain_DragStarted(object sender, DragStartedEventArgs e)
     {
-        if (overviewAudioHapticsCard?.IsVisible != true || e.NewValue is not int value) return;
-        UpdateQuickProfile(slot => Global.store.audioHapticsSettings[slot].GainPercent = value);
+        if (QuickController is { } controller)
+            hapticsGainDrag = (controller, controller.SelectedProfile);
     }
+
+    private void OverviewHapticsGain_DragCompleted(object sender, DragCompletedEventArgs e)
+    {
+        var drag = hapticsGainDrag;
+        hapticsGainDrag = null;
+        if (!e.Canceled && overviewHapticsGain.IsVisible && overviewHapticsGain.IsEnabled &&
+            QuickController is { } controller && drag == (controller, controller.SelectedProfile))
+            CommitHapticsGain(overviewHapticsGain.Value);
+        else
+            RefreshQuickSettings();
+    }
+
+    private void OverviewHapticsGain_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (overviewHapticsGain?.IsVisible == true && overviewHapticsGain.IsEnabled && hapticsGainDrag == null)
+            CommitHapticsGain(e.NewValue);
+    }
+
+    private void CommitHapticsGain(double gain) =>
+        UpdateQuickProfile(slot => Global.store.audioHapticsSettings[slot].GainPercent = (int)Math.Round(gain));
 
     private void OverviewHapticsMode_Changed(object sender, SelectionChangedEventArgs e)
     {
@@ -169,16 +193,22 @@ public partial class ControllerOverviewControl
     private void ShowGyroSettings(int slot, bool temporary)
     {
         GyroOutMode mode = Global.GyroOutputMode[slot];
-        var (label, triggers, all, activates) = mode switch
+        if (overviewGyroMode.Items.Cast<ComboBoxItem>().Any(item => Equals(item.Tag, mode)))
+            overviewGyroMode.SelectedValue = mode;
+        else
+            overviewGyroMode.SelectedIndex = 0;
+        overviewGyroProfileControls.IsEnabled = !temporary;
+        overviewGyroProfileControls.ToolTip = temporary
+            ? UiText.Get("Open the active profile in the editor to change these settings.")
+            : null;
+        var (triggers, all, activates) = mode switch
         {
-            GyroOutMode.Mouse => ("Mouse", Global.SATriggers[slot], Global.SATriggerCond[slot], Global.GyroTriggerTurns[slot]),
-            GyroOutMode.MouseJoystick => ("Mouse Joystick", Global.SAMousestickTriggers[slot], Global.SAMouseStickTriggerCond[slot], Global.GyroMouseStickTriggerTurns[slot]),
-            GyroOutMode.Controls => ("Controls", Global.GyroControlsInf[slot].triggers, Global.GyroControlsInf[slot].triggerCond, Global.GyroControlsInf[slot].triggerTurns),
-            GyroOutMode.DirectionalSwipe => ("Directional Swipe", Global.GyroSwipeInf[slot].triggers, Global.GyroSwipeInf[slot].triggerCond, Global.GyroSwipeInf[slot].triggerTurns),
-            GyroOutMode.Passthru => ("Passthru", null, false, true),
-            _ => ("None", null, false, true)
+            GyroOutMode.Mouse => (Global.SATriggers[slot], Global.SATriggerCond[slot], Global.GyroTriggerTurns[slot]),
+            GyroOutMode.MouseJoystick => (Global.SAMousestickTriggers[slot], Global.SAMouseStickTriggerCond[slot], Global.GyroMouseStickTriggerTurns[slot]),
+            GyroOutMode.Controls => (Global.GyroControlsInf[slot].triggers, Global.GyroControlsInf[slot].triggerCond, Global.GyroControlsInf[slot].triggerTurns),
+            GyroOutMode.DirectionalSwipe => (Global.GyroSwipeInf[slot].triggers, Global.GyroSwipeInf[slot].triggerCond, Global.GyroSwipeInf[slot].triggerTurns),
+            _ => (null, false, true)
         };
-        overviewGyroMode.Text = UiText.Format("Output mode: {0}", UiText.Get(label));
         overviewGyroActivation.Visibility = VisibleWhen(triggers != null);
         if (triggers != null)
         {
@@ -195,14 +225,26 @@ public partial class ControllerOverviewControl
         overviewGyroEditor.Visibility = VisibleWhen(mouse || mode == GyroOutMode.MouseJoystick);
         if (overviewGyroEditor.Visibility == Visibility.Visible)
         {
-            overviewGyroEditor.IsEnabled = !temporary;
-            overviewGyroEditor.ToolTip = temporary ? UiText.Get("Open the active profile in the editor to change these settings.") : null;
             overviewGyroSensitivityLabel.Text = UiText.Get(mouse ? "Mouse sensitivity" : "Gyro stick max zone");
             overviewGyroSensitivity.Minimum = mouse ? 0 : 1;
             overviewGyroSensitivity.Maximum = mouse ? 500 : int.MaxValue;
             overviewGyroSensitivity.Increment = mouse ? 10 : 1;
             overviewGyroSensitivity.Value = mouse ? Global.GyroSensitivity[slot] : Global.GyroMouseStickInf[slot].maxZone;
         }
+    }
+
+    private void OverviewGyroMode_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (refreshingQuickSettings || overviewGyroMode?.IsVisible != true ||
+            !overviewGyroMode.IsEnabled || overviewGyroMode.SelectedValue is not GyroOutMode mode) return;
+        UpdateQuickProfile(slot =>
+        {
+            // Match the profile editor's mode transition and clear the previous gyro state.
+            App.rootHub?.touchPad[slot]?.Reset();
+            Global.GyroOutputMode[slot] = mode;
+            Global.CacheProfileCustomsFlags(slot);
+        });
+        RefreshQuickSettings();
     }
 
     private void OverviewGyroSensitivity_Changed(object sender, RoutedPropertyChangedEventArgs<object> e)

@@ -47,7 +47,6 @@ namespace DS4WinWPF.DS4Forms
         {
             var overview = (ControllerOverviewControl)sender;
             overview.RefreshQuickSettings();
-            overview.ArrangeOverviewCards();
             overview.RefreshWindowsAudioOutput();
         }
 
@@ -89,7 +88,6 @@ namespace DS4WinWPF.DS4Forms
             RefreshWindowsAudioOutput();
             HookOutputControllerViewModel(DataContext as MainWindowsViewModel, true);
             RefreshQuickSettings();
-            ArrangeOverviewCards();
         }
 
         private void ControllerOverviewControl_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -119,7 +117,12 @@ namespace DS4WinWPF.DS4Forms
             Grid.SetRow(overviewSecondaryCards, split ? 0 : 1);
             overviewPrimaryCards.Margin = split ? new Thickness(0, 0, 6, 0) : default;
             overviewSecondaryCards.Margin = split ? new Thickness(6, 0, 0, 0) : default;
-            bool alignAudioCards = split && hasAudio &&
+            bool hasOptionalCards = overviewAudioHapticsCard.Visibility == Visibility.Visible ||
+                overviewGyroCard.Visibility == Visibility.Visible || overviewReadingsCard.Visibility == Visibility.Visible;
+            // The default audio cards share a baseline. Extra cards lay out at their
+            // natural heights so a taller column cannot stretch its neighbour.
+            overviewSecondaryCards.VerticalAlignment = hasOptionalCards ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+            bool alignAudioCards = split && hasAudio && !hasOptionalCards &&
                 Layout.ShowAudio && Layout.ShowMicrophone;
             var audioAlignment = alignAudioCards ? VerticalAlignment.Stretch : VerticalAlignment.Top;
             overviewAudioCard.VerticalAlignment = audioAlignment;
@@ -193,7 +196,6 @@ namespace DS4WinWPF.DS4Forms
             CloseControllerStatus();
             RefreshWindowsAudioOutput();
             RefreshQuickSettings();
-            ArrangeOverviewCards();
         }
 
         private void WindowsAudioOutput_Changed(object sender, EventArgs e)

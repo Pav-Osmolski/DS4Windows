@@ -7082,9 +7082,6 @@ Il backup: </value>
   <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
     <value>Zona massima della levetta del giroscopio</value>
   </data>
-  <data name="UI_6C6FF18CFFD78AF3" xml:space="preserve">
-    <value>Modalità di uscita: {0}</value>
-  </data>
   <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
     <value>Attivazione: {0}</value>
   </data>
