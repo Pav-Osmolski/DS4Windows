@@ -3000,145 +3000,145 @@ Backup: </value>
     <value>Atualizar Vozes e Dispositivos</value>
   </data>
   <data name="UI_51BB3085CBFC13DB" xml:space="preserve">
-    <value>Ignore pequenos movimentos de girassol para o alvo estável. definir para 0 para sensibilidade máxima.</value>
+    <value>Ignore pequenos movimentos do giroscópio para estabilizar a mira. Defina como 0 para obter a sensibilidade máxima.</value>
   </data>
   <data name="UI_51BFFFBCDBCFBC00" xml:space="preserve">
-    <value>Conexão Detalhes</value>
+    <value>Detalhes da conexão</value>
   </data>
   <data name="UI_51FDE85481A8EF39" xml:space="preserve">
-    <value>O arquivo de calibração do PC não pôde ser atualizado. A calibração ao vivo anterior permanece inalterada.</value>
+    <value>O arquivo de calibração do PC não pôde ser atualizado. A calibração ao vivo anterior permanece inalterada. Tente salvar a calibração novamente ou cancele.</value>
   </data>
   <data name="UI_521E835CA211AB06" xml:space="preserve">
-    <value>{0} · Aplicação</value>
+    <value>{0} · Aplicativo</value>
   </data>
   <data name="UI_52267479E70C36AD" xml:space="preserve">
-    <value>Compartilhando {0}...</value>
+    <value>Associando {0}...</value>
   </data>
   <data name="UI_52F878EDB34FA14F" xml:space="preserve">
     <value>Esc</value>
   </data>
   <data name="UI_530B094666EB6097" xml:space="preserve">
-    <value>Lentamente Fade</value>
+    <value>Desvanecimento lento</value>
   </data>
   <data name="UI_534837B3B824387D" xml:space="preserve">
     <value>Título da janela</value>
   </data>
   <data name="UI_53706F1946F03A7E" xml:space="preserve">
-    <value>Pressione um botão selecionado em qualquer Joy-Con para trocar a mão direcionada; pressione novamente para trocar de volta.</value>
+    <value>Pressione um botão selecionado em qualquer Joy-Con para trocar a mão ativa; pressione novamente para trocar de volta.</value>
   </data>
   <data name="UI_5386EA5DB81C8579" xml:space="preserve">
-    <value>Equilíbrio</value>
+    <value>Equilibrado</value>
   </data>
   <data name="UI_53D2A6A8FDC38F5B" xml:space="preserve">
-    <value>Selecione um perfil para exportar arquivos</value>
+    <value>Selecione um perfil para exportar o arquivo</value>
   </data>
   <data name="UI_540F9D94E0C292B4" xml:space="preserve">
-    <value>Selecione um controlador ou perfil para abrir o Trigger Lab.</value>
+    <value>Selecione um controle ou perfil para abrir o Trigger Lab.</value>
   </data>
   <data name="UI_542E185DA9706FE5" xml:space="preserve">
-    <value>Mapa do Controlador</value>
+    <value>Mapa do controle</value>
   </data>
   <data name="UI_54657F45FD297B16" xml:space="preserve">
-    <value>Eixo de saída</value>
+    <value>Eixos de Saída</value>
   </data>
   <data name="UI_5492765BD19D4804" xml:space="preserve">
-    <value>Verificação de bateria on-demand</value>
+    <value>Verificação de bateria sob demanda</value>
   </data>
   <data name="UI_54A673868B2BEE77" xml:space="preserve">
     <value>As alterações de idioma entram em vigor após a reinicialização do DS4Windows.</value>
   </data>
   <data name="UI_54B53BCA14C7E846" xml:space="preserve">
-    <value>Sinta impactos, texturas e efeitos desencadeantes como HD rumble.</value>
+    <value>Sinta impactos, texturas e efeitos dos gatilhos como vibração HD.</value>
   </data>
   <data name="UI_54F63B205F5152AB" xml:space="preserve">
-    <value>Para o alto-falante do controlador, habilite a saída do alto-falante no Editor de Perfil &gt; Avançado &gt; Áudio. As alertas USB DualSense usam seu alto-falante físico; o Bluetooth usa a rota de áudio nativo correspondente.</value>
+    <value>Para usar o alto-falante do controle, habilite a saída correspondente em Editor de perfil &gt; Avançado &gt; Áudio. Os alertas por USB no DualSense usam o alto-falante físico; no Bluetooth, usam a rota de áudio nativa correspondente.</value>
   </data>
   <data name="UI_5525EF1A1623C421" xml:space="preserve">
-    <value>Clique no touchpad com dois dedos para ativar a ligação multitouch.</value>
+    <value>Clique no touchpad com dois dedos para ativar a ação multitoque.</value>
   </data>
   <data name="UI_552E423045FCBD94" xml:space="preserve">
-    <value>(Nenhuma outra)</value>
+    <value>(Nenhum)</value>
   </data>
   <data name="UI_5586E2802E096FED" xml:space="preserve">
     <value>• O backend não verificado não será iniciado</value>
   </data>
   <data name="UI_55C1520824A84D75" xml:space="preserve">
-    <value>rato</value>
+    <value>Mouse</value>
   </data>
   <data name="UI_55D2CD4B1F1103B8" xml:space="preserve">
-    <value>Baixar Paddle esquerdo</value>
+    <value>Paddle Inferior Esquerdo</value>
   </data>
   <data name="UI_562D643E82EBC755" xml:space="preserve">
-    <value>Escolha onde o aplicativo vai quando você o minimizar ou fechar.</value>
+    <value>Escolha o que acontece com o aplicativo quando você o minimiza ou fecha.</value>
   </data>
   <data name="UI_563200F444E367DF" xml:space="preserve">
-    <value>O suporte é totalmente opcional. DS4Windows permanece livre e de código aberto.</value>
+    <value>O apoio é totalmente opcional. O DS4Windows continua gratuito e de código aberto.</value>
   </data>
   <data name="UI_5649CE20644B30B0" xml:space="preserve">
-    <value>Adiciona até 6 dB em torno de 200 Hz enquanto filtra sub-basses não utilizáveis.Aplicável apenas ao fluxo de alto-falantes do controlador Bluetooth.</value>
+    <value>Adiciona até 6 dB em torno de 200 Hz e filtra graves extremos inutilizáveis. Aplica-se somente à saída do alto-falante do controle por Bluetooth.</value>
   </data>
   <data name="UI_56CCD012FA61DD4B" xml:space="preserve">
     <value>Fonte</value>
   </data>
   <data name="UI_56DE758D827F0BD3" xml:space="preserve">
-    <value>Aplicando o perfil e preparando seus controles...</value>
+    <value>Aplicando o perfil e preparando os controles...</value>
   </data>
   <data name="UI_56E7376701087799" xml:space="preserve">
-    <value>Mantenha o DS4Windows portátil</value>
+    <value>Manter o DS4Windows portátil</value>
   </data>
   <data name="UI_57054C5A04BEAFFF" xml:space="preserve">
-    <value>Pesquisar configurações...</value>
+    <value>Pesquisar configurações…</value>
   </data>
   <data name="UI_571964DE7622C463" xml:space="preserve">
-    <value>{0} associado. Ele se conectará automaticamente quando retomar a publicidade.</value>
+    <value>{0} associado. Ele se conectará automaticamente ao retomar a transmissão.</value>
   </data>
   <data name="UI_57363026363472F4" xml:space="preserve">
-    <value>Este perfil usa uma saída de controlador virtual VIIPER.</value>
+    <value>Este perfil usa uma saída de controle virtual VIIPER.</value>
   </data>
   <data name="UI_5780BE26B42D01EA" xml:space="preserve">
-    <value>Cancelar e tentar novamente.Atingir a borda completa em todas as direções, em seguida, deixe o centro da varinha.</value>
+    <value>Cancele e tente novamente. Alcance a borda completa em todas as direções e deixe o analógico centralizar.</value>
   </data>
   <data name="UI_57993E10706C49EB" xml:space="preserve">
-    <value>Regra permitida</value>
+    <value>Regra ativada</value>
   </data>
   <data name="UI_579B0A6B1024EA0B" xml:space="preserve">
-    <value>- Sobre</value>
+    <value>Sobre</value>
   </data>
   <data name="UI_57A3F92EB952EDCE" xml:space="preserve">
-    <value>DS4Windows Arquitetura de montagem: {0}</value>
+    <value>Arquitetura do DS4Windows: {0}</value>
   </data>
   <data name="UI_57AD85BA14D5AE55" xml:space="preserve">
-    <value>Substituir ignora a haptica avançada fornecida pelo jogo e usa apenas a fonte de áudio selecionada.</value>
+    <value>A substituição ignora a resposta háptica avançada fornecida pelo jogo e usa somente a fonte de áudio selecionada.</value>
   </data>
   <data name="UI_57B5E2FC1BBA18BB" xml:space="preserve">
     <value>Rotação</value>
   </data>
   <data name="UI_57C183C79FD6EED7" xml:space="preserve">
-    <value>Mantenha uma ação pressionada.Tap desencadeia-o uma vez cada vez que você mover a vara nessa direção.</value>
+    <value>Segurar mantém uma ação pressionada. Toque executa a ação uma vez sempre que o analógico se move nessa direção.</value>
   </data>
   <data name="UI_57DBCE6BA7A06A63" xml:space="preserve">
-    <value>Você / Sec.</value>
+    <value>Graus/s</value>
   </data>
   <data name="UI_580D962E8641E622" xml:space="preserve">
-    <value>Pressão</value>
+    <value>Pressionado</value>
   </data>
   <data name="UI_582646A81487A5AD" xml:space="preserve">
-    <value>Intervalo de relatório de entrada observado · taxa</value>
+    <value>Intervalo observado dos relatórios de entrada · Taxa</value>
   </data>
   <data name="UI_582B9A9F381A4ADE" xml:space="preserve">
-    <value>Deixe suas duas mãos compartilhar o objetivo, ou alternar entre eles.</value>
+    <value>Deixe as duas mãos compartilhar a mira ou alternar entre elas.</value>
   </data>
   <data name="UI_5860713B3045C69D" xml:space="preserve">
-    <value>Predefinição do Joy-Con Left SR</value>
+    <value>SR esquerdo do Joy-Con</value>
   </data>
   <data name="UI_5866C71A16EC75B3" xml:space="preserve">
-    <value>Eletrônicos</value>
+    <value>electrobrains</value>
   </data>
   <data name="UI_5875F7A2AAAECFCE" xml:space="preserve">
-    <value>Endpoint de alto-falante salvo (não disponível no momento)</value>
+    <value>Endpoint do alto-falante salvo (indisponível no momento)</value>
   </data>
   <data name="UI_58A17D2A774106CD" xml:space="preserve">
-    <value>A calibração foi cancelada; a saída regular do controlador está ativa e a calibração anterior foi preservada.</value>
+    <value>A calibração foi cancelada; a saída normal do controle está ativa e a calibração anterior foi preservada.</value>
   </data>
   <data name="UI_58B4519B41E414B6" xml:space="preserve">
     <value>Testar alerta de carga completa</value>
@@ -3147,55 +3147,55 @@ Backup: </value>
     <value>Esquerda</value>
   </data>
   <data name="UI_595234E056E233E5" xml:space="preserve">
-    <value> de carregamento.</value>
+    <value> Carregando.</value>
   </data>
   <data name="UI_59552E252B613D0E" xml:space="preserve">
-    <value>Programas do Ciclo</value>
+    <value>Alternar Programas</value>
   </data>
   <data name="UI_5988DDE8CAAC1548" xml:space="preserve">
-    <value>Para o bate-papo de voz, escolha o microfone (Controlador Switch 2 Pro) e use um fone de ouvido com um microfone.</value>
+    <value>Para o bate-papo por voz, escolha Microfone (Controle Switch 2 Pro) e use um fone de ouvido com microfone.</value>
   </data>
   <data name="UI_5997121877F30558" xml:space="preserve">
-    <value>O par Joy-Con não pôde ser ligado: {0}</value>
+    <value>Não foi possível unir o par de Joy-Cons: {0}</value>
   </data>
   <data name="UI_59C2372C62E35069" xml:space="preserve">
-    <value>Aplicar / Retirar</value>
+    <value>Aplicar / Tentar novamente</value>
   </data>
   <data name="UI_5A735ADB82EE28A0" xml:space="preserve">
-    <value>Fine-tune um modo que você já habilitou acima. Essas opções não alteram sua saída de direção.</value>
+    <value>Ajuste um modo que você já habilitou acima. Estas opções não alteram a saída da mira.</value>
   </data>
   <data name="UI_5A828B530BD3581F" xml:space="preserve">
-    <value>A descoberta do Bluetooth ainda está sendo limpa.Espere um momento e, em seguida, retire a opção Parar antes de iniciar ou associar outro controlador.</value>
+    <value>A descoberta Bluetooth ainda está sendo encerrada. Aguarde um momento e tente novamente a opção Parar antes de iniciar ou associar outro controle.</value>
   </data>
   <data name="UI_5ACBA2BF1496AE87" xml:space="preserve">
-    <value>Bottom Right Paddle (Padela Direita)</value>
+    <value>Paddle Inferior Direito</value>
   </data>
   <data name="UI_5B1CB2D087FB7D24" xml:space="preserve">
-    <value>Este fork independente é mantido por Pav-Osmolski e continua o trabalho da hbashton e da comunidade DS4Windows mais ampla.</value>
+    <value>Este fork independente é mantido por Pav-Osmolski e dá continuidade ao trabalho de hbashton e da comunidade DS4Windows.</value>
   </data>
   <data name="UI_5B2B5156A899D3BA" xml:space="preserve">
     <value>Escolha como o DS4Windows abre quando você entrar.</value>
   </data>
   <data name="UI_5B3B06362A17C313" xml:space="preserve">
-    <value>Swipe para baixo</value>
+    <value>Deslizar para Baixo</value>
   </data>
   <data name="UI_5B984E3F3041FF0F" xml:space="preserve">
     <value>Opções Nintendo</value>
   </data>
   <data name="UI_5BA1854F5CE67D4B" xml:space="preserve">
-    <value>Selecione o Joy-Con 2 para usar separadamente primeiro.</value>
+    <value>Selecione primeiro o Joy-Con 2 que deseja usar separadamente.</value>
   </data>
   <data name="UI_5BFCC00CDC3C70FB" xml:space="preserve">
-    <value>Joy-Cons são agora dois controladores separados.</value>
+    <value>Os Joy-Cons agora são dois controles separados.</value>
   </data>
   <data name="UI_5C4D7A0655CDC83A" xml:space="preserve">
-    <value>Exibição de mouse absoluto</value>
+    <value>Exibição do mouse absoluto</value>
   </data>
   <data name="UI_5D28AC69DCEA8FF2" xml:space="preserve">
-    <value>DS4Windows - Reparação VIIPER</value>
+    <value>DS4Windows — Reparo do VIIPER</value>
   </data>
   <data name="UI_5D2EBC2B415CFFB5" xml:space="preserve">
-    <value>Use os botões de link na guia Controladores para selecionar pares exatos.</value>
+    <value>O pareamento automático está desativado. Use os botões Vincular na guia Controles para escolher pares exatos.</value>
   </data>
   <data name="UI_5D939D40080B779B" xml:space="preserve">
     <value>Ativação</value>
@@ -3204,19 +3204,19 @@ Backup: </value>
     <value>Calibração rejeitada</value>
   </data>
   <data name="UI_5DFF361D210ED230" xml:space="preserve">
-    <value>X-Axis</value>
+    <value>Eixo X</value>
   </data>
   <data name="UI_5E25BD0895AC7530" xml:space="preserve">
-    <value>Repare atualizações de sua instalação existente. Seus perfis e configurações são mantidos.</value>
+    <value>Atualize sua instalação existente. Seus perfis e configurações serão mantidos.</value>
   </data>
   <data name="UI_5E8EE479C2896949" xml:space="preserve">
-    <value>Tire o alvo com as mãos, com ou sem um ponteiro do mouse.</value>
+    <value>Mira precisa com as mãos, com ou sem ponteiro do mouse.</value>
   </data>
   <data name="UI_5F110913B238A2A4" xml:space="preserve">
     <value>Cores do perfil</value>
   </data>
   <data name="UI_5F15F7FC38993671" xml:space="preserve">
-    <value>Versão USB-IP deve ser substituída</value>
+    <value>A versão do USB/IP deve ser substituída</value>
   </data>
   <data name="UI_5F332B826E7C4FED" xml:space="preserve">
     <value>Calibração</value>
@@ -3225,70 +3225,70 @@ Backup: </value>
     <value>Layout e bateria</value>
   </data>
   <data name="UI_5F639F8503634D15" xml:space="preserve">
-    <value>Apenas a ação regular do trigger é executada.</value>
+    <value>Somente a ação normal do gatilho é executada.</value>
   </data>
   <data name="UI_5F9E3599B7795DFF" xml:space="preserve">
-    <value>Controlador de entrada</value>
+    <value>Controle de entrada</value>
   </data>
   <data name="UI_5FA7AAC5375C5815" xml:space="preserve">
     <value>Pronto</value>
   </data>
   <data name="UI_5FC27005D42BFA53" xml:space="preserve">
-    <value>Usar alerta de bateria de áudio e vibração</value>
+    <value>Usar áudio e vibração nos alertas de bateria</value>
   </data>
   <data name="UI_5FE807407B241188" xml:space="preserve">
-    <value>Coloque a borda do sensor contra um tapete de mesa ou mouse e, em seguida, deslize o Joy-Con.</value>
+    <value>Encoste a borda do sensor em uma mesa ou mousepad e deslize o Joy-Con.</value>
   </data>
   <data name="UI_6031626DDF209C57" xml:space="preserve">
-    <value>A calibração é guardada neste PC para este stick físico, não em um perfil ou na memória do controlador.Os registros USB e Bluetooth podem ser separados.A entrada do controlador mapeado é liberada enquanto a calibração está ativa.</value>
+    <value>A calibração é salva neste PC para este analógico físico, não em um perfil nem na memória do controle. Os registros de USB e Bluetooth podem ser separados. A entrada do controle mapeado é liberada durante a calibração.</value>
   </data>
   <data name="UI_60949745AE377CAB" xml:space="preserve">
-    <value>Os Joy-Cons originais não têm um sensor de bússola. a direção de Gyro e a estabilização do horizonte ainda funcionam; use o gyro Calibrate para corrigir a deriva de movimento.</value>
+    <value>Os Joy-Cons originais não têm sensor de bússola. A mira giroscópica e a estabilização de horizonte continuam funcionando; use Calibrar giroscópio para corrigir a deriva.</value>
   </data>
   <data name="UI_60ACC53F13A5D1BF" xml:space="preserve">
-    <value>escuro</value>
+    <value>Escuro</value>
   </data>
   <data name="UI_60EE91BE77345456" xml:space="preserve">
-    <value>As opções de desencadeamento seguem o layout do botão. As combinações personalizadas e o toggle-to-aim estão disponíveis nas configurações do Gyro.</value>
+    <value>As opções de ativação seguem o layout dos botões. Combinações personalizadas e a opção de ativar/desativar a mira estão disponíveis nas configurações do giroscópio.</value>
   </data>
   <data name="UI_611E778835DF3A9E" xml:space="preserve">
-    <value>Acessórios + PS</value>
+    <value>Touchpad + PS</value>
   </data>
   <data name="UI_616D28A3D75E9613" xml:space="preserve">
-    <value>Quando o idolatra</value>
+    <value>Quando o controle estiver ocioso</value>
   </data>
   <data name="UI_61B9AAA705818CE0" xml:space="preserve">
-    <value>Separado da zona morta de saída. Gyro volta dois pontos percentuais abaixo deste limiar. Os dados do acelerômetro são preservados.</value>
+    <value>Separado da zona morta de saída. O giroscópio volta a funcionar dois pontos percentuais abaixo deste limite. Os dados do acelerômetro são preservados.</value>
   </data>
   <data name="UI_6222A2CF84EF072D" xml:space="preserve">
     <value>Testar verificação da bateria</value>
   </data>
   <data name="UI_623616E750BAF231" xml:space="preserve">
-    <value>Para mover o mouse por inclinação, escolha o ponteiro do mouse acima.</value>
+    <value>As inclinações usam seus mapeamentos de botões. Para mover o mouse inclinando o controle, escolha Ponteiro do Mouse acima.</value>
   </data>
   <data name="UI_6261070C0D4B55E8" xml:space="preserve">
-    <value>{0} foi instalado com êxito. reiniciar o Windows para concluir a instalação.</value>
+    <value>{0} foi instalado com êxito. Reinicie o Windows para concluir a instalação.</value>
   </data>
   <data name="UI_62BCC940CCD7F75B" xml:space="preserve">
-    <value>Fechamento selecionado</value>
+    <value>Slot selecionado</value>
   </data>
   <data name="UI_62FF33D2B22F0DCA" xml:space="preserve">
-    <value>Os diagnósticos foram salvos para: {0}</value>
+    <value>Os diagnósticos foram salvos em: {0}</value>
   </data>
   <data name="UI_62FF42A8327156FE" xml:space="preserve">
-    <value>Selecione um tema e a cor do acento.Siga as atualizações do Windows automaticamente; as configurações de contraste do Windows têm prioridade.</value>
+    <value>Selecione um tema e uma cor de destaque. Siga automaticamente o tema do Windows; as configurações de contraste do Windows têm prioridade.</value>
   </data>
   <data name="UI_635661E968564E2C" xml:space="preserve">
-    <value>Reiniciar o DS4Windows e VIIPER para aplicar. Use a pasta Open log para encontrar VIIPER-debug.log. O registro de pacotes crus permanece desligado.</value>
+    <value>Reinicie o DS4Windows e o VIIPER para aplicar. Use Abrir Pasta de Registros para encontrar viiper-debug.log. O registro de pacotes brutos permanece desativado.</value>
   </data>
   <data name="UI_635AE219AD13DC71" xml:space="preserve">
-    <value>Relatar um problema</value>
+    <value>Informar um problema</value>
   </data>
   <data name="UI_639A40E82B9A96F0" xml:space="preserve">
     <value>Conexão</value>
   </data>
   <data name="UI_63AA15F31116A92D" xml:space="preserve">
-    <value>Overrides Avançado &gt; Controlador fonte de áudio enquanto habilitado. Selecionar outra fonte lá libera esta override.</value>
+    <value>Substitui a fonte de áudio do controle em Avançado &gt; Áudio enquanto estiver habilitada. Selecionar outra fonte em Avançado cancela esta substituição.</value>
   </data>
   <data name="UI_63EE3A1B965A7BD2" xml:space="preserve">
     <value>Força</value>
@@ -3297,82 +3297,82 @@ Backup: </value>
     <value>Iluminação controlada pelo jogo</value>
   </data>
   <data name="UI_6412A2930349965D" xml:space="preserve">
-    <value>Configure vozes, sons e vibrações em Configurações &gt; Controladores &gt; Alertas de bateria.</value>
+    <value>Configure vozes, sons e vibrações em Configurações &gt; Controles &gt; Alertas de bateria.</value>
   </data>
   <data name="UI_646CA808822F601A" xml:space="preserve">
-    <value>Não conseguiu terminar a desligação: {0}</value>
+    <value>Não foi possível concluir a desconexão: {0}</value>
   </data>
   <data name="UI_64784793D71951A9" xml:space="preserve">
-    <value>Por exemplo, o ícone da bateria; a bandeja segue o nível de bateria do controlador conectado.</value>
+    <value>Por exemplo, o ícone da bateria; a área de notificação acompanha o nível de bateria do controle conectado.</value>
   </data>
   <data name="UI_647E5D8569700A8B" xml:space="preserve">
-    <value>Ouça as informações da bateria através de seus fones de ouvido, alto-falantes ou uma rota de áudio do controlador habilitado.</value>
+    <value>Ouça as informações da bateria pelos fones de ouvido, alto-falantes ou uma rota de áudio habilitada do controle.</value>
   </data>
   <data name="UI_649D5C58D98A430C" xml:space="preserve">
     <value>Conecte jogos compatíveis e ferramentas externas ao DS4Windows.</value>
   </data>
   <data name="UI_64A206DD3D239A52" xml:space="preserve">
-    <value>Verifique a bateria</value>
+    <value>Verificar Bateria</value>
   </data>
   <data name="UI_64A48EE70C2D9B65" xml:space="preserve">
-    <value>Após a libertação:</value>
+    <value>Após soltar:</value>
   </data>
   <data name="UI_650CFE3A448FE06B" xml:space="preserve">
-    <value>Por favor espere</value>
+    <value>Aguarde</value>
   </data>
   <data name="UI_653260A4F4C13D09" xml:space="preserve">
-    <value>Compatibilidade opcional enquanto a barra de jogos do Xbox estiver aberta.</value>
+    <value>Compatibilidade opcional enquanto a Xbox Game Bar estiver aberta.</value>
   </data>
   <data name="UI_654A436C945A96DE" xml:space="preserve">
-    <value>Controle Direito</value>
+    <value>Analógico direito</value>
   </data>
   <data name="UI_65854687AC67321C" xml:space="preserve">
-    <value>Perfis de ciclo quando o swiping de perfil do touchpad está habilitado em Configurações &gt; Controladores.</value>
+    <value>Alterna perfis quando a troca por gesto no touchpad está habilitada em Configurações &gt; Controles.</value>
   </data>
   <data name="UI_65A077F06FAA5702" xml:space="preserve">
-    <value>Esconde controladores físicos selecionados dos jogos para ajudar a evitar entradas duplicadas. DS4Windows deve permanecer permitido acessá-los.</value>
+    <value>Oculta controles físicos selecionados dos jogos para ajudar a evitar entradas duplicadas. O DS4Windows deve continuar autorizado a acessá-los.</value>
   </data>
   <data name="UI_65D48235A91EE221" xml:space="preserve">
     <value>Iniciar</value>
   </data>
   <data name="UI_660D9CBE49A75D90" xml:space="preserve">
-    <value>Monitoramento portuário</value>
+    <value>Porta de monitoramento</value>
   </data>
   <data name="UI_6636248AEAA3013D" xml:space="preserve">
     <value>Botão de teste 360°</value>
   </data>
   <data name="UI_66591EDFFF5D283F" xml:space="preserve">
-    <value>INS</value>
+    <value>Ins</value>
   </data>
   <data name="UI_66EBEE0121D807B5" xml:space="preserve">
-    <value>Fine-tune em direção</value>
+    <value>Ajustar mira</value>
   </data>
   <data name="UI_674E595229EA2709" xml:space="preserve">
-    <value>Esquerda do Stick</value>
+    <value>Analógico esquerdo</value>
   </data>
   <data name="UI_677140758341478B" xml:space="preserve">
-    <value>O padrão é usado, a menos que o alvo ou a direção de movimento esteja ativo.</value>
+    <value>A configuração padrão é usada, salvo quando a mira ou a direção de movimento estiver ativa.</value>
   </data>
   <data name="UI_677E49B45C54B401" xml:space="preserve">
-    <value>O Paddle Direito</value>
+    <value>DSE Paddle Direito</value>
   </data>
   <data name="UI_677F12AA7B315803" xml:space="preserve">
-    <value>Alta</value>
+    <value>LAlt</value>
   </data>
   <data name="UI_67CF318F698679E9" xml:space="preserve">
-    <value>O áudio passa diretamente através do Windows. Ele funciona independentemente do controlador virtual escolhido; não é necessária a troca de áudio DS4Windows.</value>
+    <value>O áudio passa diretamente pelo Windows. Ele funciona independentemente do controle virtual escolhido; não é necessário alternar o áudio do DS4Windows.</value>
   </data>
   <data name="UI_67FA0AF531D0519D" xml:space="preserve">
-    <value>Selecione uma esquerda e uma direita Joy-Con 2 primeiro.</value>
+    <value>Selecione primeiro um Joy-Con 2 esquerdo e um direito.</value>
   </data>
   <data name="UI_688F8E5A34E4E2E0" xml:space="preserve">
-    <value> Nível de bateria indisponível.</value>
+    <value> carregando. Nível da bateria indisponível.</value>
   </data>
   <data name="UI_6892CEDE4AFDA451" xml:space="preserve">
-    <value>seu registro específico do controlador não poderia ser salvo.</value>
+    <value>Não foi possível salvar o registro específico do controle.</value>
   </data>
   <data name="UI_6893A1CD01EDA327" xml:space="preserve">
-    <value>Mais sobre: Left Joy-Con 2</value>
+    <value>Mais sobre o Joy-Con 2 esquerdo</value>
   </data>
   <data name="UI_68F19969542927C6" xml:space="preserve">
     <value>Detecção automática de jogos</value>
@@ -3381,22 +3381,22 @@ Backup: </value>
     <value>Escolha um som menor que 64 MB.</value>
   </data>
   <data name="UI_69219BD445A08A23" xml:space="preserve">
-    <value>Sinta as vibrações do gatilho do Xbox através dos gatilhos do seu controlador ou dos motores de rumbo.</value>
+    <value>Sinta as vibrações dos gatilhos do Xbox nos gatilhos ou nos motores de vibração do controle.</value>
   </data>
   <data name="UI_6927B94DF52AE36F" xml:space="preserve">
-    <value>Roda de direção</value>
+    <value>Volante</value>
   </data>
   <data name="UI_6942981F2B6E13B1" xml:space="preserve">
-    <value>Substituir em Pull Full</value>
+    <value>Substituir ao puxar até o fim</value>
   </data>
   <data name="UI_698491699B80232C" xml:space="preserve">
-    <value>Detalhes do Controlador</value>
+    <value>Detalhes do controle</value>
   </data>
   <data name="UI_69B2A8BEE6402645" xml:space="preserve">
-    <value>VIIPER tray ícone</value>
+    <value>Ícone do VIIPER na bandeja</value>
   </data>
   <data name="UI_69F13C1D5EAF10F7" xml:space="preserve">
-    <value>Reaplicar os indicadores</value>
+    <value>Reaplicar indicadores</value>
   </data>
   <data name="UI_69F6895099870541" xml:space="preserve">
     <value>Toque</value>
@@ -3408,95 +3408,95 @@ Backup: </value>
     <value>Ping</value>
   </data>
   <data name="UI_6A86A366C2B475B2" xml:space="preserve">
-    <value>1 · Rotação do {0}</value>
+    <value>1 · Girar o {0}</value>
   </data>
   <data name="UI_6AEC8557B33FBAD5" xml:space="preserve">
-    <value>Mantenha esse tamanho de janela após fechar</value>
+    <value>Manter este tamanho de janela após fechar</value>
   </data>
   <data name="UI_6AF0EFA971F3107B" xml:space="preserve">
-    <value>Início Audio Haptics</value>
+    <value>Iniciando o Áudio Háptico</value>
   </data>
   <data name="UI_6AF11CC594045511" xml:space="preserve">
-    <value>Pitch</value>
+    <value>Inclinação</value>
   </data>
   <data name="UI_6B29373DEC656687" xml:space="preserve">
-    <value>Para o alvo do mouse ou do punho, comece com o alvo inclinando → Quando apontar: Sempre ligado.</value>
+    <value>Para mira por mouse ou analógico, comece em Inclinar para mirar → Quando mirar: Sempre ativado.</value>
   </data>
   <data name="UI_6B54BAF3650A21F4" xml:space="preserve">
-    <value>O toque esquerdo</value>
+    <value>Toque Esquerdo</value>
   </data>
   <data name="UI_6B73191A0A4B6742" xml:space="preserve">
     <value>Cor</value>
   </data>
   <data name="UI_6B97024D842D405D" xml:space="preserve">
-    <value>Controle de slots virtuais</value>
+    <value>Slots de controle virtual</value>
   </data>
   <data name="UI_6BA0BDECCB426D7B" xml:space="preserve">
     <value>Dispositivo</value>
   </data>
   <data name="UI_6BF5F0D063D66395" xml:space="preserve">
-    <value>Nenhuma correspondência de perfil</value>
+    <value>Nenhum perfil correspondente</value>
   </data>
   <data name="UI_6C0BB73CD22A917D" xml:space="preserve">
-    <value>As notas de lançamento não puderam ser carregadas. Verifique sua conexão e tente novamente, ou exiba as versões no GitHub.</value>
+    <value>Não foi possível carregar as notas da versão. Verifique sua conexão e tente novamente ou consulte as versões no GitHub.</value>
   </data>
   <data name="UI_6C201E303DD98B5D" xml:space="preserve">
-    <value>Aguardando a entrada do controlador...</value>
+    <value>Aguardando a entrada do controle...</value>
   </data>
   <data name="UI_6C5B615F82B23A7A" xml:space="preserve">
-    <value>Deixe a varinha intacta enquanto o seu centro está medido.O toque dela retoma o período de descanso.</value>
+    <value>Não toque no analógico enquanto o centro é medido. Qualquer movimento reinicia o período de repouso.</value>
   </data>
   <data name="UI_6C6019BDF4850DCB" xml:space="preserve">
-    <value>Aplicado para esta sessão, mas as configurações não puderam ser salvas.</value>
+    <value>Aplicado nesta sessão, mas não foi possível salvar as configurações.</value>
   </data>
   <data name="UI_6C7F193C6960DF3F" xml:space="preserve">
-    <value>Esquerda Pista de Saída</value>
+    <value>Saída do analógico esquerdo</value>
   </data>
   <data name="UI_6C87A10015433B08" xml:space="preserve">
-    <value>Peso médio</value>
+    <value>Média ponderada</value>
   </data>
   <data name="UI_6C9FA4E7961EA180" xml:space="preserve">
-    <value>não ligado</value>
+    <value>Não vinculado</value>
   </data>
   <data name="UI_6D4C04233349E239" xml:space="preserve">
-    <value>Ative o registo detalhado apenas enquanto investiga um problema.</value>
+    <value>Ative o registro detalhado somente enquanto investiga um problema.</value>
   </data>
   <data name="UI_6DDE7D40EB99306B" xml:space="preserve">
-    <value>Lado R</value>
+    <value>Lateral R</value>
   </data>
   <data name="UI_6DF12C64A1DE17A6" xml:space="preserve">
-    <value>• Instale a construção do VIIPER 0.1.10 em bundle
+    <value>• Instale a versão integrada do VIIPER 0.1.10
 </value>
   </data>
   <data name="UI_6E09B96FC516C404" xml:space="preserve">
-    <value>A operação não está pronta para ser concluída. Aguardar amostras válidas ou cancelar e retrabalhar.</value>
+    <value>A operação ainda não está pronta para ser concluída. Aguarde amostras válidas ou cancele e tente novamente.</value>
   </data>
   <data name="UI_6E1ABF12C7F020E9" xml:space="preserve">
-    <value>Dois dedos swipe esquerda / direita</value>
+    <value>Deslize com dois dedos para a esquerda/direita</value>
   </data>
   <data name="UI_6E209D6E1FCCCBF7" xml:space="preserve">
-    <value>Pista Física</value>
+    <value>Analógico físico</value>
   </data>
   <data name="UI_6E293A8C009E0011" xml:space="preserve">
-    <value>Esperando</value>
+    <value>Aguardando</value>
   </data>
   <data name="UI_6E3B4116187DF042" xml:space="preserve">
-    <value>Apenas os headsets</value>
+    <value>Somente fones de ouvido</value>
   </data>
   <data name="UI_6E683F3EE32BF629" xml:space="preserve">
-    <value>Use apenas feedback derivado de áudio.</value>
+    <value>Use somente a resposta derivada do áudio.</value>
   </data>
   <data name="UI_6E99E39821556948" xml:space="preserve">
-    <value>Formar a sensação do trigger {0}</value>
+    <value>Configurar a resposta do gatilho {0}</value>
   </data>
   <data name="UI_6ED40ACC32DDEBDA" xml:space="preserve">
-    <value>{0} 8 octanos, RMS {1:P1}, </value>
+    <value>{0}/8 octantes, RMS {1:P1}, </value>
   </data>
   <data name="UI_6EF3E6699E05AD26" xml:space="preserve">
-    <value>Use essas sobreposições apenas quando exigido pela sua configuração.</value>
+    <value>Use essas substituições somente quando forem exigidas pela sua configuração.</value>
   </data>
   <data name="UI_6F23D4B674A97F30" xml:space="preserve">
-    <value>{0:0} movendo segundos restantes</value>
+    <value>{0:0} segundos restantes em movimento</value>
   </data>
   <data name="UI_6F4255D4666918CE" xml:space="preserve">
     <value>Calibração Gyro</value>
