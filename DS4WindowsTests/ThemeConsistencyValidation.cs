@@ -221,9 +221,16 @@ internal static class ThemeConsistencyValidation
         element.UpdateLayout();
     }
 
-    internal static void Save(FrameworkElement element, string path, int width, int height)
+    internal static void Save(FrameworkElement element, string path, int width, int height, Brush background = null)
     {
         var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        if (background != null)
+        {
+            var backdrop = new DrawingVisual();
+            using (DrawingContext drawing = backdrop.RenderOpen())
+                drawing.DrawRectangle(background, null, new Rect(0, 0, width, height));
+            bitmap.Render(backdrop);
+        }
         bitmap.Render(element);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));

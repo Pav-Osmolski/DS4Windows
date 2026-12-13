@@ -15,6 +15,9 @@ internal enum SettingsFolder { AppData, Program }
 public sealed record OverviewLayoutPreferences
 {
     public int Version { get; init; } = 1;
+    public OverviewColumnMode ColumnMode { get; init; }
+    public string CardPlacement { get; init; }
+    public bool LockCardPositions { get; init; }
     public bool ShowProfilePicker { get; init; }
     public bool ShowAudioHaptics { get; init; }
     public bool ShowGyro { get; init; }
@@ -39,6 +42,8 @@ public sealed record OverviewLayoutPreferences
     public bool ShowDisconnectAction { get; init; } = true;
     public bool CompactSpacing { get; init; }
 }
+
+public enum OverviewColumnMode { Variable, OneColumn, TwoColumns }
 
 // The preference lives outside either settings directory, so choosing a protected
 // program directory does not require elevation. All persisted paths are relative

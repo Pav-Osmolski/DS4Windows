@@ -148,6 +148,10 @@ available; the dock uses the same live view and calibration markers.
 Change one setting at a time and compare Controller Readings. A large dead zone
 can hide drift but also remove useful small movements. Trigger and motion-axis
 pages have their own response controls; changing a stick does not tune them.
+Automatic recalibration measures the connected controller associated with the
+editor. Release the stick before saving the measured offset, then save the
+profile to keep it.
+
 Follow [Flick stick calibration](flick-stick-calibration.md) for the in-game
 360° test instead of guessing a calibration value.
 

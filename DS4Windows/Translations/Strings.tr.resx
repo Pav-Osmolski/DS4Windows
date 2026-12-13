@@ -7186,4 +7186,16 @@ backup için: </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth hoparlör ses işleme</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Eski mikrofon yönlendirmesi</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Seçili ses hedefleri susturulduğunda sessiz LED’i yanar.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Algılanmadı</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Duraklatıldı</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Bu kumandanın aygıta özel seçenekleri yok.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kart düzeni</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Değişken</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 sütun</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 sütun</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Kartları yeniden sırala</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Sol sütun</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Sağ sütun</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kart konumlarını kilitle</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kartı taşımak için sürükleyin</value></data>
 </root>

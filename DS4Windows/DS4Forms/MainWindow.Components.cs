@@ -84,9 +84,7 @@ public partial class MainWindow
         bool canRemove = status.UsbipInstalled && status.UsbipExecutableSafe && status.UsbipDriverFilesSafe;
         usbipAction = canRemove ? "Remove" : null;
         string usbipButtonText = "Remove USB/IP…";
-        string usbipText = status.UsbipVersion == null ? UiText.Get("Not detected")
-            : UiText.Format("{0} · {1}", status.UsbipVersion,
-                UiText.Get(status.UsbipRuntimeReady ? "Driver ready" : "Driver needs attention"));
+        string usbipText = status.UsbipDriverStatusText;
         if (status.UsbipPaused)
         {
             readiness = bootPending ? "Restart required" : "Output unavailable";

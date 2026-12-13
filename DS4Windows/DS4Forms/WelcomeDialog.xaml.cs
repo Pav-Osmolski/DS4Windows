@@ -44,6 +44,7 @@ namespace DS4WinWPF.DS4Forms
         public WelcomeDialog()
         {
             InitializeComponent();
+            SetUsbipStatus(UiText.Get("Checking component status…"));
         }
 
         private async void WelcomeDialog_Loaded(object sender, RoutedEventArgs e)
@@ -78,6 +79,7 @@ namespace DS4WinWPF.DS4Forms
             if (PortableLabContext.IsActive)
             {
                 viiperStatusText.Text = UiText.Get("Driver setup is unavailable in the portable lab.");
+                SetUsbipStatus(UiText.Get("Status unavailable"));
                 driverActions.IsEnabled = false;
                 return;
             }
@@ -98,6 +100,7 @@ namespace DS4WinWPF.DS4Forms
                 }
 
                 viiperStatusText.Text = UiText.Get("Checking component status…");
+                SetUsbipStatus(viiperStatusText.Text);
                 var result = await Task.Run(() =>
                 {
                     var status = ViiperSetupManager.GetFreshDependencyStatus();
@@ -119,10 +122,13 @@ namespace DS4WinWPF.DS4Forms
             }
         }
 
+        private void SetUsbipStatus(string status) => usbipStatusText.Text = $"USB/IP · {status}";
+
         internal void ApplyComponentStatus(ViiperPrerequisiteStatus status, bool canStart,
             bool? hidHideInstalled, bool? fakerInputInstalled)
         {
             viiperStatusText.Text = status == null ? UiText.Get("Status unavailable") : UiText.Get(status.DisplayText);
+            SetUsbipStatus(status?.UsbipDriverStatusText ?? UiText.Get("Status unavailable"));
             bool paused = status?.UsbipPaused == true;
             pausedOutputHelp.Visibility = paused ? Visibility.Visible : Visibility.Collapsed;
             viiperInstallBtn.Visibility = status != null && !paused && (!status.Ready || ViiperRecovery.RepairRequired)

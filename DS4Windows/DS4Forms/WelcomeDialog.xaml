@@ -28,7 +28,9 @@
                         <TextBlock Text="{lex:Loc UI_606E3477AC6CFC6A}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                         <TextBlock Text="{lex:Loc DriverSetupVirtualOutputHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                         <TextBlock x:Name="viiperStatusText" Text="{lex:Loc UI_271AA17B0FD7E5D4}"
-                                   TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8"
+                                   TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,4"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock x:Name="usbipStatusText" TextWrapping="Wrap" Margin="0,0,0,8"
                                    AutomationProperties.LiveSetting="Polite" />
                         <TextBlock x:Name="pausedOutputHelp" Text="{lex:Loc DriverSetupPausedHelp}"
                                    Style="{DynamicResource BridgeSectionDescriptionStyle}" Visibility="Collapsed" />

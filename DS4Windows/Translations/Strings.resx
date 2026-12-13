@@ -8876,4 +8876,16 @@ X axis: {0}, Y axis: {1}</value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth speaker processing</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Legacy microphone routing</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>The mute LED lights up while the selected audio targets are muted.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Not detected</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Paused</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>This controller has no device-specific options.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Card layout</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variable</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 column</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 columns</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Reorder cards</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Left column</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Right column</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lock card positions</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Drag to move card</value></data>
 </root>

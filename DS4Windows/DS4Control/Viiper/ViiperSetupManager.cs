@@ -76,6 +76,20 @@ namespace DS4Windows
             UsbipRuntimeReady &&
             !CitrixUsbMonitorConflict;
 
+        internal string UsbipDriverStatusText
+        {
+            get
+            {
+                bool hasVersion = !string.IsNullOrWhiteSpace(UsbipVersion);
+                string status = UiText.Get(UsbipPaused ? "Paused"
+                    : !hasVersion ? "Not detected"
+                    : UsbipInstalled && UsbipExecutableSafe && UsbipDriverFilesSafe &&
+                      UsbipRuntimeReady && !UsbipRebootOrRepairRequired ? "Ready"
+                    : "Needs attention");
+                return hasVersion ? $"{UsbipVersion} · {status}" : status;
+            }
+        }
+
         public string DisplayText
         {
             get

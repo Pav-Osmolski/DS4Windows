@@ -21,6 +21,7 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Navigation;
 using DS4WinWPF.DS4Forms.ViewModels;
 using DS4Windows;
@@ -60,6 +61,15 @@ namespace DS4WinWPF.DS4Forms
             RefreshDetectedControllers();
         }
 
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            Window target = Owner ?? this;
+            var screen = System.Windows.Forms.Screen.FromHandle(new WindowInteropHelper(target).Handle);
+            double height = screen.WorkingArea.Height / System.Windows.Media.VisualTreeHelper.GetDpi(target).DpiScaleY;
+            MaxHeight = Math.Max(MinHeight, height - 40);
+        }
+
         private void DetectedControllers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) =>
             Dispatcher.InvokeAsync(RefreshDetectedControllers);
 
@@ -90,6 +100,21 @@ namespace DS4WinWPF.DS4Forms
                 controllerListBox.ItemsSource = deviceOptsVM.CurrentInputDevices;
                 controllerListBox.SelectedItem = selected;
             }
+        }
+
+        private void DeviceOptionsBody_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            bool compact = e.NewSize.Width < 620;
+            int row = compact ? 1 : 0;
+            if (Grid.GetRow(deviceOptionsSecondary) == row)
+                return;
+
+            int columnSpan = compact ? 2 : 1;
+            Grid.SetColumnSpan(controllerSupportCard, columnSpan);
+            Grid.SetColumn(deviceOptionsSecondary, compact ? 0 : 1);
+            Grid.SetRow(deviceOptionsSecondary, row);
+            Grid.SetColumnSpan(deviceOptionsSecondary, columnSpan);
+            deviceOptionsSecondary.Margin = compact ? new Thickness(0, 14, 0, 0) : new Thickness(14, 0, 0, 0);
         }
 
         private void ChangeActiveDeviceTab(object sender, EventArgs e)

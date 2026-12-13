@@ -3338,6 +3338,21 @@
                             <Setter Property="TextWrapping" Value="Wrap" />
                             <Setter Property="VerticalAlignment" Value="Center" />
                         </Style>
+                        <Style x:Key="ProfileAudioFormContent" TargetType="ContentControl">
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ContentControl">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition MaxWidth="722" />
+                                            </Grid.ColumnDefinitions>
+                                            <ContentPresenter />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
                         <Style x:Key="ProfileAudioLevelValue" TargetType="TextBlock">
                             <Setter Property="Margin" Value="12,0,0,0" />
                             <Setter Property="MinWidth" Value="38" />
@@ -3570,165 +3585,19 @@
                         </ScrollViewer>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedAudioNav, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid Margin="0,0,12,8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition MaxWidth="760" />
-                                </Grid.ColumnDefinitions>
                                 <StackPanel Visibility="{Binding ShowPlayStationControllerSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <StackPanel Visibility="{Binding ShowControllerAudioSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
                                         <TextBlock Text="{Binding ControllerAudioHeader}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{Binding ControllerAudioDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
 
                                         <Border Style="{DynamicResource BridgeCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="{lex:Loc ProfileAudioPlaybackHeading}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
-                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_E0CE522B70470B1D}"
-                                                          IsChecked="{Binding DualSenseEnableSpeakerOutput}" ToolTip="{lex:Loc Strings:UI_C9D4739D7E6FA770}"
-                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,12" />
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="2*" />
-                                                        <ColumnDefinition Width="3*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock x:Name="profileAdvancedAudioSourceLabel" Text="{lex:Loc Strings:UI_F6479EB15E423313}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                    <ComboBox x:Name="profileAdvancedAudioSource" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
-                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioSourceLabel}"
-                                                              ItemsSource="{Binding AudioCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
-                                                              SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioCaptureEndpointId}"
-                                                              ToolTip="{lex:Loc Strings:UI_BB981AE8E80B4D68}" />
-
-                                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioSourceHelp}"
-                                                               Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,6,0,12" />
-                                                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_DEC3720DC04F679D}"
-                                                               Visibility="{Binding AudioHapticsSpeakerOverrideActive, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                                               Foreground="{DynamicResource WarningColor}" TextWrapping="Wrap" Margin="0,0,0,12" />
-
-                                                    <TextBlock x:Name="profileAdvancedAudioOutputLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_BDBDB91EB847C4AF}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                    <ComboBox x:Name="profileAdvancedAudioOutput" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
-                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioOutputLabel}"
-                                                              IsEnabled="{Binding DualSenseEnableSpeakerOutput}" SelectedIndex="{Binding ControllerAudioRoute}"
-                                                              ToolTip="{lex:Loc OverviewAudioOutputHelp}" ToolTipService.ShowOnDisabled="True">
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_6E3B4116187DF042}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_F9F5196A5ACCAE02}" />
-                                                    </ComboBox>
-
-                                                    <TextBlock x:Name="profileAdvancedUsbSpeakerLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_B381B24374D3C6E3}" Style="{StaticResource ProfileAdvancedFieldLabel}"
-                                                               Visibility="{Binding Visibility, ElementName=profileAdvancedUsbSpeaker}" Margin="0,8,12,0" />
-                                                    <ComboBox x:Name="profileAdvancedUsbSpeaker" Grid.Row="4" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
-                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedUsbSpeakerLabel}"
-                                                              Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                                              ItemsSource="{Binding AudioSpeakerEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
-                                                              SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioSpeakerEndpointId}"
-                                                              ToolTip="{lex:Loc Strings:UI_01A1FEB4E1805756}" />
-                                                </Grid>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{DynamicResource BridgeCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="{lex:Loc OverviewLevelsProcessing}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="2*" />
-                                                        <ColumnDefinition Width="3*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock Text="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                    <DockPanel Grid.Column="1">
-                                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
-                                                                   Text="{Binding Value, ElementName=profileAdvancedSpeakerLevel, StringFormat={}{0:0}%}" />
-                                                        <Slider x:Name="profileAdvancedSpeakerLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
-                                                                AutomationProperties.Name="{lex:Loc Strings:UI_01728AFF1E065AA3}"
-                                                                Value="{Binding DualSenseSpeakerVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
-                                                    </DockPanel>
-                                                    <TextBlock Grid.Row="1" Text="{lex:Loc Strings:UI_7C5DE709279C5A31}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,6,12,0" />
-                                                    <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,6,0,0">
-                                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
-                                                                   Text="{Binding Value, ElementName=profileAdvancedHeadsetLevel, StringFormat={}{0:0}%}" />
-                                                        <Slider x:Name="profileAdvancedHeadsetLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
-                                                                AutomationProperties.Name="{lex:Loc Strings:UI_B36E8FF5068F32F3}"
-                                                                ToolTip="{lex:Loc Strings:UI_E7BD57C25CDBF2B2}"
-                                                                Value="{Binding DualSenseHeadphoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
-                                                    </DockPanel>
-                                                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioBluetoothProcessing}"
-                                                               FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,16,0,8" />
-                                                    <TextBlock x:Name="profileAdvancedDynamicRangeLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_9A6FCFDB967D821E}"
-                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                    <ComboBox x:Name="profileAdvancedDynamicRange" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
-                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedDynamicRangeLabel}"
-                                                              SelectedIndex="{Binding DualSenseSpeakerCompressionIndex}" ToolTip="{lex:Loc Strings:UI_9C2DE6A226B796CD}">
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
-                                                    </ComboBox>
-                                                    <TextBlock x:Name="profileAdvancedBassLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_C3AE5DDC0B7905CE}"
-                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
-                                                    <DockPanel Grid.Row="4" Grid.Column="1" Margin="0,8,0,0">
-                                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
-                                                                   Text="{Binding Value, ElementName=profileAdvancedBassLevel, StringFormat={}{0:0} dB}" />
-                                                        <Slider x:Name="profileAdvancedBassLevel" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
-                                                                AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedBassLabel}"
-                                                                Value="{Binding DualSenseSpeakerBassBoost, Mode=TwoWay}" ToolTip="{lex:Loc Strings:UI_5649CE20644B30B0}" />
-                                                    </DockPanel>
-                                                </Grid>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{DynamicResource BridgeCardStyle}">
-                                            <StackPanel>
-                                                <TextBlock Text="{lex:Loc Strings:UI_186352A881D0550E}" Style="{DynamicResource BridgeSectionTitleStyle}" />
-                                                <TextBlock Text="{Binding ControllerMicrophoneDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8" />
-                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{Binding ControllerMicrophoneToggleLabel}"
-                                                          IsChecked="{Binding DualSenseEnableMicrophonePassthrough}" IsEnabled="{Binding CanChangeControllerMicrophoneInput}"
-                                                          ToolTip="{Binding ControllerMicrophoneDescription}" ToolTipService.ShowOnDisabled="True"
-                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,8" />
-                                                <TextBlock Text="{Binding ControllerMicrophoneAvailabilityText}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
-                                                           Visibility="{Binding ShowControllerMicrophoneAvailabilityMessage, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                                <TextBlock Text="{lex:Loc OverviewDirectUsbMicrophoneHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
-                                                           Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                                <Grid IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="2*" />
-                                                        <ColumnDefinition Width="3*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock x:Name="profileAdvancedMicLevelLabel" Text="{lex:Loc Strings:UI_351D1A37BDA3896C}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                    <DockPanel Grid.Column="1">
-                                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
-                                                                   Text="{Binding Value, ElementName=profileAdvancedMicLevel, StringFormat={}{0:0}%}" />
-                                                        <Slider x:Name="profileAdvancedMicLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
-                                                                AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicLevelLabel}"
-                                                                ToolTip="{lex:Loc Strings:UI_0BF370DAEE7C4319}"
-                                                                Value="{Binding DualSenseMicrophoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
-                                                    </DockPanel>
-                                                    <TextBlock x:Name="profileAdvancedNoiseSuppressionLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_A5C124C188C58D67}"
-                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
-                                                    <ComboBox x:Name="profileAdvancedNoiseSuppression" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
-                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedNoiseSuppressionLabel}"
-                                                              SelectedIndex="{Binding DualSenseMicrophoneNoiseSuppressionIndex}" ToolTip="{lex:Loc Strings:UI_EC7D998467B9324A}">
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
-                                                        <ComboBoxItem Content="{lex:Loc Strings:UI_27538F5839C88400}" IsEnabled="{Binding NvidiaNoiseSuppressionAvailable}" ToolTip="{Binding NvidiaNoiseSuppressionAvailability}" ToolTipService.ShowOnDisabled="True" />
-                                                    </ComboBox>
-                                                </Grid>
-                                                <Expander Header="{lex:Loc ProfileAudioLegacyMicRouting}" Margin="0,14,0,0"
-                                                          Visibility="{Binding ShowLegacyMicrophoneRouting, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                    <Grid Margin="0,8,0,0">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc ProfileAudioPlaybackHeading}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
+                                                    <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_E0CE522B70470B1D}"
+                                                              IsChecked="{Binding DualSenseEnableSpeakerOutput}" ToolTip="{lex:Loc Strings:UI_C9D4739D7E6FA770}"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,12" />
+                                                    <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="2*" />
                                                             <ColumnDefinition Width="3*" />
@@ -3737,69 +3606,220 @@
                                                             <RowDefinition Height="Auto" />
                                                             <RowDefinition Height="Auto" />
                                                             <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
                                                         </Grid.RowDefinitions>
-                                                        <TextBlock Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_0B5009C06465DCDB}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
-                                                        <TextBlock x:Name="profileAdvancedMicCaptureLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_7B8EC8DF0E787E64}"
-                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" />
-                                                        <ComboBox x:Name="profileAdvancedMicCapture" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
-                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicCaptureLabel}"
-                                                                  ItemsSource="{Binding MicrophoneCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
-                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneCaptureEndpointId}" />
-                                                        <TextBlock x:Name="profileAdvancedMicOutputLabel" Grid.Row="2" Text="{lex:Loc Strings:UI_785E4DC5D8FE8B7A}"
-                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
-                                                        <ComboBox x:Name="profileAdvancedMicOutput" Grid.Row="2" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
-                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicOutputLabel}"
-                                                                  ItemsSource="{Binding MicrophoneOutputEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
-                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneOutputEndpointId}" />
+                                                        <TextBlock x:Name="profileAdvancedAudioSourceLabel" Text="{lex:Loc Strings:UI_F6479EB15E423313}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedAudioSource" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioSourceLabel}"
+                                                                  ItemsSource="{Binding AudioCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioCaptureEndpointId}"
+                                                                  ToolTip="{lex:Loc Strings:UI_BB981AE8E80B4D68}" />
+
+                                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioSourceHelp}"
+                                                                   Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,6,0,12" />
+                                                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_DEC3720DC04F679D}"
+                                                                   Visibility="{Binding AudioHapticsSpeakerOverrideActive, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                   Foreground="{DynamicResource WarningColor}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                                                        <TextBlock x:Name="profileAdvancedAudioOutputLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_BDBDB91EB847C4AF}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedAudioOutput" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioOutputLabel}"
+                                                                  IsEnabled="{Binding DualSenseEnableSpeakerOutput}" SelectedIndex="{Binding ControllerAudioRoute}"
+                                                                  ToolTip="{lex:Loc OverviewAudioOutputHelp}" ToolTipService.ShowOnDisabled="True">
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_6E3B4116187DF042}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_F9F5196A5ACCAE02}" />
+                                                        </ComboBox>
+
+                                                        <TextBlock x:Name="profileAdvancedUsbSpeakerLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_B381B24374D3C6E3}" Style="{StaticResource ProfileAdvancedFieldLabel}"
+                                                                   Visibility="{Binding Visibility, ElementName=profileAdvancedUsbSpeaker}" Margin="0,8,12,0" />
+                                                        <ComboBox x:Name="profileAdvancedUsbSpeaker" Grid.Row="4" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedUsbSpeakerLabel}"
+                                                                  Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                  ItemsSource="{Binding AudioSpeakerEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioSpeakerEndpointId}"
+                                                                  ToolTip="{lex:Loc Strings:UI_01A1FEB4E1805756}" />
                                                     </Grid>
-                                                </Expander>
-                                            </StackPanel>
+                                                </StackPanel>
+                                            </ContentControl>
+                                        </Border>
+                                        <Border Style="{DynamicResource BridgeCardStyle}">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc OverviewLevelsProcessing}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Text="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <DockPanel Grid.Column="1">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedSpeakerLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedSpeakerLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.Name="{lex:Loc Strings:UI_01728AFF1E065AA3}"
+                                                                    Value="{Binding DualSenseSpeakerVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock Grid.Row="1" Text="{lex:Loc Strings:UI_7C5DE709279C5A31}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,6,12,0" />
+                                                        <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,6,0,0">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedHeadsetLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedHeadsetLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.Name="{lex:Loc Strings:UI_B36E8FF5068F32F3}"
+                                                                    ToolTip="{lex:Loc Strings:UI_E7BD57C25CDBF2B2}"
+                                                                    Value="{Binding DualSenseHeadphoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioBluetoothProcessing}"
+                                                                   FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,16,0,8" />
+                                                        <TextBlock x:Name="profileAdvancedDynamicRangeLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_9A6FCFDB967D821E}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedDynamicRange" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedDynamicRangeLabel}"
+                                                                  SelectedIndex="{Binding DualSenseSpeakerCompressionIndex}" ToolTip="{lex:Loc Strings:UI_9C2DE6A226B796CD}">
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
+                                                        </ComboBox>
+                                                        <TextBlock x:Name="profileAdvancedBassLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_C3AE5DDC0B7905CE}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                        <DockPanel Grid.Row="4" Grid.Column="1" Margin="0,8,0,0">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedBassLevel, StringFormat={}{0:0} dB}" />
+                                                            <Slider x:Name="profileAdvancedBassLevel" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
+                                                                    AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedBassLabel}"
+                                                                    Value="{Binding DualSenseSpeakerBassBoost, Mode=TwoWay}" ToolTip="{lex:Loc Strings:UI_5649CE20644B30B0}" />
+                                                        </DockPanel>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </ContentControl>
+                                        </Border>
+                                        <Border Style="{DynamicResource BridgeCardStyle}">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc Strings:UI_186352A881D0550E}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                                    <TextBlock Text="{Binding ControllerMicrophoneDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8" />
+                                                    <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{Binding ControllerMicrophoneToggleLabel}"
+                                                              IsChecked="{Binding DualSenseEnableMicrophonePassthrough}" IsEnabled="{Binding CanChangeControllerMicrophoneInput}"
+                                                              ToolTip="{Binding ControllerMicrophoneDescription}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,8" />
+                                                    <TextBlock Text="{Binding ControllerMicrophoneAvailabilityText}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
+                                                               Visibility="{Binding ShowControllerMicrophoneAvailabilityMessage, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                    <TextBlock Text="{lex:Loc OverviewDirectUsbMicrophoneHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
+                                                               Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                    <Grid IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock x:Name="profileAdvancedMicLevelLabel" Text="{lex:Loc Strings:UI_351D1A37BDA3896C}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <DockPanel Grid.Column="1">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedMicLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedMicLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicLevelLabel}"
+                                                                    ToolTip="{lex:Loc Strings:UI_0BF370DAEE7C4319}"
+                                                                    Value="{Binding DualSenseMicrophoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock x:Name="profileAdvancedNoiseSuppressionLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_A5C124C188C58D67}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                        <ComboBox x:Name="profileAdvancedNoiseSuppression" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedNoiseSuppressionLabel}"
+                                                                  SelectedIndex="{Binding DualSenseMicrophoneNoiseSuppressionIndex}" ToolTip="{lex:Loc Strings:UI_EC7D998467B9324A}">
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_27538F5839C88400}" IsEnabled="{Binding NvidiaNoiseSuppressionAvailable}" ToolTip="{Binding NvidiaNoiseSuppressionAvailability}" ToolTipService.ShowOnDisabled="True" />
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Expander Header="{lex:Loc ProfileAudioLegacyMicRouting}" Margin="0,14,0,0"
+                                                              Visibility="{Binding ShowLegacyMicrophoneRouting, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                        <Grid Margin="0,8,0,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="2*" />
+                                                                <ColumnDefinition Width="3*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_0B5009C06465DCDB}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                                            <TextBlock x:Name="profileAdvancedMicCaptureLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_7B8EC8DF0E787E64}"
+                                                                       Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                            <ComboBox x:Name="profileAdvancedMicCapture" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                      AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicCaptureLabel}"
+                                                                      ItemsSource="{Binding MicrophoneCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                      SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneCaptureEndpointId}" />
+                                                            <TextBlock x:Name="profileAdvancedMicOutputLabel" Grid.Row="2" Text="{lex:Loc Strings:UI_785E4DC5D8FE8B7A}"
+                                                                       Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                            <ComboBox x:Name="profileAdvancedMicOutput" Grid.Row="2" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                      AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicOutputLabel}"
+                                                                      ItemsSource="{Binding MicrophoneOutputEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                      SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneOutputEndpointId}" />
+                                                        </Grid>
+                                                    </Expander>
+                                                </StackPanel>
+                                            </ContentControl>
                                         </Border>
                                     </StackPanel>
                                     <Border Style="{DynamicResource BridgeCardStyle}" Visibility="{Binding ShowDualSenseHardwareControls, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                        <StackPanel>
-                                            <TextBlock Text="{lex:Loc Strings:UI_74F5D9FEF03C46E4}" Style="{DynamicResource BridgeSectionTitleStyle}" />
-                                            <TextBlock Text="{lex:Loc Strings:UI_3A23D3BE01A5B051}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
-                                            <CheckBox x:Name="MuteInputOutputCheck" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_8AA028B98F90F12A}"
-                                                      IsChecked="{Binding DualSenseMuteButtonMutesInputOutput}" ToolTip="{lex:Loc ProfileAudioMuteTargetsHelp}"
-                                                      Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
-                                            <StackPanel Margin="20,6,0,12" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck}">
-                                                <CheckBox x:Name="profileAdvancedMuteSpeaker" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_0DE86CB44FD804BC}"
-                                                          IsChecked="{Binding DualSenseMuteButtonMutesSpeaker}" ToolTip="{lex:Loc Strings:UI_FA71BED7F456D597}" ToolTipService.ShowOnDisabled="True"
-                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
-                                                <CheckBox x:Name="profileAdvancedMuteMic" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_C2F31591B1E0EC4E}"
-                                                          IsChecked="{Binding DualSenseMuteButtonMutesMicrophone}" ToolTip="{lex:Loc Strings:UI_47215A346BBC2679}" ToolTipService.ShowOnDisabled="True"
+                                        <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                            <StackPanel>
+                                                <TextBlock Text="{lex:Loc Strings:UI_74F5D9FEF03C46E4}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                                <TextBlock Text="{lex:Loc Strings:UI_3A23D3BE01A5B051}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                                <CheckBox x:Name="MuteInputOutputCheck" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_8AA028B98F90F12A}"
+                                                          IsChecked="{Binding DualSenseMuteButtonMutesInputOutput}" ToolTip="{lex:Loc ProfileAudioMuteTargetsHelp}"
                                                           Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                <StackPanel Margin="20,6,0,12" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck}">
+                                                    <CheckBox x:Name="profileAdvancedMuteSpeaker" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_0DE86CB44FD804BC}"
+                                                              IsChecked="{Binding DualSenseMuteButtonMutesSpeaker}" ToolTip="{lex:Loc Strings:UI_FA71BED7F456D597}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
+                                                    <CheckBox x:Name="profileAdvancedMuteMic" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_C2F31591B1E0EC4E}"
+                                                              IsChecked="{Binding DualSenseMuteButtonMutesMicrophone}" ToolTip="{lex:Loc Strings:UI_47215A346BBC2679}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                </StackPanel>
+                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_1E8B74C06C2EFB60}"
+                                                          IsChecked="{Binding DualSenseMuteButtonLightEnabled}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
+                                                          ToolTip="{lex:Loc Strings:UI_89E783FD05BABE8E}" ToolTipService.ShowOnDisabled="True"
+                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
+                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_236098A9D870AF3C}"
+                                                          IsChecked="{Binding DualSenseMuteButtonSwitchesProfiles}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
+                                                          ToolTip="{lex:Loc Strings:UI_D461B696BC32CF0D}" ToolTipService.ShowOnDisabled="True"
+                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                <Grid Margin="0,8,0,0" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="2*" />
+                                                        <ColumnDefinition Width="3*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock x:Name="profileAdvancedMuteOnProfileLabel" Text="{lex:Loc Strings:UI_FFAEA57E6A9F7613}"
+                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_758EF57F0DC88956}" />
+                                                    <ComboBox Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOnProfileLabel}"
+                                                              ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOnProfileName}" ToolTip="{lex:Loc Strings:UI_B5FD28888658B2BF}" />
+                                                    <TextBlock x:Name="profileAdvancedMuteOffProfileLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_CBE990A11CBE1330}"
+                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_954D69D173B0F665}" Margin="0,8,12,0" />
+                                                    <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOffProfileLabel}"
+                                                              ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOffProfileName}" ToolTip="{lex:Loc Strings:UI_4267BCCEDC6710CE}" />
+                                                </Grid>
                                             </StackPanel>
-                                            <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_1E8B74C06C2EFB60}"
-                                                      IsChecked="{Binding DualSenseMuteButtonLightEnabled}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
-                                                      ToolTip="{lex:Loc Strings:UI_89E783FD05BABE8E}" ToolTipService.ShowOnDisabled="True"
-                                                      Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
-                                            <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_236098A9D870AF3C}"
-                                                      IsChecked="{Binding DualSenseMuteButtonSwitchesProfiles}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
-                                                      ToolTip="{lex:Loc Strings:UI_D461B696BC32CF0D}" ToolTipService.ShowOnDisabled="True"
-                                                      Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
-                                            <Grid Margin="0,8,0,0" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="2*" />
-                                                    <ColumnDefinition Width="3*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto" />
-                                                    <RowDefinition Height="Auto" />
-                                                </Grid.RowDefinitions>
-                                                <TextBlock x:Name="profileAdvancedMuteOnProfileLabel" Text="{lex:Loc Strings:UI_FFAEA57E6A9F7613}"
-                                                           Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_758EF57F0DC88956}" />
-                                                <ComboBox Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
-                                                          AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOnProfileLabel}"
-                                                          ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOnProfileName}" ToolTip="{lex:Loc Strings:UI_B5FD28888658B2BF}" />
-                                                <TextBlock x:Name="profileAdvancedMuteOffProfileLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_CBE990A11CBE1330}"
-                                                           Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_954D69D173B0F665}" Margin="0,8,12,0" />
-                                                <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
-                                                          AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOffProfileLabel}"
-                                                          ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOffProfileName}" ToolTip="{lex:Loc Strings:UI_4267BCCEDC6710CE}" />
-                                            </Grid>
-                                        </StackPanel>
+                                        </ContentControl>
                                     </Border>
                                 </StackPanel>
                             </Grid>

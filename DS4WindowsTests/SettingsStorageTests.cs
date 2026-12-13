@@ -74,6 +74,7 @@ public sealed class SettingsStorageTests
         Assert.IsFalse(storage.OverviewLayout.ShowAxisConfigAction);
         storage.Remember(SettingsFolder.Program);
         var layout = new OverviewLayoutPreferences { ShowLevels = false, ShowInputRate = false, CompactSpacing = true,
+            ColumnMode = OverviewColumnMode.TwoColumns, CardPlacement = "Levels,Feedback|Audio", LockCardPositions = true,
             ShowQuickProfileHeading = false, ShowFactTitles = false, ShowWindowsAudioOutput = false, ShowQuickActions = false, ShowEditProfileAction = false,
             ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false,
             ShowGyroCalibrationAction = true, ShowDisconnectAction = false,

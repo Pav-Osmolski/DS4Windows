@@ -7184,4 +7184,16 @@ Untuk backup: </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Pemrosesan audio speaker Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Perutean mikrofon lama</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>LED bisu menyala selama target audio yang dipilih dibisukan.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Tidak terdeteksi</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Pengontrol ini tidak memiliki opsi khusus perangkat.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Tata letak kartu</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolom</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolom</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Susun ulang kartu</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Kolom kiri</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Kolom kanan</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kunci posisi kartu</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Seret untuk memindahkan kartu</value></data>
 </root>

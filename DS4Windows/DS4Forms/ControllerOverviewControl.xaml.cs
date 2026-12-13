@@ -9,8 +9,10 @@ the Free Software Foundation, either version 3 of the License, or
 */
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows;
@@ -33,6 +35,7 @@ namespace DS4WinWPF.DS4Forms
         private OutContType? initialOutputController;
         private OutContType? pendingOutputController;
         private MainWindowsViewModel outputControllerViewModel;
+        private readonly Dictionary<OverviewCard, FrameworkElement> overviewCards;
         public static readonly DependencyProperty LayoutProperty = DependencyProperty.Register(
             nameof(Layout), typeof(OverviewLayoutPreferences), typeof(ControllerOverviewControl),
             new PropertyMetadata(new OverviewLayoutPreferences(), OnLayoutChanged));
@@ -46,6 +49,8 @@ namespace DS4WinWPF.DS4Forms
         private static void OnLayoutChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
             var overview = (ControllerOverviewControl)sender;
+            if (((OverviewLayoutPreferences)e.OldValue).CardPlacement != overview.Layout.CardPlacement)
+                overview.ApplyOverviewCardOrder();
             overview.RefreshQuickSettings();
             overview.RefreshWindowsAudioOutput();
         }
@@ -53,6 +58,17 @@ namespace DS4WinWPF.DS4Forms
         public ControllerOverviewControl()
         {
             InitializeComponent();
+            overviewCards = new()
+            {
+                [OverviewCard.Feedback] = overviewFeedbackCard,
+                [OverviewCard.AudioHaptics] = overviewAudioHapticsCard,
+                [OverviewCard.Gyro] = overviewGyroCard,
+                [OverviewCard.Audio] = overviewAudioCard,
+                [OverviewCard.Levels] = overviewLevelsCard,
+                [OverviewCard.Microphone] = overviewMicrophoneCard,
+                [OverviewCard.Readings] = overviewReadingsCard,
+            };
+            ApplyOverviewCardOrder();
             InitializeQuickSettings();
             controllerStatusPopup.CustomPopupPlacementCallback = PlaceOverviewCustomization;
             DataContextChanged += ControllerOverviewControl_DataContextChanged;
@@ -102,21 +118,53 @@ namespace DS4WinWPF.DS4Forms
         {
             if (!IsInitialized || overviewSecondaryCards == null) return;
 
-            bool hasAudio = managedAudioLevelsPanel.Visibility == Visibility.Visible;
-            bool hasLeftCards = Layout.ShowFeedback ||
-                (Layout.ShowAudio && (hasAudio || nativeUsbHeadsetCard.Visibility == Visibility.Visible)) ||
-                overviewAudioHapticsCard.Visibility == Visibility.Visible ||
-                overviewGyroCard.Visibility == Visibility.Visible;
-            bool hasRightCards = (hasAudio && (Layout.ShowLevels || Layout.ShowMicrophone)) ||
-                overviewReadingsCard.Visibility == Visibility.Visible;
+            var model = DataContext as MainWindowsViewModel;
+            bool supportsAudio = model?.SelectedControllerSupportsAudio == true;
+            bool ShowsCard(UIElement card)
+            {
+                if (card == overviewFeedbackCard) return Layout.ShowFeedback;
+                if (card == overviewLevelsCard) return Layout.ShowLevels && supportsAudio;
+                if (card == overviewMicrophoneCard) return Layout.ShowMicrophone && supportsAudio;
+                if (card == overviewAudioCard)
+                    return Layout.ShowAudio && (supportsAudio || model?.SelectedControllerShowsUsbHeadsetHelp == true);
+                return card.Visibility == Visibility.Visible;
+            }
+
+            bool hasLeftCards = overviewPrimaryCards.Children.Cast<UIElement>().Any(ShowsCard);
+            bool hasRightCards = overviewSecondaryCards.Children.Cast<UIElement>().Any(ShowsCard);
             quickProfileHeading.Visibility = Layout.ShowQuickProfileHeading && (hasLeftCards || hasRightCards)
                 ? Visibility.Visible : Visibility.Collapsed;
-            bool split = ActualWidth >= ControllerPageLayout.SplitWidth && hasLeftCards && hasRightCards;
+            bool split = ActualWidth >= ControllerPageLayout.SplitWidth &&
+                (Layout.ColumnMode == OverviewColumnMode.TwoColumns ||
+                 Layout.ColumnMode != OverviewColumnMode.OneColumn && (draggedCard != null || hasLeftCards && hasRightCards));
             overviewSecondaryColumn.Width = split ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
             Grid.SetColumn(overviewSecondaryCards, split ? 1 : 0);
             Grid.SetRow(overviewSecondaryCards, split ? 0 : 1);
             overviewPrimaryCards.Margin = split ? new Thickness(0, 0, 6, 0) : default;
             overviewSecondaryCards.Margin = split ? new Thickness(6, 0, 0, 0) : default;
+        }
+
+        private void ApplyOverviewCardOrder()
+        {
+            if (overviewCards == null)
+                return;
+
+            var order = new OverviewCardOrder(Layout.CardPlacement);
+            PlaceColumn(overviewPrimaryCards, order.Left);
+            PlaceColumn(overviewSecondaryCards, order.Right);
+            ArrangeOverviewCards();
+
+            void PlaceColumn(StackPanel column, List<OverviewCard> placement)
+            {
+                for (int index = 0; index < placement.Count; index++)
+                {
+                    var card = overviewCards[placement[index]];
+                    if (card.Parent == column && column.Children.IndexOf(card) == index)
+                        continue;
+                    ((Panel)card.Parent).Children.Remove(card);
+                    column.Children.Insert(index, card);
+                }
+            }
         }
 
         private static CustomPopupPlacement[] PlaceOverviewCustomization(Size popup, Size target, Point offset) =>

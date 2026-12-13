@@ -17,10 +17,17 @@ compact spacing. Hover over a summary icon to see its label.
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
 when it appears above the quick controls. The heading also hides automatically
-when all four quick-control sections are unticked. **Show Windows audio output**
+when no quick-control cards are visible. **Show Windows audio output**
 toggles the Windows playback device name at the top of **Output levels &
 processing**, above **Controller speaker**.
 Overview remembers these choices separately from your controller profiles.
+
+Under **Customize → Cards**, use **Card layout** to pick **1 column**, **2 columns**,
+or **Variable**. Both two-column layouts stack when the window narrows.
+Variable also stacks when only one column has cards to show. Drag a card by its
+handle, or expand **Reorder cards**, select a card, and use the arrows to move it.
+Use **Lock card positions** to turn off dragging. The controller summary stays
+at the top.
 
 Select the controller status badge to read the full status message. Select it
 again, press Escape, or click outside to close it.

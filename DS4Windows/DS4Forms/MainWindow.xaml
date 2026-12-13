@@ -51,6 +51,7 @@
                     </Border>
                 <local:ControllerOverviewControl x:Name="controllerOverviewControl"
                                                  Layout="{Binding Layout, ElementName=overviewHeaderActions}"
+                                                 CardPlacementChanged="ControllerOverview_CardPlacementChanged"
                                                  EditProfileRequested="ControllerOverview_EditProfileRequested"
                                                  ProfileSectionRequested="ControllerOverview_ProfileSectionRequested"
                                                  ProfileSelectionRequested="ControllerOverview_ProfileSelectionRequested"
