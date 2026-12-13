@@ -7162,4 +7162,28 @@ backup için: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Dokunmatik yüzeyin sağ tarafına tıklama</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>DS4Windows’un kontrol cihazının hareketini nasıl kullandığı.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ve USB/IP, oyunların gördüğü sanal oyun kumandasını sağlar. Windows, kurulum veya onarım sırasında yönetici onayı ister.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Oyun kumandası bağla</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB bağlantısı için veri aktarabilen bir kablo kullanın. Kumandanız görünmüyorsa Aygıt Seçenekleri’nde kumanda türünün etkin olduğunu kontrol edin.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth için kumandayı eşleştirme moduna alın ve Windows Bluetooth ayarlarını açın. Bazı Nintendo kumandaları DS4Windows üzerinden eşleştirilir. Modelinize uygun adımlar için başlangıç kılavuzuna bakın.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>USB/IP’yi geri yüklemenin sonraki adımını görmek için Ayarlar → Bileşenler’i açın.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide’ı yükle</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput’ı yükle</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Yüklü</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Durum kullanılamıyor</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Yönetici onayı iptal edildi.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Sürücü yüklendi. Kurulumu tamamlamak için Windows’u yeniden başlatın.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Sürücü yüklendi. Sürücüyü kullanmak için kumanda hizmetini durdurup yeniden başlatın.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Taşınabilir laboratuvarda sürücü kurulumu kullanılamaz.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Sanal kumanda çıkışı kullanıcı tercihiyle duraklatıldı</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER hazır</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER ve usbip-win2 kurulumu gerekiyor</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Oynatma yönlendirmesi</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Sanal kumandaya gönderilen sesler için Oyun Sesi’ni seçin veya bir Windows ses çıkışı seçerek o aygıtta çalınan her şeyi aktarın.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth hoparlör ses işleme</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Eski mikrofon yönlendirmesi</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Seçili ses hedefleri susturulduğunda sessiz LED’i yanar.</value></data>
 </root>

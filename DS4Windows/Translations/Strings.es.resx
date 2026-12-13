@@ -7138,4 +7138,28 @@ El backup: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Clic en el lado derecho del panel táctil</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cómo usa DS4Windows el movimiento del mando.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER y USB/IP proporcionan el mando virtual que detectan los juegos. Windows solicita permisos de administrador durante la instalación o la reparación.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Conecta un mando</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Usa un cable de datos para la conexión USB. Si el mando no aparece, comprueba que su tipo esté habilitado en Opciones de dispositivo.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Para usar Bluetooth, pon el mando en modo de emparejamiento y abre la configuración de Bluetooth de Windows. Algunos mandos de Nintendo se emparejan desde DS4Windows. Consulta la guía de inicio para ver los pasos de tu modelo.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abre Configuración → Componentes para ver el siguiente paso para restaurar USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Instalar HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Instalar FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Instalado</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Estado no disponible</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Se canceló la aprobación del administrador.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Se instaló el controlador. Reinicia Windows para completar la configuración.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Se instaló el controlador. Detén y vuelve a iniciar el servicio de mandos para usarlo.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>La instalación de controladores no está disponible en el laboratorio portátil.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>La salida del mando virtual se ha pausado por elección del usuario</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER está listo</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER y usbip-win2 requieren configuración</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Enrutamiento de reproducción</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Elige Audio del juego para los sonidos que se envían al mando virtual, o selecciona una salida de audio de Windows para transmitir todo lo que se reproduzca en ese dispositivo.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Procesamiento del altavoz por Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Enrutamiento de micrófono heredado</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>El LED de silencio se enciende mientras las opciones de audio seleccionadas están silenciadas.</value></data>
 </root>

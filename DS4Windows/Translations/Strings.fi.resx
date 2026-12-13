@@ -7162,4 +7162,28 @@ Varmuuskopiointi : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Kosketuslevyn oikean puolen painallus</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Miten DS4Windows käyttää ohjaimen liikettä.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ja USB/IP tarjoavat peleille näkyvän virtuaaliohjaimen. Windows pyytää järjestelmänvalvojan hyväksynnän asennuksen tai korjauksen aikana.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Yhdistä ohjain</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Käytä USB-yhteyteen tiedonsiirtokaapelia. Jos ohjain ei näy, tarkista laiteasetuksista, että sen tyyppi on käytössä.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Siirrä ohjain pariliitostilaan ja avaa Windowsin Bluetooth-asetukset. Jotkin Nintendo-ohjaimet pariliitetään DS4Windowsissa. Katso mallikohtaiset ohjeet aloitusoppaasta.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Katso seuraava USB/IP:n palautusvaihe kohdasta Asetukset → Komponentit.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Asenna HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Asenna FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Asennettu</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Tilaa ei saatavilla</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Järjestelmänvalvojan hyväksyntä peruutettiin.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Ohjainajuri on asennettu. Viimeistele asennus käynnistämällä Windows uudelleen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Ohjainajuri on asennettu. Pysäytä ohjainpalvelu ja käynnistä se uudelleen, jotta ajuri tulee käyttöön.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Ajureita ei voi asentaa siirrettävässä testiympäristössä.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuaaliohjaimen tulostus on keskeytetty käyttäjän valinnasta</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER on valmis</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER ja usbip-win2 vaativat määrityksen</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Toiston reititys</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Valitse Peliääni virtuaaliohjaimelle lähetettäviä ääniä varten tai valitse Windowsin äänilähtö, jos haluat suoratoistaa kaiken kyseisellä laitteella toistettavan äänen.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-kaiuttimen äänenkäsittely</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Vanha mikrofonin reititys</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Mykistyksen merkkivalo palaa, kun valitut äänikohteet on mykistetty.</value></data>
 </root>

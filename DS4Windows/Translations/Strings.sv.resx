@@ -7138,4 +7138,28 @@ och backup: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Klick på styrplattans högra sida</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hur DS4Windows använder handkontrollens rörelser.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER och USB/IP tillhandahåller den virtuella handkontroll som spelen ser. Windows ber om administratörsgodkännande vid installation eller reparation.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Anslut en handkontroll</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Använd en datakabel för USB. Kontrollera att typen är aktiverad i Enhetsalternativ om handkontrollen inte visas.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Sätt handkontrollen i parkopplingsläge för Bluetooth och öppna Windows Bluetooth-inställningar. Vissa Nintendo-handkontroller parkopplas via DS4Windows. Se guiden Kom igång för stegen för din modell.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Öppna Inställningar → Komponenter för att se nästa steg för att återställa USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Installera HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Installera FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installerad</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status är inte tillgänglig</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Administratörsgodkännandet avbröts.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Drivrutinen har installerats. Starta om Windows för att slutföra installationen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Drivrutinen har installerats. Stoppa och starta om handkontrolltjänsten för att använda den.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Installation av drivrutiner är inte tillgänglig i det portabla labbet.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuell handkontrollsutdata har pausats på begäran</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER är redo</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER och usbip-win2 måste konfigureras</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Uppspelningsdirigering</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Välj Spelljud för ljud som skickas till den virtuella handkontrollen, eller välj en ljudutgång i Windows för att strömma allt som spelas upp på den enheten.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Ljudbearbetning för Bluetooth-högtalare</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Äldre mikrofondirigering</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Lysdioden för ljud av lyser medan de valda ljudkanalerna är avstängda.</value></data>
 </root>

@@ -4636,7 +4636,7 @@ namespace DS4Windows
                     }
                     else if (xboxControl is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
                     {
-                        if (Global.OutContType[device].Normalize() != OutContType.ViiperDS4)
+                        if (!Global.OutContType[device].SupportsTouchpadSideClicks())
                             return;
 
                         if (GetBoolMappingForMappedAction(device, dcs.control, cState, eState,

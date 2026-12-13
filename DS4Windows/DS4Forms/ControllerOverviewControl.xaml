@@ -674,7 +674,10 @@
                                                TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </DockPanel>
                                 <StackPanel x:Name="overviewGyroProfileControls" ToolTipService.ShowOnDisabled="True">
-                                    <TextBlock Text="{lex:Loc Strings:OutputMode}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBlock Text="{lex:Loc Strings:OutputMode}" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="overviewGyroModeDescription" Text="{lex:Loc Strings:OverviewGyroOutputModeDescription}"
+                                               Margin="0,3,0,11" FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource MutedForegroundColor}" />
                                     <ComboBox x:Name="overviewGyroMode" AutomationProperties.Name="{lex:Loc Strings:OutputMode}"
                                               Style="{StaticResource OverviewSettingsComboBoxStyle}" SelectedValuePath="Tag"
                                               SelectionChanged="OverviewGyroMode_Changed">
@@ -822,8 +825,8 @@
                                     <StackPanel Margin="0,0,8,0">
                                         <TextBlock Text="{lex:Loc Strings:LeftStick}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,4" />
                                         <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" HorizontalAlignment="Center">
-                                            <Canvas Width="52" Height="52" ClipToBounds="True" Background="{DynamicResource CardBackgroundColor}">
-                                                <Path Data="M 26,0 V 52 M 0,26 H 52" Stroke="{DynamicResource BorderColor}" />
+                                            <Canvas Width="104" Height="104" ClipToBounds="True" Background="{DynamicResource CardBackgroundColor}">
+                                                <Path Data="M 52,0 V 104 M 0,52 H 104" Stroke="{DynamicResource BorderColor}" />
                                                 <Ellipse x:Name="overviewLeftStick" Width="8" Height="8" Fill="{DynamicResource AccentColor}" />
                                             </Canvas>
                                         </Border>
@@ -836,8 +839,8 @@
                                     <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                         <TextBlock Text="{lex:Loc Strings:RightStick}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,4" />
                                         <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" HorizontalAlignment="Center">
-                                            <Canvas Width="52" Height="52" ClipToBounds="True" Background="{DynamicResource CardBackgroundColor}">
-                                                <Path Data="M 26,0 V 52 M 0,26 H 52" Stroke="{DynamicResource BorderColor}" />
+                                            <Canvas Width="104" Height="104" ClipToBounds="True" Background="{DynamicResource CardBackgroundColor}">
+                                                <Path Data="M 52,0 V 104 M 0,52 H 104" Stroke="{DynamicResource BorderColor}" />
                                                 <Ellipse x:Name="overviewRightStick" Width="8" Height="8" Fill="{DynamicResource AccentColor}" />
                                             </Canvas>
                                         </Border>

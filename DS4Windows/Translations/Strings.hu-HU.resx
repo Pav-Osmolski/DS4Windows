@@ -7136,4 +7136,28 @@ A háttérben: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Kattintás az érintőpad jobb oldalán</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hogyan használja a DS4Windows a vezérlő mozgását.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>A játékok a VIIPER és az USB/IP által biztosított virtuális vezérlőt érzékelik. A Windows rendszergazdai jóváhagyást kér a telepítés vagy a javítás során.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Vezérlő csatlakoztatása</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB-kapcsolathoz adatkábel szükséges. Ha a vezérlő nem jelenik meg, ellenőrizd, hogy a típusa engedélyezve van-e az Eszközbeállításokban.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth-kapcsolathoz állítsd a vezérlőt párosítási módba, és nyisd meg a Windows Bluetooth-beállításait. Egyes Nintendo vezérlőket a DS4Windows alkalmazásban kell párosítani. A Kezdő lépések útmutatóban keresd a saját modelledet.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Az USB/IP visszaállításának következő lépéséhez nyisd meg a Beállítások → Összetevők lapot.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide telepítése</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput telepítése</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Telepítve</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Az állapot nem érhető el</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>A rendszergazdai jóváhagyást megszakították.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Az illesztőprogram telepítve van. A befejezéshez indítsd újra a Windowst.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Az illesztőprogram telepítve van. A használatához állítsd le, majd indítsd újra a vezérlőszolgáltatást.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Az illesztőprogramok telepítése a hordozható tesztkörnyezetben nem érhető el.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>A virtuális vezérlőkimenet kérésre szünetel</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>A VIIPER készen áll</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>A VIIPER és az usbip-win2 beállítása szükséges</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Lejátszás irányítása</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>A Játékhang beállítás a virtuális vezérlőnek küldött hangokat továbbítja. Windows-hangkimenet választásakor az adott eszközön lejátszott összes hang továbbításra kerül.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-hangszóró hangfeldolgozása</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Régi mikrofonirányítás</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>A némításjelző LED világít, amíg a kijelölt hangcsatornák némítva vannak.</value></data>
 </root>

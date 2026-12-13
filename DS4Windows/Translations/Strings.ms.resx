@@ -7162,4 +7162,28 @@ Sokongan : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Klik sebelah kanan pad sentuh</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cara DS4Windows menggunakan pergerakan alat kawalan.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER dan USB/IP menyediakan pengawal maya yang dikesan oleh permainan. Windows meminta kelulusan pentadbir semasa pemasangan atau pembaikan.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Sambungkan pengawal</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Gunakan kabel data untuk sambungan USB. Jika pengawal tidak muncul, pastikan jenisnya didayakan dalam Pilihan Peranti.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Untuk Bluetooth, aktifkan mod berpasangan pada pengawal dan buka tetapan Bluetooth Windows. Sesetengah pengawal Nintendo dipasangkan melalui DS4Windows. Rujuk panduan Bermula untuk langkah bagi model anda.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Buka Tetapan → Komponen untuk melihat langkah seterusnya bagi memulihkan USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Pasang HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Pasang FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Dipasang</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status tidak tersedia</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Kelulusan pentadbir dibatalkan.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Pemacu telah dipasang. Mulakan semula Windows untuk melengkapkan persediaan.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Pemacu telah dipasang. Hentikan dan mulakan semula perkhidmatan pengawal untuk menggunakannya.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Persediaan pemacu tidak tersedia dalam makmal mudah alih.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Output pengawal maya dijeda atas pilihan pengguna</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER sedia</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER dan usbip-win2 perlu disediakan</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Penghalaan main balik</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Pilih Audio Permainan untuk bunyi yang dihantar ke pengawal maya, atau pilih output audio Windows untuk menstrim semua bunyi yang dimainkan pada peranti tersebut.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Pemprosesan audio pembesar suara Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Penghalaan mikrofon legasi</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>LED bisu menyala semasa sasaran audio yang dipilih dibisukan.</value></data>
 </root>

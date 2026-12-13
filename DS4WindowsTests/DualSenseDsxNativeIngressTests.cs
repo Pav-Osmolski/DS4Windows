@@ -42,6 +42,58 @@ public class DualSenseDsxNativeIngressTests
     }
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void WiredLocalRumbleReturnsToAudioHapticsWhenIdle(bool accurate)
+    {
+        var device = CreateDevice(ConnectionType.USB);
+        try
+        {
+            device.UseRumble = true;
+            device.UseAccurateRumble = accurate;
+            var report = Get<byte[]>(device, typeof(DS4Device), "outputReport");
+
+            void AssertAudioHapticsMode()
+            {
+                Invoke(device, "PrepareOutReport");
+                Assert.AreEqual(0, report[1] & 0x03, "USB audio haptics need both rumble mode bits cleared.");
+                Assert.AreEqual(0, report[39] & 0x04, "Improved rumble must also be released.");
+                Assert.AreEqual((byte)0, report[3]);
+                Assert.AreEqual((byte)0, report[4]);
+            }
+
+            AssertAudioHapticsMode();
+            device.setRumble(70, 120);
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03);
+            Assert.AreEqual(accurate ? 0x04 : 0, report[39] & 0x04);
+            Assert.AreEqual((byte)70, report[3]);
+            Assert.AreEqual((byte)120, report[4]);
+
+            device.setRumble(0, 0);
+            AssertAudioHapticsMode();
+
+            device.SetRumblePreview(true, 85, false, 0);
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03);
+            Assert.AreEqual((byte)85, report[3]);
+            device.ClearRumblePreview();
+            AssertAudioHapticsMode();
+
+            var native = RawNative(0x21, 17);
+            native[1] |= 0x03;
+            native[3] = 91;
+            device.PhysicalRawOutputWriteTestHook = _ => true;
+            Assert.IsTrue(device.WriteRawOutputReportFromGame(native, 0, native.Length));
+            Assert.AreEqual(DualSenseDevice.PhysicalOutputCommandProcessResult.Published, device.ProcessNextPhysicalOutputCommand());
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03, "Idle local rumble must respect the game's native mode.");
+            Assert.AreEqual((byte)91, report[3]);
+        }
+        finally { device.ReadWaitEv.Dispose(); }
+    }
+
+    [TestMethod]
     public void UsbPassthruRestoresLatestIndicatorsAfterOffWithoutAnotherApplicationPacket()
     {
         var device = CreateDevice(ConnectionType.USB);

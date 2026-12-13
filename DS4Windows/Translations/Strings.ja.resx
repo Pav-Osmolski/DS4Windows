@@ -7139,4 +7139,28 @@ Backup : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>タッチパッド右側クリック</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>コントローラーの動きを DS4Windows がどのように使うかを設定します。</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER と USB/IP は、ゲームが認識する仮想コントローラーを提供します。インストールや修復の際に、Windows が管理者の承認を求めます。</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>コントローラーを接続</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB 接続にはデータ転送対応のケーブルを使用してください。コントローラーが表示されない場合は、デバイスオプションで該当するタイプが有効か確認してください。</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth 接続では、コントローラーをペアリングモードにして Windows の Bluetooth 設定を開いてください。一部の Nintendo コントローラーは DS4Windows でペアリングします。機種ごとの手順はスタートガイドを参照してください。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>USB/IP の復元手順は、設定 → コンポーネントで確認できます。</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide をインストール</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput をインストール</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>状態を取得できません</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>管理者の承認がキャンセルされました。</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>ドライバーをインストールしました。Windows を再起動してセットアップを完了してください。</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>ドライバーをインストールしました。使用するにはコントローラーサービスを停止してから再開してください。</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>ポータブルラボではドライバーをセットアップできません。</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>仮想コントローラー出力はユーザーの選択により一時停止中です</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER は使用できます</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER と usbip-win2 のセットアップが必要です</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>再生ルーティング</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>仮想コントローラーに送られる音を再生するには「ゲーム オーディオ」を選びます。Windows のオーディオ出力を選ぶと、そのデバイスで再生されるすべての音がストリーミングされます。</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth スピーカーの音声処理</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>従来のマイク ルーティング</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選択した音声がミュートされている間、ミュート LED が点灯します。</value></data>
 </root>

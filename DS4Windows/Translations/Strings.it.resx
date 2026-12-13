@@ -7136,4 +7136,28 @@ Il backup: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Clic sul lato destro del touchpad</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Come DS4Windows usa il movimento del controller.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER e USB/IP forniscono il controller virtuale rilevato dai giochi. Windows richiede l’autorizzazione di un amministratore durante l’installazione o la riparazione.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Collega un controller</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Per il collegamento USB usa un cavo dati. Se il controller non compare, verifica che il suo tipo sia abilitato nelle opzioni dispositivo.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Per il Bluetooth, metti il controller in modalità di associazione e apri le impostazioni Bluetooth di Windows. Alcuni controller Nintendo si associano tramite DS4Windows. Consulta la guida introduttiva per le istruzioni relative al tuo modello.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Apri Impostazioni → Componenti per vedere come proseguire con il ripristino di USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Installa HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Installa FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installato</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Stato non disponibile</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>L’autorizzazione dell’amministratore è stata annullata.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Il driver è stato installato. Riavvia Windows per completare la configurazione.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Il driver è stato installato. Arresta e riavvia il servizio dei controller per utilizzarlo.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>L’installazione dei driver non è disponibile nel laboratorio portatile.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>L’uscita del controller virtuale è stata sospesa su richiesta</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER è pronto</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER e usbip-win2 richiedono la configurazione</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Instradamento della riproduzione</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Scegli Audio di gioco per i suoni inviati al controller virtuale, oppure seleziona un’uscita audio di Windows per trasmettere tutto ciò che viene riprodotto su quel dispositivo.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Elaborazione dell’altoparlante Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Instradamento legacy del microfono</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Il LED di disattivazione si accende mentre le sorgenti audio selezionate sono disattivate.</value></data>
 </root>

@@ -7145,4 +7145,28 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>按下觸控板右側</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>設定 DS4Windows 如何使用控制器的動作輸入。</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER 和 USB/IP 為遊戲提供可辨識的虛擬控制器。安裝或修復時，Windows 會要求系統管理員核准。</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>連接控制器</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>使用 USB 連接時，請使用支援資料傳輸的連接線。如果控制器未顯示，請在裝置選項中確認已啟用該控制器類型。</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>使用藍牙時，請先讓控制器進入配對模式，再開啟 Windows 藍牙設定。部分 Nintendo 控制器需透過 DS4Windows 配對。請參閱入門指南，查看適用於您控制器型號的步驟。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>開啟「設定 → 元件」，查看還原 USB/IP 的下一個步驟。</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>安裝 HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>安裝 FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>已安裝</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>無法取得狀態</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>已取消系統管理員核准。</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>驅動程式已安裝。請重新啟動 Windows 以完成設定。</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>驅動程式已安裝。請停止並重新啟動控制器服務以使用該驅動程式。</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>可攜式實驗室中無法安裝驅動程式。</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>虛擬控制器輸出已依使用者選擇暫停</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER 已就緒</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>需要設定 VIIPER 和 usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>播放路由</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>選擇「遊戲音訊」以播放傳送到虛擬控制器的聲音，或選擇 Windows 音訊輸出以串流該裝置播放的所有聲音。</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>藍牙喇叭音訊處理</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>舊版麥克風路由</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選取的音訊目標靜音時，靜音指示燈會亮起。</value></data>
 </root>

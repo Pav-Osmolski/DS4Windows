@@ -7306,4 +7306,28 @@
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>按下触摸板右侧</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>设置 DS4Windows 如何使用手柄的运动输入。</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER 和 USB/IP 为游戏提供可识别的虚拟手柄。安装或修复时，Windows 会请求管理员批准。</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>连接手柄</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>使用 USB 连接时，请使用支持数据传输的线缆。如果手柄未显示，请检查是否已在设备选项中启用该手柄类型。</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>使用蓝牙时，请先让手柄进入配对模式，然后打开 Windows 蓝牙设置。部分 Nintendo 手柄需通过 DS4Windows 配对。有关您所用型号的步骤，请参阅入门指南。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>打开“设置 → 组件”，查看恢复 USB/IP 的下一步。</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>安装 HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>安装 FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>已安装</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>无法获取状态</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>已取消管理员批准。</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>驱动程序已安装。请重新启动 Windows 以完成设置。</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>驱动程序已安装。请停止并重新启动手柄服务以使用该驱动程序。</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>便携实验室中无法安装驱动程序。</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>虚拟手柄输出已按用户选择暂停</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER 已就绪</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>需要设置 VIIPER 和 usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>播放路由</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>选择“游戏音频”以播放发送到虚拟手柄的声音，或选择 Windows 音频输出以串流该设备播放的所有声音。</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>蓝牙扬声器音频处理</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>旧版麦克风路由</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>所选音频目标静音时，静音指示灯会亮起。</value></data>
 </root>

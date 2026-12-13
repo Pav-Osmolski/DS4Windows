@@ -340,6 +340,8 @@ public sealed class ControllerOverviewAudioTests
         foreach (string side in new[] { "Left", "Right" })
         {
             var stick = (Canvas)((FrameworkElement)overview.FindName($"overview{side}Stick")).Parent;
+            Assert.AreEqual(104d, stick.ActualWidth, 0.1);
+            Assert.AreEqual(104d, stick.ActualHeight, 0.1);
             var trigger = (ProgressBar)overview.FindName($"overview{side}Trigger");
             double CenterX(FrameworkElement element) =>
                 element.TranslatePoint(new Point(element.ActualWidth / 2, 0), overview).X;
@@ -350,6 +352,16 @@ public sealed class ControllerOverviewAudioTests
         }
 
         var gyroMode = (ComboBox)overview.FindName("overviewGyroMode");
+        var gyroDescription = (TextBlock)overview.FindName("overviewGyroModeDescription");
+        var output = (ComboBox)overview.FindName("outputControllerCombo");
+        var outputFields = (StackPanel)output.Parent;
+        var outputDescription = (TextBlock)outputFields.Children[outputFields.Children.IndexOf(output) - 1];
+        Assert.AreEqual(DS4WinWPF.Translations.Strings.ResourceManager.GetString("OverviewGyroOutputModeDescription"),
+            gyroDescription.Text);
+        Assert.AreEqual(outputDescription.FontSize, gyroDescription.FontSize);
+        Assert.AreEqual(outputDescription.Margin, gyroDescription.Margin);
+        Assert.AreEqual(outputDescription.Foreground, gyroDescription.Foreground);
+        Assert.IsTrue(gyroDescription.TranslatePoint(new Point(0, gyroDescription.ActualHeight), gyroMode).Y < 0);
         CollectionAssert.AreEqual(
             new[] { GyroOutMode.Controls, GyroOutMode.Mouse, GyroOutMode.MouseJoystick, GyroOutMode.DirectionalSwipe, GyroOutMode.Passthru },
             gyroMode.Items.OfType<ComboBoxItem>().Select(item => (GyroOutMode)item.Tag).ToArray());

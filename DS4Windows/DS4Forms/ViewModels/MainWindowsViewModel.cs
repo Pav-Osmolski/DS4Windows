@@ -18,6 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using DS4Windows;
 using DS4WinWPF.ApiDTO;
+using DS4WinWPF.DS4Forms.Converters;
 using DS4WinWPF.Properties;
 using HttpProgress;
 using System;
@@ -494,14 +495,14 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public int SpeakerVolumePercent
         {
             get => HasValidSelectedDevice
-                ? ByteToPercent(Global.DualSenseSpeakerVolume[selectedController.DevIndex])
+                ? ControllerVolumePercentConverter.ToPercent(Global.DualSenseSpeakerVolume[selectedController.DevIndex])
                 : 0;
             set
             {
                 if (!HasEditableControllerAudio) return;
 
                 int deviceIndex = selectedController.DevIndex;
-                byte converted = PercentToByte(value);
+                byte converted = ControllerVolumePercentConverter.FromPercent(value);
                 if (Global.DualSenseSpeakerVolume[deviceIndex] == converted) return;
                 Global.DualSenseSpeakerVolume[deviceIndex] = converted;
                 SpeakerVolumePercentChanged?.Invoke(this, EventArgs.Empty);
@@ -612,7 +613,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public int HeadphoneVolumePercent
         {
             get => HasValidSelectedDevice
-                ? ByteToPercent(Global.DualSenseHeadphoneVolume[
+                ? ControllerVolumePercentConverter.ToPercent(Global.DualSenseHeadphoneVolume[
                     selectedController.DevIndex])
                 : 0;
             set
@@ -620,7 +621,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 if (!HasEditableControllerAudio) return;
 
                 int deviceIndex = selectedController.DevIndex;
-                byte converted = PercentToByte(value);
+                byte converted = ControllerVolumePercentConverter.FromPercent(value);
                 if (Global.DualSenseHeadphoneVolume[deviceIndex] == converted)
                 {
                     return;
@@ -677,14 +678,14 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public int MicrophoneVolumePercent
         {
             get => HasValidSelectedDevice
-                ? ByteToPercent(Global.DualSenseMicrophoneVolume[selectedController.DevIndex])
+                ? ControllerVolumePercentConverter.ToPercent(Global.DualSenseMicrophoneVolume[selectedController.DevIndex])
                 : 0;
             set
             {
                 if (!HasEditableControllerAudio) return;
 
                 int deviceIndex = selectedController.DevIndex;
-                byte converted = PercentToByte(value);
+                byte converted = ControllerVolumePercentConverter.FromPercent(value);
                 if (Global.DualSenseMicrophoneVolume[deviceIndex] == converted) return;
                 Global.DualSenseMicrophoneVolume[deviceIndex] = converted;
                 MicrophoneVolumePercentChanged?.Invoke(this, EventArgs.Empty);
@@ -1094,12 +1095,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                     requestedSpeakerOutputEnabled, requestedAudioSourceId,
                     releaseAudioHapticsSpeakerOverride));
         }
-
-        private static int ByteToPercent(byte value) =>
-            (int)Math.Round(value / 255.0 * 100.0);
-
-        private static byte PercentToByte(int value) =>
-            (byte)Math.Round(Math.Clamp(value, 0, 100) / 100.0 * 255.0);
 
         private bool fullTabsEnabled = true;
 

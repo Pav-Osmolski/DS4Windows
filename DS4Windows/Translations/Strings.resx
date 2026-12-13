@@ -8852,4 +8852,28 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Right Touchpad Click</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>How DS4Windows uses your controller’s motion.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER and USB/IP provide the virtual controller seen by games. Windows requests administrator approval during installation or repair.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Connect a controller</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>For USB, use a cable that carries data. If your controller is missing, check that its type is enabled in Device Options.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>For Bluetooth, put the controller into pairing mode and open Windows Bluetooth settings. Some Nintendo controllers pair through DS4Windows. See Getting started for the steps for your model.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Open Settings → Components to see the next step for restoring USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Install HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Install FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installed</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status unavailable</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Administrator approval was cancelled.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Driver setup completed. Restart Windows to finish.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Driver setup completed. Stop and start the controller service to use the driver.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Driver setup is unavailable in the portable lab.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtual controller output is paused by choice</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER ready</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER and usbip-win2 need setup</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Playback routing</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Choose Game Audio for sounds sent to the virtual controller, or select a Windows audio output to stream everything played on that device.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth speaker processing</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Legacy microphone routing</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>The mute LED lights up while the selected audio targets are muted.</value></data>
 </root>

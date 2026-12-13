@@ -7135,4 +7135,28 @@ Zálohování : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Kliknutí na pravou stranu touchpadu</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Jak DS4Windows zpracovává pohyb ovladače.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER a USB/IP poskytují virtuální ovladač, který vidí hry. Při instalaci nebo opravě si Windows vyžádá souhlas správce.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Připojit ovladač</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Pro USB použijte datový kabel. Pokud se ovladač nezobrazuje, ověřte, že je jeho typ povolený v možnostech zařízení.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Pro Bluetooth přepněte ovladač do režimu párování a otevřete nastavení Bluetooth ve Windows. Některé ovladače Nintendo se párují přes DS4Windows. Postup pro svůj model najdete v příručce Začínáme.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Další krok k obnovení USB/IP najdete v Nastavení → Součásti.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Nainstalovat HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Nainstalovat FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Nainstalováno</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Stav není k dispozici</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Schválení správcem bylo zrušeno.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Instalace ovladače je hotová. Dokončete ji restartováním Windows.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Instalace ovladače je hotová. Chcete-li ho použít, zastavte a znovu spusťte službu ovladačů.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>V přenosné laboratoři není instalace ovladačů dostupná.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Výstup virtuálního ovladače byl pozastaven na vyžádání</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER je připraven</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER a usbip-win2 vyžadují nastavení</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Směrování přehrávání</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Vyberte Zvuk hry pro zvuky odesílané do virtuálního ovladače, nebo zvolte zvukový výstup Windows a přenášejte vše, co se na něm přehrává.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Zpracování zvuku reproduktoru přes Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Starší směrování mikrofonu</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Kontrolka ztlumení svítí, dokud jsou vybrané zdroje zvuku ztlumené.</value></data>
 </root>

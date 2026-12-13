@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.99](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.99) - 2026-12-13
+
+- Extend **Left Touchpad Click** and **Right Touchpad Click** to emulated DualSense and DualSense Edge. Thanks to [@HRTMC](https://github.com/HRTMC) for confirming that the DualShock 4 bindings work in Starfield and requesting the same mappings for both DualSense outputs in [#194](https://github.com/Pav-Osmolski/DS4Windows/issues/194).
+- Restore wired DualSense Audio Haptics while emulated rumble is idle in both **Accurate** and **Legacy** modes. Thanks to [@Jaashin](https://github.com/Jaashin) for reporting the silent USB output, sharing logs and testing all three rumble modes in [#197](https://github.com/Pav-Osmolski/DS4Windows/issues/197).
+- Enlarge both stick grids in Overview’s Controller Readings card and explain the Gyro Output Mode setting.
+- Redesign **Settings → Updates & tools → Controller/Driver Setup** with live VIIPER and USB/IP status, USB and Bluetooth guidance, and shortcuts to setup logs and troubleshooting. The dialog opens without stopping the controller service. **Settings → Components** shows **Install HidHide** when the driver is missing and keeps the configuration client accessible from the HidHide icon.
+- Align and compact the numeric fields in **Profile Editor → Advanced → Input**. Group **Advanced → Audio** by playback routing, output levels, microphone and mute-button behaviour, use theme-aware labels and percentage sliders, and put NVIDIA AI under microphone noise suppression.
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.98](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.98) - 2026-12-11
 
 - Add **Left Touchpad Click** and **Right Touchpad Click** bindings for emulated DualShock 4. Buttons such as DualShock 3 Select can now send a click with the selected touch position. Thanks to [@HRTMC](https://github.com/HRTMC) for reporting the Starfield POV binding in [#194](https://github.com/Pav-Osmolski/DS4Windows/issues/194).

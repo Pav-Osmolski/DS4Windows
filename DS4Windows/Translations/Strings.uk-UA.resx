@@ -7135,4 +7135,28 @@
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Натискання правої частини сенсорної панелі</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Як DS4Windows використовує рухи контролера.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER та USB/IP забезпечують віртуальний контролер, який бачать ігри. Під час установлення або відновлення Windows запитує дозвіл адміністратора.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Підключення контролера</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Для підключення через USB використовуйте кабель із передаванням даних. Якщо контролер не відображається, перевірте, чи ввімкнено його тип у параметрах пристроїв.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Для підключення через Bluetooth переведіть контролер у режим сполучення та відкрийте параметри Bluetooth у Windows. Деякі контролери Nintendo сполучаються через DS4Windows. Інструкції для своєї моделі знайдете в посібнику з початку роботи.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Відкрийте Налаштування → Компоненти, щоб переглянути наступний крок відновлення USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Установити HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Установити FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Установлено</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Стан недоступний</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Підтвердження адміністратора скасовано.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Драйвер установлено. Перезавантажте Windows, щоб завершити налаштування.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Драйвер установлено. Зупиніть і знову запустіть службу контролерів, щоб використовувати драйвер.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Установлення драйверів у портативній лабораторії недоступне.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Вивід віртуального контролера призупинено за вибором користувача</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER готовий</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER та usbip-win2 потребують налаштування</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Маршрутизація відтворення</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Виберіть «Звук гри» для звуків, що надсилаються на віртуальний контролер, або виберіть вихід Windows, щоб передавати все, що відтворюється на цьому пристрої.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Обробка звуку динаміка через Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Застаріла маршрутизація мікрофона</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Індикатор вимкнення звуку світиться, поки звук вимкнено для вибраних каналів.</value></data>
 </root>

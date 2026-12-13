@@ -7168,4 +7168,28 @@ De backup: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Klik op rechterkant van touchpad</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hoe DS4Windows de beweging van je controller gebruikt.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER en USB/IP leveren de virtuele controller die games herkennen. Windows vraagt om beheerdersgoedkeuring tijdens de installatie of reparatie.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Een controller verbinden</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Gebruik voor USB een datakabel. Zie je de controller niet, controleer dan of het type bij Apparaatopties is ingeschakeld.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Zet de controller voor Bluetooth in de koppelmodus en open de Bluetooth-instellingen van Windows. Sommige Nintendo-controllers koppel je via DS4Windows. Bekijk de handleiding Aan de slag voor de stappen voor jouw model.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Open Instellingen → Componenten voor de volgende stap om USB/IP te herstellen.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide installeren</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput installeren</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status niet beschikbaar</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>De beheerdersgoedkeuring is geannuleerd.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Het stuurprogramma is geïnstalleerd. Start Windows opnieuw op om de installatie te voltooien.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Het stuurprogramma is geïnstalleerd. Stop en start de controllerservice opnieuw om het te gebruiken.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Stuurprogramma’s installeren is niet mogelijk in het draagbare lab.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuele controller-uitvoer is op verzoek gepauzeerd</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER is klaar</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER en usbip-win2 moeten worden ingesteld</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Routering voor afspelen</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Kies Game-audio voor geluid dat naar de virtuele controller wordt gestuurd, of selecteer een Windows-audio-uitvoer om alles te streamen wat via dat apparaat wordt afgespeeld.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Audioverwerking voor Bluetooth-luidspreker</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Oude microfoonroutering</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>De dempingsled brandt zolang de geselecteerde audiokanalen gedempt zijn.</value></data>
 </root>

@@ -5959,15 +5959,16 @@ namespace DS4Windows.InputDevices
             if (conType == ConnectionType.USB)
             {
                 outputReport[0] = OUTPUT_REPORT_ID_USB; // Report ID
-                // 0x01 Set the main motors (also requires flag 0x02)
-                // 0x02 Set the main motors (also requires flag 0x01)
-                // 0x04 Set the right trigger motor
-                // 0x08 Set the left trigger motor
-                // 0x10 Enable modification of audio volume
-                // 0x20 Enable internal speaker (even while headset is connected)
-                // 0x40 Enable modification of microphone volume
-                // 0x80 Enable internal mic (even while headset is connected)
-                outputReport[1] = (byte)((outputState.UseRumble ? 0x0F : 0x0C) | 0x10 | 0x40 |
+                byte lightMotor = currentHap.rumbleState.RumbleMotorStrengthRightLightFast;
+                byte heavyMotor = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow;
+                bool driveRumble = outputState.UseRumble && (lightMotor != 0 || heavyMotor != 0);
+
+                // 0x01 enables compatible rumble. 0x02 disables audio haptics.
+                // Release both when local rumble goes idle, including explicit
+                // zero-motor updates, so USB PCM can drive the actuators again.
+                // 0x04 and 0x08 enable the two trigger commands.
+                // 0x10 and 0x40 update speaker and microphone volumes.
+                outputReport[1] = (byte)((driveRumble ? 0x0F : 0x0C) | 0x10 | 0x40 |
                     (outputState.EnableSpeakerOutput ? DualSenseOutputFlag0AudioControlEnable |
                         (outputState.HeadsetOnlyAudio ?
                             DualSenseOutputFlag0HeadphoneVolumeEnable :
@@ -5983,13 +5984,8 @@ namespace DS4Windows.InputDevices
                     (outputState.MuteLedOverride || outputState.MicrophoneMuteOverride ? 0x01 : 0x00) |
                     (outputState.MicrophoneMuteOverride ? 0x02 : 0x00));
 
-                if (outputState.UseRumble || outputState.UseAccurateRumble)
-                {
-                    // Right? High Freq Motor
-                    outputReport[3] = currentHap.rumbleState.RumbleMotorStrengthRightLightFast;
-                    // Left? Low Freq Motor
-                    outputReport[4] = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow;
-                }
+                outputReport[3] = driveRumble ? lightMotor : (byte)0;
+                outputReport[4] = driveRumble ? heavyMotor : (byte)0;
 
                 // Headphone volume
                 // RC3's internal-speaker state carried the profile byte here.
@@ -6055,7 +6051,7 @@ namespace DS4Windows.InputDevices
                 // 0x01 Enabled LED brightness (value in index 43)
                 // 0x02 Uninterruptable blue LED pulse (action in index 42)
                 // 0x04 Enable improved rumble emulation (Requires 2.24 firmware or newer)
-                outputReport[39] = outputState.UseAccurateRumble ? (byte)0x06 : (byte)0x02;
+                outputReport[39] = driveRumble && outputState.UseAccurateRumble ? (byte)0x06 : (byte)0x02;
 
                 // 0x01 Slowly (2s?) fade to blue (scheduled to when the regular LED settings are active)
                 // 0x02 Slowly (2s?) fade out (scheduled after fade-in completion) with eventual switch back to configured LED color; only a fade-out can cancel the pulse (neither index 2, 0x08, nor turning this off will cancel it!)
