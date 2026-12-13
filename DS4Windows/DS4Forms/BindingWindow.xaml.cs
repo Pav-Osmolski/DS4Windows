@@ -1171,7 +1171,7 @@ namespace DS4WinWPF.DS4Forms
             outputControllerRasterHighlight.Visibility = Visibility.Collapsed;
             outputType = outputType.Normalize();
             configuredOutputType = outputType;
-            touchpadSideOutputButtons.Visibility = outputType == OutContType.ViiperDS4
+            touchpadSideOutputButtons.Visibility = outputType.SupportsTouchpadSideClicks()
                 ? Visibility.Visible : Visibility.Collapsed;
             edgeOutputButtons.Visibility = outputType == OutContType.ViiperDualSenseEdge
                 ? Visibility.Visible : Visibility.Collapsed;

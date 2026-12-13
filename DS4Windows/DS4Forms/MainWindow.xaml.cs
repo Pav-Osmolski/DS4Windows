@@ -3078,34 +3078,19 @@ Suspend support not enabled.", true);
             Process.Start("control", "joy.cpl");
         }
 
-        private async void DriverSetupBtn_Click(object sender, RoutedEventArgs e)
+        private void DriverSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (PortableLabContext.IsActive) return;
-            StartStopBtn.IsEnabled = false;
-            await Task.Run(() =>
+            if (!settingsWrapVM.SystemIntegrationEnabled || componentActionRunning) return;
+            var dialog = new WelcomeDialog
             {
-                if (App.rootHub.running)
-                    App.rootHub.Stop();
-            });
-
-            StartStopBtn.IsEnabled = true;
-            ProcessStartInfo startInfo = new ProcessStartInfo();
-            startInfo.FileName = Global.exelocation;
-            startInfo.Arguments = "-driverinstall";
-            startInfo.Verb = "runas";
-            startInfo.UseShellExecute = true;
-            try
-            {
-                using (Process temp = Process.Start(startInfo))
-                {
-                    temp.WaitForExit();
-                    Global.RefreshHidHideInfo();
-                    Global.RefreshFakerInputInfo();
-
-                    settingsWrapVM.DriverCheckRefresh();
-                }
-            }
-            catch { }
+                Owner = this,
+                ShowInTaskbar = false,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            };
+            dialog.ShowDialog();
+            if (dialog.OpenComponentsRequested)
+                ManageComponents_Click(sender, e);
+            RefreshViiperStatusText();
         }
 
         private void ViiperSetupBtn_Click(object sender, RoutedEventArgs e)

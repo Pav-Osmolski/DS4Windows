@@ -17,6 +17,68 @@ namespace DS4WindowsTests
     {
         public TestContext TestContext { get; set; }
 
+        private static void ValidateDriverSetupDialog(Application application)
+        {
+            var palettes = application.Resources.MergedDictionaries;
+            ResourceDictionary original = palettes[0];
+            try
+            {
+                foreach (ResourceDictionary theme in new[]
+                {
+                    original,
+                    new ResourceDictionary { Source = new Uri("/DS4Windows;component/DS4Forms/Themes/DarkTheme.xaml", UriKind.Relative) },
+                    DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Create(DS4Windows.AppThemeChoice.HighContrast, highContrast: false),
+                })
+                {
+                    palettes[0] = theme;
+                    var dialog = new WelcomeDialog();
+                    try
+                    {
+                        var content = (FrameworkElement)dialog.Content;
+                        var repair = (Button)dialog.FindName("viiperInstallBtn");
+                        var start = (Button)dialog.FindName("viiperStartBtn");
+                        var pausedHelp = (TextBlock)dialog.FindName("pausedOutputHelp");
+                        var hidHideInstall = (Button)dialog.FindName("hidHideInstallBtn");
+                        var hidHideStatus = (TextBlock)dialog.FindName("hidHideStatusText");
+                        var close = (Button)dialog.FindName("closeBtn");
+
+                        var status = new DS4Windows.ViiperPrerequisiteStatus();
+                        dialog.ApplyComponentStatus(status, false, false, false);
+                        ThemeConsistencyValidation.Layout(content, 360, 320);
+                        Assert.AreEqual(dialog.FindResource("SurfaceBackgroundColor"), dialog.Background);
+                        Assert.AreEqual(dialog.FindResource("AccentColor"), repair.Background);
+                        Assert.AreEqual(Visibility.Visible, repair.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, start.Visibility);
+                        Assert.AreEqual(Visibility.Visible, hidHideInstall.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, hidHideStatus.Visibility);
+                        Assert.IsTrue(close.IsCancel);
+                        double footerTop = close.TranslatePoint(new Point(), content).Y;
+
+                        status.UsbipPauseState = "Removed";
+                        dialog.ApplyComponentStatus(status, false, true, true);
+                        ThemeConsistencyValidation.Layout(content, 360, 320);
+                        Assert.AreEqual(Visibility.Collapsed, repair.Visibility);
+                        Assert.AreEqual(Visibility.Visible, pausedHelp.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, hidHideInstall.Visibility);
+                        Assert.AreEqual(Visibility.Visible, hidHideStatus.Visibility);
+                        Assert.AreEqual(footerTop, close.TranslatePoint(new Point(), content).Y, 0.1);
+
+                        status.UsbipPauseState = null;
+                        status.ViiperInstalled = status.ViiperPackageCurrent = status.ViiperStartupTaskReady = true;
+                        status.UsbipInstalled = status.UsbipExecutableSafe = status.UsbipDriverFilesSafe = status.UsbipRuntimeReady = true;
+                        dialog.ApplyComponentStatus(status, true, true, false);
+                        Assert.AreEqual(Visibility.Visible, start.Visibility);
+                        status.ServerRunning = true;
+                        dialog.ApplyComponentStatus(status, false, true, false);
+                        Assert.AreEqual(Visibility.Collapsed, repair.Visibility);
+                        Assert.AreEqual(Visibility.Collapsed, start.Visibility);
+                    }
+                    finally { dialog.Close(); }
+                }
+            }
+            finally { palettes[0] = original; }
+        }
+
         private static void ValidatePresetDialog(Application application)
         {
             var palettes = application.Resources.MergedDictionaries;
@@ -483,6 +545,7 @@ namespace DS4WindowsTests
                         "InverseBoolConverter"]);
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
                     ValidatePresetDialog(application);
+                    ValidateDriverSetupDialog(application);
                     new ContextualHeaderTests().ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
                     Assert.AreEqual(Visibility.Collapsed, banner.Visibility);

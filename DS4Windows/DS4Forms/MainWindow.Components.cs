@@ -141,13 +141,12 @@ public partial class MainWindow
                 }))
             : UiText.Get("Not installed · Helps prevent double input");
         bool hasClient = !string.IsNullOrEmpty(Util.GetHidHideClientPath());
-        componentHidHideButton.Content = UiText.Get(Global.hidHideInstalled ? "Open HidHide…" : "Install HidHide…");
-        componentHidHideButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && (!Global.hidHideInstalled || hasClient);
+        componentHidHideInstallButton.Visibility = Global.hidHideInstalled ? Visibility.Collapsed : Visibility.Visible;
+        componentHidHideInstallButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled;
         componentHidHideLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled && hasClient;
         string hidHideOpenHelp = UiText.Get(!Global.hidHideInstalled ? "Install HidHide to open its configuration client."
             : !hasClient ? "The HidHide configuration client could not be found." : "Open HidHide");
         componentHidHideLogo.ToolTip = hidHideOpenHelp;
-        componentHidHideButton.ToolTip = Global.hidHideInstalled ? hidHideOpenHelp : null;
         recoverHiddenControllersButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled;
 
         string activeHandler = App.rootHub.running ? Global.outputKBMHandler?.GetFullDisplayName() : null;
@@ -259,11 +258,8 @@ public partial class MainWindow
         });
     }
 
-    private async void ComponentHidHide_Click(object sender, RoutedEventArgs e)
-    {
-        if (Global.hidHideInstalled) HidHideBtn_Click(sender, e);
-        else await InstallComponentDriverAsync(hidHide: true);
-    }
+    private async void ComponentHidHideInstall_Click(object sender, RoutedEventArgs e) =>
+        await InstallComponentDriverAsync(hidHide: true);
 
     private async void RecoverHiddenControllers_Click(object sender, RoutedEventArgs e)
     {

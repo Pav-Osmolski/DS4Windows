@@ -13663,24 +13663,30 @@ namespace DS4Windows
             packet[6] = BuildDPadBits(state);
             packet[7] = l2;
             packet[8] = r2;
-            DS4State.TrackPadTouch firstTouch = state.TrackPadTouch0;
-            DS4State.TrackPadTouch secondTouch = state.TrackPadTouch1;
-            TouchpadClickSides clickSides = state.OutputTouchpadClickSides;
-            if (clickSides != TouchpadClickSides.None)
-            {
-                // A mapped click supplies its own contact positions. Raw touches
-                // from the physical pad resume as soon as the binding is released.
-                const short leftCenter = 480, rightCenter = 1440, verticalCenter = 471;
-                bool hasLeft = (clickSides & TouchpadClickSides.Left) != 0;
-                firstTouch = new() { IsActive = true, X = hasLeft ? leftCenter : rightCenter, Y = verticalCenter };
-                secondTouch = clickSides == (TouchpadClickSides.Left | TouchpadClickSides.Right)
-                    ? new() { IsActive = true, X = rightCenter, Y = verticalCenter }
-                    : default;
-            }
+            var (firstTouch, secondTouch) = GetOutputTouchContacts(state, verticalCenter: 471);
             WriteTouch(packet, 9, firstTouch, 1920, 942);
             WriteTouch(packet, 14, secondTouch, 1920, 942);
             WriteSonyMotion(packet, 19, state, 0, 0);
             return packet;
+        }
+
+        private static (DS4State.TrackPadTouch First, DS4State.TrackPadTouch Second) GetOutputTouchContacts(
+            DS4State state, short verticalCenter)
+        {
+            TouchpadClickSides sides = state.OutputTouchpadClickSides;
+            if (sides == TouchpadClickSides.None)
+                return (state.TrackPadTouch0, state.TrackPadTouch1);
+
+            // Mapped clicks supply their own positions while held. Keep each
+            // side's identity stable as it moves between the two contact slots.
+            var left = new DS4State.TrackPadTouch { IsActive = true, X = 480, Y = verticalCenter, RawTrackingNum = 126 };
+            var right = new DS4State.TrackPadTouch { IsActive = true, X = 1440, Y = verticalCenter, RawTrackingNum = 127 };
+            return sides switch
+            {
+                TouchpadClickSides.Left => (left, default),
+                TouchpadClickSides.Right => (right, default),
+                _ => (left, right),
+            };
         }
 
         private static byte[] BuildDualSense(DS4State state, int device, ViiperVirtualDeviceType type)
@@ -13721,7 +13727,9 @@ namespace DS4Windows
                 r2 = 1;
             }
 
-            uint buttons = BuildDualSenseButtons(state) &
+            bool hasSonyTouchpad = type is ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge;
+            bool hasMappedClick = hasSonyTouchpad && state.OutputTouchpadClickSides != TouchpadClickSides.None;
+            uint buttons = BuildDualSenseButtons(state, hasMappedClick) &
                 ~(ViiperMappedInputState.L2ButtonMask |
                     ViiperMappedInputState.R2ButtonMask);
             if (l2 != 0)
@@ -13733,6 +13741,10 @@ namespace DS4Windows
                 buttons |= ViiperMappedInputState.R2ButtonMask;
             }
 
+            var (firstTouch, secondTouch) = hasMappedClick
+                ? GetOutputTouchContacts(state, verticalCenter: 540)
+                : (state.TrackPadTouch0, state.TrackPadTouch1);
+
             ViiperMappedInputState mapped = new()
             {
                 LX = lx,
@@ -13743,8 +13755,8 @@ namespace DS4Windows
                 DPad = BuildDPadBits(state),
                 L2 = l2,
                 R2 = r2,
-                Touch0 = BuildMappedTouch(state.TrackPadTouch0, 1920, 1080),
-                Touch1 = BuildMappedTouch(state.TrackPadTouch1, 1920, 1080),
+                Touch0 = BuildMappedTouch(firstTouch, 1920, 1080),
+                Touch1 = BuildMappedTouch(secondTouch, 1920, 1080),
                 RawInputStatus = state.DualSenseRawInputStatus,
             };
 
@@ -13945,7 +13957,7 @@ namespace DS4Windows
             return buttons;
         }
 
-        private static uint BuildDualSenseButtons(DS4State state)
+        private static uint BuildDualSenseButtons(DS4State state, bool hasMappedClick)
         {
             uint buttons = 0;
             if (state.Square) buttons |= 0x00000010;
@@ -13962,7 +13974,7 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x00008000;
             if (state.PS) buttons |= 0x00010000;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x00020000;
+            if (state.OutputTouchButton || hasMappedClick) buttons |= 0x00020000;
             if (state.Mute) buttons |= 0x00040000;
             if (state.FnL) buttons |= 0x00100000;
             if (state.FnR) buttons |= 0x00200000;

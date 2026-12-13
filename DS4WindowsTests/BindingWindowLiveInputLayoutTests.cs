@@ -234,7 +234,7 @@ public sealed class BindingWindowLiveInputLayoutTests
                 }
                 ValidateRenderedBindingWindow(theme, BindingWindow.ExposeMode.Full,
                     false, false, resultsDirectory, renderedFiles, genericJoystick: true);
-                if (theme == "Dark") ValidateDualShock4TouchpadChoices();
+                if (theme == "Dark") ValidatePlayStationTouchpadChoices();
             }
         }
         finally
@@ -245,19 +245,21 @@ public sealed class BindingWindowLiveInputLayoutTests
         }
     }
 
-    private static void ValidateDualShock4TouchpadChoices()
+    private static void ValidatePlayStationTouchpadChoices()
     {
         const int slot = Global.TEST_PROFILE_INDEX;
         var previous = Global.outDevTypeTemp[slot];
         try
         {
-            Global.outDevTypeTemp[slot] = OutContType.ViiperDS4;
+
+            foreach (OutContType type in new[] { OutContType.ViiperDS4, OutContType.ViiperDualSense, OutContType.ViiperDualSenseEdge })
             foreach (var (name, label, output) in new[]
             {
                 ("touchpadClickLeftBtn", "Left Touchpad Click", X360Controls.TouchpadClickLeft),
                 ("touchpadClickRightBtn", "Right Touchpad Click", X360Controls.TouchpadClickRight),
             })
             {
+                Global.outDevTypeTemp[slot] = type;
                 var settings = new DS4ControlSettings(DS4Controls.Share);
                 var window = new BindingWindow(slot, settings, BindingWindow.ExposeMode.Full);
                 bool closed = false;

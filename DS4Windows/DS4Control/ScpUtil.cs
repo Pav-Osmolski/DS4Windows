@@ -95,6 +95,9 @@ namespace DS4Windows
             };
         }
 
+        internal static bool SupportsTouchpadSideClicks(this OutContType type) =>
+            type.Normalize() is OutContType.ViiperDS4 or OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge;
+
         public static string ToDisplayName(this OutContType type)
         {
             return type.Normalize() switch

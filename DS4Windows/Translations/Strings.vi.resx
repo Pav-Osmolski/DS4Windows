@@ -7140,4 +7140,28 @@ Backup : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Nhấn bên phải bàn di cảm ứng</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cách DS4Windows sử dụng chuyển động của tay cầm.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER và USB/IP cung cấp tay cầm ảo mà trò chơi nhận diện. Windows sẽ yêu cầu quyền quản trị khi cài đặt hoặc sửa chữa.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Kết nối tay cầm</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Để kết nối qua USB, hãy dùng cáp truyền dữ liệu. Nếu tay cầm không xuất hiện, hãy kiểm tra xem loại tay cầm đã được bật trong Tùy chọn thiết bị chưa.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Để kết nối qua Bluetooth, hãy bật chế độ ghép đôi trên tay cầm và mở cài đặt Bluetooth của Windows. Một số tay cầm Nintendo được ghép đôi qua DS4Windows. Xem hướng dẫn bắt đầu để biết các bước cho mẫu tay cầm của bạn.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Mở Cài đặt → Thành phần để xem bước tiếp theo để khôi phục USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Cài đặt HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Cài đặt FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Đã cài đặt</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Không xem được trạng thái</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Đã hủy phê duyệt của quản trị viên.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Đã cài đặt trình điều khiển. Khởi động lại Windows để hoàn tất thiết lập.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Đã cài đặt trình điều khiển. Dừng rồi khởi động lại dịch vụ tay cầm để sử dụng trình điều khiển.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Không thể cài đặt trình điều khiển trong môi trường thử nghiệm di động.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Đầu ra tay cầm ảo đã được tạm dừng theo lựa chọn của người dùng</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER đã sẵn sàng</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>Cần thiết lập VIIPER và usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Định tuyến phát âm thanh</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Chọn Âm thanh trò chơi để phát âm thanh gửi đến tay cầm ảo, hoặc chọn một đầu ra âm thanh Windows để truyền mọi âm thanh phát trên thiết bị đó.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Xử lý âm thanh loa Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Định tuyến micrô kiểu cũ</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Đèn LED tắt tiếng sáng khi các đích âm thanh đã chọn bị tắt tiếng.</value></data>
 </root>

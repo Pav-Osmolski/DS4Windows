@@ -7162,4 +7162,28 @@ Le backup : </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Clic côté droit du pavé tactile</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Comment DS4Windows utilise les mouvements de votre manette.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER et USB/IP fournissent la manette virtuelle détectée par les jeux. Windows demande une autorisation administrateur pendant l’installation ou la réparation.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Connecter une manette</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Pour une connexion USB, utilisez un câble de données. Si votre manette n’apparaît pas, vérifiez que son type est activé dans les options des périphériques.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Pour le Bluetooth, placez la manette en mode association et ouvrez les paramètres Bluetooth de Windows. Certaines manettes Nintendo s’associent dans DS4Windows. Le guide de démarrage indique la procédure pour votre modèle.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Ouvrez Paramètres → Composants pour voir la prochaine étape de restauration d’USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Installer HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Installer FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installé</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>État indisponible</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>L’autorisation administrateur a été annulée.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Le pilote a été installé. Redémarrez Windows pour terminer la configuration.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Le pilote a été installé. Arrêtez puis relancez le service de manettes pour utiliser le pilote.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>L’installation des pilotes est indisponible dans le laboratoire portable.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>La sortie de manette virtuelle a été mise en pause à la demande</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER est prêt</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER et usbip-win2 nécessitent une configuration</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Routage de la lecture</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Choisissez Audio du jeu pour les sons envoyés à la manette virtuelle, ou sélectionnez une sortie audio Windows pour diffuser tout ce qui est lu sur ce périphérique.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Traitement du haut-parleur Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Ancien routage du microphone</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Le voyant de sourdine reste allumé tant que les cibles audio sélectionnées sont coupées.</value></data>
 </root>

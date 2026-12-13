@@ -876,7 +876,7 @@ namespace DS4WinWPF
                 }
 
                 CreateBaseThread();
-                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog(true);
+                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog();
                 dialog.ShowDialog();
                 runShutdown = false;
                 exitApp = true;

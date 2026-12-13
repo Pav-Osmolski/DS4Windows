@@ -7139,4 +7139,28 @@ i backup: </value>
   <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
     <value>Kliknięcie po prawej stronie panelu dotykowego</value>
   </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Określa, jak DS4Windows wykorzystuje ruch kontrolera.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER i USB/IP udostępniają wirtualny kontroler widoczny w grach. Podczas instalacji lub naprawy system Windows prosi o zgodę administratora.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Podłącz kontroler</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Do połączenia USB użyj kabla do przesyłania danych. Jeśli kontroler się nie pojawia, sprawdź, czy jego typ jest włączony w opcjach urządzeń.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Aby połączyć się przez Bluetooth, włącz tryb parowania na kontrolerze i otwórz ustawienia Bluetooth w systemie Windows. Niektóre kontrolery Nintendo paruje się w DS4Windows. Instrukcje dla swojego modelu znajdziesz w przewodniku Pierwsze kroki.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Otwórz Ustawienia → Składniki, aby sprawdzić kolejny krok przywracania USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Zainstaluj HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Zainstaluj FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Zainstalowano</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Stan niedostępny</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Anulowano zatwierdzenie przez administratora.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Sterownik jest zainstalowany. Uruchom ponownie system Windows, aby zakończyć konfigurację.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Sterownik jest zainstalowany. Zatrzymaj i uruchom ponownie usługę kontrolerów, aby z niego korzystać.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Instalacja sterowników jest niedostępna w przenośnym laboratorium.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Wyjście wirtualnego kontrolera wstrzymano na życzenie</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER jest gotowy</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER i usbip-win2 wymagają konfiguracji</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Przekierowanie odtwarzania</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Wybierz Dźwięk gry, aby przesyłać dźwięki kierowane do wirtualnego kontrolera, lub wybierz wyjście audio systemu Windows, aby przesyłać wszystko, co jest odtwarzane na tym urządzeniu.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Przetwarzanie dźwięku głośnika przez Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Starsze przekierowanie mikrofonu</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Dioda wyciszenia świeci, gdy wybrane kanały dźwięku są wyciszone.</value></data>
 </root>
