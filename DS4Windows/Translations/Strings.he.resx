@@ -7162,4 +7162,16 @@
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>עיבוד שמע לרמקול ב־Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>ניתוב מיקרופון מדור קודם</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>נורית ההשתקה דולקת כאשר יעדי השמע שנבחרו מושתקים.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>לא זוהה</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>מושהה</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>לבקר הזה אין אפשרויות ייחודיות.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>פריסת כרטיסים</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>משתנה</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>עמודה אחת</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>שתי עמודות</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>שינוי סדר הכרטיסים</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>עמודה שמאלית</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>עמודה ימנית</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>נעילת מיקומי הכרטיסים</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>גרירה להזזת הכרטיס</value></data>
 </root>

@@ -7164,4 +7164,16 @@ Backup : </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Xử lý âm thanh loa Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Định tuyến micrô kiểu cũ</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Đèn LED tắt tiếng sáng khi các đích âm thanh đã chọn bị tắt tiếng.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Không phát hiện</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Tay cầm này không có tùy chọn riêng.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Bố cục thẻ</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Linh hoạt</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 cột</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 cột</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Sắp xếp lại thẻ</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Cột trái</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Cột phải</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Khóa vị trí thẻ</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kéo để di chuyển thẻ</value></data>
 </root>

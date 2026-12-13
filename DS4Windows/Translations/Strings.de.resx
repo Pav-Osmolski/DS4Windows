@@ -7161,4 +7161,16 @@ Das Backup: </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-Lautsprecherverarbeitung</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Herkömmliches Mikrofonrouting</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Die Stumm-LED leuchtet, solange die ausgewählten Audioziele stummgeschaltet sind.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nicht erkannt</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Pausiert</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Für diesen Controller gibt es keine gerätespezifischen Optionen.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kartenlayout</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 Spalte</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 Spalten</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Karten neu anordnen</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Linke Spalte</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Rechte Spalte</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kartenpositionen sperren</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Karte zum Verschieben ziehen</value></data>
 </root>

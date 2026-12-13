@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Xml;
 using DS4Windows;
 
@@ -51,6 +52,38 @@ public sealed class DualShock3OutputTests
         Assert.IsNull(mapped.DS3Motion);
         CollectionAssert.AreEqual(new byte[] { 2, 0, 2, 0, 2, 113, 2, 0 },
             DualShock3OutputReport.Build(mapped, -1)[41..49]);
+    }
+
+    [TestMethod]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.0", 623, 594, 400, 430)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.15.0", 400, 430, 623, 594)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.5.1.0", 623, 430, 400, 430)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0", 512, 512, 511, 512)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0", 1023, 0, 0, 1023)]
+    [DataRow("Sony", "3.28.0", 623, 594, 623, 594)]
+    [DataRow("Nefarius Software Solutions e.U.", "", 623, 594, 623, 594)]
+    public void VirtualUsbReportsUseTheCorrectMotionSignsForTheInputDriver(
+        string provider, string version, int x, int yaw, int expectedX, int expectedYaw)
+    {
+        const ushort y = 470, z = 399;
+        byte[] sxs = new byte[8];
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs, (ushort)x);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(2), y);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(4), z);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(6), (ushort)yaw);
+        var input = new DS4State
+        {
+            DS3Motion = DS3MotionSample.ReadSxs(sxs, DS3MotionSample.GetInputFormat(provider, version)),
+        };
+        var output = new DS4State();
+        input.CopyExtrasTo(output);
+
+        byte[] report = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock3, output, -1);
+        ReadOnlySpan<byte> motion = report.AsSpan(41);
+        Assert.AreEqual((ushort)expectedX, BinaryPrimitives.ReadUInt16BigEndian(motion));
+        Assert.AreEqual(y, BinaryPrimitives.ReadUInt16BigEndian(motion[2..]));
+        Assert.AreEqual(z, BinaryPrimitives.ReadUInt16BigEndian(motion[4..]));
+        Assert.AreEqual((ushort)expectedYaw, BinaryPrimitives.ReadUInt16BigEndian(motion[6..]));
     }
 
     [TestMethod]

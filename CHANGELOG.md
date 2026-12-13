@@ -7,6 +7,17 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.100](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.100) - 2026-12-13
+
+- Restore automatic stick recalibration in **Profile Editor → Axis Config**. It reads fresh input from the editor's connected controller and saves the offset with the profile. Thanks to [@Hugs288](https://github.com/Hugs288) for reporting the error from multiple entry points in [#201](https://github.com/Pav-Osmolski/DS4Windows/issues/201).
+- Correct reversed tilt and yaw on virtual DualShock 3 output by accounting for the input driver's motion conversion. Thanks to [@HRTMC](https://github.com/HRTMC) for comparing the physical and virtual controllers and confirming the DsHidMini version in [#200](https://github.com/Pav-Osmolski/DS4Windows/issues/200).
+- Show the USB/IP driver version and readiness on its own line in **Controller/Driver Setup**.
+- Redesign **Device Options** with theme-aware switches, controller artwork, and a layout that adapts to the window width and visible options.
+- Choose a variable, one-column, or two-column layout in **Customize Overview**. Rearrange cards with drag handles or arrow buttons, and lock positions to turn off dragging.
+- Make **Profile Editor → Advanced → Audio** cards fill the page width while keeping their fields grouped on the left.
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.99](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.99) - 2026-12-13
 
 - Extend **Left Touchpad Click** and **Right Touchpad Click** to emulated DualSense and DualSense Edge. Thanks to [@HRTMC](https://github.com/HRTMC) for confirming that the DualShock 4 bindings work in Starfield and requesting the same mappings for both DualSense outputs in [#194](https://github.com/Pav-Osmolski/DS4Windows/issues/194).

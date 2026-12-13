@@ -7159,4 +7159,16 @@
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Обробка звуку динаміка через Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Застаріла маршрутизація мікрофона</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Індикатор вимкнення звуку світиться, поки звук вимкнено для вибраних каналів.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Не виявлено</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Призупинено</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Для цього контролера немає окремих параметрів.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Розташування карток</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Змінне</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 стовпець</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 стовпці</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Змінити порядок карток</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Лівий стовпець</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Правий стовпець</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закріпити позиції карток</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетягніть картку, щоб перемістити її</value></data>
 </root>

@@ -7163,4 +7163,16 @@ Backup : </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth スピーカーの音声処理</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>従来のマイク ルーティング</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選択した音声がミュートされている間、ミュート LED が点灯します。</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>検出されません</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>このコントローラー固有のオプションはありません。</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>カードのレイアウト</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>可変</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 列</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 列</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>カードを並べ替える</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>左の列</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>右の列</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>カードの位置を固定する</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>ドラッグしてカードを移動</value></data>
 </root>

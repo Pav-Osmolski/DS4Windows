@@ -8,25 +8,18 @@
         lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
         lex:ResxLocalizationProvider.DefaultDictionary="Strings"
         mc:Ignorable="d"
-        ResizeMode="NoResize"
-        Title="{lex:Loc Strings:UI_5F332B826E7C4FED}" Height="140" Width="300"
+        ResizeMode="NoResize" SizeToContent="Height" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Title="{lex:Loc StickCalibration}" Width="390"
         Style="{DynamicResource WindowStyle}">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition Width="50px" />
-            <ColumnDefinition Width="50px" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition Height="30px" />
-        </Grid.RowDefinitions>
-
-        <TextBlock Grid.ColumnSpan="3"
-                   Padding="5" TextWrapping="Wrap" Text="{lex:Loc Strings:UI_21EE11F32FCAD72D}">
-        </TextBlock>
-
-        <Button Grid.Row="1" Grid.Column="1" Content="{lex:Loc Strings:UI_19766ED6CCB2F4A3}" Click="CloseButton_OnClick" Margin="0 0 3 3" />
-        <Button Grid.Row="1" Grid.Column="2" Content="{lex:Loc Strings:UI_1509F561F2416598}" Click="SaveButton_OnClick" Margin="0 0 3 3"/>
-    </Grid>
+    <StackPanel Margin="20">
+        <TextBlock TextWrapping="Wrap" Text="{lex:Loc Strings:UI_21EE11F32FCAD72D}" />
+        <TextBlock x:Name="inputStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" MinHeight="18"
+                   Foreground="{DynamicResource MutedForegroundColor}" Margin="0,8,0,12" />
+        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+            <Button Content="{lex:Loc Strings:UI_19766ED6CCB2F4A3}" Click="CloseButton_OnClick"
+                    IsCancel="True" Margin="0,0,8,0" Style="{DynamicResource BridgeSecondaryButtonStyle}" />
+            <Button x:Name="saveButton" Content="{lex:Loc Strings:UI_1509F561F2416598}" Click="SaveButton_OnClick"
+                    IsDefault="True" IsEnabled="False" Style="{DynamicResource BridgePrimaryButtonStyle}" />
+        </StackPanel>
+    </StackPanel>
 </Window>

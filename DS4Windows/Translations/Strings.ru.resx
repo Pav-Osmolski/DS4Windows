@@ -7200,4 +7200,16 @@
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Обработка звука динамика через Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Устаревшая маршрутизация микрофона</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Индикатор отключения звука горит, пока звук отключён у выбранных устройств.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Не обнаружен</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Приостановлено</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Для этого контроллера нет отдельных настроек.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Расположение карточек</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Переменное</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 столбец</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 столбца</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Изменить порядок карточек</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Левый столбец</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Правый столбец</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закрепить позиции карточек</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетащите карточку, чтобы переместить её</value></data>
 </root>

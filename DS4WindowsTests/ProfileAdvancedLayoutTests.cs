@@ -79,6 +79,16 @@ public sealed class ProfileAdvancedLayoutTests
                         var output = (ComboBox)root.FindName("profileAdvancedAudioOutput");
                         var usbSpeaker = (ComboBox)root.FindName("profileAdvancedUsbSpeaker");
                         Assert.AreEqual(source.ActualWidth, output.ActualWidth, 0.1);
+                        var form = Visuals(page).OfType<ContentControl>()
+                            .Where(control => ReferenceEquals(control.Style, root.FindResource("ProfileAudioFormContent")))
+                            .ToArray();
+                        Assert.HasCount(4, form);
+                        foreach (var group in form)
+                        {
+                            var card = (Border)group.Parent;
+                            Assert.AreEqual(page.ViewportWidth - 12, card.ActualWidth, 0.5);
+                            Assert.AreEqual(Math.Min(card.ActualWidth - 38, 722), ((FrameworkElement)group.Content).ActualWidth, 0.5);
+                        }
                         Assert.AreEqual(source.TranslatePoint(new Point(), root).X, usbSpeaker.TranslatePoint(new Point(), root).X, 0.1);
                         var processing = (ComboBox)root.FindName("profileAdvancedDynamicRange");
                         var suppression = (ComboBox)root.FindName("profileAdvancedNoiseSuppression");

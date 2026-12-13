@@ -7169,4 +7169,16 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>藍牙喇叭音訊處理</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>舊版麥克風路由</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選取的音訊目標靜音時，靜音指示燈會亮起。</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>未偵測到</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>已暫停</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>此控制器沒有專屬選項。</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>卡片版面配置</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>自適應</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 欄</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 欄</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>重新排列卡片</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>左欄</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>右欄</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>鎖定卡片位置</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖曳以移動卡片</value></data>
 </root>

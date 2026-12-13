@@ -7188,4 +7188,16 @@ Example: whyme_DS4Windows</value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Επεξεργασία ήχου ηχείου Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Δρομολόγηση μικροφώνου παλαιού τύπου</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Η λυχνία σίγασης ανάβει όσο οι επιλεγμένοι στόχοι ήχου είναι σε σίγαση.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Δεν εντοπίστηκε</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Σε παύση</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Αυτό το χειριστήριο δεν έχει ειδικές επιλογές.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Διάταξη καρτών</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Μεταβλητή</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 στήλη</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 στήλες</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Αναδιάταξη καρτών</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Αριστερή στήλη</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Δεξιά στήλη</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Κλείδωμα θέσεων καρτών</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Σύρετε για μετακίνηση της κάρτας</value></data>
 </root>

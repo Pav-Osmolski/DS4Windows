@@ -37,6 +37,7 @@ namespace DS4WindowsTests
                         var content = (FrameworkElement)dialog.Content;
                         var repair = (Button)dialog.FindName("viiperInstallBtn");
                         var start = (Button)dialog.FindName("viiperStartBtn");
+                        var usbipStatus = (TextBlock)dialog.FindName("usbipStatusText");
                         var pausedHelp = (TextBlock)dialog.FindName("pausedOutputHelp");
                         var hidHideInstall = (Button)dialog.FindName("hidHideInstallBtn");
                         var hidHideStatus = (TextBlock)dialog.FindName("hidHideStatusText");
@@ -52,6 +53,7 @@ namespace DS4WindowsTests
                         Assert.AreEqual(Visibility.Visible, hidHideInstall.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, hidHideStatus.Visibility);
                         Assert.IsTrue(close.IsCancel);
+                        Assert.AreEqual("USB/IP · " + DS4Windows.UiText.Get("Not detected"), usbipStatus.Text);
                         double footerTop = close.TranslatePoint(new Point(), content).Y;
 
                         status.UsbipPauseState = "Removed";
@@ -61,17 +63,27 @@ namespace DS4WindowsTests
                         Assert.AreEqual(Visibility.Visible, pausedHelp.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, hidHideInstall.Visibility);
                         Assert.AreEqual(Visibility.Visible, hidHideStatus.Visibility);
+                        Assert.AreEqual("USB/IP · " + DS4Windows.UiText.Get("Paused"), usbipStatus.Text);
                         Assert.AreEqual(footerTop, close.TranslatePoint(new Point(), content).Y, 0.1);
 
                         status.UsbipPauseState = null;
                         status.ViiperInstalled = status.ViiperPackageCurrent = status.ViiperStartupTaskReady = true;
+                        status.UsbipVersion = "0.9.8.1";
                         status.UsbipInstalled = status.UsbipExecutableSafe = status.UsbipDriverFilesSafe = status.UsbipRuntimeReady = true;
                         dialog.ApplyComponentStatus(status, true, true, false);
                         Assert.AreEqual(Visibility.Visible, start.Visibility);
+                        Assert.AreEqual("USB/IP · 0.9.8.1 · " + DS4Windows.UiText.Get("Ready"), usbipStatus.Text);
                         status.ServerRunning = true;
                         dialog.ApplyComponentStatus(status, false, true, false);
                         Assert.AreEqual(Visibility.Collapsed, repair.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, start.Visibility);
+
+                        status.UsbipDriverFilesSafe = false;
+                        dialog.ApplyComponentStatus(status, false, true, false);
+                        Assert.AreEqual("USB/IP · 0.9.8.1 · " + DS4Windows.UiText.Get("Needs attention"), usbipStatus.Text);
+
+                        dialog.ApplyComponentStatus(null, false, null, null);
+                        Assert.AreEqual("USB/IP · " + DS4Windows.UiText.Get("Status unavailable"), usbipStatus.Text);
                     }
                     finally { dialog.Close(); }
                 }
@@ -384,7 +396,17 @@ namespace DS4WindowsTests
             }
         }
 
-        private static void ValidateControllerSettingsDialogs(Application application)
+        private sealed class DeviceOptionsTestController : DS4Windows.DS4Device
+        {
+            internal DeviceOptionsTestController()
+                : base("DualSense", DS4Windows.InputDevices.InputDeviceType.DualSense, DS4Windows.ConnectionType.USB)
+            {
+                optionsStore = new DS4Windows.DualSenseControllerOptions(DeviceType);
+            }
+        }
+
+        private static void ValidateControllerSettingsDialogs(Application application, string resultsDirectory,
+            System.Collections.Generic.ICollection<string> renderedFiles)
         {
             var service = (DS4Windows.ControlService)System.Runtime.CompilerServices.RuntimeHelpers
                 .GetUninitializedObject(typeof(DS4Windows.ControlService));
@@ -401,6 +423,7 @@ namespace DS4WindowsTests
                     var loggingSettings = (DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel)System.Runtime.CompilerServices.RuntimeHelpers
                         .GetUninitializedObject(typeof(DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel));
                     var devices = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
+                    var detectedDevice = new DeviceOptionsTestController();
                     try
                     {
                         var logging = (CheckBox)devices.FindName("viiperDebugLoggingCheckBox");
@@ -437,7 +460,9 @@ namespace DS4WindowsTests
                         devices.RefreshDetectedControllers();
                         StringAssert.Contains(emptyGuidance.Text, "USB or Bluetooth");
 
-                        controllerList.ItemsSource = new[] { new { IdText = "DualSense" } };
+                        var detectedController = new { IdText = "DualSense (01:23:45:67:89:AB)", Name = "DualSense",
+                            Identity = "01:23:45:67:89:AB", Artwork = (ImageSource)null };
+                        controllerList.ItemsSource = new[] { detectedController };
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         var moonlight = (CheckBox)devices.FindName("moonlightSupportCheckBox");
@@ -460,6 +485,15 @@ namespace DS4WindowsTests
                         controllerList.SelectedIndex = 0;
                         Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
                         controllerList.SelectedIndex = -1;
+                        Assert.AreEqual(SizeToContent.Height, devices.SizeToContent);
+                        var dialogContent = (FrameworkElement)devices.Content;
+                        dialogContent.Measure(new Size(devices.Width, double.PositiveInfinity));
+                        double compactHeight = dialogContent.DesiredSize.Height;
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, compactHeight);
+                        var closeBtn = (Button)devices.FindName("closeBtn");
+                        var supportCard = (FrameworkElement)devices.FindName("controllerSupportCard");
+                        double supportBottom = supportCard.TranslatePoint(new Point(0, supportCard.ActualHeight), dialogContent).Y;
+                        Assert.AreEqual(14d, closeBtn.TranslatePoint(new Point(), dialogContent).Y - supportBottom, 0.1);
                         var row = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(0);
                         var inset = row.TranslatePoint(new Point(), controllerList);
                         Assert.AreEqual(inset.Y, controllerList.ActualHeight - inset.Y - row.ActualHeight, 1d,
@@ -467,19 +501,49 @@ namespace DS4WindowsTests
                         Assert.AreEqual(inset.X, controllerList.ActualWidth - inset.X - row.ActualWidth, 1d,
                             "A single detected controller must have equal space to the left and right.");
 
-                        controllerList.ItemsSource = Enumerable.Repeat(new { IdText = "DualSense" }, 8).ToArray();
+                        service.DS4Controllers = new[] { detectedDevice };
+                        devices.RefreshDetectedControllers();
+                        controllerList.SelectedIndex = 0;
+                        var details = (TabControl)devices.FindName("deviceSettingsTabControl");
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, devices.Height - SystemParameters.WindowCaptionHeight -
+                            2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
+                        dialogContent.Measure(new Size(devices.Width, double.PositiveInfinity));
+                        double contentHeight = dialogContent.DesiredSize.Height;
+                        Assert.IsGreaterThan(compactHeight, contentHeight);
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                        Assert.IsNotNull(((DS4WinWPF.DS4Forms.ViewModels.DeviceListItem)controllerList.SelectedItem).Artwork);
+                        Assert.AreEqual(2, details.SelectedIndex);
+                        Assert.IsNotNull(details.Template.FindName("PART_SelectedContentHost", details));
+                        var ledChoices = ThemeConsistencyValidation.Visuals(details).OfType<ComboBox>().ToArray();
+                        Assert.HasCount(2, ledChoices);
+                        Assert.IsTrue(ledChoices.All(choice => choice.Items.Count > 0));
+                        Assert.AreEqual(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight, 0.1,
+                            "One detected controller and its options should fit at the default window size.");
+                        string imagePath = System.IO.Path.Combine(resultsDirectory, useDarkTheme ? "device-options-dark.png" : "device-options-light.png");
+                        ThemeConsistencyValidation.Save(dialogContent, imagePath, (int)devices.Width, (int)contentHeight,
+                            (Brush)devices.FindResource("SurfaceBackgroundColor"));
+                        renderedFiles.Add(imagePath);
+                        controllerList.SelectedIndex = -1;
+
+                        controllerList.ItemsSource = Enumerable.Repeat(detectedController, 8).ToArray();
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         var controllerScroll = ThemeConsistencyValidation.Visuals(controllerList).OfType<ScrollViewer>().First();
                         Assert.IsGreaterThan(0d, controllerScroll.ScrollableHeight, "Long controller lists must scroll.");
-                        var details = (TabControl)devices.FindName("deviceSettingsTabControl");
-                        Assert.IsNotNull(details.Template.FindName("PART_SelectedContentHost", details));
                         controllerList.ItemsSource = Array.Empty<object>();
                         Assert.AreEqual(Visibility.Visible, emptyGuidance.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
+                        var secondary = (FrameworkElement)devices.FindName("deviceOptionsSecondary");
+                        Assert.AreEqual(1, Grid.GetColumn(secondary));
+                        ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.MinWidth, 420);
+                        Assert.AreEqual(1, Grid.GetRow(secondary));
+                        Assert.AreEqual(2, Grid.GetColumnSpan(secondary));
+                        Assert.IsGreaterThan(0d, ((ScrollViewer)devices.FindName("deviceOptionsScroll")).ScrollableHeight);
                     }
                     finally
                     {
+                        detectedDevice.optionsStore = null;
+                        service.DS4Controllers = Array.Empty<DS4Windows.DS4Device>();
                         service.running = false;
                         devices.Close();
                     }
@@ -601,7 +665,7 @@ namespace DS4WindowsTests
                             "phaseText")).Text);
                     ValidateViiperSetupWindows(application, repairPrompt, missingPrompt, setupProgress);
                     ValidateProfileEditorLightbarLifecycle(application, resultsDirectory, renderedFiles);
-                    ValidateControllerSettingsDialogs(application);
+                    ValidateControllerSettingsDialogs(application, resultsDirectory, renderedFiles);
                     Switch2StickCalibrationEditorTests.ValidateStickCalibrationWindow(application);
                     BindingWindowLiveInputLayoutTests.ValidateRenderedBindingWindows(
                         application, resultsDirectory, renderedFiles);
@@ -634,7 +698,7 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main theme coverage, six DirectInput views, and both DualShock 3 hover surfaces.
-            Assert.AreEqual(359, renderedFiles.Count);
+            Assert.AreEqual(361, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

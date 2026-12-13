@@ -1764,6 +1764,9 @@ Suspend support not enabled.", true);
             return true;
         }
 
+        private void ControllerOverview_CardPlacementChanged(object sender, string placement) =>
+            overviewHeaderActions.SetCardPlacement(placement);
+
         private void DiscardOverviewProfileSaves_Click(object sender, RoutedEventArgs e)
         {
             overviewFailedWrites.Clear();

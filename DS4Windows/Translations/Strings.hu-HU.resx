@@ -7160,4 +7160,16 @@ A háttérben: </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-hangszóró hangfeldolgozása</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Régi mikrofonirányítás</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>A némításjelző LED világít, amíg a kijelölt hangcsatornák némítva vannak.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nem észlelhető</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Szüneteltetve</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Ehhez a vezérlőhöz nincsenek eszközspecifikus beállítások.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kártyák elrendezése</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Változó</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 oszlop</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 oszlop</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Kártyák átrendezése</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Bal oszlop</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Jobb oszlop</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kártyapozíciók zárolása</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Húzással mozgathatja a kártyát</value></data>
 </root>

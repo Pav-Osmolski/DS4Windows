@@ -7163,4 +7163,16 @@ i backup: </value>
   <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Przetwarzanie dźwięku głośnika przez Bluetooth</value></data>
   <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Starsze przekierowanie mikrofonu</value></data>
   <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Dioda wyciszenia świeci, gdy wybrane kanały dźwięku są wyciszone.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nie wykryto</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Wstrzymano</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Ten kontroler nie ma opcji specyficznych dla urządzenia.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Układ kart</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Zmienny</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolumna</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolumny</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Zmień kolejność kart</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Lewa kolumna</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Prawa kolumna</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Zablokuj pozycje kart</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Przeciągnij, aby przenieść kartę</value></data>
 </root>

@@ -11,6 +11,7 @@ namespace DS4WinWPF.DS4Forms;
 public partial class OverviewHeaderActionsControl : UserControl
 {
     private LatestPreferenceWriter<OverviewLayoutPreferences> overviewLayoutWriter;
+    private OverviewCardOrder cardOrder = new(null);
 
     private static readonly DependencyPropertyKey LayoutPropertyKey = DependencyProperty.RegisterReadOnly(
         nameof(Layout), typeof(OverviewLayoutPreferences), typeof(OverviewHeaderActionsControl),
@@ -67,17 +68,23 @@ public partial class OverviewHeaderActionsControl : UserControl
         showGyroCalibrationAction.IsChecked = layout.ShowGyroCalibrationAction;
         showDisconnectAction.IsChecked = layout.ShowDisconnectAction;
         compactSpacing.IsChecked = layout.CompactSpacing;
+        lockCardPositions.IsChecked = layout.LockCardPositions;
+        cardLayoutMode.SelectedIndex = Enum.IsDefined(layout.ColumnMode) ? (int)layout.ColumnMode : 0;
+        cardOrder = new OverviewCardOrder(layout.CardPlacement);
         Layout = layout;
         overviewLayoutWriter = new(value => SettingsStorage.Current.SetOverviewLayout(value),
             error => logger.Warn(error, "Could not remember Overview layout preferences."));
         overviewLayoutWriter.Initialize(layout);
+        RefreshCardMoveControls();
     }
 
     private void OverviewLayout_Changed(object sender, RoutedEventArgs e)
     {
         if (overviewLayoutWriter == null) return;
-        Layout = new OverviewLayoutPreferences
+        Layout = Layout with
         {
+            ColumnMode = (OverviewColumnMode)Math.Max(0, cardLayoutMode.SelectedIndex),
+            LockCardPositions = lockCardPositions.IsChecked == true,
             ShowProfilePicker = showProfilePicker.IsChecked == true,
             ShowAudioHaptics = showAudioHaptics.IsChecked == true,
             ShowGyro = showGyro.IsChecked == true,
@@ -103,6 +110,65 @@ public partial class OverviewHeaderActionsControl : UserControl
             CompactSpacing = compactSpacing.IsChecked == true
         };
         overviewLayoutWriter.Queue(Layout);
+        RefreshCardMoveControls();
+    }
+
+    private OverviewCard SelectedCard => Enum.Parse<OverviewCard>((string)((ComboBoxItem)overviewCardPicker.SelectedItem).Tag);
+
+    private void OverviewCardPicker_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+        RefreshCardMoveControls();
+
+    private void RefreshCardMoveControls()
+    {
+        if (overviewLayoutWriter == null || overviewCardPicker.SelectedItem == null)
+            return;
+
+        OverviewCard card = SelectedCard;
+        bool singleColumn = Layout.ColumnMode == OverviewColumnMode.OneColumn;
+        bool left = cardOrder.ColumnOf(card) == 0;
+        var column = left ? cardOrder.Left : cardOrder.Right;
+        int position = column.IndexOf(card) + 1;
+        if (singleColumn && !left)
+            position += cardOrder.Left.Count;
+        int size = singleColumn ? cardOrder.Left.Count + cardOrder.Right.Count : column.Count;
+        string columnLabel = DS4WinWPF.Translations.Strings.ResourceManager
+            .GetString(left ? "OverviewLeftColumn" : "OverviewRightColumn");
+        cardPosition.Text = singleColumn ? $"{position} / {size}" : $"{columnLabel} · {position} / {size}";
+        moveCardUp.IsEnabled = cardOrder.Move(card, 0, -1, Layout.ColumnMode, apply: false);
+        moveCardDown.IsEnabled = cardOrder.Move(card, 0, 1, Layout.ColumnMode, apply: false);
+        moveCardLeft.IsEnabled = cardOrder.Move(card, -1, 0, Layout.ColumnMode, apply: false);
+        moveCardRight.IsEnabled = cardOrder.Move(card, 1, 0, Layout.ColumnMode, apply: false);
+    }
+
+    private void MoveOverviewCard_Click(object sender, RoutedEventArgs e)
+    {
+        if (overviewLayoutWriter == null || overviewCardPicker.SelectedItem == null)
+            return;
+
+        int horizontal = sender == moveCardLeft ? -1 : sender == moveCardRight ? 1 : 0;
+        int vertical = sender == moveCardUp ? -1 : sender == moveCardDown ? 1 : 0;
+        if (!cardOrder.Move(SelectedCard, horizontal, vertical, Layout.ColumnMode, apply: true))
+            return;
+
+        SaveCardPlacement(cardOrder.ToString());
+        if (sender is Button { IsEnabled: false })
+            overviewCardPicker.Focus();
+    }
+
+    internal void SetCardPlacement(string placement)
+    {
+        if (overviewLayoutWriter == null || Layout.LockCardPositions)
+            return;
+
+        cardOrder = new OverviewCardOrder(placement);
+        SaveCardPlacement(placement);
+    }
+
+    private void SaveCardPlacement(string placement)
+    {
+        Layout = Layout with { CardPlacement = placement };
+        overviewLayoutWriter.Queue(Layout);
+        RefreshCardMoveControls();
     }
 
     private void OverviewCustomize_Click(object sender, RoutedEventArgs e)
@@ -128,6 +194,7 @@ public partial class OverviewHeaderActionsControl : UserControl
     private void OverviewCustomization_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Escape) return;
+        if (cardLayoutMode.IsDropDownOpen || overviewCardPicker.IsDropDownOpen) return;
         overviewCustomization.IsOpen = false;
         customizeOverviewButton.Focus();
         e.Handled = true;

@@ -33,6 +33,7 @@ namespace DS4Windows.InputDevices
         private DS4HapticState previousHapticState = new DS4HapticState();
         private byte[] featureReport;
         private bool inputTransportLost;
+        private DS3MotionInputFormat motionInputFormat;
         internal Func<byte[], bool> PhysicalOutputWriteTestHook;
 
         public override event ReportHandler<EventArgs> Report = null;
@@ -50,6 +51,14 @@ namespace DS4Windows.InputDevices
         public override void PostInit()
         {
             conType = DetermineConnectionType(hDevice);
+            // The backing USB/Bluetooth device node owns the DsHidMini driver.
+            // The HID child can report a Microsoft HID class driver instead.
+            if (!string.IsNullOrEmpty(hDevice.ParentPath))
+            {
+                motionInputFormat = DS3MotionSample.GetInputFormat(
+                    Global.GetStringDeviceProperty(hDevice.ParentPath, NativeMethods.DEVPKEY_Device_Provider),
+                    Global.GetStringDeviceProperty(hDevice.ParentPath, NativeMethods.DEVPKEY_Device_DriverVersion));
+            }
             Mac = hDevice.GenerateFakeHwSerial();
             deviceType = InputDeviceType.DS3;
             gyroMouseSensSettings = new GyroMouseSens();
@@ -295,7 +304,7 @@ namespace DS4Windows.InputDevices
                     timeStampPrevious = tempStamp;
 
                     int sensorOffset = reportOffset + DS3MotionSample.ReportOffset;
-                    cState.DS3Motion = DS3MotionSample.ReadSxs(featureReport.AsSpan(sensorOffset));
+                    cState.DS3Motion = DS3MotionSample.ReadSxs(featureReport.AsSpan(sensorOffset), motionInputFormat);
                     fixed (byte* pbInput = &featureReport[sensorOffset], pbGyro = gyro, pbAccel = accel)
                     {
                         for (int i = 0; i < 6; i++)
