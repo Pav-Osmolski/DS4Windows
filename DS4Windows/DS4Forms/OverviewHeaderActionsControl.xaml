@@ -6,50 +6,62 @@
              lex:ResxLocalizationProvider.DefaultDictionary="Strings"
              Focusable="False">
     <UserControl.Resources>
-        <Style x:Key="OverviewToolbarButtonStyle" TargetType="ButtonBase">
-            <Setter Property="Padding" Value="10,5" />
-            <Setter Property="MinHeight" Value="32" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
-            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ButtonBase">
-                        <Border x:Name="Chrome" CornerRadius="5" BorderThickness="1"
-                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="OverviewCustomizeStyle" TargetType="ToggleButton" BasedOn="{StaticResource OverviewToolbarButtonStyle}">
-            <Style.Triggers>
-                <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
-                    <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="OverviewLayoutComboStyle" TargetType="ComboBox" BasedOn="{StaticResource BridgeSettingsComboBoxStyle}">
-            <Setter Property="Width" Value="Auto" />
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-        </Style>
-        <Style x:Key="OverviewMoveCardButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="MinWidth" Value="30" />
-            <Setter Property="MinHeight" Value="30" />
-            <Setter Property="Margin" Value="0,0,4,0" />
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/ComboBoxStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="OverviewLayoutComboStyle" TargetType="ComboBox" BasedOn="{StaticResource AppInsetComboBoxStyle}">
+                <Setter Property="MinWidth" Value="110" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Padding" Value="8,6" />
+            </Style>
+            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource AppInsetComboBoxItemStyle}" />
+            <Style x:Key="OverviewToolbarButtonStyle" TargetType="ButtonBase">
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+                <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="Chrome" CornerRadius="5" BorderThickness="1"
+                                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="OverviewCustomizeStyle" TargetType="ToggleButton" BasedOn="{StaticResource OverviewToolbarButtonStyle}">
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="OverviewMoveCardButtonStyle" TargetType="Button" BasedOn="{StaticResource OverviewToolbarButtonStyle}">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="MinWidth" Value="30" />
+                <Setter Property="MinHeight" Value="30" />
+                <Setter Property="Margin" Value="0,0,4,0" />
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Orientation="Horizontal">
         <Button x:Name="windowsSoundSettingsButton" Style="{StaticResource OverviewToolbarButtonStyle}"

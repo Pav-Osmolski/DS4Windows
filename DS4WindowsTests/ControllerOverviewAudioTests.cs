@@ -125,6 +125,26 @@ public sealed class ControllerOverviewAudioTests
         var xml = LoadOverview();
         XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
         XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        bool HasAudioVisibilityGuard(XElement element)
+        {
+            const string supportBinding = "{Binding SelectedControllerSupportsAudio}";
+            if (((string)element.Attribute("Visibility"))?.Contains("SelectedControllerSupportsAudio") == true)
+                return true;
+
+            var style = element.Element(wpf + (element.Name.LocalName + ".Style"))?.Element(wpf + "Style");
+            if (style == null && (string)element.Attribute("Style") is { } reference)
+                style = xml.Descendants(wpf + "Style").FirstOrDefault(s =>
+                    reference == "{StaticResource " + (string)s.Attribute(xaml + "Key") + "}");
+            var triggers = style?.Element(wpf + "Style.Triggers")?.Elements(wpf + "MultiDataTrigger");
+            return (triggers ?? []).Any(trigger =>
+                trigger.Element(wpf + "MultiDataTrigger.Conditions")?.Elements(wpf + "Condition").Any(condition =>
+                    (string)condition.Attribute("Binding") == supportBinding && (string)condition.Attribute("Value") == "True") == true &&
+                trigger.Elements(wpf + "Setter").Any(setter =>
+                    (string)setter.Attribute("Property") == "Visibility" && (string)setter.Attribute("Value") == "Visible") &&
+                style.Elements(wpf + "Setter").Any(setter =>
+                    (string)setter.Attribute("Property") == "Visibility" && (string)setter.Attribute("Value") == "Collapsed"));
+        }
+
         foreach (string binding in new[] { "SpeakerOutputEnabled", "ControllerAudioRoute",
             "SpeakerVolumePercent", "HeadphoneVolumePercent", "MicrophoneInputEnabled",
             "MicrophoneVolumePercent", "SpeakerCompressionIndex", "SpeakerBassBoostDb",
@@ -134,8 +154,7 @@ public sealed class ControllerOverviewAudioTests
                 a.Value.StartsWith("{Binding " + binding + ",", StringComparison.Ordinal))).ToArray();
             Assert.IsTrue(controls.Length > 0, binding);
             foreach (var control in controls)
-                Assert.IsTrue(control.Ancestors().Any(n => ((string)n.Attribute("Visibility"))?
-                    .Contains("SelectedControllerSupportsAudio") == true), binding);
+                Assert.IsTrue(control.Ancestors().Any(HasAudioVisibilityGuard), binding);
         }
         var native = xml.Descendants(wpf + "Border").Single(n =>
             (string)n.Attribute(xaml + "Name") == "nativeUsbHeadsetCard");

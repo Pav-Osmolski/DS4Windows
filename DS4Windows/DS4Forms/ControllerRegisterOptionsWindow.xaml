@@ -272,14 +272,14 @@
                                 </TabControl.Template>
                                 <TabItem Visibility="Collapsed" />
 
-                                <TabItem Header="DS4" Visibility="Collapsed">
+                                <TabItem x:Name="ds4OptsTabItem" Header="DS4" Visibility="Collapsed">
                                     <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,8,0,0">
                                         <CheckBox Content="{lex:Loc Copycat}" IsChecked="{Binding Options.IsCopyCat, FallbackValue=False}"
                                                   ToolTip="{lex:Loc CopycatTip}" Style="{StaticResource DeviceOptionsToggle}" />
                                     </StackPanel>
                                 </TabItem>
 
-                                <TabItem Header="DualSense" Visibility="Collapsed">
+                                <TabItem x:Name="dualSenseOptsTabItem" Header="DualSense" Visibility="Collapsed">
                                     <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="2,12,2,0">
                                         <Border Height="1" Margin="0,0,0,10" Background="{DynamicResource BorderColor}" />
                                         <TextBlock x:Name="playerLedLabel" Text="{lex:Loc ControllerRegOptWin.PlayerLEDMode}"
@@ -294,14 +294,14 @@
                                                   Style="{StaticResource DeviceOptionsDetailCombo}" />
                                     </StackPanel>
                                 </TabItem>
-                                <TabItem Header="Switch Pro" Visibility="Collapsed">
+                                <TabItem x:Name="switchProOptsTabItem" Header="Switch Pro" Visibility="Collapsed">
                                     <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,8,0,0">
                                         <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue=False}"
                                                   ToolTip="{lex:Loc ControllerHomeLightTip}" Style="{StaticResource DeviceOptionsToggle}" />
                                         <TextBlock Text="{lex:Loc ChangeOnNewDeviceConn}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="7,2,0,0" />
                                     </StackPanel>
                                 </TabItem>
-                                <TabItem Header="{lex:Loc UI_B62B3BC00532441A}" Visibility="Collapsed">
+                                <TabItem x:Name="joyConOptsTabItem" Header="{lex:Loc UI_B62B3BC00532441A}" Visibility="Collapsed">
                                     <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,8,0,0">
                                         <CheckBox Content="{lex:Loc ControllerRegOptWin.EnableHomeLED}" IsChecked="{Binding Options.EnableHomeLED, FallbackValue=False}"
                                                   ToolTip="{lex:Loc ControllerHomeLightTip}" Style="{StaticResource DeviceOptionsToggle}" />
