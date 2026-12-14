@@ -21,6 +21,7 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Navigation;
 using DS4WinWPF.DS4Forms.ViewModels;
@@ -115,6 +116,14 @@ namespace DS4WinWPF.DS4Forms
             Grid.SetRow(deviceOptionsSecondary, row);
             Grid.SetColumnSpan(deviceOptionsSecondary, columnSpan);
             deviceOptionsSecondary.Margin = compact ? new Thickness(0, 14, 0, 0) : new Thickness(14, 0, 0, 0);
+        }
+
+        private void DetectedDeviceRow_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is not ListBoxItem { IsSelected: true } row) return;
+            row.Focus();
+            controllerListBox.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
+            e.Handled = true;
         }
 
         private void ChangeActiveDeviceTab(object sender, EventArgs e)

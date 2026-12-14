@@ -91,11 +91,13 @@ $script:SetupTransactionStarted = $false
 $script:RequiredUsbipVersion = [Version]"0.9.8.1"
 $script:ViiperDefaultServerArguments =
     "server --usb.retained-import-authority-id=4923336367393615921"
+$script:ViiperManagedKeyArgument = ""
 function Set-ViiperLoopbackPorts([int]$usbPort, [int]$apiPort) {
     $script:ViiperUsbPort = $usbPort
     $script:ViiperApiPort = $apiPort
-    $script:ViiperServerArguments =
+    $script:ViiperLegacyServerArguments =
         "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:$usbPort --api.addr=127.0.0.1:$apiPort"
+    $script:ViiperServerArguments = $script:ViiperLegacyServerArguments + $script:ViiperManagedKeyArgument
 }
 Set-ViiperLoopbackPorts 3241 3242
 # RC4.5 / RC4.5.1-4 shipped this exact VIIPER executable. Their in-app
@@ -151,6 +153,13 @@ $script:TargetUserName = $TargetUserName
 $script:TargetRunKeyPath = "Registry::HKEY_USERS\$TargetUserSid\Software\Microsoft\Windows\CurrentVersion\Run"
 $script:ManagedRoot = Join-Path $programFilesRoot "DS4Windows"
 $script:InstallDir = Join-Path $script:ManagedRoot "VIIPER"
+function Update-ViiperManagedKeyArguments {
+    $managedKeyPath = Join-Path $script:InstallDir "ds4windows-managed.key"
+    if (Test-Path -LiteralPath $managedKeyPath -PathType Leaf) {
+        $script:ViiperManagedKeyArgument = ' --key-file "' + $managedKeyPath + '"'
+        Set-ViiperLoopbackPorts $script:ViiperUsbPort $script:ViiperApiPort
+    }
+}
 $script:Ds4WindowsInstallDir = $script:ManagedRoot
 $script:InstallerLogRoot = Join-Path $env:ProgramData "DS4Windows\Installer"
 # Keep diagnostics outside the transaction target so failures that occur
@@ -2548,7 +2557,7 @@ function Test-LegacyManagedStartupTask($registered, [string]$taskName) {
             # Older releases used "server" or the authority argument without
             # explicit addresses. Keep the same canonical-path/product
             # checks below; registration still requests the current contract.
-            if ($action.Arguments -cin @("server", $script:ViiperDefaultServerArguments)) {
+            if ($action.Arguments -cin @("server", $script:ViiperDefaultServerArguments, $script:ViiperLegacyServerArguments)) {
                 [string]$action.Arguments
             }
             else { $script:ViiperServerArguments }
@@ -3550,6 +3559,7 @@ try {
     }
 
     Import-ViiperLoopbackPorts
+    Update-ViiperManagedKeyArguments
     if ($UsbipComponentAction) {
         $script:ExitCode = Invoke-UsbipComponentAction $UsbipComponentAction
         Write-SetupLog "USB/IP component action $UsbipComponentAction finished (exit=$script:ExitCode)." Cyan
@@ -3745,6 +3755,19 @@ try {
         Protect-ElevatedTaskTargetFile $script:Ds4WindowsRestartPath `
             "DS4Windows"
     }
+
+    if ($script:AlternateAdministrator -and -not $script:KeepDs4WindowsPortable) {
+        # The installed app helper grants read access only to the verified
+        # interactive SID. The key is never passed through PowerShell or UAC.
+        $keySetup = Start-Process -FilePath $script:Ds4WindowsRestartPath `
+            -ArgumentList @("--provision-installed-viiper-key", $script:TargetUserSid) `
+            -WindowStyle Hidden -PassThru -Wait -ErrorAction Stop
+        if ($keySetup.ExitCode -ne 0) {
+            throw "The managed VIIPER key could not be provisioned for the signed-in Windows account. See viiper-setup-host.log."
+        }
+        Write-SetupLog "Provisioned installed VIIPER authentication for the signed-in Windows account." Green
+    }
+    Update-ViiperManagedKeyArguments
 
     # Record requested startup before suspending it. New tasks are registered
     # only after the kernel-driver checks pass; repair must never expose an

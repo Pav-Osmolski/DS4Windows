@@ -1370,12 +1370,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
-        public bool CheckDrivers()
-        {
-            ViiperPrerequisiteStatus status = ViiperSetupManager.GetStatus(tryStartServer: true);
-            return status.Ready;
-        }
-
         public bool LauchDS4Updater(string releaseTag = null)
         {
             if (PortableLabContext.IsActive) return false;

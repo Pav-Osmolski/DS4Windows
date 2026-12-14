@@ -67,11 +67,12 @@ namespace DS4Windows
         // maintenance. A healthy compatible VIIPER server must remain usable
         // when DS4Windows or VIIPER is run portably; a stale/missing task can
         // be repaired without preventing virtual devices from being created.
+        internal string InstalledAuthenticationFailure { get; set; }
         internal string UsbipPauseState { get; set; }
         internal bool UsbipPaused => Installation.UsbipComponentState.IsPaused(UsbipPauseState);
 
         public bool Ready => !UsbipPaused && ViiperInstalled && ViiperPackageCurrent &&
-            !ViiperProcessConflict && ServerRunning && UsbipInstalled &&
+            !ViiperProcessConflict && ServerRunning && InstalledAuthenticationFailure == null && UsbipInstalled &&
             UsbipExecutableSafe && UsbipDriverFilesSafe &&
             UsbipRuntimeReady &&
             !CitrixUsbMonitorConflict;
@@ -105,6 +106,8 @@ namespace DS4Windows
                         : "VIIPER ready; startup task needs repair";
                 }
 
+                if (InstalledAuthenticationFailure != null)
+                    return "The installed VIIPER backend is reachable, but authentication for this Windows account failed. Use Settings > Components > Install / Repair VIIPER.";
                 if (CitrixUsbMonitorConflict)
                 {
                     return string.IsNullOrWhiteSpace(
@@ -220,7 +223,8 @@ namespace DS4Windows
         // request payload; it reads the exact server opt-in instead.
         internal const ulong ViiperRetainedImportAuthorityId =
             0x4453345758423031UL;
-        internal static string ViiperServerArguments => Installation.ManagedViiperPorts.Read().ServerArguments;
+        internal static string ViiperServerArguments =>
+            ManagedViiperKey.AddServerArgument(Installation.ManagedViiperPorts.Read().ServerArguments);
         private const int ForeignViiperHelperTimeoutMilliseconds = 15000;
         private const string UsbipRelativePath = @"USBip\usbip.exe";
         private const int UsbipProbeTimeoutMilliseconds = 3000;
@@ -384,9 +388,30 @@ namespace DS4Windows
             }
 
             string serverProbeFailure = null;
-            bool viiperServerRunning = viiperProcessOwnershipReady &&
-                canonicalViiperRunning && ProbeServer(ApiHost, portable?.Ports.Api ?? PortableBrokerPorts.Current.Api,
-                    authenticated: lab != null || portable != null, out serverProbeFailure);
+            string installedAuthenticationFailure = null;
+            int apiPort = portable?.Ports.Api ?? PortableBrokerPorts.Current.Api;
+            bool viiperServerRunning = viiperProcessOwnershipReady && canonicalViiperRunning;
+            if (viiperServerRunning)
+            {
+                bool installedAuthentication = lab == null && portable == null &&
+                    ManagedViiperKey.IsInstalledExecutable && viiperPackageCurrent &&
+                    IsExactViiperExecutablePath(viiperPath, canonicalViiperPath);
+                if (installedAuthentication)
+                {
+                    // Normal installed launches need only the authenticated ping.
+                    // Check plain reachability after rejection so an unavailable
+                    // server cannot be diagnosed as a mixed-account key failure.
+                    viiperServerRunning = ProbeServer(ApiHost, apiPort, authenticated: true,
+                            out installedAuthenticationFailure) ||
+                        ProbeServer(ApiHost, apiPort, authenticated: false, out serverProbeFailure);
+                    if (!viiperServerRunning) installedAuthenticationFailure = null;
+                }
+                else
+                {
+                    viiperServerRunning = ProbeServer(ApiHost, apiPort,
+                        authenticated: lab != null || portable != null, out serverProbeFailure);
+                }
+            }
 
             ServerLaunchBlock launchBlock = Volatile.Read(ref lastServerLaunchBlock);
             bool currentLaunchBlock = launchBlock != null && lab == null && portable == null &&
@@ -420,6 +445,7 @@ namespace DS4Windows
                 UsbipProbeMessage = usbipProbeMessage,
                 UsbipProbeTimedOut = usbipProbeTimedOut,
                 ServerRunning = viiperServerRunning,
+                InstalledAuthenticationFailure = installedAuthenticationFailure,
                 ViiperProcessRunning = canonicalViiperRunning,
                 PortableViiperCanStart = portable != null && !canonicalViiperRunning && portable.CanStartFromComponents(),
                 ServerProbeMessage = serverProbeFailure == null ? null :
@@ -456,11 +482,26 @@ namespace DS4Windows
 
         public static bool EnsureReadyWithPrompt(Window owner, bool forcePrompt = false)
         {
-            if (ViiperRecovery.IsRecovering || Installation.UsbipComponentState.IsPaused(Installation.UsbipComponentState.Read())) return false;
+            if (ViiperRecovery.IsRecovering || Installation.UsbipComponentState.IsPaused(Installation.UsbipComponentState.Read()))
+                return false;
             ViiperPrerequisiteStatus status = ViiperStartupProbe.Check(
                 () => GetStatus(tryStartServer: true), Thread.Sleep,
                 message => NLog.LogManager.GetCurrentClassLogger().Info(message));
             bool runtimePrerequisitesReady = HasSafeRuntimePrerequisites(status);
+            if (status.InstalledAuthenticationFailure != null && runtimePrerequisitesReady)
+            {
+                if (status.InstalledAuthenticationFailure is not (ViiperAuthenticationRejectedException.Diagnostic or
+                        ViiperAuthenticationKeyMissingException.Diagnostic) ||
+                    !ManagedViiperKey.CanOfferRepair())
+                {
+                    ShowInstallerMessage(owner,
+                        "The installed VIIPER backend did not authenticate this Windows account. Check which account is running VIIPER and use the Log page to collect a startup log.",
+                        "VIIPER needs attention", MessageBoxImage.Warning);
+                    return false;
+                }
+                if (!forcePrompt && !ViiperRecovery.TryBeginAutomaticRecovery()) return false;
+                return OfferManagedKeyRepair(owner);
+            }
             // Unmarked copies still offer the existing full-setup workflow
             // when no managed app installation exists. Broker-only repair
             // never creates a new installation or migrates an extracted copy.
@@ -546,12 +587,8 @@ namespace DS4Windows
             }
             else
             {
-                // Startup prerequisite checks run before MainWindow exists.
-                // In particular, a scheduled "-m" launch has no visible
-                // owner that can surface this modal. Give an unowned prompt
-                // its own taskbar presence and explicitly activate it so the
-                // application cannot appear to have vanished while ShowDialog
-                // waits for input.
+                // A scheduled "-m" launch may have no visible owner that can
+                // surface this modal. Give it its own taskbar entry and activate it.
                 prompt.ShowInTaskbar = true;
                 prompt.WindowStartupLocation =
                     WindowStartupLocation.CenterScreen;
@@ -605,6 +642,35 @@ namespace DS4Windows
                     // look like it failed to launch.
                     return status.Ready;
             }
+        }
+
+        private static bool OfferManagedKeyRepair(Window owner)
+        {
+            string title = UiText.Get("Repair VIIPER authentication");
+            string message = UiText.Get("The installed VIIPER backend rejected this Windows account's key. If Windows started VIIPER using a separate administrator account, DS4Windows can set up a key for this installation. Continue to verify the accounts and restart VIIPER?");
+            var decision = owner?.IsLoaded == true
+                ? MessageBox.Show(owner, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question)
+                : MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (decision != MessageBoxResult.Yes) return false;
+            try
+            {
+                DS4WinWPF.DS4Forms.PortableRepairProgress.Run<object>(owner, "Verifying the Windows accounts and restarting the installed VIIPER backend.",
+                    async token =>
+                    {
+                        await ManagedViiperKey.RepairAsync(token).ConfigureAwait(false);
+                        return null;
+                    });
+                ViiperPrerequisiteStatus verified = GetStatus();
+                if (verified.Ready) return true;
+                ShowInstallerMessage(owner, verified.DisplayText, title, MessageBoxImage.Warning);
+            }
+            catch (Win32Exception error) when (error.NativeErrorCode == 1223) { }
+            catch (OperationCanceledException) { }
+            catch (Exception error)
+            {
+                ShowInstallerMessage(owner, error.Message, title, MessageBoxImage.Warning);
+            }
+            return false;
         }
 
         internal static bool HasSafeRuntimePrerequisites(ViiperPrerequisiteStatus status) =>
@@ -1659,7 +1725,7 @@ namespace DS4Windows
                 "DS4Windows", "Installer", "infrastructure-actions.log");
         }
 
-        private static void WriteInstallerHostLog(string message)
+        internal static void WriteInstallerHostLog(string message)
         {
             try
             {
@@ -1680,6 +1746,8 @@ namespace DS4Windows
             string canonicalPath, string preferredPath,
             string alternativePath = null, bool startupEnabled = false)
         {
+            if (ManagedViiperKey.IsInstalledExecutable && ManagedViiperKey.ExistingPath != null)
+                return canonicalPath;
             return ViiperStartupTaskPolicy.SelectRuntimePath(startupEnabled,
                 canonicalPath,
                 () => ResolveRuntimeViiperPath(canonicalPath, preferredPath,
@@ -3211,6 +3279,12 @@ namespace DS4Windows
                 var ports = Installation.ManagedViiperPorts.Read();
                 diagnostic.ArgumentList.Add(ports.UsbAddressArgument);
                 diagnostic.ArgumentList.Add(ports.ApiAddressArgument);
+                if (IsExactViiperExecutablePath(viiperPath, GetCanonicalViiperExePath()) &&
+                    ManagedViiperKey.ExistingPath is { } keyPath)
+                {
+                    diagnostic.ArgumentList.Add("--key-file");
+                    diagnostic.ArgumentList.Add(keyPath);
+                }
                 ViiperDiagnostics.AddArguments(diagnostic, true, logPath ?? ViiperDiagnostics.LogPath);
                 ViiperTrayPreference.AddArgument(diagnostic, Global.ShowViiperTrayIcon);
                 return diagnostic;
@@ -3227,7 +3301,8 @@ namespace DS4Windows
             : new ProcessStartInfo
             {
                 FileName = Path.GetFullPath(viiperPath),
-                Arguments = ViiperServerArguments + (Global.ShowViiperTrayIcon
+                Arguments = (IsExactViiperExecutablePath(viiperPath, GetCanonicalViiperExePath())
+                    ? ViiperServerArguments : Installation.ManagedViiperPorts.Read().ServerArguments) + (Global.ShowViiperTrayIcon
                     ? " --no-tray=false" : " --no-tray=true"),
                 WorkingDirectory = Path.GetDirectoryName(Path.GetFullPath(viiperPath)),
                 UseShellExecute = true,
@@ -3315,6 +3390,11 @@ namespace DS4Windows
             catch (ViiperAuthenticationRejectedException exception)
             {
                 failure = exception.Message;
+                return false;
+            }
+            catch (ViiperAuthenticationKeyMissingException)
+            {
+                failure = ViiperAuthenticationKeyMissingException.Diagnostic;
                 return false;
             }
             catch (Exception exception)

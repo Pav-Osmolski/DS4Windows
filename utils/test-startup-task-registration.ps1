@@ -50,6 +50,7 @@ if ($script:ViiperDefaultServerArguments -ne
         'server --usb.retained-import-authority-id=4923336367393615921') {
     throw 'Backend startup arguments lost the required retained-import authority.'
 }
+$script:ViiperManagedKeyArgument = ""
 Invoke-Expression (Get-BackendFunctionDefinition 'Set-ViiperLoopbackPorts')
 Set-ViiperLoopbackPorts 3241 3242
 $defaultLoopbackArguments = "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:3241 --api.addr=127.0.0.1:3242"
