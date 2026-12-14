@@ -1986,7 +1986,7 @@ namespace DS4Windows
                     return IsViiperStartupTaskValid(viiperPath, out _);
                 }
 
-                if (!requestElevation ||
+                if (!requestElevation || !DS4WinWPF.StartupMethods.HasLinkedElevationToken() ||
                     string.IsNullOrWhiteSpace(Global.exelocation))
                 {
                     return false;

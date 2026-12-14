@@ -23,6 +23,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
+using Microsoft.Win32.SafeHandles;
 using Microsoft.Win32.TaskScheduler;
 using DS4Windows.Installation;
 using Task = Microsoft.Win32.TaskScheduler.Task;
@@ -110,7 +111,8 @@ namespace DS4WinWPF
                     return;
                 }
 
-                RunTaskHelper(RefreshTaskArgument);
+                if (HasLinkedElevationToken())
+                    RunTaskHelper(RefreshTaskArgument);
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
             {
@@ -398,6 +400,27 @@ namespace DS4WinWPF
             if (mode != StartupRegistrationMode.Disabled)
                 StartupSetupStore.WriteCurrentUserPreference(true);
         }
+
+        // Both task-registration helpers require the original account SID.
+        // A standard account without a linked UAC token would elevate as a
+        // different user, so that prompt cannot authorize repair.
+        internal static bool HasLinkedElevationToken()
+        {
+            using WindowsIdentity identity = WindowsIdentity.GetCurrent();
+            return GetTokenInformation(identity.AccessToken, TokenInformationClass.TokenElevationType,
+                out TokenElevationType elevationType, sizeof(int), out _) &&
+                elevationType == TokenElevationType.Limited;
+        }
+
+        private enum TokenInformationClass { TokenElevationType = 18 }
+
+        private enum TokenElevationType { Limited = 3 }
+
+        [DllImport("advapi32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetTokenInformation(SafeAccessTokenHandle token,
+            TokenInformationClass informationClass, out TokenElevationType elevationType,
+            int informationLength, out int returnLength);
 
         private static void RunTaskHelper(string command)
         {

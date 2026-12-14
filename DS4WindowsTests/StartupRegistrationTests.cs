@@ -528,6 +528,23 @@ public class StartupRegistrationTests
     }
 
     [TestMethod]
+    public void OptionalStartupTaskRepairOnlyPromptsAccountsThatCanElevateAsThemselves()
+    {
+        string appTask = ReadStartupMethod(
+            "public static void RetargetExistingTaskToCurrentExecutable()",
+            "public static bool HasStartProgEntry()", "StartupMethods.cs");
+        StringAssert.Matches(appTask, new Regex(
+            @"if\s*\(HasLinkedElevationToken\(\)\)\s*RunTaskHelper\(RefreshTaskArgument\)"));
+
+        string viiperTask = ReadStartupMethod(
+            "private static bool EnsureViiperStartupTask(",
+            "private static bool RemoveViiperStartupTask(");
+        StringAssert.Matches(viiperTask, new Regex(
+            @"if\s*\(!requestElevation\s*\|\|\s*!DS4WinWPF\.StartupMethods\.HasLinkedElevationToken\(\)" +
+            @".*?return false;.*?Verb\s*=\s*""runas""", RegexOptions.Singleline));
+    }
+
+    [TestMethod]
     public void ExplicitViiperStartupDisableChecksRemovalAndSurfacesFailure()
     {
         string body = ReadStartupMethod(
