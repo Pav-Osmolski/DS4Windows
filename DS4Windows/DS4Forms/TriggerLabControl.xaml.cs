@@ -978,6 +978,7 @@ namespace DS4WinWPF.DS4Forms
         private string PromptName(string title, string initial)
         {
             Window dialog = new Window { Title = title, Width = 390, Height = 170, WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = Window.GetWindow(this), ResizeMode = ResizeMode.NoResize };
+            Themes.WindowFirstPaint.SetEnabled(dialog, true);
             dialog.SetResourceReference(Window.BackgroundProperty, "SurfaceBackgroundColor");
             Grid grid = new Grid { Margin = new Thickness(18) };
             grid.RowDefinitions.Add(new RowDefinition()); grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });

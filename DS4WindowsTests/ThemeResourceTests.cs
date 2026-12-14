@@ -426,6 +426,12 @@ namespace DS4WindowsTests
                     var detectedDevice = new DeviceOptionsTestController();
                     try
                     {
+                        Color expected = ((SolidColorBrush)devices.FindResource("SurfaceBackgroundColor")).Color;
+                        var windowHandle = new System.Windows.Interop.WindowInteropHelper(devices).EnsureHandle();
+                        Assert.IsFalse(devices.IsVisible);
+                        Assert.AreEqual(expected, System.Windows.Interop.HwndSource.FromHwnd(windowHandle).CompositionTarget.BackgroundColor);
+                        AboutLayoutTests.AssertNativeEraseUsesTheme(devices, expected);
+
                         var logging = (CheckBox)devices.FindName("viiperDebugLoggingCheckBox");
                         var autoSupport = (CheckBox)devices.FindName("autoEnableControllerSupportCheckBox");
                         var timing = (CheckBox)devices.FindName("controllerTimingCaptureCheckBox");

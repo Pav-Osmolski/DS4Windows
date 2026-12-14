@@ -269,5 +269,7 @@
     </Style>
     <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ComboBoxStyle}" />
     <Style x:Key="ComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource AppInsetComboBoxItemStyle}" />
-    <Style x:Key="WindowStyle" TargetType="{x:Type Window}" />
+    <Style x:Key="WindowStyle" TargetType="{x:Type Window}">
+        <Setter Property="local:WindowFirstPaint.Enabled" Value="True" />
+    </Style>
 </ResourceDictionary>
