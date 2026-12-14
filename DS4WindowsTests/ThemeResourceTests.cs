@@ -426,6 +426,12 @@ namespace DS4WindowsTests
                     var detectedDevice = new DeviceOptionsTestController();
                     try
                     {
+                        Color expected = ((SolidColorBrush)devices.FindResource("SurfaceBackgroundColor")).Color;
+                        var windowHandle = new System.Windows.Interop.WindowInteropHelper(devices).EnsureHandle();
+                        Assert.IsFalse(devices.IsVisible);
+                        Assert.AreEqual(expected, System.Windows.Interop.HwndSource.FromHwnd(windowHandle).CompositionTarget.BackgroundColor);
+                        AboutLayoutTests.AssertNativeEraseUsesTheme(devices, expected);
+
                         var logging = (CheckBox)devices.FindName("viiperDebugLoggingCheckBox");
                         var autoSupport = (CheckBox)devices.FindName("autoEnableControllerSupportCheckBox");
                         var timing = (CheckBox)devices.FindName("controllerTimingCaptureCheckBox");
@@ -523,7 +529,19 @@ namespace DS4WindowsTests
                         ThemeConsistencyValidation.Save(dialogContent, imagePath, (int)devices.Width, (int)contentHeight,
                             (Brush)devices.FindResource("SurfaceBackgroundColor"));
                         renderedFiles.Add(imagePath);
-                        controllerList.SelectedIndex = -1;
+                        var selectedRow = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(0);
+                        var secondClick = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
+                        {
+                            RoutedEvent = UIElement.PreviewMouseLeftButtonDownEvent,
+                        };
+                        selectedRow.RaiseEvent(secondClick);
+                        Assert.IsTrue(secondClick.Handled);
+                        Assert.AreEqual(-1, controllerList.SelectedIndex);
+                        Assert.AreEqual(0, details.SelectedIndex);
+                        Assert.AreEqual(Visibility.Visible, selectGuidance.Visibility);
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 0);
+                        Assert.AreEqual(2, details.SelectedIndex, "Selecting the controller again must restore its options.");
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
 
                         controllerList.ItemsSource = Enumerable.Repeat(detectedController, 8).ToArray();
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,

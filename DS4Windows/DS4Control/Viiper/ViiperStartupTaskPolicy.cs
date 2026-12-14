@@ -115,6 +115,8 @@ internal static class ViiperStartupTaskPolicy
             (string.Equals(task.Arguments?.Trim(), "server", StringComparison.Ordinal) ||
              string.Equals(task.Arguments?.Trim(), Installation.ManagedViiperPorts.DefaultServerArguments,
                  StringComparison.Ordinal) ||
+             string.Equals(task.Arguments?.Trim(), Installation.ManagedViiperPorts.Read().ServerArguments,
+                 StringComparison.Ordinal) ||
              string.Equals(task.Arguments?.Trim(), ViiperSetupManager.ViiperServerArguments,
                  StringComparison.Ordinal)) &&
             ViiperSetupManager.IsExactViiperExecutablePath(

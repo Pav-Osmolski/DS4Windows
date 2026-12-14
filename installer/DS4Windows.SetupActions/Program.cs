@@ -446,9 +446,11 @@ namespace DS4Windows.SetupActions
             StopManagedProcesses(installRoot);
             try { Installation.StartupSetupRecovery.ClearAll(); }
             catch (Exception ex) { WriteFallbackLog("Setup resume cleanup was deferred: " + ex.Message); }
+            string viiperArguments = Installation.ManagedViiperPorts.Read().ServerArguments;
+            string installedKeyPath = Path.Combine(installRoot, "VIIPER", "ds4windows-managed.key");
             RemoveOwnedTask("RunVIIPER", Path.Combine(installRoot, "VIIPER", "viiper.exe"),
-                Installation.ManagedViiperPorts.Read().ServerArguments,
-                Installation.ManagedViiperPorts.DefaultServerArguments);
+                viiperArguments + " --key-file \"" + installedKeyPath + "\"",
+                viiperArguments, Installation.ManagedViiperPorts.DefaultServerArguments);
             RemoveOwnedTask("RunDS4Windows", Path.Combine(installRoot, "DS4Windows.exe"), "-m");
             RemoveObsoleteBundledViiperPayloads(installRoot,
                 preserveCurrent: false);
@@ -1021,7 +1023,7 @@ namespace DS4Windows.SetupActions
         }
 
         private static void RemoveOwnedTask(string taskName, string expectedExecutable,
-            string expectedArguments, string previousArguments = null)
+            params string[] allowedArguments)
         {
             var query = RunCaptured(SystemTool("schtasks.exe"), "/Query /TN " + Quote(taskName) + " /XML", TimeSpan.FromSeconds(10), out var output);
             if (query != 0)
@@ -1029,10 +1031,8 @@ namespace DS4Windows.SetupActions
                 return;
             }
 
-            if (!Installation.InstallerStartupTaskPolicy.IsManaged(output,
-                    expectedExecutable, expectedArguments) &&
-                (previousArguments == null || !Installation.InstallerStartupTaskPolicy.IsManaged(
-                    output, expectedExecutable, previousArguments)))
+            if (!allowedArguments.Any(arguments =>
+                Installation.InstallerStartupTaskPolicy.IsManaged(output, expectedExecutable, arguments)))
             {
                 WriteFallbackLog("Preserved unowned or unverified startup task: " + taskName);
                 return;

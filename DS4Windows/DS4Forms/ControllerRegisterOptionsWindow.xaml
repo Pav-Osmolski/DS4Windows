@@ -71,6 +71,7 @@
             </Setter>
         </Style>
         <Style x:Key="DetectedDeviceRow" TargetType="ListBoxItem">
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="DetectedDeviceRow_PreviewMouseLeftButtonDown" />
             <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -204,10 +205,13 @@
                                                 <TextBlock Text="{Binding Identity}" FontSize="11" TextTrimming="CharacterEllipsis"
                                                            Foreground="{DynamicResource MutedForegroundColor}" />
                                             </StackPanel>
-                                            <TextBlock Grid.Column="2" Text="&#xE76C;" Style="{StaticResource DeviceOptionsGlyph}" FontSize="11" Margin="8,0,2,0"
+                                            <TextBlock x:Name="DetailsChevron" Grid.Column="2" Text="&#xE76C;" Style="{StaticResource DeviceOptionsGlyph}" FontSize="11" Margin="8,0,2,0"
                                                        Foreground="{DynamicResource MutedForegroundColor}" />
                                         </Grid>
                                         <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                <Setter TargetName="DetailsChevron" Property="Text" Value="&#xE70D;" />
+                                            </DataTrigger>
                                             <Trigger SourceName="ControllerArt" Property="Source" Value="{x:Null}">
                                                 <Setter TargetName="ArtworkFallback" Property="Visibility" Value="Visible" />
                                             </Trigger>

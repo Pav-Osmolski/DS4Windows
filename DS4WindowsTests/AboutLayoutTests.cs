@@ -67,7 +67,42 @@ public sealed class AboutLayoutTests
         });
     }
 
-    private static void AssertNativeEraseUsesTheme(About window, Color expected)
+    [TestMethod]
+    public void ProgrammaticPromptsPaintTheThemeBeforeContentRenders()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            foreach (var theme in new[] { AppThemeChoice.Dark, AppThemeChoice.Midnight,
+                AppThemeChoice.Paper, AppThemeChoice.HighContrast })
+            {
+                var window = new Window { Width = 280, Height = 150 };
+                try
+                {
+                    var palette = AppThemeCatalog.Create(theme, highContrast: false);
+                    window.Resources.MergedDictionaries.Add(palette);
+                    WindowFirstPaint.SetEnabled(window, true);
+                    window.SetResourceReference(Window.BackgroundProperty, "SurfaceBackgroundColor");
+                    var expected = ((SolidColorBrush)palette["SurfaceBackgroundColor"]).Color;
+                    bool rendered = false;
+                    window.ContentRendered += (_, _) => rendered = true;
+                    var handle = new WindowInteropHelper(window).EnsureHandle();
+                    Assert.IsFalse(window.IsVisible);
+                    Assert.IsFalse(rendered);
+                    Assert.AreEqual(expected, HwndSource.FromHwnd(handle).CompositionTarget.BackgroundColor);
+                    AssertNativeEraseUsesTheme(window, expected);
+
+                    window.Resources.MergedDictionaries[0] = AppThemeCatalog.Create(
+                        theme == AppThemeChoice.Dark ? AppThemeChoice.Paper : AppThemeChoice.Dark, highContrast: false);
+                    var changed = ((SolidColorBrush)window.FindResource("SurfaceBackgroundColor")).Color;
+                    Assert.AreEqual(changed, HwndSource.FromHwnd(handle).CompositionTarget.BackgroundColor);
+                    AssertNativeEraseUsesTheme(window, changed);
+                }
+                finally { window.Close(); }
+            }
+        });
+    }
+
+    internal static void AssertNativeEraseUsesTheme(Window window, Color expected)
     {
         IntPtr screen = GetDC(IntPtr.Zero);
         IntPtr dc = CreateCompatibleDC(screen);

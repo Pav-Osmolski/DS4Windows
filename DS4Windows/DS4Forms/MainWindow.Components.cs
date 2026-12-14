@@ -219,7 +219,8 @@ public partial class MainWindow
 
     private async Task RunComponentActionAsync(Func<Task<string>> operation)
     {
-        if (componentActionRunning || componentRefreshRunning || !settingsWrapVM.SystemIntegrationEnabled) return;
+        if (controllerStartupChecking || componentActionRunning || componentRefreshRunning ||
+            !settingsWrapVM.SystemIntegrationEnabled) return;
         componentActionRunning = true;
         settingsComponentsPage.IsEnabled = false;
         ShowComponentResult(UiText.Get("Working…"));

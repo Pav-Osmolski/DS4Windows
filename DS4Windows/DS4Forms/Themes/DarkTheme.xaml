@@ -122,6 +122,7 @@
 
     <!-- Window Style -->
     <Style x:Key="WindowStyle" TargetType="{x:Type Window}">
+        <Setter Property="local:WindowFirstPaint.Enabled" Value="True" />
         <Setter Property="Background" Value="{DynamicResource BackgroundColor}" />
         <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
     </Style>

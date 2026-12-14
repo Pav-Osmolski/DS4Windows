@@ -139,6 +139,7 @@ public sealed class UpdateStorageControl : StackPanel
             if (preview.Removable.Length == 0) { result.Text = UiText.Get("There are no old update files to clean up."); return; }
             var window = new Window { Owner = Window.GetWindow(this), Title = UiText.Get("Clean up stored updates"),
                 Width = 720, Height = 480, MinWidth = 450, MinHeight = 300, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            Themes.WindowFirstPaint.SetEnabled(window, true);
             window.SetResourceReference(Control.BackgroundProperty, "SurfaceBackgroundColor");
             window.SetResourceReference(Control.ForegroundProperty, "ForegroundColor");
             bool approved = false;

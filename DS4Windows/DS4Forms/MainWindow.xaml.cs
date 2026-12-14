@@ -117,6 +117,8 @@ namespace DS4WinWPF.DS4Forms
         private bool preserveSize = true;
         private Size oldSize;
         private bool contextclose;
+        private bool controllerStartupChecking;
+        private bool mainWindowClosed;
         private bool startMinimized;
 
         public ProfileList ProfileListHolder { get => profileListHolder; }
@@ -286,16 +288,19 @@ namespace DS4WinWPF.DS4Forms
             timerThread.Join();
         }
 
-        public void LateChecks(ArgumentParser parser)
+        public void LateChecks(ArgumentParser parser, bool prerequisitesReady)
         {
             ControlService.StartupDiag($"MainWindow.LateChecks scheduled stopArg={parser.Stop}");
-            Task tempTask = RunLateControllerChecksAsync(parser.Stop);
-
-            // Log exceptions that might occur
-            Util.LogAssistBackgroundTask(tempTask);
+            Task controllerStartup = prerequisitesReady && !parser.Stop
+                ? StartControllerServiceAfterStartupAsync() : Task.CompletedTask;
+            if (!prerequisitesReady)
+                mainWinVM.SetStartupProgress(null, App.rootHub);
+            Util.LogAssistBackgroundTask(controllerStartup);
 #if !BETA_VERSION
-            tempTask = Task.Delay(100).ContinueWith(_ =>
+            // Check for updates after the startup repair dialog has closed.
+            Task updateCheck = controllerStartup.ContinueWith(_ =>
             {
+                if (Dispatcher.HasShutdownStarted) return;
                 int checkwhen = Global.CheckWhen;
                 if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
                 {
@@ -316,46 +321,22 @@ namespace DS4WinWPF.DS4Forms
                     Global.LastChecked = DateTime.Now;
                 }
 
-                // Check if main window closing was requested from app update.
-                // Quit task early
-                //if (contextclose)
-                //{
-                //    return;
-                //}
-            });
+            }, TaskScheduler.Default);
+            Util.LogAssistBackgroundTask(updateCheck);
 #endif
-            Util.LogAssistBackgroundTask(tempTask);
         }
 
-        private async Task RunLateControllerChecksAsync(bool startStopped)
+        private async Task StartControllerServiceAfterStartupAsync()
         {
             ControlService service = App.rootHub;
-            if (!startStopped)
-                StartStopBtn.IsEnabled = false;
+            controllerStartupChecking = true;
+            StartStopBtn.IsEnabled = false;
 
             try
             {
-                ControlService.StartupDiag("MainWindow.LateChecks task begin");
-                bool driversReady = await Task.Run(() =>
-                {
-                    ControlService.StartupDiag("MainWindow.CheckDrivers begin");
-                    bool ready = mainWinVM.CheckDrivers();
-                    ControlService.StartupDiag("MainWindow.CheckDrivers end");
-                    return ready;
-                });
-
-                // The repair prompt belongs to the UI thread. Start the service
-                // only when the recheck or repair has completed successfully.
-                if (!driversReady && !ViiperSetupManager.EnsureReadyWithPrompt(this))
-                {
-                    ControlService.StartupDiag("MainWindow.CheckDrivers blocked service startup");
-                    return;
-                }
-
-                if (startStopped) return;
-
                 mainWinVM.SetStartupProgress(ControllerDiscoveryPhase.Starting, service);
-                await Task.Delay(1000);
+                await Dispatcher.Yield(DispatcherPriority.Background);
+                if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 await Task.Run(() =>
                 {
                     ControlService.StartupDiag("rootHub.Start begin from LateChecks");
@@ -365,7 +346,8 @@ namespace DS4WinWPF.DS4Forms
             }
             finally
             {
-                if (!startStopped)
+                controllerStartupChecking = false;
+                if (!mainWindowClosed && !Dispatcher.HasShutdownStarted)
                 {
                     mainWinVM.SetStartupProgress(null, service);
                     StartStopBtn.IsEnabled = true;
@@ -379,6 +361,7 @@ namespace DS4WinWPF.DS4Forms
             MessageBoxResult result = MessageBoxResult.No;
             Dispatcher.Invoke(() =>
             {
+                if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 var updaterWin = new UpdaterWindow(version);
                 updaterWin.ShowDialog();
                 result = updaterWin.Result;
@@ -1398,7 +1381,7 @@ Suspend support not enabled.", true);
 
         public async void ChangeService()
         {
-            if (!StartStopBtn.IsEnabled || componentActionRunning)
+            if (!StartStopBtn.IsEnabled || componentActionRunning || controllerStartupChecking)
             {
                 return;
             }
@@ -2288,6 +2271,7 @@ Suspend support not enabled.", true);
 
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
+            mainWindowClosed = true;
             controllerSupportNoticesClosed = true;
             App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
             controllerSupportBanner.Dismissed -= ControllerSupportBanner_Dismissed;
@@ -3083,7 +3067,7 @@ Suspend support not enabled.", true);
 
         private void DriverSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (!settingsWrapVM.SystemIntegrationEnabled || componentActionRunning) return;
+            if (!settingsWrapVM.SystemIntegrationEnabled || componentActionRunning || controllerStartupChecking) return;
             var dialog = new WelcomeDialog
             {
                 Owner = this,
@@ -3098,7 +3082,7 @@ Suspend support not enabled.", true);
 
         private void ViiperSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (componentActionRunning || componentRefreshRunning) return;
+            if (componentActionRunning || componentRefreshRunning || controllerStartupChecking) return;
             ViiperSetupManager.EnsureReadyWithPrompt(this, forcePrompt: true);
             RefreshViiperStatusText();
         }
