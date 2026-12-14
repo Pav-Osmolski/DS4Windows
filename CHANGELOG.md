@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.101](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.101) - 2026-12-14
+
+- Repair VIIPER authentication (401) on installed copies when DS4Windows and the elevated backend run under different Windows accounts. Existing installations can repair the key with administrator approval. Skip startup task prompts that cannot succeed with a separate administrator account. Thanks to [u/Tetsujin_MK](https://www.reddit.com/user/Tetsujin_MK/) for [reporting the error](https://www.reddit.com/r/DS4Windows/comments/1y6tabp/comment/19u2otxvij2yo/), sharing startup logs and testing the repair and prompts.
+- Start controller discovery as soon as VIIPER and USB/IP are ready by reusing the startup readiness result and removing the fixed one-second wait. Compress bundled artwork without changing the images. Thanks to [u/Keystone777](https://www.reddit.com/user/Keystone777/) for asking about startup time and disk usage.
+- Draw dialogs in the active theme when they first appear to prevent a bright flash. In Device Options, click the selected controller again to collapse its options.
+- Update the .NET SDK to 10.0.405 and refresh the affected installer lock files. Thanks to [@dependabot](https://github.com/apps/dependabot) for [PR #203](https://github.com/Pav-Osmolski/DS4Windows/pull/203).
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23). See [PR #204](https://github.com/Pav-Osmolski/DS4Windows/pull/204).
+
 ### [5.0.100](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.100) - 2026-12-13
 
 - Restore automatic stick recalibration in **Profile Editor → Axis Config**. It reads fresh input from the editor's connected controller and saves the offset with the profile. Thanks to [@Hugs288](https://github.com/Hugs288) for reporting the error from multiple entry points in [#201](https://github.com/Pav-Osmolski/DS4Windows/issues/201).
