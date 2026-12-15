@@ -1,16 +1,15 @@
 # Normal packaging preparation for generic joystick output
 
-## Current design
+**Historical record.** Generic Joystick shipped in
+[DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+See the [setup guide](directinput-preview-guide.md) and
+[release record](directinput-release-checklist.md) for the released output and
+remaining compatibility checks.
 
-The current feature uses a fixed sixteen-button device with per-profile numbered
-assignments. See [the current design and migration rules](directinput-development.md#fixed-sixteen-button-design-2026-10-26).
-Earlier dated evidence retains its original scope; native/game acceptance of the
-sixteen-button candidate is still required before release.
-
-Current standard local builds use the registered joystick with a matched,
-hash-pinned VIIPER 0.1.19 backend. The portable app starts via
-`DS4Windows.exe` and the installer uses the regular managed backend setup.
-The packaging proof below records the earlier VIIPER 0.1.11 test.
+The first published standard Generic Joystick packages bundled
+[VIIPER 0.1.19](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.19).
+The early packaging rehearsal below used VIIPER 0.1.11. Follow the
+[release process](release-process.md) for current package promotion.
 
 ## Implemented checks
 
@@ -51,7 +50,7 @@ that integration and cannot substitute for this acceptance test.
 
 ## Coordinated backend promotion
 
-Before publishing the matched releases:
+The original promotion plan called for these steps.
 
 1. Adopt the approved production USB identity and decide the multi-controller
    compatibility scope recorded in the identity audit.
@@ -69,8 +68,8 @@ Before publishing the matched releases:
 
 The USB/IP serial-completion fix remains a separate controlled retest when a
 packaged fixed driver is available. See the [identity audit](directinput-identity-audit.md)
-and [release checklist](directinput-release-checklist.md). The matched 5.0.84
-and 0.1.19 packages have been built and checked locally.
+and [release record](directinput-release-checklist.md). The matched 5.0.84
+and 0.1.19 packages moved from local validation into the public release.
 
 ### Read-only promotion rehearsal
 

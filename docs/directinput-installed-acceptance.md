@@ -1,15 +1,12 @@
-# Generic Joystick: remaining acceptance tests
+# Generic Joystick installed hardware and game checks
 
-## Current design
+Generic Joystick shipped in [DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+Use a current normal installer or portable ZIP with its matching bundled
+VIIPER. These tests extend the [published package evidence](directinput-release-checklist.md)
+with physical controllers, game-visible HidHide and saved bindings.
 
-The current feature uses a fixed sixteen-button device with per-profile numbered
-assignments. See [the current design and migration rules](directinput-development.md#fixed-sixteen-button-design-2026-10-26).
-Earlier dated evidence retains its original scope; native/game acceptance of the
-sixteen-button candidate is still required before release.
-
-Use both standard 5.0.84 packages with the matched VIIPER 0.1.19 backend.
-The normal portable package exercises built-in HidHide. Setup, upgrade and
-repair require the installer. Earlier lab builds bypassed built-in hiding.
+The standard portable package can exercise managed HidHide. Use the installer
+for setup, upgrade and repair. Earlier lab builds bypassed managed hiding.
 
 ## Before testing
 
@@ -20,9 +17,9 @@ HidHide controls and record whether other apps already own hiding rules.
 One physical controller is sufficient for these checks; it does not establish
 multi-controller binding stability.
 
-## Normal candidate installation and upgrade
+## Standard installation and upgrade
 
-1. On a clean test installation, install the matched candidate using its normal
+1. On a clean test installation, install the selected release using its normal
    setup. Confirm normal startup, backend verification and sixteen-button joystick
    creation. Record any reboot request and resume through the normal setup path.
 2. Separately upgrade an existing installation containing Xbox/Sony profiles.
@@ -62,8 +59,8 @@ persistence; that scenario has a known GUID reassignment limitation.
 
 ## Result to retain
 
-Keep the candidate hashes, setup/app/backend logs, pass/fail per step, hiding
+Keep the package hashes, setup/app/backend logs, pass/fail per step, hiding
 ownership before/after and any game-binding changes. A synthetic test checks
 policy and error paths; actual driver installation and cloaking require this
-Windows acceptance run. See the [release checklist](directinput-release-checklist.md)
-and [identity audit](directinput-identity-audit.md) for remaining release gates.
+Windows hardware run. See the [release record](directinput-release-checklist.md)
+and [identity investigation](directinput-identity-audit.md) for the scope of prior tests.

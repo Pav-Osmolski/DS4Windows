@@ -210,7 +210,7 @@ Use [Discussions](https://github.com/Pav-Osmolski/DS4Windows/discussions) for se
 
 ### Capture VIIPER's own debug log
 
-1. In **Log** or **Device Options**, enable **VIIPER debug logging**. This is separate from DS4Windows **Verbose logging**.
+1. In **Log**, **Device Options** or **Settings > Updates & tools > Diagnostics**, enable **VIIPER debug logging**. Use **Verbose logging** when you also need extra detail from DS4Windows itself.
 2. Fully exit DS4Windows and VIIPER from their tray menus. If VIIPER remains running without an icon, end `viiper.exe` in Task Manager. Reopen DS4Windows normally so it starts VIIPER with logging enabled. Windows may ask for permission.
 3. Reproduce the problem, then use **Open log folder**. Attach `viiper-debug.log` and `ds4windows_log.txt` from that session. The preceding capture is kept as `viiper-debug-previous.log`.
 4. Turn off the debug option, exit both apps, and reopen DS4Windows to resume normal logging.

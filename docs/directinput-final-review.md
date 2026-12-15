@@ -1,14 +1,13 @@
 # Generic joystick pre-release review — 2026-10-15
 
-## Current design
+**Historical record.** Generic Joystick shipped in
+[DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+See the [setup guide](directinput-preview-guide.md) and
+[release record](directinput-release-checklist.md) for the released output and
+remaining compatibility checks.
 
-The current feature uses a fixed sixteen-button device with per-profile numbered
-assignments. See [the current design and migration rules](directinput-development.md#fixed-sixteen-button-design-2026-10-26).
-Earlier dated evidence retains its original scope; native/game acceptance of the
-sixteen-button candidate is still required before release.
-
-Result: the matched preview has positive single-controller evidence. Normal
-release is still gated; USB ID allocation alone does not complete acceptance.
+At this review, the matched preview had positive single-controller evidence.
+Normal packaging, USB identity allocation and hardware acceptance were still in progress.
 
 ## Revisions and CI reviewed
 
@@ -62,7 +61,9 @@ or physical validation of normal installation.
 
 ## Remaining release requirements
 
-| Requirement | Current evidence / next action |
+These were the open items on 15 October 2026. See the [release record](directinput-release-checklist.md) for the later status.
+
+| Requirement | Evidence and next action at the time |
 |---|---|
 | Production USB identity | pid.codes PR #1317 remains open without reviews; proposed `1209:D10C` must not be used until assigned. Adopt only the approved sixteen-button identity, then repeat enumeration/resting-axis/binding acceptance with it. |
 | Matched normal backend | Normal packages intentionally retain released VIIPER 0.1.11 and reject joystick activation. Produce verified feature release assets, promote all coordinated pins and validate both normal formats before enabling output. |
@@ -75,7 +76,6 @@ The owner-reported r8 BeamNG/FlatOut 2 restart/reconnect binding follow-up is
 positive single-controller evidence. It does not remove any requirement above.
 No further identical preview game run is requested by this review.
 
-See the [release checklist](directinput-release-checklist.md),
-[installed acceptance steps](directinput-installed-acceptance.md) and
-[identity audit](directinput-identity-audit.md). This review does not authorize
-normal activation, driver installation, merge or release.
+See the [release record](directinput-release-checklist.md),
+[installed hardware checks](directinput-installed-acceptance.md) and
+[identity investigation](directinput-identity-audit.md).
