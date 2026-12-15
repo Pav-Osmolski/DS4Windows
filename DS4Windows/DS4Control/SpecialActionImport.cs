@@ -29,7 +29,7 @@ internal static class SpecialActionImport
         temporary.actions.Clear();
         dto.MapTo(temporary);
         if (temporary.actions.Count != dto.actionSerializers.Count || temporary.actions.Any(a =>
-            a.typeID == SpecialAction.ActionTypeId.None || a.trigger.Count == 0 || a.trigger.Contains(DS4Controls.None)))
+            a.typeID == SpecialAction.ActionTypeId.None || !a.HasTrigger || a.trigger.Contains(DS4Controls.None)))
             throw new InvalidDataException("The file contains an unsupported action or trigger.");
         if (temporary.actions.Any(a => a.typeID == SpecialAction.ActionTypeId.Key &&
             !ushort.TryParse(a.details, out _)))

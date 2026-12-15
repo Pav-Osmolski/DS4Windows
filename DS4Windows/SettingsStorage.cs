@@ -216,6 +216,27 @@ internal sealed class SettingsStorage
         RejectLink(file);
         Save(file, new SpecialActionOrderPreference { Names = NormalizeActionOrder(names) });
     }
+    internal string[] ExpandedSpecialActionSections
+    {
+        get
+        {
+            string file = Path.Combine(stateDirectory, "special-action-sections.json");
+            if (!File.Exists(file)) return Array.Empty<string>();
+            RejectLink(file);
+            if (new FileInfo(file).Length > 4096)
+                throw new InvalidDataException("Special Action section preferences are too large.");
+            return JsonSerializer.Deserialize<string[]>(File.ReadAllText(file)) ?? Array.Empty<string>();
+        }
+    }
+
+    internal void SetExpandedSpecialActionSections(string[] sections)
+    {
+        RejectLink(stateDirectory);
+        string file = Path.Combine(stateDirectory, "special-action-sections.json");
+        RejectLink(file);
+        Save(file, sections);
+    }
+
     private static string[] NormalizeActionOrder(string[] names) =>
         (names ?? Array.Empty<string>()).Where(name => !string.IsNullOrWhiteSpace(name))
             .Distinct(StringComparer.Ordinal).Take(10000).ToArray();

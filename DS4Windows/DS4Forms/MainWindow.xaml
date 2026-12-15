@@ -1249,6 +1249,12 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_268F14BBFE119C1E}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_6D4C04233349E239}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <CheckBox x:Name="verboseLoggingCheck" Content="{lex:Loc Strings:UI_982BB6C1FEFEFB62}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding VerboseStartupLogging}" ToolTip="{lex:Loc Strings:UI_C518860EB8CB91D9}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:UI_08E5FA182E781596}" Margin="{StaticResource spaceMargin}"
+                                                  IsChecked="{Binding ViiperDebugLogging}" IsEnabled="{Binding SystemIntegrationEnabled}"
+                                                  ToolTip="{lex:Loc Strings:UI_635661E968564E2C}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox x:Name="settingsControllerTimingCapture" Content="{lex:Loc ControllerTimingDiagnostics}" Margin="{StaticResource spaceMargin}"
+                                                  Click="ControllerTimingCapture_Click" ToolTip="{lex:Loc ControllerTimingDiagnosticsTip}"
+                                                  Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc Strings:UI_9B53928B07817161}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding ProfileEditorTimingLogging}" ToolTip="{lex:Loc Strings:UI_2A982EC54B97D436}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <Button Content="{lex:Loc Strings:UI_7230E6FD98806CA9}" HorizontalAlignment="Left" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="OpenSettingsLog_Click" VerticalAlignment="Center" />
                                     </StackPanel>

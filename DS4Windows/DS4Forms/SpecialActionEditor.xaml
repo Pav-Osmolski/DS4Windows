@@ -30,9 +30,9 @@
         </Border>
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="*" MinWidth="248" MaxWidth="360" />
                 <ColumnDefinition Width="14" />
-                <ColumnDefinition Width="2.2*" MinWidth="280" />
+                <ColumnDefinition Width="1.75*" MinWidth="280" />
             </Grid.ColumnDefinitions>
             <Border Style="{DynamicResource BridgeCardStyle}" Padding="16" Margin="0">
             <Grid>

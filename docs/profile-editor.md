@@ -48,13 +48,21 @@ in **Advanced → Output**. For conflicting mouse mappings, use the
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
 
-Special Actions trigger behaviour from a button combination: macros, program
-launches, profile shifts and Bluetooth disconnects are examples.
+Special Actions can run macros, launch programs, switch profiles or disconnect
+Bluetooth controllers. Trigger them with controller buttons, keyboard keys,
+or a combination of both.
 
 Choose **New Action**, give it a descriptive name, select its trigger combination
 and configure the action. Then check its **Enabled** box for this profile.
 Select a row to **Edit Action** or **Remove Action**; use **Export actions** to
 share or back up an export. Save the profile after changing its enabled actions.
+
+Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
+including letters, modifiers, F1 to F24, numpad and media keys.
+Keyboard-only triggers apply to the first connected controller. Combine a key
+with a controller button to target the controller that presses the button. The
+keys still reach other apps. Trigger sections start collapsed and
+remember which ones you open.
 
 Double-click an action row to edit it. Use **Move Up / Move Down** to arrange
 selected rows, or click **Name**, **Trigger** or **Action** headings to sort;

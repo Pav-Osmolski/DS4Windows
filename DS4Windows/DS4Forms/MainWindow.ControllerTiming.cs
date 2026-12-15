@@ -20,7 +20,7 @@ public partial class MainWindow
         bool capturing = ((CheckBox)sender).IsChecked == true;
         completedControllerTimingSummary = capturing ? null : BuildControllerTimingSummary();
         ViiperLatencyHistogram.SetEnabled(capturing);
-        controllerTimingCapture.IsChecked = capturing;
+        controllerTimingCapture.IsChecked = settingsControllerTimingCapture.IsChecked = capturing;
         copyControllerTimingBtn.IsEnabled = capturing || completedControllerTimingSummary != null;
         logActionStatus.Text = string.Empty;
     }

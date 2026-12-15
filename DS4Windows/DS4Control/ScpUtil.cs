@@ -3453,6 +3453,7 @@ namespace DS4Windows
             string details, bool edit, double delayTime = 0.0, string extras = "")
         {
             m_Config.SaveActionNew(name, controls, mode, details, edit, delayTime, extras);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             //m_Config.SaveAction(name, controls, mode, details, edit, extras);
             //m_Config.SaveActions();
             Mapping.actionDone.Clear();
@@ -3462,6 +3463,7 @@ namespace DS4Windows
         public static void SaveActions()
         {
             m_Config.SaveActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
@@ -3469,11 +3471,17 @@ namespace DS4Windows
         public static void RemoveAction(string name)
         {
             m_Config.RemoveAction(name);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
 
-        public static bool LoadActions() => m_Config.LoadActions();
+        public static bool LoadActions()
+        {
+            bool loaded = m_Config.LoadActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
+            return loaded;
+        }
 
         public static List<SpecialAction> GetActions() => m_Config.actions;
 
@@ -12443,6 +12451,10 @@ namespace DS4Windows
         internal MultiActionConfiguration MultiActionOptions;
         public List<DS4Controls> uTrigger = new List<DS4Controls>();
         public string ucontrols;
+        internal IReadOnlyList<int> KeyboardTriggerKeys { get; private set; } = Array.Empty<int>();
+        internal IReadOnlyList<int> KeyboardUnloadKeys { get; private set; } = Array.Empty<int>();
+        internal bool HasTrigger => trigger.Count > 0 || KeyboardTriggerKeys.Count > 0;
+        internal bool HasUnloadTrigger => uTrigger.Count > 0 || KeyboardUnloadKeys.Count > 0;
         public double delayTime = 0;
         public string extra;
         public bool pressRelease = false;
@@ -12465,9 +12477,7 @@ namespace DS4Windows
             this.typeID = ActionTypeId.None;
             this.controls = controls;
             delayTime = delay;
-            string[] ctrls = controls.Split('/');
-            foreach (string s in ctrls)
-                trigger.Add(getDS4ControlsByName(s));
+            KeyboardTriggerKeys = ReadTrigger(controls, trigger);
 
             if (type == "Key")
             {
@@ -12489,13 +12499,8 @@ namespace DS4Windows
                         keyType |= DS4KeyType.Toggle;
                     }
 
-                    if (!string.IsNullOrEmpty(exts[1]))
-                    {
-                        this.ucontrols = exts[1];
-                        string[] uctrls = exts[1].Split('/');
-                        foreach (string s in uctrls)
-                            uTrigger.Add(getDS4ControlsByName(s));
-                    }
+                    if (exts.Length > 1 && !string.IsNullOrEmpty(exts[1]))
+                        ReadUnloadTrigger(exts[1]);
                 }
 
                 if (details.Contains("Scan Code"))
@@ -12600,15 +12605,26 @@ namespace DS4Windows
                 this.details = details;
 
             if (type != "Key" && !string.IsNullOrEmpty(extras))
+                ReadUnloadTrigger(extras, allowAutomatic: true);
+        }
+
+        private void ReadUnloadTrigger(string tokens, bool allowAutomatic = false)
+        {
+            ucontrols = tokens;
+            KeyboardUnloadKeys = ReadTrigger(tokens, uTrigger, allowAutomatic);
+        }
+
+        private IReadOnlyList<int> ReadTrigger(string tokens, List<DS4Controls> controllerKeys, bool allowAutomatic = false)
+        {
+            List<int> keyboardKeys = null;
+            foreach (string token in tokens.Split('/'))
             {
-                this.ucontrols = extras;
-                string[] uctrls = extras.Split('/');
-                foreach (string s in uctrls)
-                {
-                    if (s == "AutomaticUntrigger") this.automaticUntrigger = true;
-                    else uTrigger.Add(getDS4ControlsByName(s));
-                }
+                if (allowAutomatic && token == "AutomaticUntrigger") automaticUntrigger = true;
+                else if (KeyboardSpecialActionKeys.TryGetVirtualKey(token, out int key))
+                    (keyboardKeys ??= new List<int>()).Add(key);
+                else controllerKeys.Add(getDS4ControlsByName(token));
             }
+            return keyboardKeys is null ? Array.Empty<int>() : keyboardKeys;
         }
 
         private DS4Controls getDS4ControlsByName(string key)

@@ -241,10 +241,10 @@ namespace DS4WinWPF.DS4Forms
             OpenTarget("ms-settings:bluetooth");
 
         private void GettingStarted_Click(object sender, RoutedEventArgs e) =>
-            OpenTarget("https://github.com/Pav-Osmolski/DS4Windows/blob/main/docs/getting-started.md");
+            OpenTarget("https://pav-osmolski.github.io/DS4Windows/docs/getting-started/");
 
         private void Troubleshooting_Click(object sender, RoutedEventArgs e) =>
-            OpenTarget("https://github.com/Pav-Osmolski/DS4Windows/blob/main/docs/troubleshooting.md");
+            OpenTarget("https://pav-osmolski.github.io/DS4Windows/docs/troubleshooting/");
 
         private void OpenTarget(string target)
         {

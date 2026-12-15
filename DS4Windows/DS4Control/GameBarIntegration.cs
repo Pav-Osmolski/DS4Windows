@@ -241,10 +241,11 @@ namespace DS4Windows
                 return "Game Bar not opened: ms-gamebar protocol is not registered";
             }
 
-            keybd_event(VK_LWIN, 0, 0, UIntPtr.Zero);
-            keybd_event(VK_G, 0, 0, UIntPtr.Zero);
-            keybd_event(VK_G, 0, KEYEVENTF_KEYUP, UIntPtr.Zero);
-            keybd_event(VK_LWIN, 0, KEYEVENTF_KEYUP, UIntPtr.Zero);
+            var marker = new UIntPtr((ulong)KeyboardSpecialActionInput.OwnInputMarker.ToInt64());
+            keybd_event(VK_LWIN, 0, 0, marker);
+            keybd_event(VK_G, 0, 0, marker);
+            keybd_event(VK_G, 0, KEYEVENTF_KEYUP, marker);
+            keybd_event(VK_LWIN, 0, KEYEVENTF_KEYUP, marker);
             return "keybd_event Win+G sent";
         }
 

@@ -166,7 +166,7 @@ namespace DS4WinWPF.DS4Forms
             settingsWrapVM = new SettingsViewModel();
             settingsTab.DataContext = settingsWrapVM;
             logToolsPanel.DataContext = settingsWrapVM;
-            controllerTimingCapture.IsChecked = ViiperLatencyHistogram.Enabled;
+            controllerTimingCapture.IsChecked = settingsControllerTimingCapture.IsChecked = ViiperLatencyHistogram.Enabled;
             copyControllerTimingBtn.IsEnabled = ViiperLatencyHistogram.Enabled;
             settingsWrapVM.LogRetentionDaysChanged += async (_, _) =>
             {
@@ -2272,6 +2272,7 @@ Suspend support not enabled.", true);
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
             mainWindowClosed = true;
+            KeyboardSpecialActionInput.Stop();
             controllerSupportNoticesClosed = true;
             App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
             controllerSupportBanner.Dismissed -= ControllerSupportBanner_Dismissed;
@@ -2403,6 +2404,7 @@ Suspend support not enabled.", true);
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
+            KeyboardSpecialActionInput.Start();
 
             if (!Global.firstRun)
             {

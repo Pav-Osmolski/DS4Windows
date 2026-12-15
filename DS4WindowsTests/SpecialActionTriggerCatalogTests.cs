@@ -42,15 +42,52 @@ public sealed class SpecialActionTriggerCatalogTests
     }
 
     [TestMethod]
+    public void KeyboardKeysParseAsKeyboardOnlyTriggersAndKeepControllerChords()
+    {
+        var entries = KeyboardSpecialActionKeys.Entries;
+        Assert.AreEqual(entries.Count, entries.Select(entry => entry.VirtualKey).Distinct().Count());
+        foreach (var entry in entries)
+        {
+            var profile = new SpecialAction("Keyboard", entry.Tag, "Profile", "Target", extras: "Keyboard F12");
+            Assert.IsTrue(profile.HasTrigger);
+            Assert.IsTrue(profile.HasUnloadTrigger);
+            Assert.AreEqual(0, profile.trigger.Count);
+            Assert.AreEqual(0, profile.uTrigger.Count);
+            CollectionAssert.AreEqual(new[] { entry.VirtualKey }, profile.KeyboardTriggerKeys.ToArray());
+            CollectionAssert.AreEqual(new[] { 0x7B }, profile.KeyboardUnloadKeys.ToArray());
+
+            var chord = new SpecialAction("Chord", $"Cross/{entry.Tag}", "Macro", "65/65");
+            CollectionAssert.AreEqual(new[] { DS4Controls.Cross }, chord.trigger);
+            CollectionAssert.AreEqual(profile.KeyboardTriggerKeys.ToArray(), chord.KeyboardTriggerKeys.ToArray());
+        }
+
+        foreach (var (tag, vk) in new[]
+        {
+            ("Keyboard F1", 0x70), ("Keyboard F24", 0x87), ("Keyboard VK_41", 0x41),
+            ("Keyboard VK_A2", 0xA2), ("Keyboard VK_61", 0x61), ("Keyboard VK_B3", 0xB3),
+        })
+        {
+            Assert.IsTrue(KeyboardSpecialActionKeys.TryGetVirtualKey(tag, out int actual), tag);
+            Assert.AreEqual(vk, actual);
+        }
+
+        Assert.IsFalse(KeyboardSpecialActionKeys.TryGetVirtualKey("Keyboard F25", out _));
+        Assert.IsFalse(KeyboardSpecialActionKeys.TryGetVirtualKey("Keyboard F01", out _));
+        Assert.IsFalse(KeyboardSpecialActionKeys.TryGetVirtualKey("Keyboard VK_E7", out _));
+    }
+
+    [TestMethod]
     public void EveryExtraCheckboxActuallyAddsAndRemovesItsRegularAndUnloadTrigger()
     {
         HeadlessWpfDispatcher.Invoke(() =>
         {
             var editor = new SpecialActionEditor(Global.TEST_PROFILE_INDEX, new ProfileList());
-            Assert.AreEqual(SpecialActionTriggerCatalog.Entries.Count, editor.TriggerCheckBoxes.Count);
+            Assert.AreEqual(SpecialActionTriggerCatalog.Entries.Count + KeyboardSpecialActionKeys.Entries.Count,
+                editor.TriggerCheckBoxes.Count);
             CollectionAssert.AreEqual(editor.TriggerCheckBoxes.Select(box => box.Tag).ToArray(),
                 editor.UnloadTriggerCheckBoxes.Select(box => box.Tag).ToArray());
-            foreach (string tag in ExtraTags())
+            foreach (string tag in ExtraTags().Concat(
+                KeyboardSpecialActionKeys.Entries.Select(entry => entry.Tag)))
             {
                 foreach (bool unload in new[] { false, true })
                 {
@@ -83,6 +120,7 @@ public sealed class SpecialActionTriggerCatalogTests
             stage = "preparing isolated action storage";
             string directory = Path.Combine(Path.GetTempPath(), "DS4Windows-special-action-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(directory);
+            string[] selectedTags = ExtraTags().Concat(new[] { "Keyboard F1", "Keyboard F12", "Keyboard VK_41", "Keyboard VK_A2" }).ToArray();
             string previousPath = Global.store.m_Actions;
             var previousActions = Global.GetActions().ToArray();
             var previousDone = Mapping.actionDone.ToArray();
@@ -99,7 +137,7 @@ public sealed class SpecialActionTriggerCatalogTests
                 stage = "clicking actual trigger checkboxes";
                 Click(editor.TriggerCheckBoxes.Single(box => (string)box.Tag == "Cross"), false);
                 Click(editor.UnloadTriggerCheckBoxes.Single(box => (string)box.Tag == "Cross"), false);
-                foreach (string tag in ExtraTags())
+                foreach (string tag in selectedTags)
                 {
                     Click(editor.TriggerCheckBoxes.Single(box => (string)box.Tag == tag), true);
                     if (type is "Profile" or "Key")
@@ -118,22 +156,24 @@ public sealed class SpecialActionTriggerCatalogTests
                 Assert.IsTrue(saved, "The real Save button must complete validation and persistence.");
                 Assert.IsTrue(File.Exists(Global.store.m_Actions));
                 string xml = File.ReadAllText(Global.store.m_Actions);
-                foreach (string tag in ExtraTags()) StringAssert.Contains(xml, tag);
+                foreach (string tag in selectedTags) StringAssert.Contains(xml, tag);
                 stage = "reloading Actions.xml";
                 Assert.IsTrue(Global.LoadActions());
                 SpecialAction loaded = Global.GetActions().Single();
-                CollectionAssert.AreEqual(ExtraTags(), loaded.controls.Split('/'));
+                CollectionAssert.AreEqual(selectedTags, loaded.controls.Split('/'));
+                CollectionAssert.AreEqual(new[] { 0x70, 0x7B, 0x41, 0xA2 }, loaded.KeyboardTriggerKeys.ToArray());
                 Assert.IsFalse(loaded.trigger.Contains(DS4Controls.None));
                 stage = "reopening saved action in real editor";
                 var reopened = new SpecialActionEditor(Global.TEST_PROFILE_INDEX, profiles, loaded);
-                CollectionAssert.AreEqual(ExtraTags(), reopened.EditorViewModel.ControlTriggerList.ToArray());
-                foreach (string tag in ExtraTags())
+                CollectionAssert.AreEqual(selectedTags, reopened.EditorViewModel.ControlTriggerList.ToArray());
+                foreach (string tag in selectedTags)
                     Assert.IsTrue(reopened.TriggerCheckBoxes.Single(box => (string)box.Tag == tag).IsChecked == true, tag);
                 if (type is "Profile" or "Key")
                 {
-                    CollectionAssert.AreEqual(ExtraTags(), reopened.EditorViewModel.ControlUnloadTriggerList.ToArray());
+                    CollectionAssert.AreEqual(selectedTags, reopened.EditorViewModel.ControlUnloadTriggerList.ToArray());
+                    CollectionAssert.AreEqual(loaded.KeyboardTriggerKeys.ToArray(), loaded.KeyboardUnloadKeys.ToArray());
                     Assert.IsFalse(loaded.uTrigger.Contains(DS4Controls.None));
-                    foreach (string tag in ExtraTags())
+                    foreach (string tag in selectedTags)
                         Assert.IsTrue(reopened.UnloadTriggerCheckBoxes.Single(box => (string)box.Tag == tag).IsChecked == true, tag);
                 }
                 if (type == "Profile") Assert.IsTrue(loaded.automaticUntrigger);
@@ -178,7 +218,8 @@ public sealed class SpecialActionTriggerCatalogTests
                 new SpecialAction("Macro options", "Switch 2 C", "Macro", "65/65",
                     extras: "Scan Code/RunOnRelease/Repeat"));
             Assert.AreEqual(0, editor.EditorViewModel.ControlUnloadTriggerList.Count);
-            Assert.AreEqual(SpecialActionTriggerCatalog.Entries.Count, editor.UnloadTriggerCheckBoxes.Count);
+            Assert.AreEqual(SpecialActionTriggerCatalog.Entries.Count + KeyboardSpecialActionKeys.Entries.Count,
+                editor.UnloadTriggerCheckBoxes.Count);
             Assert.IsTrue(editor.EditorViewModel.SavedAction.keyType.HasFlag(DS4KeyType.ScanCode));
             Assert.IsTrue(editor.EditorViewModel.SavedAction.keyType.HasFlag(DS4KeyType.RepeatMacro));
             Assert.IsTrue(editor.EditorViewModel.SavedAction.pressRelease);
@@ -232,8 +273,10 @@ public sealed class SpecialActionTriggerCatalogTests
         string imagePath = Path.Combine(renderDirectory, $"special-actions-{theme}-{width}-{dpi}-{unload}.png");
         HeadlessWpfDispatcher.Invoke(() =>
         {
-            var editor = new SpecialActionEditor(Global.TEST_PROFILE_INDEX, new ProfileList(),
-                new SpecialAction("Extra buttons", "Switch 2 C", "Key", "65", extras: "Press\nCapture"));
+            var storage = new SettingsStorage(renderDirectory, renderDirectory,
+                Path.Combine(renderDirectory, Guid.NewGuid().ToString("N")));
+            var action = new SpecialAction("Extra buttons", "Switch 2 C", "Key", "65", extras: "Press\nCapture");
+            var editor = new SpecialActionEditor(Global.TEST_PROFILE_INDEX, new ProfileList(), action, storage);
             editor.Resources.MergedDictionaries.Add(ActionEditorRefreshTests.ThemeResources(
                 theme == "DarkTheme" ? AppThemeChoice.Dark : AppThemeChoice.Light));
             editor.Background = (Brush)editor.FindResource("BackgroundColor");
@@ -247,7 +290,22 @@ public sealed class SpecialActionTriggerCatalogTests
             }
             var viewer = (ScrollViewer)editor.FindName(unload ? "unloadTriggersListView" : "triggersListView");
             Assert.AreEqual(Visibility.Visible, viewer.Visibility);
-            Assert.IsTrue(viewer.ActualWidth >= 280);
+            var sections = ((StackPanel)viewer.Content).Children.OfType<Expander>().ToArray();
+            Assert.IsTrue(sections.All(section => !section.IsExpanded));
+            Assert.AreEqual("Keyboard", sections.Last().Header);
+            foreach (var section in sections) section.IsExpanded = true;
+            editor.UpdateLayout();
+
+            var reopened = new SpecialActionEditor(Global.TEST_PROFILE_INDEX, new ProfileList(), action, storage);
+            var savedPanel = (StackPanel)reopened.FindName(unload ? "unloadTriggerPanel" : "triggerPanel");
+            Assert.IsTrue(savedPanel.Children.OfType<Expander>().All(section => section.IsExpanded));
+            foreach (var section in sections.Where(section =>
+                section.Header is "Touchpad" or "Stick directions" or "Swipe and tilt"))
+            {
+                var grid = (UniformGrid)section.Content;
+                Assert.AreEqual(width >= 1000 ? 2 : 1, grid.Columns, section.Header.ToString());
+            }
+            Assert.IsTrue(viewer.ActualWidth >= 210);
             Assert.IsTrue(viewer.ScrollableHeight > 0, "All controls must remain reachable by scrolling.");
             Assert.AreEqual(0d, viewer.ScrollableWidth, "Names should wrap instead of disappearing past a column edge.");
             var foreground = (SolidColorBrush)editor.FindResource("ForegroundColor");
