@@ -79,7 +79,7 @@
         <Popup x:Name="overviewCustomization" AllowsTransparency="True" Placement="Custom" PlacementTarget="{Binding ElementName=customizeOverviewButton}" StaysOpen="False"
                Opened="OverviewCustomization_Opened" Closed="OverviewCustomization_Closed">
             <Border Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource AccentColor}"
-                    BorderThickness="1" CornerRadius="6" Padding="14" MinWidth="230" KeyboardNavigation.TabNavigation="Cycle"
+                    BorderThickness="1" CornerRadius="6" Padding="14" Width="254" KeyboardNavigation.TabNavigation="Cycle"
                     TextElement.Foreground="{DynamicResource ForegroundColor}"
                     PreviewKeyDown="OverviewCustomization_PreviewKeyDown">
                 <ScrollViewer MaxHeight="540" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">

@@ -133,7 +133,7 @@ namespace DS4Windows
             uint curflags = extended ? KEYEVENTF_EXTENDEDKEY : 0;
 
             temp.Type = INPUT_KEYBOARD;
-            temp.Data.Keyboard.ExtraInfo = IntPtr.Zero;
+            temp.Data.Keyboard.ExtraInfo = KeyboardSpecialActionInput.OwnInputMarker;
             temp.Data.Keyboard.Flags = KEYEVENTF_SCANCODE | curflags;
             temp.Data.Keyboard.Scan = scancode;
             temp.Data.Keyboard.Time = 0;
@@ -150,7 +150,7 @@ namespace DS4Windows
             uint curflags = extended ? KEYEVENTF_EXTENDEDKEY : 0;
 
             temp.Type = INPUT_KEYBOARD;
-            temp.Data.Keyboard.ExtraInfo = IntPtr.Zero;
+            temp.Data.Keyboard.ExtraInfo = KeyboardSpecialActionInput.OwnInputMarker;
             temp.Data.Keyboard.Flags = curflags;
             temp.Data.Keyboard.Scan = scancode;
             //sendInputs[0].Data.Keyboard.Flags = 1;
@@ -169,7 +169,7 @@ namespace DS4Windows
             uint curflags = extended ? KEYEVENTF_EXTENDEDKEY : 0;
 
             temp.Type = INPUT_KEYBOARD;
-            temp.Data.Keyboard.ExtraInfo = IntPtr.Zero;
+            temp.Data.Keyboard.ExtraInfo = KeyboardSpecialActionInput.OwnInputMarker;
             temp.Data.Keyboard.Flags = KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP | curflags;
             temp.Data.Keyboard.Scan = scancode;
             temp.Data.Keyboard.Time = 0;
@@ -186,7 +186,7 @@ namespace DS4Windows
             uint curflags = extended ? KEYEVENTF_EXTENDEDKEY : 0;
 
             temp.Type = INPUT_KEYBOARD;
-            temp.Data.Keyboard.ExtraInfo = IntPtr.Zero;
+            temp.Data.Keyboard.ExtraInfo = KeyboardSpecialActionInput.OwnInputMarker;
             temp.Data.Keyboard.Flags = curflags | KEYEVENTF_KEYUP;
             temp.Data.Keyboard.Scan = scancode;
             //sendInputs[0].Data.Keyboard.Flags = KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP;

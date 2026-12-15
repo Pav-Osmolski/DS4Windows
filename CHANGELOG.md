@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.102](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.102) - 2026-12-15
+
+- Use keyboard keys, including F1 to F24, as Special Action triggers and unload triggers. Combine a key with a controller button to target that controller. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for requesting F-key triggers to switch profiles in [#198](https://github.com/Pav-Osmolski/DS4Windows/issues/198).
+- Collapse trigger groups by default and remember which groups you open. Touchpad, Stick directions and Swipe and tilt use two columns when space allows.
+- Keep **Customize Overview** the same width when changing cards in the reorder picker.
+- Open Getting started and Troubleshooting on the documentation site from **Controller/Driver Setup**. Add VIIPER debug logging and Controller timing diagnostics to **Settings > Updates & tools**.
+- Document confirmed operation on 64-bit Windows 10 Home and Pro 22H2. Thanks to [@VenomCARNAGE122](https://github.com/VenomCARNAGE122) for sharing a Windows 10 Pro 22H2 report in [#138](https://github.com/Pav-Osmolski/DS4Windows/issues/138).
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.101](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.101) - 2026-12-14
 
 - Repair VIIPER authentication (401) on installed copies when DS4Windows and the elevated backend run under different Windows accounts. Existing installations can repair the key with administrator approval. Skip startup task prompts that cannot succeed with a separate administrator account. Thanks to [u/Tetsujin_MK](https://www.reddit.com/user/Tetsujin_MK/) for [reporting the error](https://www.reddit.com/r/DS4Windows/comments/1y6tabp/comment/19u2otxvij2yo/), sharing startup logs and testing the repair and prompts.

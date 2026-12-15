@@ -45,7 +45,8 @@ public class ActionEditorRefreshTests
                 var viewer = (ScrollViewer)editor.FindName("triggersListView");
                 Assert.AreEqual(0, viewer.VerticalOffset);
                 Assert.AreEqual("Cross", editor.TriggerCheckBoxes[0].Tag);
-                Assert.IsTrue(viewer.ScrollableHeight > 0);
+                Assert.IsTrue(viewer.ViewportHeight > 0);
+                Assert.IsTrue(((StackPanel)viewer.Content).Children.OfType<Expander>().Any());
                 foreach (var numeric in Visuals(tabs).OfType<Xceed.Wpf.Toolkit.DecimalUpDown>())
                 {
                     Assert.AreEqual(36d, numeric.ActualHeight, "Numeric fields must not stretch to fill the options panel.");
