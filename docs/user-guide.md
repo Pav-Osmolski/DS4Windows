@@ -480,7 +480,7 @@ diagnose it instead of repeatedly adding more outputs.
 | Appearance | App theme, sidebar icon, tray icon, language and tooltips |
 | Controllers | Device Options, automatic controller support, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
 | Components | VIIPER setup and logs, USB/IP removal and restoration, and optional HidHide and FakerInput drivers |
-| Updates & tools | Update checks, profile folder, diagnostic utilities, verbose logging and optional profile-editor timing logs (off by default) |
+| Updates & tools | Update checks, profile folder, setup tools, verbose logging, VIIPER debug logging, controller timing diagnostics and profile-editor timing logs |
 | Integrations | DSX game mods, UDP motion output and OSC control/monitoring |
 | Advanced | Custom Steam folder, executable name, process priority and absolute mouse display |
 
@@ -666,7 +666,7 @@ reopen DS4Windows normally. Use **Capture instructions** for the steps and
 after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
 
 For an input-delay comparison, turn on **Controller timing diagnostics** in
-**Log** or in the **Diagnostics** section of **Device Options**, reproduce the
+**Log**, **Device Options** or **Settings > Updates & tools > Diagnostics**, reproduce the
 problem, then turn it off and choose **Copy timing
 summary**. Keep the controller connected until you have copied the results.
 The summary lists gaps between reports observed by DS4Windows and, when
@@ -701,11 +701,13 @@ when reporting an issue. Startup readiness and driver versions help distinguish
 a setup problem from a game/profile problem; they do not prove that a game's
 feedback features work. Review logs for personal information before sharing.
 
-Under **Settings → Updates & tools**, verbose logging adds diagnostic detail.
-**Profile editor timing logs** is a separate opt-in setting, off by default,
-for diagnosing editor opening phases. Enable only the information needed to
-reproduce an issue, collect it, then turn it off. Auto Profiles has its own debug
-message option. See [Troubleshooting](troubleshooting.md) for the first checks.
+Under **Settings > Updates & tools > Diagnostics**, use **Verbose logging**
+for detailed DS4Windows messages, **VIIPER debug logging** for the backend log,
+or **Controller timing diagnostics** for input and output timing.
+**Profile editor timing logs** records how long editor opening phases take and
+is off by default. Enable the relevant capture for a reproduction, collect it,
+then turn it off. Auto Profiles has its own debug message option.
+See [Troubleshooting](troubleshooting.md) for the first checks.
 
 ### XInput controller test
 

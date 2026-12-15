@@ -1,8 +1,10 @@
 # Generic Joystick setup and game testing
 
 The **Generic Joystick** output presents an input-only USB HID joystick to games
-using DirectInput or WinMM. Use the current DS4Windows installer or portable ZIP
-with its bundled VIIPER backend. [Download and setup](getting-started.md)
+using DirectInput or WinMM. It has been included in the standard installer and
+portable ZIP since [DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+Use a [current DS4Windows package](getting-started.md) with its bundled VIIPER backend.
+
 Windows sees **VIIPER Generic Joystick** with USB VID:PID
 [1209:D10C](https://pid.codes/1209/D10C/). The device provides six absolute
 axes, sixteen buttons and one eight-direction POV hat. It has no XInput, force
@@ -16,8 +18,10 @@ Start DS4Windows from the Start menu for an installed copy or run
 `DS4Windows.exe` for a portable copy. Create a gamepad profile and select
 **Generic Joystick** in **Profile Editor > Advanced > Output > Emulated
 controller**. Choose the layout and trigger mode, save, and assign the profile.
-Keep Output Slots **Dynamic**. Use **Overview > Control Panel** to check the joystick
-before binding it in a game.
+For an existing active profile, you can also select **Generic Joystick** under
+**Emulated controller** on Overview and adjust its joystick options in the
+Profile Editor. Keep Output Slots **Dynamic** and use **Overview > Control Panel**
+to check the joystick before binding it in a game.
 
 The normal DS4Windows startup flow verifies and starts the bundled VIIPER
 backend. Built-in HidHide uses the same physical-controller hiding policy as
@@ -78,46 +82,31 @@ editions and other legacy games are not yet verified. For a new game, record
 the edition/patches, joystick selected, binding names, profile layout/mode,
 Steam Input state and whether the physical controller is also visible.
 
-## Physical-device visibility and remaining limits
+## Physical-device visibility and game bindings
 
-Use DS4Windows' built-in HidHide controls to hide the physical controller
-from games that would otherwise see both devices. Before launching a game,
-check which controller is visible in **Overview > Control Panel**. If you
-tested an earlier lab build, Windows may see the registered device as new
-and the game may need new bindings.
+Use DS4Windows' built-in HidHide controls to prevent double input if your game
+sees both the physical controller and the virtual joystick. Check
+**Overview > Control Panel** before launching the game. If you tested an earlier
+lab build, Windows may recognise the registered joystick as a new device.
+Select it and rebind the game if needed.
 
-The 5.0.84 portable test confirmed that DS4Windows applied its HidHide rule
-to a USB DualSense and switched to Generic Joystick. Verification from a game
-and installed upgrade and repair checks are tracked in the
-[release checklist](directinput-release-checklist.md).
+A standard 5.0.84 portable test recorded the app applying its HidHide rule to a
+USB DualSense and switching to Generic Joystick. The
+[release record](directinput-release-checklist.md) describes that evidence and
+the remaining installed-game checks.
 
 ## Multiple joysticks and saved bindings
 
-The earlier native Windows lab passed distinct input, buttons/hat isolation,
-producer reconnect, device recreation and reversed creation order in x86/x64
-DirectInput and WinMM. USB serials and HID paths remained distinct and stable
-through that run. However, removing the first joystick caused the remaining
-joystick to move from slot 1 to slot 0 and take the first joystick's former
-DirectInput instance GUID. Enumeration and the opened device both reported the
-change. Recreating the first joystick restored the original associations.
+Input stayed independent with two joysticks in the Windows lab. Removing one
+changed the remaining joystick's DirectInput identifier and Windows slot even
+though its USB serial and HID path stayed the same. The follow-up with the
+registered USB identity confirmed independent input and distinct USB serials
+over USB/IP. Native Windows identifiers and saved bindings with several
+registered joysticks still need testing.
 
-This is a known unresolved compatibility limitation on the tested Windows build
-26300, not a guarantee of the same behavior on every machine. Games that rely
-on saved joystick identifiers may need their controller selection or bindings
-checked after output devices are added or removed. Configure the intended
-outputs before launching a game. No saved game-binding test has yet established
-whether a particular title is affected. See the
-[development evidence](directinput-development.md#completed-opened-device-comparison-r4).
+Set up the controllers you intend to use before launching the game. If you add,
+remove or reconnect one and the game selects the wrong joystick, check the
+game's controller selection and bindings. See the
+[identity investigation](directinput-identity-audit.md) for test details.
 
-A follow-up with two registered devices over localhost USB/IP confirmed
-distinct USB serials and independent input during removal and recreation.
-That test used a userspace USB/IP client, so Windows DirectInput GUID retention
-with the registered identity remains unverified.
-
-The refreshed r8 matched app preview was also checked by the owner after the
-per-controller USB serial change. The owner reported it observably worked fine
-following the requested profile-persistence, reconnect and output-switching
-follow-up. Report `20261015-172359-df3e2812` recorded clean launcher cleanup, no
-remaining imports and no backend WARN/ERROR entries. This single-controller
-follow-up does not resolve the multi-controller identifier limitation or validate
-normal HidHide integration.
+Share game results and presets in the [Generic Joystick discussion](https://github.com/Pav-Osmolski/DS4Windows/discussions/64).

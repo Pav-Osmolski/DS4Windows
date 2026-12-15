@@ -24,6 +24,8 @@ that help maintain this fork.
 | [Cameron Beeley (anagnorisis2peripeteia)](https://github.com/anagnorisis2peripeteia) | OpenRGB and HidHide contributions credited upstream, plus settings, macro and profile-migration regression coverage. |
 | [Gabarsolon](https://github.com/Gabarsolon) and [Remus](https://github.com/Remus) | DSX game-mod compatibility contribution and associated VIIPER packaging fixes, recorded in upstream PR #86 and its commit authorship. |
 
+The PlayStation controller artwork includes assets from [AL2009man’s Gamepad Asset Pack](https://github.com/AL2009man/Gamepad-Asset-Pack).
+
 Individual release entries and Git history retain further attribution. See
 the [changelog](CHANGELOG.md), [upstream PR #86](https://github.com/hbashton/DS4Windows/pull/86)
 and [GitHub contributor history](https://github.com/Pav-Osmolski/DS4Windows/graphs/contributors).
@@ -47,10 +49,30 @@ testing for this fork:
 | [Jobima1st](https://github.com/Jobima1st) | [USB/IP compatibility (#4)](https://github.com/Pav-Osmolski/DS4Windows/issues/4). |
 | [cyanojar](https://github.com/cyanojar) | [Axis Config scrolling and controller-readings layout (#19)](https://github.com/Pav-Osmolski/DS4Windows/issues/19). |
 | [rudey123](https://github.com/rudey123) | [USB/IP migration and retained-device diagnostics (#20)](https://github.com/Pav-Osmolski/DS4Windows/issues/20). |
-| [HRTMC](https://github.com/HRTMC) | [DS3 disconnect/reconnect and backend cleanup (#25)](https://github.com/Pav-Osmolski/DS4Windows/issues/25). |
+| [HRTMC](https://github.com/HRTMC) | [DS3 disconnect/reconnect and backend cleanup (#25)](https://github.com/Pav-Osmolski/DS4Windows/issues/25), [virtual touchpad clicks (#194)](https://github.com/Pav-Osmolski/DS4Windows/issues/194) and [DsHidMini motion comparisons (#200)](https://github.com/Pav-Osmolski/DS4Windows/issues/200). |
 | [Basfet](https://github.com/Basfet) | [DualSense profile lightbar behaviour (#28)](https://github.com/Pav-Osmolski/DS4Windows/issues/28). |
-| [Masterload1975](https://github.com/Masterload1975) | [Special Actions profile saving (#33)](https://github.com/Pav-Osmolski/DS4Windows/issues/33). |
-| [Julinkk](https://github.com/Julinkk) | [Switch 2 GameCube Controller support (#154)](https://github.com/Pav-Osmolski/DS4Windows/issues/154) and the pairing-app reference. |
+| [Masterload1975](https://github.com/Masterload1975) | [Special Actions profile saving (#33)](https://github.com/Pav-Osmolski/DS4Windows/issues/33) and [firmware update shortcut suggestion (#187)](https://github.com/Pav-Osmolski/DS4Windows/issues/187). |
+| [Julinkk](https://github.com/Julinkk) | [Switch 2 GameCube Controller USB and Bluetooth testing, pairing reference and Bluetooth idle shut-off suggestion (#154)](https://github.com/Pav-Osmolski/DS4Windows/issues/154). |
+| [eVenent](https://github.com/eVenent) | Tested the Generic Joystick preview on DualSense and shared [Panther XL bindings and dead zones](https://github.com/Pav-Osmolski/DS4Windows/discussions/64#discussioncomment-19154905). Proposed [virtual DualShock 3 pressure layers (#168)](https://github.com/Pav-Osmolski/DS4Windows/issues/168). |
+| [2mg](https://github.com/2mg) | [Device Options, component controls and portable updater recovery feedback (#166)](https://github.com/Pav-Osmolski/DS4Windows/issues/166). |
+| [aidenbaek579-png](https://github.com/aidenbaek579-png) | [MOBAPAD M12-HD Joy-Con startup and calibration traces (#161)](https://github.com/Pav-Osmolski/DS4Windows/issues/161). |
+| [Deepfake66](https://github.com/Deepfake66) | [VIIPER authentication and Xbox One / Series output diagnostics (#157)](https://github.com/Pav-Osmolski/DS4Windows/issues/157). |
+| [gubbywumpus](https://github.com/gubbywumpus) | [DualSense Edge paddle and Fn button mapping feedback (#159)](https://github.com/Pav-Osmolski/DS4Windows/issues/159). |
+| [helloeaw](https://github.com/helloeaw) | [Macro and stick-to-mouse timing reports (#152)](https://github.com/Pav-Osmolski/DS4Windows/issues/152), [macro editor feedback (#171)](https://github.com/Pav-Osmolski/DS4Windows/issues/171) and [OSC mapped button request and test script (#172)](https://github.com/Pav-Osmolski/DS4Windows/issues/172). |
+| [Hugs288](https://github.com/Hugs288) | [Automatic stick recalibration report covering multiple entry points (#201)](https://github.com/Pav-Osmolski/DS4Windows/issues/201). |
+| [Jaashin](https://github.com/Jaashin) | [Wired DualSense Audio Haptics logs and testing across rumble modes (#197)](https://github.com/Pav-Osmolski/DS4Windows/issues/197). |
+| [jrnunes82](https://github.com/jrnunes82) | [Windows Code Integrity events for a VIIPER startup failure (upstream #161)](https://github.com/hbashton/DS4Windows/issues/161). |
+| [KashifRehmanPK](https://github.com/KashifRehmanPK) | [USB DualSense speaker cutout when applying a profile (#169)](https://github.com/Pav-Osmolski/DS4Windows/issues/169). |
+| [LostYellowGamer](https://github.com/LostYellowGamer) | [Keyboard triggers for Special Actions (#198)](https://github.com/Pav-Osmolski/DS4Windows/issues/198), [macro tap timing (#177)](https://github.com/Pav-Osmolski/DS4Windows/issues/177) and [macro editor window persistence (#180)](https://github.com/Pav-Osmolski/DS4Windows/issues/180). |
+| [mrmetal8](https://github.com/mrmetal8) | [DualSense USB Audio Haptics profile, playback logs and retests (#167)](https://github.com/Pav-Osmolski/DS4Windows/issues/167). |
+| [pawrequest](https://github.com/pawrequest) | [VIIPER port conflict logs (#190)](https://github.com/Pav-Osmolski/DS4Windows/issues/190), [Overview gyro calibration shortcut (#173)](https://github.com/Pav-Osmolski/DS4Windows/issues/173) and [calibration result feedback (#174)](https://github.com/Pav-Osmolski/DS4Windows/issues/174). |
+| [philtuff](https://github.com/philtuff) | [Light and Heavy rumble test reproduction (#185)](https://github.com/Pav-Osmolski/DS4Windows/issues/185). |
+| [VenomCARNAGE122](https://github.com/VenomCARNAGE122) | [Windows 10 Pro 22H2 report (#138)](https://github.com/Pav-Osmolski/DS4Windows/issues/138). |
+| [VoxiBe](https://github.com/VoxiBe) | [VIIPER setup verification during an update and a clean install (#193)](https://github.com/Pav-Osmolski/DS4Windows/issues/193). |
+| [u/Afraid_Moose596](https://www.reddit.com/user/Afraid_Moose596/) | Reported intermittent Forza Motorsport dropouts and shared DS4Windows and VIIPER logs. |
+| [u/Keystone777](https://www.reddit.com/user/Keystone777/) | Asked about startup speed and disk usage. |
+| [u/SekiroDeity](https://www.reddit.com/user/SekiroDeity/) | [Reported the yellow DualSense lightbar at Bluetooth startup and shared a profile-switch workaround](https://www.reddit.com/r/DS4Windows/comments/1yftppk/comment/19tvjelvncshx/). |
+| [u/Tetsujin_MK](https://www.reddit.com/user/Tetsujin_MK/) | [Reported VIIPER's 401 on a standard Windows account](https://www.reddit.com/r/DS4Windows/comments/1y6tabp/comment/19u2otxvij2yo/), shared logs and tested the repair and startup prompts. |
 
 These credits acknowledge participation in the reports; they do not imply
 that each person validated every fix or release.

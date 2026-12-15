@@ -1,11 +1,10 @@
 # DirectInput joystick identity investigation
 
-## Current design
-
-The current feature uses a fixed sixteen-button device with per-profile numbered
-assignments. See [the current design and migration rules](directinput-development.md#fixed-sixteen-button-design-2026-10-26).
-Earlier dated evidence retains its original scope; native/game acceptance of the
-sixteen-button candidate is still required before release.
+**Historical record.** Generic Joystick shipped in
+[DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+See the [setup guide](directinput-preview-guide.md) and
+[release record](directinput-release-checklist.md) for the released output and
+remaining compatibility checks.
 
 Date: 2026-10-15. Scope: the paired generic-joystick feature branches, USB/IP
 0.9.8.1, and the owner's Windows build 26300. Status: input isolation validated;
@@ -82,7 +81,7 @@ Windows solution exists.
 
 | Option | Assessment |
 | --- | --- |
-| Keep distinct serials and expose the limitation | Recommended for continued preview work. Preserves the validated isolation and accurately describes the outstanding risk. This does not waive production acceptance. |
+| Keep distinct serials and describe the remaining binding uncertainty | The approach taken in the released output. Distinct serials preserve the tested input isolation. Saved bindings with multiple registered joysticks still need native Windows tests. |
 | Keep a disconnected controller's virtual output present and neutral | Possible mitigation for physical disconnects, requiring explicit lifetime/ownership and cleanup work. Does not address deliberate output removal or app exit. Not implemented. |
 | Rewrite calibration/GUID registry values on hotplug | Not recommended. Targets shared configuration and is not a demonstrated persistent fix. Not attempted. |
 | Assign a different PID to every controller | Changes product identity/allocation policy; the current single-PID request does not cover it, and it has not been validated as a solution. Not implemented. |
@@ -93,11 +92,9 @@ identical-model joysticks, or an identified Windows/driver mapping change,
 would be useful new evidence; neither has been performed. Actual saved-game
 binding behavior remains unverified.
 
-Continue release preparation with this limitation visible, the preview gate in
-place, and the production multi-controller acceptance item open. Before normal
-release, either validate a supported fix or explicitly decide the allowed
-compatibility scope and document it. USB ID allocation, matched normal packaging
-and built-in HidHide validation remain separate prerequisites.
+For shared game results, record which joystick the game selected and which
+bindings survived each reconnect. The [release record](directinput-release-checklist.md)
+tracks the remaining tests with the registered identity.
 
 
 ## Pending USB/IP serial fix: controlled retest required
@@ -109,7 +106,7 @@ and adds a fallback for successful requests left with pending USB status. On
 2026-10-15 the latest published release remained 0.9.8.1; a release incorporating
 the fix had not been published.
 
-VIIPER currently leaves the USB/IP serial override empty and serves its own
+The tested VIIPER build left the USB/IP serial override empty and served its own
 USB serial descriptor. The successful serial queries in the reports do not prove
 that Windows received or used the serial during initial PnP enumeration. Thus
 the evidence makes the override bug a less direct explanation, but does not
@@ -126,5 +123,5 @@ Retest when a suitable packaged driver containing the commit is available:
 4. Record the outcome even if only the known GUID failures remain. Do not change
    the GUID acceptance criterion to turn the comparison into a pass.
 
-This is a release-preparation follow-up, not a claim that the fix will resolve
-GUID reassignment. No driver was installed or replaced for this investigation.
+The controlled comparison would show whether the driver change affects
+GUID reassignment. This investigation used the existing driver installation.
