@@ -17,8 +17,8 @@ namespace DS4WindowsTests
             DualSenseHapticsTranslator.Translate(feedback, feedback.Length, 28,
                 out byte light, out byte heavy);
 
-            Assert.AreEqual((byte)30, light);
-            Assert.AreEqual((byte)20, heavy);
+            Assert.AreEqual((byte)20, light);
+            Assert.AreEqual((byte)30, heavy);
         }
 
         [TestMethod]

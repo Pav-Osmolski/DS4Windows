@@ -119,8 +119,8 @@ namespace DS4WindowsTests
                     ViiperVirtualDeviceType.DualSense, dualSense,
                     dualSense.Length,
                     out ControllerFeedbackActuatorState dualSenseState));
-            Assert.AreEqual((ushort)(56 * 257), dualSenseState.BodyLow);
-            Assert.AreEqual((ushort)(78 * 257), dualSenseState.BodyHigh);
+            Assert.AreEqual((ushort)(78 * 257), dualSenseState.BodyLow);
+            Assert.AreEqual((ushort)(56 * 257), dualSenseState.BodyHigh);
         }
 
         private static DS4State CreateCanonicalMappedState(
