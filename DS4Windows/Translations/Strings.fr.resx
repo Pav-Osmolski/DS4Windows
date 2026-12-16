@@ -7051,4 +7051,151 @@ Le backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Détecte les manettes DualShock 3 physiques qui utilisent un pilote compatible comme DsHidMini et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Détecte les manettes DualShock 4 via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Détecte les manettes DualSense et DualSense Edge via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Détecte les manettes GameCube pour Nintendo Switch 2 via USB ou Bluetooth et permet de réaffecter leurs commandes.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Détecte les Joy-Con d’origine de la Nintendo Switch et permet de réaffecter leurs commandes, seuls ou par paire.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Allume le bouton Home à la prochaine connexion de cette manette.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Enregistre les intervalles entre les rapports d’entrée et la cadence de la sortie émulée. Vous pouvez copier un résumé depuis la page du journal.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personnaliser la vue d’ensemble</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Mises à jour du micrologiciel…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Recherchez les mises à jour du micrologiciel sur l’appareil auquel la manette physique est connectée.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir l’outil ou les instructions de mise à jour du micrologiciel.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>En-tête de la manette</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Afficher le sélecteur de profil actif</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Cartes</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Boutons de pied de page</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Ouvrir l’haptique audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Ouvrir les relevés de la manette</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensité</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zone maximale du stick gyroscopique</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activation : {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profil automatique : {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profil temporaire : {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Ouvrez le profil actif dans l’éditeur pour modifier ces réglages.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Arrêt automatique Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Suivre le profil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Définissez un délai d’inactivité commun aux manettes Bluetooth compatibles pour tous les profils. Choisissez 0 minute pour désactiver l’arrêt automatique en mode Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Délai d’inactivité (minutes)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Le réglage global d’arrêt automatique Bluetooth est prioritaire.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Mode haptique audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Désactivé pendant {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Entrée en direct indisponible</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Mode d’arrêt</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Impossible d’enregistrer le réglage d’arrêt automatique Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilité de souris</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Clic côté gauche du pavé tactile</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Clic côté droit du pavé tactile</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Comment DS4Windows utilise les mouvements de votre manette.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER et USB/IP fournissent la manette virtuelle détectée par les jeux. Windows demande une autorisation administrateur pendant l’installation ou la réparation.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Connecter une manette</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Pour une connexion USB, utilisez un câble de données. Si votre manette n’apparaît pas, vérifiez que son type est activé dans les options des périphériques.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Pour le Bluetooth, placez la manette en mode association et ouvrez les paramètres Bluetooth de Windows. Certaines manettes Nintendo s’associent dans DS4Windows. Le guide de démarrage indique la procédure pour votre modèle.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Ouvrez Paramètres → Composants pour voir la prochaine étape de restauration d’USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Installer HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Installer FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installé</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>État indisponible</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>L’autorisation administrateur a été annulée.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Le pilote a été installé. Redémarrez Windows pour terminer la configuration.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Le pilote a été installé. Arrêtez puis relancez le service de manettes pour utiliser le pilote.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>L’installation des pilotes est indisponible dans le laboratoire portable.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>La sortie de manette virtuelle a été mise en pause à la demande</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER est prêt</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER et usbip-win2 nécessitent une configuration</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Routage de la lecture</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Choisissez Audio du jeu pour les sons envoyés à la manette virtuelle, ou sélectionnez une sortie audio Windows pour diffuser tout ce qui est lu sur ce périphérique.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Traitement du haut-parleur Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Ancien routage du microphone</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Le voyant de sourdine reste allumé tant que les cibles audio sélectionnées sont coupées.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Non détecté</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>En pause</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Cette manette ne possède aucun réglage spécifique.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Disposition des cartes</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variable</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 colonne</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 colonnes</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Réorganiser les cartes</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Colonne de gauche</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Colonne de droite</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Verrouiller la position des cartes</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Faire glisser pour déplacer la carte</value></data>
 </root>

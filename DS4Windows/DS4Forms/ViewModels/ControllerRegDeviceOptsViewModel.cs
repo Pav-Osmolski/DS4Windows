@@ -22,6 +22,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using DS4Windows;
 using DS4WinWPF.DS4Forms.ViewModels.Util;
 using LEDBarMode = DS4Windows.DualSenseControllerOptions.LEDBarMode;
@@ -143,6 +144,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             {
                 if (currentTabSelectedIndex == value) return;
                 currentTabSelectedIndex = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentTabSelectedIndex)));
                 CurrentTabSelectedIndexChanged?.Invoke(this, EventArgs.Empty);
             }
         }
@@ -257,13 +259,13 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
     public class DeviceListItem
     {
-        private DS4Device device;
+        private readonly DS4Device device;
         public DS4Device Device { get => device; }
-
-        public string IdText
-        {
-            get => $"{device.DisplayName} ({device.DisplayIdentity})";
-        }
+        public string Name => device.DisplayName;
+        public string Identity => device.DisplayIdentity;
+        public string IdText => $"{Name} ({Identity})";
+        public ImageSource Artwork => (ImageSource)JoyConArtwork.ForDevice(device.DeviceType) ??
+            ControllerArtwork.LoadResource(ControllerUiCapabilities.ForDevice(device).ImageResourceName);
 
         public DeviceListItem(DS4Device device)
         {

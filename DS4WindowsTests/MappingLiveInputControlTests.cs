@@ -48,6 +48,33 @@ public sealed class MappingLiveInputControlTests
     }
 
     [TestMethod]
+    [DataRow(Stick.Left, -4, 5)]
+    [DataRow(Stick.Right, 7, -8)]
+    public void StickCalibrationReadsFreshPhysicalAxesFromTheDetachedEditorContext(Stick stick, int x, int y)
+    {
+        using var source = new FakeSource();
+        int index = ProfileEditor.ResolveReadingsDeviceIndex(Global.TEST_PROFILE_INDEX, 0);
+        var input = new StickCalibrationInput(source, index, source.Device);
+        source.Raw.LX = 124;
+        source.Raw.LY = 133;
+        source.Raw.RX = 135;
+        source.Raw.RY = 120;
+        source.Mapped.LX = source.Mapped.LY = source.Mapped.RX = source.Mapped.RY = 128;
+        Assert.AreEqual(MappingLiveInputStatus.Waiting, input.Read(stick, 0, out _));
+        Assert.AreEqual(MappingLiveInputStatus.Waiting, input.Read(stick, 50, out _));
+
+        source.Raw.PacketCounter++;
+        Assert.AreEqual(MappingLiveInputStatus.Live, input.Read(stick, 100, out var offset));
+        Assert.AreEqual(((sbyte)x, (sbyte)y), offset);
+        Assert.AreEqual(MappingLiveInputStatus.Stale, input.Read(stick, 1100, out _));
+        source.Current = null;
+        Assert.AreEqual(MappingLiveInputStatus.Disconnected, input.Read(stick, 1150, out _));
+        using var replacement = new FakeDevice();
+        source.Current = replacement;
+        Assert.AreEqual(MappingLiveInputStatus.Replaced, input.Read(stick, 1200, out _));
+    }
+
+    [TestMethod]
     public void BusyTicksKeepBriefContinuityButBecomeStaleWithoutFreshReports()
     {
         using var source = new FakeSource();

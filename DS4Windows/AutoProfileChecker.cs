@@ -140,7 +140,8 @@ namespace DS4WinWPF
                         if (tempname != string.Empty && tempname != "(none)")
                         {
                             // An active rule owns even an already-loaded mute target.
-                            ProfileSwipePolicy.PublishTemporarySelection(j, false);
+                            ProfileSwipePolicy.PublishTemporarySelection(j, false,
+                                ProfileSwipePolicy.IsAutoProfile(j, tempname) ? tempname : null);
                             if ((Global.useTempProfile[j] && tempname != Global.tempprofilename[j]) ||
                                 (!Global.useTempProfile[j] && tempname != Global.ProfilePath[j]) ||
                                 forceLoadProfile)

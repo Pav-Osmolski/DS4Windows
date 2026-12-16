@@ -7028,4 +7028,151 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>DsHidMini などの互換ドライバーを使用する実機の DualShock 3 を検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したDualShock 4を検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したDualSense および DualSense Edgeを検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>USB または Bluetooth で接続したNintendo Switch 2 用のゲームキューブ コントローラーを検出し、ボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>初代 Nintendo Switch の Joy-Con を検出し、片方ずつ、またはペアでボタンの割り当てを変更します。</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>このコントローラーを次に接続したときに HOME ボタンを点灯させます。</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>入力レポートの間隔とエミュレートされた出力のタイミングを記録します。ログページから概要をコピーできます。</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>概要をカスタマイズ</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>ファームウェアの更新…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>実機のコントローラーを接続している機器で、ファームウェアの更新を確認してください。</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>ファームウェアの更新ツールまたは手順を開けませんでした。</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>コントローラーのヘッダー</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>アクティブなプロファイルの選択欄を表示</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>フッターのボタン</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>オーディオハプティクスを開く</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>コントローラーの測定値を開く</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>強度</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>ジャイロスティックの最大ゾーン</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>有効化：{0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>自動プロファイル：{0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>一時プロファイル：{0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>これらの設定を変更するには、アクティブなプロファイルをエディターで開いてください。</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth 自動電源オフ</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>プロファイルに従う</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>共通</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>対応する Bluetooth コントローラーに対し、全プロファイル共通の無操作時間を設定します。共通モードで 0 分に設定すると自動電源オフが無効になります。</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>無操作時間（分）</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>共通の Bluetooth 自動電源オフ設定が優先されます。</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>オーディオハプティクスモード</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>{0} の間は無効</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>リアルタイム入力を利用できません</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>電源オフモード</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Bluetooth 自動電源オフの設定を保存できませんでした。</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>マウス感度</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>タッチパッド左側クリック</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>タッチパッド右側クリック</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>コントローラーの動きを DS4Windows がどのように使うかを設定します。</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER と USB/IP は、ゲームが認識する仮想コントローラーを提供します。インストールや修復の際に、Windows が管理者の承認を求めます。</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>コントローラーを接続</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB 接続にはデータ転送対応のケーブルを使用してください。コントローラーが表示されない場合は、デバイスオプションで該当するタイプが有効か確認してください。</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth 接続では、コントローラーをペアリングモードにして Windows の Bluetooth 設定を開いてください。一部の Nintendo コントローラーは DS4Windows でペアリングします。機種ごとの手順はスタートガイドを参照してください。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>USB/IP の復元手順は、設定 → コンポーネントで確認できます。</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide をインストール</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput をインストール</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>状態を取得できません</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>管理者の承認がキャンセルされました。</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>ドライバーをインストールしました。Windows を再起動してセットアップを完了してください。</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>ドライバーをインストールしました。使用するにはコントローラーサービスを停止してから再開してください。</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>ポータブルラボではドライバーをセットアップできません。</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>仮想コントローラー出力はユーザーの選択により一時停止中です</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER は使用できます</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER と usbip-win2 のセットアップが必要です</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>再生ルーティング</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>仮想コントローラーに送られる音を再生するには「ゲーム オーディオ」を選びます。Windows のオーディオ出力を選ぶと、そのデバイスで再生されるすべての音がストリーミングされます。</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth スピーカーの音声処理</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>従来のマイク ルーティング</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選択した音声がミュートされている間、ミュート LED が点灯します。</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>検出されません</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>このコントローラー固有のオプションはありません。</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>カードのレイアウト</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>可変</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 列</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 列</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>カードを並べ替える</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>左の列</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>右の列</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>カードの位置を固定する</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>ドラッグしてカードを移動</value></data>
 </root>

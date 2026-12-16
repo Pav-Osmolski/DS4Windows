@@ -1403,6 +1403,15 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             }
             ObservePhysicalInputNoLock(frame.CompletionTimestampQpc,
                 frame.QpcFrequency);
+            if (FullControllerModel == Switch2ControllerModel.GameCube &&
+                transport == Switch2Transport.BluetoothLe &&
+                ViiperLatencyHistogram.Enabled && frame.QpcFrequency == Stopwatch.Frequency)
+            {
+                bluetoothNotificationTiming.Observe(frame.CompletionTimestampQpc);
+                bluetoothPublicationDelay.Observe(
+                    Stopwatch.GetTimestamp() - frame.CompletionTimestampQpc,
+                    frame.CompletionTimestampQpc);
+            }
         }
 
         bool published = InvokeAndCommitPublication(subscribers,
@@ -1667,7 +1676,8 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             idleQpcFrequency = qpcFrequency;
             idleActivityTimestampInitialized = true;
         }
-        else if (!noPhysicalButtons || !AreLegacySticksIdle(state))
+        else if (!noPhysicalButtons || !AreLegacySticksIdle(state) ||
+            (FullControllerModel == Switch2ControllerModel.GameCube && (state.L2 != 0 || state.R2 != 0)))
         {
             idleLastActivityTimestampQpc = timestampQpc;
         }
@@ -1694,8 +1704,8 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
         }
 
         Switch2AutoDisconnectPolicy policy =
-            Switch2AutoDisconnectPolicyResolver.Resolve(configuredMode,
-                configuredTimeoutSeconds, Volatile.Read(ref idleTimeout));
+            Switch2AutoDisconnectPolicyResolver.ResolveBluetooth(configuredMode,
+                configuredTimeoutSeconds, Volatile.Read(ref idleTimeout), Global.DeviceOptions.BluetoothIdleShutdown);
         if (!policy.Enabled)
         {
             return false;
@@ -3235,6 +3245,17 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
             {
                 return false;
             }
+        }
+
+        // GameCube profile mappings can start or stop rumble from the Bluetooth
+        // input drain thread. A GATT write can wait up to 100 ms. Let the
+        // existing feedback worker deliver the published state or pending stop.
+        if (bluetoothFeedback != null && FullControllerModel == Switch2ControllerModel.GameCube)
+        {
+            var worker = rumbleMaintenanceWorker;
+            if (worker == null || worker.IsStopped) return false;
+            worker.Wake();
+            return true;
         }
 
         for (int attempt = 0; attempt < 3; attempt++)

@@ -7024,4 +7024,151 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Закрити</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Виявляє фізичні контролери DualShock 3 із сумісним драйвером, як-от DsHidMini, і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Виявляє контролери DualShock 4 через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Виявляє контролери DualSense і DualSense Edge через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Виявляє контролери GameCube для Nintendo Switch 2 через USB або Bluetooth і дає змогу перепризначати кнопки.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Виявляє оригінальні контролери Joy-Con для Nintendo Switch і дає змогу перепризначати кнопки окремо або в парі.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Вмикає підсвічування кнопки Home під час наступного під’єднання цього контролера.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Записує інтервали між звітами введення й часові показники емульованого виведення. Підсумок можна скопіювати зі сторінки журналу.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Налаштувати огляд</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Оновлення прошивки…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Перевірте наявність оновлень прошивки на пристрої, до якого під’єднано фізичний контролер.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Не вдалося відкрити засіб або інструкції з оновлення прошивки.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Заголовок контролера</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Показати вибір активного профілю</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Картки</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Кнопки внизу</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Відкрити тактильну віддачу від звуку</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Відкрити показники контролера</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Інтенсивність</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Максимальна зона стіка під керуванням гіроскопа</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Активація: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Автопрофіль: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Тимчасовий профіль: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Відкрийте активний профіль у редакторі, щоб змінити ці налаштування.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Автоматичне вимкнення контролерів Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>За профілем</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Глобально</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Установіть єдиний час бездіяльності для підтримуваних контролерів Bluetooth у всіх профілях. Укажіть 0 хвилин, щоб вимкнути цю функцію в глобальному режимі.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Час бездіяльності (хвилини)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Глобальне налаштування автоматичного вимкнення контролерів Bluetooth має пріоритет.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Режим тактильної віддачі від звуку</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Вимкнено під час: {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Дані введення в реальному часі недоступні</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Режим вимкнення</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Не вдалося зберегти налаштування автоматичного вимкнення контролерів Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Чутливість миші</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Натискання лівої частини сенсорної панелі</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Натискання правої частини сенсорної панелі</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Як DS4Windows використовує рухи контролера.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER та USB/IP забезпечують віртуальний контролер, який бачать ігри. Під час установлення або відновлення Windows запитує дозвіл адміністратора.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Підключення контролера</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Для підключення через USB використовуйте кабель із передаванням даних. Якщо контролер не відображається, перевірте, чи ввімкнено його тип у параметрах пристроїв.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Для підключення через Bluetooth переведіть контролер у режим сполучення та відкрийте параметри Bluetooth у Windows. Деякі контролери Nintendo сполучаються через DS4Windows. Інструкції для своєї моделі знайдете в посібнику з початку роботи.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Відкрийте Налаштування → Компоненти, щоб переглянути наступний крок відновлення USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Установити HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Установити FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Установлено</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Стан недоступний</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Підтвердження адміністратора скасовано.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Драйвер установлено. Перезавантажте Windows, щоб завершити налаштування.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Драйвер установлено. Зупиніть і знову запустіть службу контролерів, щоб використовувати драйвер.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Установлення драйверів у портативній лабораторії недоступне.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Вивід віртуального контролера призупинено за вибором користувача</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER готовий</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER та usbip-win2 потребують налаштування</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Маршрутизація відтворення</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Виберіть «Звук гри» для звуків, що надсилаються на віртуальний контролер, або виберіть вихід Windows, щоб передавати все, що відтворюється на цьому пристрої.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Обробка звуку динаміка через Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Застаріла маршрутизація мікрофона</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Індикатор вимкнення звуку світиться, поки звук вимкнено для вибраних каналів.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Не виявлено</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Призупинено</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Для цього контролера немає окремих параметрів.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Розташування карток</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Змінне</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 стовпець</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 стовпці</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Змінити порядок карток</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Лівий стовпець</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Правий стовпець</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закріпити позиції карток</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетягніть картку, щоб перемістити її</value></data>
 </root>

@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Xml;
 using DS4Windows;
 
@@ -30,6 +31,59 @@ public sealed class DualShock3OutputTests
         byte[] neutral = ViiperStatePacketBuilder.BuildNeutral(ViiperVirtualDeviceType.DualShock3);
         CollectionAssert.AreEqual(new byte[12], neutral[14..26]);
         CollectionAssert.AreEqual(new byte[] { 128, 128, 128, 128 }, neutral[6..10]);
+    }
+
+    [TestMethod]
+    public void SxsMotionSurvivesMappedStateCopiesAndUsesNativeUsbByteOrder()
+    {
+        byte[] sxs = [0x12, 0x01, 0x34, 0x02, 0x56, 0x03, 0x78, 0x00];
+        var source = new DS4State { DS3Motion = DS3MotionSample.ReadSxs(sxs) };
+        var mapped = new DS4State { LX = 91 };
+        source.Clone().CopyExtrasTo(mapped);
+        var output = new DS4State();
+        mapped.CopyTo(output);
+
+        byte[] report = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock3, output, -1);
+        CollectionAssert.AreEqual(new byte[] { 1, 0x12, 2, 0x34, 3, 0x56, 0, 0x78 }, report[41..49]);
+        Assert.AreEqual((byte)91, report[6]);
+        sxs[1] = byte.MaxValue;
+        source.DS3Motion = DS3MotionSample.ReadSxs(sxs);
+        source.CopyExtrasTo(mapped);
+        Assert.IsNull(mapped.DS3Motion);
+        CollectionAssert.AreEqual(new byte[] { 2, 0, 2, 0, 2, 113, 2, 0 },
+            DualShock3OutputReport.Build(mapped, -1)[41..49]);
+    }
+
+    [TestMethod]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.0", 623, 594, 400, 430)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.15.0", 400, 430, 623, 594)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.5.1.0", 623, 430, 400, 430)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0", 512, 512, 511, 512)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0", 1023, 0, 0, 1023)]
+    [DataRow("Sony", "3.28.0", 623, 594, 623, 594)]
+    [DataRow("Nefarius Software Solutions e.U.", "", 623, 594, 623, 594)]
+    public void VirtualUsbReportsUseTheCorrectMotionSignsForTheInputDriver(
+        string provider, string version, int x, int yaw, int expectedX, int expectedYaw)
+    {
+        const ushort y = 470, z = 399;
+        byte[] sxs = new byte[8];
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs, (ushort)x);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(2), y);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(4), z);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(6), (ushort)yaw);
+        var input = new DS4State
+        {
+            DS3Motion = DS3MotionSample.ReadSxs(sxs, DS3MotionSample.GetInputFormat(provider, version)),
+        };
+        var output = new DS4State();
+        input.CopyExtrasTo(output);
+
+        byte[] report = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock3, output, -1);
+        ReadOnlySpan<byte> motion = report.AsSpan(41);
+        Assert.AreEqual((ushort)expectedX, BinaryPrimitives.ReadUInt16BigEndian(motion));
+        Assert.AreEqual(y, BinaryPrimitives.ReadUInt16BigEndian(motion[2..]));
+        Assert.AreEqual(z, BinaryPrimitives.ReadUInt16BigEndian(motion[4..]));
+        Assert.AreEqual((ushort)expectedYaw, BinaryPrimitives.ReadUInt16BigEndian(motion[6..]));
     }
 
     [TestMethod]

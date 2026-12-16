@@ -12,9 +12,19 @@ namespace DS4Windows;
 
 internal enum SettingsFolder { AppData, Program }
 
-internal sealed record OverviewLayoutPreferences
+public sealed record OverviewLayoutPreferences
 {
     public int Version { get; init; } = 1;
+    public OverviewColumnMode ColumnMode { get; init; }
+    public string CardPlacement { get; init; }
+    public bool LockCardPositions { get; init; }
+    public bool ShowProfilePicker { get; init; }
+    public bool ShowAudioHaptics { get; init; }
+    public bool ShowGyro { get; init; }
+    public bool ShowControllerReadings { get; init; }
+    public bool ShowButtonMappingAction { get; init; }
+    public bool ShowSpecialActionsAction { get; init; }
+    public bool ShowAxisConfigAction { get; init; }
     public bool ShowQuickProfileHeading { get; init; } = true;
     public bool ShowFeedback { get; init; } = true;
     public bool ShowAudio { get; init; } = true;
@@ -32,6 +42,8 @@ internal sealed record OverviewLayoutPreferences
     public bool ShowDisconnectAction { get; init; } = true;
     public bool CompactSpacing { get; init; }
 }
+
+public enum OverviewColumnMode { Variable, OneColumn, TwoColumns }
 
 // The preference lives outside either settings directory, so choosing a protected
 // program directory does not require elevation. All persisted paths are relative
@@ -204,6 +216,27 @@ internal sealed class SettingsStorage
         RejectLink(file);
         Save(file, new SpecialActionOrderPreference { Names = NormalizeActionOrder(names) });
     }
+    internal string[] ExpandedSpecialActionSections
+    {
+        get
+        {
+            string file = Path.Combine(stateDirectory, "special-action-sections.json");
+            if (!File.Exists(file)) return Array.Empty<string>();
+            RejectLink(file);
+            if (new FileInfo(file).Length > 4096)
+                throw new InvalidDataException("Special Action section preferences are too large.");
+            return JsonSerializer.Deserialize<string[]>(File.ReadAllText(file)) ?? Array.Empty<string>();
+        }
+    }
+
+    internal void SetExpandedSpecialActionSections(string[] sections)
+    {
+        RejectLink(stateDirectory);
+        string file = Path.Combine(stateDirectory, "special-action-sections.json");
+        RejectLink(file);
+        Save(file, sections);
+    }
+
     private static string[] NormalizeActionOrder(string[] names) =>
         (names ?? Array.Empty<string>()).Where(name => !string.IsNullOrWhiteSpace(name))
             .Distinct(StringComparer.Ordinal).Take(10000).ToArray();

@@ -159,6 +159,13 @@ namespace DS4WinWPF
                 return;
             }
 
+            if (DS4Windows.ManagedViiperKey.TryRunHelper(e.Args, out int keyRepairExitCode))
+            {
+                runShutdown = false;
+                Current.Shutdown(keyRepairExitCode);
+                return;
+            }
+
             if (StartupMethods.TryRunTaskRefreshHelper(e.Args,
                     out int startupTaskExitCode))
             {
@@ -516,19 +523,14 @@ namespace DS4WinWPF
                 catch (Exception error) { logger.Warn("Could not sync the VIIPER tray preference: " + error.Message); }
             }
 
-            // VIIPER is the only virtual-controller backend. Make a missing
-            // backend actionable at startup instead of letting profile output
-            // fail later with an opaque device error. The installer requests
-            // elevation itself, so DS4Windows does not need to stay elevated.
+            // Keep installer and UAC prompts ahead of the main window. Reuse
+            // this readiness result when starting the controller service.
+            bool controllerPrerequisitesReady = false;
             if (Environment.Is64BitProcess)
             {
                 if (!DS4Windows.Installation.UsbipComponentState.IsPaused(DS4Windows.Installation.UsbipComponentState.Read()))
                     DS4Windows.ViiperSetupManager.RefreshSelectedStartupTaskOnLaunch();
-                // Keep the UI and repair diagnostics available when the
-                // backend is unhealthy. Virtual output already fails closed
-                // at its own readiness gate; exiting here made an install
-                // problem indistinguishable from an application crash.
-                DS4Windows.ViiperSetupManager.EnsureReadyWithPrompt(null);
+                controllerPrerequisitesReady = DS4Windows.ViiperSetupManager.EnsureReadyWithPrompt(null);
             }
             else
             {
@@ -587,7 +589,7 @@ namespace DS4WinWPF
             rootHub.LoadPermanentSlotsConfig();
             StartupDiag(logger, "LoadPermanentSlotsConfig end");
             StartupDiag(logger, "MainWindow.LateChecks begin");
-            window.LateChecks(parser);
+            window.LateChecks(parser, controllerPrerequisitesReady);
             StartupDiag(logger, "MainWindow.LateChecks returned");
 
             if (DS4Windows.PortableBrokerContext.IsActive)
@@ -876,7 +878,7 @@ namespace DS4WinWPF
                 }
 
                 CreateBaseThread();
-                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog(true);
+                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog();
                 dialog.ShowDialog();
                 runShutdown = false;
                 exitApp = true;

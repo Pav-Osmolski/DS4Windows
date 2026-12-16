@@ -985,6 +985,20 @@ namespace DS4Windows.Bootstrapper
             // messages, executable arguments, and user paths stay in the log.
             if (failure != null)
             {
+                if (failure.StartsWith(failureMarker +
+                        " Windows application control blocked viiper.exe from starting (Windows error ",
+                        StringComparison.Ordinal))
+                {
+                    return "Windows application control blocked VIIPER from starting.\r\n" +
+                        "Open Log includes the Windows error code and where to find the Code Integrity event.";
+                }
+                if (failure.StartsWith(failureMarker +
+                        " Windows could not verify the digital signature of viiper.exe (Windows error 577).",
+                        StringComparison.Ordinal))
+                {
+                    return "Windows could not verify the digital signature of VIIPER.\r\n" +
+                        "Open Log includes the Windows error code and where to find the Code Integrity event.";
+                }
                 foreach (var taskName in new[] { "RunVIIPER", "RunDS4Windows" })
                 {
                     if (failure.IndexOf("Refusing to overwrite, disable, or remove foreign root task '" + taskName + "'.",

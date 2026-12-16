@@ -390,7 +390,9 @@ namespace DS4Windows
                         ControllerFeedbackFrame.MaxTimeToLiveMicroseconds,
                 },
                 ImportDeviceId = importDeviceId,
-                LocalTimeoutMilliseconds = 100,
+                // Allow scheduling headroom for the retained broker's ACK.
+                // Physical Apply still expires at its original wire deadline.
+                LocalTimeoutMilliseconds = 400,
             };
         }
 

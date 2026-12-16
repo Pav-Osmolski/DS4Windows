@@ -1069,6 +1069,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             DeviceOptions = new InputDeviceOptions()
             {
                 AutomaticallyEnableControllerSupport = source.deviceOptions.AutomaticallyEnableControllerSupport,
+                BluetoothIdleShutdown = source.deviceOptions.BluetoothIdleShutdown,
                 ManuallyDisabledSupport = source.deviceOptions.ManuallyDisabledSupport,
                 DS4SupportSettings = new DS4SupportSettingsGroup()
                 {
@@ -1218,6 +1219,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
             destination.deviceOptions.DS4DeviceOpts.Enabled = DeviceOptions.DS4SupportSettings.Enabled;
             destination.deviceOptions.AutomaticallyEnableControllerSupport = DeviceOptions.AutomaticallyEnableControllerSupport;
+            destination.deviceOptions.BluetoothIdleShutdown = DeviceOptions.BluetoothIdleShutdown;
             destination.deviceOptions.ManuallyDisabledSupport = DeviceOptions.ManuallyDisabledSupport < 0
                 ? (int)DeviceOptions.GetLegacyExplicitOptOuts()
                 : DeviceOptions.ManuallyDisabledSupport;
@@ -1280,6 +1282,23 @@ namespace DS4WinWPF.DS4Control.DTOXml
     public class InputDeviceOptions
     {
         public bool AutomaticallyEnableControllerSupport { get; set; }
+
+        internal BluetoothIdleShutdownPreference BluetoothIdleShutdown { get; set; } = new();
+
+        public bool UseGlobalBluetoothIdleShutdown
+        {
+            get => BluetoothIdleShutdown.UseGlobal;
+            set => BluetoothIdleShutdown = BluetoothIdleShutdown with { UseGlobal = value };
+        }
+
+        public int GlobalBluetoothIdleShutdownMinutes
+        {
+            get => BluetoothIdleShutdown.Minutes;
+            set => BluetoothIdleShutdown = BluetoothIdleShutdown with
+            {
+                Minutes = Math.Clamp(value, 0, BluetoothIdleShutdownPreference.MaximumMinutes)
+            };
+        }
         public int ManuallyDisabledSupport { get; set; } = -1;
 
         // Older settings stored only the effective checkbox values. The

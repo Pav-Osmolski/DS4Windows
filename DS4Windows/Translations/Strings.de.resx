@@ -7026,4 +7026,151 @@ Das Backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Erkennt physische DualShock 3-Controller mit einem kompatiblen Treiber wie DsHidMini und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Erkennt DualShock 4-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Erkennt DualSense- und DualSense Edge-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Erkennt Nintendo Switch 2 GameCube-Controller über USB oder Bluetooth und ermöglicht die Neubelegung.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Erkennt die ursprünglichen Joy-Con der Nintendo Switch und ermöglicht die Neubelegung einzeln oder als Paar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Beleuchtet die Home-Taste bei der nächsten Verbindung dieses Controllers.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Zeichnet Abstände zwischen Eingabeberichten und die zeitlichen Abläufe der emulierten Ausgabe auf. Die Zusammenfassung lässt sich auf der Protokollseite kopieren.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Übersicht anpassen</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-Updates…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Prüfe auf dem Gerät, mit dem der physische Controller verbunden ist, ob ein Firmware-Update verfügbar ist.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Das Programm oder die Anleitung für Firmware-Updates konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Controller-Kopfbereich</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Auswahl des aktiven Profils anzeigen</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Schaltflächen in der Fußleiste</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Audio-Haptik öffnen</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Controller-Messwerte öffnen</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensität</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maximalzone des Gyro-Sticks</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivierung: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Autoprofil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Temporäres Profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Öffne das aktive Profil im Editor, um diese Einstellungen zu ändern.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatisches Ausschalten per Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profil folgen</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Lege eine gemeinsame Leerlaufzeit für unterstützte Bluetooth-Controller in allen Profilen fest. Mit 0 Minuten schaltest du das automatische Ausschalten im globalen Modus aus.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Leerlaufzeit (Minuten)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Die globale Einstellung zum automatischen Ausschalten per Bluetooth hat Vorrang.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modus der Audio-Haptik</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Aus bei {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Live-Eingabe nicht verfügbar</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Ausschaltmodus</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Die Einstellung zum automatischen Ausschalten per Bluetooth konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Maus Empfindlichkeit</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Touchpad-Klick links</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Touchpad-Klick rechts</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Wie DS4Windows die Bewegung deines Controllers nutzt.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER und USB/IP stellen den virtuellen Controller für Spiele bereit. Windows fordert bei der Installation oder Reparatur eine Administratorbestätigung an.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Controller verbinden</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Verwende für USB ein Datenkabel. Falls dein Controller nicht angezeigt wird, prüfe, ob sein Typ in den Geräteoptionen aktiviert ist.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Versetze den Controller für Bluetooth in den Kopplungsmodus und öffne die Bluetooth-Einstellungen von Windows. Einige Nintendo-Controller werden über DS4Windows gekoppelt. Die Schritte für dein Modell findest du in der Kurzanleitung.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Den nächsten Schritt zur Wiederherstellung von USB/IP findest du unter Einstellungen → Komponenten.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide installieren</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput installieren</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installiert</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status nicht verfügbar</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Die Administratorbestätigung wurde abgebrochen.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Die Treibereinrichtung ist abgeschlossen. Starte Windows neu, um sie abzuschließen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Die Treibereinrichtung ist abgeschlossen. Beende und starte den Controllerdienst, um den Treiber zu verwenden.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Die Treibereinrichtung ist im portablen Testmodus nicht verfügbar.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Die virtuelle Controller-Ausgabe wurde auf Wunsch pausiert</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER ist bereit</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER und usbip-win2 müssen eingerichtet werden</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Wiedergaberouting</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Wähle Spielaudio für Töne, die an den virtuellen Controller gesendet werden. Wähle eine Windows-Audioausgabe, um alles zu streamen, was über dieses Gerät abgespielt wird.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-Lautsprecherverarbeitung</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Herkömmliches Mikrofonrouting</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Die Stumm-LED leuchtet, solange die ausgewählten Audioziele stummgeschaltet sind.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nicht erkannt</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Pausiert</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Für diesen Controller gibt es keine gerätespezifischen Optionen.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kartenlayout</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 Spalte</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 Spalten</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Karten neu anordnen</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Linke Spalte</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Rechte Spalte</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kartenpositionen sperren</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Karte zum Verschieben ziehen</value></data>
 </root>

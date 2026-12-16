@@ -61,7 +61,8 @@ ZIP-based updater copies them there; they cannot change its broker ownership.
 
 ## Pinned runtime contract
 
-- VIIPER must match the SHA-256 of the bundled 0.1.10 executable.
+- VIIPER must match the SHA-256 pinned for the bundled executable in the
+  [backend setup script](../extras/install-viiper-backend.ps1).
 - `usbip.exe` must report version 0.9.8.1 and match the pinned executable
   SHA-256. The sibling `libusbip.dll` must match its independently pinned hash.
 - The active `usbip2_ude` and `usbip2_filter` driver files must match the two
@@ -69,8 +70,8 @@ ZIP-based updater copies them there; they cannot change its broker ownership.
 - `usbip.exe port` must exit successfully without any known ABI/structure
   mismatch diagnostic.
 - The VIIPER API must answer its local readiness probe.
-- The machine readiness marker must be
-  `VIIPER-0.1.10+USBIP-0.9.8.1 / Ready` in the 64-bit registry view.
+- The 64-bit registry view must record the expected infrastructure version
+  (`VIIPER-<version>+USBIP-<version>`) with a state of `Ready`.
 
 DS4Windows repeats these identity and ABI checks at startup. Missing or
 mismatched prerequisites open an offline repair prompt; suppressing a location

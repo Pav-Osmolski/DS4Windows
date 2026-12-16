@@ -30,6 +30,8 @@ internal sealed class Switch2BluetoothThroughputPreference : IDisposable
     private const string ParametersRuntimeClass =
         "Windows.Devices.Bluetooth.BluetoothLEPreferredConnectionParameters";
     private const int ThroughputOptimizedVtableSlot = 7;
+    private const int GetConnectionParametersVtableSlot = 6;
+    private const int ConnectionIntervalVtableSlot = 8;
     private const int RequestPreferredVtableSlot = 8;
     private const int RequestStatusVtableSlot = 6;
     private const int CloseVtableSlot = 6;
@@ -139,6 +141,45 @@ internal sealed class Switch2BluetoothThroughputPreference : IDisposable
         CloseAndRelease(ref detached);
     }
 
+    // Read the negotiated interval separately from the preference request's
+    // status. Both Device6 calls are optional on the app's Windows 10 target.
+    internal static ushort? TryReadConnectionInterval(BluetoothLEDevice device)
+    {
+        if (!ApiInformation.IsMethodPresent(DeviceRuntimeClass, "GetConnectionParameters"))
+            return null;
+
+        nint unknown = 0;
+        nint device6 = 0;
+        nint parameters = 0;
+        try
+        {
+            unknown = AcquireNativeReference(device);
+            Guid interfaceId = Device6Interface;
+            if (Marshal.QueryInterface(unknown, in interfaceId, out device6) < 0 || device6 == 0)
+                return null;
+
+            var getParameters = GetVtableDelegate<GetObjectDelegate>(device6,
+                GetConnectionParametersVtableSlot);
+            if (getParameters(device6, out parameters) < 0 || parameters == 0)
+                return null;
+
+            var getInterval = GetVtableDelegate<GetUInt16Delegate>(parameters,
+                ConnectionIntervalVtableSlot);
+            return getInterval(parameters, out ushort interval) >= 0 &&
+                interval is >= 6 and <= 3200 ? interval : null;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            Release(ref parameters);
+            Release(ref device6);
+            Release(ref unknown);
+        }
+    }
+
     // Modern .NET projects WinRT through ComWrappers. GetIUnknownForObject creates
     // a CLR wrapper around that projection, not the native Windows device.
     // GetRef adds our own reference, balanced by Release in TryAcquire's
@@ -203,6 +244,9 @@ internal sealed class Switch2BluetoothThroughputPreference : IDisposable
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
     private delegate int GetInt32Delegate(nint instance, out int value);
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int GetUInt16Delegate(nint instance, out ushort value);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
     private delegate int GetHResultDelegate(nint instance);

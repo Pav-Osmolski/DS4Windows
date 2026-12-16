@@ -489,6 +489,22 @@ namespace DS4Windows.DS4Control
                 syncAbsoluteMouse = false;
             }
 
+            if (syncKeyboard || syncEnhancedKeyboard)
+            {
+                Span<bool> keys = stackalloc bool[KeyboardSpecialActionKeys.VirtualKeyLimit];
+                keys.Clear();
+                foreach (var mapping in FakerInputMapping.WindowsKeyMappings)
+                {
+                    uint usage = mapping.Value;
+                    keys[mapping.Key] = usage < MODIFIER_MASK
+                        ? pressedKeys.Contains((KeyboardKey)usage)
+                        : usage < MODIFIER_ENHANCED
+                            ? modifiers.Contains((KeyboardModifier)(usage & ~MODIFIER_MASK))
+                            : ((uint)mediaKeyReport.EnhancedKeys & (usage & ~MODIFIER_ENHANCED)) != 0;
+                }
+                KeyboardSpecialActionInput.SetFakerInputReport(keys);
+            }
+
             if (syncKeyboard)
             {
                 fakerInput.UpdateKeyboard(keyReport);

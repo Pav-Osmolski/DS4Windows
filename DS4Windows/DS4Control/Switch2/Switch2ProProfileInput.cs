@@ -112,9 +112,11 @@ public readonly struct Switch2ProProfileInputFrame
             if (Model == Switch2ControllerModel.GameCube)
             {
                 LeftAnalogTrigger = ScaleTrigger((byte)common.Opaque3CTo3ERaw,
-                    canonical.Calibration.LeftTriggerZero, Transport);
+                    canonical.Calibration.LeftTriggerZero, Transport,
+                    Has(buttons, Switch2ProButton.LeftTrigger));
                 RightAnalogTrigger = ScaleTrigger((byte)(common.Opaque3CTo3ERaw >> 8),
-                    canonical.Calibration.RightTriggerZero, Transport);
+                    canonical.Calibration.RightTriggerZero, Transport,
+                    Has(buttons, Switch2ProButton.RightTrigger));
             }
         }
         LeftCalibrationStatus = canonical.Calibration.Left.Status;
@@ -304,17 +306,24 @@ public readonly struct Switch2ProProfileInputFrame
         IsGameCube = Model == Switch2ControllerModel.GameCube,
     };
 
-    private static byte ScaleTrigger(byte value, byte zero, Switch2Transport transport)
+    private static byte ScaleTrigger(byte value, byte zero, Switch2Transport transport, bool clicked)
     {
         // USB uses model defaults for the trigger rest points. Allow for a
         // small per-controller offset while keeping the shape of the travel.
         const int usbRestTolerance = 6;
         const int fullyPressed = 232;
+        const int fullClickTolerance = 12;
         int rest = zero + (transport == Switch2Transport.Usb ? usbRestTolerance : 0);
         if (value <= rest || rest >= fullyPressed)
             return 0;
 
-        return (byte)((Math.Min((int)value, fullyPressed) - rest) * 255 / (fullyPressed - rest));
+        // A physical end click can confirm full travel on a trigger that
+        // reads slightly below the nominal maximum. Keep partial travel
+        // intact, including reports where the click and analog value differ.
+        if (value >= fullyPressed || (clicked && value >= fullyPressed - fullClickTolerance))
+            return byte.MaxValue;
+
+        return (byte)((value - rest) * 255 / (fullyPressed - rest));
     }
 
     private static bool Has(Switch2ProButton buttons,

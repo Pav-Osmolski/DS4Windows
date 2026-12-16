@@ -61,7 +61,7 @@ namespace DS4Windows
     public enum DS4Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, L1, L2, L3, R1, R2, R3, Square, Triangle, Circle, Cross, DpadUp, DpadRight, DpadDown, DpadLeft, PS, TouchLeft, TouchUpper, TouchMulti, TouchRight, Share, Options, Mute, FnL, FnR, BLP, BRP, GyroXPos, GyroXNeg, GyroZPos, GyroZNeg, SwipeLeft, SwipeRight, SwipeUp, SwipeDown, L2FullPull, R2FullPull, GyroSwipeLeft, GyroSwipeRight, GyroSwipeUp, GyroSwipeDown, Capture, SideL, SideR, LSOuter, RSOuter, TouchStarted, TouchEnded, Switch2C, Switch2JoyConLeftPaddle1, Switch2JoyConLeftPaddle2, Switch2JoyConRightPaddle1, Switch2JoyConRightPaddle2, Switch2JoyConLeftIrSensor, Switch2JoyConRightIrSensor, Switch2JoyConLeftSL, Switch2JoyConLeftSR, Switch2JoyConRightSL, Switch2JoyConRightSR };
     // Append new output actions after Unbound. Existing profile XML normally
     // uses names, but byte values also escape through mapping aliases.
-    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR };
+    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR, TouchpadClickLeft, TouchpadClickRight };
 
     public enum SASteeringWheelEmulationAxisType : byte { None = 0, LX, LY, RX, RY, L2R2, VJoy1X, VJoy1Y, VJoy1Z, VJoy2X, VJoy2Y, VJoy2Z };
     public enum OutContType : uint
@@ -94,6 +94,9 @@ namespace DS4Windows
                 _ => type,
             };
         }
+
+        internal static bool SupportsTouchpadSideClicks(this OutContType type) =>
+            type.Normalize() is OutContType.ViiperDS4 or OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge;
 
         public static string ToDisplayName(this OutContType type)
         {
@@ -1032,7 +1035,8 @@ namespace DS4Windows
 
         public static string getX360ControlString(X360Controls key, OutContType conType)
         {
-            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR)
+            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR ||
+                key is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
                 return getX360ControlString(key);
 
             conType = conType.Normalize();
@@ -3449,6 +3453,7 @@ namespace DS4Windows
             string details, bool edit, double delayTime = 0.0, string extras = "")
         {
             m_Config.SaveActionNew(name, controls, mode, details, edit, delayTime, extras);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             //m_Config.SaveAction(name, controls, mode, details, edit, extras);
             //m_Config.SaveActions();
             Mapping.actionDone.Clear();
@@ -3458,6 +3463,7 @@ namespace DS4Windows
         public static void SaveActions()
         {
             m_Config.SaveActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
@@ -3465,11 +3471,17 @@ namespace DS4Windows
         public static void RemoveAction(string name)
         {
             m_Config.RemoveAction(name);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
 
-        public static bool LoadActions() => m_Config.LoadActions();
+        public static bool LoadActions()
+        {
+            bool loaded = m_Config.LoadActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
+            return loaded;
+        }
 
         public static List<SpecialAction> GetActions() => m_Config.actions;
 
@@ -3729,7 +3741,7 @@ namespace DS4Windows
                     if (loaded)
                     {
                         tempprofilename[device] = temporaryName ?? string.Empty;
-                        ProfileSwipePolicy.PublishTemporarySelection(device, false);
+                        ProfileSwipePolicy.PublishTemporarySelection(device, false, temporaryName);
                         useTempProfile[device] = temporaryName != null;
                         tempprofileDistance[device] = temporaryName?.Contains("distance",
                             StringComparison.OrdinalIgnoreCase) == true;
@@ -6680,6 +6692,8 @@ namespace DS4Windows
                 case "Left Trigger": return X360Controls.LT;
                 case "Right Trigger": return X360Controls.RT;
                 case "Touchpad Click": return X360Controls.TouchpadClick;
+                case "Left Touchpad Click": return X360Controls.TouchpadClickLeft;
+                case "Right Touchpad Click": return X360Controls.TouchpadClickRight;
                 case "Function Left": return X360Controls.DualSenseEdgeFnL;
                 case "Function Right": return X360Controls.DualSenseEdgeFnR;
                 case "Bottom Left Paddle": return X360Controls.DualSenseEdgePaddleL;
@@ -6743,6 +6757,8 @@ namespace DS4Windows
                 case X360Controls.LT: return "Left Trigger";
                 case X360Controls.RT: return "Right Trigger";
                 case X360Controls.TouchpadClick: return "Touchpad Click";
+                case X360Controls.TouchpadClickLeft: return "Left Touchpad Click";
+                case X360Controls.TouchpadClickRight: return "Right Touchpad Click";
                 case X360Controls.DualSenseEdgeFnL: return "Function Left";
                 case X360Controls.DualSenseEdgeFnR: return "Function Right";
                 case X360Controls.DualSenseEdgePaddleL: return "Bottom Left Paddle";
@@ -12435,6 +12451,10 @@ namespace DS4Windows
         internal MultiActionConfiguration MultiActionOptions;
         public List<DS4Controls> uTrigger = new List<DS4Controls>();
         public string ucontrols;
+        internal IReadOnlyList<int> KeyboardTriggerKeys { get; private set; } = Array.Empty<int>();
+        internal IReadOnlyList<int> KeyboardUnloadKeys { get; private set; } = Array.Empty<int>();
+        internal bool HasTrigger => trigger.Count > 0 || KeyboardTriggerKeys.Count > 0;
+        internal bool HasUnloadTrigger => uTrigger.Count > 0 || KeyboardUnloadKeys.Count > 0;
         public double delayTime = 0;
         public string extra;
         public bool pressRelease = false;
@@ -12457,9 +12477,7 @@ namespace DS4Windows
             this.typeID = ActionTypeId.None;
             this.controls = controls;
             delayTime = delay;
-            string[] ctrls = controls.Split('/');
-            foreach (string s in ctrls)
-                trigger.Add(getDS4ControlsByName(s));
+            KeyboardTriggerKeys = ReadTrigger(controls, trigger);
 
             if (type == "Key")
             {
@@ -12481,13 +12499,8 @@ namespace DS4Windows
                         keyType |= DS4KeyType.Toggle;
                     }
 
-                    if (!string.IsNullOrEmpty(exts[1]))
-                    {
-                        this.ucontrols = exts[1];
-                        string[] uctrls = exts[1].Split('/');
-                        foreach (string s in uctrls)
-                            uTrigger.Add(getDS4ControlsByName(s));
-                    }
+                    if (exts.Length > 1 && !string.IsNullOrEmpty(exts[1]))
+                        ReadUnloadTrigger(exts[1]);
                 }
 
                 if (details.Contains("Scan Code"))
@@ -12592,15 +12605,26 @@ namespace DS4Windows
                 this.details = details;
 
             if (type != "Key" && !string.IsNullOrEmpty(extras))
+                ReadUnloadTrigger(extras, allowAutomatic: true);
+        }
+
+        private void ReadUnloadTrigger(string tokens, bool allowAutomatic = false)
+        {
+            ucontrols = tokens;
+            KeyboardUnloadKeys = ReadTrigger(tokens, uTrigger, allowAutomatic);
+        }
+
+        private IReadOnlyList<int> ReadTrigger(string tokens, List<DS4Controls> controllerKeys, bool allowAutomatic = false)
+        {
+            List<int> keyboardKeys = null;
+            foreach (string token in tokens.Split('/'))
             {
-                this.ucontrols = extras;
-                string[] uctrls = extras.Split('/');
-                foreach (string s in uctrls)
-                {
-                    if (s == "AutomaticUntrigger") this.automaticUntrigger = true;
-                    else uTrigger.Add(getDS4ControlsByName(s));
-                }
+                if (allowAutomatic && token == "AutomaticUntrigger") automaticUntrigger = true;
+                else if (KeyboardSpecialActionKeys.TryGetVirtualKey(token, out int key))
+                    (keyboardKeys ??= new List<int>()).Add(key);
+                else controllerKeys.Add(getDS4ControlsByName(token));
             }
+            return keyboardKeys is null ? Array.Empty<int>() : keyboardKeys;
         }
 
         private DS4Controls getDS4ControlsByName(string key)

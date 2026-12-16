@@ -84,6 +84,7 @@ public partial class MainWindow
             checkBox.GetBindingExpression(CheckBox.IsCheckedProperty)?.UpdateTarget();
             return;
         }
+        automaticallyEnableControllerSupportCk.GetBindingExpression(CheckBox.IsCheckedProperty)?.UpdateTarget();
         if (options.AutomaticallyEnableControllerSupport)
             RefreshControllerSupportDetection();
     }

@@ -1,11 +1,10 @@
 # Generic joystick integration audit — 2026-10-15
 
-## Current design
-
-The current feature uses a fixed sixteen-button device with per-profile numbered
-assignments. See [the current design and migration rules](directinput-development.md#fixed-sixteen-button-design-2026-10-26).
-Earlier dated evidence retains its original scope; native/game acceptance of the
-sixteen-button candidate is still required before release.
+**Historical record.** Generic Joystick shipped in
+[DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+See the [setup guide](directinput-preview-guide.md) and
+[release record](directinput-release-checklist.md) for the released output and
+remaining compatibility checks.
 
 Scope: the twelve-button output on `feature/directinput-output`, following the
 owner's successful r4 preview check. This is a source review with targeted
@@ -29,9 +28,9 @@ regression tests; it does not establish normal-installation hardware behaviour.
 The audit fixes affect presentation and an error message. They do not change
 the descriptor, input mapping, saved profile schema, backend protocol, package
 pins or portable-lab restriction. USB identity request
-[pid.codes #1317](https://github.com/pidcodes/pidcodes.github.com/pull/1317) remains
-pending. Follow the [release checklist](directinput-release-checklist.md) for
-normal-mode work after allocation.
+[pid.codes #1317](https://github.com/pidcodes/pidcodes.github.com/pull/1317) was
+pending at the time. See the [release record](directinput-release-checklist.md)
+for the registered identity and normal packages.
 
 ## Automated coverage
 

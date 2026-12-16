@@ -19,9 +19,9 @@ namespace DS4Windows.SetupActions
     {
         private const string RegistryKeyPath = @"SOFTWARE\DS4Windows";
         private const string InfrastructureVersion =
-            "VIIPER-0.1.22+USBIP-0.9.8.1";
+            "VIIPER-0.1.23+USBIP-0.9.8.1";
         private const string CurrentBundledViiperName =
-            "VIIPER-0.1.22-x64.exe";
+            "VIIPER-0.1.23-x64.exe";
         private static string CorrelationId =
             Guid.NewGuid().ToString("N");
         private static readonly string InstallerLogRoot = Path.Combine(
@@ -446,8 +446,11 @@ namespace DS4Windows.SetupActions
             StopManagedProcesses(installRoot);
             try { Installation.StartupSetupRecovery.ClearAll(); }
             catch (Exception ex) { WriteFallbackLog("Setup resume cleanup was deferred: " + ex.Message); }
+            string viiperArguments = Installation.ManagedViiperPorts.Read().ServerArguments;
+            string installedKeyPath = Path.Combine(installRoot, "VIIPER", "ds4windows-managed.key");
             RemoveOwnedTask("RunVIIPER", Path.Combine(installRoot, "VIIPER", "viiper.exe"),
-                Installation.InstallerStartupTaskPolicy.ViiperArguments);
+                viiperArguments + " --key-file \"" + installedKeyPath + "\"",
+                viiperArguments, Installation.ManagedViiperPorts.DefaultServerArguments);
             RemoveOwnedTask("RunDS4Windows", Path.Combine(installRoot, "DS4Windows.exe"), "-m");
             RemoveObsoleteBundledViiperPayloads(installRoot,
                 preserveCurrent: false);
@@ -463,6 +466,7 @@ namespace DS4Windows.SetupActions
             using (var key = OpenMachineKey64(RegistryKeyPath, writable: true))
             {
                 key?.DeleteValue("InfrastructureVersion", false);
+                key?.DeleteValue(Installation.ManagedViiperPorts.RegistryValue, false);
                 key?.DeleteValue("CreateStartMenuShortcut", false);
                 key?.SetValue("InfrastructureState", "Uninstalled",
                     RegistryValueKind.String);
@@ -1018,7 +1022,8 @@ namespace DS4Windows.SetupActions
             }
         }
 
-        private static void RemoveOwnedTask(string taskName, string expectedExecutable, string expectedArguments)
+        private static void RemoveOwnedTask(string taskName, string expectedExecutable,
+            params string[] allowedArguments)
         {
             var query = RunCaptured(SystemTool("schtasks.exe"), "/Query /TN " + Quote(taskName) + " /XML", TimeSpan.FromSeconds(10), out var output);
             if (query != 0)
@@ -1026,8 +1031,8 @@ namespace DS4Windows.SetupActions
                 return;
             }
 
-            if (!Installation.InstallerStartupTaskPolicy.IsManaged(output,
-                    expectedExecutable, expectedArguments))
+            if (!allowedArguments.Any(arguments =>
+                Installation.InstallerStartupTaskPolicy.IsManaged(output, expectedExecutable, arguments)))
             {
                 WriteFallbackLog("Preserved unowned or unverified startup task: " + taskName);
                 return;

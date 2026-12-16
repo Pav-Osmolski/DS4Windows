@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xmlns:local="clr-namespace:DS4WinWPF.DS4Forms"
                     xmlns:theme="clr-namespace:DS4WinWPF.DS4Forms.Themes">
 
@@ -345,10 +346,11 @@
         </Setter>
     </Style>
 
+    <sys:Double x:Key="ControllerInfoButtonHeight">30</sys:Double>
     <Style x:Key="ControllerInfoButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">
         <Setter Property="MinWidth" Value="124"/>
-        <Setter Property="Height" Value="30"/>
-        <Setter Property="Padding" Value="9,3"/>
+        <Setter Property="MinHeight" Value="{StaticResource ControllerInfoButtonHeight}"/>
+        <Setter Property="Padding" Value="10,4"/>
         <!-- Native focus visuals appear for keyboard navigation only. A solid
              accent border on IsKeyboardFocused also highlighted automatic
              initial focus and focus restored after closing the info window. -->
@@ -888,35 +890,22 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
-                            <Grid>
-                                <local:PageHeaderControl x:Name="sectionHeader"
-                                    Title="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}"
-                                    Description="{Binding Path=SelectedItem.(local:AppToolTips.HeaderHelp), RelativeSource={RelativeSource TemplatedParent}}">
-                                    <local:PageHeaderControl.Style>
-                                        <Style TargetType="local:PageHeaderControl">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding ProfileEditorMode}" Value="True">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </local:PageHeaderControl.Style>
-                                </local:PageHeaderControl>
-                                <local:PageHeaderControl x:Name="editorSectionHeader"
-                                    Title="{Binding ProfileEditorSectionTitle}"
-                                    Description="{Binding ProfileEditorSectionDescription}">
-                                    <local:PageHeaderControl.Style>
-                                        <Style TargetType="local:PageHeaderControl">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding ProfileEditorMode}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </local:PageHeaderControl.Style>
-                                </local:PageHeaderControl>
-                            </Grid>
+                            <local:PageHeaderControl x:Name="sectionHeader" Actions="{TemplateBinding Tag}">
+                                <local:PageHeaderControl.Style>
+                                    <Style TargetType="local:PageHeaderControl">
+                                        <Setter Property="Title"
+                                                Value="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                                        <Setter Property="Description"
+                                                Value="{Binding Path=SelectedItem.(local:AppToolTips.HeaderHelp), RelativeSource={RelativeSource TemplatedParent}}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ProfileEditorMode}" Value="True">
+                                                <Setter Property="Title" Value="{Binding ProfileEditorSectionTitle}" />
+                                                <Setter Property="Description" Value="{Binding ProfileEditorSectionDescription}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </local:PageHeaderControl.Style>
+                            </local:PageHeaderControl>
                             <ContentPresenter Grid.Row="1" x:Name="PART_SelectedContentHost"
                                               ContentSource="SelectedContent" Margin="{TemplateBinding Padding}"
                                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />

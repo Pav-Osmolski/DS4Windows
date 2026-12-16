@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -552,7 +553,13 @@ internal sealed class PortableBrokerContext : IDisposable
                     ViiperDiagnostics.PrepareLogFile(ViiperDiagnostics.LogPath);
                     AppLogger.LogToGui("VIIPER debug capture: " + ViiperDiagnostics.LogPath, false);
                 }
-                owned = host.Start(start);
+                try { owned = host.Start(start); }
+                catch (Win32Exception error)
+                {
+                    string launchBlockMessage = ViiperStartupDiagnostics.DescribeApplicationControlBlock(error.NativeErrorCode);
+                    if (launchBlockMessage == null) throw;
+                    throw new PortableBrokerStartupException(launchBlockMessage, error);
+                }
                 if (owned == null) throw new PortableBrokerStartupException(StartFailure);
                 if (!InspectOwnedProcessCore(out bool running, out string failure, out bool listenerFailed) || !running)
                     throw new PortableBrokerStartupException(failure ?? StartFailure) { ListenerFailed = listenerFailed };

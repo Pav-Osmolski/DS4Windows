@@ -388,7 +388,7 @@ namespace DS4Windows
                 ViiperUsbipPortManager.IsActivePort(port);
         }
 
-        private static bool HasMoonlightVirtualDS4Identity(HidDevice hDevice, string serial)
+        internal static bool HasMoonlightVirtualDS4Identity(HidDevice hDevice, string serial)
         {
             return hDevice.Attributes.VendorId == SONY_VID &&
                 VirtualDS4Pids.Contains(hDevice.Attributes.ProductId) &&

@@ -1,9 +1,11 @@
 using System.Buffers.Binary;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 using DS4Windows;
 using DS4Windows.DS4Control;
 using DS4Windows.InputDevices;
+using DS4WinWPF.DS4Control.DTOXml;
 
 namespace DS4WindowsTests;
 
@@ -175,6 +177,163 @@ public sealed class ViiperTouchpadClickTests
     }
 
     [TestMethod]
+    [DataRow(OutContType.ViiperDS4, ViiperVirtualDeviceType.DualShock4, true)]
+    [DataRow(OutContType.ViiperDS4, ViiperVirtualDeviceType.DualShock4, false)]
+    [DataRow(OutContType.ViiperDualSense, ViiperVirtualDeviceType.DualSense, true)]
+    [DataRow(OutContType.ViiperDualSense, ViiperVirtualDeviceType.DualSense, false)]
+    [DataRow(OutContType.ViiperDualSenseEdge, ViiperVirtualDeviceType.DualSenseEdge, true)]
+    [DataRow(OutContType.ViiperDualSenseEdge, ViiperVirtualDeviceType.DualSenseEdge, false)]
+    public void DualShock3SelectSendsAndReleasesTheBoundTouchpadSide(
+        OutContType output, ViiperVirtualDeviceType type, bool left)
+    {
+        X360Controls action = left ? X360Controls.TouchpadClickLeft : X360Controls.TouchpadClickRight;
+        string label = left ? "Left Touchpad Click" : "Right Touchpad Click";
+        var profile = new BackingStore();
+        profile.outputDevType[Slot] = output;
+        profile.GetDS4CSetting(Slot, DS4Controls.Share)
+            .UpdateSettings(false, action, string.Empty, DS4KeyType.None);
+        var dto = new ProfileDTO { DeviceIndex = Slot, SerializeAppAttrs = false };
+        dto.MapFrom(profile);
+        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        using var writer = new StringWriter();
+        serializer.Serialize(writer, dto);
+        string xml = writer.ToString();
+        StringAssert.Contains(xml, $"<Share>{label}</Share>");
+        using var reader = new StringReader(xml);
+        var saved = (ProfileDTO)serializer.Deserialize(reader)!;
+        saved.DeviceIndex = Slot;
+        saved.MapTo(Global.store);
+        Assert.AreEqual(action, Global.store.GetDS4CSetting(Slot, DS4Controls.Share).action.actionBtn);
+
+        service.DS4Controllers[Slot] = new NoHidDevice(InputDeviceType.DS3);
+        var source = new DS4State();
+        var mapped = new DS4State();
+        const int sxsOffset = 1;
+        byte[] input = new byte[49 + sxsOffset];
+        input.AsSpan(6 + sxsOffset, 4).Fill(128);
+
+        bool isDs4 = type == ViiperVirtualDeviceType.DualShock4;
+        int touchOffset = isDs4 ? 9 : 11;
+        int expectedX = left ? 480 : 1440;
+        int expectedY = isDs4 ? 471 : 540;
+        uint clickMask = isDs4 ? 0x0002u : 0x00020000u;
+        byte trackingId = left ? (byte)126 : (byte)127;
+        var scheduler = new ViiperInputScheduler();
+        scheduler.Reset(1);
+        scheduler.Publish(ViiperMappedInputState.Neutral, 1);
+        long timestamp = 1;
+        bool previousHeld = false;
+        foreach (bool held in new[] { false, true, true, false, true, false })
+        {
+            input[2 + sxsOffset] = held ? (byte)0x01 : (byte)0x00;
+            Assert.IsTrue(DS3InputReportParser.TryReadControls(input, sxsOffset, source));
+            Assert.AreEqual(held, source.Share);
+            Map(source, mapped);
+            byte[] packet = ViiperStatePacketBuilder.Build(type, mapped, Slot);
+            if (!isDs4)
+            {
+                ViiperMappedInputState outputState = ViiperStatePacketBuilder.BuildMappedState(mapped, Slot, type);
+                Assert.AreEqual(held != previousHeld, scheduler.Publish(outputState, ++timestamp).IsTransition,
+                    "A touchpad press and release must be ordered transitions.");
+                previousHeld = held;
+            }
+            uint buttons = isDs4 ? BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(4))
+                : BinaryPrimitives.ReadUInt32LittleEndian(packet.AsSpan(4));
+            Assert.AreEqual(held, (buttons & clickMask) != 0, "Touchpad click");
+            Assert.AreEqual(0u, buttons & 0x1000, "Select must not also emit the default Share output.");
+            Assert.AreEqual(held ? expectedX : 0,
+                (int)BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(touchOffset)), "First contact X");
+            Assert.AreEqual(held ? expectedY : 0,
+                (int)BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(touchOffset + 2)), "First contact Y");
+            if (isDs4)
+            {
+                Assert.AreEqual(held ? (byte)1 : (byte)0, packet[touchOffset + 4], "First contact active");
+                Assert.AreEqual((byte)0, packet[touchOffset + 9], "Second contact inactive");
+            }
+            else
+            {
+                Assert.AreEqual(held ? trackingId : (byte)0x80, packet[touchOffset + 4], "First contact tracking byte");
+                Assert.AreNotEqual(0, packet[touchOffset + 9] & 0x80, "Second contact inactive");
+            }
+        }
+    }
+
+    [TestMethod]
+    public void SideBindingsReplacePhysicalContactsOnlyWhileHeld()
+    {
+        Global.OutContType[Slot] = OutContType.ViiperDS4;
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Share)
+            .UpdateSettings(false, X360Controls.TouchpadClickLeft, string.Empty, DS4KeyType.None);
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Options)
+            .UpdateSettings(false, X360Controls.TouchpadClickRight, string.Empty, DS4KeyType.None);
+        var source = new DS4State
+        {
+            Share = true,
+            Options = true,
+            TrackPadTouch0 = new DS4State.TrackPadTouch { IsActive = true, X = 850, Y = 400 },
+        };
+        var mapped = new DS4State();
+        byte[] packet = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4, Map(source, mapped), Slot);
+        Assert.AreEqual((ushort)480, BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(9)));
+        Assert.AreEqual((ushort)1440, BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(14)));
+        Assert.AreEqual((byte)1, packet[13]);
+        Assert.AreEqual((byte)1, packet[18]);
+        Assert.AreEqual((short)850, mapped.TrackPadTouch0.X, "Physical observations remain available.");
+
+        source.Share = source.Options = false;
+        packet = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.DualShock4, Map(source, mapped), Slot);
+        Assert.AreEqual((ushort)850, BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(9)));
+        Assert.AreEqual((byte)1, packet[13]);
+        Assert.AreEqual((byte)0, packet[18]);
+        Assert.AreEqual(0, BinaryPrimitives.ReadUInt16LittleEndian(packet.AsSpan(4)) & 0x0002);
+    }
+
+    [TestMethod]
+    [DataRow(OutContType.ViiperDualSense, ViiperVirtualDeviceType.DualSense)]
+    [DataRow(OutContType.ViiperDualSenseEdge, ViiperVirtualDeviceType.DualSenseEdge)]
+    public void DualSenseOutputKeepsEachSideContactIdentityUntilReleased(
+        OutContType output, ViiperVirtualDeviceType type)
+    {
+        Global.OutContType[Slot] = output;
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Share)
+            .UpdateSettings(false, X360Controls.TouchpadClickLeft, string.Empty, DS4KeyType.None);
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Options)
+            .UpdateSettings(false, X360Controls.TouchpadClickRight, string.Empty, DS4KeyType.None);
+        var source = new DS4State
+        {
+            Share = true,
+            Options = true,
+            TrackPadTouch0 = new DS4State.TrackPadTouch
+            {
+                IsActive = true, X = 850, Y = 400, RawTrackingNum = 22,
+            },
+        };
+        var mapped = new DS4State();
+        ViiperMappedInputState both = ViiperStatePacketBuilder.BuildMappedState(Map(source, mapped), Slot, type);
+        Assert.AreEqual((ushort)480, both.Touch0.X);
+        Assert.AreEqual((ushort)1440, both.Touch1.X);
+        Assert.IsTrue(both.Touch0.IsActive);
+        Assert.IsTrue(both.Touch1.IsActive);
+        Assert.AreNotEqual(both.Touch0.TrackingId, both.Touch1.TrackingId);
+
+        ViiperMappedInputState generic = ViiperStatePacketBuilder.BuildMappedState(
+            mapped, Slot, ViiperVirtualDeviceType.GenericJoystick);
+        Assert.AreEqual((ushort)850, generic.Touch0.X);
+        Assert.AreEqual(0u, generic.Buttons & 0x00020000u);
+
+        source.Share = false;
+        ViiperMappedInputState right = ViiperStatePacketBuilder.BuildMappedState(Map(source, mapped), Slot, type);
+        Assert.AreEqual(both.Touch1, right.Touch0);
+        Assert.IsFalse(right.Touch1.IsActive);
+        Assert.AreNotEqual(0u, right.Buttons & 0x00020000u);
+
+        source.Options = false;
+        ViiperMappedInputState released = ViiperStatePacketBuilder.BuildMappedState(Map(source, mapped), Slot, type);
+        Assert.AreEqual(generic.Touch0, released.Touch0, "The physical contact returns when mapped clicks end.");
+        Assert.AreEqual(0u, released.Buttons & 0x00020000u);
+    }
+
+    [TestMethod]
     public void ControllerMacroClickSurvivesMappingAndSerialization()
     {
         var flags = BindingFlags.Static | BindingFlags.NonPublic;
@@ -194,12 +353,12 @@ public sealed class ViiperTouchpadClickTests
         }
     }
 
-    private DS4State Map(DS4State source)
+    private DS4State Map(DS4State source, DS4State mapped = null)
     {
         source.elapsedTime = .004;
-        var mapped = new DS4State();
-        source.CopyExtrasTo(mapped);
+        mapped ??= new DS4State();
         Mapping.MapCustom(Slot, source, mapped, new DS4StateExposed(source), mouse, service);
+        source.CopyExtrasTo(mapped);
         return mapped;
     }
 
@@ -219,8 +378,8 @@ public sealed class ViiperTouchpadClickTests
 
     private sealed class NoHidDevice : DS4Device
     {
-        internal NoHidDevice() : base("Synthetic touchpad mapping", InputDeviceType.DualSense,
-            ConnectionType.BT) { }
+        internal NoHidDevice(InputDeviceType type = InputDeviceType.DualSense)
+            : base("Synthetic touchpad mapping", type, ConnectionType.BT) { }
     }
 
     private sealed class RecordingHandler : VirtualKBMBase

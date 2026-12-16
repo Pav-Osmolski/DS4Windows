@@ -47,7 +47,8 @@ namespace DS4Windows
         private static byte[] cachedDerivedKey;
 
         internal static string DefaultKeyFilePath => PortableLabContext.Current?.KeyPath ??
-            PortableBrokerContext.Current?.KeyPath ?? Path.Combine(
+            PortableBrokerContext.Current?.KeyPath ??
+            (ManagedViiperKey.IsInstalledExecutable ? ManagedViiperKey.ExistingPath : null) ?? Path.Combine(
             Environment.GetFolderPath(
                 Environment.SpecialFolder.ApplicationData),
             "VIIPER", KeyFileName);
@@ -157,13 +158,14 @@ namespace DS4Windows
         private static byte[] CopyDerivedDeploymentKey()
         {
             string path = DefaultKeyFilePath;
-            if (PortableLabContext.IsActive || PortableBrokerContext.IsActive)
+            if (PortableLabContext.IsActive || PortableBrokerContext.IsActive || ManagedViiperKey.IsManagedPath(path))
                 PortableLabContext.ValidateNoReparsePoints(path);
             FileInfo info = new(path);
             if (!info.Exists)
             {
-                throw new IOException(
-                    $"VIIPER authentication key was not found at '{path}'. Start VIIPER once under this Windows account, then try again.");
+                var error = new ViiperAuthenticationKeyMissingException(path);
+                if (ManagedViiperKey.IsInstalledExecutable) throw error;
+                throw new IOException(error.Message);
             }
 
             lock (KeyLock)
@@ -278,10 +280,16 @@ namespace DS4Windows
         }
     }
 
+    internal sealed class ViiperAuthenticationKeyMissingException(string path) :
+        IOException($"VIIPER authentication key was not found at '{path}'. Start VIIPER once under this Windows account, then try again.")
+    {
+        internal const string Diagnostic = "VIIPER authentication key is missing for this Windows account.";
+    }
+
     internal sealed class ViiperAuthenticationRejectedException : IOException
     {
-        internal ViiperAuthenticationRejectedException() : base(
-            "VIIPER rejected the authentication key (401). Use Settings > Components > Install / Repair VIIPER to restart the backend with the existing key.")
+        internal const string Diagnostic = "VIIPER rejected the authentication key (401). Use Settings > Components > Install / Repair VIIPER to check the installed backend.";
+        internal ViiperAuthenticationRejectedException() : base(Diagnostic)
         {
         }
     }

@@ -147,6 +147,45 @@ public sealed class ControllerInfoTests
         Assert.IsTrue(copy.Contains("Physical controller"));Assert.IsTrue(copy.Contains("Emulated controller"));
         Assert.IsTrue(copy.Contains("DualSense Wireless Controller"));
     }
+
+    [TestMethod]
+    [DataRow(InputDeviceType.DualSense, 0x054C, 0x0CE6, "2100004.html")]
+    [DataRow(InputDeviceType.DualSense, 0x054C, 0x0DF2, "2100004.html")]
+    [DataRow(InputDeviceType.SwitchPro, 0x057E, 0x2009, "26321")]
+    [DataRow(InputDeviceType.JoyConL, 0x057E, 0x2006, "26321")]
+    [DataRow(InputDeviceType.JoyConR, 0x057E, 0x2007, "26321")]
+    [DataRow(InputDeviceType.JoyConGrip, 0x057E, 0x200E, "26321")]
+    [DataRow(InputDeviceType.Switch2Pro, null, null, "68267")]
+    [DataRow(InputDeviceType.Switch2JoyConLeft, null, null, "68267")]
+    [DataRow(InputDeviceType.Switch2JoyConRight, null, null, "68267")]
+    [DataRow(InputDeviceType.Switch2JoyConJoined, null, null, "68267")]
+    [DataRow(InputDeviceType.DS4, 0x1532, 0x1000, "3589")]
+    [DataRow(InputDeviceType.DS4, 0x146B, 0x0D08, "revolution-unlimited-pro-controller")]
+    [DataRow(InputDeviceType.DS4, 0x146B, 0x0D13, "revolution-pro-controller-3-black")]
+    [DataRow(InputDeviceType.DS4, 0x2E95, 0x7725, "SCUF-Vantage")]
+    [DataRow(InputDeviceType.DS4, 0x044F, 0xD00E, "eswap-pro-en/")]
+    public void FirmwareGuideUsesVerifiedModelAndHidesForRemoteInput(
+        InputDeviceType type, int? vendorId, int? productId, string expectedSuffix)
+    {
+        string guide = ControllerFirmwareGuide.ForController(type, vendorId, productId, isRemoteInput: false);
+        Assert.IsNotNull(guide);
+        Assert.IsTrue(guide.StartsWith("https://", StringComparison.Ordinal));
+        Assert.IsTrue(guide.EndsWith(expectedSuffix, StringComparison.Ordinal), guide);
+        Assert.IsNull(ControllerFirmwareGuide.ForController(type, vendorId, productId, isRemoteInput: true));
+    }
+
+    [TestMethod]
+    [DataRow(InputDeviceType.DualSense, 0x1532, 0x0CE6)]
+    [DataRow(InputDeviceType.DS4, 0x054C, 0x09CC)]
+    [DataRow(InputDeviceType.DS4, 0x1532, 0x9999)]
+    [DataRow(InputDeviceType.DS3, 0x054C, 0x0268)]
+    [DataRow(InputDeviceType.SwitchPro, 0x054C, 0x2009)]
+    [DataRow(InputDeviceType.Switch2GameCube, null, null)]
+    public void UnverifiedHardwareHasNoFirmwareGuide(InputDeviceType type, int? vendorId, int? productId)
+    {
+        Assert.IsNull(ControllerFirmwareGuide.ForController(type, vendorId, productId, isRemoteInput: false));
+    }
+
     private sealed class CachedDevice : DS4Device
     {
         internal CachedDevice():base("Physical test controller",InputDeviceType.DualSense,ConnectionType.BT){}
@@ -172,15 +211,26 @@ internal static class ControllerInfoWindowValidation
                 application.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(choice,highContrast:false));
                 application.Resources.MergedDictionaries.Add(new ResourceDictionary{Source=new Uri("/DS4Windows;component/DS4Forms/Themes/BridgeShellStyles.xaml",UriKind.Relative)});
                 var snapshot=new ControllerInfoSnapshot(
-                    new("Information reported by your connected physical controller.",new[]{new ControllerInfoSection("Identity",new[]{new ControllerInfoRow("Controller","Physical DualSense"),new ControllerInfoRow("Connection","USB")})}),
+                    new("Information reported by your connected physical controller.",new[]{new ControllerInfoSection("Identity",new[]{new ControllerInfoRow("Controller","Physical DualSense"),new ControllerInfoRow("Connection","USB")})},
+                        ControllerFirmwareGuide.PlayStationAccessories),
                     ControllerInfo.Emulated(ControllerInfoTests.VirtualSample(), OutContType.ViiperDualSense));
                 var window=new ControllerInfoWindow();window.SetPreviewSnapshot(snapshot);
                 var tabs=(TabControl)window.FindName("infoTabs");
                 var content=(FrameworkElement)window.Content;
+                var firmware=(Button)window.FindName("firmwareButton");
+                var refresh=(Button)window.FindName("refreshButton");
                 ((Panel)content).Background=(Brush)application.FindResource("SurfaceBackgroundColor");
                 foreach(int tab in new[]{0,1})
                 {
                     tabs.SelectedIndex=tab;content.Measure(new Size(820,740));content.Arrange(new Rect(0,0,820,740));content.UpdateLayout();
+                    Assert.AreEqual(tab == 0 ? Visibility.Visible : Visibility.Collapsed, firmware.Visibility);
+                    if (tab == 0)
+                    {
+                        Rect firmwareBounds = firmware.TransformToAncestor(content).TransformBounds(new Rect(firmware.RenderSize));
+                        Point refreshPosition = refresh.TranslatePoint(new Point(), content);
+                        Assert.IsTrue(firmwareBounds.Right < refreshPosition.X);
+                        Assert.AreEqual(firmwareBounds.Top, refreshPosition.Y, 1.0);
+                    }
                     var textboxes=ThemeConsistencyValidation.Visuals(content).OfType<TextBox>().ToArray();
                     Assert.IsTrue(textboxes.Length>0,"Controller info rows must render.");
                     Assert.IsTrue(textboxes.All(t=>t.IsReadOnly && t.ActualWidth>120),theme+" tab "+tab+": "+string.Join(", ",textboxes.Select(t=>$"{t.Text}={t.ActualWidth}")));
@@ -199,6 +249,10 @@ internal static class ControllerInfoWindowValidation
                     string path=System.IO.Path.Combine(directory,$"Controller-info-{theme}-{tab}.png");
                     ThemeConsistencyValidation.Save(content,path,820,740);files.Add(path);
                 }
+                tabs.SelectedIndex = 0;
+                window.SetPreviewSnapshot(snapshot with { Physical = snapshot.Physical with { FirmwareGuide = null } });
+                content.UpdateLayout();
+                Assert.AreEqual(Visibility.Collapsed, firmware.Visibility);
                 window.Close();
                 // Measure the real production card template inside a themed ListView.
                 // Previously the dark ListView template hard-coded only right padding.

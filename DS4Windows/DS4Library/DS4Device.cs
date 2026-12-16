@@ -573,6 +573,8 @@ namespace DS4Windows
 
         // behavior only active when > 0
         protected int idleTimeout = 0;
+        protected int EffectiveIdleTimeout => Global.DeviceOptions.BluetoothIdleShutdown
+            .ResolveSeconds(System.Threading.Volatile.Read(ref idleTimeout), conType == ConnectionType.BT);
         public int IdleTimeout
         {
             get { return idleTimeout; }
@@ -2401,9 +2403,10 @@ namespace DS4Windows
                         isRemoved = false;
                     }
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -2419,12 +2422,12 @@ namespace DS4Windows
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }
@@ -2549,20 +2552,16 @@ namespace DS4Windows
                     btPollRate, Volatile.Read(ref
                         bluetoothAudioDefaultInputIntervalOverride) != 0);
                 outReportBuffer[1] = (byte)(0xC0 | effectivePollRate);
-                // The upper transport bits are mandatory on ordinary DS4 BT
-                // effects. Preserve mode 1 while microphone streaming is
-                // armed; sending a later A0 effect would otherwise switch the
-                // controller back to speaker-only input. Mode 2 (A2), used by
-                // the speaker-only references, starves ordinary HID input on
-                // genuine CUH-ZCT2 hardware.
-                outReportBuffer[2] = bluetoothAudio.MicrophoneEnabled ?
-                    (byte)0xA1 : (byte)0xA0;
+                bool sonyEffects = IsGenuineBluetoothDualShock4();
+                // The Copycat option selects the legacy effects header for
+                // controllers that advertise Sony IDs but use different firmware.
+                outReportBuffer[2] = GetBluetoothEffectsMode(nativeOptionsStore?.IsCopyCat == true,
+                    bluetoothAudio.MicrophoneEnabled);
 
                 // Headphone volume L (0x10), Headphone volume R (0x20), Mic volume (0x40), Speaker volume (0x80)
                 // enable rumble (0x01), lightbar (0x02), flash (0x04). Default: 0x07
                 outReportBuffer[3] = outputFeaturesByte;
-                outReportBuffer[4] = IsGenuineBluetoothDualShock4() ?
-                    (byte)0x00 : (byte)0x04;
+                outReportBuffer[4] = sonyEffects ? (byte)0x00 : (byte)0x04;
 
                 outReportBuffer[6] = currentHap.rumbleState.RumbleMotorStrengthRightLightFast; // fast motor
                 outReportBuffer[7] = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow; // slow motor
@@ -2618,6 +2617,12 @@ namespace DS4Windows
             }
         }
 
+        internal static byte GetBluetoothEffectsMode(bool copycat, bool microphoneEnabled)
+        {
+            if (copycat) return 0;
+            return microphoneEnabled ? (byte)0xA1 : (byte)0xA0;
+        }
+
         private bool sendOutputReport(bool synchronous, bool force = false,
             bool quitOutputThreadOnError = true)
         {
@@ -2633,7 +2638,7 @@ namespace DS4Windows
                 {
             DualShock4BluetoothAudioState.Snapshot bluetoothAudio =
                 audioLease.Snapshot;
-            MergeStates();
+            MergeStatesAndCaptureRumbleTiming(out var xboxFeedbackTiming);
             //setTestRumble();
             //setHapticState();
 
@@ -2800,7 +2805,17 @@ namespace DS4Windows
                         }
                         else
                         {
-                            outputWritten = writeOutput();
+                            if (!profileStopRequired && xboxFeedbackTiming != null &&
+                                ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong hidStarted))
+                            {
+                                outputWritten = false;
+                                try { outputWritten = writeOutput(); }
+                                finally { xboxFeedbackTiming.RecordDirectHidWrite(hidStarted, outputWritten); }
+                            }
+                            else
+                            {
+                                outputWritten = writeOutput();
+                            }
                         }
                         if (outputWritten && !reportHasRumble)
                             dualShock4RumbleMayBeActive = false;
@@ -3033,6 +3048,7 @@ namespace DS4Windows
         private byte previewHeavyRumbleStrength;
         private bool previewRumbleDirty;
         private long rumbleCommandGeneration;
+        private XboxOneFeedbackTiming pendingXboxOneRumbleTiming;
 
         protected long RumbleCommandGeneration =>
             Interlocked.Read(ref rumbleCommandGeneration);
@@ -3077,6 +3093,8 @@ namespace DS4Windows
                 testRumble.rumbleState.RumbleMotorStrengthLeftHeavySlow = leftHeavySlowMotor;
                 testRumble.rumbleState.RumbleMotorsExplicitlyOff = rightLightFastMotor == 0 && leftHeavySlowMotor == 0;
                 testRumble.dirty = true;
+                pendingXboxOneRumbleTiming = DeviceType == InputDevices.InputDeviceType.DS4
+                    ? XboxOneFeedbackTiming.Dispatching : null;
                 Interlocked.Increment(ref rumbleCommandGeneration);
 
                 // If rumble autostop timer (msecs) is enabled for this device then restart autostop timer everytime rumble is modified (or stop the timer if rumble is set to zero)
@@ -3123,6 +3141,7 @@ namespace DS4Windows
                 previewLightRumbleStrength = lightMotorStrength;
                 previewHeavyRumbleStrength = heavyMotorStrength;
                 previewRumbleDirty = true;
+                pendingXboxOneRumbleTiming = null;
                 if (!lightMotorActive && !heavyMotorActive)
                 {
                     // Releasing the final preview motor is an explicit stop,
@@ -3157,6 +3176,7 @@ namespace DS4Windows
             previewLightRumbleStrength = 0;
             previewHeavyRumbleStrength = 0;
             previewRumbleDirty = true;
+            pendingXboxOneRumbleTiming = null;
             Interlocked.Increment(ref rumbleCommandGeneration);
 
             // Clearing a preview is also an explicit physical stop. A
@@ -3184,9 +3204,15 @@ namespace DS4Windows
         /// writer to acknowledge N+1 while it actually carries N.
         /// </summary>
         protected long MergeStatesAndGetRumbleGeneration()
+            => MergeStatesAndCaptureRumbleTiming(out _);
+
+        private long MergeStatesAndCaptureRumbleTiming(out XboxOneFeedbackTiming xboxFeedbackTiming)
         {
             lock (rumbleStateLock)
             {
+                xboxFeedbackTiming = previewLightRumbleActive || previewHeavyRumbleActive
+                    ? null : pendingXboxOneRumbleTiming;
+                pendingXboxOneRumbleTiming = null;
                 if (testRumble.IsRumbleSet())
                 {
                     if (testRumble.rumbleState.RumbleMotorsExplicitlyOff)

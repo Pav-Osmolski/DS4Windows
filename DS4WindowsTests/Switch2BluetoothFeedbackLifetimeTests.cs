@@ -9,6 +9,51 @@ namespace DS4WindowsTests;
 public class Switch2BluetoothFeedbackLifetimeTests
 {
     [TestMethod]
+    public async Task GameCubeProfileRumbleDoesNotBlockTheCallerOnBluetoothWrite()
+    {
+        const Switch2ControllerModel model = Switch2ControllerModel.GameCube;
+        var lease = new RecordingLease(model);
+        Assert.IsTrue(Switch2BluetoothFeedbackLifetime.TryCreate(lease, model,
+            DeviceGeneration, TransportGeneration, out var feedback));
+        Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateFullController(model,
+            DeviceGeneration, TransportGeneration, Switch2Transport.BluetoothLe,
+            out var runtime, out _));
+        Assert.IsTrue(runtime.TryAttachBluetoothFeedbackLifetime(model,
+            DeviceGeneration, TransportGeneration, feedback));
+
+        using var releaseWrite = new ManualResetEventSlim();
+        var writeStarted = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        lease.BeforeWrite = payload =>
+        {
+            if (payload[2] != 0 && writeStarted.TrySetResult(true))
+                releaseWrite.Wait(TimeSpan.FromSeconds(10));
+        };
+        StartRuntime(runtime);
+        Task publish = Task.Run(() => runtime.setRumble(0, 100));
+        var timeout = TimeSpan.FromSeconds(3);
+        try
+        {
+            await writeStarted.Task.WaitAsync(timeout);
+            await publish.WaitAsync(timeout);
+            Assert.AreEqual(0, lease.PayloadCount, "The physical write is still pending.");
+            releaseWrite.Set();
+            Assert.IsTrue(SpinWait.SpinUntil(() => lease.PayloadCount > 0, timeout));
+            int beforeStop = lease.PayloadCount;
+            runtime.setRumble(0, 0);
+            Assert.IsTrue(SpinWait.SpinUntil(() => lease.PayloadCount > beforeStop &&
+                lease.PayloadAt(lease.PayloadCount - 1)[2] == 0, timeout),
+                "Releasing the profile effect must stop the motor.");
+        }
+        finally
+        {
+            releaseWrite.Set();
+            await publish.WaitAsync(timeout);
+            runtime.StopUpdate();
+            feedback.TryStopAndRetireUntil(Environment.TickCount64 + 1000, maxAttempts: 3);
+        }
+    }
+
+    [TestMethod]
     public void BatteryPulseReachesRealSwitch2BluetoothWriterAndCannotCancelNewEditorPreview()
     {
         RecordingLease lease = new();
@@ -1798,6 +1843,7 @@ public class Switch2BluetoothFeedbackLifetimeTests
         public bool IsDisconnectedAndReleased(Switch2ControllerModel expectedModel, ulong device, ulong transport) =>
             DisconnectedReleased && expectedModel == model && device == deviceGeneration && transport == transportGeneration;
         internal byte[] LastPayload = Array.Empty<byte>();
+        internal Action<byte[]> BeforeWrite;
         internal byte LastPlayerLedNumber;
         internal byte LastPlayerLedMask;
         private readonly object payloadGate = new();
@@ -1842,6 +1888,7 @@ public class Switch2BluetoothFeedbackLifetimeTests
                     expectedModel, expectedDeviceGeneration, expectedTransportGeneration,
                     Switch2BluetoothHdRumbleTransportWriteFailure.TransportRejected);
             byte[] copy = payload.ToArray();
+            BeforeWrite?.Invoke(copy);
             lock (payloadGate)
             {
                 WriteCount++;

@@ -1,8 +1,7 @@
 # DS4Windows documentation
 
 Guides for the current Windows x64 app. Start with setup, then choose a feature
-or app page below. Screenshots illustrate the interface; their selected options
-are examples, not recommended settings for every controller.
+or app page below. Screenshots use example settings.
 
 ## Start here
 
@@ -16,8 +15,8 @@ are examples, not recommended settings for every controller.
 
 ## Explore the app
 
-See the [fresh screenshot gallery](screenshots.md) for Profile Editor, Audio
-Haptics, Trigger Lab, Appearance and the Log page.
+See the [screenshot gallery](screenshots.md) for Profile Editor, Audio Haptics,
+Trigger Lab, Settings and the Log page.
 
 ![DS4Windows overview](images/site/overview.webp)
 
@@ -34,6 +33,7 @@ and [Log](user-guide.md#log-and-diagnostics).
 | --- | --- |
 | [Generic Joystick](directinput-preview-guide.md) | DirectInput and WinMM output, axis layouts, trigger modes and game bindings |
 | [Profile Editor](profile-editor.md) | Saving, button mapping, special actions, live readings, axis response, lightbar, touchpad, gyro and Advanced categories |
+| [Controller info](controller-info.md) | Physical and emulated details, reported firmware and links to manufacturer update tools |
 | [Controller audio and game feedback](controller-audio.md) | Native haptics, speakers, headsets, microphones, mute controls and feedback priorities |
 | [Audio Haptics](user-guide.md#audio-haptics) | System/app capture, automatic game following, Mix/Replace and response tuning |
 | [Trigger Lab](user-guide.md#trigger-lab) | Linked/split effects, presets, previews, full-pull actions and returning control to games |
@@ -65,5 +65,3 @@ contributors. Use the feature guides above for everyday setup.
 Release history belongs in [CHANGELOG.md](../CHANGELOG.md). Keep one canonical
 page per topic, and link directly to it. A dated investigation describes its
 recorded source and hardware; it does not establish the status of a newer build.
-
-- [Controller info](controller-info.md): physical and emulated identity, battery/status and available firmware details.

@@ -28,6 +28,7 @@ internal sealed class PortableRepairProgress : Window
             Width = 480, SizeToContent = SizeToContent.Height,
             ResizeMode = ResizeMode.NoResize, Content = panel,
             WindowStartupLocation = WindowStartupLocation.CenterScreen };
+        Themes.WindowFirstPaint.SetEnabled(window, true);
         window.SetResourceReference(BackgroundProperty, "SurfaceBackgroundColor");
         window.SetResourceReference(ForegroundProperty, "ForegroundColor");
         if (owner?.IsLoaded == true)

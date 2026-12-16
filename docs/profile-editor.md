@@ -29,6 +29,8 @@ unsaved Overview changes.
    activation condition is met.
 4. Save, then test the result in the target game or application.
 
+The macro editor can be resized and remembers its last window size.
+
 The DualSense Edge diagram includes the Fn buttons on the front and both
 paddles in a rear view. For a control marked **Edit in list**, double-click
 its row in **Button mappings**. With **DualSense Edge** selected as the
@@ -46,13 +48,21 @@ in **Advanced → Output**. For conflicting mouse mappings, use the
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
 
-Special Actions trigger behaviour from a button combination: macros, program
-launches, profile shifts and Bluetooth disconnects are examples.
+Special Actions can run macros, launch programs, switch profiles or disconnect
+Bluetooth controllers. Trigger them with controller buttons, keyboard keys,
+or a combination of both.
 
 Choose **New Action**, give it a descriptive name, select its trigger combination
 and configure the action. Then check its **Enabled** box for this profile.
 Select a row to **Edit Action** or **Remove Action**; use **Export actions** to
 share or back up an export. Save the profile after changing its enabled actions.
+
+Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
+including letters, modifiers, F1 to F24, numpad and media keys.
+Keyboard-only triggers apply to the first connected controller. Combine a key
+with a controller button to target the controller that presses the button. The
+keys still reach other apps. Trigger sections start collapsed and
+remember which ones you open.
 
 Double-click an action row to edit it. Use **Move Up / Move Down** to arrange
 selected rows, or click **Name**, **Trigger** or **Action** headings to sort;
@@ -146,6 +156,10 @@ available; the dock uses the same live view and calibration markers.
 Change one setting at a time and compare Controller Readings. A large dead zone
 can hide drift but also remove useful small movements. Trigger and motion-axis
 pages have their own response controls; changing a stick does not tune them.
+Automatic recalibration measures the connected controller associated with the
+editor. Release the stick before saving the measured offset, then save the
+profile to keep it.
+
 Follow [Flick stick calibration](flick-stick-calibration.md) for the in-game
 360° test instead of guessing a calibration value.
 
@@ -243,6 +257,10 @@ enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
 Your selected gyro mode and activation settings still apply. Quick hand
 movements can affect the estimate because it uses the accelerometer.
 
+With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
+emulated output, DS4Windows also passes the physical motion readings to the
+virtual controller for software that reads them.
+
 ### Stick-based gyro activation
 
 Under **Gyro > Stick-based gyro activation**, choose a mode, stick and movement
@@ -289,6 +307,10 @@ you use it.
 Choose **Generic Joystick** under **Emulated controller** to configure axis
 layout, trigger behaviour and numbered button assignments. See the
 [Generic Joystick setup guide](directinput-preview-guide.md).
+
+Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
+to preview the motors at the profile's current rumble strength. Changes to the
+strength apply while a test is running.
 
 ### DualShock 3 output pressure
 

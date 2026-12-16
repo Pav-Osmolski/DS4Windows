@@ -10,24 +10,30 @@ selected by your profile. Available settings depend on the controller and connec
 ![Overview dashboard](images/site/overview.webp)
 
 Start here for a summary of your connected controller, active profile and backend status.
-Use **Customize** beside **Sound settings** to choose which cards to
+**Sound settings** and **Customize** are in the main window header, including
+when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
 show, hide the input report rate or the titles beside its summary icons, or use
-compact spacing. Icons and their tooltips remain available when titles are hidden, and the layout
-keeps exactly the same spacing and height.
+compact spacing. Hover over a summary icon to see its label.
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
-when it appears below the toolbar and reclaim that row. **Show Windows audio output** hides the output description;
-**Sound settings** and **Customize** remain available in the same position. When the audio description is hidden, toggling the heading beside these buttons preserves the card positions and the spacing above and below the buttons. The heading also hides automatically when all four
-quick-control sections are unticked; your heading preference is preserved.
+when it appears above the quick controls. The heading also hides automatically
+when no quick-control cards are visible. **Show Windows audio output**
+toggles the Windows playback device name at the top of **Output levels &
+processing**, above **Controller speaker**.
 Overview remembers these choices separately from your controller profiles.
 
-The controller status badge and battery sit on the same line. The battery percentage reserves space for `100%+`, so changing digit counts or charging state keeps the badge and battery icon in place. Status labels share one baseline, including labels with descending letters such as Ready. Select the status
-badge to read the full status message in a popover; messages do not increase the
-controller card height. Select it again, press Escape, or click outside to close.
-The badge background highlights on hover; the arrow keeps its status colour and rotates when opened, following Windows’ animation setting.
+Under **Customize → Cards**, use **Card layout** to pick **1 column**, **2 columns**,
+or **Variable**. Both two-column layouts stack when the window narrows.
+Variable also stacks when only one column has cards to show. Drag a card by its
+handle, or expand **Reorder cards**, select a card, and use the arrows to move it.
+Use **Lock card positions** to turn off dragging. The controller summary stays
+at the top.
 
-**Controller info** on the controller summary card opens information for that
-selected controller.
+Select the controller status badge to read the full status message. Select it
+again, press Escape, or click outside to close it.
+
+[**Controller info**](controller-info.md) on the summary card opens physical and
+virtual device information and provides firmware update guidance where available.
 
 The **Overview footer** stays above the app-wide service footer as you scroll.
 **Device Options** and the Windows Game Controllers **Control Panel** are
@@ -468,18 +474,13 @@ diagnose it instead of repeatedly adding more outputs.
 
 ![Settings: General section](images/site/settings.webp)
 
-The image shows the General section of the redesigned Settings page. The checked
-options are illustrative; your saved preferences may differ.
-
-Settings fills the available window width and groups related options into cards.
-
 | Section | What you can change |
 | --- | --- |
 | General | Startup, window behavior, notifications and latency warnings |
 | Appearance | App theme, sidebar icon, tray icon, language and tooltips |
-| Controllers | Virtual output status, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
+| Controllers | Device Options, automatic controller support, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
 | Components | VIIPER setup and logs, USB/IP removal and restoration, and optional HidHide and FakerInput drivers |
-| Updates & tools | Update checks, profile folder, diagnostic utilities, verbose logging and optional profile-editor timing logs (off by default) |
+| Updates & tools | Update checks, profile folder, setup tools, verbose logging, VIIPER debug logging, controller timing diagnostics and profile-editor timing logs |
 | Integrations | DSX game mods, UDP motion output and OSC control/monitoring |
 | Advanced | Custom Steam folder, executable name, process priority and absolute mouse display |
 
@@ -665,12 +666,23 @@ reopen DS4Windows normally. Use **Capture instructions** for the steps and
 after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
 
 For an input-delay comparison, turn on **Controller timing diagnostics** in
-**Log**, reproduce the problem, then turn it off and choose **Copy timing
+**Log**, **Device Options** or **Settings > Updates & tools > Diagnostics**, reproduce the
+problem, then turn it off and choose **Copy timing
 summary**. Keep the controller connected until you have copied the results.
 The summary lists gaps between reports observed by DS4Windows and, when
 available, delays along the virtual output path. Each new capture starts a fresh
 sample. On Overview, hover over **Input rate** to see the longest recent input
 gap without starting a capture.
+
+For the Switch 2 GameCube controller over Bluetooth, the summary also shows
+notification spacing for published reports and the time from the Windows
+Bluetooth callback to input publication. Compare these with the input report
+gaps to see whether spacing was already irregular before mapping and output.
+The Bluetooth link interval at startup appears in the log when Windows exposes it.
+
+For Xbox One / Series output, the same capture adds details about slow and
+failed feedback to the app log. Pair it with the VIIPER debug log to compare
+[the feedback timestamps](troubleshooting.md#controller-input-drops-or-pauses-during-play).
 
 **Keep stored logs for up to** offers 1, 7, 14, 30 or 90 days; the default is
 **30 days**. The preference persists across restarts. Archives also rotate daily
@@ -689,11 +701,13 @@ when reporting an issue. Startup readiness and driver versions help distinguish
 a setup problem from a game/profile problem; they do not prove that a game's
 feedback features work. Review logs for personal information before sharing.
 
-Under **Settings → Updates & tools**, verbose logging adds diagnostic detail.
-**Profile editor timing logs** is a separate opt-in setting, off by default,
-for diagnosing editor opening phases. Enable only the information needed to
-reproduce an issue, collect it, then turn it off. Auto Profiles has its own debug
-message option. See [Troubleshooting](troubleshooting.md) for the first checks.
+Under **Settings > Updates & tools > Diagnostics**, use **Verbose logging**
+for detailed DS4Windows messages, **VIIPER debug logging** for the backend log,
+or **Controller timing diagnostics** for input and output timing.
+**Profile editor timing logs** records how long editor opening phases take and
+is off by default. Enable the relevant capture for a reproduction, collect it,
+then turn it off. Auto Profiles has its own debug message option.
+See [Troubleshooting](troubleshooting.md) for the first checks.
 
 ### XInput controller test
 

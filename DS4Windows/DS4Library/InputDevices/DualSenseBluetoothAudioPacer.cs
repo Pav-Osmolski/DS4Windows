@@ -196,6 +196,8 @@ namespace DS4Windows.InputDevices
             OutboundCommandCapacity + 8;
         private const int MaximumOutboundCommandPayloadLength =
             GameStateAndTemplatePayloadLength;
+        private const int QueuedReportPayloadLength =
+            sizeof(long) + sizeof(int) + sizeof(long) + ReportLength;
         private const int ControlTemplateQueueWaitMilliseconds = 250;
         private const int ControlReportCompletionCapacity = 8;
         private const int InitialEpoch = 1;
@@ -1118,7 +1120,7 @@ namespace DS4Windows.InputDevices
         /// </summary>
         internal bool TryQueueControlReport(byte[] report,
             long hapticsExpiryQpc,
-            out ControlReportCompletionToken token)
+            out ControlReportCompletionToken token, bool refreshLightbar = false)
         {
             token = default;
             if (IsSpeakerAudioReport(report))
@@ -1127,7 +1129,7 @@ namespace DS4Windows.InputDevices
             }
 
             return TryQueueReportCore(report, hapticsExpiryQpc,
-                requiresCompletion: true, out _, out token);
+                requiresCompletion: true, out _, out token, refreshLightbar);
         }
 
         /// <summary>
@@ -1146,7 +1148,8 @@ namespace DS4Windows.InputDevices
 
         private bool TryQueueReportCore(byte[] report, long hapticsExpiryQpc,
             bool requiresCompletion, out long reportId,
-            out ControlReportCompletionToken completionToken)
+            out ControlReportCompletionToken completionToken,
+            bool refreshLightbar = false)
         {
             reportId = 0;
             completionToken = default;
@@ -1179,8 +1182,7 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
 
-                const int payloadLength = sizeof(long) + sizeof(int) +
-                    sizeof(long) + ReportLength;
+                int payloadLength = QueuedReportPayloadLength + (refreshLightbar ? 1 : 0);
                 if (!TryCreateOutboundCommandLocked(MessageKind.QueueReport,
                     payloadLength, out OutboundCommand command, reportId))
                 {
@@ -1195,6 +1197,8 @@ namespace DS4Windows.InputDevices
 
                 BuildQueuePayloadInto(reportId, currentEpoch,
                     hapticsExpiryQpc, report, command.Payload.Buffer);
+                if (refreshLightbar)
+                    command.Payload.Buffer[QueuedReportPayloadLength] = 1;
                 outstandingReports.Add(reportId, 0);
                 if (!outboundCommands.TryEnqueue(command))
                 {
@@ -3045,14 +3049,17 @@ namespace DS4Windows.InputDevices
                 public long Id;
                 public int Epoch;
                 public long HapticsExpiryQpc;
+                public bool RefreshLightbar;
                 public readonly byte[] Report = new byte[ReportLength];
 
                 public void Reset(long id, int epoch,
-                    long hapticsExpiryQpc, byte[] source, int sourceOffset)
+                    long hapticsExpiryQpc, byte[] source, int sourceOffset,
+                    bool refreshLightbar)
                 {
                     Id = id;
                     Epoch = epoch;
                     HapticsExpiryQpc = hapticsExpiryQpc;
+                    RefreshLightbar = refreshLightbar;
                     Buffer.BlockCopy(source, sourceOffset, Report, 0,
                         ReportLength);
                 }
@@ -3491,9 +3498,9 @@ namespace DS4Windows.InputDevices
 
             private void ReceiveQueuedReport(byte[] payload, int payloadLength)
             {
-                int expectedLength = sizeof(long) + sizeof(int) + sizeof(long) +
-                    ReportLength;
-                if (payloadLength != expectedLength)
+                bool refreshLightbar = payloadLength == QueuedReportPayloadLength + 1 &&
+                    payload[QueuedReportPayloadLength] == 1;
+                if (payloadLength != QueuedReportPayloadLength && !refreshLightbar)
                 {
                     throw new InvalidDataException(
                         "Invalid queued DualSense report payload length.");
@@ -3523,7 +3530,7 @@ namespace DS4Windows.InputDevices
                     }
 
                     report.Reset(id, epoch, hapticsExpiryQpc, payload,
-                        sizeof(long) + sizeof(int) + sizeof(long));
+                        sizeof(long) + sizeof(int) + sizeof(long), refreshLightbar);
                     // Every queued speaker report already contains the current
                     // control/haptics snapshot. Make it the presentation
                     // template atomically with queue admission so the parent
@@ -4808,7 +4815,8 @@ namespace DS4Windows.InputDevices
                             physicalStateTransitionFilter.Filter(
                                 item.Report,
                                 DualSenseBluetoothPhysicalOutputSequence.
-                                    ControllerStateSourceOffset);
+                                    ControllerStateSourceOffset,
+                                refreshLightbar: item.RefreshLightbar);
 
                             bool transportFault;
                             bool accepted;

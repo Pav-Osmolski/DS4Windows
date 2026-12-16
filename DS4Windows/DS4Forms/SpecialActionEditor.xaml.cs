@@ -24,6 +24,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using DS4Windows;
 using System.Windows.Media;
 
 namespace DS4WinWPF.DS4Forms
@@ -35,6 +37,8 @@ namespace DS4WinWPF.DS4Forms
     {
         private List<CheckBox> triggerBoxes;
         private List<CheckBox> unloadTriggerBoxes;
+        private readonly HashSet<string> expandedTriggerSections = new(StringComparer.Ordinal);
+        private readonly SettingsStorage settingsStorage;
 
         private SpecialActEditorViewModel specialActVM;
         private MacroViewModel macroActVM;
@@ -53,11 +57,21 @@ namespace DS4WinWPF.DS4Forms
 
         public SpecialActionEditor(int deviceNum, ProfileList profileList,
             DS4Windows.SpecialAction specialAction = null)
+            : this(deviceNum, profileList, specialAction, SettingsStorage.Current)
         {
+        }
+
+        internal SpecialActionEditor(int deviceNum, ProfileList profileList,
+            DS4Windows.SpecialAction specialAction, SettingsStorage settingsStorage)
+        {
+            this.settingsStorage = settingsStorage;
             InitializeComponent();
 
-            triggerBoxes = BuildTriggerChecklist(triggerPanel, ControlTriggerCheckBox_Click);
-            unloadTriggerBoxes = BuildTriggerChecklist(unloadTriggerPanel, ControlUnloadTriggerCheckBox_Click);
+            try { expandedTriggerSections.UnionWith(settingsStorage.ExpandedSpecialActionSections); }
+            catch (Exception error) { NLog.LogManager.GetCurrentClassLogger().Warn(error, "Could not load Special Action section preferences."); }
+
+            triggerBoxes = BuildTriggerChecklist(triggerPanel, "Trigger", ControlTriggerCheckBox_Click);
+            unloadTriggerBoxes = BuildTriggerChecklist(unloadTriggerPanel, "Unload", ControlUnloadTriggerCheckBox_Click);
 
             specialActVM = new SpecialActEditorViewModel(deviceNum, specialAction);
             macroActVM = new MacroViewModel();
@@ -111,25 +125,98 @@ namespace DS4WinWPF.DS4Forms
             actionTypeCombo.SelectionChanged += ActionTypeCombo_SelectionChanged;
         }
 
-        private static List<CheckBox> BuildTriggerChecklist(StackPanel panel, RoutedEventHandler clicked)
+        private List<CheckBox> BuildTriggerChecklist(StackPanel panel, string checklist, RoutedEventHandler clicked)
         {
             var boxes = new List<CheckBox>();
-            string previousGroup = null;
-            foreach (SpecialActionTriggerCatalog.Entry entry in SpecialActionTriggerCatalog.Entries
-                .OrderBy(entry => entry.Group == "Standard buttons" ? 0 : 1))
+            foreach (var group in SpecialActionTriggerCatalog.Entries.GroupBy(entry => entry.Group)
+                .OrderBy(group => group.Key == "Standard buttons" ? 0 : 1))
             {
-                if (entry.Group != previousGroup)
-                {
-                    AddTriggerHeading(panel, entry.Group);
-                    previousGroup = entry.Group;
-                }
-
-                CheckBox box = CreateTriggerCheckBox(entry.Tag, entry.Label, entry.Detail, clicked);
-                boxes.Add(box);
-                panel.Children.Add(box);
+                var entries = group.Select(entry =>
+                    CreateTriggerCheckBox(entry.Tag, entry.Label, entry.Detail, clicked)).ToArray();
+                Panel items = group.Key is "Touchpad" or "Stick directions" or "Swipe and tilt"
+                    ? CreateTriggerGrid(2, 126)
+                    : new StackPanel();
+                foreach (CheckBox box in entries) items.Children.Add(box);
+                AddTriggerSection(panel, checklist, group.Key, items, entries);
+                boxes.AddRange(entries);
             }
 
+            var keys = new List<CheckBox>();
+            var keyboard = new StackPanel();
+            var help = new TextBlock
+            {
+                Text = UiText.Get("Keyboard-only shortcuts apply to the first connected controller. Combine a key with a controller button to target that controller."),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, 4),
+            };
+            help.SetResourceReference(TextBlock.ForegroundProperty, "MutedForegroundColor");
+            keyboard.Children.Add(help);
+
+            foreach (var group in KeyboardSpecialActionKeys.Entries.GroupBy(entry => entry.Group)
+                .OrderBy(group => group.Key == "Function keys" ? 0 : group.Key == "Other keys" ? 2 : 1))
+            {
+                AddTriggerHeading(keyboard, UiText.Get(group.Key));
+                var keyGrid = CreateTriggerGrid(3, 100);
+                foreach (var entry in group)
+                {
+                    var key = CreateTriggerCheckBox(entry.Tag, UiText.Get(entry.Label), null, clicked);
+                    keyGrid.Children.Add(key);
+                    keys.Add(key);
+                }
+                keyboard.Children.Add(keyGrid);
+            }
+
+            AddTriggerSection(panel, checklist, "Keyboard", keyboard, keys);
+            boxes.AddRange(keys);
             return boxes;
+        }
+
+        private static UniformGrid CreateTriggerGrid(int maximumColumns, double minimumColumnWidth)
+        {
+            var grid = new UniformGrid { Columns = 1 };
+            grid.SizeChanged += (_, args) =>
+            {
+                if (!args.WidthChanged) return;
+                grid.Columns = Math.Clamp((int)(args.NewSize.Width / minimumColumnWidth), 1, maximumColumns);
+            };
+            return grid;
+        }
+
+        private void AddTriggerSection(StackPanel panel, string checklist, string heading, Panel content,
+            IReadOnlyList<CheckBox> entries)
+        {
+            string id = $"{checklist}/{heading}";
+            string label = UiText.Get(heading);
+            var section = new Expander
+            {
+                Header = label, Content = content, Margin = new Thickness(0, 3, 0, 3),
+                IsExpanded = expandedTriggerSections.Contains(id),
+            };
+            section.SetResourceReference(StyleProperty, "AppExpanderStyle");
+
+            void RememberSection(object sender, RoutedEventArgs args)
+            {
+                if (!ReferenceEquals(args.OriginalSource, section)) return;
+                bool changed = section.IsExpanded ? expandedTriggerSections.Add(id) : expandedTriggerSections.Remove(id);
+                if (!changed) return;
+                try { settingsStorage.SetExpandedSpecialActionSections(expandedTriggerSections.ToArray()); }
+                catch (Exception error) { NLog.LogManager.GetCurrentClassLogger().Warn(error, "Could not save Special Action section preferences."); }
+            }
+
+            void UpdateHeader(object sender, RoutedEventArgs args)
+            {
+                int count = entries.Count(box => box.IsChecked == true);
+                section.Header = count == 0 ? label : $"{label} ({count})";
+            }
+
+            foreach (CheckBox entry in entries)
+            {
+                entry.Checked += UpdateHeader;
+                entry.Unchecked += UpdateHeader;
+            }
+            section.Expanded += RememberSection;
+            section.Collapsed += RememberSection;
+            panel.Children.Add(section);
         }
 
         private static void AddTriggerHeading(StackPanel panel, string heading)

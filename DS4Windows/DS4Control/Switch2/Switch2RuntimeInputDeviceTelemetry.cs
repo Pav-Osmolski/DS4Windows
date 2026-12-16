@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Threading;
+using DS4Windows.InputDevices;
 
 namespace DS4Windows.Switch2;
 
@@ -8,6 +9,12 @@ public sealed partial class Switch2RuntimeInputDevice
     private readonly bool inputGapTelemetryEnabled = Switch2BluetoothLabProbe.IsInputGapEnabled;
     private Switch2InputGapTelemetry inputGapTelemetry;
     private Switch2BluetoothLabProbe inputGapProbe;
+    private readonly InputReportTiming bluetoothNotificationTiming = new();
+    private readonly ViiperLatencyHistogram bluetoothPublicationDelay = new();
+
+    internal (ViiperLatencySnapshot NotificationGaps, ViiperLatencySnapshot PublicationDelay)
+        CaptureBluetoothInputTiming() =>
+            (bluetoothNotificationTiming.Snapshot(), bluetoothPublicationDelay.Snapshot());
 
     internal Switch2InputGapSnapshot CaptureInputGapSnapshot()
     {

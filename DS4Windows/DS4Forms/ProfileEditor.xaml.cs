@@ -1351,6 +1351,7 @@ namespace DS4WinWPF.DS4Forms
             Closed += ProfileEditor_Closed;
             profileSettingsVM.JoyConPresentationChanged += JoyConPresentationChanged;
             profileSettingsVM.MainColorEdited += PreviewMainLightbarColor;
+            profileSettingsVM.RumbleBoostChanged += RefreshRumblePreview;
 
             profileSettingsVM.LSDeadZoneChanged += UpdateReadingsLsDeadZone;
             profileSettingsVM.RSDeadZoneChanged += UpdateReadingsRsDeadZone;
@@ -1368,6 +1369,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void UnregisterEvents()
         {
+            profileSettingsVM.RumbleBoostChanged -= RefreshRumblePreview;
             if (gyroOutModeCombo != null) gyroOutModeCombo.SelectionChanged -= GyroOutModeCombo_SelectionChanged;
             if (outConTypeCombo != null) outConTypeCombo.SelectionChanged -= OutConTypeCombo_SelectionChanged;
             mappingListBox.SelectionChanged -= MappingListBox_SelectionChanged;
@@ -2111,7 +2113,8 @@ namespace DS4WinWPF.DS4Forms
             else
             {
                 currentProfile = null;
-                PresetOptionWindow presetWin = new PresetOptionWindow();
+                var presetWin = new PresetOptionWindow();
+                if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
                 presetWin.SetupData(deviceNum);
                 presetWin.ShowDialog();
                 if (presetWin.Result == MessageBoxResult.Cancel)
@@ -2595,6 +2598,17 @@ namespace DS4WinWPF.DS4Forms
             device.SetRumblePreview(
                 profileSettingsVM.LightRumbleActive, strength,
                 profileSettingsVM.HeavyRumbleActive, strength);
+        }
+
+        private void RefreshRumblePreview(object sender, EventArgs e)
+        {
+            if (!profileSettingsVM.LightRumbleActive &&
+                !profileSettingsVM.HeavyRumbleActive) return;
+
+            DS4Device device = ResolveControllerContext(profileSettingsVM.Device,
+                triggerPreviewDeviceIndex);
+            if (device != null)
+                PublishRumblePreview(device, ResolvePreviewRumbleBoost(device));
         }
 
         private int ResolvePreviewRumbleBoost(DS4Device device)
@@ -3351,7 +3365,8 @@ namespace DS4WinWPF.DS4Forms
         {
             sidebarTabControl.SelectedIndex = 0;
 
-            PresetOptionWindow presetWin = new PresetOptionWindow();
+            var presetWin = new PresetOptionWindow();
+            if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
             presetWin.SetupData(deviceNum);
             presetWin.ToPresetsScreen();
             presetWin.DelayPresetApply = true;
@@ -3577,11 +3592,9 @@ namespace DS4WinWPF.DS4Forms
 
         private void CalibrateStick_OnClick(object sender, RoutedEventArgs e)
         {
-            if (deviceNum == 8)
+            if (mappingReadingsSource == null)
             {
-                MessageBox.Show(global::DS4Windows.UiText.Get("Stick recalibration is only available if the profile editor is opened ") +
-                                global::DS4Windows.UiText.Get("with the Edit button next to the controller you want to recalibrate in the main ") +
-                                "window.",
+                MessageBox.Show(global::DS4Windows.UiText.Get("Connect a controller, then reopen this editor."),
                     "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -3595,7 +3608,7 @@ namespace DS4WinWPF.DS4Forms
                 _ => throw new IndexOutOfRangeException(global::DS4Windows.UiText.Get("Wrong stick index. Must be 0 for left or 1 for right."))
             };
 
-            StickCalibrationWindow window = new(stick, deviceNum, profileSettingsVM)
+            StickCalibrationWindow window = new(stick, mappingReadingsDevice, mappingReadingsSource, profileSettingsVM)
             {
                 Owner = Application.Current.MainWindow,
             };

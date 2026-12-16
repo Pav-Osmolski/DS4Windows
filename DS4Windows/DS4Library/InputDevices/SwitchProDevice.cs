@@ -649,9 +649,10 @@ namespace DS4Windows.InputDevices
                     SixAxisEventArgs args = new SixAxisEventArgs(cState.ReportTimeStamp, cState.Motion);
                     sixAxis.FireSixAxisEvent(args);
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -667,12 +668,12 @@ namespace DS4Windows.InputDevices
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }

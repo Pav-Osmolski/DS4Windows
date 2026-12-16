@@ -7029,4 +7029,151 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualShock 3 vật lý dùng trình điều khiển tương thích, chẳng hạn như DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualShock 4 qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm DualSense và DualSense Edge qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại tay cầm GameCube cho Nintendo Switch 2 qua USB hoặc Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Phát hiện và ánh xạ lại Joy-Con đời đầu của Nintendo Switch, dùng riêng lẻ hoặc theo cặp.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Bật đèn nút HOME vào lần kết nối tiếp theo của tay cầm này.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Ghi lại khoảng cách giữa các báo cáo đầu vào và thời gian đầu ra giả lập. Bạn có thể sao chép bản tóm tắt từ trang nhật ký.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Tùy chỉnh tổng quan</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Cập nhật phần sụn…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Kiểm tra bản cập nhật phần sụn trên thiết bị đang kết nối với tay cầm vật lý.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Không thể mở công cụ hoặc hướng dẫn cập nhật phần sụn.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Phần đầu tay cầm</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Hiện bộ chọn hồ sơ đang hoạt động</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Nút ở chân trang</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Mở rung theo âm thanh</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Mở dữ liệu tay cầm</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Cường độ</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Vùng tối đa của cần điều khiển bằng con quay</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Kích hoạt: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Hồ sơ tự động: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Hồ sơ tạm thời: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Mở hồ sơ đang hoạt động trong trình chỉnh sửa để thay đổi các cài đặt này.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Tự động tắt tay cầm Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Theo hồ sơ</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Toàn cục</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Đặt một thời gian chờ chung cho các tay cầm Bluetooth được hỗ trợ trong mọi hồ sơ. Đặt 0 phút để tắt chức năng này ở chế độ Toàn cục.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Thời gian chờ khi không hoạt động (phút)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Cài đặt tự động tắt tay cầm Bluetooth toàn cục được ưu tiên.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Chế độ rung theo âm thanh</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Tắt khi {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Không có dữ liệu đầu vào trực tiếp</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Chế độ tắt</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Không lưu được tùy chọn tự động tắt tay cầm Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Chuột nhạy cảm</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Nhấn bên trái bàn di cảm ứng</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Nhấn bên phải bàn di cảm ứng</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cách DS4Windows sử dụng chuyển động của tay cầm.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER và USB/IP cung cấp tay cầm ảo mà trò chơi nhận diện. Windows sẽ yêu cầu quyền quản trị khi cài đặt hoặc sửa chữa.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Kết nối tay cầm</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Để kết nối qua USB, hãy dùng cáp truyền dữ liệu. Nếu tay cầm không xuất hiện, hãy kiểm tra xem loại tay cầm đã được bật trong Tùy chọn thiết bị chưa.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Để kết nối qua Bluetooth, hãy bật chế độ ghép đôi trên tay cầm và mở cài đặt Bluetooth của Windows. Một số tay cầm Nintendo được ghép đôi qua DS4Windows. Xem hướng dẫn bắt đầu để biết các bước cho mẫu tay cầm của bạn.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Mở Cài đặt → Thành phần để xem bước tiếp theo để khôi phục USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Cài đặt HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Cài đặt FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Đã cài đặt</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Không xem được trạng thái</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Đã hủy phê duyệt của quản trị viên.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Đã cài đặt trình điều khiển. Khởi động lại Windows để hoàn tất thiết lập.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Đã cài đặt trình điều khiển. Dừng rồi khởi động lại dịch vụ tay cầm để sử dụng trình điều khiển.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Không thể cài đặt trình điều khiển trong môi trường thử nghiệm di động.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Đầu ra tay cầm ảo đã được tạm dừng theo lựa chọn của người dùng</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER đã sẵn sàng</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>Cần thiết lập VIIPER và usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Định tuyến phát âm thanh</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Chọn Âm thanh trò chơi để phát âm thanh gửi đến tay cầm ảo, hoặc chọn một đầu ra âm thanh Windows để truyền mọi âm thanh phát trên thiết bị đó.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Xử lý âm thanh loa Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Định tuyến micrô kiểu cũ</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Đèn LED tắt tiếng sáng khi các đích âm thanh đã chọn bị tắt tiếng.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Không phát hiện</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Tay cầm này không có tùy chọn riêng.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Bố cục thẻ</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Linh hoạt</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 cột</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 cột</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Sắp xếp lại thẻ</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Cột trái</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Cột phải</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Khóa vị trí thẻ</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kéo để di chuyển thẻ</value></data>
 </root>

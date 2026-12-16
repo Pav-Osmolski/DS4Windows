@@ -7051,4 +7051,151 @@ Varmuuskopiointi : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Sulje</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Tunnistaa fyysiset DualShock 3 -ohjaimet, jotka käyttävät yhteensopivaa ajuria, kuten DsHidMiniä, ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Tunnistaa DualShock 4 -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Tunnistaa DualSense- ja DualSense Edge -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Tunnistaa Nintendo Switch 2 GameCube -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Tunnistaa alkuperäiset Nintendo Switchin Joy-Con-ohjaimet ja mahdollistaa painikkeiden uudelleenmäärityksen erikseen tai parina.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Sytyttää Home-painikkeen valon, kun ohjain yhdistetään seuraavan kerran.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Tallentaa syöteraporttien välit ja emuloidun lähdön ajoituksen. Yhteenvedon voi kopioida lokisivulta.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Mukauta yleiskatsausta</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Laiteohjelmistopäivitykset…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Tarkista laiteohjelmistopäivitykset laitteessa, johon fyysinen ohjain on yhdistetty.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Laiteohjelmiston päivitystyökalua tai ohjeita ei voitu avata.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Ohjaimen otsake</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Näytä aktiivisen profiilin valitsin</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kortit</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Alatunnisteen painikkeet</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Avaa äänihaptiikka</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Avaa ohjaimen lukemat</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Voimakkuus</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Gyroskooppisauvan enimmäisalue</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivointi: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automaattinen profiili: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tilapäinen profiili: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Muuta näitä asetuksia avaamalla aktiivinen profiili editorissa.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automaattinen Bluetooth-sammutus</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profiilin mukaan</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Yleinen</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Aseta yksi aikakatkaisu tuetuille Bluetooth-ohjaimille kaikissa profiileissa. Arvo 0 minuuttia poistaa automaattisen sammutuksen käytöstä yleisessä tilassa.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Käyttämättömyysaika (minuuttia)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Yleinen automaattinen Bluetooth-sammutusasetus on ensisijainen.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Äänihaptiikan tila</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Pois käytöstä ehdolla {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Reaaliaikaista syötettä ei ole saatavilla</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Sammutustila</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Automaattisen Bluetooth-sammutuksen asetusta ei voitu tallentaa.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Hiiren herkkyys</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kosketuslevyn vasemman puolen painallus</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kosketuslevyn oikean puolen painallus</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Miten DS4Windows käyttää ohjaimen liikettä.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ja USB/IP tarjoavat peleille näkyvän virtuaaliohjaimen. Windows pyytää järjestelmänvalvojan hyväksynnän asennuksen tai korjauksen aikana.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Yhdistä ohjain</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Käytä USB-yhteyteen tiedonsiirtokaapelia. Jos ohjain ei näy, tarkista laiteasetuksista, että sen tyyppi on käytössä.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Siirrä ohjain pariliitostilaan ja avaa Windowsin Bluetooth-asetukset. Jotkin Nintendo-ohjaimet pariliitetään DS4Windowsissa. Katso mallikohtaiset ohjeet aloitusoppaasta.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Katso seuraava USB/IP:n palautusvaihe kohdasta Asetukset → Komponentit.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Asenna HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Asenna FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Asennettu</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Tilaa ei saatavilla</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Järjestelmänvalvojan hyväksyntä peruutettiin.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Ohjainajuri on asennettu. Viimeistele asennus käynnistämällä Windows uudelleen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Ohjainajuri on asennettu. Pysäytä ohjainpalvelu ja käynnistä se uudelleen, jotta ajuri tulee käyttöön.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Ajureita ei voi asentaa siirrettävässä testiympäristössä.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuaaliohjaimen tulostus on keskeytetty käyttäjän valinnasta</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER on valmis</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER ja usbip-win2 vaativat määrityksen</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Toiston reititys</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Valitse Peliääni virtuaaliohjaimelle lähetettäviä ääniä varten tai valitse Windowsin äänilähtö, jos haluat suoratoistaa kaiken kyseisellä laitteella toistettavan äänen.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-kaiuttimen äänenkäsittely</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Vanha mikrofonin reititys</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Mykistyksen merkkivalo palaa, kun valitut äänikohteet on mykistetty.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Ei havaittu</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Keskeytetty</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Tällä ohjaimella ei ole laitekohtaisia asetuksia.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Korttien asettelu</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Muuttuva</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 sarake</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 saraketta</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Järjestä kortit uudelleen</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Vasen sarake</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Oikea sarake</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lukitse korttien sijainnit</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Siirrä korttia vetämällä</value></data>
 </root>

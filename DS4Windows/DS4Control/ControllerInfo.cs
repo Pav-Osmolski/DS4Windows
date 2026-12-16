@@ -6,12 +6,16 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using DS4Windows.InputDevices;
+using DS4WinWPF.Translations;
 
 namespace DS4Windows;
 
 internal sealed record ControllerInfoRow(string Name, string Value);
 internal sealed record ControllerInfoSection(string Title, IReadOnlyList<ControllerInfoRow> Rows);
-internal sealed record ControllerInfoPane(string Description, IReadOnlyList<ControllerInfoSection> Sections);
+internal sealed record ControllerInfoPane(string Description, IReadOnlyList<ControllerInfoSection> Sections, string FirmwareGuide = null)
+{
+    public bool HasFirmwareGuide => FirmwareGuide != null;
+}
 internal sealed record ControllerInfoSnapshot(ControllerInfoPane Physical, ControllerInfoPane Emulated);
 
 internal sealed class ViiperControllerInfoV1
@@ -39,17 +43,20 @@ internal static class ControllerInfo
 
     internal static ControllerInfoPane Physical(DS4Device device)
     {
+        HidDevice hid = device.HasHidInterface ? device.HidDevice : null;
+        bool isRemoteInput = hid != null &&
+            (DS4Devices.HasMoonlightVirtualDS4Identity(hid, device.MacAddress) || Global.CheckIfVirtualDevice(hid.DevicePath));
         var identity = new List<ControllerInfoRow>
         {
             Row("Controller", device.DisplayName),
             Row("Connection", device.ConnectionType == ConnectionType.BT ? UiText.Get("Bluetooth") : device.ConnectionType.ToString()),
         };
         if (!string.IsNullOrWhiteSpace(device.MacAddress)) identity.Add(Row("Device identifier", device.MacAddress));
-        if (device.HasHidInterface && device.HidDevice != null)
+        if (hid != null)
         {
-            identity.Add(Row("Vendor ID", Hex(unchecked((ushort)device.HidDevice.Attributes.VendorId))));
-            identity.Add(Row("Product ID", Hex(unchecked((ushort)device.HidDevice.Attributes.ProductId))));
-            identity.Add(Row("USB device revision", Hex(unchecked((ushort)device.HidDevice.Attributes.Version))));
+            identity.Add(Row("Vendor ID", Hex(unchecked((ushort)hid.Attributes.VendorId))));
+            identity.Add(Row("Product ID", Hex(unchecked((ushort)hid.Attributes.ProductId))));
+            identity.Add(Row("USB device revision", Hex(unchecked((ushort)hid.Attributes.Version))));
         }
         var status = new List<ControllerInfoRow>();
         if (device.BatteryReadingAvailable)
@@ -64,7 +71,11 @@ internal static class ControllerInfo
         var sections = new List<ControllerInfoSection> { new(UiText.Get("Identity"), identity), new(UiText.Get("Status"), status) };
         var firmware = DecodeFactoryReport(device.GetControllerFactoryReport());
         if (firmware.Count != 0) sections.Add(new(UiText.Get("Factory information"), firmware));
-        return new(UiText.Get("Information reported by your connected physical controller."), sections);
+        string description = isRemoteInput
+            ? Strings.ResourceManager.GetString("ControllerFirmwareRemoteInput")
+            : UiText.Get("Information reported by your connected physical controller.");
+        return new(description, sections,
+            ControllerFirmwareGuide.ForController(device.DeviceType, hid?.Attributes.VendorId, hid?.Attributes.ProductId, isRemoteInput));
     }
 
     internal static ViiperControllerInfoV1 CaptureXboxOneIdentity(

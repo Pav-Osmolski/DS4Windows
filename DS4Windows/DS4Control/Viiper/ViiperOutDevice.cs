@@ -1199,6 +1199,10 @@ namespace DS4Windows
             ViiperPrerequisiteStatus status = ViiperSetupManager.GetStatus(tryStartServer: true);
             if (!status.Ready)
             {
+                if (status.ServerLaunchBlockMessage != null &&
+                    status.ServerLaunchBlockMessage == status.DisplayText)
+                    throw new IOException(status.ServerLaunchBlockMessage);
+
                 throw new IOException(
                     status.UsbipPaused
                         ? $"{status.DisplayText}. Manage USB/IP in Settings > Components."
@@ -6369,19 +6373,24 @@ namespace DS4Windows
                 activeStreamSupportsDirectSpeaker ?
                     MultimediaThreadRegistration.EnterProAudio() :
                     MultimediaThreadRegistration.EnterGames();
+            XboxOneFeedbackTiming xboxTiming = null;
             using XboxOneFeedbackDeliveryDispatcher xboxOneFeedbackDispatcher =
                 viiperType == ViiperVirtualDeviceType.XboxOne ?
                     new XboxOneFeedbackDeliveryDispatcher(
                         (payload, length) =>
                             DeliverXboxOneFeedback(stream,
-                                readStreamGeneration, payload, length),
+                                readStreamGeneration, payload, length, out xboxTiming),
                         stream.AcknowledgeXboxOneFeedback,
                         stream.CloseTransport,
                         $"VIIPER {viiperType} physical feedback delivery",
                         (payload, length, correlation, delivered, acknowledged) =>
+                        {
+                            xboxTiming?.RecordAcknowledgement(correlation, delivered, acknowledged);
+                            xboxTiming = null;
                             OnXboxOneFeedbackDispatchCompleted(stream,
                                 readStreamGeneration, payload, length,
-                                correlation, delivered, acknowledged),
+                                correlation, delivered, acknowledged);
+                        },
                         feedbackControlSignal, ProcessXboxFeedbackPolicyRefresh) :
                     null;
             int bufferLength = IsDualSenseType() ? Math.Max(feedbackLength, DualSenseCombinedExtendedFeedbackLength) : feedbackLength;
@@ -6665,8 +6674,10 @@ namespace DS4Windows
         }
 
         private bool DeliverXboxOneFeedback(ViiperDeviceStream stream,
-            long readStreamGeneration, byte[] feedback, int feedbackLength)
+            long readStreamGeneration, byte[] feedback, int feedbackLength,
+            out XboxOneFeedbackTiming timing)
         {
+            timing = XboxOneFeedbackTiming.Start(feedback.AsSpan(0, feedbackLength));
             if (!TryBeginFeedbackReaderCallback(stream, readStreamGeneration))
             {
                 return false;
@@ -6674,6 +6685,7 @@ namespace DS4Windows
 
             try
             {
+                XboxOneFeedbackTiming.Dispatching = timing;
                 bool accepted = TryApplyXboxOneFeedback(feedback, feedbackLength);
                 if (!accepted)
                 {
@@ -6702,6 +6714,7 @@ namespace DS4Windows
             }
             finally
             {
+                XboxOneFeedbackTiming.Dispatching = null;
                 EndFeedbackCallback();
             }
         }
@@ -7909,22 +7922,25 @@ namespace DS4Windows
             // resurrected when output is re-enabled. Stop must remain Stop.
             bool outputEnabled = Volatile.Read(
                 ref Global.EnableOutputDataToDS4[deviceIndex]);
-            if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
-                    outputEnabled, out ControllerFeedbackFrame effectiveFrame))
-            {
-                return false;
-            }
-            Span<byte> effectiveFeedback = stackalloc byte[
-                ControllerFeedbackFrame.SerializedLength];
-            if (!effectiveFrame.TryWriteTo(effectiveFeedback))
-            {
-                return false;
-            }
-
             Switch2VirtualFeedbackSession switch2Session =
                 Volatile.Read(ref switch2FeedbackSession);
             if (switch2Session != null)
             {
+                bool expiredApply = false;
+                if (canonicalFrame.Command == ControllerFeedbackCommand.Apply &&
+                    ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now) &&
+                    TryNeutralizeExpiredXboxOneApply(canonicalFrame, now, out var neutral))
+                {
+                    canonicalFrame = neutral;
+                    expiredApply = true;
+                }
+                if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
+                        outputEnabled, out var effectiveFrame))
+                    return false;
+                Span<byte> effectiveFeedback = stackalloc byte[ControllerFeedbackFrame.SerializedLength];
+                if (!effectiveFrame.TryWriteTo(effectiveFeedback))
+                    return false;
+
                 bool mapImpulseTriggers = outputEnabled && deviceIndex <
                         Global.Switch2MapXboxImpulseTriggersToHdRumble.Length &&
                     Volatile.Read(ref Global.
@@ -7949,7 +7965,7 @@ namespace DS4Windows
                     GetSwitch2XboxBodyRumbleMode(deviceIndex);
                 int xboxBodyFrequencyLevel =
                     GetSwitch2XboxBodyRumbleFrequency(deviceIndex);
-                int rumbleDelayMilliseconds = outputEnabled ?
+                int rumbleDelayMilliseconds = outputEnabled && !expiredApply ?
                     GetSwitch2RumbleDelayMilliseconds(deviceIndex) : 0;
                 long feedbackProfileRevision =
                     GetSwitch2FeedbackProfileRevision(deviceIndex);
@@ -7978,7 +7994,7 @@ namespace DS4Windows
             XboxOnePhysicalFeedbackSession physicalSession =
                 Volatile.Read(ref xboxOnePhysicalFeedbackSession);
             if (physicalSession == null || !physicalSession.Targets(device) ||
-                !physicalSession.TryPublish(effectiveFeedback))
+                !physicalSession.TryPublishBrokerFrame(canonicalFrame, outputEnabled))
             {
                 return false;
             }
@@ -8061,6 +8077,26 @@ namespace DS4Windows
                 }
             }
             return true;
+        }
+
+        // The incoming Apply has reached no physical owner yet. Consume its
+        // original binding and sequence with a new zero-output command. The
+        // owner must accept that Neutral before the broker gets a positive ACK.
+        internal static bool TryNeutralizeExpiredXboxOneApply(
+            in ControllerFeedbackFrame frame, ulong now,
+            out ControllerFeedbackFrame neutral)
+        {
+            neutral = default;
+            return frame.Command == ControllerFeedbackCommand.Apply &&
+                now >= frame.TimestampMicroseconds &&
+                !frame.IsFreshAt(now) &&
+                frame.HasValidInvariants() &&
+                frame.Source == ControllerFeedbackSource.XboxOneVirtualDevice &&
+                ControllerFeedbackFrame.TryCreate(frame.Source,
+                    ControllerFeedbackCommand.Neutral, frame.Actuators,
+                    0, 0, 0, 0, frame.Sequence, frame.DeviceGeneration,
+                    frame.TransportGeneration, frame.OwnershipEpoch,
+                    now, frame.TimeToLiveMicroseconds, out neutral);
         }
 
         /// <summary>
@@ -13627,10 +13663,30 @@ namespace DS4Windows
             packet[6] = BuildDPadBits(state);
             packet[7] = l2;
             packet[8] = r2;
-            WriteTouch(packet, 9, state.TrackPadTouch0, 1920, 942);
-            WriteTouch(packet, 14, state.TrackPadTouch1, 1920, 942);
+            var (firstTouch, secondTouch) = GetOutputTouchContacts(state, verticalCenter: 471);
+            WriteTouch(packet, 9, firstTouch, 1920, 942);
+            WriteTouch(packet, 14, secondTouch, 1920, 942);
             WriteSonyMotion(packet, 19, state, 0, 0);
             return packet;
+        }
+
+        private static (DS4State.TrackPadTouch First, DS4State.TrackPadTouch Second) GetOutputTouchContacts(
+            DS4State state, short verticalCenter)
+        {
+            TouchpadClickSides sides = state.OutputTouchpadClickSides;
+            if (sides == TouchpadClickSides.None)
+                return (state.TrackPadTouch0, state.TrackPadTouch1);
+
+            // Mapped clicks supply their own positions while held. Keep each
+            // side's identity stable as it moves between the two contact slots.
+            var left = new DS4State.TrackPadTouch { IsActive = true, X = 480, Y = verticalCenter, RawTrackingNum = 126 };
+            var right = new DS4State.TrackPadTouch { IsActive = true, X = 1440, Y = verticalCenter, RawTrackingNum = 127 };
+            return sides switch
+            {
+                TouchpadClickSides.Left => (left, default),
+                TouchpadClickSides.Right => (right, default),
+                _ => (left, right),
+            };
         }
 
         private static byte[] BuildDualSense(DS4State state, int device, ViiperVirtualDeviceType type)
@@ -13671,7 +13727,9 @@ namespace DS4Windows
                 r2 = 1;
             }
 
-            uint buttons = BuildDualSenseButtons(state) &
+            bool hasSonyTouchpad = type is ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge;
+            bool hasMappedClick = hasSonyTouchpad && state.OutputTouchpadClickSides != TouchpadClickSides.None;
+            uint buttons = BuildDualSenseButtons(state, hasMappedClick) &
                 ~(ViiperMappedInputState.L2ButtonMask |
                     ViiperMappedInputState.R2ButtonMask);
             if (l2 != 0)
@@ -13683,6 +13741,10 @@ namespace DS4Windows
                 buttons |= ViiperMappedInputState.R2ButtonMask;
             }
 
+            var (firstTouch, secondTouch) = hasMappedClick
+                ? GetOutputTouchContacts(state, verticalCenter: 540)
+                : (state.TrackPadTouch0, state.TrackPadTouch1);
+
             ViiperMappedInputState mapped = new()
             {
                 LX = lx,
@@ -13693,8 +13755,8 @@ namespace DS4Windows
                 DPad = BuildDPadBits(state),
                 L2 = l2,
                 R2 = r2,
-                Touch0 = BuildMappedTouch(state.TrackPadTouch0, 1920, 1080),
-                Touch1 = BuildMappedTouch(state.TrackPadTouch1, 1920, 1080),
+                Touch0 = BuildMappedTouch(firstTouch, 1920, 1080),
+                Touch1 = BuildMappedTouch(secondTouch, 1920, 1080),
                 RawInputStatus = state.DualSenseRawInputStatus,
             };
 
@@ -13890,11 +13952,12 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x8000;
             if (state.PS) buttons |= 0x0001;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x0002;
+            if (state.OutputTouchButton || state.OutputTouchpadClickSides != TouchpadClickSides.None)
+                buttons |= 0x0002;
             return buttons;
         }
 
-        private static uint BuildDualSenseButtons(DS4State state)
+        private static uint BuildDualSenseButtons(DS4State state, bool hasMappedClick)
         {
             uint buttons = 0;
             if (state.Square) buttons |= 0x00000010;
@@ -13911,7 +13974,7 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x00008000;
             if (state.PS) buttons |= 0x00010000;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x00020000;
+            if (state.OutputTouchButton || hasMappedClick) buttons |= 0x00020000;
             if (state.Mute) buttons |= 0x00040000;
             if (state.FnL) buttons |= 0x00100000;
             if (state.FnR) buttons |= 0x00200000;

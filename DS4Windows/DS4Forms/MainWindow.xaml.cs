@@ -117,6 +117,8 @@ namespace DS4WinWPF.DS4Forms
         private bool preserveSize = true;
         private Size oldSize;
         private bool contextclose;
+        private bool controllerStartupChecking;
+        private bool mainWindowClosed;
         private bool startMinimized;
 
         public ProfileList ProfileListHolder { get => profileListHolder; }
@@ -164,7 +166,7 @@ namespace DS4WinWPF.DS4Forms
             settingsWrapVM = new SettingsViewModel();
             settingsTab.DataContext = settingsWrapVM;
             logToolsPanel.DataContext = settingsWrapVM;
-            controllerTimingCapture.IsChecked = ViiperLatencyHistogram.Enabled;
+            controllerTimingCapture.IsChecked = settingsControllerTimingCapture.IsChecked = ViiperLatencyHistogram.Enabled;
             copyControllerTimingBtn.IsEnabled = ViiperLatencyHistogram.Enabled;
             settingsWrapVM.LogRetentionDaysChanged += async (_, _) =>
             {
@@ -286,16 +288,19 @@ namespace DS4WinWPF.DS4Forms
             timerThread.Join();
         }
 
-        public void LateChecks(ArgumentParser parser)
+        public void LateChecks(ArgumentParser parser, bool prerequisitesReady)
         {
             ControlService.StartupDiag($"MainWindow.LateChecks scheduled stopArg={parser.Stop}");
-            Task tempTask = RunLateControllerChecksAsync(parser.Stop);
-
-            // Log exceptions that might occur
-            Util.LogAssistBackgroundTask(tempTask);
+            Task controllerStartup = prerequisitesReady && !parser.Stop
+                ? StartControllerServiceAfterStartupAsync() : Task.CompletedTask;
+            if (!prerequisitesReady)
+                mainWinVM.SetStartupProgress(null, App.rootHub);
+            Util.LogAssistBackgroundTask(controllerStartup);
 #if !BETA_VERSION
-            tempTask = Task.Delay(100).ContinueWith(_ =>
+            // Check for updates after the startup repair dialog has closed.
+            Task updateCheck = controllerStartup.ContinueWith(_ =>
             {
+                if (Dispatcher.HasShutdownStarted) return;
                 int checkwhen = Global.CheckWhen;
                 if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
                 {
@@ -316,46 +321,22 @@ namespace DS4WinWPF.DS4Forms
                     Global.LastChecked = DateTime.Now;
                 }
 
-                // Check if main window closing was requested from app update.
-                // Quit task early
-                //if (contextclose)
-                //{
-                //    return;
-                //}
-            });
+            }, TaskScheduler.Default);
+            Util.LogAssistBackgroundTask(updateCheck);
 #endif
-            Util.LogAssistBackgroundTask(tempTask);
         }
 
-        private async Task RunLateControllerChecksAsync(bool startStopped)
+        private async Task StartControllerServiceAfterStartupAsync()
         {
             ControlService service = App.rootHub;
-            if (!startStopped)
-                StartStopBtn.IsEnabled = false;
+            controllerStartupChecking = true;
+            StartStopBtn.IsEnabled = false;
 
             try
             {
-                ControlService.StartupDiag("MainWindow.LateChecks task begin");
-                bool driversReady = await Task.Run(() =>
-                {
-                    ControlService.StartupDiag("MainWindow.CheckDrivers begin");
-                    bool ready = mainWinVM.CheckDrivers();
-                    ControlService.StartupDiag("MainWindow.CheckDrivers end");
-                    return ready;
-                });
-
-                // The repair prompt belongs to the UI thread. Start the service
-                // only when the recheck or repair has completed successfully.
-                if (!driversReady && !ViiperSetupManager.EnsureReadyWithPrompt(this))
-                {
-                    ControlService.StartupDiag("MainWindow.CheckDrivers blocked service startup");
-                    return;
-                }
-
-                if (startStopped) return;
-
                 mainWinVM.SetStartupProgress(ControllerDiscoveryPhase.Starting, service);
-                await Task.Delay(1000);
+                await Dispatcher.Yield(DispatcherPriority.Background);
+                if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 await Task.Run(() =>
                 {
                     ControlService.StartupDiag("rootHub.Start begin from LateChecks");
@@ -365,7 +346,8 @@ namespace DS4WinWPF.DS4Forms
             }
             finally
             {
-                if (!startStopped)
+                controllerStartupChecking = false;
+                if (!mainWindowClosed && !Dispatcher.HasShutdownStarted)
                 {
                     mainWinVM.SetStartupProgress(null, service);
                     StartStopBtn.IsEnabled = true;
@@ -379,6 +361,7 @@ namespace DS4WinWPF.DS4Forms
             MessageBoxResult result = MessageBoxResult.No;
             Dispatcher.Invoke(() =>
             {
+                if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 var updaterWin = new UpdaterWindow(version);
                 updaterWin.ShowDialog();
                 result = updaterWin.Result;
@@ -1398,7 +1381,7 @@ Suspend support not enabled.", true);
 
         public async void ChangeService()
         {
-            if (!StartStopBtn.IsEnabled || componentActionRunning)
+            if (!StartStopBtn.IsEnabled || componentActionRunning || controllerStartupChecking)
             {
                 return;
             }
@@ -1764,6 +1747,9 @@ Suspend support not enabled.", true);
             return true;
         }
 
+        private void ControllerOverview_CardPlacementChanged(object sender, string placement) =>
+            overviewHeaderActions.SetCardPlacement(placement);
+
         private void DiscardOverviewProfileSaves_Click(object sender, RoutedEventArgs e)
         {
             overviewFailedWrites.Clear();
@@ -1791,7 +1777,25 @@ Suspend support not enabled.", true);
             mainWinVM.RefreshSelectedControllerProperties(refreshControllerAudioChoices: false);
         }
 
-        private void ControllerOverview_EditProfileRequested(object sender, EventArgs e)
+        private void ControllerOverview_EditProfileRequested(object sender, EventArgs e) =>
+            OpenOverviewProfileEditor(1);
+
+        private void ControllerOverview_ProfileSectionRequested(object sender, int section) =>
+            OpenOverviewProfileEditor(section);
+
+        private void ControllerOverview_ProfileSelectionRequested(object sender, int profileIndex)
+        {
+            if (mainWinVM.SelectedController is { } controller)
+                ApplyProfileSelection(controller, () => controller.SelectAndApplyProfile(profileIndex));
+        }
+
+        private void ControllerOverview_QuickProfileSettingsChanged(object sender, ProfileFeatureSettingsChangedEventArgs e)
+        {
+            overviewDirtyControllerIndices.Add(e.DeviceIndex);
+            FlushOverviewQuickSettings(e.DeviceIndex);
+        }
+
+        private void OpenOverviewProfileEditor(int section)
         {
             CompositeDeviceModel controller = mainWinVM.SelectedController;
             if (controller == null) return;
@@ -1801,7 +1805,7 @@ Suspend support not enabled.", true);
                 .SingleOrDefault(item => item.Name == controller.SelectedProfile);
             if (profile != null)
             {
-                ShowProfileEditor(controller.DevIndex, profile);
+                ShowProfileEditor(controller.DevIndex, profile, section);
             }
         }
 
@@ -2180,13 +2184,17 @@ Suspend support not enabled.", true);
 
         private void LightColorBtn_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
-            int idx = Convert.ToInt32(button.Tag);
-            CompositeDeviceModel item = conLvViewModel.ControllerDict[idx];
-            //(button.ContextMenu.Items[0] as MenuItem).IsChecked = conLvViewModel.ControllerCol[idx].UseCustomColor;
-            //(button.ContextMenu.Items[1] as MenuItem).IsChecked = !conLvViewModel.ControllerCol[idx].UseCustomColor;
-            button.ContextMenu = item.LightContext;
-            button.ContextMenu.IsOpen = true;
+            if (sender is not Button button ||
+                button.DataContext is not CompositeDeviceModel controller ||
+                controller.LightContext is not ContextMenu menu)
+            {
+                return;
+            }
+
+            button.ContextMenu = menu;
+            menu.PlacementTarget = button;
+            menu.Placement = PlacementMode.Bottom;
+            menu.IsOpen = true;
         }
 
         private void Switch2JoyConHoldModeBtn_Click(object sender,
@@ -2263,6 +2271,8 @@ Suspend support not enabled.", true);
 
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
+            mainWindowClosed = true;
+            KeyboardSpecialActionInput.Stop();
             controllerSupportNoticesClosed = true;
             App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
             controllerSupportBanner.Dismissed -= ControllerSupportBanner_Dismissed;
@@ -2394,6 +2404,7 @@ Suspend support not enabled.", true);
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
+            KeyboardSpecialActionInput.Start();
 
             if (!Global.firstRun)
             {
@@ -3056,39 +3067,24 @@ Suspend support not enabled.", true);
             Process.Start("control", "joy.cpl");
         }
 
-        private async void DriverSetupBtn_Click(object sender, RoutedEventArgs e)
+        private void DriverSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (PortableLabContext.IsActive) return;
-            StartStopBtn.IsEnabled = false;
-            await Task.Run(() =>
+            if (!settingsWrapVM.SystemIntegrationEnabled || componentActionRunning || controllerStartupChecking) return;
+            var dialog = new WelcomeDialog
             {
-                if (App.rootHub.running)
-                    App.rootHub.Stop();
-            });
-
-            StartStopBtn.IsEnabled = true;
-            ProcessStartInfo startInfo = new ProcessStartInfo();
-            startInfo.FileName = Global.exelocation;
-            startInfo.Arguments = "-driverinstall";
-            startInfo.Verb = "runas";
-            startInfo.UseShellExecute = true;
-            try
-            {
-                using (Process temp = Process.Start(startInfo))
-                {
-                    temp.WaitForExit();
-                    Global.RefreshHidHideInfo();
-                    Global.RefreshFakerInputInfo();
-
-                    settingsWrapVM.DriverCheckRefresh();
-                }
-            }
-            catch { }
+                Owner = this,
+                ShowInTaskbar = false,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            };
+            dialog.ShowDialog();
+            if (dialog.OpenComponentsRequested)
+                ManageComponents_Click(sender, e);
+            RefreshViiperStatusText();
         }
 
         private void ViiperSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (componentActionRunning || componentRefreshRunning) return;
+            if (componentActionRunning || componentRefreshRunning || controllerStartupChecking) return;
             ViiperSetupManager.EnsureReadyWithPrompt(this, forcePrompt: true);
             RefreshViiperStatusText();
         }
@@ -3925,7 +3921,8 @@ Suspend support not enabled.", true);
             ShowProfileEditor(Global.TEST_PROFILE_INDEX, null);
         }
 
-        private async void ShowProfileEditor(int device, ProfileEntity entity = null)
+        private async void ShowProfileEditor(int device, ProfileEntity entity = null,
+            int initialSection = 1)
         {
             if (entity != null && HasPendingOverviewSave(entity.Name)) return;
             if (editor != null || profileEditorLoading)
@@ -3979,7 +3976,7 @@ Suspend support not enabled.", true);
             mainWinVM.ProfileEditorMode = true;
             mainTabCon.SelectedItem = profilesTab;
             profileEditorNavigationChanging = true;
-            mainWinVM.ProfileEditorNavigationIndex = 1;
+            mainWinVM.ProfileEditorNavigationIndex = initialSection;
             profileEditorNavigationChanging = false;
             LogOpenPhase("workspace prepared");
 
@@ -4021,7 +4018,7 @@ Suspend support not enabled.", true);
                 profDockPanel.Children.Add(editor);
                 LogOpenPhase("editor attached to workspace");
                 mainWinVM.EditingProfileName = editor.ProfileName;
-                NavigateProfileEditor(1);
+                NavigateProfileEditor(initialSection);
                 await Dispatcher.Yield(DispatcherPriority.Loaded);
                 LogOpenPhase("initial layout and Loaded callbacks completed");
                 await Dispatcher.Yield(DispatcherPriority.Background);
@@ -4197,6 +4194,8 @@ Suspend support not enabled.", true);
                 new ControllerRegisterOptionsWindow(Program.rootHub.DeviceOptions, Program.rootHub, settingsWrapVM, conLvViewModel);
 
             optsWindow.Owner = this;
+            optsWindow.autoEnableControllerSupportCheckBox.Click += AutomaticallyEnableControllerSupport_Click;
+            optsWindow.controllerTimingCaptureCheckBox.Click += ControllerTimingCapture_Click;
             optsWindow.Closed += (_, _) =>
             {
                 if (!Global.Save())

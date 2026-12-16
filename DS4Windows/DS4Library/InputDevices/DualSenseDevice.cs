@@ -92,12 +92,20 @@ namespace DS4Windows.InputDevices
             ledsReleased = snapshot.LedsReleased;
         }
 
-        internal void Filter(byte[] report, int stateOffset)
+        internal void Filter(byte[] report, int stateOffset, bool refreshLightbar = false)
         {
             if (report == null || stateOffset < 0 ||
                 stateOffset + latchedState.Length > report.Length)
             {
                 throw new ArgumentOutOfRangeException(nameof(stateOffset));
+            }
+
+            if (refreshLightbar)
+            {
+                // Windows can accept an early HID write while the firmware's
+                // startup animation still prevents its RGB/setup from applying.
+                knownFlag1 &= 0xFB;
+                knownFlag2 &= 0xFD;
             }
 
             FilterField(report, stateOffset, 0, 0x04, 10, 11,
@@ -738,14 +746,19 @@ namespace DS4Windows.InputDevices
         private const byte DualSenseAudioControlOutputHeadphones = 0x00;
         private const byte BluetoothCombinedSpeakerPacketType = 0x93;
         private const byte BluetoothCombinedHeadsetPacketType = 0x96;
+        // The controller can ignore LED updates while its Bluetooth startup
+        // animation owns the lightbar. The sensor clock runs at 3 MHz.
+        // The completion threshold matches SDL's DualSense Bluetooth driver.
+        private const uint BluetoothStartupLightbarReadyTicks = 10_200_000;
+        private int bluetoothStartupLightbarRefreshPending;
         private static readonly byte[] DefaultBluetoothCombinedState =
         {
-            0xFD, 0xF7, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
+            0xFD, 0xF3, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
             0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x07, 0x00,
-            0x00, 0x02, 0x01, 0x00, 0xFF, 0xD7, 0x00, 0x00,
+            0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
         };
@@ -2508,7 +2521,7 @@ namespace DS4Windows.InputDevices
             out DualSenseBluetoothAudioPacer pacer,
             out DualSenseBluetoothAudioPacer.ControlReportCompletionToken
                 completionToken,
-            out bool pacerOwnsTransport)
+            out bool pacerOwnsTransport, bool refreshLightbar)
         {
             completionToken = default;
             if (!TryClaimBluetoothAudioPacer(
@@ -2519,7 +2532,7 @@ namespace DS4Windows.InputDevices
             }
 
             if (pacer.TryQueueControlReport(report, hapticsExpiryQpc,
-                    out completionToken))
+                    out completionToken, refreshLightbar))
             {
                 // Retain the active-operation claim through completion wait.
                 // Lifecycle retirement waits on that claim after releasing
@@ -3635,6 +3648,22 @@ namespace DS4Windows.InputDevices
                 now, 0);
             Interlocked.Increment(ref physicalOutputRequestedGeneration);
             physicalOutputSignal.Set();
+        }
+
+        internal void ObserveBluetoothStartupLightbar(uint sensorTimestamp, ref bool awaitingReady)
+        {
+            if (!awaitingReady || sensorTimestamp < BluetoothStartupLightbarReadyTicks)
+                return;
+
+            awaitingReady = false;
+            if (!physicalOutputStateMailbox.ReadLatest().ProfileOwnsLightbar)
+                return;
+
+            // The colour may already match the last HID write, which only
+            // proves Windows accepted the earlier packet. Force one fresh
+            // composition with the current profile after the animation.
+            Interlocked.Exchange(ref bluetoothStartupLightbarRefreshPending, 1);
+            QueuePhysicalOutputUpdate();
         }
 
         private void QueuePhysicalOutputKeepaliveIfDue()
@@ -5083,6 +5112,7 @@ namespace DS4Windows.InputDevices
                 bool tempCharging = charging;
                 bool tempFull = false;
                 uint tempStamp = 0;
+                bool awaitingBluetoothStartupLightbar = conType == ConnectionType.BT;
                 long bluetoothObservationArrivalQpc = 0;
                 byte bluetoothObservationMediaBuffer = 0;
                 double elapsedDeltaTime = 0.0;
@@ -5536,9 +5566,10 @@ namespace DS4Windows.InputDevices
                     }
                     ///*/
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -5554,12 +5585,12 @@ namespace DS4Windows.InputDevices
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }
@@ -5604,6 +5635,8 @@ namespace DS4Windows.InputDevices
                         PublishBluetoothControllerObservation(tempStamp,
                             bluetoothObservationArrivalQpc,
                             bluetoothObservationMediaBuffer);
+                        ObserveBluetoothStartupLightbar(tempStamp,
+                            ref awaitingBluetoothStartupLightbar);
                     }
                     QueuePhysicalOutputKeepaliveIfDue();
                     //forceWrite = false;
@@ -5926,15 +5959,16 @@ namespace DS4Windows.InputDevices
             if (conType == ConnectionType.USB)
             {
                 outputReport[0] = OUTPUT_REPORT_ID_USB; // Report ID
-                // 0x01 Set the main motors (also requires flag 0x02)
-                // 0x02 Set the main motors (also requires flag 0x01)
-                // 0x04 Set the right trigger motor
-                // 0x08 Set the left trigger motor
-                // 0x10 Enable modification of audio volume
-                // 0x20 Enable internal speaker (even while headset is connected)
-                // 0x40 Enable modification of microphone volume
-                // 0x80 Enable internal mic (even while headset is connected)
-                outputReport[1] = (byte)((outputState.UseRumble ? 0x0F : 0x0C) | 0x10 | 0x40 |
+                byte lightMotor = currentHap.rumbleState.RumbleMotorStrengthRightLightFast;
+                byte heavyMotor = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow;
+                bool driveRumble = outputState.UseRumble && (lightMotor != 0 || heavyMotor != 0);
+
+                // 0x01 enables compatible rumble. 0x02 disables audio haptics.
+                // Release both when local rumble goes idle, including explicit
+                // zero-motor updates, so USB PCM can drive the actuators again.
+                // 0x04 and 0x08 enable the two trigger commands.
+                // 0x10 and 0x40 update speaker and microphone volumes.
+                outputReport[1] = (byte)((driveRumble ? 0x0F : 0x0C) | 0x10 | 0x40 |
                     (outputState.EnableSpeakerOutput ? DualSenseOutputFlag0AudioControlEnable |
                         (outputState.HeadsetOnlyAudio ?
                             DualSenseOutputFlag0HeadphoneVolumeEnable :
@@ -5950,13 +5984,8 @@ namespace DS4Windows.InputDevices
                     (outputState.MuteLedOverride || outputState.MicrophoneMuteOverride ? 0x01 : 0x00) |
                     (outputState.MicrophoneMuteOverride ? 0x02 : 0x00));
 
-                if (outputState.UseRumble || outputState.UseAccurateRumble)
-                {
-                    // Right? High Freq Motor
-                    outputReport[3] = currentHap.rumbleState.RumbleMotorStrengthRightLightFast;
-                    // Left? Low Freq Motor
-                    outputReport[4] = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow;
-                }
+                outputReport[3] = driveRumble ? lightMotor : (byte)0;
+                outputReport[4] = driveRumble ? heavyMotor : (byte)0;
 
                 // Headphone volume
                 // RC3's internal-speaker state carried the profile byte here.
@@ -6022,7 +6051,7 @@ namespace DS4Windows.InputDevices
                 // 0x01 Enabled LED brightness (value in index 43)
                 // 0x02 Uninterruptable blue LED pulse (action in index 42)
                 // 0x04 Enable improved rumble emulation (Requires 2.24 firmware or newer)
-                outputReport[39] = outputState.UseAccurateRumble ? (byte)0x06 : (byte)0x02;
+                outputReport[39] = driveRumble && outputState.UseAccurateRumble ? (byte)0x06 : (byte)0x02;
 
                 // 0x01 Slowly (2s?) fade to blue (scheduled to when the regular LED settings are active)
                 // 0x02 Slowly (2s?) fade out (scheduled after fade-in completion) with eventual switch back to configured LED color; only a fade-out can cancel the pulse (neither index 2, 0x08, nor turning this off will cancel it!)
@@ -6217,7 +6246,11 @@ namespace DS4Windows.InputDevices
                     outputReport, 2, outputState,
                     preparedProfileMuteReleaseStrobes);
 
-                change = currentHap.dirty || !previousHapticState.Equals(currentHap);
+                bool startupLightbarRefresh =
+                    Volatile.Read(ref bluetoothStartupLightbarRefreshPending) != 0 &&
+                    outputState.ProfileOwnsLightbar;
+                change = startupLightbarRefresh || currentHap.dirty ||
+                    !previousHapticState.Equals(currentHap);
 
                 // Need to calculate and populate CRC32 data so controller will accept the report
                 uint calcCrc32 = 0;
@@ -6988,9 +7021,12 @@ namespace DS4Windows.InputDevices
                 // even while speaker and microphone media are idle.
                 if (conType == ConnectionType.BT)
                 {
+                    bool refreshLightbar =
+                        Volatile.Read(ref bluetoothStartupLightbarRefreshPending) != 0 &&
+                        activePhysicalOutputState.ProfileOwnsLightbar;
                     published = bluetoothCacheAdmitted;
-                    if (published &&
-                        (preparedProfileMuteReleaseStrobes != 0 || preparedDsxReleaseFields != 0))
+                    if (published && (refreshLightbar ||
+                        preparedProfileMuteReleaseStrobes != 0 || preparedDsxReleaseFields != 0))
                     {
                         // A template admission is not physical proof. Route a
                         // falling-edge release through the ordered completion
@@ -7001,13 +7037,16 @@ namespace DS4Windows.InputDevices
                             TryWriteCachedBluetoothCombinedControlReport(
                                 includeNativeHaptics: true,
                                 reportDescription:
-                                    "profile mute ownership release",
+                                    refreshLightbar ? "startup lightbar refresh" : "profile output ownership release",
                                 waitForCompletion: true,
                                 allowDuringStopping: false,
                                 outputState: activePhysicalOutputState,
                                 profileMuteReleaseStrobes:
                                     preparedProfileMuteReleaseStrobes,
-                                dsxReleaseFields: preparedDsxReleaseFields);
+                                dsxReleaseFields: preparedDsxReleaseFields,
+                                refreshLightbar: refreshLightbar);
+                        if (published && refreshLightbar)
+                            Interlocked.Exchange(ref bluetoothStartupLightbarRefreshPending, 0);
                     }
                     else if (published)
                     {
@@ -7538,7 +7577,8 @@ namespace DS4Windows.InputDevices
             bool waitForCompletion, bool allowDuringStopping,
             in DualSensePhysicalOutputSnapshot outputState,
             byte profileMuteReleaseStrobes = 0,
-            int dsxReleaseFields = 0)
+            int dsxReleaseFields = 0,
+            bool refreshLightbar = false)
         {
             if (!allowDuringStopping &&
                 Volatile.Read(ref bluetoothOutputTransportStopping) != 0)
@@ -7688,7 +7728,7 @@ namespace DS4Windows.InputDevices
                                 bluetoothCombinedControlCommitReport,
                                 hapticsExpiryQpc, out completionPacer,
                                 out completionToken,
-                                out helperOwnsTransport);
+                                out helperOwnsTransport, refreshLightbar);
                     }
                     else
                     {

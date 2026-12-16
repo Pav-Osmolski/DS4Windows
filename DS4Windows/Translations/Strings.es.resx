@@ -7027,4 +7027,151 @@ El backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Cerrar</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos físicos DualShock 3 con un controlador compatible como DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos DualShock 4 por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos DualSense y DualSense Edge por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Detecta y permite reasignar mandos Nintendo Switch 2 GameCube por USB o Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Detecta y permite reasignar los Joy-Con originales de Nintendo Switch, por separado o en pareja.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Ilumina el botón Home la próxima vez que se conecte este mando.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registra los intervalos entre informes de entrada y la temporización de la salida emulada. Puedes copiar un resumen desde la página del registro.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Personalizar la vista general</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Actualizaciones de firmware…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Busca actualizaciones de firmware en el dispositivo al que está conectado el mando físico.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la herramienta o las instrucciones de actualización del firmware.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Encabezado del mando</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Mostrar selector de perfil activo</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Tarjetas</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Botones del pie</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Abrir háptica de audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Abrir lecturas del mando</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zona máxima de la palanca con giroscopio</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activación: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Perfil automático: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Perfil temporal: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Abre el perfil activo en el editor para cambiar estos ajustes.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Apagado automático por Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Seguir perfil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Establece un único tiempo de inactividad para los mandos Bluetooth compatibles en todos los perfiles. Usa 0 minutos para desactivar el apagado automático en el modo Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Tiempo de inactividad (minutos)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>El ajuste global de apagado automático por Bluetooth tiene prioridad.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modo de háptica de audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Desactivado mientras {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>La entrada en directo no está disponible</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Modo de apagado</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>No se pudo guardar el ajuste de apagado automático por Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensibilidad del ratón</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Clic en el lado izquierdo del panel táctil</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Clic en el lado derecho del panel táctil</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cómo usa DS4Windows el movimiento del mando.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER y USB/IP proporcionan el mando virtual que detectan los juegos. Windows solicita permisos de administrador durante la instalación o la reparación.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Conecta un mando</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Usa un cable de datos para la conexión USB. Si el mando no aparece, comprueba que su tipo esté habilitado en Opciones de dispositivo.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Para usar Bluetooth, pon el mando en modo de emparejamiento y abre la configuración de Bluetooth de Windows. Algunos mandos de Nintendo se emparejan desde DS4Windows. Consulta la guía de inicio para ver los pasos de tu modelo.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abre Configuración → Componentes para ver el siguiente paso para restaurar USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Instalar HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Instalar FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Instalado</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Estado no disponible</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Se canceló la aprobación del administrador.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Se instaló el controlador. Reinicia Windows para completar la configuración.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Se instaló el controlador. Detén y vuelve a iniciar el servicio de mandos para usarlo.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>La instalación de controladores no está disponible en el laboratorio portátil.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>La salida del mando virtual se ha pausado por elección del usuario</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER está listo</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER y usbip-win2 requieren configuración</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Enrutamiento de reproducción</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Elige Audio del juego para los sonidos que se envían al mando virtual, o selecciona una salida de audio de Windows para transmitir todo lo que se reproduzca en ese dispositivo.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Procesamiento del altavoz por Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Enrutamiento de micrófono heredado</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>El LED de silencio se enciende mientras las opciones de audio seleccionadas están silenciadas.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>No detectado</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>En pausa</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Este mando no tiene opciones específicas.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Distribución de tarjetas</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variable</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 columna</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 columnas</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Reordenar tarjetas</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Columna izquierda</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Columna derecha</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Bloquear la posición de las tarjetas</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Arrastra para mover la tarjeta</value></data>
 </root>

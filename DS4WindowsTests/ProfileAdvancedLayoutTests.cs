@@ -41,15 +41,29 @@ public sealed class ProfileAdvancedLayoutTests
                     ScrollViewer page = visible[0];
                     foreach (Expander expander in Visuals(page).OfType<Expander>().ToArray()) expander.IsExpanded = true;
                     Layout(root, width);
+                    if (category.Name is "profileAdvancedInputNav" or "profileAdvancedAudioNav")
+                        AssertFieldLabelColours(root, page);
                     if (category.Name == "profileAdvancedInputNav")
                     {
+                        var mouseFields = (Grid)root.FindName("mouseInputFields");
+                        var editors = new[] { "mouseSensitivityInput", "mouseVerticalScaleInput", "mouseOffsetInput" }
+                            .Select(name => (Control)root.FindName(name)).ToArray();
+                        double editorLeft = editors[0].TranslatePoint(new Point(), mouseFields).X;
+                        foreach (Control editor in editors)
+                        {
+                            Assert.AreEqual(90d, editor.ActualWidth, 0.1);
+                            Assert.AreEqual(editorLeft, editor.TranslatePoint(new Point(), mouseFields).X, 0.1);
+                        }
+                        var sensitivitySpeed = (TextBlock)root.FindName("mouseSensitivitySpeed");
+                        double sensitivityRight = editors[0].TranslatePoint(new Point(editors[0].ActualWidth, 0), mouseFields).X;
+                        Assert.AreEqual(3d, sensitivitySpeed.TranslatePoint(new Point(), mouseFields).X - sensitivityRight, 0.1);
                         var options = (Grid)Visuals(page).OfType<Expander>()
                             .Single(expander => expander.Content is Grid grid &&
                                 grid.Children.OfType<Xceed.Wpf.Toolkit.DoubleUpDown>().Count() == 5).Content;
                         var fields = options.Children.OfType<Xceed.Wpf.Toolkit.DoubleUpDown>().ToArray();
                         foreach (var field in fields)
                         {
-                            Assert.AreEqual(180d, field.ActualWidth, 0.1);
+                            Assert.AreEqual(90d, field.ActualWidth, 0.1);
                             Assert.AreEqual(fields[0].TranslatePoint(new Point(), options).X,
                                 field.TranslatePoint(new Point(), options).X, 0.1);
                         }
@@ -58,6 +72,37 @@ public sealed class ProfileAdvancedLayoutTests
                         Assert.IsGreaterThanOrEqualTo(
                             antiRadius.TranslatePoint(new Point(antiRadius.ActualWidth, 0), options).X,
                             suffix.TranslatePoint(new Point(), options).X);
+                    }
+                    if (category.Name == "profileAdvancedAudioNav")
+                    {
+                        var source = (ComboBox)root.FindName("profileAdvancedAudioSource");
+                        var output = (ComboBox)root.FindName("profileAdvancedAudioOutput");
+                        var usbSpeaker = (ComboBox)root.FindName("profileAdvancedUsbSpeaker");
+                        Assert.AreEqual(source.ActualWidth, output.ActualWidth, 0.1);
+                        var form = Visuals(page).OfType<ContentControl>()
+                            .Where(control => ReferenceEquals(control.Style, root.FindResource("ProfileAudioFormContent")))
+                            .ToArray();
+                        Assert.HasCount(4, form);
+                        foreach (var group in form)
+                        {
+                            var card = (Border)group.Parent;
+                            Assert.AreEqual(page.ViewportWidth - 12, card.ActualWidth, 0.5);
+                            Assert.AreEqual(Math.Min(card.ActualWidth - 38, 722), ((FrameworkElement)group.Content).ActualWidth, 0.5);
+                        }
+                        Assert.AreEqual(source.TranslatePoint(new Point(), root).X, usbSpeaker.TranslatePoint(new Point(), root).X, 0.1);
+                        var processing = (ComboBox)root.FindName("profileAdvancedDynamicRange");
+                        var suppression = (ComboBox)root.FindName("profileAdvancedNoiseSuppression");
+                        Assert.AreEqual(3, processing.Items.Count);
+                        Assert.AreEqual(4, suppression.Items.Count);
+                        StringAssert.Contains(((ComboBoxItem)suppression.Items[3]).Content.ToString(), "NVIDIA");
+                        var muteMaster = (CheckBox)root.FindName("MuteInputOutputCheck");
+                        var speakerTarget = (CheckBox)root.FindName("profileAdvancedMuteSpeaker");
+                        var microphoneTarget = (CheckBox)root.FindName("profileAdvancedMuteMic");
+                        Assert.IsFalse(speakerTarget.IsEnabled);
+                        Assert.IsFalse(microphoneTarget.IsEnabled);
+                        muteMaster.IsChecked = true;
+                        Assert.IsTrue(speakerTarget.IsEnabled);
+                        Assert.IsTrue(microphoneTarget.IsEnabled);
                     }
                     foreach (Control control in Visuals(page).OfType<Control>().Where(c => c.IsVisible && c.ActualWidth > 0 && !string.IsNullOrEmpty(c.Name)))
                     {
@@ -83,6 +128,26 @@ public sealed class ProfileAdvancedLayoutTests
         };
         HeadlessWpfDispatcher.Invoke(thread);
         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    private static void AssertFieldLabelColours(Grid root, ScrollViewer page)
+    {
+        object labelStyle = root.FindResource("ProfileAdvancedFieldLabel");
+        var labels = Visuals(page).OfType<TextBlock>()
+            .Where(label => ReferenceEquals(label.Style, labelStyle)).ToArray();
+        Assert.IsNotEmpty(labels);
+        var themeBrush = (SolidColorBrush)root.FindResource("ForegroundColor");
+        foreach (TextBlock label in labels)
+            Assert.AreEqual(themeBrush.Color, ((SolidColorBrush)label.Foreground).Color, label.Text);
+
+        // A theme change must update labels in an already-materialized page.
+        root.Resources["ForegroundColor"] = Brushes.MediumPurple;
+        try
+        {
+            foreach (TextBlock label in labels)
+                Assert.AreSame(Brushes.MediumPurple, label.Foreground, label.Text);
+        }
+        finally { root.Resources.Remove("ForegroundColor"); }
     }
 
     internal static Grid Load(string theme, string page = "Advanced")
@@ -112,11 +177,16 @@ public sealed class ProfileAdvancedLayoutTests
             axialGrid.SetAttributeValue(x + "Name", (string)axial.Attribute(x + "Name"));
             axial.ReplaceWith(axialGrid);
         }
-        markup.SetAttributeValue("TextElement.Foreground", "{DynamicResource ForegroundColor}");
+        if (page != "Advanced")
+            markup.SetAttributeValue("TextElement.Foreground", "{DynamicResource ForegroundColor}");
         markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
         markup.SetAttributeValue(XNamespace.Xmlns + "xctk", "http://schemas.xceed.com/wpf/xaml/toolkit");
         XNamespace controls = "clr-namespace:DS4WinWPF.DS4Forms;assembly=DS4Windows";
         markup.SetAttributeValue(XNamespace.Xmlns + "local", controls.NamespaceName);
+        XNamespace converters = "clr-namespace:DS4WinWPF.DS4Forms.Converters;assembly=DS4Windows";
+        markup.SetAttributeValue(XNamespace.Xmlns + "localConvert", converters.NamespaceName);
+        foreach (XElement converter in markup.Descendants().Where(e => e.Name.LocalName == "ControllerVolumePercentConverter"))
+            converter.Name = converters + converter.Name.LocalName;
         foreach (XElement editor in markup.Descendants().Where(e => e.Name.LocalName == "DualShock3PressureEditor"))
             editor.Name = controls + editor.Name.LocalName;
         var strings = LocalizedSource.Load(Path.Combine(Path.GetDirectoryName(SourcePath())!, "..", "Translations", "Strings.resx"))
@@ -129,9 +199,11 @@ public sealed class ProfileAdvancedLayoutTests
             {
                 attribute.Value = LocalizedSource.Resolve(attribute.Value);
             }
-            else if (attribute.Value.StartsWith("{Binding") && element.Name.LocalName != "DataTrigger" && attribute.Value != "{Binding}" && !(page is "Nintendo Options" or "NintendoSetup" && attribute.Value is "{Binding Label}" or "{Binding IsSelected}" or "{Binding ActualWidth, ElementName=switch2SetupContent}") && !(page == "Nintendo Options" && attribute.Value is "{Binding Switch2DualGyroEditor.ModeDescription}" or "{Binding Switch2DualGyroEditor.ButtonActionDescription}" or "{Binding Switch2DualGyroEditor.ButtonSelectionHint}") && !attribute.Value.Contains("ElementName=profileAdvanced") && !attribute.Value.Contains("ElementName=profileAxis") && !((page == "OutputSlots" || page == "Special Actions") && (attribute.Name.LocalName == "Binding" || attribute.Value.Contains("BoundInput") || attribute.Value.Contains("Active"))) && !(page == "Special Actions" && element.Name.LocalName == "DataGrid" && attribute.Name.LocalName is "ItemsSource" or "SelectedIndex" or "SelectedItem") && !(page == "ControllerReadings" && (attribute.Value.Contains("ElementName=") || attribute.Value.Contains("Source={StaticResource ForegroundColor}"))))
+            else if (attribute.Value.StartsWith("{Binding") && element.Name.LocalName != "DataTrigger" && attribute.Value != "{Binding}" && !(page is "Nintendo Options" or "NintendoSetup" && attribute.Value is "{Binding Label}" or "{Binding IsSelected}" or "{Binding ActualWidth, ElementName=switch2SetupContent}") && !(page == "Nintendo Options" && attribute.Value is "{Binding Switch2DualGyroEditor.ModeDescription}" or "{Binding Switch2DualGyroEditor.ButtonActionDescription}" or "{Binding Switch2DualGyroEditor.ButtonSelectionHint}") && !attribute.Value.Contains("ElementName=profileAdvanced") && !attribute.Value.Contains("ElementName=MuteInputOutputCheck") && !attribute.Value.Contains("ElementName=profileAxis") && !((page == "OutputSlots" || page == "Special Actions") && (attribute.Name.LocalName == "Binding" || attribute.Value.Contains("BoundInput") || attribute.Value.Contains("Active"))) && !(page == "Special Actions" && element.Name.LocalName == "DataGrid" && attribute.Name.LocalName is "ItemsSource" or "SelectedIndex" or "SelectedItem") && !(page == "ControllerReadings" && (attribute.Value.Contains("ElementName=") || attribute.Value.Contains("Source={StaticResource ForegroundColor}"))))
             {
                 if (attribute.Name.LocalName == "Text" && attribute.Value.Contains("ControllerAudioHeader")) attribute.Value = "Controller audio";
+                else if (attribute.Name.LocalName == "Text" && attribute.Value.StartsWith("{Binding OutputMouseSpeed,")) attribute.Value = "1200 pps";
+                else if (attribute.Name.LocalName == "Text" && attribute.Value.StartsWith("{Binding MouseOffsetSpeed,")) attribute.Value = "6.00 pps";
                 else attribute.Remove();
             }
         }

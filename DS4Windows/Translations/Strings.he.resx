@@ -7027,4 +7027,151 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>סגירה</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 3 פיזיים שמשתמשים במנהל התקן תואם כגון DsHidMini ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 4 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>מזהה בקרי DualSense ו-DualSense Edge דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>מזהה בקרי GameCube של Nintendo Switch 2 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>מזהה את בקרי ה-Joy-Con המקוריים של Nintendo Switch ומאפשר למפות אותם מחדש בנפרד או כזוג.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>מדליק את נורית לחצן Home בפעם הבאה שבקר זה מתחבר.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>מתעד את המרווחים בין דיווחי הקלט ואת תזמון הפלט המדומה. ניתן להעתיק סיכום מדף היומן.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>התאמה אישית של הסקירה</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>עדכוני קושחה…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>בדקו אם יש עדכוני קושחה במכשיר שאליו מחובר הבקר הפיזי.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את כלי עדכון הקושחה או את ההוראות.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>כותרת הבקר</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>הצגת בורר הפרופיל הפעיל</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>כרטיסים</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>כפתורים בתחתית</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>פתיחת משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>פתיחת נתוני הבקר</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>עוצמה</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>טווח מרבי של מקלון הג׳יירו</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>הפעלה: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>פרופיל אוטומטי: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>פרופיל זמני: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>כדי לשנות הגדרות אלה, יש לפתוח את הפרופיל הפעיל בעורך.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>כיבוי אוטומטי דרך Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>לפי הפרופיל</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>הגדרת זמן חוסר פעילות אחיד לבקרי Bluetooth נתמכים בכל הפרופילים. בחירה ב־0 דקות מבטלת את הכיבוי האוטומטי במצב כללי.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>זמן חוסר פעילות (דקות)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>הגדרת הכיבוי האוטומטי הכללית של Bluetooth מקבלת עדיפות.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>מצב משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>כבוי כאשר {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>קלט בזמן אמת אינו זמין</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>מצב כיבוי</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הגדרת הכיבוי האוטומטי דרך Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>רגישות עכבר</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>לחיצה בצד שמאל של משטח המגע</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>לחיצה בצד ימין של משטח המגע</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>כיצד DS4Windows משתמש בתנועת הבקר.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ו־USB/IP מספקים את הבקר הווירטואלי שהמשחקים מזהים. Windows מבקש אישור מנהל מערכת במהלך ההתקנה או התיקון.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>חיבור בקר</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>לחיבור USB השתמשו בכבל להעברת נתונים. אם הבקר לא מופיע, ודאו שהסוג שלו מופעל באפשרויות ההתקן.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>לחיבור Bluetooth העבירו את הבקר למצב צימוד ופתחו את הגדרות Bluetooth של Windows. חלק מבקרי Nintendo מצומדים דרך DS4Windows. במדריך ההתחלה מופיעים השלבים עבור הדגם שלכם.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>פתחו הגדרות ← רכיבים כדי לראות את השלב הבא בשחזור USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>התקנת HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>התקנת FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>מותקן</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>המצב אינו זמין</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>אישור מנהל המערכת בוטל.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>מנהל ההתקן הותקן. הפעילו מחדש את Windows לסיום ההתקנה.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>מנהל ההתקן הותקן. עצרו והפעילו מחדש את שירות הבקרים כדי להשתמש בו.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>התקנת מנהלי התקנים אינה זמינה במעבדה הניידת.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>פלט הבקר הווירטואלי הושהה לפי בחירת המשתמש</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER מוכן</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>יש להגדיר את VIIPER ואת usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>ניתוב השמעה</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>בחרו בשמע המשחק כדי להשמיע צלילים שנשלחים לבקר הווירטואלי, או בחרו בפלט שמע של Windows כדי להזרים את כל מה שמושמע בהתקן הזה.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>עיבוד שמע לרמקול ב־Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>ניתוב מיקרופון מדור קודם</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>נורית ההשתקה דולקת כאשר יעדי השמע שנבחרו מושתקים.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>לא זוהה</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>מושהה</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>לבקר הזה אין אפשרויות ייחודיות.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>פריסת כרטיסים</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>משתנה</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>עמודה אחת</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>שתי עמודות</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>שינוי סדר הכרטיסים</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>עמודה שמאלית</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>עמודה ימנית</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>נעילת מיקומי הכרטיסים</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>גרירה להזזת הכרטיס</value></data>
 </root>

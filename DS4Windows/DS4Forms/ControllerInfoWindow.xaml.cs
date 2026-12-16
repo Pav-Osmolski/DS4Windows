@@ -1,10 +1,13 @@
 using System;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using DS4Windows;
+using DS4WinWPF.Translations;
 
 namespace DS4WinWPF.DS4Forms;
 
@@ -25,6 +28,7 @@ public partial class ControllerInfoWindow : Window
         Title = heading.Text = UiText.Get("Controller info");
         physicalTab.Header = UiText.Get("Physical controller");
         emulatedTab.Header = UiText.Get("Emulated controller");
+        firmwareButton.Content = Strings.ResourceManager.GetString("ControllerFirmwareUpdates");
         refreshButton.Content = UiText.Get("Refresh");
         copyButton.Content = UiText.Get("Copy info");
         closeButton.Content = UiText.Get("Close");
@@ -114,6 +118,41 @@ public partial class ControllerInfoWindow : Window
     }
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
+
+    private void Firmware_Click(object sender, RoutedEventArgs e)
+    {
+        string guide = snapshot?.Physical.FirmwareGuide;
+        if (!physicalTab.IsSelected || guide == null) return;
+
+        if (guide == ControllerFirmwareGuide.PlayStationAccessories)
+        {
+            foreach (var folder in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
+            {
+                string programFiles = Environment.GetFolderPath(folder);
+                if (string.IsNullOrEmpty(programFiles)) continue;
+
+                string path = Path.Combine(programFiles, "Sony", "PlayStationAccessories", "PlayStationAccessories.exe");
+                if (File.Exists(path) && TryOpenFirmwareTarget(path)) return;
+            }
+        }
+
+        if (!TryOpenFirmwareTarget(guide))
+            statusText.Text = Strings.ResourceManager.GetString("ControllerFirmwareOpenFailed");
+    }
+
+    private static bool TryOpenFirmwareTarget(string target)
+    {
+        try
+        {
+            using var process = Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+            return true;
+        }
+        catch (Exception error) when (error is Win32Exception or InvalidOperationException or System.Security.SecurityException)
+        {
+            return false;
+        }
+    }
+
     private void Copy_Click(object sender, RoutedEventArgs e)
     {
         if (snapshot == null) return;

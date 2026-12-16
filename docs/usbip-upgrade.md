@@ -1,8 +1,8 @@
 # usbip-win2 0.9.8.1 upgrade
 
 DS4Windows requires the official Windows x64 usbip-win2 **0.9.8.1** package.
-Use the VIIPER version bundled with your DS4Windows release. DS4Windows 5.0.84
-pairs this driver with VIIPER 0.1.19.
+The current DS4Windows installer and portable ZIP include this driver and
+the matching VIIPER backend. [Download and setup](getting-started.md)
 
 ## Upgrade and restart
 

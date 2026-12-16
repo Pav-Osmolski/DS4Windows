@@ -1,13 +1,19 @@
-# Generic Joystick development
+# Generic Joystick design and development record
+
+Generic Joystick shipped in
+[DS4Windows 5.0.84](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.84).
+The design and migration rules below describe the released output. The lab
+results refer to the builds identified in each entry. See the
+[setup guide](directinput-preview-guide.md) and the
+[release record](directinput-release-checklist.md).
 
 ## Fixed sixteen-button design (2026-10-26)
 
-The current DS4Windows feature uses one fixed shape: six axes, sixteen buttons
-and one POV hat. Standard 5.0.84 packages pair with VIIPER 0.1.19 and use
-[1209:D10C](https://pid.codes/1209/D10C/). See the
-[release checklist](directinput-release-checklist.md) for the current evidence
-and pending Windows and game checks. Dated results below describe their
-original test builds.
+Generic Joystick uses six axes, sixteen buttons and one POV hat, with USB
+identity [1209:D10C](https://pid.codes/1209/D10C/). Use the backend bundled with
+your DS4Windows package. The [release record](directinput-release-checklist.md)
+covers the published 5.0.84 and VIIPER 0.1.19 packages. Dated results below
+refer to the builds tested at the time.
 
 New profiles retain buttons 1–12 in their existing order, with PS/Guide on 13,
 touchpad click on 14 and 15–16 unassigned. The numbered-button editor can assign
@@ -328,7 +334,7 @@ layout, and refreshes its file-ownership list after moving the translations.
 
 ## Normal-release preparation (2026-10-15)
 
-The next stage is tracked in the [release checklist](directinput-release-checklist.md).
+The [release record](directinput-release-checklist.md) covers what shipped after this stage.
 The tested twelve-button prototype is the first release target. A concrete
 pid.codes request was submitted with owner authorization as
 [PR #1317](https://github.com/pidcodes/pidcodes.github.com/pull/1317) on 2026-10-15.
@@ -336,10 +342,9 @@ At that point the request covered twelve buttons, with sixteen buttons available
 only in the lab. The submitted request was later amended to sixteen buttons and
 approved on 2026-11-25.
 
-Normal automatic HidHide already recognizes the joystick through the common
-VIIPER output path. Its behaviour remains untested for this output because the
-isolated preview deliberately bypasses system integration. Production identity,
-normal matched packaging and that validation must precede lifting the gate.
+The isolated preview bypassed managed HidHide. The release plan called for
+production USB identity, normal matched packaging and checks of the managed
+HidHide path. The 5.0.84 portable test later showed that path applying a rule.
 
 The [integration audit](directinput-integration-audit.md) records the reviewed
 selectors, status, profile lifetime, backend compatibility and packaging paths.
@@ -372,8 +377,8 @@ observations and removes only imports proven to belong to its allocated buses.
 Local validation: 7,392 DS4Windows tests passed, 12 existing opt-in tests skipped;
 VIIPER's full Go suite passed. Native probe builds/self-tests, lab ownership and
 failure-path checks, and synthetic pair matching/lifecycle checks passed.
-**The new Windows two-device run is pending owner validation.** This substitutes
-for a two-physical-controller test only at the virtual-device boundary. Physical
+The Windows two-device run was awaiting owner validation at this stage. It
+exercised the virtual-device boundary with synthetic input. Physical
 USB/Bluetooth reconnects, normal HidHide and saved game bindings remain separate
 checks. Preview identities and the production activation gate remain unchanged.
 
@@ -563,7 +568,7 @@ These messages are not described as entirely error-free application stdout.
 Copies of both report ZIPs are retained in the enclosing workspace's `outputs`
 directory. This follow-up does not validate normal installed HidHide, removal
 of duplicate physical input, production USB identity or multi-controller GUID
-persistence. Those remain separate release acceptance requirements.
+persistence. Those cases require separate checks on a normal installation.
 
 ### Normal package composition proof
 
