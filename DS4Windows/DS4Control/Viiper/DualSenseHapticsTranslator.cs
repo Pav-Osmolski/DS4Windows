@@ -18,9 +18,11 @@ namespace DS4Windows
         public static void Translate(byte[] feedback, int feedbackLength,
             int reportOffset, out byte lightFast, out byte heavySlow)
         {
-            lightFast = feedback != null && feedbackLength > 1 ? feedback[1] :
+            // V5 compact feedback keeps the DualSense-compatible motors in
+            // wire order: small/right first, large/left second.
+            lightFast = feedback != null && feedbackLength > 0 ? feedback[0] :
                 (byte)0;
-            heavySlow = feedback != null && feedbackLength > 0 ? feedback[0] :
+            heavySlow = feedback != null && feedbackLength > 1 ? feedback[1] :
                 (byte)0;
             if (feedback == null || reportOffset < 0 || reportOffset >= feedbackLength)
             {
