@@ -118,6 +118,8 @@ public sealed class ReportDiagnosticsIntegrationTests
                 .SetValue(service, states);
             typeof(ControlService).GetField("tempStrings", BindingFlags.Instance | BindingFlags.NonPublic)
                 .SetValue(service, new string[Global.MAX_DS4_CONTROLLER_COUNT]);
+            typeof(ControlService).GetField("controllerInputPowerRequest", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(service, new ControllerInputPowerRequest());
             ReportDiagnosticsSnapshot delivered = default;
             using var worker = new ReportDiagnosticsWorker(1, snapshot => delivered = snapshot, startWorker: false);
             worker.Resume();

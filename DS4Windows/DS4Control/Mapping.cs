@@ -2939,14 +2939,16 @@ namespace DS4Windows
         }
 
         internal static void MapCustom(int device, DS4State cState, DS4State mappedState, DS4StateExposed exposed,
-            Mouse touch, ControlService service, DS4State physicalActionState, MouseStickIntent intent) =>
-            MapCustom(device, cState, mappedState, exposed, touch, service, Stopwatch.GetTimestamp(), physicalActionState, intent);
+            Mouse touch, ControlService service, DS4State physicalActionState, MouseStickIntent intent,
+            TouchpadClickSides inputTouchpadClicks = TouchpadClickSides.None) =>
+            MapCustom(device, cState, mappedState, exposed, touch, service, Stopwatch.GetTimestamp(),
+                physicalActionState, intent, inputTouchpadClicks);
 
         // Deterministic clock seam for the same production mapper; tests never
         // need to sleep or inject input into Windows to verify a camera turn.
         internal static void MapCustom(int device, DS4State cState, DS4State MappedState, DS4StateExposed eState,
             Mouse tp, ControlService ctrl, long calibrationTimestamp, DS4State physicalActionState = null,
-            MouseStickIntent? mouseIntent = null)
+            MouseStickIntent? mouseIntent = null, TouchpadClickSides inputTouchpadClicks = TouchpadClickSides.None)
         {
             /* TODO: This method is slow sauce. Find ways to speed up action execution */
             double tempMouseDeltaX = 0.0;
@@ -2973,6 +2975,11 @@ namespace DS4Windows
                     Switch2JoyConLeftIrMouseActivationThreshold[device],
                 rightIrThreshold: Global.
                     Switch2JoyConRightIrMouseActivationThreshold[device]);
+            if (inputTouchpadClicks != TouchpadClickSides.None)
+            {
+                fieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
+                outputfieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
+            }
             bool mapsDualShock3Pressure = Global.OutContType[device].Normalize() == OutContType.ViiperDS3;
             outputfieldMapping.MappedDS3Pressure = default;
             if (mapsDualShock3Pressure)

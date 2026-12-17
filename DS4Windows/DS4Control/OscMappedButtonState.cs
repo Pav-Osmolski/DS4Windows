@@ -6,11 +6,13 @@ namespace DS4Windows;
 internal sealed class OscMappedButtonState
 {
     private const int MaxPendingReports = 32;
-    private readonly Queue<ulong> pending = new();
+    private readonly Queue<(ulong Buttons, TouchpadClickSides DirectClicks)> pending = new();
     private DS4Device owner;
     private long profileRevision;
     private ulong desired;
     private ulong presented;
+    private TouchpadClickSides desiredDirectClicks;
+    private TouchpadClickSides presentedDirectClicks;
 
     internal void Set(DS4Device source, long revision, DS4Controls control, bool pressed)
     {
@@ -21,18 +23,40 @@ internal sealed class OscMappedButtonState
             ulong next = pressed ? desired | flag : desired & ~flag;
             if (next == desired) return;
 
-            if (pending.Count == MaxPendingReports) pending.Clear();
-            pending.Enqueue(next);
             desired = next;
+            QueueDesiredState();
         }
     }
 
-    internal ulong Read(DS4Device source, long revision)
+    internal void SetDirectTouchpadClick(DS4Device source, long revision,
+        TouchpadClickSides side, bool pressed)
     {
         lock (pending)
         {
             MatchOwner(source, revision);
-            if (pending.TryDequeue(out ulong next)) presented = next;
+            TouchpadClickSides next = pressed ? desiredDirectClicks | side : desiredDirectClicks & ~side;
+            if (next == desiredDirectClicks) return;
+
+            desiredDirectClicks = next;
+            QueueDesiredState();
+        }
+    }
+
+    private void QueueDesiredState()
+    {
+        if (pending.Count == MaxPendingReports) pending.Clear();
+        pending.Enqueue((desired, desiredDirectClicks));
+    }
+
+    internal ulong Read(DS4Device source, long revision) => Read(source, revision, out _);
+
+    internal ulong Read(DS4Device source, long revision, out TouchpadClickSides directClicks)
+    {
+        lock (pending)
+        {
+            MatchOwner(source, revision);
+            if (pending.TryDequeue(out var next)) (presented, presentedDirectClicks) = next;
+            directClicks = presentedDirectClicks;
             return presented;
         }
     }
@@ -52,6 +76,7 @@ internal sealed class OscMappedButtonState
         profileRevision = revision;
         pending.Clear();
         desired = presented = 0;
+        desiredDirectClicks = presentedDirectClicks = TouchpadClickSides.None;
     }
 
     internal static bool TryReadCommand(string name, object argument,
@@ -76,6 +101,8 @@ internal sealed class OscMappedButtonState
             "options" => DS4Controls.Options,
             "share" => DS4Controls.Share,
             "ps" => DS4Controls.PS,
+            "touchleft" => DS4Controls.TouchLeft,
+            "touchright" => DS4Controls.TouchRight,
             _ => DS4Controls.None,
         };
         int value = argument switch
@@ -90,6 +117,10 @@ internal sealed class OscMappedButtonState
     }
 
     private static ulong Flag(DS4Controls control) => 1UL << (int)control;
+
+    internal static TouchpadClickSides GetMappedTouchpadClicks(ulong buttons) =>
+        ((buttons & Flag(DS4Controls.TouchLeft)) != 0 ? TouchpadClickSides.Left : TouchpadClickSides.None) |
+        ((buttons & Flag(DS4Controls.TouchRight)) != 0 ? TouchpadClickSides.Right : TouchpadClickSides.None);
 
     internal static void Apply(DS4State state, ulong buttons)
     {

@@ -30,9 +30,11 @@ internal sealed class HidHideOwnershipStore : IDisposable
     private readonly FileStream lease;
     private readonly Func<string, bool> live;
 
-    internal static HidHideOwnershipStore Create() => new(Path.Combine(
+    private static string DefaultDirectory => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "DS4Windows", "HidHideOwnership"));
+        "DS4Windows", "HidHideOwnership");
+
+    internal static HidHideOwnershipStore Create() => new(DefaultDirectory);
 
     internal HidHideOwnershipStore(string directory, Func<string, bool> isLive = null)
     {
@@ -41,13 +43,40 @@ internal sealed class HidHideOwnershipStore : IDisposable
         this.directory = Path.GetFullPath(directory);
         Directory.CreateDirectory(this.directory);
         lease = new FileStream(LeasePath(owner), FileMode.CreateNew,
-            FileAccess.ReadWrite, FileShare.Read);
+            FileAccess.ReadWrite, FileShare.Read, bufferSize: 1, FileOptions.DeleteOnClose);
         live = isLive ?? IsLive;
     }
 
     internal string Owner => owner;
     internal string RecoveryDirectory => directory;
     private string LeasePath(string id) => Path.Combine(directory, id + ".lease");
+
+    internal static void CleanupAbandonedLeases() => CleanupAbandonedLeases(DefaultDirectory);
+
+    internal static void CleanupAbandonedLeases(string directory)
+    {
+        if (!Path.IsPathFullyQualified(directory) || !Directory.Exists(directory)) return;
+
+        try
+        {
+            var options = new EnumerationOptions { AttributesToSkip = FileAttributes.ReparsePoint };
+            foreach (string path in Directory.EnumerateFiles(directory, "*.lease", options))
+            {
+                if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(path), "N", out _)) continue;
+                try
+                {
+                    // Delete only after obtaining an exclusive handle. A running
+                    // copy (including an older build) keeps this open for its lifetime.
+                    using var abandoned = new FileStream(path, FileMode.Open,
+                        FileAccess.ReadWrite, FileShare.None, bufferSize: 1, FileOptions.DeleteOnClose);
+                }
+                catch (IOException) { } // Locked, removed by another copy, or unavailable.
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+        catch (IOException) { } // Cleanup is best effort and must not block startup.
+        catch (UnauthorizedAccessException) { }
+    }
 
     private bool IsLive(string id)
     {
