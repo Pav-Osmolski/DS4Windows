@@ -77,14 +77,15 @@ def main():
     shutil.copytree(ROOT / "docs/images", STAGE / "docs/images", dirs_exist_ok=True)
     shutil.copytree(ROOT / "website/assets", STAGE / "assets", dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("README.md"))
-    shutil.copyfile(ROOT / "website/index.md", STAGE / "index.md")
     # Keep ownership-verification files available at the project site root.
     shutil.copytree(ROOT / "website/static", STAGE, dirs_exist_ok=True)
     version = ET.parse(ROOT / "DS4Windows/DS4WinWPF.csproj").findtext(".//Version")
     (STAGE / "assets/release.json").write_text(json.dumps({"version": version}), encoding="utf-8")
-    # The homepage uses one source of version truth as well.
-    index = (STAGE / "index.md").read_text(encoding="utf-8")
-    (STAGE / "index.md").write_text(index.replace("template: home.html", f"template: home.html\nrelease_version: '{version}'"), encoding="utf-8")
+    homepage = yaml.safe_load((ROOT / "website/home.yml").read_text(encoding="utf-8"))
+    homepage["release_version"] = version
+    (STAGE / "index.md").write_text(
+        "---\n" + yaml.safe_dump(homepage, sort_keys=False) + "---\n", encoding="utf-8"
+    )
     (STAGE / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://pav-osmolski.github.io/DS4Windows/sitemap.xml\n", encoding="utf-8")
     print(f"Staged {len(documents)} canonical documentation pages for DS4Windows {version}.")
 

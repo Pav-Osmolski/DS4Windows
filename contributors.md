@@ -20,6 +20,7 @@ that help maintain this fork.
 | --- | --- |
 | [SundayMoments](https://github.com/SundayMoments) | [DS5 Bridge](https://github.com/SundayMoments/DS5_Bridge): Audio Haptics processing/settings, Trigger Lab settings/percentage mapping, process-loopback activation and the DualSense artwork adaptation. See [attribution and terms](DS5-BRIDGE-NOTICE.txt). |
 | [meiameiameia](https://github.com/meiameiameia) | Profile-save and rename safety, virtual-controller removal, Bluetooth disconnect and touchpad-click fixes. |
+| [Tsudrat](https://github.com/Tsudrat) | [DualSense-to-DualShock 4 rumble motor order fix and regression tests (#210)](https://github.com/Pav-Osmolski/DS4Windows/pull/210). |
 | [petemess95](https://github.com/petemess95) | Reusing the profile XML serializer to reduce profile-switching overhead. |
 | [Cameron Beeley (anagnorisis2peripeteia)](https://github.com/anagnorisis2peripeteia) | OpenRGB and HidHide contributions credited upstream, plus settings, macro and profile-migration regression coverage. |
 | [Gabarsolon](https://github.com/Gabarsolon) and [Remus](https://github.com/Remus) | DSX game-mod compatibility contribution and associated VIIPER packaging fixes, recorded in upstream PR #86 and its commit authorship. |
@@ -60,10 +61,12 @@ testing for this fork:
 | [gubbywumpus](https://github.com/gubbywumpus) | [DualSense Edge paddle and Fn button mapping feedback (#159)](https://github.com/Pav-Osmolski/DS4Windows/issues/159). |
 | [helloeaw](https://github.com/helloeaw) | [Macro and stick-to-mouse timing reports (#152)](https://github.com/Pav-Osmolski/DS4Windows/issues/152), [macro editor feedback (#171)](https://github.com/Pav-Osmolski/DS4Windows/issues/171) and [OSC mapped button request and test script (#172)](https://github.com/Pav-Osmolski/DS4Windows/issues/172). |
 | [Hugs288](https://github.com/Hugs288) | [Automatic stick recalibration report covering multiple entry points (#201)](https://github.com/Pav-Osmolski/DS4Windows/issues/201). |
+| [IdanHero](https://github.com/IdanHero) | [Display sleep during controller use (#211)](https://github.com/Pav-Osmolski/DS4Windows/issues/211). |
 | [Jaashin](https://github.com/Jaashin) | [Wired DualSense Audio Haptics logs and testing across rumble modes (#197)](https://github.com/Pav-Osmolski/DS4Windows/issues/197). |
 | [jrnunes82](https://github.com/jrnunes82) | [Windows Code Integrity events for a VIIPER startup failure (upstream #161)](https://github.com/hbashton/DS4Windows/issues/161). |
+| [jusseppe88](https://github.com/jusseppe88) | [Compared Bluetooth timing with one and four DualSense controllers (#209)](https://github.com/Pav-Osmolski/DS4Windows/issues/209). |
 | [KashifRehmanPK](https://github.com/KashifRehmanPK) | [USB DualSense speaker cutout when applying a profile (#169)](https://github.com/Pav-Osmolski/DS4Windows/issues/169). |
-| [LostYellowGamer](https://github.com/LostYellowGamer) | [Keyboard triggers for Special Actions (#198)](https://github.com/Pav-Osmolski/DS4Windows/issues/198), [macro tap timing (#177)](https://github.com/Pav-Osmolski/DS4Windows/issues/177) and [macro editor window persistence (#180)](https://github.com/Pav-Osmolski/DS4Windows/issues/180). |
+| [LostYellowGamer](https://github.com/LostYellowGamer) | [Keyboard triggers for Special Actions (#198)](https://github.com/Pav-Osmolski/DS4Windows/issues/198), [macro tap timing (#177)](https://github.com/Pav-Osmolski/DS4Windows/issues/177), [macro editor window persistence (#180)](https://github.com/Pav-Osmolski/DS4Windows/issues/180) and [OSC touchpad clicks (#207)](https://github.com/Pav-Osmolski/DS4Windows/issues/207). |
 | [mrmetal8](https://github.com/mrmetal8) | [DualSense USB Audio Haptics profile, playback logs and retests (#167)](https://github.com/Pav-Osmolski/DS4Windows/issues/167). |
 | [pawrequest](https://github.com/pawrequest) | [VIIPER port conflict logs (#190)](https://github.com/Pav-Osmolski/DS4Windows/issues/190), [Overview gyro calibration shortcut (#173)](https://github.com/Pav-Osmolski/DS4Windows/issues/173) and [calibration result feedback (#174)](https://github.com/Pav-Osmolski/DS4Windows/issues/174). |
 | [philtuff](https://github.com/philtuff) | [Light and Heavy rumble test reproduction (#185)](https://github.com/Pav-Osmolski/DS4Windows/issues/185). |

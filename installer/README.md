@@ -19,12 +19,19 @@ An access-denied stop leaves DS4Windows open with actionable guidance.
 Installed startup tasks continue to target the verified installed broker;
 portable repair stays in the portable folder.
 
+From the repository root, follow [Publish and package](../docs/development.md#publish-and-package)
+through the post-build step, then compose the installer from the staged app.
+Use the same `$localPackageVersion` as the post-build step. The installer build
+checks it against `DS4Windows.release` in the staged directory.
+
 ```powershell
+[xml]$appProject = Get-Content -Raw .\DS4Windows\DS4WinWPF.csproj
+$productVersion = $appProject.SelectSingleNode("/Project/PropertyGroup/AssemblyVersion").InnerText
 .\installer\build-installer.ps1 `
-  -PublishRoot .\bin\x64\Release\output `
-  -ProductVersion 5.0.14.0 `
-  -BundleVersion 5.0.14.0 `
-  -DisplayVersion 5.0.14 `
+  -PublishRoot .\bin\x64\Release\DS4Windows `
+  -ProductVersion $productVersion `
+  -BundleVersion $productVersion `
+  -DisplayVersion $localPackageVersion `
   -SkipApplicationPublish
 ```
 
@@ -37,7 +44,7 @@ repair host records failures that occur before its helper starts in
 `%ProgramData%\DS4Windows\Installer\viiper-setup-host.log`.
 One transaction ID is preserved across Burn, setup actions, the infrastructure
 backend, and reboot resume so those logs can be correlated without timestamp
-guesswork.
+guesswork. For setup checks from the app, see [Controller/Driver Setup](../docs/user-guide.md#controllerdriver-setup).
 
 Installer composition also runs a non-mutating startup-task simulation. It
 schema-parses the exact-SID XML in memory, mocks registration and verification,
