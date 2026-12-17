@@ -56,6 +56,7 @@ namespace DS4Windows
             new ViiperOutDevice[MAX_DS4_CONTROLLER_COUNT];
         private readonly object playStationFeatureOutputLock = new object();
         private readonly GameBarIntegration gameBarIntegration = new GameBarIntegration();
+        private readonly ControllerInputPowerRequest controllerInputPowerRequest = new();
         private readonly object hidHideSessionLock = new object();
         private readonly object hidHideDriverMutationLock = new object();
         private readonly HidHideManagedDeviceRegistry<DS4Device>
@@ -629,6 +630,17 @@ namespace DS4Windows
                         break;
                     case "share":
                         oscState[stateInd].Share = buttonBool;
+                        break;
+                    case "touchleft":
+                    case "touchright":
+                        if (Volatile.Read(ref running) && isUsingOSCServer() &&
+                            DS4Controllers[stateInd] is { PrimaryDevice: true, IsRemoved: false, IsRemoving: false } touchOwner)
+                        {
+                            oscMappedButtons[stateInd].SetDirectTouchpadClick(touchOwner,
+                                Global.ReadProfileSwitchRevision(stateInd),
+                                command[4] == "touchleft" ? TouchpadClickSides.Left : TouchpadClickSides.Right,
+                                buttonBool);
+                        }
                         break;
                 }
             }
@@ -2920,6 +2932,7 @@ namespace DS4Windows
 
                 StartupDiag("ControlService.Start setting running=true");
                 running = true;
+                controllerInputPowerRequest.Start();
                 StartGameBarStateTimer();
                 if (!switch2ProUsbProductionCoordinator.TryStart(
                         inputServiceGeneration))
@@ -3248,6 +3261,7 @@ namespace DS4Windows
                     runHotPlug = false;
                     inServiceTask = true;
                     StopGameBarStateTimer();
+                    controllerInputPowerRequest.Stop();
                     StopAllGameBarCompatibilityOutputs();
                     StartupDiag("ControlService.Stop PreServiceStop begin");
                     batteryAlerts?.Stop();
@@ -4251,7 +4265,8 @@ namespace DS4Windows
                 bool silentHapticsCarrier =
                     RequiresDualSenseBluetoothMediaCarrier(
                         dualsense.ConnectionType, speakerEnabled,
-                        audioHapticsEnabled, playStationFeatureOutputType);
+                        audioHapticsEnabled, playStationFeatureOutputType,
+                        audioOnlySidecar: playStationFeatureOutput?.IsAudioOnlySidecar == true);
                 bool mediaCarrierEnabled = speakerEnabled ||
                     silentHapticsCarrier;
                 string speakerCaptureEndpointId =
@@ -4460,7 +4475,8 @@ namespace DS4Windows
 
         internal static bool RequiresDualSenseBluetoothMediaCarrier(
             ConnectionType connectionType, bool speakerEnabled,
-            bool audioHapticsEnabled, OutContType outputType)
+            bool audioHapticsEnabled, OutContType outputType,
+            bool audioOnlySidecar = false)
         {
             if (connectionType != ConnectionType.BT || speakerEnabled)
             {
@@ -4468,9 +4484,11 @@ namespace DS4Windows
             }
 
             outputType = outputType.Normalize();
-            return audioHapticsEnabled ||
-                outputType == OutContType.ViiperDualSense ||
-                outputType == OutContType.ViiperDualSenseEdge;
+            // A companion exposes audio alongside another gamepad persona.
+            // Its microphone and received rear-channel feedback have their
+            // own paths through the shared physical Bluetooth transport.
+            return audioHapticsEnabled || (!audioOnlySidecar &&
+                outputType is OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge);
         }
 
         internal bool IsControllerHeadsetOnlyAudio(int index)
@@ -6039,8 +6057,11 @@ namespace DS4Windows
                 return;
             }
 
-            gameBarStateTimer = new System.Threading.Timer(_ => UpdateGameBarState(),
-                null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
+            gameBarStateTimer = new System.Threading.Timer(_ =>
+            {
+                controllerInputPowerRequest.Update(Environment.TickCount64);
+                UpdateGameBarState();
+            }, null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
         }
 
         private void StopGameBarStateTimer()
@@ -6158,6 +6179,9 @@ namespace DS4Windows
                     tempControlState = CurrentState[ind];
                 }
 
+                if (device.isSynced() && ReferenceEquals(Volatile.Read(ref DS4Controllers[ind]), device))
+                    controllerInputPowerRequest.ObserveInput(cState, Environment.TickCount64);
+
                 DS4State pState = projectedPreviousState ?? device.getPreviousStateRef();
                 //device.getPreviousState(PreviousState[ind]);
                 //DS4State pState = PreviousState[ind];
@@ -6235,13 +6259,16 @@ namespace DS4Windows
                 cState = Mapping.SetCurveAndDeadzone(ind, cState, TempState[ind], device,
                     out Mapping.MouseStickIntent mouseStickIntent);
 
+                TouchpadClickSides oscMappedTouchpadClicks = TouchpadClickSides.None;
+                TouchpadClickSides oscDirectTouchpadClicks = TouchpadClickSides.None;
                 if (isUsingOSCServer())
                 {
                     if (recordingMacro)
                         oscMappedButtons[ind].Clear(device);
                     else
                     {
-                        ulong oscButtons = oscMappedButtons[ind].Read(device, Global.ReadProfileSwitchRevision(ind));
+                        ulong oscButtons = oscMappedButtons[ind].Read(device,
+                            Global.ReadProfileSwitchRevision(ind), out oscDirectTouchpadClicks);
                         if (oscButtons != 0)
                         {
                             DS4State mappedOscSource = oscMappedRawState[ind];
@@ -6249,6 +6276,7 @@ namespace DS4Windows
                             OscMappedButtonState.Apply(mappedOscSource, oscButtons);
                             physicalActionState = mappedOscSource;
                             OscMappedButtonState.Apply(cState, oscButtons);
+                            oscMappedTouchpadClicks = OscMappedButtonState.GetMappedTouchpadClicks(oscButtons);
                         }
                     }
                 }
@@ -6271,7 +6299,8 @@ namespace DS4Windows
                         oscMonitoringPending = true;
                     }
 
-                    Mapping.MapCustom(ind, cState, tempMapState, ExposedState[ind], touchPad[ind], this, physicalActionState, mouseStickIntent);
+                    Mapping.MapCustom(ind, cState, tempMapState, ExposedState[ind], touchPad[ind], this,
+                        physicalActionState, mouseStickIntent, oscMappedTouchpadClicks);
                     deferredDiagnostics.Switch2MouseMapperRan = true;
 
                     // Mapping owns controls; same-report physical metadata,
@@ -6293,6 +6322,16 @@ namespace DS4Windows
                     // deferred gyro/touch contribution when mapping resumes.
                     Mapping.DiscardPostMapStickData(ind);
                     Mapping.ResetFlickStickCalibration(ind);
+                }
+
+                if (oscDirectTouchpadClicks != TouchpadClickSides.None)
+                {
+                    // Direct OSC clicks are output controls. Keep the current input snapshot intact.
+                    DS4State outputState = MappedState[ind];
+                    if (!ReferenceEquals(cState, outputState))
+                        cState.CopyTo(outputState);
+                    outputState.OutputTouchpadClickSides |= oscDirectTouchpadClicks;
+                    cState = outputState;
                 }
 
                 if (!useDInputOnly[ind])

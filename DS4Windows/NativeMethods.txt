@@ -7,6 +7,11 @@ CreateEvent
 WaitForSingleObject
 GetOverlappedResult
 GetOverlappedResultEx
+PowerCreateRequest
+PowerSetRequest
+PowerClearRequest
+POWER_REQUEST_CONTEXT_VERSION
+POWER_REQUEST_CONTEXT_FLAGS
 
 WIN32_ERROR
 FILE_CREATION_DISPOSITION

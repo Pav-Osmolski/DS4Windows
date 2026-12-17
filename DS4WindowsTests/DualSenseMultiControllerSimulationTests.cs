@@ -76,6 +76,24 @@ public sealed class DualSenseMultiControllerSimulationTests
             "The comparison also needs Audio Haptics disabled.");
     }
 
+    [TestMethod]
+    [DataRow((int)OutContType.ViiperX360)]
+    [DataRow((int)OutContType.ViiperXboxOne)]
+    [DataRow((int)OutContType.ViiperSwitch2Pro)]
+    public void DualSenseAudioOnlyCompanionDoesNotKeepAnUnusedSpeakerClock(int primaryOutput)
+    {
+        var companion = PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
+            InputDeviceType.DualSense, ConnectionType.BT, 0x054C, 0x0CE6,
+            (OutContType)primaryOutput, dInputOnly: false);
+        Assert.AreEqual(OutContType.ViiperDualSense, companion);
+        Assert.IsFalse(ControlService.RequiresDualSenseBluetoothMediaCarrier(
+            ConnectionType.BT, speakerEnabled: false, audioHapticsEnabled: false,
+            companion, audioOnlySidecar: true));
+        Assert.IsTrue(ControlService.RequiresDualSenseBluetoothMediaCarrier(
+            ConnectionType.BT, speakerEnabled: false, audioHapticsEnabled: true,
+            companion, audioOnlySidecar: true));
+    }
+
     private static DualSenseDevice Device()
     {
         var hid = (HidDevice)RuntimeHelpers.GetUninitializedObject(typeof(HidDevice));

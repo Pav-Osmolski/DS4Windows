@@ -157,6 +157,12 @@ namespace DS4Windows
             PopulateFieldMapping(cState, exposeState, tp, priorMouse);
         }
 
+        internal void ApplyTouchpadClicks(TouchpadClickSides clicks)
+        {
+            buttons[(int)DS4Controls.TouchLeft] |= (clicks & TouchpadClickSides.Left) != 0;
+            buttons[(int)DS4Controls.TouchRight] |= (clicks & TouchpadClickSides.Right) != 0;
+        }
+
         public void PopulateFieldMapping(DS4State cState,
             DS4StateExposed exposeState, Mouse tp, bool priorMouse = false,
             Switch2.Switch2IrActivationThreshold leftIrThreshold =

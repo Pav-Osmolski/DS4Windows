@@ -1,5 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Reflection;
 using System.Threading;
 
 namespace DS4Windows.Tests
@@ -296,6 +297,50 @@ namespace DS4Windows.Tests
                 streamUsesAtomicFrames: true, hasPcmSubscriber: false,
                 hasAtomicSubscriber: false, hasRealtimeHaptics: true),
                 "A completed game-haptics generation must not wait for a speaker subscriber.");
+        }
+
+        [TestMethod]
+        [DataRow((int)OutContType.ViiperDS4, (int)ViiperVirtualDeviceType.DualShock4)]
+        [DataRow((int)OutContType.ViiperDualSense, (int)ViiperVirtualDeviceType.DualSense)]
+        public void IdleSpeakerWorkerWakesForAListenerAndNewPcm(int outputType, int deviceType)
+        {
+            const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var output = new ViiperOutDevice((OutContType)outputType,
+                (ViiperVirtualDeviceType)deviceType);
+            var type = typeof(ViiperOutDevice);
+            typeof(OutputDevice).GetField("connected", privateInstance)!.SetValue(output, true);
+            type.GetField("feedbackDispatchStopRequested", privateInstance)!.SetValue(output, false);
+            type.GetField("activeStreamSupportsDirectSpeaker", privateInstance)!.SetValue(output, true);
+            var buffer = (ViiperFeedbackDispatchBuffer)type.GetField(
+                "feedbackDispatchBuffer", privateInstance)!.GetValue(output)!;
+            var queued = (AutoResetEvent)type.GetField(
+                "feedbackSpeakerSignal", privateInstance)!.GetValue(output)!;
+            using var delivered = new AutoResetEvent(false);
+            byte[] block = { 1, 2, 3, 4 };
+
+            try
+            {
+                type.GetMethod("StartFeedbackDispatchWorkers", privateInstance)!.Invoke(output, null);
+                var worker = (Thread)type.GetField(
+                    "feedbackSpeakerDispatchThread", privateInstance)!.GetValue(output)!;
+                bool IsWaiting() => (worker.ThreadState & ThreadState.WaitSleepJoin) != 0;
+                Assert.IsTrue(SpinWait.SpinUntil(IsWaiting, TimeSpan.FromSeconds(2)));
+
+                Assert.IsTrue(buffer.TryEnqueueSpeaker(block, block.Length, generation: 0));
+                output.VirtualSpeakerPcmReceived += (_, _, _) => delivered.Set();
+                Assert.IsTrue(delivered.WaitOne(TimeSpan.FromSeconds(2)),
+                    "Subscriber registration must wake the idle speaker worker.");
+
+                Assert.IsTrue(SpinWait.SpinUntil(IsWaiting, TimeSpan.FromSeconds(2)));
+                Assert.IsTrue(buffer.TryEnqueueSpeaker(block, block.Length, generation: 0));
+                queued.Set();
+                Assert.IsTrue(delivered.WaitOne(TimeSpan.FromSeconds(2)),
+                    "New PCM must wake a subscribed speaker worker with an empty queue.");
+            }
+            finally
+            {
+                output.Disconnect();
+            }
         }
 
         [TestMethod]

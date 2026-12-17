@@ -578,6 +578,9 @@ namespace DS4WinWPF
             bool runningAsAdmin = DS4Windows.Global.IsAdministrator();
             rootHub.LogDebug($"Running as {(runningAsAdmin ? "Admin" : "User")}");
 
+            if (!DS4Windows.PortableLabContext.IsActive)
+                DS4Windows.HidHideOwnershipStore.CleanupAbandonedLeases();
+
             if (DS4Windows.Global.hidHideInstalled)
             {
                 StartupDiag(logger, "CheckHidHidePresence begin");

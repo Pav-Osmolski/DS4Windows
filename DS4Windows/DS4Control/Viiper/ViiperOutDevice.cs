@@ -4218,7 +4218,8 @@ namespace DS4Windows
                                 ref feedbackSpeakerNoSubscriberDeferrals);
                         }
 
-                        feedbackSpeakerSignal.WaitOne(25);
+                        // A new subscriber, queued audio or disconnect wakes this worker.
+                        feedbackSpeakerSignal.WaitOne();
                         continue;
                     }
 
@@ -4226,7 +4227,7 @@ namespace DS4Windows
                         out int length, out long streamItemGeneration,
                         out byte speakerKind, out int targetDeviceIndex))
                     {
-                        feedbackSpeakerSignal.WaitOne(100);
+                        feedbackSpeakerSignal.WaitOne();
                         continue;
                     }
 

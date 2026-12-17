@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.103](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.103) - 2026-12-17
+
+- Correct the motor order when converting DualSense haptics to DualShock 4 rumble. Low-frequency feedback goes to the heavy left motor and higher-frequency feedback goes to the light right motor. Thanks to [@Tsudrat](https://github.com/Tsudrat) for the fix and regression tests in [#210](https://github.com/Pav-Osmolski/DS4Windows/pull/210).
+- Add OSC left and right touchpad clicks. Local mapped presses can run profile bindings and macros. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for requesting this in [#207](https://github.com/Pav-Osmolski/DS4Windows/issues/207).
+- Reduce background audio work on Bluetooth DualSense controllers when speaker streaming and Audio Haptics are off and the virtual audio device is a companion. Also remove idle polling from the shared VIIPER speaker worker. Thanks to [@jusseppe88](https://github.com/jusseppe88) for comparing one- and four-controller setups in [#209](https://github.com/Pav-Osmolski/DS4Windows/issues/209).
+- Keep the display and PC awake during physical controller activity. Windows can resume its normal idle policy five seconds after the last input or when DS4Windows stops the controller service. Thanks to [@IdanHero](https://github.com/IdanHero) for reporting the problem in [#211](https://github.com/Pav-Osmolski/DS4Windows/issues/211).
+- Clear abandoned HidHide lease files on startup and automatically remove new leases when their handles close. Active leases and recovery records are preserved. See [#212](https://github.com/Pav-Osmolski/DS4Windows/pull/212).
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.102](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.102) - 2026-12-15
 
 - Use keyboard keys, including F1 to F24, as Special Action triggers and unload triggers. Combine a key with a controller button to target that controller. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for requesting F-key triggers to switch profiles in [#198](https://github.com/Pav-Osmolski/DS4Windows/issues/198).
