@@ -11,7 +11,7 @@ or app page below. Screenshots use example settings.
 | Choose a physical controller and virtual output | [Compatibility and feature limits](controller-compatibility.md) |
 | Fix detection, double input, missing feedback or updates | [Troubleshooting](troubleshooting.md) |
 | Collect information for an issue | [Log and diagnostics](user-guide.md#log-and-diagnostics), including the [XInput controller test](user-guide.md#xinput-controller-test) |
-| Upgrade the bundled backend | [USB/IP upgrade](usbip-upgrade.md): matching USB/IP driver and restart requirements |
+| Check driver installation or backend readiness | [Controller/Driver Setup](user-guide.md#controllerdriver-setup) and [USB/IP upgrade](usbip-upgrade.md) |
 
 ## Explore the app
 
@@ -47,20 +47,17 @@ and [Log](user-guide.md#log-and-diagnostics).
 
 ## Contribute and maintain
 
-Implementation contracts and dated validation records are intended for
-contributors. Use the feature guides above for everyday setup.
-
 - [Contributing](../contributing.md): reporting bugs, proposing changes and documentation rules.
-- [Development](development.md): pinned SDK, build, both test suites, packaging and code layout.
-- [Dependency maintenance](dependency-maintenance.md): Dependabot coverage, lock-file review and manually maintained components.
-- [Branch audit and cleanup record](../BRANCH-AUDIT.md): dated findings across the three forks and recorded cleanup decisions; recheck live branch tips before further cleanup.
-- [Roadmap](roadmap.md): priorities and proposals, rather than a completed-task list.
-- [Build and test audit](build-test-audit.md): measured pipeline costs, improvements and remaining tradeoffs.
-- [Release process](release-process.md): numeric versions, draft builds and Latest publication.
-- [Installer](../installer/README.md) and [installer validation](INSTALLER_VALIDATION_STRATEGY.md).
-- [Translations](dev/translations.md) and [profile schema reference](dev/profile-schema-reference.md).
-- [Technical reference](reference.md), including [Bluetooth audio/haptics](dualsense-bluetooth-audio-haptics.md) and [protocol contracts](protocols/README.md).
-- [Validation archive](validation/README.md): dated tests and investigations.
+- [Development](development.md): build, test, package and preview the documentation site.
+- [Issue triage](issue-triage.md): title conventions, labels and cross-references.
+- [Release process](release-process.md): numeric versions, candidate builds and publication.
+- [Roadmap](roadmap.md): maintenance priorities and proposals.
+
+## Technical records
+
+- [Technical reference](reference.md): implementation guides, installer and maintenance references, and historical design records.
+- [Runtime and protocol contracts](protocols/README.md): controller input, virtual outputs, transport and feedback.
+- [Validation archive](validation/README.md): test guides, dated results and investigations.
 
 Release history belongs in [CHANGELOG.md](../CHANGELOG.md). Keep one canonical
 page per topic, and link directly to it. A dated investigation describes its

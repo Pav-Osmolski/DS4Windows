@@ -157,3 +157,20 @@ older evidence to make a newer result look like it was tested historically.
 Keep README concise, user instructions in `docs`, and release history in
 CHANGELOG.md. Update links after moves and remove redundant pointer files.
 Preserve substantive historical records, third-party notices and contributor attribution.
+
+The documentation site stages the repository Markdown and builds with the pinned
+packages in [website/requirements.txt](../website/requirements.txt). To run the
+same build and link checks as the Pages workflow, use Python 3.12 from the
+repository root.
+
+```powershell
+python -m venv .pages/venv
+.\.pages\venv\Scripts\python.exe -m pip install -r website/requirements.txt
+.\.pages\venv\Scripts\python.exe website/prepare.py
+.\.pages\venv\Scripts\zensical.exe build --clean
+.\.pages\venv\Scripts\python.exe website/check.py
+```
+
+Edit the source pages in `docs/`. The generated site is written to
+`.pages/site/`. When adding a technical record, link it from the
+[protocol index](protocols/README.md) or [validation archive](validation/README.md).

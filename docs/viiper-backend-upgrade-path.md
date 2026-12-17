@@ -1,48 +1,47 @@
 # VIIPER backend architecture
 
 VIIPER is DS4Windows' only virtual-controller backend. It exposes Xbox 360,
-Xbox One / Series, DualShock 4, DualSense, DualSense Edge, and Switch 2 Pro
-devices through usbip-win2 as complete USB devices, including the applicable
-Sony audio interfaces.
+Xbox One / Series, DualShock 3 and 4, DualSense and Edge, Switch 2 Pro,
+GameCube Controller, and Generic Joystick outputs through usbip-win2. Some
+virtual controllers also expose audio interfaces. See the
+[output compatibility table](controller-compatibility.md#choose-the-controller-the-game-should-see)
+for the features available to games.
 
 ## User setup
 
-DS4Windows checks VIIPER and usbip-win2 at startup. When either component is
-missing, the app offers its bundled self-elevating setup. Setup installs both
-components and registers exact, enabled, highest-privilege `RunVIIPER` and
-`RunDS4Windows` logon tasks before any driver step can require a restart. Once
-the USBIP ABI is ready, setup starts the server and verifies its local API.
-Settings also provides Install / Repair and Refresh actions.
+DS4Windows checks VIIPER and usbip-win2 at startup before automatically
+starting the controller service. Use
+[Controller/Driver Setup](user-guide.md#controllerdriver-setup) to refresh
+both checks or run the bundled setup and repair. Once the USB/IP runtime can
+communicate with the driver, setup can start the backend and verify its local API.
 
-The elevated tasks are rooted explicitly at `\RunVIIPER` and
-`\RunDS4Windows`. The VIIPER executable and managed DS4Windows recovery copy
-live in the dedicated, protected `%ProgramFiles%\DS4Windows` tree; the
-installer never rewrites access controls on an arbitrary ZIP extraction
-directory.
+### Installed startup
 
-Task registration uses a schema-validated Task Scheduler XML definition. Its
-principal contains the already validated target-user SID, `InteractiveToken`
-logon type, and `HighestAvailable` run level; the logon trigger is deliberately
-user-neutral. This avoids the ScheduledTasks CIM provider normalizing a local
-SID to an ambiguous, unqualified account name on some Windows installations.
-Verification enumerates the task library and then matches the exact root path
-and allowlisted name, so an as-yet-unregistered task is ordinary absence rather
-than a misleading failed CIM query. Actual Task Scheduler/CIM failures still
-fail closed.
+The managed VIIPER executable for a standard installation lives in the
+protected `%ProgramFiles%\DS4Windows` tree. When scheduled startup is
+configured, the owned task names are `\RunVIIPER` and `\RunDS4Windows`.
+The app can also start from the current user's **Run at Startup → Program**
+option.
 
-Each new task carries a durable DS4Windows ownership marker. Setup preflights
-both fixed names before a pair registration or removal, upgrades only marked or
-fully verified legacy DS4Windows tasks, and refuses to overwrite, disable, or
-delete a foreign same-name task. A second-name collision therefore cannot
-partially create or remove the first task. Failure containment may disable a
-marker-owned malformed task, but it preserves unmarked foreign tasks.
+The setup task definitions use the verified account SID and an interactive
+logon. The app verifies the task's exact name, executable, and principal
+before reusing or replacing it. Setup checks both names for conflicts before
+applying changes. An unrelated task with the same name requires review.
 
-Install / Repair copies a managed recovery build into Program Files, but its
-`RunDS4Windows` task points to the exact executable that launched setup. If the
-user later opens a different portable copy, DS4Windows asks once for
-administrator confirmation and retargets that task to the newly chosen
-portable executable. Installing VIIPER remains independent of where that
-portable package was extracted.
+When Windows elevates VIIPER using a separate administrator account, a
+standard user can run DS4Windows from their own account. The managed
+installation key lets the installed app and backend authenticate across those
+accounts. An existing installation can repair a detected key mismatch after
+administrator approval. [Authentication troubleshooting](troubleshooting.md#viiper-rejects-the-authentication-key-with-error-401)
+
+### Portable startup
+
+The published portable ZIP identifies itself with `DS4Windows.portable` and
+includes a matching `viiper.exe` beside `DS4Windows.exe`. It keeps its broker
+configuration in `portable-data/VIIPER`, can start its verified broker when
+needed, and leaves installed startup tasks alone. The USB/IP system driver
+remains a shared prerequisite and can require administrator approval to
+install or repair. See [Portable ZIP setup](getting-started.md#portable-zip).
 
 ## Profile migration
 
