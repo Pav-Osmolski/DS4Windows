@@ -6,7 +6,7 @@ For a first installation, download Setup, connect one controller, and check that
 
 ## What you need
 
-- **64-bit Windows.** Windows 11 is the starting point. If you use Windows 10, check which editions support the bundled .NET 10 runtime. [Windows 10 compatibility](development.md#net-10-compatibility)
+- **64-bit Windows.** Windows 11 is recommended. Users have also confirmed that DS4Windows runs on Windows 10 Home and Pro 22H2 (build 19045). [Windows and .NET compatibility](development.md#net-10-compatibility)
 - **A supported controller** and a data-capable USB cable or compatible Bluetooth adapter. [Controller compatibility](controller-compatibility.md)
 - **The Microsoft Visual C++ x64 runtime** and administrator permission to install or repair drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
@@ -42,7 +42,9 @@ DS4Windows and its matching VIIPER copy are installed under `%ProgramFiles%\DS4W
 2. Open `DS4Windows.exe` from the extracted folder. Complete driver setup if prompted and restart Windows if requested.
 3. DS4Windows starts its bundled VIIPER when needed and can reuse a verified matching copy. If it reports a conflict, quit the other VIIPER instance from its tray icon and reopen DS4Windows.
 
-Launching the marked portable package leaves the installed copy’s startup tasks alone. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses briefly during an active repair.
+Launching the marked portable package leaves the installed copy’s startup tasks alone. If you are keeping another DS4Windows copy, use a separate folder and check where each copy stores its settings before editing profiles. Exit one copy from its tray menu before starting the other. [Check the active settings location](user-guide.md#settings-and-profiles-location)
+
+Use [Controller/Driver Setup](user-guide.md#controllerdriver-setup) to check VIIPER and USB/IP. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses during an active repair.
 
 ## Connect and choose a profile
 
@@ -56,7 +58,7 @@ For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2
 
 To enable detected physical controller families as they connect, turn on **Automatically enable controller support** in **Settings → Controllers** or **Device Options**. It starts off, and families you manually disable stay disabled.
 
-Once the first game works, use **Auto Profiles** to select profiles by game. For native DualSense haptics, use **DualSense** output with a game that supports it, enable controller audio or speaker support, and check for overlapping Steam Input. [Controller audio](controller-audio.md) · [Profile Editor](profile-editor.md) · [Generic Joystick for DirectInput and WinMM](directinput-preview-guide.md)
+Once the first game works, use **Auto Profiles** to select profiles by game. For native DualSense haptics, choose **DualSense** output in a supported game and keep the matching virtual playback device enabled in Windows. [Native DualSense feedback](controller-audio.md#native-dualsense-feedback) · [Profile Editor](profile-editor.md) · [Generic Joystick for DirectInput and WinMM](directinput-preview-guide.md)
 
 ## Update without losing your profiles
 

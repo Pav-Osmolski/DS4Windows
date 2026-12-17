@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Normal packaging preparation for generic joystick output
 
 **Historical record.** Generic Joystick shipped in

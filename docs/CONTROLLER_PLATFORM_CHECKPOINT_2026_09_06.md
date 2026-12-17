@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Controller platform source checkpoint, 2026-09-06
 
 > **Historical record.** This preserves the source, tests and limitations recorded at the time; it is not current setup guidance. See the [documentation index](README.md).

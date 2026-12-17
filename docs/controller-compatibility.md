@@ -28,7 +28,7 @@ for their distinct connection procedures.
 
 ## Controller polling
 
-**Profile Editor → Advanced → Controller polling** shows whether DS4Windows can
+**Profile Editor → Advanced → Connection → Controller polling** shows whether DS4Windows can
 request a different input reporting rate for the selected physical controller.
 Currently this is implemented for the DualShock 4 protocol. Saving the profile
 applies the selection on Bluetooth; it does not change USB polling. Offline

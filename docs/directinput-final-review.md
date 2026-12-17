@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Generic joystick pre-release review — 2026-10-15
 
 **Historical record.** Generic Joystick shipped in
