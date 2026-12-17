@@ -11,6 +11,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / ".pages" / "docs"
 REPO = "https://github.com/Pav-Osmolski/DS4Windows"
+ARCHIVED_PAGES = {
+    "docs/CONTROLLER_PLATFORM_CHECKPOINT_2026_09_06.md",
+    "docs/directinput-final-review.md",
+    "docs/directinput-integration-audit.md",
+    "docs/directinput-normal-packaging.md",
+    "docs/dualsense-rc43-rc44-native-haptics-regression.md",
+}
 
 
 def destination(source):
@@ -56,7 +63,8 @@ def main():
         text = re.sub(r"(\]\()([^\s)]+)(\))", lambda m: rewrite_link(m, source, documents), text)
         # Historical investigations remain linked and readable, but should not
         # outrank current setup guidance when a player searches for a feature.
-        if source.parts[:2] in (("docs", "validation"), ("docs", "protocols")):
+        if (source.parts[:2] in (("docs", "validation"), ("docs", "protocols"))
+                or source.as_posix() in ARCHIVED_PAGES):
             metadata = {}
             if text.startswith("---\n") and "\n---\n" in text[4:]:
                 front, text = text[4:].split("\n---\n", 1)

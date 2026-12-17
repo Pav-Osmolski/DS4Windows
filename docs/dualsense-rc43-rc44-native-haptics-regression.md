@@ -1,8 +1,3 @@
----
-search:
-  exclude: true
----
-
 # RC4.3 to RC4.4 native DualSense haptics regression audit
 
 > **Historical record.** This preserves the source, tests and limitations recorded at the time; it is not current setup guidance. See the [documentation index](README.md).

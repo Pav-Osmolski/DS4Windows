@@ -1,8 +1,3 @@
----
-search:
-  exclude: true
----
-
 # Generic joystick integration audit — 2026-10-15
 
 **Historical record.** Generic Joystick shipped in
