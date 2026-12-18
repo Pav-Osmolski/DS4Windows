@@ -3049,6 +3049,8 @@ namespace DS4WinWPF.DS4Forms
             Color color = profileSettingsVM.MainColor;
             controller.ProfileLightbarPreviewArgb =
                 System.Drawing.Color.FromArgb(color.R, color.G, color.B).ToArgb();
+            BluetoothLightbarDiagnostics.LogColor(controller, "profile-slider",
+                color.R, color.G, color.B);
         }
 
         private void ClearMainLightbarPreview()

@@ -48,6 +48,7 @@ namespace DS4Windows.InputDevices
         private const int SevereCompletionMilliseconds = 40;
         private const int SlowNativeSubmissionMilliseconds = 2;
         private const int NormalAudioInFlightLimit = 4;
+        internal BluetoothLightbarDiagnostics.WriterTrace LightbarTrace { private get; set; }
 
         [StructLayout(LayoutKind.Sequential)]
         private struct NativeOverlappedData
@@ -68,6 +69,7 @@ namespace DS4Windows.InputDevices
             public bool Pending;
             public bool NativeCommand;
             public long SubmittedTimestamp;
+            public bool TraceLightbarCompletion;
 
             public WriteSlot(int reportLength)
             {
@@ -625,7 +627,10 @@ namespace DS4Windows.InputDevices
                     lock (syncRoot)
                     {
                         if (IsNativeCommandCreditExhaustedLocked())
+                        {
+                            LightbarTrace?.RecordSubmission(report, "hid-native-credit-busy");
                             return false;
+                        }
                     }
                 }
                 long now = Stopwatch.GetTimestamp();
@@ -639,6 +644,7 @@ namespace DS4Windows.InputDevices
                 uint waitResult = WaitForEvent(slot.EventHandle, 0);
                 if (waitResult == WAIT_FAILED)
                 {
+                    LightbarTrace?.RecordSubmission(report, "hid-slot-wait-failed");
                     transportFault = true;
                     return false;
                 }
@@ -650,6 +656,7 @@ namespace DS4Windows.InputDevices
                     // CAN_SEND_NOW event. Never scan past this slot: doing so
                     // can admit a newer Opus pair around an older pending HID
                     // IRP on stacks whose OVERLAPPED completions are delayed.
+                    LightbarTrace?.RecordSubmission(report, "hid-slot-busy");
                     return false;
                 }
 
@@ -681,6 +688,7 @@ namespace DS4Windows.InputDevices
                     nativeSubmissionStarted);
                 if (!submitted)
                 {
+                    LightbarTrace?.RecordSubmission(report, "hid-submit-failed");
                     SetEvent(slot.EventHandle);
                     if (nativeCommand)
                         PoisonNativeCommandTransport();
@@ -690,6 +698,8 @@ namespace DS4Windows.InputDevices
 
                 if (pending)
                 {
+                    slot.TraceLightbarCompletion =
+                        LightbarTrace?.RecordSubmission(report, "hid-submitted-pending") == true;
                     lock (syncRoot)
                     {
                         slot.Pending = true;
@@ -701,6 +711,7 @@ namespace DS4Windows.InputDevices
                 {
                     if (!ValidateSynchronousCompletion(slot))
                     {
+                        LightbarTrace?.RecordSubmission(report, "hid-completion-failed");
                         SetEvent(slot.EventHandle);
                         if (nativeCommand)
                             PoisonNativeCommandTransport();
@@ -708,6 +719,7 @@ namespace DS4Windows.InputDevices
                         return false;
                     }
 
+                    LightbarTrace?.RecordSubmission(report, "hid-sent");
                     SetEvent(slot.EventHandle);
                     lock (syncRoot)
                     {
@@ -1173,6 +1185,7 @@ namespace DS4Windows.InputDevices
             if (!TryGetCompletion(slot.Overlapped,
                 out uint bytesTransferred))
             {
+                TraceLightbarCompletion(slot, "hid-completion-failed");
                 if (nativeCommand)
                     PoisonNativeCommandTransport();
                 return false;
@@ -1188,13 +1201,23 @@ namespace DS4Windows.InputDevices
             }
             if (!ValidateCompletionLength(bytesTransferred))
             {
+                TraceLightbarCompletion(slot, "hid-short-write");
                 if (nativeCommand)
                     PoisonNativeCommandTransport();
                 return false;
             }
 
+            TraceLightbarCompletion(slot, "hid-sent");
             RecordCompletion(completedTimestamp - submittedTimestamp);
             return true;
+        }
+
+        private void TraceLightbarCompletion(WriteSlot slot, string result)
+        {
+            if (!slot.TraceLightbarCompletion)
+                return;
+            slot.TraceLightbarCompletion = false;
+            LightbarTrace?.RecordCompletion(slot.Buffer, result);
         }
 
         private bool ValidateSynchronousCompletion(WriteSlot slot)

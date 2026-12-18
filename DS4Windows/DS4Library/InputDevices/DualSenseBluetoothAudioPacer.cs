@@ -942,6 +942,17 @@ namespace DS4Windows.InputDevices
                 startInfo.ArgumentList.Add(realtimeHaptics.StopRequestedName);
                 startInfo.ArgumentList.Add(realtimeHaptics.Capacity.ToString());
                 startInfo.ArgumentList.Add(devicePath);
+                string lightbarTraceFile = null;
+                if (BluetoothLightbarDiagnostics.Enabled)
+                {
+                    lightbarTraceFile = $"lightbar-bt-{Guid.NewGuid():N}.log";
+                    startInfo.Environment[BluetoothLightbarDiagnostics.WriterTracePath] =
+                        Path.Combine(DS4WinWPF.LoggerHolder.ResolveLogDirectory(), lightbarTraceFile);
+                }
+                else
+                {
+                    startInfo.Environment.Remove(BluetoothLightbarDiagnostics.WriterTracePath);
+                }
                 child = Process.Start(startInfo);
                 if (child == null)
                 {
@@ -1022,6 +1033,10 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
                 candidate.senderThread.Start();
+                if (lightbarTraceFile != null)
+                    AppLogger.LogToGui(
+                        $"{BluetoothLightbarDiagnostics.Prefix} helper pid={child.Id} file={lightbarTraceFile} (written when the controller closes)",
+                        false);
                 pacer = candidate;
                 return true;
             }
@@ -2864,6 +2879,11 @@ namespace DS4Windows.InputDevices
                     return;
                 }
 
+                string tracePath = Environment.GetEnvironmentVariable(
+                    BluetoothLightbarDiagnostics.WriterTracePath);
+                using var lightbarTrace = string.IsNullOrWhiteSpace(tracePath)
+                    ? null : new BluetoothLightbarDiagnostics.WriterTrace(tracePath);
+                writer.LightbarTrace = lightbarTrace;
                 using (writer)
                 using (var host = new HelperHost(commandPipe, responsePipe,
                     writer, parentProcessId, inputSignal, inputView,

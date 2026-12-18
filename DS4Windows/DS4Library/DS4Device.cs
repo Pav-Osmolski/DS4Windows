@@ -1256,10 +1256,26 @@ namespace DS4Windows
             // Ordinary Bluetooth rumble/lightbar reports need the control pipe
             // unless CopyCat explicitly selects interrupt output (#84). Audio
             // streaming has a separate writer and must not change this route.
-            return UsesControlPipeForEffectOutput(conType,
+            bool written = UsesControlPipeForEffectOutput(conType,
                     nativeOptionsStore?.IsCopyCat == true)
                 ? hDevice.WriteOutputReportViaControl(report)
                 : hDevice.WriteOutputReportViaInterrupt(report, READ_STREAM_TIMEOUT);
+            if (conType == ConnectionType.BT && BluetoothLightbarDiagnostics.Enabled &&
+                BluetoothLightbarDiagnostics.TryReadDualShock4(report, out var lightbar))
+            {
+                int error = Marshal.GetLastPInvokeError();
+                try
+                {
+                    BluetoothLightbarDiagnostics.LogReport(this,
+                        ref lastLightbarHidWrite, "direct-hid-write", lightbar, written);
+                }
+                finally
+                {
+                    Marshal.SetLastPInvokeError(error);
+                }
+            }
+
+            return written;
         }
 
         internal static bool UsesControlPipeForEffectOutput(
@@ -1746,9 +1762,14 @@ namespace DS4Windows
             // and hand its latest value to the single audio output owner. The
             // input thread performs one bounded copy; it never drains or waits
             // for an OVERLAPPED HID completion.
-            return effectPublisher(
-                CreateDualShock4BluetoothAudioControlReport(state,
-                    bluetoothAudioEffectReport, stopRumbleOnly));
+            byte[] report = CreateDualShock4BluetoothAudioControlReport(state,
+                bluetoothAudioEffectReport, stopRumbleOnly);
+            bool queued = effectPublisher(report);
+            if (BluetoothLightbarDiagnostics.Enabled &&
+                BluetoothLightbarDiagnostics.TryReadDualShock4(report, out var lightbar))
+                BluetoothLightbarDiagnostics.LogReport(this,
+                    ref lastLightbarAudioQueue, "ds4-audio-queued", lightbar, queued);
+            return queued;
         }
 
         public bool WriteBluetoothAudioOutputReport(byte[] report)
@@ -3325,6 +3346,8 @@ namespace DS4Windows
 
         // An opaque ARGB value is published atomically by the profile editor. Zero clears it.
         internal volatile int ProfileLightbarPreviewArgb;
+        private long lastLightbarAudioQueue = -1;
+        private long lastLightbarHidWrite = -1;
 
         protected DS4HapticState currentHap = new DS4HapticState();
         public virtual void SetHapticState(ref DS4HapticState hs)
@@ -3339,6 +3362,9 @@ namespace DS4Windows
             if (!currentHap.lightbarState.Equals(lightState))
             {
                 currentHap.dirty = true;
+                var color = lightState.LightBarColor;
+                BluetoothLightbarDiagnostics.LogColor(this, "picked-up",
+                    color.red, color.green, color.blue);
             }
 
             currentHap.lightbarState = lightState;

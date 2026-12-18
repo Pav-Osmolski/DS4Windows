@@ -2415,6 +2415,10 @@ namespace DS4Windows.InputDevices
                         template, hapticsExpiryQpc) :
                     pacer.UpdateTemplate(template,
                         hapticsExpiryQpc);
+                if (BluetoothLightbarDiagnostics.Enabled &&
+                    BluetoothLightbarDiagnostics.TryReadDualSense(template, out var lightbar))
+                    BluetoothLightbarDiagnostics.LogReport(this, ref lastLightbarTemplate,
+                        "helper-template-queued", lightbar, templateUpdated);
                 if (!templateUpdated)
                 {
                     return false;
@@ -2531,8 +2535,13 @@ namespace DS4Windows.InputDevices
                 return false;
             }
 
-            if (pacer.TryQueueControlReport(report, hapticsExpiryQpc,
-                    out completionToken, refreshLightbar))
+            bool queued = pacer.TryQueueControlReport(report, hapticsExpiryQpc,
+                out completionToken, refreshLightbar);
+            if (BluetoothLightbarDiagnostics.Enabled &&
+                BluetoothLightbarDiagnostics.TryReadDualSense(report, out var lightbar))
+                BluetoothLightbarDiagnostics.LogReport(this, ref lastLightbarControl,
+                    "helper-control-queued", lightbar, queued);
+            if (queued)
             {
                 // Retain the active-operation claim through completion wait.
                 // Lifecycle retirement waits on that claim after releasing
@@ -3030,11 +3039,17 @@ namespace DS4Windows.InputDevices
             }
         }
 
+        private long lastLightbarTemplate = -1;
+        private long lastLightbarControl = -1;
+
         private void PublishProfileLightbar(
             in DS4LightbarState lightbar)
         {
             if (physicalOutputStateMailbox.SetProfileLightbar(lightbar))
             {
+                var color = lightbar.LightBarColor;
+                BluetoothLightbarDiagnostics.LogColor(this, "picked-up",
+                    color.red, color.green, color.blue);
                 QueuePhysicalOutputUpdate();
             }
         }

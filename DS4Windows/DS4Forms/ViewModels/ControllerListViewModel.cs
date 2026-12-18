@@ -1026,6 +1026,8 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public void UpdateCustomLightColor(Color color)
         {
             Global.LightbarSettingsInfo[devIndex].ds4winSettings.m_CustomLed = new DS4Color() { red = color.R, green = color.G, blue = color.B };
+            BluetoothLightbarDiagnostics.LogColor(device, "overview-picker",
+                color.R, color.G, color.B);
             LightColorChanged?.Invoke(this, EventArgs.Empty);
         }
 
