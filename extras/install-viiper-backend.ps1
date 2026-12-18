@@ -1343,7 +1343,7 @@ function Invoke-UsbipComponentAction([string]$action) {
         Assert-FileSha256 $script:BundledUsbipInstallerPath $script:UsbipInstallerSha256
         Set-UsbipComponentState ("Restoring:" + $boot)
         $installer = Start-Process -FilePath $script:BundledUsbipInstallerPath `
-            -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010" `
+            -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
             -PassThru -Wait -WindowStyle Hidden
         if ($installer.ExitCode -eq 3010) { return 3010 }
         if ($installer.ExitCode -ne 0) { throw "USB/IP setup failed with exit code $($installer.ExitCode)." }
@@ -1477,6 +1477,11 @@ function Test-UsbipRuntime([string]$usbipPath) {
             $ErrorActionPreference = $previousErrorActionPreference
         }
         $probeExitCode = $LASTEXITCODE
+        if ($probeExitCode -eq -1073741515) { # STATUS_DLL_NOT_FOUND (0xC0000135)
+            $script:UsbipRuntimeProbeState = "missing-runtime-dll"
+            Write-SetupLog "Windows could not load a DLL required by usbip.exe (0xC0000135)." Yellow
+            return $false
+        }
         $probeText = ($probeOutput | ForEach-Object { [string]$_ }) -join [Environment]::NewLine
         $abiMismatch = $probeText -match (
             "(?i)ABI\s+mismatch|unexpected\s+size|" +
@@ -3864,6 +3869,9 @@ try {
             "files at $script:CanonicalUsbipPath"
         ) Green
     }
+    elseif ($usbipPackageReady -and $script:UsbipRuntimeProbeState -eq 'missing-runtime-dll') {
+        throw "USB/IP is installed, but Windows could not load its runtime files. Install or repair the Microsoft Visual C++ x64 Redistributable, then run DS4Windows Setup Repair. See https://aka.ms/vs/17/release/vc_redist.x64.exe"
+    }
     elseif ($usbipPackageReady -and $script:UsbipRuntimeProbeState -eq 'duplicate-controllers') {
         Write-SetupLog "USB/IP has duplicate present host-controller interfaces; beginning verified replacement rather than requesting another unchanged reboot." Yellow
         if (-not (Stop-Ds4WindowsProcesses 'USB/IP duplicate-controller repair') -or
@@ -3971,7 +3979,7 @@ try {
 
             Write-SetupLog "Windows may briefly restart USB hub devices." Yellow
             $installer = Start-Process -FilePath $usbipInstaller `
-                -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010" `
+                -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
                 -PassThru -Wait
             if ($installer.ExitCode -notin @(0, 3010)) {
                 throw "usbip-win2 setup failed with exit code $($installer.ExitCode)."
@@ -4009,6 +4017,9 @@ try {
             elseif (-not $script:RebootRecommended) {
                 $script:UsbipRuntimeReady = Test-UsbipRuntime `
                     $script:CanonicalUsbipPath
+                if ($script:UsbipRuntimeProbeState -eq 'missing-runtime-dll') {
+                    throw "Windows could not load the USB/IP runtime files after installation. Install or repair the Microsoft Visual C++ x64 Redistributable, then run DS4Windows Setup Repair. See https://aka.ms/vs/17/release/vc_redist.x64.exe"
+                }
                 if (-not $script:UsbipRuntimeReady) {
                     $script:RebootRecommended = $true
                     Write-SetupLog (

@@ -8,9 +8,9 @@ For a first installation, download Setup, connect one controller, and check that
 
 - **64-bit Windows.** Windows 11 is recommended. Users have also confirmed that DS4Windows runs on Windows 10 Home and Pro 22H2 (build 19045). [Windows and .NET compatibility](development.md#net-10-compatibility)
 - **A supported controller** and a data-capable USB cable or compatible Bluetooth adapter. [Controller compatibility](controller-compatibility.md)
-- **The Microsoft Visual C++ x64 runtime** and administrator permission to install or repair drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+- **Administrator permission** to install or repair drivers.
 
-Both downloads include .NET, the matching VIIPER backend and the USB/IP driver used to create virtual controllers. HidHide and FakerInput are included as optional drivers. Install the Visual C++ runtime separately.
+Both downloads include .NET, the matching VIIPER backend and the USB/IP driver used to create virtual controllers. The bundled USB/IP installer also installs the Microsoft Visual C++ x64 runtime when needed. If Setup reports missing runtime files on an existing USB/IP installation, repair the runtime and run DS4Windows Setup again. HidHide and FakerInput are included as optional drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
 ## Install
 
