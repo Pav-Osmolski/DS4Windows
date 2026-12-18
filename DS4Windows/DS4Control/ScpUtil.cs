@@ -1842,6 +1842,12 @@ namespace DS4Windows
             return UseExclusiveMode;
         }
 
+        public static bool SkipDelayedControllerMedia
+        {
+            get => m_Config.skipDelayedControllerMedia;
+            set => m_Config.skipDelayedControllerMedia = value;
+        }
+
         public static bool GameBarBluetoothInputRecovery
         {
             get => m_Config.gameBarBluetoothInputRecovery;
@@ -5190,6 +5196,7 @@ namespace DS4Windows
         public Boolean useExclusiveMode = false; // Re-enable Ex Mode
         public bool reclaimSteamInput = false;
         public bool keepControllersHiddenOnReconnect = true;
+        public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
@@ -9820,6 +9827,7 @@ namespace DS4Windows
                     catch { missingSetting = true; }
                     preferWindowsKeyboardMouse = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/PreferWindowsKeyboardMouse")?.InnerText, out bool windowsInput) && windowsInput;
                     viiperDebugLogging = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ViiperDebugLogging")?.InnerText, out bool viiperDebug) && viiperDebug;
+                    skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
                     showViiperTrayIcon = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ShowViiperTrayIcon")?.InnerText, out bool visibleTray) || visibleTray;
@@ -10241,6 +10249,9 @@ namespace DS4Windows
             // Ex Mode (+1 line)
             XmlNode xmlUseExclNode = m_Xdoc.CreateNode(XmlNodeType.Element, "useExclusiveMode", null); xmlUseExclNode.InnerText = useExclusiveMode.ToString(); rootElement.AppendChild(xmlUseExclNode);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
+            XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
+            xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
+            rootElement.AppendChild(xmlSkipDelayedMedia);
             XmlNode xmlKeepHidden = m_Xdoc.CreateNode(XmlNodeType.Element, "KeepControllersHiddenOnReconnect", null); xmlKeepHidden.InnerText = keepControllersHiddenOnReconnect.ToString(); rootElement.AppendChild(xmlKeepHidden);
             XmlNode xmlReclaimSteamInput = m_Xdoc.CreateNode(XmlNodeType.Element, "ReclaimSteamInput", null); xmlReclaimSteamInput.InnerText = reclaimSteamInput.ToString(); rootElement.AppendChild(xmlReclaimSteamInput);
             XmlNode xmlStartMinimized = m_Xdoc.CreateNode(XmlNodeType.Element, "startMinimized", null); xmlStartMinimized.InnerText = startMinimized.ToString(); rootElement.AppendChild(xmlStartMinimized);

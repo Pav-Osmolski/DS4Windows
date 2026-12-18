@@ -1,0 +1,29 @@
+VIIPER bundled artifact provenance
+
+Version: v0.1.24
+Source: https://github.com/Pav-Osmolski/VIIPER
+Source commit: 8ac577d61008fd043ff5d6c13161872748865b3c
+Toolchain: Go 1.27.2 windows/amd64
+Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
+Embedded commit: 8ac577d
+Embedded build date: 2026-12-18T13:17:32Z
+Embedded VCS revision: 8ac577d61008fd043ff5d6c13161872748865b3c
+Embedded VCS time: 2026-12-18T13:15:48Z
+Embedded VCS modified: false
+PE file version: 0.1.24.0
+PE product version: 0.1.24
+Binary: VIIPER-0.1.24-x64.exe
+Binary SHA-256: 667AF2E8946AA81DC8D882028E34D6A8768D3AC514D136FDB0841DC0918090CB
+Authenticode status at packaging: NotSigned
+License notice: VIIPER-0.1.24-LICENSES.txt
+License notice SHA-256: BAFAEA0F39838127AFEB1F8B7F7A794419D154441AC347999865D69B9BA70B89
+
+VIIPER 0.1.24 corresponding-source and build record
+
+Build origin: Local Windows build for review, from the clean source commit above.
+Source archive: VIIPER-0.1.24-SOURCE.zip
+Source archive SHA-256: 19921D1EA5BF6ECA8D7D5CD187BDEEAE10C3FBFA14042F7BE52923A5F132C360
+
+This build bounds queued speaker audio and DualSense waveform haptics during
+feedback stalls. DS4Windows can request that the backend retain queued media.
+The dependency versions and corresponding license notices are unchanged.

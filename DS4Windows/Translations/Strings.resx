@@ -8530,6 +8530,12 @@ X axis: {0}, Y axis: {1}</value>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Keep Bluetooth controller input working in Game Bar</value>
   </data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Skip delayed controller audio and haptics</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Skip overdue speaker audio and waveform haptics after a stall. Turn this off to restore the previous playback behavior. To apply the change, click Stop, then Start.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryDescription" xml:space="preserve">
     <value>Use an alternative input-reading method if Game Bar or the Gamepad keyboard interrupts normal input. Applies to supported Sony Bluetooth controllers. Changes apply after Stop/Start.</value>
   </data>

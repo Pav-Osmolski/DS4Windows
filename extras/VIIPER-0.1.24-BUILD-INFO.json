@@ -1,16 +1,15 @@
 {
   "SchemaVersion": 1,
-  "SourceCommit": "1116ea9e90fae7fd985c0bb4bf9d46236357cfb2",
-  "Version": "v0.1.23",
-  "ProductVersion": "0.1.23",
-  "FileVersion": "0.1.23.0",
-  "BuildDate": "2026-12-07T19:56:10Z",
-  "GitHubRunId": "47904641176",
-  "GitHubRunAttempt": "1",
+  "SourceCommit": "8ac577d61008fd043ff5d6c13161872748865b3c",
+  "Version": "v0.1.24",
+  "ProductVersion": "0.1.24",
+  "FileVersion": "0.1.24.0",
+  "BuildDate": "2026-12-18T13:17:32Z",
+  "BuildOrigin": "Local review build",
   "Binary": {
     "Name": "viiper.exe",
-    "Size": 9668096,
-    "Sha256": "87C21AB80547AF41EE2E12A862DC9FA69AA829B1DDCE1BA4FF8FC186AAB2001D"
+    "Size": 9673216,
+    "Sha256": "667AF2E8946AA81DC8D882028E34D6A8768D3AC514D136FDB0841DC0918090CB"
   },
   "LicenseFiles": [
     {
@@ -39,7 +38,7 @@
     "Path": "github.com/Alia5/VIIPER/cmd/viiper",
     "Main": {
       "Path": "github.com/Alia5/VIIPER",
-      "Version": "v0.1.23"
+      "Version": "v0.1.24-0.20261218131548-8ac577d61008"
     },
     "Deps": [
       {
@@ -127,60 +126,16 @@
       },
       {
         "Key": "vcs.revision",
-        "Value": "1116ea9e90fae7fd985c0bb4bf9d46236357cfb2"
+        "Value": "8ac577d61008fd043ff5d6c13161872748865b3c"
       },
       {
         "Key": "vcs.time",
-        "Value": "2026-12-07T19:44:43Z"
+        "Value": "2026-12-18T13:15:48Z"
       },
       {
         "Key": "vcs.modified",
         "Value": "false"
       }
     ]
-  },
-  "HelpOnlyOutput": [
-    "Usage: VIIPER <command> [flags]",
-    "",
-    "Virtual Input over IP EmulatoR",
-    "",
-    "    Version: v0.1.23 (1116ea9)",
-    "             2026-12-07T19:56:10Z",
-    "    Source:  https://github.com/hbashton/VIIPER",
-    "    License: GPLv3",
-    "",
-    "Flags:",
-    "  -h, --help                    Show context-sensitive help.",
-    "      --config=STRING           Path to configuration file (json|yaml|toml)",
-    "                                ($VIIPER_CONFIG)",
-    "      --config-only             Load only the explicit absolute --config file;",
-    "                                never search default locations",
-    "      --update-notify=\"none\"    Deprecated and ignored; built-in self-updates",
-    "                                have been removed ($VIIPER_UPDATE_NOTIFY)",
-    "      --log.level=\"info\"        Log level: trace, debug, info, warn, error",
-    "                                ($VIIPER_LOG_LEVEL)",
-    "      --log.file=STRING         Log file path (default: none; logs only to",
-    "                                console) ($VIIPER_LOG_FILE)",
-    "      --log.raw-file=STRING     Raw packet log file path (default: none)",
-    "                                ($VIIPER_LOG_RAW_FILE)",
-    "",
-    "Commands:",
-    "  server [flags]",
-    "    Start the VIIPER USB-IP server",
-    "",
-    "  proxy --upstream-addr=STRING [flags]",
-    "    Start the VIIPER USB-IP proxy",
-    "",
-    "  config init <command> [flags]",
-    "    Generate a configuration template",
-    "",
-    "  install [flags]",
-    "    Add the current VIIPER executable to system startup and runs it (creates a",
-    "    Systemd service on Linux)",
-    "",
-    "  uninstall [flags]",
-    "    Remove any VIIPER system startup configuration / Systemd service",
-    "",
-    "Run \"VIIPER <command> --help\" for more information on a command."
-  ]
+  }
 }

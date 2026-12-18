@@ -980,6 +980,10 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_F649A744971CBD4D}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_F27CEC7341696391}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:SkipDelayedControllerMediaLabel}" IsChecked="{Binding SkipDelayedControllerMedia}"
+                                                  Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}"
+                                                  ToolTip="{lex:Loc Strings:SkipDelayedControllerMediaDescription}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:SkipDelayedControllerMediaDescription}" />
                                         <CheckBox x:Name="gameBarBluetoothRecoveryCk" Content="{lex:Loc Strings:GameBarBluetoothInputRecoveryLabel}" IsChecked="{Binding GameBarBluetoothInputRecovery}" ToolTip="{lex:Loc Strings:GameBarBluetoothInputRecoveryDescription}" Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc DisconnectFromBtWhenStopping}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding DisconnectBTStop}" ToolTip="{lex:Loc Strings:UI_27C4E6B16BC97DCA}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc QuickCharge}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding QuickCharge}" ToolTip="{lex:Loc Resources:QuickCharge}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />

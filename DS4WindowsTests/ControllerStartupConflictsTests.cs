@@ -34,6 +34,22 @@ public sealed class ControllerStartupConflictsTests
     }
 
     [TestMethod]
+    public void ClosesControllerAppBeforeItsBrokerEvenWhenBrokerIsListedFirst()
+    {
+        var broker = Entry("Process", "1");
+        broker.Target = @"C:\Users\Player\AppData\Roaming\DS4WindowsNexus\Alia5VIIPER\viiper.exe";
+        var nexus = Entry("Process", "2");
+        nexus.Target = @"C:\Apps\DS4Windows Nexus\DS4Windows.exe";
+        var entries = new List<ControllerStartupConflict> { broker, nexus, Entry("Run", "startup") };
+        var calls = new List<string>();
+
+        ControllerStartupConflicts.ApplyReviewed(ControllerStartupConflicts.Fingerprint(entries), () => entries,
+            _ => calls.Add("backup"), entry => calls.Add(entry.Id));
+
+        CollectionAssert.AreEqual(new[] { "backup", "startup", "2", "1" }, calls);
+    }
+
+    [TestMethod]
     public void BackupFailureMakesNoChanges()
     {
         var entries = new List<ControllerStartupConflict> { Entry("Task") };

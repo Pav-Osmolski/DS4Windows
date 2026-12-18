@@ -44,6 +44,17 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => DS4Windows.Global.UseExclusiveMode = value;
         }
 
+        public bool SkipDelayedControllerMedia
+        {
+            get => Global.SkipDelayedControllerMedia;
+            set
+            {
+                if (value == Global.SkipDelayedControllerMedia) return;
+                Global.SkipDelayedControllerMedia = value;
+                Global.Save();
+            }
+        }
+
         public bool GameBarBluetoothInputRecovery
         {
             get => Global.GameBarBluetoothInputRecovery;

@@ -117,7 +117,7 @@ $script:UsbipUdeDriverSha256 =
 $script:UsbipFilterDriverSha256 =
     "b93a5fc3c23d56f9b49634742374e32f269e53f764caa2d5fcb43e3259f7eced"
 $script:BundledViiperPath = Join-Path $script:PackageExtrasRoot `
-    "VIIPER-0.1.23-x64.exe"
+    "VIIPER-0.1.24-x64.exe"
 $script:BundledViiperSha256Path = $script:BundledViiperPath + ".sha256"
 $script:BundledUsbipInstallerPath = Join-Path $script:PackageExtrasRoot `
     "USBip-0.9.8.1-x64.exe"
@@ -171,7 +171,7 @@ $script:UsbipReplacementStatePath = Join-Path $script:InstallDir `
 $script:UsbipUninstallKeyName = `
     "{199505b0-b93d-4521-a8c7-897818e0205a}_is1"
 $script:InfrastructureRegistryPath = "HKLM:\SOFTWARE\DS4Windows"
-$script:InfrastructureVersion = "VIIPER-0.1.23+USBIP-0.9.8.1"
+$script:InfrastructureVersion = "VIIPER-0.1.24+USBIP-0.9.8.1"
 $script:System32 = [Environment]::SystemDirectory
 $script:PnPUtilPath = Join-Path $script:System32 "pnputil.exe"
 $script:TaskKillPath = Join-Path $script:System32 "taskkill.exe"
@@ -2226,59 +2226,99 @@ function Configure-ViiperLoopbackPorts {
     Write-SetupLog "VIIPER will use loopback USB/IP port $($ports[0]) and API port $($ports[1])." Green
 }
 
-function Test-ViiperApi([int]$timeoutMilliseconds = 1000) {
-    $client = $null
+function Connect-ViiperReadinessEndpoint([int]$port, [int]$timeoutMilliseconds = 1000) {
+    $client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
     try {
-        $client = [Net.Sockets.TcpClient]::new()
         $client.NoDelay = $true
         $client.SendTimeout = $timeoutMilliseconds
-        $client.ReceiveTimeout = $timeoutMilliseconds
-        $connect = $client.BeginConnect("127.0.0.1", $script:ViiperApiPort, $null, $null)
-        if (-not $connect.AsyncWaitHandle.WaitOne($timeoutMilliseconds)) {
-            return $false
+        if (-not $client.ConnectAsync([Net.IPAddress]::Loopback, $port).Wait($timeoutMilliseconds)) {
+            throw [TimeoutException]::new("Loopback connection timed out.")
         }
-        $client.EndConnect($connect)
+        return $client
+    }
+    catch {
+        $client.Dispose()
+        throw
+    }
+}
+
+function Test-ViiperApi([Net.Sockets.TcpClient]$client, [int]$timeoutMilliseconds = 1000) {
+    try {
         $stream = $client.GetStream()
         $bytes = [Text.Encoding]::UTF8.GetBytes("ping`0")
         $stream.Write($bytes, 0, $bytes.Length)
-        $buffer = New-Object byte[] 512
+        $buffer = [byte[]]::new(512)
         $total = 0
         $deadline = [Diagnostics.Stopwatch]::StartNew()
+        $responseComplete = $false
         while ($total -lt $buffer.Length -and
                 $deadline.ElapsedMilliseconds -lt $timeoutMilliseconds) {
             $stream.ReadTimeout = [Math]::Max(1,
                 $timeoutMilliseconds - [int]$deadline.ElapsedMilliseconds)
             $read = $stream.Read($buffer, $total, $buffer.Length - $total)
-            if ($read -le 0) { break }
+            $lineEnd = [Array]::IndexOf($buffer, [byte]10, $total, $read)
             $total += $read
-            $response = [Text.Encoding]::UTF8.GetString($buffer, 0, $total)
-            if ($response.IndexOf("VIIPER",
-                    [StringComparison]::OrdinalIgnoreCase) -ge 0) {
-                return $true
+            if ($lineEnd -ge 0 -or $read -eq 0) {
+                if ($lineEnd -ge 0) { $total = $lineEnd }
+                $responseComplete = $true
+                break
             }
         }
-        return $false
+        if (-not $responseComplete -or $total -eq 0) { return $false }
+        $response = [Text.Encoding]::UTF8.GetString($buffer, 0, $total) |
+            ConvertFrom-Json -ErrorAction Stop
+        return ($response.server -ceq "VIIPER" -and $response.version -is [string] -and
+            -not [string]::IsNullOrWhiteSpace($response.version))
     }
     catch { return $false }
-    finally { if ($client) { $client.Dispose() } }
 }
 
 function Test-ManagedViiperReady([string]$viiperPath) {
-    if (-not (Test-ViiperApi)) { return $false }
+    $usb = $null
+    $api = $null
     try {
+        $script:ViiperReadinessFailure = "Could not connect to loopback USB/IP port $script:ViiperUsbPort."
+        $usb = Connect-ViiperReadinessEndpoint $script:ViiperUsbPort
+        $script:ViiperReadinessFailure = "Could not connect to loopback API port $script:ViiperApiPort."
+        $api = Connect-ViiperReadinessEndpoint $script:ViiperApiPort
+
+        # Keep both connections open until Windows reports the server-side
+        # owners. Listener snapshots can omit an endpoint that accepts clients.
+        $usbClientPort = $usb.Client.LocalEndPoint.Port
+        $apiClientPort = $api.Client.LocalEndPoint.Port
+        $script:ViiperReadinessFailure = "Both loopback ports accepted connections, but Windows did not report their owners."
         $filter = @{
             LocalAddress = "127.0.0.1"
             LocalPort = @($script:ViiperUsbPort, $script:ViiperApiPort)
-            State = "Listen"
+            RemoteAddress = "127.0.0.1"
+            RemotePort = @($usbClientPort, $apiClientPort)
             ErrorAction = "Stop"
         }
-        $listeners = @(Get-NetTCPConnection @filter)
-        if ($listeners.Count -ne 2 -or $listeners[0].LocalPort -eq $listeners[1].LocalPort -or
-                $listeners[0].OwningProcess -ne $listeners[1].OwningProcess) { return $false }
-        $owner = Get-Process -Id $listeners[0].OwningProcess -ErrorAction Stop
-        return [string]::Equals($owner.Path, $viiperPath, [StringComparison]::OrdinalIgnoreCase)
+        $connections = @(Get-NetTCPConnection @filter)
+        $usbPeers = @($connections | Where-Object {
+            $_.LocalPort -eq $script:ViiperUsbPort -and $_.RemotePort -eq $usbClientPort
+        })
+        $apiPeers = @($connections | Where-Object {
+            $_.LocalPort -eq $script:ViiperApiPort -and $_.RemotePort -eq $apiClientPort
+        })
+        if ($usbPeers.Count -ne 1 -or $apiPeers.Count -ne 1 -or
+                $usbPeers[0].OwningProcess -le 0 -or $apiPeers[0].OwningProcess -le 0) { return $false }
+        $script:ViiperReadinessFailure = "The loopback USB/IP and API connections were not both owned by the installed VIIPER."
+        if ($usbPeers[0].OwningProcess -ne $apiPeers[0].OwningProcess) { return $false }
+        $owner = Get-Process -Id $usbPeers[0].OwningProcess -ErrorAction Stop
+        if (-not [string]::Equals($owner.Path, $viiperPath,
+                [StringComparison]::OrdinalIgnoreCase)) { return $false }
+
+        $script:ViiperReadinessFailure = "The installed VIIPER accepted the API connection but did not return a valid ping response."
+        if (-not (Test-ViiperApi $api)) { return $false }
+        $script:ViiperReadinessFailure = $null
+        return $true
     }
     catch { return $false }
+    finally {
+        if ($api) { $api.Dispose() }
+        if ($usb) { $usb.Dispose() }
+    }
 }
 
 function Start-AndVerifyViiper([string]$taskName, [string]$viiperPath) {
@@ -3643,7 +3683,7 @@ try {
     }
     Resolve-UsbipReplacementBoundary
 
-    Write-Step "Step 1 of 4 - Installing VIIPER 0.1.23"
+    Write-Step "Step 1 of 4 - Installing VIIPER 0.1.24"
     Remove-ForeignViiperInstallations
     $viiperPath = Join-Path $script:InstallDir "viiper.exe"
     $candidatePath = Join-Path $script:TempDir "viiper.exe"
@@ -3655,7 +3695,7 @@ try {
     $bundledViiperSha256 = Read-PackagedSha256 `
         $script:BundledViiperSha256Path `
         (Split-Path -Leaf $script:BundledViiperPath)
-    Write-SetupLog "Using packaged VIIPER 0.1.23 x64 binary." Green
+    Write-SetupLog "Using packaged VIIPER 0.1.24 x64 binary." Green
     Assert-ViiperFileSha256 $script:BundledViiperPath $bundledViiperSha256
     Copy-Item -LiteralPath $script:BundledViiperPath `
         -Destination $candidatePath -Force
@@ -4038,7 +4078,7 @@ try {
     }
     if ($script:UsbipRuntimeReady -and -not $script:RebootRecommended -and
             $viiperStarted) {
-        Write-SetupLog "VIIPER API is ready." Green
+        Write-SetupLog "Verified the installed VIIPER owns both loopback connections and answered the API ping." Green
         $backupPath = "$viiperPath.previous"
         if (Test-Path -LiteralPath $backupPath) {
             Remove-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue
@@ -4052,7 +4092,7 @@ try {
         ) Yellow
     }
     else {
-        throw "VIIPER installed, but its local API did not start. Verify that its loopback USB/IP port $script:ViiperUsbPort and API port $script:ViiperApiPort are available, then run Install / Repair VIIPER again. See $script:LogPath"
+        throw "VIIPER installed, but Setup could not verify it is ready. $script:ViiperReadinessFailure See $script:LogPath"
     }
 
     Write-Host ""

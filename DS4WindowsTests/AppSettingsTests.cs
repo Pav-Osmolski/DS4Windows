@@ -292,6 +292,30 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow("", true)]
+        [DataRow("<SkipDelayedControllerMedia>True</SkipDelayedControllerMedia>", true)]
+        [DataRow("<SkipDelayedControllerMedia>False</SkipDelayedControllerMedia>", false)]
+        [DataRow("<SkipDelayedControllerMedia>invalid</SkipDelayedControllerMedia>", true)]
+        public void DelayedControllerMediaDefaultsOnAndPersists(string element, bool expected)
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var reader = new StringReader($"<Profile>{element}</Profile>");
+            var settings = (AppSettingsDTO)serializer.Deserialize(reader);
+            var store = new BackingStore();
+            settings.MapTo(store);
+            Assert.AreEqual(expected, store.skipDelayedControllerMedia);
+
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var savedReader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(savedReader)).MapTo(restored);
+            Assert.AreEqual(expected, restored.skipDelayedControllerMedia);
+        }
+
+        [TestMethod]
         public void MacroEditorBoundsSurviveReloadAndInvalidBoundsAreIgnored()
         {
             var serializer = new XmlSerializer(typeof(AppSettingsDTO));

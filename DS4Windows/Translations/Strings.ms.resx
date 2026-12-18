@@ -6778,6 +6778,12 @@ Sokongan : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Pilih warna</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Perubahan dipratonton serta-merta.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Input dan output X/Y secara langsung.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Langkau audio dan haptik pengawal yang tertunda</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Langkau audio pembesar suara dan haptik bentuk gelombang yang tertunda selepas gangguan. Matikan pilihan ini untuk memulihkan tingkah laku main balik sebelumnya. Hentikan dan mulakan semula perkhidmatan pengawal untuk menggunakan perubahan.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Kekalkan input pengawal Bluetooth dalam Game Bar</value>
   </data>

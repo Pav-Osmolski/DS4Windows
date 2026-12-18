@@ -242,7 +242,11 @@ public class PortableBrokerIntegrationTests
         StringAssert.Contains(prompt, "!PortableLabContext.IsActive && runtimePrerequisitesReady &&");
         StringAssert.Contains(prompt, "runtimePrerequisitesReady && !managedInstallationMissing) return false;");
         StringAssert.Contains(prompt, "return status.Ready;");
-        Assert.IsFalse(prompt.Contains("LaunchInstaller(", StringComparison.Ordinal));
+        string pendingRepair = Section(prompt, "if (forcePrompt && status.Ready)",
+            "ShowInstallerMessage(owner,");
+        StringAssert.Contains(pendingRepair, "!PortableLabContext.IsActive && !PortableBrokerContext.IsActive");
+        StringAssert.Contains(pendingRepair, "ManagedViiperKey.IsInstalledExecutable");
+        Before(pendingRepair, "ReadRegistrationState().Pending", "LaunchInstaller(status, owner)");
         Assert.IsFalse(prompt.Contains("new DS4WinWPF.DS4Forms.ViiperSetupPrompt",
             StringComparison.Ordinal));
         string launch = Section(source, "public static bool LaunchInstaller(",

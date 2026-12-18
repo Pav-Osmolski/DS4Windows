@@ -62,7 +62,11 @@ internal static class ControllerStartupConflicts
             throw new InvalidOperationException("Controller startup conflicts changed or need manual review. Reopen setup and review them before continuing.");
         if (entries.Count == 0) return;
         backup(entries); // A durable protected backup must precede every mutation.
-        foreach (var entry in entries.OrderBy(e => e.Kind == "Process" ? 1 : 0)) pause(entry);
+        // Stop controller apps before their brokers. An app can otherwise
+        // restart its broker while setup is still pausing the reviewed entries.
+        foreach (var entry in entries.OrderBy(e => e.Kind != "Process" ? 0 :
+            string.Equals(Path.GetFileName(e.Target), "viiper.exe", StringComparison.OrdinalIgnoreCase) ? 2 : 1))
+            pause(entry);
     }
 
     internal static List<ControllerStartupConflict> Scan(string sid)
@@ -119,12 +123,14 @@ internal static class ControllerStartupConflicts
                 if (!name.Equals("DS4Windows.exe", StringComparison.OrdinalIgnoreCase) &&
                     !name.Equals("viiper.exe", StringComparison.OrdinalIgnoreCase) &&
                     !entries.Any(e => SamePath(e.Target, path))) continue;
+                uint processId = Convert.ToUInt32(process["ProcessId"]);
+                if (string.IsNullOrEmpty(path)) path = ReadProcessImagePath(processId);
                 if (IsManaged(path)) continue;
                 var version = ReadControllerVersion(path);
                 string binaryHash = version == null ? "" : Hash(path);
-                string id = Convert.ToString(process["ProcessId"], System.Globalization.CultureInfo.InvariantCulture);
+                string id = processId.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 bool owned = false;
-                try { owned = ReadProcessOwnerSid(Convert.ToUInt32(process["ProcessId"])) == sid; } catch { }
+                try { owned = ReadProcessOwnerSid(processId) == sid; } catch { }
                 entries.Add(new ControllerStartupConflict {
                     Kind = "Process", Id = id, Target = path ?? "<path unavailable>",
                     Snapshot = process["CreationDate"] as string ?? "", BinaryHash = binaryHash,
@@ -321,6 +327,24 @@ internal static class ControllerStartupConflicts
         using var owner = instance.InvokeMethod("GetOwnerSid", null, null);
         return Convert.ToUInt32(owner?["ReturnValue"]) == 0 ? owner?["Sid"] as string : null;
     }
+
+    private static string ReadProcessImagePath(uint processId)
+    {
+        const uint queryLimitedInformation = 0x1000;
+        using var process = OpenProcess(queryLimitedInformation, false, processId);
+        if (process.IsInvalid) return null;
+        var path = new StringBuilder(32768);
+        int length = path.Capacity;
+        return QueryFullProcessImageName(process, 0, path, ref length) ? path.ToString(0, length) : null;
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern Microsoft.Win32.SafeHandles.SafeProcessHandle OpenProcess(
+        uint access, bool inherit, uint processId);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    private static extern bool QueryFullProcessImageName(Microsoft.Win32.SafeHandles.SafeProcessHandle process,
+        uint flags, StringBuilder path, ref int length);
     private static bool SamePath(string a, string b) => !string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b) &&
         string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
     private static FileVersionInfo ReadControllerVersion(string path)
@@ -518,10 +542,17 @@ internal static class ControllerStartupConflicts
             try { candidate = Process.GetProcessById(int.Parse(entry.Id, System.Globalization.CultureInfo.InvariantCulture)); }
             catch (ArgumentException) { return; } // It already exited; never substitute another process.
             using var process = candidate;
-            if (!SamePath(process.MainModule?.FileName, entry.Target) ||
+            if (process.HasExited) return;
+            if (!SamePath(ReadProcessImagePath((uint)process.Id), entry.Target) ||
+                    ReadProcessOwnerSid((uint)process.Id) != sid ||
                     ManagementDateTimeConverter.ToDateTime(entry.Snapshot).ToUniversalTime().Ticks / 10 != process.StartTime.ToUniversalTime().Ticks / 10)
                 throw new IOException("A competing process changed after review.");
-            if (!process.CloseMainWindow() || !process.WaitForExit(3000)) { process.Kill(); if (!process.WaitForExit(5000)) throw new IOException("A competing process could not be stopped."); }
+            if (process.CloseMainWindow() && process.WaitForExit(3000)) return;
+            if (!process.HasExited)
+            {
+                process.Kill();
+                if (!process.WaitForExit(5000)) throw new IOException("A competing process could not be stopped.");
+            }
         }
         else throw new IOException("This startup entry requires manual review.");
     }

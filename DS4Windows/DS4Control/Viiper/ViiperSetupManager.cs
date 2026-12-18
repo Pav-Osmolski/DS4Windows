@@ -200,12 +200,12 @@ namespace DS4Windows
             "--run-embedded-viiper-installer";
         private const string InstallerResourceName =
             "DS4Windows.install-viiper-backend.ps1";
-        internal const string BundledViiperName = "VIIPER-0.1.23-x64.exe";
-        internal const string SupportedViiperReleaseTag = "v0.1.23";
+        internal const string BundledViiperName = "VIIPER-0.1.24-x64.exe";
+        internal const string SupportedViiperReleaseTag = "v0.1.24";
         private const string BundledViiperHashName =
             BundledViiperName + ".sha256";
         internal const string SupportedViiperSha256 =
-            "87C21AB80547AF41EE2E12A862DC9FA69AA829B1DDCE1BA4FF8FC186AAB2001D";
+            "667AF2E8946AA81DC8D882028E34D6A8768D3AC514D136FDB0841DC0918090CB";
         private const string BundledUsbipName = "USBip-0.9.8.1-x64.exe";
         private const string BundledHidHideName =
             "HidHide_1.5.230_x64.exe";
@@ -524,6 +524,14 @@ namespace DS4Windows
                 runtimePrerequisitesReady && !managedInstallationMissing) return false;
             if (forcePrompt && status.Ready)
             {
+                if (!PortableLabContext.IsActive && !PortableBrokerContext.IsActive &&
+                    ManagedViiperKey.IsInstalledExecutable &&
+                    DS4WinWPF.StartupMethods.ReadRegistrationState().Pending)
+                {
+                    LaunchInstaller(status, owner);
+                    return false;
+                }
+
                 ShowInstallerMessage(owner, "VIIPER is verified and ready. Your files stay in their current location.\n\n" + status.ViiperPath,
                     "VIIPER ready", MessageBoxImage.Information);
                 return true;

@@ -6756,6 +6756,12 @@ Backup : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Chọn màu</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Các thay đổi được xem trước ngay.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Đầu vào và đầu ra X/Y trực tiếp.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Bỏ qua âm thanh và phản hồi xúc giác bị trễ của tay cầm</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Bỏ qua âm thanh loa và phản hồi xúc giác dạng sóng bị trễ sau khi gián đoạn. Tắt tùy chọn này để khôi phục cách phát trước đây. Dừng rồi khởi động lại dịch vụ tay cầm để áp dụng thay đổi.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Duy trì đầu vào tay cầm Bluetooth trong Game Bar</value>
   </data>
