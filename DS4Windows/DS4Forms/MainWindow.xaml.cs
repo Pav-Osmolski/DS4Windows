@@ -232,6 +232,7 @@ namespace DS4WinWPF.DS4Forms
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged += TrayDisplaySettingsChanged;
             notifyIcon.CustomName = Global.exelocation;
             notifyIcon.ContextMenu = trayIconVM.ContextMenu;
+            ConfigureTrayTooltip(notifyIcon);
 
             // Remove TaskbarIcon from visual tree so Loaded and Unloaded events
             // are not fired for TaskbarIcon instance. Ignores early Dispose calls
@@ -2298,6 +2299,7 @@ Suspend support not enabled.", true);
             if (notifyIcon != null)
             {
                 trayIconVM?.Dispose();
+                CloseTrayTooltip(notifyIcon);
                 notifyIcon.Dispose();
                 notifyIcon = null;
             }
@@ -2356,6 +2358,7 @@ Suspend support not enabled.", true);
         private void ReplaceTrayIcon()
         {
             var oldIcon = notifyIcon;
+            CloseTrayTooltip(oldIcon);
             var replacement = new H.NotifyIcon.TaskbarIcon
             {
                 DataContext = trayIconVM,
@@ -2369,21 +2372,17 @@ Suspend support not enabled.", true);
                     Mode = BindingMode.OneWay,
                     Converter = (IValueConverter)FindResource("TrayIconConverter"),
                 });
-            replacement.SetBinding(H.NotifyIcon.TaskbarIcon.ToolTipTextProperty,
-                new Binding(nameof(TrayIconViewModel.TooltipText)) { Mode = BindingMode.OneWay });
+            ConfigureTrayTooltip(replacement);
             replacement.TrayRightMouseUp += NotifyIcon_TrayRightMouseUp;
             replacement.TrayMiddleMouseDown += NotifyIcon_TrayMiddleMouseDown;
             replacement.TrayMouseDoubleClick += NotifyIcon_TrayMouseDoubleClick;
 
             // Clearing the old bindings can itself notify Explorer while its
             // registration is missing. Discard those shell errors locally.
-            foreach (var property in new[] { H.NotifyIcon.TaskbarIcon.IconProperty, H.NotifyIcon.TaskbarIcon.ToolTipTextProperty })
+            try { BindingOperations.ClearBinding(oldIcon, H.NotifyIcon.TaskbarIcon.IconProperty); }
+            catch (InvalidOperationException error)
             {
-                try { BindingOperations.ClearBinding(oldIcon, property); }
-                catch (InvalidOperationException error)
-                {
-                    NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon binding");
-                }
+                NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon binding");
             }
             if (oldIcon.Parent is Panel parent)
                 parent.Children.Remove(oldIcon);
@@ -2393,6 +2392,25 @@ Suspend support not enabled.", true);
             {
                 NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon");
             }
+        }
+
+        internal static void ConfigureTrayTooltip(H.NotifyIcon.TaskbarIcon icon)
+        {
+            // Keep the popup content independent of the shell tooltip text.
+            icon.TrayToolTip = new ToolTip
+            {
+                Content = TrayIconViewModel.trayTitle,
+                HasDropShadow = false,
+                IsHitTestVisible = false,
+                Placement = PlacementMode.Mouse
+            };
+            icon.ToolTipText = TrayIconViewModel.trayTitle;
+        }
+
+        private static void CloseTrayTooltip(H.NotifyIcon.TaskbarIcon icon)
+        {
+            if (icon.TrayToolTipResolved is { } tooltip)
+                tooltip.IsOpen = false;
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
