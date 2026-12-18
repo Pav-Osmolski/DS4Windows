@@ -453,6 +453,8 @@ namespace DS4WindowsTests
                         finally { DS4Windows.ViiperLatencyHistogram.SetEnabled(wasCapturing); }
                         var supportOptions = (StackPanel)autoSupport.Parent;
                         Assert.IsInstanceOfType<TextBlock>(supportOptions.Children[supportOptions.Children.IndexOf(autoSupport) - 1]);
+                        var dsHidMiniHelp = (TextBlock)devices.FindName("dsHidMiniHelp");
+                        Assert.AreEqual(Visibility.Visible, dsHidMiniHelp.Visibility);
                         var firstLaunchOptions = new DS4Windows.ControlServiceDeviceOptions();
                         var firstLaunch = new ControllerRegisterOptionsWindow(firstLaunchOptions, service, firstLaunch: true);
                         bool previousMoonlight = DS4Windows.Global.UseMoonlight;

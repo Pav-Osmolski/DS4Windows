@@ -141,7 +141,7 @@
                         </DockPanel>
                         <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding EnableDS3}" ToolTip="{lex:Loc ControllerSupportDS3Tip}"
                                   Style="{StaticResource DeviceOptionsToggle}" />
-                        <TextBlock x:Name="dsHidMiniHelp" Visibility="Collapsed" Margin="7,2,0,6">
+                        <TextBlock x:Name="dsHidMiniHelp" Margin="7,2,0,6">
                             <Hyperlink NavigateUri="https://docs.nefarius.at/projects/DsHidMini/"
                                        RequestNavigate="Hyperlink_RequestNavigate" Foreground="{DynamicResource AccentColor}">DsHidMini</Hyperlink>
                         </TextBlock>

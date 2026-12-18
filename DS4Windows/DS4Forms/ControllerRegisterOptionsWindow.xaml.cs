@@ -62,7 +62,6 @@ namespace DS4WinWPF.DS4Forms
                 deviceOptionsDescription.Text = UiText.Get("You can change these choices later in Device Options.");
                 deviceOptionsSecondary.Visibility = Visibility.Collapsed;
                 Grid.SetColumnSpan(controllerSupportCard, 2);
-                dsHidMiniHelp.Visibility = Visibility.Visible;
                 autoEnableControllerSupportCheckBox.IsChecked = deviceOptions.AutomaticallyEnableControllerSupport;
                 autoEnableControllerSupportCheckBox.Click += (_, _) =>
                     deviceOptions.AutomaticallyEnableControllerSupport = autoEnableControllerSupportCheckBox.IsChecked == true;
