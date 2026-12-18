@@ -4236,21 +4236,17 @@ namespace DS4Windows
                 return (bool)_newerVersionAvailable;
             }
 
-            var request = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI);
-            request.Wait();
-            if (!request.Result.IsSuccessStatusCode)
-            {
-                return false;
-            }
-
-            var task = request.Result.Content.ReadFromJsonAsync<GithubRelease[]>();
-            task.Wait();
+            using var response = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI).GetAwaiter().GetResult();
+            response.EnsureSuccessStatusCode();
+            var releases = response.Content.ReadFromJsonAsync<GithubRelease[]>().GetAwaiter().GetResult();
+            if (releases == null)
+                throw new System.Text.Json.JsonException("GitHub returned no release list.");
 
             string installedReleaseTag = ReadInstalledReleaseTag();
             bool currentBuildIsPrerelease = ReleaseChannelPolicy.IsPrereleaseInstall(
                 Global.exeDisplayVersion, installedReleaseTag);
             GithubRelease selectedRelease = ReleaseChannelPolicy.SelectPreferredRelease(
-                task.Result, currentBuildIsPrerelease);
+                releases, currentBuildIsPrerelease);
 
             bool updateAvailable = ReleaseChannelPolicy.ShouldUpdate(
                 selectedRelease,
