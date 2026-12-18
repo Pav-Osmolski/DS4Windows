@@ -3,16 +3,26 @@ using System.Collections.Generic;
 
 namespace DS4Windows;
 
+[Flags]
+internal enum OscTouchpadClicks : byte
+{
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Upper = 4,
+    Multi = 8,
+}
+
 internal sealed class OscMappedButtonState
 {
     private const int MaxPendingReports = 32;
-    private readonly Queue<(ulong Buttons, TouchpadClickSides DirectClicks)> pending = new();
+    private readonly Queue<(ulong Buttons, OscTouchpadClicks DirectClicks)> pending = new();
     private DS4Device owner;
     private long profileRevision;
     private ulong desired;
     private ulong presented;
-    private TouchpadClickSides desiredDirectClicks;
-    private TouchpadClickSides presentedDirectClicks;
+    private OscTouchpadClicks desiredDirectClicks;
+    private OscTouchpadClicks presentedDirectClicks;
 
     internal void Set(DS4Device source, long revision, DS4Controls control, bool pressed)
     {
@@ -29,12 +39,12 @@ internal sealed class OscMappedButtonState
     }
 
     internal void SetDirectTouchpadClick(DS4Device source, long revision,
-        TouchpadClickSides side, bool pressed)
+        OscTouchpadClicks click, bool pressed)
     {
         lock (pending)
         {
             MatchOwner(source, revision);
-            TouchpadClickSides next = pressed ? desiredDirectClicks | side : desiredDirectClicks & ~side;
+            OscTouchpadClicks next = pressed ? desiredDirectClicks | click : desiredDirectClicks & ~click;
             if (next == desiredDirectClicks) return;
 
             desiredDirectClicks = next;
@@ -50,7 +60,7 @@ internal sealed class OscMappedButtonState
 
     internal ulong Read(DS4Device source, long revision) => Read(source, revision, out _);
 
-    internal ulong Read(DS4Device source, long revision, out TouchpadClickSides directClicks)
+    internal ulong Read(DS4Device source, long revision, out OscTouchpadClicks directClicks)
     {
         lock (pending)
         {
@@ -76,7 +86,7 @@ internal sealed class OscMappedButtonState
         profileRevision = revision;
         pending.Clear();
         desired = presented = 0;
-        desiredDirectClicks = presentedDirectClicks = TouchpadClickSides.None;
+        desiredDirectClicks = presentedDirectClicks = OscTouchpadClicks.None;
     }
 
     internal static bool TryReadCommand(string name, object argument,
@@ -103,6 +113,8 @@ internal sealed class OscMappedButtonState
             "ps" => DS4Controls.PS,
             "touchleft" => DS4Controls.TouchLeft,
             "touchright" => DS4Controls.TouchRight,
+            "touchupper" => DS4Controls.TouchUpper,
+            "touchmulti" => DS4Controls.TouchMulti,
             _ => DS4Controls.None,
         };
         int value = argument switch
@@ -118,9 +130,30 @@ internal sealed class OscMappedButtonState
 
     private static ulong Flag(DS4Controls control) => 1UL << (int)control;
 
-    internal static TouchpadClickSides GetMappedTouchpadClicks(ulong buttons) =>
-        ((buttons & Flag(DS4Controls.TouchLeft)) != 0 ? TouchpadClickSides.Left : TouchpadClickSides.None) |
-        ((buttons & Flag(DS4Controls.TouchRight)) != 0 ? TouchpadClickSides.Right : TouchpadClickSides.None);
+    internal static OscTouchpadClicks GetMappedTouchpadClicks(ulong buttons) =>
+        ((buttons & Flag(DS4Controls.TouchLeft)) != 0 ? OscTouchpadClicks.Left : OscTouchpadClicks.None) |
+        ((buttons & Flag(DS4Controls.TouchRight)) != 0 ? OscTouchpadClicks.Right : OscTouchpadClicks.None) |
+        ((buttons & Flag(DS4Controls.TouchUpper)) != 0 ? OscTouchpadClicks.Upper : OscTouchpadClicks.None) |
+        ((buttons & Flag(DS4Controls.TouchMulti)) != 0 ? OscTouchpadClicks.Multi : OscTouchpadClicks.None);
+
+    internal static OscTouchpadClicks GetDirectTouchpadClick(string name) => name switch
+    {
+        "touchleft" => OscTouchpadClicks.Left,
+        "touchright" => OscTouchpadClicks.Right,
+        "touchupper" => OscTouchpadClicks.Upper,
+        "touchmulti" => OscTouchpadClicks.Multi,
+        _ => OscTouchpadClicks.None,
+    };
+
+    internal static void ApplyDirectTouchpadClicks(DS4State output, OscTouchpadClicks clicks)
+    {
+        // Upper Touch is the physical click with no added finger contact.
+        output.OutputTouchButton |= (clicks & OscTouchpadClicks.Upper) != 0;
+        if ((clicks & (OscTouchpadClicks.Left | OscTouchpadClicks.Multi)) != 0)
+            output.OutputTouchpadClickSides |= TouchpadClickSides.Left;
+        if ((clicks & (OscTouchpadClicks.Right | OscTouchpadClicks.Multi)) != 0)
+            output.OutputTouchpadClickSides |= TouchpadClickSides.Right;
+    }
 
     internal static void Apply(DS4State state, ulong buttons)
     {
