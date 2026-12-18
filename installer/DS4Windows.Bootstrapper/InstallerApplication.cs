@@ -28,6 +28,7 @@ namespace DS4Windows.Bootstrapper
         private string lastError;
         private bool infrastructureHealthy;
         private bool infrastructureFailed;
+        private bool startupPreflightFailed;
         private bool closingProgrammatically;
         private bool applyCompleted;
         private bool failureShown;
@@ -250,6 +251,7 @@ namespace DS4Windows.Bootstrapper
             result = 0;
             lastError = null;
             infrastructureFailed = false;
+            startupPreflightFailed = false;
             infrastructureRecoveryPass = false;
             deferInfrastructureUntilUpgradeCompletes = false;
             applyCompleted = false;
@@ -367,7 +369,7 @@ namespace DS4Windows.Bootstrapper
                 // and before the child PowerShell script starts. It therefore
                 // cannot be a stale log from a previous child transaction when
                 // an early helper failure occurs.
-                var path = infrastructureFailed ? SetupActionsLogPath : null;
+                var path = infrastructureFailed || startupPreflightFailed ? SetupActionsLogPath : null;
                 if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 {
                     path = engine.GetVariableString("WixBundleLog");
@@ -579,6 +581,13 @@ namespace DS4Windows.Bootstrapper
                     StringComparison.OrdinalIgnoreCase))
             {
                 infrastructureFailed = true;
+            }
+            else if (string.Equals(e.PackageId, "CloseRunningApplications", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(e.PackageId, "CloseRunningApplicationsForUninstall", StringComparison.OrdinalIgnoreCase))
+            {
+                startupPreflightFailed = true;
+                lastError ??= "Setup could not safely close running controller software or pause a startup entry. " +
+                    "Open log for details before retrying.";
             }
         }
 

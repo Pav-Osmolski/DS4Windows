@@ -99,6 +99,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
         [XmlIgnore]
         public bool UseExclusiveMode { get; private set; }
 
+        [XmlElement("SkipDelayedControllerMedia")]
+        public string SkipDelayedControllerMediaString
+        {
+            get => SkipDelayedControllerMedia.ToString();
+            set => SkipDelayedControllerMedia = !bool.TryParse(value, out bool enabled) || enabled;
+        }
+
+        [XmlIgnore]
+        public bool SkipDelayedControllerMedia { get; private set; } = true;
+
         [XmlElement("GameBarBluetoothInputRecovery")]
         public string GameBarBluetoothInputRecoveryString
         {
@@ -986,6 +996,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapFrom(BackingStore source)
         {
             UseExclusiveMode = source.useExclusiveMode;
+            SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
             KeepControllersHiddenOnReconnect = source.keepControllersHiddenOnReconnect;
@@ -1119,6 +1130,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapTo(BackingStore destination)
         {
             destination.useExclusiveMode = UseExclusiveMode;
+            destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;
             destination.keepControllersHiddenOnReconnect = KeepControllersHiddenOnReconnect;

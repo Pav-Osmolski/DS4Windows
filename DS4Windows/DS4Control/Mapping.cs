@@ -2940,7 +2940,7 @@ namespace DS4Windows
 
         internal static void MapCustom(int device, DS4State cState, DS4State mappedState, DS4StateExposed exposed,
             Mouse touch, ControlService service, DS4State physicalActionState, MouseStickIntent intent,
-            TouchpadClickSides inputTouchpadClicks = TouchpadClickSides.None) =>
+            OscTouchpadClicks inputTouchpadClicks = OscTouchpadClicks.None) =>
             MapCustom(device, cState, mappedState, exposed, touch, service, Stopwatch.GetTimestamp(),
                 physicalActionState, intent, inputTouchpadClicks);
 
@@ -2948,7 +2948,7 @@ namespace DS4Windows
         // need to sleep or inject input into Windows to verify a camera turn.
         internal static void MapCustom(int device, DS4State cState, DS4State MappedState, DS4StateExposed eState,
             Mouse tp, ControlService ctrl, long calibrationTimestamp, DS4State physicalActionState = null,
-            MouseStickIntent? mouseIntent = null, TouchpadClickSides inputTouchpadClicks = TouchpadClickSides.None)
+            MouseStickIntent? mouseIntent = null, OscTouchpadClicks inputTouchpadClicks = OscTouchpadClicks.None)
         {
             /* TODO: This method is slow sauce. Find ways to speed up action execution */
             double tempMouseDeltaX = 0.0;
@@ -2975,7 +2975,7 @@ namespace DS4Windows
                     Switch2JoyConLeftIrMouseActivationThreshold[device],
                 rightIrThreshold: Global.
                     Switch2JoyConRightIrMouseActivationThreshold[device]);
-            if (inputTouchpadClicks != TouchpadClickSides.None)
+            if (inputTouchpadClicks != OscTouchpadClicks.None)
             {
                 fieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
                 outputfieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);

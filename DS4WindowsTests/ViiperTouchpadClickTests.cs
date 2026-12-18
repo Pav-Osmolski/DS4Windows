@@ -358,10 +358,12 @@ public sealed class ViiperTouchpadClickTests
     }
 
     [TestMethod]
-    [DataRow("touchleft", DS4Controls.TouchLeft, true)]
-    [DataRow("touchright", DS4Controls.TouchRight, false)]
+    [DataRow("touchleft", DS4Controls.TouchLeft, (int)OscTouchpadClicks.Left)]
+    [DataRow("touchright", DS4Controls.TouchRight, (int)OscTouchpadClicks.Right)]
+    [DataRow("touchupper", DS4Controls.TouchUpper, (int)OscTouchpadClicks.Upper)]
+    [DataRow("touchmulti", DS4Controls.TouchMulti, (int)OscTouchpadClicks.Multi)]
     public async Task OscTouchpadPressRunsTheBoundMacro(
-        string name, DS4Controls control, bool left)
+        string name, DS4Controls control, int expectedClick)
     {
         OscMappedButtonState buttons = EnableOsc();
         long revision = Global.ReadProfileSwitchRevision(Slot);
@@ -393,12 +395,12 @@ public sealed class ViiperTouchpadClickTests
         await received.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
         var clicks = OscMappedButtonState.GetMappedTouchpadClicks(buttons.Read(device, revision, out var direct));
-        Assert.AreEqual(left ? TouchpadClickSides.Left : TouchpadClickSides.Right, clicks);
-        Assert.AreEqual(TouchpadClickSides.None, direct);
+        Assert.AreEqual((OscTouchpadClicks)expectedClick, clicks);
+        Assert.AreEqual(OscTouchpadClicks.None, direct);
         AssertWireClick(Map(new DS4State(), inputTouchpadClicks: clicks), false);
         Assert.IsTrue(await released.Task.WaitAsync(TimeSpan.FromSeconds(5)), "The macro pressed and released its key.");
         clicks = OscMappedButtonState.GetMappedTouchpadClicks(buttons.Read(device, revision));
-        Assert.AreEqual(TouchpadClickSides.None, clicks);
+        Assert.AreEqual(OscTouchpadClicks.None, clicks);
         AssertWireClick(Map(new DS4State(), inputTouchpadClicks: clicks), false);
     }
 
@@ -414,19 +416,48 @@ public sealed class ViiperTouchpadClickTests
         service.HandleOscControlMessage(new OscMessage(left, 0), localSender: true);
         service.HandleOscControlMessage(new OscMessage(right, 0), localSender: true);
 
-        foreach (var expected in new[] { TouchpadClickSides.Left, TouchpadClickSides.Left | TouchpadClickSides.Right,
-                     TouchpadClickSides.Right, TouchpadClickSides.None })
+        foreach (var expected in new[] { OscTouchpadClicks.Left, OscTouchpadClicks.Left | OscTouchpadClicks.Right,
+                     OscTouchpadClicks.Right, OscTouchpadClicks.None })
         {
             Assert.AreEqual(0UL, buttons.Read(device, revision, out var direct));
             Assert.AreEqual(expected, direct);
-            var output = new DS4State { OutputTouchpadClickSides = direct };
-            AssertWireClick(output, direct != TouchpadClickSides.None);
+            var output = new DS4State();
+            OscMappedButtonState.ApplyDirectTouchpadClicks(output, direct);
+            AssertWireClick(output, direct != OscTouchpadClicks.None);
             var report = ViiperStatePacketBuilder.BuildMappedState(output, Slot, ViiperVirtualDeviceType.DualSense);
-            Assert.AreEqual(expected.HasFlag(TouchpadClickSides.Left),
+            Assert.AreEqual(expected.HasFlag(OscTouchpadClicks.Left),
                 report.Touch0.IsActive && report.Touch0.X == 480);
-            Assert.AreEqual(expected.HasFlag(TouchpadClickSides.Right),
+            Assert.AreEqual(expected.HasFlag(OscTouchpadClicks.Right),
                 (report.Touch0.IsActive && report.Touch0.X == 1440) ||
                 (report.Touch1.IsActive && report.Touch1.X == 1440));
+        }
+    }
+
+    [TestMethod]
+    public void DirectOscUpperAndMultitouchClicksHaveIndependentPressAndRelease()
+    {
+        OscMappedButtonState buttons = EnableOsc();
+        long revision = Global.ReadProfileSwitchRevision(Slot);
+        var sequence = new[]
+        {
+            ("touchupper", 1, true, TouchpadClickSides.None),
+            ("touchmulti", 1, true, TouchpadClickSides.Left | TouchpadClickSides.Right),
+            ("touchleft", 1, true, TouchpadClickSides.Left | TouchpadClickSides.Right),
+            ("touchmulti", 0, true, TouchpadClickSides.Left),
+            ("touchupper", 0, false, TouchpadClickSides.Left),
+            ("touchleft", 0, false, TouchpadClickSides.None),
+        };
+
+        foreach (var (name, value, upper, sides) in sequence)
+        {
+            service.HandleOscControlMessage(new OscMessage($"/ds4windows/{Slot}/press/{name}", value),
+                localSender: true);
+            Assert.AreEqual(0UL, buttons.Read(device, revision, out var direct));
+            var output = new DS4State();
+            OscMappedButtonState.ApplyDirectTouchpadClicks(output, direct);
+            Assert.AreEqual(upper, output.OutputTouchButton);
+            Assert.AreEqual(sides, output.OutputTouchpadClickSides);
+            AssertWireClick(output, upper || sides != TouchpadClickSides.None);
         }
     }
 
@@ -445,7 +476,7 @@ public sealed class ViiperTouchpadClickTests
     }
 
     private DS4State Map(DS4State source, DS4State mapped = null,
-        TouchpadClickSides inputTouchpadClicks = TouchpadClickSides.None)
+        OscTouchpadClicks inputTouchpadClicks = OscTouchpadClicks.None)
     {
         source.elapsedTime = .004;
         mapped ??= new DS4State();

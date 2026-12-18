@@ -1361,28 +1361,55 @@ Assert-Equal $script:ViiperServerArguments $defaultLoopbackArguments "Returning 
     Invoke-Expression (Get-BackendFunctionDefinition 'Test-ManagedViiperReady')
     $script:ViiperUsbPort = 43127
     $script:ViiperApiPort = 43128
-    $fixture = @{ UsbOwner = 7; ApiOwner = 7; Path = $viiperPath }
-    function Test-ViiperApi { return $true }
+    $fixture = @{
+        UsbOwner = 7; ApiOwner = 7; Path = $viiperPath; ApiReady = $true
+        ReportOwner = $true; WrongPeer = $false; Disposed = 0
+    }
+    function Connect-ViiperReadinessEndpoint($Port) {
+        $connection = [pscustomobject]@{
+            Client = [pscustomobject]@{ LocalEndPoint = [pscustomobject]@{ Port = $Port + 10000 } }
+            Fixture = $fixture
+        }
+        $connection | Add-Member ScriptMethod Dispose { $this.Fixture.Disposed++ }
+        return $connection
+    }
+    function Test-ViiperApi($Client) {
+        Assert-Equal $Client.Client.LocalEndPoint.Port 53128 "Readiness probed a different API socket."
+        return $fixture.ApiReady
+    }
     function Get-NetTCPConnection {
         [CmdletBinding()]
-        param($LocalAddress, $LocalPort, $State)
-        Assert-Equal $LocalAddress "127.0.0.1" "Readiness inspected a non-loopback listener."
+        param($LocalAddress, $LocalPort, $RemoteAddress, $RemotePort)
+        Assert-Equal $LocalAddress "127.0.0.1" "Readiness inspected a non-loopback address."
+        Assert-Equal $RemoteAddress "127.0.0.1" "Readiness inspected a non-loopback peer."
         Assert-Equal ($LocalPort -join ':') "43127:43128" "Readiness did not inspect the configured pair."
-        Assert-Equal $State "Listen" "Readiness inspected non-listening sockets."
-        [pscustomobject]@{ LocalPort = 43127; OwningProcess = $fixture.UsbOwner }
-        [pscustomobject]@{ LocalPort = 43128; OwningProcess = $fixture.ApiOwner }
+        Assert-Equal ($RemotePort -join ':') "53127:53128" "Readiness did not inspect the exact peer ports."
+        if (-not $fixture.ReportOwner) { throw "No matching connection rows." }
+        $usbPeer = if ($fixture.WrongPeer) { 53128 } else { 53127 }
+        [pscustomobject]@{ LocalPort = 43127; RemotePort = $usbPeer; OwningProcess = $fixture.UsbOwner }
+        [pscustomobject]@{ LocalPort = 43128; RemotePort = 53128; OwningProcess = $fixture.ApiOwner }
     }
     function Get-Process {
         [CmdletBinding()]
         param($Id)
         [pscustomobject]@{ Path = $fixture.Path }
     }
-    Assert-Equal (Test-ManagedViiperReady $viiperPath) $true "An owned pair failed readiness."
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $true "An owned pair failed readiness with no listener rows."
     $fixture.ApiOwner = 8
-    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "Different listener owners passed readiness."
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "Different connection owners passed readiness."
     $fixture.ApiOwner = 7
     $fixture.Path = 'C:\unrelated\viiper.exe'
     Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "An unrelated backend passed readiness."
+    $fixture.Path = $viiperPath
+    $fixture.WrongPeer = $true
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "A different connection to the same port passed readiness."
+    $fixture.WrongPeer = $false
+    $fixture.ReportOwner = $false
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "Reachability alone passed readiness."
+    $fixture.ReportOwner = $true
+    $fixture.ApiReady = $false
+    Assert-Equal (Test-ManagedViiperReady $viiperPath) $false "An owned connection without an API reply passed readiness."
+    Assert-Equal $fixture.Disposed 12 "Readiness did not close both sockets on every path."
 }
 Set-ViiperLoopbackPorts 3241 3242
 
@@ -1431,7 +1458,7 @@ foreach ($required in @('Configure-StartupTasksForSetup $viiperPath',
         'Start-ViiperAfterSetup $viiperPath',
         'Start-Ds4WindowsAfterSetup $viiperPath',
         'if ($script:UsbipRuntimeReady -and -not $script:RebootRecommended)',
-        'throw "VIIPER installed, but its local API did not start.')) {
+        'throw "VIIPER installed, but Setup could not verify it is ready.')) {
     if (-not $backendText.Contains($required)) { throw "Setup readiness wiring lost: $required" }
 }
 

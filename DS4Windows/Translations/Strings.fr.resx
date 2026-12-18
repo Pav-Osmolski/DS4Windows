@@ -6778,6 +6778,12 @@ Le backup : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Choisir une couleur</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Les changements sont prévisualisés immédiatement.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Entrée et sortie X/Y en direct.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Ignorer le son et le retour haptique retardés du contrôleur</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Après un blocage, ignore le son du haut-parleur et le retour haptique par forme d’onde arrivés en retard. Désactivez cette option pour retrouver le comportement de lecture précédent. Arrêtez puis relancez le service des contrôleurs pour appliquer la modification.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Maintenir les entrées du contrôleur Bluetooth dans Game Bar</value>
   </data>

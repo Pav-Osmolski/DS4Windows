@@ -6754,6 +6754,12 @@
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>בחירת צבע</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>השינויים מוצגים בתצוגה מקדימה מיד.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>קלט ופלט X/Y בזמן אמת.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>דילוג על שמע ומשוב הפטי מושהים בבקר</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>מדלג לאחר תקיעה על שמע רמקול ועל משוב הפטי בצורת גל שהגיעו באיחור. אפשר לכבות את ההגדרה כדי לחזור לאופן ההפעלה הקודם. כדי להחיל את השינוי, יש לעצור את שירות הבקרים ולהפעיל אותו מחדש.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>שמירה על קלט בקר Bluetooth ב-Game Bar</value>
   </data>

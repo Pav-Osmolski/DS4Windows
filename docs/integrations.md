@@ -49,12 +49,12 @@ use the active profile, including button remaps, macros, and modifier buttons.
 Send mapped button commands to `127.0.0.1` from the same PC. The existing
 `/ds4windows/0/press/triangle` command remains available for direct output.
 
-Use `touchleft` or `touchright` as the button name for the corresponding
-touchpad click. For example, `/ds4windows/0/mapped-press/touchleft` runs the
-active profile's **Left Touch** mapping, including a macro. For a direct click
-on a virtual DualShock 4, DualSense or DualSense Edge, use
-`/ds4windows/0/press/touchleft` or `/ds4windows/0/press/touchright`. Send
-`1` to press and `0` to release.
+The touchpad button names are `touchleft`, `touchright`, `touchupper` and
+`touchmulti`. For example, `/ds4windows/0/mapped-press/touchmulti` runs the
+active profile's **Multitouch** mapping, including a macro. The same names work
+with `/ds4windows/0/press/` for direct clicks on a virtual DualShock 4, DualSense
+or DualSense Edge. A direct upper click adds no finger contact. A direct
+multitouch click places two contacts on the pad. Send `1` to press and `0` to release.
 
 Use the implemented message paths in the
 [control service](../DS4Windows/DS4Control/ControlService.cs) and

@@ -157,10 +157,12 @@ namespace DS4Windows
             PopulateFieldMapping(cState, exposeState, tp, priorMouse);
         }
 
-        internal void ApplyTouchpadClicks(TouchpadClickSides clicks)
+        internal void ApplyTouchpadClicks(OscTouchpadClicks clicks)
         {
-            buttons[(int)DS4Controls.TouchLeft] |= (clicks & TouchpadClickSides.Left) != 0;
-            buttons[(int)DS4Controls.TouchRight] |= (clicks & TouchpadClickSides.Right) != 0;
+            buttons[(int)DS4Controls.TouchLeft] |= (clicks & OscTouchpadClicks.Left) != 0;
+            buttons[(int)DS4Controls.TouchRight] |= (clicks & OscTouchpadClicks.Right) != 0;
+            buttons[(int)DS4Controls.TouchUpper] |= (clicks & OscTouchpadClicks.Upper) != 0;
+            buttons[(int)DS4Controls.TouchMulti] |= (clicks & OscTouchpadClicks.Multi) != 0;
         }
 
         public void PopulateFieldMapping(DS4State cState,

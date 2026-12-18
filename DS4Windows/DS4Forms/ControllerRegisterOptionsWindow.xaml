@@ -115,8 +115,10 @@
                 <TextBlock Text="&#xE713;" Style="{StaticResource DeviceOptionsGlyph}" FontSize="21" HorizontalAlignment="Center" />
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{lex:Loc DeviceOptions}" Style="{DynamicResource BridgeSectionTitleStyle}" FontSize="22" Margin="0,0,0,3" />
-                <TextBlock Text="{lex:Loc OverviewDeviceOptionsHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0" />
+                <TextBlock x:Name="deviceOptionsHeading" Text="{lex:Loc DeviceOptions}"
+                           Style="{DynamicResource BridgeSectionTitleStyle}" FontSize="22" Margin="0,0,0,3" TextWrapping="Wrap" />
+                <TextBlock x:Name="deviceOptionsDescription" Text="{lex:Loc OverviewDeviceOptionsHelp}"
+                           Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0" />
             </StackPanel>
         </DockPanel>
 
@@ -139,6 +141,10 @@
                         </DockPanel>
                         <CheckBox Content="{lex:Loc ControllerSupportDS3}" IsChecked="{Binding EnableDS3}" ToolTip="{lex:Loc ControllerSupportDS3Tip}"
                                   Style="{StaticResource DeviceOptionsToggle}" />
+                        <TextBlock x:Name="dsHidMiniHelp" Margin="7,2,0,6">
+                            <Hyperlink NavigateUri="https://docs.nefarius.at/projects/DsHidMini/"
+                                       RequestNavigate="Hyperlink_RequestNavigate" Foreground="{DynamicResource AccentColor}">DsHidMini</Hyperlink>
+                        </TextBlock>
                         <CheckBox Content="{lex:Loc ControllerSupportDS4}" IsChecked="{Binding EnableDS4}" ToolTip="{lex:Loc ControllerSupportDS4Tip}"
                                   Style="{StaticResource DeviceOptionsToggle}" />
                         <CheckBox Content="{lex:Loc ControllerSupportDualSense}" IsChecked="{Binding EnableDualSense}" ToolTip="{lex:Loc ControllerSupportDualSenseTip}"

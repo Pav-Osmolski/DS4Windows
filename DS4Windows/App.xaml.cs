@@ -480,14 +480,15 @@ namespace DS4WinWPF
                 logger.Info($@"Profiles.xml not read at location ${DS4Windows.Global.appdatapath}\Profiles.xml. Using default app settings");
             }
 
-            // Ask user which devices the mapper should attempt to open when detected.
-            // Currently only support DS4 by default to avoid extra complications from
-            // Steam Input
+            // Apply the saved theme and language before showing startup UI.
+            SetUICulture(DS4Windows.Global.UseLang);
+            ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
+
             if (firstRun)
             {
-                DS4Forms.FirstLaunchUtilWindow firstLaunchUtilWin =
-                    new DS4Forms.FirstLaunchUtilWindow(DS4Windows.Global.DeviceOptions);
-                ShowStartupDialog(firstLaunchUtilWin);
+                var deviceOptions = new DS4Forms.ControllerRegisterOptionsWindow(
+                    DS4Windows.Global.DeviceOptions, rootHub, firstLaunch: true);
+                ShowStartupDialog(deviceOptions);
                 DS4Windows.Global.Save();
             }
 
@@ -504,12 +505,6 @@ namespace DS4WinWPF
 
                 logger.Info("Default config created");
             }
-
-            // Apply the saved theme before showing any startup UI. This keeps
-            // prerequisite prompts consistent with the main application in
-            // both explicit and Windows-following theme modes.
-            SetUICulture(DS4Windows.Global.UseLang);
-            ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
 
             // Identity/conflict preflight and the exclusive mapper gate are
             // already established. Launch only after settings and their data

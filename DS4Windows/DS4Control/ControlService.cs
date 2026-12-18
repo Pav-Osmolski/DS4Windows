@@ -633,12 +633,14 @@ namespace DS4Windows
                         break;
                     case "touchleft":
                     case "touchright":
+                    case "touchupper":
+                    case "touchmulti":
                         if (Volatile.Read(ref running) && isUsingOSCServer() &&
                             DS4Controllers[stateInd] is { PrimaryDevice: true, IsRemoved: false, IsRemoving: false } touchOwner)
                         {
                             oscMappedButtons[stateInd].SetDirectTouchpadClick(touchOwner,
                                 Global.ReadProfileSwitchRevision(stateInd),
-                                command[4] == "touchleft" ? TouchpadClickSides.Left : TouchpadClickSides.Right,
+                                OscMappedButtonState.GetDirectTouchpadClick(command[4]),
                                 buttonBool);
                         }
                         break;
@@ -6259,8 +6261,8 @@ namespace DS4Windows
                 cState = Mapping.SetCurveAndDeadzone(ind, cState, TempState[ind], device,
                     out Mapping.MouseStickIntent mouseStickIntent);
 
-                TouchpadClickSides oscMappedTouchpadClicks = TouchpadClickSides.None;
-                TouchpadClickSides oscDirectTouchpadClicks = TouchpadClickSides.None;
+                OscTouchpadClicks oscMappedTouchpadClicks = OscTouchpadClicks.None;
+                OscTouchpadClicks oscDirectTouchpadClicks = OscTouchpadClicks.None;
                 if (isUsingOSCServer())
                 {
                     if (recordingMacro)
@@ -6324,13 +6326,13 @@ namespace DS4Windows
                     Mapping.ResetFlickStickCalibration(ind);
                 }
 
-                if (oscDirectTouchpadClicks != TouchpadClickSides.None)
+                if (oscDirectTouchpadClicks != OscTouchpadClicks.None)
                 {
                     // Direct OSC clicks are output controls. Keep the current input snapshot intact.
                     DS4State outputState = MappedState[ind];
                     if (!ReferenceEquals(cState, outputState))
                         cState.CopyTo(outputState);
-                    outputState.OutputTouchpadClickSides |= oscDirectTouchpadClicks;
+                    OscMappedButtonState.ApplyDirectTouchpadClicks(outputState, oscDirectTouchpadClicks);
                     cState = outputState;
                 }
 

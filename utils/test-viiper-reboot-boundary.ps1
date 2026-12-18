@@ -93,6 +93,24 @@ foreach ($serial in @('', 'foreign', 'DS4W0123456789A')) {
 }
 Write-Host "USB-IP cleanup rejects foreign imports in both port-output formats."
 
+& {
+    Invoke-Expression (Get-BackendFunctionDefinition 'Test-UsbipRuntime')
+    $script:UsbipExecutableSha256 = 'test hash'
+    $script:UsbipLibrarySha256 = 'test hash'
+    function Test-Path { return $true }
+    function Test-FileSha256 { return $true }
+    function Split-Path { return 'C:\Fixture' }
+    function Write-SetupLog { }
+    function Invoke-UsbipRuntimeFixture {
+        Set-Variable -Name LASTEXITCODE -Scope 1 -Value -1073741515
+    }
+
+    if ((Test-UsbipRuntime 'Invoke-UsbipRuntimeFixture') -or
+            $script:UsbipRuntimeProbeState -ne 'missing-runtime-dll') {
+        throw 'USB/IP did not distinguish a missing runtime DLL from a driver failure.'
+    }
+}
+
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) (
     "DS4Windows-Usbip-Reboot-Test-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $testRoot | Out-Null

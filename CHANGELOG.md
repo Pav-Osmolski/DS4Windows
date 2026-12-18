@@ -7,6 +7,17 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.104](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.104) - 2026-12-18
+
+- Improve recovery after a controller feedback stall by skipping delayed audio and haptics on supported paths and resuming with current feedback. **Skip delayed controller audio and haptics** is on by default under **Settings > Controllers > Connection and device options**. Turn it off to retain queued feedback after a stall.
+- Verify the installed VIIPER backend through live connections to both local ports. Setup also installs the bundled Visual C++ runtime for USB/IP and repairs pending startup tasks even when VIIPER is already running. Thanks to [u/Unlucky-Layer5689](https://www.reddit.com/user/Unlucky-Layer5689/) for testing and sharing setup diagnostics.
+- Help setup recover from recognized Nexus startup conflicts. With your approval, setup pauses the conflicting launch entries and saves a backup so they can be restored.
+- Add `touchupper` and `touchmulti` to OSC touchpad controls. Mapped presses can run profile bindings and macros. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the request in [#214](https://github.com/Pav-Osmolski/DS4Windows/issues/214).
+- Bring the First Launch controller list in line with Device Options, including GameCube and Moonlight / Sunshine. Both windows link to DsHidMini from the DualShock 3 entry.
+- Show one themed tray tooltip and give update check failures a readable message. Detailed update errors are available in the log file.
+
+This release bundles [VIIPER 0.1.24](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.24). See [PR #215](https://github.com/Pav-Osmolski/DS4Windows/pull/215).
+
 ### [5.0.103](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.103) - 2026-12-17
 
 - Correct the motor order when converting DualSense haptics to DualShock 4 rumble. Low-frequency feedback goes to the heavy left motor and higher-frequency feedback goes to the light right motor. Thanks to [@Tsudrat](https://github.com/Tsudrat) for the fix and regression tests in [#210](https://github.com/Pav-Osmolski/DS4Windows/pull/210).

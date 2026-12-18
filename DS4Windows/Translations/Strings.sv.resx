@@ -6754,6 +6754,12 @@ och backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Välj färg</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Ändringar förhandsvisas direkt.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>X/Y-inmatning och -utmatning i realtid.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Hoppa över fördröjt ljud och haptik från handkontrollen</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Hoppar över fördröjt högtalarljud och vågformsbaserad haptik efter ett avbrott. Stäng av alternativet för att återgå till det tidigare uppspelningssättet. Stoppa och starta om handkontrolltjänsten för att tillämpa ändringen.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Behåll Bluetooth-handkontrollens inmatning i Game Bar</value>
   </data>

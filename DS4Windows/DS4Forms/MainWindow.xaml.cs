@@ -37,6 +37,8 @@ using NonFormTimer = System.Timers.Timer;
 using System.Runtime.InteropServices;
 using System.ComponentModel;
 using HttpProgress;
+using System.Net;
+using System.Net.Http;
 using System.Windows.Threading;
 
 using DS4WinWPF.DS4Forms.ViewModels;
@@ -232,6 +234,7 @@ namespace DS4WinWPF.DS4Forms
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged += TrayDisplaySettingsChanged;
             notifyIcon.CustomName = Global.exelocation;
             notifyIcon.ContextMenu = trayIconVM.ContextMenu;
+            ConfigureTrayTooltip(notifyIcon);
 
             // Remove TaskbarIcon from visual tree so Loaded and Unloaded events
             // are not fired for TaskbarIcon instance. Ignores early Dispose calls
@@ -298,31 +301,16 @@ namespace DS4WinWPF.DS4Forms
             Util.LogAssistBackgroundTask(controllerStartup);
 #if !BETA_VERSION
             // Check for updates after the startup repair dialog has closed.
-            Task updateCheck = controllerStartup.ContinueWith(_ =>
+            _ = controllerStartup.ContinueWith(_ =>
             {
                 if (Dispatcher.HasShutdownStarted) return;
                 int checkwhen = Global.CheckWhen;
                 if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
                 {
-                    try
-                    {
-                        if (Changelog.CheckNewerReleaseExists(out string releaseTag, false))
-                        {
-                            DisplayUpdaterWindow(releaseTag);
-                        }
-                    }
-                    catch
-                    {
-                        Dispatcher.Invoke(() => MessageBox.Show(Strings.FailedToRetrieveLatestVersion, global::DS4Windows.UiText.Get("DS4Windows Updater")));
-                        // bubble the exception up to allow to see what's wrong in the log
-                        throw;
-                    }
-
-                    Global.LastChecked = DateTime.Now;
+                    CheckForApplicationUpdate(showResult: false);
                 }
 
             }, TaskScheduler.Default);
-            Util.LogAssistBackgroundTask(updateCheck);
 #endif
         }
 
@@ -2298,6 +2286,7 @@ Suspend support not enabled.", true);
             if (notifyIcon != null)
             {
                 trayIconVM?.Dispose();
+                CloseTrayTooltip(notifyIcon);
                 notifyIcon.Dispose();
                 notifyIcon = null;
             }
@@ -2356,6 +2345,7 @@ Suspend support not enabled.", true);
         private void ReplaceTrayIcon()
         {
             var oldIcon = notifyIcon;
+            CloseTrayTooltip(oldIcon);
             var replacement = new H.NotifyIcon.TaskbarIcon
             {
                 DataContext = trayIconVM,
@@ -2369,21 +2359,17 @@ Suspend support not enabled.", true);
                     Mode = BindingMode.OneWay,
                     Converter = (IValueConverter)FindResource("TrayIconConverter"),
                 });
-            replacement.SetBinding(H.NotifyIcon.TaskbarIcon.ToolTipTextProperty,
-                new Binding(nameof(TrayIconViewModel.TooltipText)) { Mode = BindingMode.OneWay });
+            ConfigureTrayTooltip(replacement);
             replacement.TrayRightMouseUp += NotifyIcon_TrayRightMouseUp;
             replacement.TrayMiddleMouseDown += NotifyIcon_TrayMiddleMouseDown;
             replacement.TrayMouseDoubleClick += NotifyIcon_TrayMouseDoubleClick;
 
             // Clearing the old bindings can itself notify Explorer while its
             // registration is missing. Discard those shell errors locally.
-            foreach (var property in new[] { H.NotifyIcon.TaskbarIcon.IconProperty, H.NotifyIcon.TaskbarIcon.ToolTipTextProperty })
+            try { BindingOperations.ClearBinding(oldIcon, H.NotifyIcon.TaskbarIcon.IconProperty); }
+            catch (InvalidOperationException error)
             {
-                try { BindingOperations.ClearBinding(oldIcon, property); }
-                catch (InvalidOperationException error)
-                {
-                    NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon binding");
-                }
+                NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon binding");
             }
             if (oldIcon.Parent is Panel parent)
                 parent.Children.Remove(oldIcon);
@@ -2393,6 +2379,25 @@ Suspend support not enabled.", true);
             {
                 NLog.LogManager.GetLogger("TrayIcon").Debug(error, "Retiring the old tray icon");
             }
+        }
+
+        internal static void ConfigureTrayTooltip(H.NotifyIcon.TaskbarIcon icon)
+        {
+            // Keep the popup content independent of the shell tooltip text.
+            icon.TrayToolTip = new ToolTip
+            {
+                Content = TrayIconViewModel.trayTitle,
+                HasDropShadow = false,
+                IsHitTestVisible = false,
+                Placement = PlacementMode.Mouse
+            };
+            icon.ToolTipText = TrayIconViewModel.trayTitle;
+        }
+
+        private static void CloseTrayTooltip(H.NotifyIcon.TaskbarIcon icon)
+        {
+            if (icon.TrayToolTipResolved is { } tooltip)
+                tooltip.IsOpen = false;
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -3667,23 +3672,47 @@ Suspend support not enabled.", true);
         private void CheckUpdatesBtn_Click(object sender, RoutedEventArgs e)
         {
             if (PortableLabContext.IsActive) return;
-            Task.Run(() =>
-            {
-                try
-                {
-                    if (Changelog.CheckNewerReleaseExists(out string releaseTag, false))
-                        DisplayUpdaterWindow(releaseTag);
-                    else
-                        Dispatcher.Invoke(() => MessageBox.Show(Properties.Resources.UpToDate, global::DS4Windows.UiText.Get("DS4Windows Updater")));
-                }
-                catch
-                {
-                    Dispatcher.Invoke(() => MessageBox.Show(Strings.FailedToRetrieveLatestVersion, global::DS4Windows.UiText.Get("DS4Windows Updater")));
-                    // bubble the exception up to allow to see what's wrong in the log
-                    throw;
-                }
-            });
+            _ = Task.Run(() => CheckForApplicationUpdate(showResult: true));
         }
+
+        private void CheckForApplicationUpdate(bool showResult)
+        {
+            try
+            {
+                bool available = Changelog.CheckNewerReleaseExists(out string releaseTag, allowCached: false);
+                if (!showResult) Global.LastChecked = DateTime.Now;
+                if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
+
+                if (available)
+                    DisplayUpdaterWindow(releaseTag);
+                else if (showResult)
+                {
+                    Dispatcher.Invoke(() => MessageBox.Show(this, Properties.Resources.UpToDate,
+                        UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Information));
+                }
+            }
+            catch (Exception error)
+            {
+                string message = DescribeUpdateCheckFailure(error);
+                NLog.LogManager.GetCurrentClassLogger().Warn("Update check details: {0}", error.ToString());
+                AppLogger.LogToGui(message, warning: true, temporary: false, requiresAttention: false);
+                if (showResult && !mainWindowClosed && !Dispatcher.HasShutdownStarted)
+                {
+                    Dispatcher.Invoke(() => MessageBox.Show(this, message,
+                        UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Warning));
+                }
+            }
+        }
+
+        internal static string DescribeUpdateCheckFailure(Exception error) => error switch
+        {
+            OperationCanceledException => UiText.Get("The GitHub update check timed out. Try again in a moment."),
+            HttpRequestException { StatusCode: HttpStatusCode.TooManyRequests } =>
+                UiText.Get("GitHub is receiving too many update requests. Try again later."),
+            HttpRequestException { HttpRequestError: HttpRequestError.NameResolutionError or HttpRequestError.ConnectionError } =>
+                UiText.Get("DS4Windows could not reach GitHub to check for updates. Check your internet connection and try again."),
+            _ => UiText.Get("DS4Windows could not check for updates on GitHub. Try again later. Technical details are in the log file.")
+        };
 
         private void ImportProfBtn_Click(object sender, RoutedEventArgs e)
         {

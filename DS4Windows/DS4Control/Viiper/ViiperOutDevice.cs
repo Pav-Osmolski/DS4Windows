@@ -655,7 +655,9 @@ namespace DS4Windows
                 GetFeedbackSpeakerMaximumAgeMilliseconds(viiperType),
                 IsDualSenseVirtualType(viiperType) ?
                     FeedbackOrderedControlMaximumAgeMilliseconds : 0);
-            client = new ViiperClient(ViiperSetupManager.ApiHost, PortableBrokerPorts.Current.Api);
+            client = new ViiperClient(ViiperSetupManager.ApiHost, PortableBrokerPorts.Current.Api,
+                supportsDelayedMediaPolicy: IsDualSenseVirtualType(viiperType) ||
+                    viiperType == ViiperVirtualDeviceType.DualShock4);
             if (viiperType == ViiperVirtualDeviceType.Xbox360)
             {
                 string configuredAge = Environment.GetEnvironmentVariable(
@@ -10963,6 +10965,7 @@ namespace DS4Windows
         private const int ApiReceiveTimeoutMs = 5000;
         private const int RuntimeStatusReceiveTimeoutMs = 1000;
         private const int StreamReceiveTimeoutMs = 0;
+        private const string PreserveQueuedMediaOption = " preserve-queued-media";
 
         private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
         {
@@ -10972,19 +10975,21 @@ namespace DS4Windows
         private readonly string host;
         private readonly int port;
         private readonly Func<Stream, Stream> authenticate;
+        private readonly bool supportsDelayedMediaPolicy;
 
-        public ViiperClient(string host, int port)
-            : this(host, port, ViiperAuthentication.Authenticate)
+        public ViiperClient(string host, int port, bool supportsDelayedMediaPolicy = false)
+            : this(host, port, ViiperAuthentication.Authenticate, supportsDelayedMediaPolicy)
         {
         }
 
         internal ViiperClient(string host, int port,
-            Func<Stream, Stream> authenticate)
+            Func<Stream, Stream> authenticate, bool supportsDelayedMediaPolicy = false)
         {
             this.host = host;
             this.port = port;
             this.authenticate = authenticate ??
                 throw new ArgumentNullException(nameof(authenticate));
+            this.supportsDelayedMediaPolicy = supportsDelayedMediaPolicy;
         }
 
         public ViiperDeviceStream CreateDeviceAndOpenStream(ViiperVirtualDeviceType deviceType)
@@ -11406,6 +11411,9 @@ namespace DS4Windows
                 stream = authenticate(tcp.GetStream());
                 string command = registration == null ? $"bus/{busId}/{devId}" :
                     registration.StreamPath + " " + registration.SerializeRemovalRequest();
+                if (registration == null && supportsDelayedMediaPolicy &&
+                    !Global.SkipDelayedControllerMedia)
+                    command += PreserveQueuedMediaOption;
                 byte[] request = Encoding.UTF8.GetBytes(command + "\0");
                 stream.Write(request, 0, request.Length);
                 deviceLifetime ??= new ViiperVirtualDeviceLifetime(busId,
