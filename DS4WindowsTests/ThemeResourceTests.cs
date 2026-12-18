@@ -453,6 +453,43 @@ namespace DS4WindowsTests
                         finally { DS4Windows.ViiperLatencyHistogram.SetEnabled(wasCapturing); }
                         var supportOptions = (StackPanel)autoSupport.Parent;
                         Assert.IsInstanceOfType<TextBlock>(supportOptions.Children[supportOptions.Children.IndexOf(autoSupport) - 1]);
+                        var firstLaunchOptions = new DS4Windows.ControlServiceDeviceOptions();
+                        var firstLaunch = new ControllerRegisterOptionsWindow(firstLaunchOptions, service, firstLaunch: true);
+                        bool previousMoonlight = DS4Windows.Global.UseMoonlight;
+                        try
+                        {
+                            var firstLaunchContent = (FrameworkElement)firstLaunch.Content;
+                            firstLaunchContent.Measure(new Size(firstLaunch.Width, double.PositiveInfinity));
+                            double firstLaunchHeight = firstLaunchContent.DesiredSize.Height;
+                            ThemeConsistencyValidation.Layout(firstLaunchContent, firstLaunch.Width, firstLaunchHeight);
+                            var firstLaunchCard = (Border)firstLaunch.FindName("controllerSupportCard");
+                            var firstLaunchChoices = ((StackPanel)firstLaunchCard.Child).Children.OfType<CheckBox>()
+                                .Select(box => box.Content).ToArray();
+                            CollectionAssert.AreEqual(supportOptions.Children.OfType<CheckBox>()
+                                .Select(box => box.Content).ToArray(), firstLaunchChoices);
+                            Assert.AreEqual(2, Grid.GetColumnSpan(firstLaunchCard));
+                            Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)firstLaunch.FindName("deviceOptionsSecondary")).Visibility);
+                            Assert.AreEqual(Visibility.Visible, ((FrameworkElement)firstLaunch.FindName("dsHidMiniHelp")).Visibility);
+                            string firstLaunchImage = System.IO.Path.Combine(resultsDirectory,
+                                useDarkTheme ? "first-launch-dark.png" : "first-launch-light.png");
+                            ThemeConsistencyValidation.Save(firstLaunchContent, firstLaunchImage,
+                                (int)firstLaunch.Width, (int)Math.Ceiling(firstLaunchHeight),
+                                (Brush)firstLaunch.FindResource("SurfaceBackgroundColor"));
+                            renderedFiles.Add(firstLaunchImage);
+                            var firstLaunchMoonlight = (CheckBox)firstLaunch.FindName("moonlightSupportCheckBox");
+                            firstLaunchMoonlight.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)!previousMoonlight);
+                            firstLaunchMoonlight.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
+                            Assert.AreEqual(!previousMoonlight, DS4Windows.Global.UseMoonlight);
+                            var firstLaunchAutoSupport = (CheckBox)firstLaunch.FindName("autoEnableControllerSupportCheckBox");
+                            firstLaunchAutoSupport.IsChecked = true;
+                            firstLaunchAutoSupport.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+                            Assert.IsTrue(firstLaunchOptions.AutomaticallyEnableControllerSupport);
+                        }
+                        finally
+                        {
+                            DS4Windows.Global.UseMoonlight = previousMoonlight;
+                            firstLaunch.Close();
+                        }
                         Assert.AreEqual("ViiperDebugLogging", logging.GetBindingExpression(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty).ParentBinding.Path.Path);
                         Assert.IsFalse(string.IsNullOrWhiteSpace(logging.ToolTip?.ToString()));
                         var controllerList = (ListBox)devices.FindName("controllerListBox");
@@ -716,7 +753,7 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main theme coverage, six DirectInput views, and both DualShock 3 hover surfaces.
-            Assert.AreEqual(361, renderedFiles.Count);
+            Assert.AreEqual(363, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);
