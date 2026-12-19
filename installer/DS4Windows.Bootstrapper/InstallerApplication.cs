@@ -671,10 +671,11 @@ namespace DS4Windows.Bootstrapper
                 return;
             }
 
-            finishUpdateAutomatically = mode == InstallerMode.Update &&
-                command.Action == LaunchAction.Install && command.Relation == RelationType.None &&
-                command.Display == Display.Full &&
-                string.Equals(command.CommandLine?.Trim(), "--finish-update-automatically", StringComparison.Ordinal);
+            finishUpdateAutomatically = mode == InstallerMode.Update && command.Relation == RelationType.None &&
+                command.Display == Display.Full && command.Action is LaunchAction.Install or LaunchAction.Unknown &&
+                command.ParseCommandLine().UnknownCommandLineArgs.Contains("--finish-update-automatically", StringComparer.Ordinal);
+            if (finishUpdateAutomatically)
+                engine.Log(LogLevel.Standard, "Setup will close after this update succeeds so DS4Updater can reopen the app.");
 
             string hidHideVersion = OptionalDriverVersions.Installed("HidHide");
             string fakerInputVersion = relatedFakerInputVersion ?? OptionalDriverVersions.Installed("FakerInput");
@@ -862,7 +863,7 @@ namespace DS4Windows.Bootstrapper
             {
                 // The updater waits for Setup to exit before reopening the app
                 // in its original Windows session.
-                Close(result);
+                Ui(window.FinishUpdateWithoutPrompt);
                 return;
             }
 
