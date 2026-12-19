@@ -2,29 +2,29 @@ VIIPER bundled artifact provenance
 
 Version: v0.1.25
 Source: https://github.com/Pav-Osmolski/VIIPER
-Source commit: f84bbfe358862b31c28639adce362b851c059924
+Source commit: 4cc612c4920968e0b4f723650fcf13cdaa37f33c
 Toolchain: Go 1.27.2 windows/amd64
 Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
-Embedded commit: f84bbfe
-Embedded build date: 2026-12-19T14:57:50Z
-Embedded VCS revision: f84bbfe358862b31c28639adce362b851c059924
-Embedded VCS time: 2026-12-19T14:56:49Z
+Embedded commit: 4cc612c
+Embedded build date: 2026-12-19T15:17:08Z
+Embedded VCS revision: 4cc612c4920968e0b4f723650fcf13cdaa37f33c
+Embedded VCS time: 2026-12-19T15:13:39Z
 Embedded VCS modified: false
 PE file version: 0.1.25.0
 PE product version: 0.1.25
 Binary: VIIPER-0.1.25-x64.exe
-Binary SHA-256: A81467B8E5D3209885D07682F8B1C0B6F49EBB6880902E2A096E5C6CCD417C84
+Binary SHA-256: C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1
 Authenticode status at packaging: NotSigned
 License notice: VIIPER-0.1.25-LICENSES.txt
-License notice SHA-256: 60CBB8608A797DA8070670CAA38F602EC43C8A773A1971F422F01F85DA41F74A
+License notice SHA-256: B7912B034B38A55F44A10F80F44CFAA427AAE3113C7081F516E82769A8FBC5B3
 
 VIIPER (DS4Windows fork) corresponding-source and build record
 
-Build origin: Local Release-configuration candidate for paired review.
+Build origin: VIIPER Release workflow run 50503501438 attempt 1.
 Source archive: VIIPER-0.1.25-SOURCE.zip
-Source archive SHA-256: 7C2A46D3C59225E32584AE9A9C414A4021A661A8113039B6261BE58F286C8C38
+Source archive SHA-256: 0416094C54CD8A8EE0802D3817647625355017538F2377EA2F05D49322526CA6
 
-This candidate preserves inherited logging fields in coloured console output.
-Built from the exact archived source with Go 1.27.2, CGO disabled,
--tags release and -trimpath. Verify and pin the matching release workflow
-assets before publishing DS4Windows.
+This build preserves inherited logging fields in coloured console output and
+records the version, source revision and build date at startup. It was built
+from the exact archived commit with Go 1.27.2, CGO disabled, -tags release and
+-trimpath.

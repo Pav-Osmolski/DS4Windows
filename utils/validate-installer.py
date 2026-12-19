@@ -42,26 +42,26 @@ REQUIRED_PUBLISH_FILES = {
 VIIPER_RELEASE = {
     "Version": "v0.1.25",
     "Source": "https://github.com/Pav-Osmolski/VIIPER",
-    "Source commit": "f84bbfe358862b31c28639adce362b851c059924",
+    "Source commit": "4cc612c4920968e0b4f723650fcf13cdaa37f33c",
     "Toolchain": "Go 1.27.2 windows/amd64",
     "Build": "GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release",
-    "Embedded commit": "f84bbfe",
-    "Embedded build date": "2026-12-19T14:57:50Z",
-    "Embedded VCS revision": "f84bbfe358862b31c28639adce362b851c059924",
-    "Embedded VCS time": "2026-12-19T14:56:49Z",
+    "Embedded commit": "4cc612c",
+    "Embedded build date": "2026-12-19T15:17:08Z",
+    "Embedded VCS revision": "4cc612c4920968e0b4f723650fcf13cdaa37f33c",
+    "Embedded VCS time": "2026-12-19T15:13:39Z",
     "Embedded VCS modified": "false",
     "PE file version": "0.1.25.0",
     "PE product version": "0.1.25",
     "Binary": "VIIPER-0.1.25-x64.exe",
-    "Binary SHA-256": "A81467B8E5D3209885D07682F8B1C0B6F49EBB6880902E2A096E5C6CCD417C84",
+    "Binary SHA-256": "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1",
     "Authenticode status at packaging": "NotSigned",
     "License notice": "VIIPER-0.1.25-LICENSES.txt",
-    "License notice SHA-256": "60CBB8608A797DA8070670CAA38F602EC43C8A773A1971F422F01F85DA41F74A"
+    "License notice SHA-256": "B7912B034B38A55F44A10F80F44CFAA427AAE3113C7081F516E82769A8FBC5B3"
 }
 # Preserve the strict machine-readable provenance tuple and independently bind
 # the complete, unabridged build notes and license documents to this artifact.
 VIIPER_NOTICE_HASHES = {
-    "VIIPER-0.1.25-BUILD-NOTES.txt": "3BEAEA79F7404134B436052119F9BFD5CC26D18B72AAB619CCC86476CC95605E",
+    "VIIPER-0.1.25-BUILD-NOTES.txt": "8DC43BD2ADCC9A7B51D6899D984DFCD641C6F27DA7B7AA95471646A740E787D3",
     "LICENSE.txt": "F24EE094842DC3347A7A06B71373573CE18F6DCB935C81E95623723EE22E6CA6",
     "VIIPER-SYSTRAY-NOTICE.md": "6126849BBF404E8172729DAF992DDF7BE43C84F30721883F51C0FA52CC4CD192",
     "VIIPER-SYSTRAY-LICENSE.txt": "05C55BD8834035C143C17AA218BFF08E22B7A66C5603CBA8F070DCAAFC974B8F",
@@ -854,7 +854,7 @@ def main() -> int:
             raise SystemExit("Packaged VIIPER notice does not match its pinned hash: " + name)
 
     broker_source = args.publish_root / "extras" / "VIIPER-0.1.25-SOURCE.zip"
-    if sha256(broker_source) != "7C2A46D3C59225E32584AE9A9C414A4021A661A8113039B6261BE58F286C8C38":
+    if sha256(broker_source) != "0416094C54CD8A8EE0802D3817647625355017538F2377EA2F05D49322526CA6":
         raise SystemExit("Bundled VIIPER corresponding source hash mismatch.")
     with zipfile.ZipFile(broker_source) as source_zip:
         if source_zip.comment.decode("ascii") != VIIPER_RELEASE["Source commit"]:
