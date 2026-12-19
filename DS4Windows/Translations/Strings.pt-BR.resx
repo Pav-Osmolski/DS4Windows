@@ -5999,19 +5999,19 @@ Backup: </value>
     <value>Rolagem com o Analógico</value>
   </data>
   <data name="UI_F11B455C20516607" xml:space="preserve">
-    <value>Salte para o editor completo ou gerencie o controlador físico selecionado.</value>
+    <value>Abra o editor completo ou gerencie o controle físico selecionado.</value>
   </data>
   <data name="UI_F19233620E733F09" xml:space="preserve">
-    <value>Associado selecionado</value>
+    <value>Associar selecionado</value>
   </data>
   <data name="UI_F1E30A232F8CEAFC" xml:space="preserve">
-    <value>João</value>
+    <value>Guinada</value>
   </data>
   <data name="UI_F1F0C7DCA35F9203" xml:space="preserve">
-    <value>A instalação parou com segurança antes da verificação ser concluída.</value>
+    <value>A instalação foi interrompida com segurança antes da conclusão da verificação.</value>
   </data>
   <data name="UI_F211FDE9351B96E5" xml:space="preserve">
-    <value>Não conseguiu limpar os logs armazenados: </value>
+    <value>Não foi possível limpar os registros armazenados: </value>
   </data>
   <data name="UI_F23A9E942137C8A9" xml:space="preserve">
     <value>Cancelar esta seleção.</value>
@@ -6020,16 +6020,16 @@ Backup: </value>
     <value>Gerencie o comportamento do Bluetooth e os dispositivos suportados.</value>
   </data>
   <data name="UI_F2B01EC9E7D16F67" xml:space="preserve">
-    <value>Junte os Joy-Con disponíveis à esquerda e à direita em um único controlador.Um Joy-Con por si só ainda funciona separadamente.</value>
+    <value>Una os Joy-Con esquerdo e direito disponíveis em um único controle. Um Joy-Con também pode ser usado separadamente.</value>
   </data>
   <data name="UI_F2F25414B9C7910C" xml:space="preserve">
-    <value>Aço de direção da roda</value>
+    <value>Eixo do volante</value>
   </data>
   <data name="UI_F3009CA274CFA540" xml:space="preserve">
-    <value>A função esquerda</value>
+    <value>Função DSE Esquerda</value>
   </data>
   <data name="UI_F329ED2091EA8DAE" xml:space="preserve">
-    <value>Exibir leituras de controladores</value>
+    <value>Exibir leituras do controle</value>
   </data>
   <data name="UI_F3326952EBDD8103" xml:space="preserve">
     <value>DISPOSITIVO EMULADO</value>
@@ -6038,7 +6038,7 @@ Backup: </value>
     <value>DS4Windows portátil</value>
   </data>
   <data name="UI_F3A10D9E45005ECD" xml:space="preserve">
-    <value>Mova-se lentamente ao redor da borda externa completa em ambas as direções.Mova-se até que este passo seja concluído; as pausas não contam.</value>
+    <value>Mova lentamente por toda a borda externa, nas duas direções. Continue até concluir esta etapa; as pausas não contam.</value>
   </data>
   <data name="UI_F3C18A6788E3729A" xml:space="preserve">
     <value>Escolha um som WAV, MP3 ou AIFF.</value>
@@ -6047,13 +6047,13 @@ Backup: </value>
     <value>30 segundos</value>
   </data>
   <data name="UI_F3F84D20E79E2655" xml:space="preserve">
-    <value>Para erros de renomeamento, verifique Logs para obter detalhes sobre quaisquer cópias preservadas.</value>
+    <value>Em caso de erro ao renomear, consulte os Registros para ver detalhes das cópias preservadas.</value>
   </data>
   <data name="UI_F400DF78B00A9613" xml:space="preserve">
-    <value>Icônicas</value>
+    <value>Ícone da barra lateral</value>
   </data>
   <data name="UI_F40EFD76D018D7FB" xml:space="preserve">
-    <value>Rampas rápidas</value>
+    <value>Rampa rápida</value>
   </data>
   <data name="UI_F42F6009158EDAF3" xml:space="preserve">
     <value>Cor de destaque do Windows</value>
@@ -6062,22 +6062,22 @@ Backup: </value>
     <value>Mova um Joy-Con sobre uma superfície para controlar o ponteiro do mouse.</value>
   </data>
   <data name="UI_F46AF8728C2B6F02" xml:space="preserve">
-    <value>Ou um stick</value>
+    <value>Qualquer analógico</value>
   </data>
   <data name="UI_F4882BB2AA8126E9" xml:space="preserve">
-    <value>Dois dedos no touchpad</value>
+    <value>Dois dedos no Touchpad</value>
   </data>
   <data name="UI_F4DB1E48476F6075" xml:space="preserve">
     <value>Fim</value>
   </data>
   <data name="UI_F4F20496B29348C6" xml:space="preserve">
-    <value>Desligue isso para suprimir os prompts de configuração automáticos do VIIPER. Instalar / Reparar e Refresh permanece disponível aqui.</value>
+    <value>Desative esta opção para suprimir os avisos automáticos de configuração do VIIPER. Instalar / Reparar e Atualizar continuam disponíveis aqui.</value>
   </data>
   <data name="UI_F5A2A2B89ECDB69E" xml:space="preserve">
-    <value>Esquerda Trigger</value>
+    <value>Gatilho esquerdo</value>
   </data>
   <data name="UI_F5CD6FEB5D8EC5F8" xml:space="preserve">
-    <value>Lançamento L+R Axis</value>
+    <value>Eixo L+R dos Gatilhos</value>
   </data>
   <data name="UI_F6479EB15E423313" xml:space="preserve">
     <value>Fonte de áudio</value>
@@ -6086,37 +6086,37 @@ Backup: </value>
     <value>Opções de conexão e dispositivo</value>
   </data>
   <data name="UI_F67407350BE8B89D" xml:space="preserve">
-    <value>DS3, DS4 e DualSense podem relatar a conclusão da carga.</value>
+    <value>DS3, DS4 e DualSense podem informar a conclusão do carregamento.</value>
   </data>
   <data name="UI_F67FC074CB271AEF" xml:space="preserve">
     <value>PEGADA DO JOY-CON</value>
   </data>
   <data name="UI_F6B248C8F8278E3F" xml:space="preserve">
-    <value>Também transmitir este aplicativo selecionado para o alto-falante do controlador e headset AUX.</value>
+    <value>Também transmitir o áudio deste aplicativo selecionado para o alto-falante do controle e o headset AUX.</value>
   </data>
   <data name="UI_F6BC08E6F311E805" xml:space="preserve">
     <value>Endpoint de microfone salvo (não disponível no momento)</value>
   </data>
   <data name="UI_F6C23DD14DF69438" xml:space="preserve">
-    <value>Snap to Center em lançamento:</value>
+    <value>Centralizar ao soltar:</value>
   </data>
   <data name="UI_F6D0A3E06EE83693" xml:space="preserve">
-    <value>O Xbox segue as posições dos botões.A Nintendo segue os rótulos impressos A, B, X e Y.</value>
+    <value>O Xbox segue as posições dos botões. A Nintendo segue os rótulos impressos A, B, X e Y.</value>
   </data>
   <data name="UI_F6ECE50545C0E148" xml:space="preserve">
-    <value>Mantenha a pausa para apontar, ou pressione para mudar a pausa. A pausa limpa quando você parar de usar o gyro.</value>
+    <value>Mantenha pressionado para pausar a mira ou pressione para alternar a pausa. A pausa é removida quando você deixa de usar o giroscópio.</value>
   </data>
   <data name="UI_F7063F0D949B8C43" xml:space="preserve">
-    <value>O Windows pode solicitar permissão do administrador. A inicialização automática permanece parada até que as verificações de instalação sejam bem-sucedidas.</value>
+    <value>e o Windows poderá solicitar permissão de administrador. A inicialização automática permanecerá pausada até que as verificações da instalação sejam concluídas com sucesso.</value>
   </data>
   <data name="UI_F7369D1136BB75B1" xml:space="preserve">
-    <value>Conecte um controlador e, em seguida, reabre este editor.</value>
+    <value>Conecte um controle e reabra este editor.</value>
   </data>
   <data name="UI_F7494DC007A3874E" xml:space="preserve">
-    <value>Acompanhe automaticamente os jogos</value>
+    <value>Acompanhar jogos automaticamente</value>
   </data>
   <data name="UI_F75F8DDDD1295368" xml:space="preserve">
-    <value>Ajuste a sensibilidade de movimento lateral em emuladores compatíveis. 1 é o nível normal.</value>
+    <value>Ajusta a sensibilidade do movimento lateral em emuladores compatíveis. 1 corresponde ao nível normal.</value>
   </data>
   <data name="UI_F793DE205EAD5AC3" xml:space="preserve">
     <value>Baixa</value>
@@ -6128,112 +6128,112 @@ Backup: </value>
     <value>Roda do Sixaxis</value>
   </data>
   <data name="UI_F7E57AF9F92D29AD" xml:space="preserve">
-    <value>Gerenciando vozes do Windows</value>
+    <value>Gerenciar vozes do Windows</value>
   </data>
   <data name="UI_F8808E7A06D51F43" xml:space="preserve">
-    <value>Muta o alto-falante incorporado enquanto continua o fluxo através de um fone de ouvido conectado à porta AUX do controlador.</value>
+    <value>Silencia o alto-falante integrado enquanto mantém a transmissão pelo headset conectado à porta AUX do controle.</value>
   </data>
   <data name="UI_F89D74574E9845A6" xml:space="preserve">
-    <value>Game Audio (Endpoint do Controlador Virtual)</value>
+    <value>Áudio do jogo (endpoint do controle virtual)</value>
   </data>
   <data name="UI_F8D55525193A4A0A" xml:space="preserve">
-    <value>O roteamento do microfone do controlador requer um Sony DualShock 4 ou DualSense genuíno.</value>
+    <value>O roteamento do microfone do controle requer um DualShock 4 ou DualSense original da Sony.</value>
   </data>
   <data name="UI_F8E1C17C102A9BB6" xml:space="preserve">
-    <value>mínimo e</value>
+    <value>Y Mínimo</value>
   </data>
   <data name="UI_F92FC83B9B091613" xml:space="preserve">
     <value>DISPOSITIVO</value>
   </data>
   <data name="UI_F94EAE02BD44AE1A" xml:space="preserve">
-    <value>Use a varinha ao lado do giroscópio com o objetivo de virar mais. Defina para 0 para desligá-lo.</value>
+    <value>Use o analógico junto com a mira pelo giroscópio para virar mais. Defina como 0 para desativar.</value>
   </data>
   <data name="UI_F952FEE736ED2287" xml:space="preserve">
-    <value>Liberte a História</value>
+    <value>Histórico de versões</value>
   </data>
   <data name="UI_F99A91AD522F2F10" xml:space="preserve">
-    <value>{0} Está em falta.</value>
+    <value>{0} está ausente.</value>
   </data>
   <data name="UI_F9B2363520D886E1" xml:space="preserve">
-    <value>- Créditos</value>
+    <value>_Créditos</value>
   </data>
   <data name="UI_F9BD7C9418CE12AF" xml:space="preserve">
     <value>RSL</value>
   </data>
   <data name="UI_F9D28492196FCFBB" xml:space="preserve">
-    <value>O instalador {0} saiu com o código {1}.</value>
+    <value>O instalador de {0} foi encerrado com o código {1}.</value>
   </data>
   <data name="UI_FA06334FF2993A2A" xml:space="preserve">
     <value>Processamento do alto-falante</value>
   </data>
   <data name="UI_FA1002D0C10C5465" xml:space="preserve">
-    <value>Estas configurações são salvas com o perfil e aplicam-se aos controladores que as suportam.</value>
+    <value>Estas configurações são salvas com o perfil e se aplicam aos controles que as suportam.</value>
   </data>
   <data name="UI_FA15A5C1D6101055" xml:space="preserve">
-    <value>Teal</value>
+    <value>Verde-azulado</value>
   </data>
   <data name="UI_FA71BED7F456D597" xml:space="preserve">
-    <value>Quando o botão Mute Mutes Input/Output é habilitado, um LED mudo iluminado desliga a saída do controlador e do alto-falante.</value>
+    <value>Quando a opção 'Botão de desativar o som silencia entrada/saída' está ativada, o LED de mudo aceso desliga a saída do alto-falante do controle. Essa configuração não tem efeito enquanto a opção principal estiver desativada.</value>
   </data>
   <data name="UI_FA7F8F6442CF8A91" xml:space="preserve">
-    <value>Alerta totalmente carregada</value>
+    <value>Alerta de carga completa</value>
   </data>
   <data name="UI_FA822D64D7323BDB" xml:space="preserve">
     <value>Testar alerta de bateria fraca</value>
   </data>
   <data name="UI_FAA22CEE68AE363E" xml:space="preserve">
-    <value>Passagem baixa</value>
+    <value>Passa-baixa</value>
   </data>
   <data name="UI_FAA486CB307449D7" xml:space="preserve">
-    <value>Use controles de barra de luz de perfil ou escolha uma cor personalizada temporária</value>
+    <value>Use os controles da barra de luz do perfil ou escolha uma cor personalizada temporária</value>
   </data>
   <data name="UI_FAC33439425A9C08" xml:space="preserve">
-    <value>Botões de mapeamento</value>
+    <value>Mapeamentos de botões</value>
   </data>
   <data name="UI_FAD68CC4951D9A86" xml:space="preserve">
-    <value>Cancelar esta seleção de pares Joy-Con</value>
+    <value>Cancelar esta seleção de pareamento dos Joy-Con</value>
   </data>
   <data name="UI_FAF960AF72B1E4CC" xml:space="preserve">
-    <value>Alto-falante e controle de áudio</value>
+    <value>alto-falante do controle e áudio do headset</value>
   </data>
   <data name="UI_FAFBA7D222C9E997" xml:space="preserve">
-    <value>Controle de perfil rápido</value>
+    <value>Controles rápidos do perfil</value>
   </data>
   <data name="UI_FB4D63095E950205" xml:space="preserve">
-    <value>Usando a calibração do controlador original, ou padrões se não estiverem disponíveis.</value>
+    <value>Usando a calibração original do controle ou os valores padrão, se ela não estiver disponível.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Instalação / Reparação VIIPER</value>
+    <value>Instalar / Reparar VIIPER</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
-    <value>VIIPER status desconhecido</value>
+    <value>Status do VIIPER desconhecido</value>
   </data>
   <data name="UI_FBE97DE4B5B5C28E" xml:space="preserve">
-    <value>Deslize um Joy-Con para apontar ou apontar.</value>
+    <value>Deslize um Joy-Con para apontar ou mirar. Use o analógico para rolar.</value>
   </data>
   <data name="UI_FC2EB1950B887C1D" xml:space="preserve">
     <value>Inverter X</value>
   </data>
   <data name="UI_FC474F7C1894BF5F" xml:space="preserve">
-    <value>{0} · {1:N0} verificado · {2:N0} encontrado</value>
+    <value>{0} · {1:N0} marcados · {2:N0} encontrados</value>
   </data>
   <data name="UI_FC4E3B09B9BF8D64" xml:space="preserve">
-    <value>Selecione os botões e condições que permitem ações de inclinação mapeadas.</value>
+    <value>Selecione os botões e as condições que ativam as ações de inclinação mapeadas.</value>
   </data>
   <data name="UI_FC54224DB1E0134F" xml:space="preserve">
-    <value>Ative 'Stream audio to controller' no Editor de Perfil &gt; Avançado &gt; Áudio e desative 'Somente fones de ouvido'.</value>
+    <value>Ative 'Transmitir Áudio para o Controle' em Editor de Perfil &gt; Avançado &gt; Áudio e desative 'Somente headset'.</value>
   </data>
   <data name="UI_FC7EA15A4EFE0526" xml:space="preserve">
-    <value>Sensibilidade adequada:</value>
+    <value>Sensibilidade direita:</value>
   </data>
   <data name="UI_FC994DA825D42B39" xml:space="preserve">
     <value>O que o DS4Windows precisa</value>
   </data>
   <data name="UI_FCAE13F0E231AC7C" xml:space="preserve">
-    <value>Smoothie</value>
+    <value>Suavização</value>
   </data>
   <data name="UI_FCC02C72AD73A764" xml:space="preserve">
-    <value>Rin</value>
+    <value>RWin</value>
   </data>
   <data name="UI_FCF4F3F4D5F73EF8" xml:space="preserve">
     <value>Novo perfil</value>
@@ -6242,170 +6242,170 @@ Backup: </value>
     <value>Escolha um arquivo de som mono ou estéreo.</value>
   </data>
   <data name="UI_FD451E41E2215D9D" xml:space="preserve">
-    <value>{0} armado e retomará quando ativado.</value>
+    <value>{0} está armado e será retomado quando a opção 'Ativado' for habilitada.</value>
   </data>
   <data name="UI_FD9B6DF3CDBC3D35" xml:space="preserve">
     <value>atraso</value>
   </data>
   <data name="UI_FDAFB2D51C45E396" xml:space="preserve">
-    <value>Utiliza o botão de mudança do controlador como um mestre para os alvos de alto-falante e microfone selecionados acima. O LED de mudança está ligado enquanto esses alvos estão mudos e desligados enquanto estão ao vivo.</value>
+    <value>Usa o botão de desativar o som do controle como um comando mestre para os dispositivos de alto-falante e microfone selecionados acima. O LED de mudo fica aceso enquanto esses dispositivos estão silenciados e apagado enquanto estão ativos.</value>
   </data>
   <data name="UI_FDD3FCB06C1A6896" xml:space="preserve">
-    <value>Início do microfone</value>
+    <value>Iniciando microfone</value>
   </data>
   <data name="UI_FE23E0F2BD663F1F" xml:space="preserve">
-    <value>O pacote offline DS4Windows é incompleto: </value>
+    <value>O pacote offline do DS4Windows está incompleto: </value>
   </data>
   <data name="UI_FE497E6345F4013E" xml:space="preserve">
-    <value>Vá em Startup</value>
+    <value>Executar na inicialização</value>
   </data>
   <data name="UI_FE4D8FED3B502D0D" xml:space="preserve">
-    <value>DS4Windows não pode editar as configurações aqui, isso agora será fechado</value>
+    <value>O DS4Windows não pode editar as configurações aqui. Esta janela será fechada.</value>
   </data>
   <data name="UI_FF29CE5DF37B0246" xml:space="preserve">
-    <value>Desativar Citrix genérico redirecionamento USB somente
-</value>
+    <value>• Desativar somente o redirecionamento USB genérico do Citrix
+  </value>
   </data>
   <data name="UI_FF2E191E58860B73" xml:space="preserve">
-    <value>Armazenamento limpo</value>
+    <value>Limpar registros armazenados</value>
   </data>
   <data name="UI_FF4D329282BD0BAE" xml:space="preserve">
-    <value>{0}: salvo neste PC e aplicado a esta conexão do controlador.</value>
+    <value>{0}: salvo neste PC e aplicado a esta conexão do controle.</value>
   </data>
   <data name="UI_FFAB65072A87595C" xml:space="preserve">
-    <value>Tick os perfis entre os quais o swipe do touchpad de dois dedos é permitido para alternar. Se nada for marcado, o swipe passa por cada perfil (comportamento padrão).</value>
+    <value>Marque os perfis entre os quais o gesto de deslizar com dois dedos no Touchpad pode alternar. Se nenhum estiver marcado, o gesto percorre todos os perfis (comportamento padrão).</value>
   </data>
   <data name="UI_FFAEA57E6A9F7613" xml:space="preserve">
-    <value>Avaliação do perfil:</value>
+    <value>Silenciar ao mudar de perfil:</value>
   </data>
   <data name="UI_0C5A044848FB35FB" xml:space="preserve">
     <value>Arquivos de som</value>
   </data>
   <data name="UI_30CCACB2238D2EE3" xml:space="preserve">
-    <value>DS4Windows Ações Especiais (*.xml)</value>
+    <value>Ações Especiais do DS4Windows (*.xml)</value>
   </data>
   <data name="UI_4CBAC85C127EE27C" xml:space="preserve">
     <value>Documentos de texto (*.txt)</value>
   </data>
   <data name="UI_4EF9DC8AC6BF46C1" xml:space="preserve">
-    <value>DS4Windows Perfil (*.xml)</value>
+    <value>Perfil do DS4Windows (*.xml)</value>
   </data>
   <data name="UI_586206F7FFDC158A" xml:space="preserve">
-    <value>Exe (*.exe) O que é</value>
+    <value>Executável (*.exe)</value>
   </data>
   <data name="UI_6AE05840ACDD0638" xml:space="preserve">
     <value>Todos os arquivos (*.*)</value>
   </data>
   <data name="UI_751D30A320E401E7" xml:space="preserve">
-    <value>Escritórios (*.bat,*.cmd,*.ps1)</value>
+    <value>Scripts (*.bat,*.cmd,*.ps1)</value>
   </data>
   <data name="UI_C2491478AD5FBFFB" xml:space="preserve">
-    <value>Programação (*.exe)</value>
+    <value>Programa (*.exe)</value>
   </data>
   <data name="UI_130011756125313C" xml:space="preserve">
-    <value>On</value>
+    <value>Ligado</value>
   </data>
   <data name="UI_5C16BBB28194214D" xml:space="preserve">
     <value>Até começar a carregar</value>
   </data>
   <data name="UI_69318B0C6A928E7E" xml:space="preserve">
-    <value>União</value>
+    <value>Agrupado</value>
   </data>
   <data name="UI_8D4694B9AED5D2CD" xml:space="preserve">
-    <value>Porcentagem de bateria</value>
+    <value>Porcentagem da bateria</value>
   </data>
   <data name="UI_A702BB6B53D8D53E" xml:space="preserve">
-    <value>Apenas para múltiplos controladores</value>
+    <value>Somente para vários controles</value>
   </data>
   <data name="UI_5AF233AB9948F72D" xml:space="preserve">
     <value>Nenhum som selecionado</value>
   </data>
   <data name="UI_117B5835008C9781" xml:space="preserve">
-    <value>Área Morta X</value>
+    <value>Zona Morta X</value>
   </data>
   <data name="UI_B019C0B703C7AF13" xml:space="preserve">
-    <value>Usa o acelerômetro do DualShock 3 para estimar a inclinação e a rolagem. Movimentos rápidos da mão podem afetar a estimativa.</value>
+    <value>Usa o acelerômetro do DualShock 3 para estimar a inclinação e a rotação. Movimentos rápidos da mão podem afetar a estimativa.</value>
   </data>
   <data name="UI_F2B1B217F26B08E7" xml:space="preserve">
-    <value>Área morta e</value>
+    <value>Zona Morta Y</value>
   </data>
   <data name="UI_F9F5196A5ACCAE02" xml:space="preserve">
-    <value>Seguir a conexão do fone de ouvido</value>
+    <value>Acompanhar a conexão do headset</value>
   </data>
   <data name="UI_12F67F8539C46701" xml:space="preserve">
     <value>Disponibilidade</value>
   </data>
   <data name="UI_39D6C91B57CE2F3B" xml:space="preserve">
-    <value>Bateria de tensão</value>
+    <value>Tensão da bateria</value>
   </data>
   <data name="UI_8BB29098B369BFCD" xml:space="preserve">
     <value>Bluetooth</value>
   </data>
   <data name="UI_4816CBFD74AA8297" xml:space="preserve">
-    <value>Conselho</value>
+    <value>Placa</value>
   </data>
   <data name="UI_76C6D2CECF3EF256" xml:space="preserve">
-    <value>Versão do firmware Bootloader</value>
+    <value>Versão do firmware do bootloader</value>
   </data>
   <data name="UI_DA36D849C8B49668" xml:space="preserve">
-    <value>Carregamento completo</value>
+    <value>Carregamento concluído</value>
   </data>
   <data name="UI_95072AA1A3FE11F5" xml:space="preserve">
-    <value>Controle desconectado. Mostrando a última imagem.</value>
+    <value>Controle desconectado. Exibindo o último instantâneo.</value>
   </data>
   <data name="UI_55026208AB1964FE" xml:space="preserve">
-    <value>Controlador de informações</value>
+    <value>Informações do controle</value>
   </data>
   <data name="UI_C4A065BCABC2A601" xml:space="preserve">
-    <value>Controlador de informações copiado.</value>
+    <value>Informações do controle copiadas.</value>
   </data>
   <data name="UI_8D380282ADEDB6D9" xml:space="preserve">
-    <value>Cópia de INFO</value>
+    <value>Copiar informações</value>
   </data>
   <data name="UI_F65918E90A917B0E" xml:space="preserve">
     <value>Versão do firmware DSP</value>
   </data>
   <data name="UI_F20FD54567ABF468" xml:space="preserve">
-    <value>Identificação do dispositivo</value>
+    <value>Identificador do dispositivo</value>
   </data>
   <data name="UI_F7D61802A4172ECC" xml:space="preserve">
-    <value>Dispositivo INFO</value>
+    <value>Informações do dispositivo</value>
   </data>
   <data name="UI_03B89FA880E6095E" xml:space="preserve">
     <value>Informações de fábrica</value>
   </data>
   <data name="UI_950EEBFBADA780A3" xml:space="preserve">
-    <value>Firmware cria tempo</value>
+    <value>Data e hora da compilação do firmware</value>
   </data>
   <data name="UI_24EB04667515759D" xml:space="preserve">
-    <value>Tipo de Firmware</value>
+    <value>Tipo de firmware</value>
   </data>
   <data name="UI_9D0328BD2B3A5649" xml:space="preserve">
-    <value>Versão do Firmware</value>
+    <value>Versão do firmware</value>
   </data>
   <data name="UI_6663DFC9F3F1CA08" xml:space="preserve">
-    <value>Hardware Informações</value>
+    <value>Informações do hardware</value>
   </data>
   <data name="UI_9D7DA81A1E5FFB14" xml:space="preserve">
-    <value>Versão Hardware</value>
+    <value>Versão do hardware</value>
   </data>
   <data name="UI_6D906D1A654F5178" xml:space="preserve">
     <value>Fones de ouvido conectados</value>
   </data>
   <data name="UI_999F23FCD7BEC707" xml:space="preserve">
-    <value>IDENTIDADE</value>
+    <value>Identificação</value>
   </data>
   <data name="UI_5418EF17129415EA" xml:space="preserve">
-    <value>As datas do firmware descrevem o firmware emulado, não DS4Windows.</value>
+    <value>Informações fornecidas pelo controle emulado. As datas do firmware referem-se ao firmware emulado, não ao DS4Windows.</value>
   </data>
   <data name="UI_64733AE1C4198363" xml:space="preserve">
-    <value>Informações relatadas pelo seu controlador físico conectado.</value>
+    <value>Informações relatadas pelo seu controle físico conectado.</value>
   </data>
   <data name="UI_B7F8E9D985AF700A" xml:space="preserve">
-    <value>Intervalo de relatório de entrada</value>
+    <value>Intervalo entre relatórios de entrada</value>
   </data>
   <data name="UI_3F45AE9E280D7991" xml:space="preserve">
-    <value>Controle de carregamento de informações...</value>
+    <value>Carregando informações do controle...</value>
   </data>
   <data name="UI_1F04763D7BCD609C" xml:space="preserve">
     <value>Versão do firmware MCU DSP</value>
@@ -6417,88 +6417,88 @@ Backup: </value>
     <value>Fabricante</value>
   </data>
   <data name="UI_1EA442A134B2A184" xml:space="preserve">
-    <value>No</value>
+    <value>Não</value>
   </data>
   <data name="UI_E172ACC04C1A5E4C" xml:space="preserve">
-    <value>Controlador Físico</value>
+    <value>Controle físico</value>
   </data>
   <data name="UI_C76C9E7682BC84B6" xml:space="preserve">
-    <value>Produto ID</value>
+    <value>ID do produto</value>
   </data>
   <data name="UI_F2307BAF1C858F10" xml:space="preserve">
-    <value>Número de Série</value>
+    <value>Número de série</value>
   </data>
   <data name="UI_7339FF9FC26A552E" xml:space="preserve">
-    <value>Snapshot atualizado em {0}.</value>
+    <value>Instantâneo atualizado em {0}.</value>
   </data>
   <data name="UI_801CD0692B68DE33" xml:space="preserve">
-    <value>Séries de Software</value>
+    <value>Série do software</value>
   </data>
   <data name="UI_920E413C7D411B61" xml:space="preserve">
-    <value>Estatuto</value>
+    <value>Status</value>
   </data>
   <data name="UI_B958CE8B871AB36B" xml:space="preserve">
     <value>Temperatura</value>
   </data>
   <data name="UI_BD6F093129971F07" xml:space="preserve">
-    <value>O painel está ocupado, por favor tente novamente.</value>
+    <value>A área de transferência está ocupada. Tente novamente.</value>
   </data>
   <data name="UI_FF0A3616B61AC476" xml:space="preserve">
-    <value>Este controlador não expõe detalhes do firmware.</value>
+    <value>Este controle não expõe detalhes do firmware.</value>
   </data>
   <data name="UI_7BC04149A530604E" xml:space="preserve">
-    <value>Revisão de dispositivos USB</value>
+    <value>Revisão do dispositivo USB</value>
   </data>
   <data name="UI_A24FFD8E9805081E" xml:space="preserve">
-    <value>Versão atualizada</value>
+    <value>Versão da atualização</value>
   </data>
   <data name="UI_BBBC715D79EB1147" xml:space="preserve">
-    <value>Vendedor ID</value>
+    <value>ID do fabricante</value>
   </data>
   <data name="UI_D4944E4ACC601E42" xml:space="preserve">
-    <value>A saída virtual mudou. Refresh para ler o controlador atual.</value>
+    <value>A saída virtual mudou. Atualize para ler o controle atual.</value>
   </data>
   <data name="UI_A68FF52175258D4D" xml:space="preserve">
     <value>A saída virtual não está ativa.</value>
   </data>
   <data name="UI_184D8D78A71837F8" xml:space="preserve">
-    <value>Bateria da banda</value>
+    <value>Faixa de bateria</value>
   </data>
   <data name="UI_BFF4A010E2B21B09" xml:space="preserve">
-    <value>Poder Externo</value>
+    <value>Alimentação externa</value>
   </data>
   <data name="UI_C520C36A0F8B8CAB" xml:space="preserve">
-    <value>Os detalhes do controlador emulado não podiam ser lidos.</value>
+    <value>Não foi possível ler os detalhes do controle emulado. Atualize para tentar novamente.</value>
   </data>
   <data name="UI_0C2C7FF55EF39657" xml:space="preserve">
-    <value>Mudança de localização...</value>
+    <value>Alterar local…</value>
   </data>
   <data name="UI_0CA56CD50F9C03ED" xml:space="preserve">
-    <value>Salve ou descarte as alterações do seu perfil e feche o editor de perfil antes de alterar ou fazer backup das configurações.</value>
+    <value>Salve ou descarte as alterações do perfil e feche o editor de perfil antes de alterar o local ou fazer backup das configurações.</value>
   </data>
   <data name="UI_0FE1058FEB9F7E16" xml:space="preserve">
     <value>Última modificação</value>
   </data>
   <data name="UI_133F3F162C1C1D7E" xml:space="preserve">
-    <value>DS4Windows não conseguiu salvar as configurações na pasta selecionada. Nenhum arquivo foi copiado ou removido. Na página Perfis, use Configurações e perfis para selecionar AppData ou migrar suas configurações salvas.</value>
+    <value>O DS4Windows não conseguiu salvar as configurações na pasta selecionada. Nenhum arquivo foi copiado ou removido. Na página Perfis, use Configurações e perfis para escolher AppData ou migrar as configurações salvas.</value>
   </data>
   <data name="UI_17C75C0B93CF1D4C" xml:space="preserve">
-    <value>Programação Folha</value>
+    <value>Pasta do programa</value>
   </data>
   <data name="UI_1D3DE4B5E858F04F" xml:space="preserve">
-    <value>Este arquivo não é um perfil DS4Windows.</value>
+    <value>Este arquivo não é um perfil do DS4Windows.</value>
   </data>
   <data name="UI_1E8F0D47C8DAB05C" xml:space="preserve">
-    <value>A operação de configuração não pôde ser concluída. Sua localização atual permanece ativa.</value>
+    <value>Não foi possível concluir a operação de configurações. O local atual permanece ativo.</value>
   </data>
   <data name="UI_221EBEEFF1B1EC51" xml:space="preserve">
-    <value>A localização das configurações não pôde ser alterada. A sua localização anterior permanece selecionada. Revisão de Configurações e perfis na página Perfis.</value>
+    <value>Não foi possível alterar o local das configurações. O local anterior continua selecionado. Consulte Configurações e perfis na página Perfis.</value>
   </data>
   <data name="UI_24DB99347AA1C7E5" xml:space="preserve">
     <value>Configurações e perfis</value>
   </data>
   <data name="UI_31120B1AF220C67D" xml:space="preserve">
-    <value>Copie suas configurações e perfis atuais para esta localização? Escolha Não para usar as configurações já existentes.</value>
+    <value>Copiar as configurações e os perfis atuais para este local? Escolha 'Não' para usar as configurações que já estão nele. A pasta atual será mantida.</value>
   </data>
   <data name="UI_311E149E6E2BEC65" xml:space="preserve">
     <value>Salvar localização</value>
