@@ -9,9 +9,10 @@ public sealed class DS4StickProfileTransformTests
     [TestMethod]
     [DataRow(0)] [DataRow(1)] [DataRow(2)] [DataRow(3)] [DataRow(4)]
     [DataRow(5)] [DataRow(6)] [DataRow(7)] [DataRow(8)] [DataRow(9)]
-    public void DeadzoneAndOuterMatchFrozenLegacyByteGrid(int variant)
+    public void DeadzoneAndOuterWithoutAntiDeadzoneMatchFrozenLegacyByteGrid(int variant)
     {
         StickDeadZoneInfo mod = Settings(variant);
+        mod.antiDeadZone = mod.xAxisDeadInfo.antiDeadZone = mod.yAxisDeadInfo.antiDeadZone = 0;
         var expected = new DS4State();
         for (int rawX = 0; rawX < 256; rawX++)
         for (int rawY = 0; rawY < 256; rawY++)
