@@ -1213,10 +1213,10 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
                 // Admission, not a caller's attempted write, invalidates the
-                // old local-trigger proof. Use the queue-owned copy: a reset
+                // old local state proof. Use the queue-owned copy: a reset
                 // can restore native state before an identical local effect
                 // is requested again, and that request must reach the helper.
-                InvalidateLocalTriggerProofLocked(command.Payload.Buffer.AsSpan(
+                InvalidateLocalStateProofLocked(command.Payload.Buffer.AsSpan(
                     sizeof(long) + sizeof(int) + sizeof(long) +
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStatePayloadLength));
@@ -1687,13 +1687,16 @@ namespace DS4Windows.InputDevices
             return true;
         }
 
-        private void InvalidateLocalTriggerProofLocked(ReadOnlySpan<byte> admittedState)
+        private void InvalidateLocalStateProofLocked(ReadOnlySpan<byte> admittedState)
         {
-            // A validity-masked delta on the opposite trigger (or a steady
-            // light/audio report) cannot replace the cached local command.
-            // Do not filter, merge, or deduplicate the admitted native delta.
-            if (latestControllerStateAvailable &&
-                (admittedState[0] & latestControllerState[0] & 0x0C) != 0)
+            if (!latestControllerStateAvailable) return;
+
+            bool replacesTrigger = (admittedState[0] & latestControllerState[0] & 0x0C) != 0;
+            bool replacesLightbar = (latestControllerState[1] & 0x04) != 0 &&
+                ((admittedState[1] & 0x08) != 0 ||
+                 (admittedState[1] & 0x04) != 0 &&
+                 !admittedState.Slice(44, 3).SequenceEqual(latestControllerState.AsSpan(44, 3)));
+            if (replacesTrigger || replacesLightbar)
                 latestControllerStateAvailable = false;
         }
 
@@ -1860,7 +1863,7 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
 
-                InvalidateLocalTriggerProofLocked(command.Payload.Buffer.AsSpan(0, stateLength));
+                InvalidateLocalStateProofLocked(command.Payload.Buffer.AsSpan(0, stateLength));
 
                 Buffer.BlockCopy(quiescentTemplate,
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
