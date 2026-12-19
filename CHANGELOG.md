@@ -5,6 +5,9 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- Recognize both `ctxusbm.sys` and `ctxusbmon.sys` as Citrix USB Monitor drivers while preserving the USB/IP conflict check. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for the driver and signature details in [#220](https://github.com/Pav-Osmolski/DS4Windows/issues/220).
+- Add **Automatically reopen DS4Windows after an update** for installed copies. Enable it in **Settings > Updates & tools > Updates** to skip the final **Finish** click after a successful in-app update. Thanks to [u/KirkyV](https://www.reddit.com/user/KirkyV/) for explaining how that extra click interrupts controller-based input.
+
 ## Released
 
 ### [5.0.105](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.105) - 2026-12-19

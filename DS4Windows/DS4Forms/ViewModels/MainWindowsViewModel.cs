@@ -1387,8 +1387,9 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 if (preparedManagedUpdater != null ||
                     ManagedUpdaterBootstrap.FindManagedRoot(Global.exedirpath) != null)
                 {
-                    return ManagedUpdaterBootstrap.Launch(preparedManagedUpdater,
-                        releaseTag, Global.exeFileName);
+                    var ticket = preparedManagedUpdater == null ? null :
+                        preparedManagedUpdater with { ReopenAfterUpdate = Global.ReopenAfterUpdate };
+                    return ManagedUpdaterBootstrap.Launch(ticket, releaseTag, Global.exeFileName);
                 }
             }
             catch (Exception exception)

@@ -424,6 +424,19 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         }
         public event EventHandler CheckForUpdatesChanged;
 
+        public bool ShowReopenAfterUpdate => SystemIntegrationEnabled && InstallationModeInfo.IsInstalled;
+
+        public bool ReopenAfterUpdate
+        {
+            get => Global.ReopenAfterUpdate;
+            set
+            {
+                if (value == Global.ReopenAfterUpdate) return;
+                Global.ReopenAfterUpdate = value;
+                Global.Save();
+            }
+        }
+
         public int CheckEvery
         {
             get

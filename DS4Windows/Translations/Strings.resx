@@ -100,6 +100,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Check For Update Now</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Automatically reopen DS4Windows after an update</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Reopen DS4Windows after a successful in-app update that does not require a Windows restart.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Check for updates at DS4Windows startup</value>
   </data>

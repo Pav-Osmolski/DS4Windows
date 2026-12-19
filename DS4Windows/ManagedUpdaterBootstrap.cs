@@ -9,7 +9,10 @@ using Microsoft.Win32;
 
 namespace DS4Windows;
 
-internal sealed record ManagedUpdaterTicket(string InstallRoot, PortableUpdaterTicket Image);
+internal sealed record ManagedUpdaterTicket(string InstallRoot, PortableUpdaterTicket Image)
+{
+    internal bool ReopenAfterUpdate { get; init; }
+}
 
 // Installed updates use the verified AIO installer. Stage the updater outside
 // Program Files so checking for updates never needs a batch file or an elevated
@@ -17,6 +20,7 @@ internal sealed record ManagedUpdaterTicket(string InstallRoot, PortableUpdaterT
 internal static class ManagedUpdaterBootstrap
 {
     internal static readonly Version MinimumVersion = PortableUpdaterBootstrap.MinimumVersion;
+    private static readonly Version ReopenAfterUpdateMinimumVersion = new(2, 0, 13, 0);
 
     internal static string FindManagedRoot(string directory)
     {
@@ -79,6 +83,8 @@ internal static class ManagedUpdaterBootstrap
         var start = new ProcessStartInfo(ticket.Image.FilePath) { UseShellExecute = false, WorkingDirectory = ticket.Image.Root };
         foreach (string arg in new[] { "--managed-safe-v1", "--targetDirectory", root,
                      "--releaseTag", releaseTag, "--launchExe", launchExe }) start.ArgumentList.Add(arg);
+        if (ticket.ReopenAfterUpdate && ticket.Image.Version >= ReopenAfterUpdateMinimumVersion)
+            start.ArgumentList.Add("--reopen-after-update");
         return start;
     }
 

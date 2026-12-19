@@ -514,6 +514,11 @@ focus the search; **Clear**, or **Escape** while typing, returns to the selected
 section. Searching keeps your edits. The app remembers the last selected section
 when you close it normally.
 
+If you installed DS4Windows with Setup, you can enable **Automatically reopen
+DS4Windows after an update** under **Settings > Updates & tools > Updates**.
+It is off by default and applies when you start an update from DS4Windows.
+Setup can still ask for administrator approval or a Windows restart.
+
 Open **Settings > Updates & tools > Changelog** to read release history in the
 app. The reader follows your theme, separates release headings, and fits images
 to the reading area as you resize the window. If notes cannot be loaded, use

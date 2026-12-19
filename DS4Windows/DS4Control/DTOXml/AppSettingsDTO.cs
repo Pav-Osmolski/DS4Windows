@@ -306,6 +306,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
             get; set;
         } = BackingStore.DEFAULT_CHECK_WHEN;
 
+        [XmlElement("ReopenAfterUpdate")]
+        public string ReopenAfterUpdateString
+        {
+            get => ReopenAfterUpdate.ToString();
+            set => ReopenAfterUpdate = bool.TryParse(value, out bool enabled) && enabled;
+        }
+
+        [XmlIgnore]
+        public bool ReopenAfterUpdate { get; private set; }
+
         public string LastVersionChecked
         {
             get; set;
@@ -1018,6 +1028,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             Controller8CurrentProfile = source.UsedSavedProfileString(7);
             LastChecked = source.lastChecked;
             CheckWhen = source.CheckWhen;
+            ReopenAfterUpdate = source.reopenAfterUpdate;
             LastVersionChecked = source.lastVersionChecked;
             Notifications = source.notifications;
             ProfileChangedNotification = source.profileChangedNotification;
@@ -1152,6 +1163,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.profilePath[7] = destination.olderProfilePath[7] = !string.IsNullOrEmpty(Controller8CurrentProfile) ? Controller8CurrentProfile : string.Empty;
             destination.lastChecked = LastChecked;
             destination.CheckWhen = CheckWhen;
+            destination.reopenAfterUpdate = ReopenAfterUpdate;
             destination.lastVersionChecked = LastVersionChecked;
             destination.notifications = Notifications;
             destination.profileChangedNotification = ProfileChangedNotification;
