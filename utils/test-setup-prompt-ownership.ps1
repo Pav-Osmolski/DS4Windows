@@ -12,13 +12,15 @@ $ast = [Management.Automation.Language.Parser]::ParseFile(
     (Resolve-Path -LiteralPath $BackendScript).Path, [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count) { throw 'Installer script has parse errors.' }
 foreach ($name in @('Test-SetupUnattended', 'Remove-ForeignViiperInstallations',
-        'Test-ManagedViiperPath', 'Stop-ViiperProcesses', 'Disable-ConflictingCitrixUsbMonitor')) {
+        'Test-ManagedViiperPath', 'Stop-ViiperProcesses', 'Get-CitrixUsbMonitorState',
+        'Disable-ConflictingCitrixUsbMonitor')) {
     $definition = $ast.Find({ param($node)
         $node -is [Management.Automation.Language.FunctionDefinitionAst] -and
             $node.Name -eq $name
     }, $true)
     if ($definition) { Invoke-Expression $definition.Extent.Text }
 }
+$script:ActualCitrixLookup = (Get-Item Function:/Get-CitrixUsbMonitorState).ScriptBlock
 $policy = Get-Item Function:/Test-SetupUnattended -ErrorAction SilentlyContinue
 if ($policy) {
     $script:ActualPolicy = $policy.ScriptBlock
@@ -184,6 +186,26 @@ foreach ($mode in @('Yes', 'NoPause', 'InstallerMode', 'NonInteractive', 'NonI')
         & $script:ActualFinally
         Assert-True ($script:Prompts -eq 0) 'Unattended final cleanup prompted.'
     }
+}
+Test-Case 'Citrix lookup recognises both USB Monitor filenames' {
+    foreach ($name in @('ctxusbm.sys', 'CTXUSBMON.SYS')) {
+        $driverPath = "C:\WINDOWS\system32\DRIVERS\$name"
+        function Get-CimInstance { [pscustomobject]@{ State = 'Running'; PathName = $driverPath } }
+        function Get-ItemProperty { [pscustomobject]@{ Start = 4; ImagePath = $driverPath } }
+        $state = & $script:ActualCitrixLookup
+        Assert-True ($state.State -eq 'Running' -and $state.ImagePath -ceq $driverPath) 'Known Citrix filter was not recognised as loaded.'
+    }
+}
+Test-Case 'Citrix lookup rejects unexpected driver filenames' {
+    foreach ($name in @('ctxusbm.sys.bak', 'other-ctxusbmon.sys', 'other.sys')) {
+        $driverPath = "C:\WINDOWS\system32\DRIVERS\$name"
+        function Get-CimInstance { [pscustomobject]@{ State = 'Running'; PathName = $driverPath } }
+        function Get-ItemProperty { [pscustomobject]@{ Start = 2; ImagePath = $driverPath } }
+        $failure = $null
+        try { & $script:ActualCitrixLookup } catch { $failure = $_.Exception.Message }
+        Assert-True ($failure -like '*does not point to a known Citrix USB Monitor driver*') 'Unknown kernel image was accepted.'
+    }
+    Assert-True ($script:Mutations -eq 0) 'Lookup changed the service.'
 }
 Test-Case 'unknown foreign image is not killed to discover its path' {
     $script:Yes = $true

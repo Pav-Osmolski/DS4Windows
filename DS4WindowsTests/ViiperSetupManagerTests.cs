@@ -459,6 +459,8 @@ namespace DS4Windows.Tests
         [DataRow(false, null, null, false)]
         [DataRow(true, "Stopped", 4, false)]
         [DataRow(true, "Running", 4, true)]
+        [DataRow(true, "Stop Pending", 4, true)]
+        [DataRow(true, null, 4, true)]
         [DataRow(true, "Stopped", 2, true)]
         [DataRow(true, null, 3, true)]
         [DataRow(true, null, null, true)]
@@ -468,6 +470,19 @@ namespace DS4Windows.Tests
             Assert.AreEqual(expected, ViiperSetupManager.
                 IsUnsafeCitrixUsbMonitorState(installed, state,
                     startValue));
+        }
+
+        [TestMethod]
+        [DataRow(@"C:\WINDOWS\system32\DRIVERS\ctxusbm.sys", true)]
+        [DataRow(@"\SystemRoot\System32\drivers\ctxusbmon.sys", true)]
+        [DataRow("\"C:\\Windows\\System32\\drivers\\CTXUSBM.SYS\" ", true)]
+        [DataRow(@"System32\drivers\ctxusbm.sys.bak", false)]
+        [DataRow(@"System32\drivers\ctxusbmon.sys\other.sys", false)]
+        [DataRow("other-ctxusbm.sys", false)]
+        [DataRow(null, false)]
+        public void CitrixUsbMonitorRecognizesExactDriverName(string path, bool expected)
+        {
+            Assert.AreEqual(expected, ViiperSetupManager.IsKnownCitrixUsbMonitorImage(path));
         }
 
         [TestMethod]

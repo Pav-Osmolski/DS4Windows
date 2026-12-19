@@ -379,23 +379,22 @@ function Get-CitrixUsbMonitorState {
         return $null
     }
 
-    $imagePath = if ($service.PathName) {
+    $imagePath = if ($service -and $service.PathName) {
         [string]$service.PathName
     }
-    elseif ($registry.ImagePath) {
+    elseif ($registry -and $registry.ImagePath) {
         [string]$registry.ImagePath
     }
     else { "" }
-    if ($imagePath -and
-            $imagePath.IndexOf("ctxusbmon.sys",
-                [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-        throw "The ctxusbm service exists but does not point to the known " +
-            "Citrix ctxusbmon.sys driver. Refusing to change it."
+    $fileName = ($imagePath.Trim().Trim('"') -split '[/\\]')[-1]
+    if ($fileName -notin @("ctxusbm.sys", "ctxusbmon.sys")) {
+        throw "The ctxusbm service does not point to a known Citrix USB " +
+            "Monitor driver (ctxusbm.sys or ctxusbmon.sys). Refusing to change it."
     }
 
     [pscustomobject]@{
-        State = [string]$service.State
-        Start = if ($null -ne $registry.Start) {
+        State = if ($service) { [string]$service.State } else { "" }
+        Start = if ($registry -and $null -ne $registry.Start) {
             [int]$registry.Start
         } else { $null }
         ImagePath = $imagePath
@@ -405,12 +404,12 @@ function Get-CitrixUsbMonitorState {
 function Disable-ConflictingCitrixUsbMonitor {
     $state = Get-CitrixUsbMonitorState
     if (-not $state) { return $false }
-    if ($state.State -ne "Running" -and $state.Start -eq 4) {
+    if ($state.State -eq "Stopped" -and $state.Start -eq 4) {
         return $false
     }
 
     Write-SetupLog (
-        "Citrix USB Monitor (ctxusbmon.sys) is enabled. A verified " +
+        "Citrix USB Monitor is enabled or still loaded. A verified " +
         "IRQL_NOT_LESS_OR_EQUAL crash occurs when it races USB/IP virtual " +
         "controller enumeration. VIIPER will not start while it is loaded."
     ) Red
@@ -1293,7 +1292,7 @@ function Invoke-UsbipComponentAction([string]$action) {
     $state = Get-UsbipComponentState
     $boot = Get-WindowsBootSessionId
     $citrix = Get-CitrixUsbMonitorState
-    if ($action -ne "Verify" -and $citrix -and ($citrix.State -eq "Running" -or $citrix.Start -ne 4)) {
+    if ($action -ne "Verify" -and $citrix -and ($citrix.State -ne "Stopped" -or $citrix.Start -ne 4)) {
         throw "Resolve the Citrix USB Monitor conflict before changing USB/IP."
     }
     if ($state -eq "Removing:$boot" -or $state -eq "Restoring:$boot") {
