@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Проверка обновлений</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Автоматически открывать DS4Windows после обновления</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Снова открывает DS4Windows после успешного обновления из приложения, если перезагрузка Windows не требуется.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Проверка обновлений DS4Windows при запуске</value>
   </data>

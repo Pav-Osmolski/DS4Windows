@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Kiểm tra phiên bản mới ngay</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Tự động mở lại DS4Windows sau khi cập nhật</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Mở lại DS4Windows sau khi cập nhật thành công trong ứng dụng nếu không cần khởi động lại Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Kiểm tra các bản cập nhật tại DS4Windows startup</value>
   </data>

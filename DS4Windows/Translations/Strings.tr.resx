@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Güncellemeleri Kontrol Et</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Güncellemeden sonra DS4Windows’u otomatik olarak yeniden aç</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Uygulama içinden yapılan güncelleme başarılı olursa ve Windows’un yeniden başlatılması gerekmiyorsa DS4Windows’u yeniden açar.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows Açıldığında Güncellemeleri Kontrol Et</value>
   </data>

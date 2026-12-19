@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Buscar actualizaciones</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Volver a abrir DS4Windows automáticamente tras una actualización</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Vuelve a abrir DS4Windows tras una actualización correcta desde la aplicación que no requiera reiniciar Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Buscar actualizaciones de DS4Windows al iniciar</value>
   </data>
