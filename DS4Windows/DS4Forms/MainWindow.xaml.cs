@@ -3087,11 +3087,13 @@ Suspend support not enabled.", true);
             RefreshViiperStatusText();
         }
 
-        private void ViiperSetupBtn_Click(object sender, RoutedEventArgs e)
+        private async void ViiperSetupBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (componentActionRunning || componentRefreshRunning || controllerStartupChecking) return;
-            ViiperSetupManager.EnsureReadyWithPrompt(this, forcePrompt: true);
-            RefreshViiperStatusText();
+            await RunComponentActionAsync(async () =>
+            {
+                await ViiperSetupManager.RepairFromComponentsAsync(this);
+                return null;
+            });
         }
 
         private void ViiperRefreshBtn_Click(object sender, RoutedEventArgs e)

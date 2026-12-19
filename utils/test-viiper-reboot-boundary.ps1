@@ -465,12 +465,14 @@ finally {
 
 & {
     Invoke-Expression (Get-BackendFunctionDefinition "Invoke-UsbipComponentAction")
+    Invoke-Expression (Get-BackendFunctionDefinition "Install-VerifiedUsbipComponent")
     $script:RequiredUsbipVersion = [Version]"0.9.8.1"
     $script:CanonicalUsbipPath = "MockUsbip:\usbip.exe"
     $script:UsbipReplacementStatePath = "MockUsbip:\boundary.json"
     $script:BundledUsbipInstallerPath = "MockUsbip:\setup.exe"
     $script:UsbipInstallerSha256 = "mock-digest"
     $script:InstallDir = "MockUsbip:\viiper"
+    $script:InfrastructureRegistryPath = "MockUsbip:\registry"
     $script:ComponentState = ""
     $script:ComponentBoot = "boot-a"
     $script:ComponentInstalled = $true
@@ -480,11 +482,26 @@ finally {
     $script:ComponentInstalls = 0
     $script:ComponentUninstalls = 0
     $script:ComponentInstallerExit = 0
+    $script:ComponentDriverCount = 0
+    $script:ComponentCitrix = $null
+    $script:ComponentRepairMarkers = [pscustomobject]@{
+        CitrixUsbMonitorRepairBoot = $null
+        PortableUsbipInstallBoot = $null
+    }
 
     function Get-UsbipComponentState { $script:ComponentState }
     function Set-UsbipComponentState([string]$state) { $script:ComponentState = $state }
     function Get-WindowsBootSessionId { $script:ComponentBoot }
-    function Get-CitrixUsbMonitorState { $null }
+    function Get-CitrixUsbMonitorState { $script:ComponentCitrix }
+    function Get-ItemProperty([string]$LiteralPath) {
+        if ($LiteralPath -ne $script:InfrastructureRegistryPath) { throw "Unexpected registry read" }
+        $script:ComponentRepairMarkers
+    }
+    function Set-PortableDriverRepairBoot([string]$name, [string]$boot) {
+        $script:ComponentRepairMarkers.$name = $boot
+    }
+    function Get-UsbipDriverIntegrity { [pscustomobject]@{ InstalledServiceCount = $script:ComponentDriverCount } }
+    function Get-UsbipUninstallRecords { @() }
     function Get-UsbipInstalledVersion { $script:RequiredUsbipVersion }
     function Test-PinnedUsbipComponent { $script:ComponentReady }
     function Get-UsbipUninstallEntry { "mock-uninstall" }
@@ -556,4 +573,42 @@ finally {
         throw "A verified restore should clear the pause without running the installer twice."
     }
     Write-Host "USB-IP component management passed active-import, reboot, removal verification and restoration checks."
+
+    $script:ComponentInstalled = $script:ComponentReady = $false
+    $script:ComponentCitrix = [pscustomobject]@{ State = "Stopped"; Start = 4 }
+    $script:ComponentRepairMarkers.CitrixUsbMonitorRepairBoot = $script:ComponentBoot
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010 -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup crossed the Citrix repair boot boundary."
+    }
+
+    $script:ComponentBoot = "boot-d"
+    $script:ComponentCitrix.State = "Running"
+    $blocked = $false
+    try { Invoke-UsbipComponentAction InstallPortableUsbip } catch { $blocked = $_.Exception.Message -like "*Citrix*" }
+    if (-not $blocked -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup proceeded while the Citrix service was still loaded."
+    }
+
+    $script:ComponentCitrix.State = "Stopped"
+    $script:ComponentDriverCount = 1
+    $blocked = $false
+    try { Invoke-UsbipComponentAction InstallPortableUsbip } catch { $blocked = $_.Exception.Message -like "*existing USB/IP*" }
+    if (-not $blocked -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup overlaid a residual driver."
+    }
+
+    $script:ComponentDriverCount = 0
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010 -or $script:ComponentInstalls -ne 2 -or
+            $script:ComponentRepairMarkers.PortableUsbipInstallBoot -ne "boot-d") {
+        throw "Portable USB/IP installation did not preserve its own restart requirement."
+    }
+    $script:ComponentReady = $true
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010) {
+        throw "Portable USB/IP setup reported success before the restart requested by the installer."
+    }
+    $script:ComponentBoot = "boot-e"
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 0 -or $script:ComponentInstalls -ne 2) {
+        throw "Portable USB/IP setup should accept the verified driver after the restart."
+    }
+    Write-Host "Portable USB/IP repair passed both restart boundaries, the active Citrix guard, and residual driver refusal."
 }

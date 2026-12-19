@@ -647,6 +647,8 @@ namespace DS4WinWPF
                 DS4Windows.PortableBrokerContext.Current;
             if (portable == null || DS4Windows.Installation.UsbipComponentState.IsPaused(DS4Windows.Installation.UsbipComponentState.Read())) return true;
             if (!portable.IsVerifiedBackend(portable.ViiperPath)) return true;
+            if (!DS4Windows.ViiperSetupManager.HasSafeRuntimePrerequisites(DS4Windows.ViiperSetupManager.GetStatus()))
+                return true;
             try
             {
                 portable.StartAndWaitUntilReady();

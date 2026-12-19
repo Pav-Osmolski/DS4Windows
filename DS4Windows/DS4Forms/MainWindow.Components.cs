@@ -247,7 +247,7 @@ public partial class MainWindow
     private void ShowComponentResult(string message)
     {
         componentOperationStatus.Text = message;
-        componentOperationStatus.Visibility = Visibility.Visible;
+        componentOperationStatus.Visibility = string.IsNullOrEmpty(message) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async void ComponentViiperStart_Click(object sender, RoutedEventArgs e)

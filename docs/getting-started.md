@@ -46,6 +46,8 @@ Launching the marked portable package leaves the installed copy’s startup task
 
 Use [Controller/Driver Setup](user-guide.md#controllerdriver-setup) to check VIIPER and USB/IP. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses during an active repair.
 
+If Repair detects a Citrix USB Monitor conflict, it asks for permission to disable Citrix generic USB redirection. This Citrix feature stays disabled after a restart. Decline if you rely on it. DS4Windows virtual output stays paused. If you approve the change, restart Windows when prompted, reopen the same portable copy and select **Install / Repair VIIPER** again to finish USB/IP setup.
+
 ## Connect and choose a profile
 
 1. **Start DS4Windows and connect one controller.** If the service is stopped, click **Start** in the footer. Use a data-capable USB cable or follow the pairing method for your controller below. Look for the controller in **Controllers**.
