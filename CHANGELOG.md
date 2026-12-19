@@ -5,10 +5,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+## Released
+
+### [5.0.109](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.109) - 2026-12-19
+
 - Recognize both `ctxusbm.sys` and `ctxusbmon.sys` as Citrix USB Monitor drivers while preserving the USB/IP conflict check. The portable **Install / Repair VIIPER** button now handles the Citrix conflict and missing USB/IP driver, with explicit instructions for continuing after a restart. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for the driver details and for testing the portable repair in [#220](https://github.com/Pav-Osmolski/DS4Windows/issues/220).
 - Add **Automatically reopen DS4Windows after an update** for installed copies. Enable it in **Settings > Updates & tools > Updates** to skip the final **Finish** click after a successful in-app update. Thanks to [u/KirkyV](https://www.reddit.com/user/KirkyV/) for explaining how that extra click interrupts controller-based input.
 
-## Released
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Automatic reopening uses [DS4Updater 2.0.13](https://github.com/Pav-Osmolski/DS4Updater/releases/tag/v2.0.13). See [PR #221](https://github.com/Pav-Osmolski/DS4Windows/pull/221).
 
 ### [5.0.105](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.105) - 2026-12-19
 
