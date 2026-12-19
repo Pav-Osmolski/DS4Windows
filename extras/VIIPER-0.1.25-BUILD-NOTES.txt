@@ -1,0 +1,30 @@
+VIIPER bundled artifact provenance
+
+Version: v0.1.25
+Source: https://github.com/Pav-Osmolski/VIIPER
+Source commit: f84bbfe358862b31c28639adce362b851c059924
+Toolchain: Go 1.27.2 windows/amd64
+Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
+Embedded commit: f84bbfe
+Embedded build date: 2026-12-19T14:57:50Z
+Embedded VCS revision: f84bbfe358862b31c28639adce362b851c059924
+Embedded VCS time: 2026-12-19T14:56:49Z
+Embedded VCS modified: false
+PE file version: 0.1.25.0
+PE product version: 0.1.25
+Binary: VIIPER-0.1.25-x64.exe
+Binary SHA-256: A81467B8E5D3209885D07682F8B1C0B6F49EBB6880902E2A096E5C6CCD417C84
+Authenticode status at packaging: NotSigned
+License notice: VIIPER-0.1.25-LICENSES.txt
+License notice SHA-256: 60CBB8608A797DA8070670CAA38F602EC43C8A773A1971F422F01F85DA41F74A
+
+VIIPER (DS4Windows fork) corresponding-source and build record
+
+Build origin: Local Release-configuration candidate for paired review.
+Source archive: VIIPER-0.1.25-SOURCE.zip
+Source archive SHA-256: 7C2A46D3C59225E32584AE9A9C414A4021A661A8113039B6261BE58F286C8C38
+
+This candidate preserves inherited logging fields in coloured console output.
+Built from the exact archived source with Go 1.27.2, CGO disabled,
+-tags release and -trimpath. Verify and pin the matching release workflow
+assets before publishing DS4Windows.

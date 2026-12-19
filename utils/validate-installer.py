@@ -24,12 +24,12 @@ REQUIRED_PUBLISH_FILES = {
     "extras/XBOX-ONE-PERSONA-NOTICE.md",
     "DS4Windows.release",
     "extras/install-viiper-backend.ps1",
-    "extras/VIIPER-0.1.24-x64.exe",
-    "extras/VIIPER-0.1.24-x64.exe.sha256",
-    "extras/VIIPER-0.1.24-LICENSES.txt",
-    "extras/VIIPER-0.1.24-PROVENANCE.txt",
-    "extras/VIIPER-0.1.24-BUILD-NOTES.txt",
-    "extras/VIIPER-0.1.24-SOURCE.zip",
+    "extras/VIIPER-0.1.25-x64.exe",
+    "extras/VIIPER-0.1.25-x64.exe.sha256",
+    "extras/VIIPER-0.1.25-LICENSES.txt",
+    "extras/VIIPER-0.1.25-PROVENANCE.txt",
+    "extras/VIIPER-0.1.25-BUILD-NOTES.txt",
+    "extras/VIIPER-0.1.25-SOURCE.zip",
     "extras/LICENSE.txt",
     "extras/VIIPER-SYSTRAY-NOTICE.md",
     "extras/VIIPER-SYSTRAY-LICENSE.txt",
@@ -40,34 +40,34 @@ REQUIRED_PUBLISH_FILES = {
 }
 
 VIIPER_RELEASE = {
-    "Version": "v0.1.24",
+    "Version": "v0.1.25",
     "Source": "https://github.com/Pav-Osmolski/VIIPER",
-    "Source commit": "ae8a50de69b154ce72904c5d9a52eb388a35da5f",
+    "Source commit": "f84bbfe358862b31c28639adce362b851c059924",
     "Toolchain": "Go 1.27.2 windows/amd64",
     "Build": "GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release",
-    "Embedded commit": "ae8a50d",
-    "Embedded build date": "2026-12-18T15:42:50Z",
-    "Embedded VCS revision": "ae8a50de69b154ce72904c5d9a52eb388a35da5f",
-    "Embedded VCS time": "2026-12-18T15:39:02Z",
+    "Embedded commit": "f84bbfe",
+    "Embedded build date": "2026-12-19T14:57:50Z",
+    "Embedded VCS revision": "f84bbfe358862b31c28639adce362b851c059924",
+    "Embedded VCS time": "2026-12-19T14:56:49Z",
     "Embedded VCS modified": "false",
-    "PE file version": "0.1.24.0",
-    "PE product version": "0.1.24",
-    "Binary": "VIIPER-0.1.24-x64.exe",
-    "Binary SHA-256": "45EC79F6637C5BFCC3921B67B271DADCF5C0C9945514A53E6C0BF39105E561B8",
+    "PE file version": "0.1.25.0",
+    "PE product version": "0.1.25",
+    "Binary": "VIIPER-0.1.25-x64.exe",
+    "Binary SHA-256": "A81467B8E5D3209885D07682F8B1C0B6F49EBB6880902E2A096E5C6CCD417C84",
     "Authenticode status at packaging": "NotSigned",
-    "License notice": "VIIPER-0.1.24-LICENSES.txt",
-    "License notice SHA-256": "09F81121CF97988EF84C1030AA415725BBA6D6FC09B0161352CCFA3CF72FC280"
+    "License notice": "VIIPER-0.1.25-LICENSES.txt",
+    "License notice SHA-256": "60CBB8608A797DA8070670CAA38F602EC43C8A773A1971F422F01F85DA41F74A"
 }
 # Preserve the strict machine-readable provenance tuple and independently bind
 # the complete, unabridged build notes and license documents to this artifact.
 VIIPER_NOTICE_HASHES = {
-    "VIIPER-0.1.24-BUILD-NOTES.txt": "21E9C56211D0C2DB052E349340BF28112CF33B0A72CCE72F09925A51B5CC2336",
+    "VIIPER-0.1.25-BUILD-NOTES.txt": "3BEAEA79F7404134B436052119F9BFD5CC26D18B72AAB619CCC86476CC95605E",
     "LICENSE.txt": "F24EE094842DC3347A7A06B71373573CE18F6DCB935C81E95623723EE22E6CA6",
     "VIIPER-SYSTRAY-NOTICE.md": "6126849BBF404E8172729DAF992DDF7BE43C84F30721883F51C0FA52CC4CD192",
     "VIIPER-SYSTRAY-LICENSE.txt": "05C55BD8834035C143C17AA218BFF08E22B7A66C5603CBA8F070DCAAFC974B8F",
     "VIIPER-WDL-NOTICE.txt": "2485006947F464C2A69E9F863D50529261FB684A7AC5E6BAE0D03BFE65F9E025"
 }
-VIIPER_INFRASTRUCTURE_MARKER = "VIIPER-0.1.24+USBIP-0.9.8.1"
+VIIPER_INFRASTRUCTURE_MARKER = "VIIPER-0.1.25+USBIP-0.9.8.1"
 
 
 def parse_unique_provenance(source: str) -> dict[str, str]:
@@ -705,7 +705,7 @@ def main() -> int:
         "Commit-InfrastructureReadiness",
         "Test-RecognizedProductExecutable",
         '$script:InstallerLogRoot = Assert-SafeManagedDirectory',
-        '"VIIPER-0.1.24-x64.exe"',
+        '"VIIPER-0.1.25-x64.exe"',
         '[Version]"0.9.8.1"',
         '"USBip-0.9.8.1-x64.exe"',
         'Start-AndVerifyViiper',
@@ -819,10 +819,10 @@ def main() -> int:
         r'ExpectedViiperHash\s*=\s*"([0-9A-F]{64})"', probe
     )
     actual_viiper_hash = sha256(
-        args.publish_root / "extras" / "VIIPER-0.1.24-x64.exe"
+        args.publish_root / "extras" / "VIIPER-0.1.25-x64.exe"
     )
     sidecar_hash = (
-        args.publish_root / "extras" / "VIIPER-0.1.24-x64.exe.sha256"
+        args.publish_root / "extras" / "VIIPER-0.1.25-x64.exe.sha256"
     ).read_text(encoding="utf-8").split()[0].upper()
     if sidecar_hash != actual_viiper_hash:
         raise SystemExit("Packaged VIIPER hash sidecar is stale.")
@@ -830,10 +830,10 @@ def main() -> int:
         raise SystemExit("Bootstrapper VIIPER identity does not match its packaged binary.")
 
     viiper_provenance = (
-        args.publish_root / "extras" / "VIIPER-0.1.24-PROVENANCE.txt"
+        args.publish_root / "extras" / "VIIPER-0.1.25-PROVENANCE.txt"
     ).read_text(encoding="utf-8")
     viiper_license_hash = sha256(
-        args.publish_root / "extras" / "VIIPER-0.1.24-LICENSES.txt"
+        args.publish_root / "extras" / "VIIPER-0.1.25-LICENSES.txt"
     )
     provenance_fields = parse_unique_provenance(viiper_provenance)
     if provenance_fields != VIIPER_RELEASE:
@@ -853,8 +853,8 @@ def main() -> int:
         if sha256(args.publish_root / "extras" / name) != expected_notice_hash:
             raise SystemExit("Packaged VIIPER notice does not match its pinned hash: " + name)
 
-    broker_source = args.publish_root / "extras" / "VIIPER-0.1.24-SOURCE.zip"
-    if sha256(broker_source) != "1676551B664020B713C0866C011721790C25F01496C22A4E4E1B4F48FF4CE308":
+    broker_source = args.publish_root / "extras" / "VIIPER-0.1.25-SOURCE.zip"
+    if sha256(broker_source) != "7C2A46D3C59225E32584AE9A9C414A4021A661A8113039B6261BE58F286C8C38":
         raise SystemExit("Bundled VIIPER corresponding source hash mismatch.")
     with zipfile.ZipFile(broker_source) as source_zip:
         if source_zip.comment.decode("ascii") != VIIPER_RELEASE["Source commit"]:
