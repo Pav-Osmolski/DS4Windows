@@ -21,7 +21,7 @@ Controller remapping, advanced feedback, and per-game profiles for Windows.
 
 ## Why this fork exists
 
-I’m building this fork as the actively maintained successor to earlier DS4Windows versions. The work focuses on fixing long-standing controller, profile and connection bugs and adding features users have asked for. DS4Windows, its VIIPER backend and DS4Updater are maintained together so setup, controller emulation and updates work as a matched package.
+I’m building this fork as the actively maintained successor to earlier DS4Windows versions. The work focuses on fixing long-standing controller, profile and connection bugs and adding features users have asked for. DS4Windows, [VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) and DS4Updater are maintained together so setup, controller emulation and updates work as a matched package. The backend builds on [hbashton/VIIPER](https://github.com/hbashton/VIIPER) and [Alia5's original VIIPER project](https://github.com/Alia5/VIIPER).
 
 ### Major improvements
 
@@ -54,7 +54,7 @@ Physical inputs include DualShock 3 and 4, DualSense and DualSense Edge, Switch 
 
 **Requirements.** Windows 11 x64 is recommended. Users have confirmed that the app also runs on Windows 10 Home and Pro 22H2 (build 19045). The app requires the [Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) and bundles .NET. [Windows and .NET compatibility](docs/development.md#net-10-compatibility)
 
-Use **Settings → Updates & tools → Controller/Driver Setup** to check VIIPER and USB/IP status or open the setup log. [Controller and driver setup](docs/user-guide.md#controllerdriver-setup)
+Check the backend version and source commit under **Settings → Components**. Use **Settings → Updates & tools → Controller/Driver Setup** for setup checks and logs. [Controller and driver setup](docs/user-guide.md#controllerdriver-setup)
 
 **Portable** users can extract the complete x64 ZIP to a writable local folder outside Program Files and open `DS4Windows.exe`. Keep the bundled folders together and use the matching USB/IP driver. [Portable setup](docs/getting-started.md#portable-zip)
 
@@ -64,7 +64,7 @@ Use **Settings → Updates & tools → Controller/Driver Setup** to check VIIPER
 
 - [Troubleshooting](docs/troubleshooting.md) and [illustrated documentation](docs/README.md)
 - [Report a bug](https://github.com/Pav-Osmolski/DS4Windows/issues) or [ask a question](https://github.com/Pav-Osmolski/DS4Windows/discussions)
-- [Contribute](contributing.md) · [Contributors](contributors.md) · [VIIPER backend](https://github.com/Pav-Osmolski/VIIPER) · [DS4Updater](https://github.com/Pav-Osmolski/DS4Updater)
+- [Contribute](contributing.md) · [Contributors](contributors.md) · [VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) · [DS4Updater](https://github.com/Pav-Osmolski/DS4Updater)
 
 ## Credits and licensing
 

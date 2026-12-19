@@ -883,6 +883,7 @@ def main() -> int:
     ).read_text(encoding="utf-8")
     for field, expected in (
         ("SupportedViiperReleaseTag", VIIPER_RELEASE["Version"]),
+        ("SupportedViiperSourceCommit", VIIPER_RELEASE["Source commit"]),
         ("BundledViiperName", VIIPER_RELEASE["Binary"]),
     ):
         matches = re.findall(r'\b' + field + r'\s*=\s*"([^"]+)"', setup_manager)

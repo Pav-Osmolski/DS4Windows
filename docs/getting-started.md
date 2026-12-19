@@ -10,7 +10,7 @@ For a first installation, download Setup, connect one controller, and check that
 - **A supported controller** and a data-capable USB cable or compatible Bluetooth adapter. [Controller compatibility](controller-compatibility.md)
 - **Administrator permission** to install or repair drivers.
 
-Both downloads include .NET, the matching VIIPER backend and the USB/IP driver used to create virtual controllers. The bundled USB/IP installer also installs the Microsoft Visual C++ x64 runtime when needed. If Setup reports missing runtime files on an existing USB/IP installation, repair the runtime and run DS4Windows Setup again. HidHide and FakerInput are included as optional drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+Both downloads include .NET, the matching VIIPER (DS4Windows fork) build and the USB/IP driver used to create virtual controllers. Check the build under **Settings → Components**. The bundled USB/IP installer also installs the Microsoft Visual C++ x64 runtime when needed. If Setup reports missing runtime files on an existing USB/IP installation, repair the runtime and run DS4Windows Setup again. HidHide and FakerInput are included as optional drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
 ## Install
 

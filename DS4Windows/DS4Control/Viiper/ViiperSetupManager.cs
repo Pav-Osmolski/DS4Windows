@@ -38,6 +38,7 @@ namespace DS4Windows
     {
         public bool ViiperInstalled { get; set; }
         public bool ViiperPackageCurrent { get; set; }
+        internal string AlternateViiperSha256 { get; set; }
         public bool ServerRunning { get; set; }
         internal bool ViiperProcessRunning { get; set; }
         internal bool PortableViiperCanStart { get; set; }
@@ -202,6 +203,7 @@ namespace DS4Windows
             "DS4Windows.install-viiper-backend.ps1";
         internal const string BundledViiperName = "VIIPER-0.1.25-x64.exe";
         internal const string SupportedViiperReleaseTag = "v0.1.25";
+        internal const string SupportedViiperSourceCommit = "f84bbfe358862b31c28639adce362b851c059924";
         private const string BundledViiperHashName =
             BundledViiperName + ".sha256";
         internal const string SupportedViiperSha256 =
@@ -426,6 +428,8 @@ namespace DS4Windows
                 SetupScriptPath = setupScriptPath,
                 ViiperInstalled = File.Exists(viiperPath),
                 ViiperPackageCurrent = viiperPackageCurrent,
+                AlternateViiperSha256 = lab != null && !string.Equals(lab.ExpectedSha256,
+                    SupportedViiperSha256, StringComparison.OrdinalIgnoreCase) ? lab.ExpectedSha256 : null,
                 ViiperProcessConflict = !viiperProcessOwnershipReady,
                 ViiperProcessConflictMessage = viiperProcessConflictMessage,
                 ViiperStartupTaskReady = viiperStartupTaskReady,

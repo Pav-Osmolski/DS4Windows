@@ -57,6 +57,11 @@ With Steam and DS4Windows fully exited, try each connection order and watch **Wi
 
 ## VIIPER cannot start or no virtual output appears
 
+**Settings → Components** identifies the matching build of **VIIPER (DS4Windows
+fork)**. When reporting a backend issue, include the `VIIPER (DS4Windows fork)`
+line from the DS4Windows log. It records the version, source commit, executable
+SHA-256, verification result and whether the server is reachable.
+
 1. **Read the controller status on Overview.** If it says **Select a profile**, select an active profile. If it reports a backend error, follow the suggested action. **Settings → Components → Install / Repair VIIPER** restores the matching backend.
 2. **Check the selected output.** Use **Overview → Emulated controller** to see what the profile asks for and **Controller info → Emulated controller** to inspect the resulting device. If the profile is meant to create one, make sure **Disable virtual controller** is unchecked in **Profile Editor → Advanced → Output**.
 3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. For Xbox output, you can also use the built-in [XInput controller test](user-guide.md#xinput-controller-test). If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
