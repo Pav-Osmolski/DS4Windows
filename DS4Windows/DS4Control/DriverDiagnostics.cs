@@ -61,7 +61,7 @@ namespace DS4Windows
             return null;
         }
 
-        private static string ReadState(string serviceName)
+        internal static string ReadState(string serviceName)
         {
             IntPtr manager = IntPtr.Zero, service = IntPtr.Zero;
             try

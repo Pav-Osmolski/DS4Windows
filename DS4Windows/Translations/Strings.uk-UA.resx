@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Перевірка оновлень</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Автоматично відкривати DS4Windows після оновлення</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Знову відкриває DS4Windows після успішного оновлення з програми, якщо перезавантаження Windows не потрібне.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Перевірка оновлень DS4Windows при запуску</value>
   </data>
@@ -6751,6 +6757,12 @@
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Вибрати колір</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Зміни відразу видно в попередньому перегляді.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Вхід і вихід X/Y у реальному часі.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Пропускати затримані звук і тактильний відгук контролера</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Після збою пропускає запізнілий звук динаміка та тактильний відгук на основі форми хвилі. Вимкніть цей параметр, щоб повернути попереднє відтворення. Щоб застосувати зміну, натисніть «Стоп», а потім «Старт».</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Зберігати введення Bluetooth-контролера в Game Bar</value>
   </data>

@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Hledat aktualizace</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Automaticky znovu otevřít DS4Windows po aktualizaci</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Po úspěšné aktualizaci z aplikace se DS4Windows znovu otevře, pokud není nutné restartovat Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Zkontrolujte aktualizace na DS4Windows startu</value>
   </data>
@@ -6751,6 +6757,12 @@ Zálohování : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Vybrat barvu</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Změny se ihned zobrazí v náhledu.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Živý vstup a výstup X/Y.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Přeskakovat zpožděný zvuk a haptiku ovladače</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Po výpadku přeskočí zpožděný zvuk reproduktoru a průběhovou haptiku. Vypnutím obnovíte předchozí chování přehrávání. Změnu použijete zastavením a opětovným spuštěním služby ovladačů.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Zachovat vstup ovladače Bluetooth v Game Baru</value>
   </data>

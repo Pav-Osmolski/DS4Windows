@@ -411,6 +411,7 @@ internal static class StartupSetupRecovery
     {
         string source = Path.GetFullPath(path);
         string root = Path.GetFullPath(protectedRoot).TrimEnd('\\');
+        string windowsVolumeRoot = Path.GetPathRoot(Environment.SystemDirectory);
         if (!SamePath(source, root) && !source.StartsWith(root + "\\", StringComparison.OrdinalIgnoreCase))
             throw new IOException("The setup source is outside its protected root.");
         for (string current = source; !string.IsNullOrEmpty(current); current = Path.GetDirectoryName(current))
@@ -425,18 +426,29 @@ internal static class StartupSetupRecovery
                 ? new DirectoryInfo(current).GetAccessControl(AccessControlSections.Owner | AccessControlSections.Access)
                 : new FileInfo(current).GetAccessControl(AccessControlSections.Owner | AccessControlSections.Access);
             bool ancestor = !SamePath(current, root) && !current.StartsWith(root + "\\", StringComparison.OrdinalIgnoreCase);
-            RequireProtectedSecurity(security.GetSecurityDescriptorBinaryForm(), ancestor);
+            try
+            {
+                RequireProtectedSecurity(security.GetSecurityDescriptorBinaryForm(), ancestor,
+                    windowsVolumeRoot: SamePath(current, windowsVolumeRoot));
+            }
+            catch (IOException error)
+            {
+                throw new IOException($"Setup could not verify the protection of '{current}'. {error.Message}", error);
+            }
         }
     }
 
-    internal static void RequireProtectedSecurity(byte[] descriptor, bool ancestor)
+    internal static void RequireProtectedSecurity(byte[] descriptor, bool ancestor, bool windowsVolumeRoot = false)
     {
         const int genericAll = 0x10000000, genericWrite = 0x40000000;
-        const int controlMutation = 0x10000 | 0x40000 | 0x80000; // DELETE, WRITE_DAC, WRITE_OWNER.
+        const int delete = 0x10000, controlMutation = 0x40000 | 0x80000; // WRITE_DAC, WRITE_OWNER.
         var security = new RawSecurityDescriptor(descriptor, 0);
         if (!IsTrustedOwner(security.Owner) || security.DiscretionaryAcl == null)
             throw new IOException("The setup source is not owned and protected by Windows administrators.");
         int forbidden = controlMutation | genericAll | (int)FileSystemRights.DeleteSubdirectoriesAndFiles;
+        // The running Windows volume cannot be renamed or deleted as a directory.
+        // Still reject DELETE_CHILD, which can remove directories on that volume.
+        if (!ancestor || !windowsVolumeRoot) forbidden |= delete;
         if (!ancestor) forbidden |= (int)(FileSystemRights.WriteData | FileSystemRights.AppendData |
             FileSystemRights.WriteExtendedAttributes | FileSystemRights.WriteAttributes) | genericWrite;
         foreach (GenericAce ace in security.DiscretionaryAcl)

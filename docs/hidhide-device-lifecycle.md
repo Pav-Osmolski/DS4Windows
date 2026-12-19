@@ -51,6 +51,11 @@ the write and readback succeed. Participating copies running as the same Windows
 user share this journal; the last owner releases a rule. Process-lifetime file
 leases protect active owners without relying on reusable process IDs.
 
+Starting the app also cleans up abandoned `.lease` files once it can open
+them exclusively. A newly created lease is removed automatically when its
+handle closes. Active leases remain protected. The ownership journal and
+recovery backups have their own lifecycle.
+
 Start backs up HidHide configuration and recovers confirmed rules whose owners
 have exited. Failed cleanup retains evidence for the next attempt. An unreadable
 or locked lease is treated as active. A crash before write confirmation is

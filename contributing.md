@@ -49,4 +49,5 @@ downloads, source and support.
   an implementation contract obsolete.
 - Keep source, package and installer versions coordinated through the
   [release process](docs/release-process.md).
+- Preview documentation and check links with the [website build](website/README.md#preview-and-validate).
 - Preserve licensing notices and credits. Do not imply that an unsigned build is signed.

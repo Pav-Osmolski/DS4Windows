@@ -7,6 +7,43 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.109](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.109) - 2026-12-19
+
+- Recognize both `ctxusbm.sys` and `ctxusbmon.sys` as Citrix USB Monitor drivers while preserving the USB/IP conflict check. The portable **Install / Repair VIIPER** button now handles the Citrix conflict and missing USB/IP driver, with explicit instructions for continuing after a restart. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for the driver details and for testing the portable repair in [#220](https://github.com/Pav-Osmolski/DS4Windows/issues/220).
+- Add **Automatically reopen DS4Windows after an update** for installed copies. Enable it in **Settings > Updates & tools > Updates** to skip the final **Finish** click after a successful in-app update. Thanks to [u/KirkyV](https://www.reddit.com/user/KirkyV/) for explaining how that extra click interrupts controller-based input.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Automatic reopening uses [DS4Updater 2.0.13](https://github.com/Pav-Osmolski/DS4Updater/releases/tag/v2.0.13). See [PR #221](https://github.com/Pav-Osmolski/DS4Windows/pull/221).
+
+### [5.0.105](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.105) - 2026-12-19
+
+- Update DualSense and DualSense Edge lightbar colours over Bluetooth even when controller audio is idle. The profile sliders and custom colour picker now update the lightbar with Xbox and other emulated outputs. Thanks to [@vipsnt8-commits](https://github.com/vipsnt8-commits) and [@argonik33-coder](https://github.com/argonik33-coder) for the report and the Bluetooth and USB comparisons in [#216](https://github.com/Pav-Osmolski/DS4Windows/issues/216).
+- Make axial and radial stick anti-deadzones symmetric around centre. Apply built-in and custom output curves to the travel above the anti-deadzone. Thanks to [@Pejochan](https://github.com/Pejochan) for the reproduction steps in [#217](https://github.com/Pav-Osmolski/DS4Windows/issues/217) and [#218](https://github.com/Pav-Osmolski/DS4Windows/issues/218).
+- Show the exact bundled backend build in **Settings > Components** and the DS4Windows log. Thanks to [@Alia5](https://github.com/Alia5) for suggesting clearer identification.
+- Preserve device and connection fields in VIIPER's coloured console logs. Thanks to [@Alia5](https://github.com/Alia5) for the [upstream fix](https://github.com/Alia5/VIIPER/commit/642c8a3dea3e7b2b3320a6df451edec0692f9c96).
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with the DS4Windows download. See [PR #219](https://github.com/Pav-Osmolski/DS4Windows/pull/219).
+
+### [5.0.104](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.104) - 2026-12-18
+
+- Improve recovery after a controller feedback stall by skipping delayed audio and haptics on supported paths and resuming with current feedback. **Skip delayed controller audio and haptics** is on by default under **Settings > Controllers > Connection and device options**. Turn it off to retain queued feedback after a stall.
+- Verify the installed VIIPER backend through live connections to both local ports. Setup also installs the bundled Visual C++ runtime for USB/IP and repairs pending startup tasks even when VIIPER is already running. Thanks to [u/Unlucky-Layer5689](https://www.reddit.com/user/Unlucky-Layer5689/) for testing and sharing setup diagnostics.
+- Help setup recover from recognized Nexus startup conflicts. With your approval, setup pauses the conflicting launch entries and saves a backup so they can be restored.
+- Add `touchupper` and `touchmulti` to OSC touchpad controls. Mapped presses can run profile bindings and macros. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the request in [#214](https://github.com/Pav-Osmolski/DS4Windows/issues/214).
+- Bring the First Launch controller list in line with Device Options, including GameCube and Moonlight / Sunshine. Both windows link to DsHidMini from the DualShock 3 entry.
+- Show one themed tray tooltip and give update check failures a readable message. Detailed update errors are available in the log file.
+
+This release bundles [VIIPER 0.1.24](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.24). See [PR #215](https://github.com/Pav-Osmolski/DS4Windows/pull/215).
+
+### [5.0.103](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.103) - 2026-12-17
+
+- Correct the motor order when converting DualSense haptics to DualShock 4 rumble. Low-frequency feedback goes to the heavy left motor and higher-frequency feedback goes to the light right motor. Thanks to [@Tsudrat](https://github.com/Tsudrat) for the fix and regression tests in [#210](https://github.com/Pav-Osmolski/DS4Windows/pull/210).
+- Add OSC left and right touchpad clicks. Local mapped presses can run profile bindings and macros. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for requesting this in [#207](https://github.com/Pav-Osmolski/DS4Windows/issues/207).
+- Reduce background audio work on Bluetooth DualSense controllers when speaker streaming and Audio Haptics are off and the virtual audio device is a companion. Also remove idle polling from the shared VIIPER speaker worker. Thanks to [@jusseppe88](https://github.com/jusseppe88) for comparing one- and four-controller setups in [#209](https://github.com/Pav-Osmolski/DS4Windows/issues/209).
+- Keep the display and PC awake during physical controller activity. Windows can resume its normal idle policy five seconds after the last input or when DS4Windows stops the controller service. Thanks to [@IdanHero](https://github.com/IdanHero) for reporting the problem in [#211](https://github.com/Pav-Osmolski/DS4Windows/issues/211).
+- Clear abandoned HidHide lease files on startup and automatically remove new leases when their handles close. Active leases and recovery records are preserved. See [#212](https://github.com/Pav-Osmolski/DS4Windows/pull/212).
+
+This release bundles [VIIPER 0.1.23](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.23).
+
 ### [5.0.102](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.102) - 2026-12-15
 
 - Use keyboard keys, including F1 to F24, as Special Action triggers and unload triggers. Combine a key with a controller button to target that controller. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for requesting F-key triggers to switch profiles in [#198](https://github.com/Pav-Osmolski/DS4Windows/issues/198).

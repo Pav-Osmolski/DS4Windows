@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即檢查更新</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>更新後自動重新開啟 DS4Windows</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>在應用程式內成功更新後，如果不需要重新啟動 Windows，將重新開啟 DS4Windows。</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>在 DS4Windows 啟動時檢視更新</value>
   </data>
@@ -6761,6 +6767,12 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>選擇顏色</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>變更會立即預覽。</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>即時 X/Y 輸入與輸出。</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>略過延遲的控制器音訊與觸覺回饋</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>發生停頓後，略過已延遲的揚聲器音訊與波形觸覺回饋。關閉此選項可恢復先前的播放方式。請先按一下「停止」，再按一下「開始」，以套用變更。</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>維持藍牙控制器在 Game Bar 中的輸入</value>
   </data>

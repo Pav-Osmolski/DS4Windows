@@ -81,12 +81,11 @@ a running session when an audio router recreates its endpoint.
 
 ## In-game setup
 
-1. Install a VIIPER build containing the DualSense UAC interface.
-2. Select **DualSense** in the DS4Windows profile.
-3. Connect a physical DualSense or DualSense Edge over Bluetooth.
-4. In **Profile Editor → Advanced → Audio**, in the controller-audio card, enable **Stream audio to controller**.
-5. Select the virtual `Wireless Controller` / DualSense render endpoint as **Audio source**.
-6. In the game, select that same endpoint when the game provides a controller-audio output choice.
+Connect the physical DualSense or DualSense Edge over Bluetooth and follow
+[Native DualSense feedback](controller-audio.md#native-dualsense-feedback)
+using the matching VIIPER packaged with DS4Windows. Windows lists the virtual
+playback device as **DS4Windows Controller N Audio**. For audible controller
+sound and output selection, follow [speaker and headset routing](controller-audio.md#speaker-and-headset-routing).
 
 The VIIPER virtual audio endpoint is created by VIIPER's USB Audio Class function. DS4Windows does not create a fake Windows audio endpoint in user mode. Windows audio endpoints require a driver-backed device interface; creating one separately would require an installed, signed virtual audio driver.
 

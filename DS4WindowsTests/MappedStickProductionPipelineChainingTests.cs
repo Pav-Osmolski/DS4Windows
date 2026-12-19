@@ -17,11 +17,11 @@ public sealed class MappedStickProductionPipelineChainingTests
     [DataRow(true, 4, 6, false)]
     [DataRow(false, 0, 4, true)]
     [DataRow(true, 5, 0, true)]
-    public void ProductionLegacyChainMatchesFrozenOracleWithDistinctSideSettings(
+    public void ProductionLegacyChainWithoutAntiDeadzoneMatchesFrozenOracleWithDistinctSideSettings(
         bool swapped, int leftMode, int rightMode, bool square)
     {
         using var profile = new IsolatedProfile();
-        ConfigureDistinct(swapped, leftMode, rightMode, square);
+        ConfigureDistinct(swapped, leftMode, rightMode, square, antiDeadzone: false);
         foreach (int rawY in new[] { 0, 64, 127, 128, 129, 191, 255 })
         for (int rawX = 0; rawX <= byte.MaxValue; rawX++)
         {
@@ -162,6 +162,110 @@ public sealed class MappedStickProductionPipelineChainingTests
     }
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void LegacyStickAntiDeadzoneRoundsBothDirectionsToTheNearestByte(bool axial)
+    {
+        using var profile = new IsolatedProfile();
+        var mod = Noop(axial);
+        mod.antiDeadZone = mod.xAxisDeadInfo.antiDeadZone = mod.yAxisDeadInfo.antiDeadZone = 40;
+        Global.LSModInfo[Slot] = Global.RSModInfo[Slot] = mod;
+        ConfigureCurve(true, 0);
+        ConfigureCurve(false, 0);
+
+        // A two-count displacement lands on opposite sides of the rounding
+        // boundary. Casting the absolute coordinate truncated both down.
+        var input = new DS4State { LX = 126, LY = 128, RX = 128, RY = 130 };
+        var mapped = new DS4State();
+        Mapping.SetCurveAndDeadzone(Slot, input, mapped, profile.Owner);
+        Assert.AreEqual((byte)76, mapped.LX);
+        Assert.AreEqual((byte)180, mapped.RY);
+        Assert.AreEqual((byte)128, mapped.LY);
+        Assert.AreEqual((byte)128, mapped.RX);
+        Assert.IsFalse(mapped.LXAxis.IsHighResolution || mapped.RYAxis.IsHighResolution);
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void AntiDeadzoneReservesTheSameOutputIntervalAcrossBuiltInAndCustomCurves(bool axial)
+    {
+        using var profile = new IsolatedProfile();
+        var mod = Noop(axial);
+        mod.antiDeadZone = mod.xAxisDeadInfo.antiDeadZone = mod.yAxisDeadInfo.antiDeadZone = 40;
+        mod.deadZone = mod.xAxisDeadInfo.deadZone = mod.yAxisDeadInfo.deadZone = 10;
+        Global.LSModInfo[Slot] = Global.RSModInfo[Slot] = mod;
+
+        var curve = new BezierCurve();
+        Assert.IsTrue(curve.InitBezierCurve(0.8, 0.2, 1, 1, BezierCurve.AxisType.LSRS));
+        for (int mode = 0; mode <= 6; mode++)
+        {
+            ConfigureCurve(true, mode);
+            ConfigureCurve(false, mode);
+            if (mode == 6)
+                Global.lsOutBezierCurveObj[Slot] = Global.rsOutBezierCurveObj[Slot] = curve;
+
+            foreach (double travel in new[] { -0.001, 0.00001, 0.5, 1 })
+            {
+                double rawMagnitude = (10 + (127 - 10) * travel) / 127;
+                var input = State(true, 128 + 127 * rawMagnitude, 128, 128, 128 - 128 * rawMagnitude);
+                var mapped = new DS4State();
+                Mapping.SetCurveAndDeadzone(Slot, input, mapped, profile.Owner);
+
+                double shaped = mode switch
+                {
+                    1 => travel <= 0.4 ? travel * 0.8 : travel <= 0.75 ? travel - 0.08 : travel * 1.32 - 0.32,
+                    2 => travel * travel,
+                    3 => travel * travel * travel,
+                    4 => 1 - Math.Pow(1 - travel, 2),
+                    5 => 1 - Math.Pow(1 - travel, 3),
+                    6 when curve.TryEvaluateNormalized(travel, out double custom) => custom,
+                    _ => travel,
+                };
+                double expected = travel < 0 ? 0 : 0.4 + 0.6 * shaped;
+                Assert.AreEqual(expected, (mapped.LXAxis.ProfileCoordinate - 128) / 127, 1e-10, $"Curve {mode}, movement {travel}");
+                Assert.AreEqual(expected, (128 - mapped.RYAxis.ProfileCoordinate) / 128, 1e-10, $"Curve {mode}, movement {travel}");
+                Assert.AreEqual(128, mapped.LYAxis.ProfileCoordinate, 1e-10);
+                Assert.AreEqual(128, mapped.RXAxis.ProfileCoordinate, 1e-10);
+            }
+        }
+    }
+
+    [TestMethod]
+    [DataRow(false, 40)]
+    [DataRow(true, 40)]
+    [DataRow(false, 100)]
+    [DataRow(true, 100)]
+    public void ReporterBezierCurveKeepsTheLegacyStickOutOfTheReservedRange(bool axial, int antiDeadzone)
+    {
+        using var profile = new IsolatedProfile();
+        var mod = Noop(axial);
+        mod.antiDeadZone = mod.xAxisDeadInfo.antiDeadZone = mod.yAxisDeadInfo.antiDeadZone = antiDeadzone;
+        mod.deadZone = mod.xAxisDeadInfo.deadZone = mod.yAxisDeadInfo.deadZone = 10;
+        Global.LSModInfo[Slot] = mod;
+        ConfigureCurve(true, 6);
+        Assert.IsTrue(Global.lsOutBezierCurveObj[Slot].InitBezierCurve(0.8, 0.2, 1, 1, BezierCurve.AxisType.LSRS));
+
+        var input = new DS4State();
+        var mapped = new DS4State();
+        byte previous = 0;
+        int lowerEdge = 128 - (int)Math.Round(128 * antiDeadzone / 100.0);
+        int upperEdge = 128 + (int)Math.Round(127 * antiDeadzone / 100.0);
+        for (int raw = 0; raw <= 255; raw++)
+        {
+            input.LX = (byte)raw;
+            Mapping.SetCurveAndDeadzone(Slot, input, mapped, profile.Owner);
+            if (raw < 118) Assert.IsTrue(mapped.LX <= lowerEdge);
+            else if (raw > 138) Assert.IsTrue(mapped.LX >= upperEdge);
+            else Assert.AreEqual((byte)128, mapped.LX);
+            Assert.AreEqual((byte)128, mapped.LY);
+            Assert.IsTrue(mapped.LX >= previous);
+            if (raw is 0 or 255) Assert.AreEqual((byte)raw, mapped.LX);
+            previous = mapped.LX;
+        }
+    }
+
+    [TestMethod]
     public void ProfileFixtureRestoresOriginalCurveObjectsWithoutRecompilingThem()
     {
         var left = Global.lsOutBezierCurveObj[Slot];
@@ -189,15 +293,15 @@ public sealed class MappedStickProductionPipelineChainingTests
     }
 
     private static void ConfigureDistinct(bool swapped, int leftMode, int rightMode,
-        bool square, bool swapCurveDefinitions = false)
+        bool square, bool swapCurveDefinitions = false, bool antiDeadzone = true)
     {
         var radial = Noop(false);
-        radial.deadZone = 7; radial.antiDeadZone = 13; radial.maxZone = 87;
+        radial.deadZone = 7; radial.antiDeadZone = antiDeadzone ? 13 : 0; radial.maxZone = 87;
         radial.maxOutput = 76; radial.verticalScale = 69; radial.outerBindDeadZone = 38;
         var axial = Noop(true);
-        axial.xAxisDeadInfo.deadZone = 5; axial.xAxisDeadInfo.antiDeadZone = 11;
+        axial.xAxisDeadInfo.deadZone = 5; axial.xAxisDeadInfo.antiDeadZone = antiDeadzone ? 11 : 0;
         axial.xAxisDeadInfo.maxZone = 92; axial.xAxisDeadInfo.maxOutput = 85;
-        axial.yAxisDeadInfo.deadZone = 11; axial.yAxisDeadInfo.antiDeadZone = 22;
+        axial.yAxisDeadInfo.deadZone = 11; axial.yAxisDeadInfo.antiDeadZone = antiDeadzone ? 22 : 0;
         axial.yAxisDeadInfo.maxZone = 79; axial.yAxisDeadInfo.maxOutput = 67;
         Global.LSModInfo[Slot] = swapped ? axial : radial;
         Global.RSModInfo[Slot] = swapped ? radial : axial;

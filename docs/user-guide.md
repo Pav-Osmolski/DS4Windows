@@ -514,6 +514,11 @@ focus the search; **Clear**, or **Escape** while typing, returns to the selected
 section. Searching keeps your edits. The app remembers the last selected section
 when you close it normally.
 
+If you installed DS4Windows with Setup, you can enable **Automatically reopen
+DS4Windows after an update** under **Settings > Updates & tools > Updates**.
+It is off by default and applies when you start an update from DS4Windows.
+Setup can still ask for administrator approval or a Windows restart.
+
 Open **Settings > Updates & tools > Changelog** to read release history in the
 app. The reader follows your theme, separates release headings, and fits images
 to the reading area as you resize the window. If notes cannot be loaded, use
@@ -546,9 +551,11 @@ virtual output status in **Settings > Controllers**.
 
 ![Component management showing backend status, optional drivers and recovery](images/site/settings-components.webp)
 
-- **VIIPER** shows the selected backend and its running status. Click its logo
-  to start a verified backend that is stopped. Use **Install / Repair VIIPER**
-  to fix a backend that needs attention.
+- **VIIPER (DS4Windows fork)** shows the version and abbreviated source commit for
+  the verified executable, or the expected build when verification fails. Hover
+  over the build for the full commit and executable SHA-256. Click the logo to
+  start a verified backend that is stopped. Use **Install / Repair VIIPER** to
+  fix a backend that needs attention.
 - **USB/IP** can be removed from Windows with administrator approval.
   Close games and other applications using USB/IP first. If an import is
   still attached, removal stops. Restart Windows, reopen Components and
@@ -558,8 +565,8 @@ virtual output status in **Settings > Controllers**.
 - **HidHide** shows whether DS4Windows manages hiding automatically and whether
   the driver is currently applying its configured rules across Windows.
   Automatic hiding can turn on driver cloaking when a controller needs hiding.
-  Use **Hiding settings** for the automatic preference, or click the HidHide
-  logo or **Open HidHide…** to manage rules in the configuration client.
+  Use **Hiding settings** for the automatic preference. Click the HidHide logo
+  to manage individual rules in the configuration client.
   Manual rules can remain active with automatic hiding turned off. After **Stop**,
   **Recover hidden controllers…** offers selective recovery of older hiding rules.
   Nothing is selected automatically; configuration is backed up before changes.
@@ -571,6 +578,25 @@ virtual output status in **Settings > Controllers**.
 
 Install missing optional drivers here. To remove an optional shared driver,
 use **Manage shared drivers…** to open Windows Installed apps.
+
+### Controller/Driver Setup
+
+Open **Settings → Updates & tools → Controller/Driver Setup** to check
+virtual-controller prerequisites. The window shows separate VIIPER and USB/IP
+status lines, including the detected USB/IP version when available. Opening it
+leaves the controller service running.
+
+- **Refresh** repeats the status checks. **Open log** opens a setup log when
+  one is available.
+- **Install / Repair VIIPER** appears when the backend needs attention.
+  Starting an already installed backend is available when its prerequisites
+  are ready.
+- **Optional drivers** shows HidHide and FakerInput status and offers to
+  install a missing supported driver. **Components** opens the full component
+  management page.
+
+For a driver or readiness error, follow
+[Setup troubleshooting](troubleshooting.md#setup-needs-attention).
 
 ### Battery alerts
 
@@ -674,6 +700,12 @@ available, delays along the virtual output path. Each new capture starts a fresh
 sample. On Overview, hover over **Input rate** to see the longest recent input
 gap without starting a capture.
 
+For a physical DualSense, the summary includes the time spent waiting for a
+Windows HID read and the time spent processing the report callback. Compare
+those with **Input report gaps** and the virtual-output timings to see where
+spacing increased. A long HID read wait can also include time when the
+controller was idle.
+
 For the Switch 2 GameCube controller over Bluetooth, the summary also shows
 notification spacing for published reports and the time from the Windows
 Bluetooth callback to input publication. Compare these with the input report
@@ -755,7 +787,8 @@ See [Controller audio and game feedback](controller-audio.md) for setup and
 
 For native DualSense feedback, the game must support it, the profile must use
 compatible output, and overlapping Steam Input remapping must be disabled for
-that game. Controller audio/speaker support is needed for advanced haptics.
+that game. Keep the matching virtual playback device enabled for game-authored
+waveform haptics.
 Supported feedback differs between controller models and USB/Bluetooth.
 
 Nintendo rumble translation does not add adaptive-trigger hardware. Original

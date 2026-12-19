@@ -1842,6 +1842,12 @@ namespace DS4Windows
             return UseExclusiveMode;
         }
 
+        public static bool SkipDelayedControllerMedia
+        {
+            get => m_Config.skipDelayedControllerMedia;
+            set => m_Config.skipDelayedControllerMedia = value;
+        }
+
         public static bool GameBarBluetoothInputRecovery
         {
             get => m_Config.gameBarBluetoothInputRecovery;
@@ -1869,6 +1875,12 @@ namespace DS4Windows
         {
             set { m_Config.CheckWhen = value; }
             get { return m_Config.CheckWhen; }
+        }
+
+        public static bool ReopenAfterUpdate
+        {
+            get => m_Config.reopenAfterUpdate;
+            set => m_Config.reopenAfterUpdate = value;
         }
 
         public static string LastVersionChecked
@@ -4230,21 +4242,17 @@ namespace DS4Windows
                 return (bool)_newerVersionAvailable;
             }
 
-            var request = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI);
-            request.Wait();
-            if (!request.Result.IsSuccessStatusCode)
-            {
-                return false;
-            }
-
-            var task = request.Result.Content.ReadFromJsonAsync<GithubRelease[]>();
-            task.Wait();
+            using var response = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI).GetAwaiter().GetResult();
+            response.EnsureSuccessStatusCode();
+            var releases = response.Content.ReadFromJsonAsync<GithubRelease[]>().GetAwaiter().GetResult();
+            if (releases == null)
+                throw new System.Text.Json.JsonException("GitHub returned no release list.");
 
             string installedReleaseTag = ReadInstalledReleaseTag();
             bool currentBuildIsPrerelease = ReleaseChannelPolicy.IsPrereleaseInstall(
                 Global.exeDisplayVersion, installedReleaseTag);
             GithubRelease selectedRelease = ReleaseChannelPolicy.SelectPreferredRelease(
-                task.Result, currentBuildIsPrerelease);
+                releases, currentBuildIsPrerelease);
 
             bool updateAvailable = ReleaseChannelPolicy.ShouldUpdate(
                 selectedRelease,
@@ -5190,6 +5198,7 @@ namespace DS4Windows
         public Boolean useExclusiveMode = false; // Re-enable Ex Mode
         public bool reclaimSteamInput = false;
         public bool keepControllersHiddenOnReconnect = true;
+        public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
@@ -5208,6 +5217,7 @@ namespace DS4Windows
 
         public const int DEFAULT_CHECK_WHEN = 24;
         public int CheckWhen = DEFAULT_CHECK_WHEN;
+        public bool reopenAfterUpdate;
 
         public const int DEFAULT_NOTIFICATIONS = 2;
         public int notifications = DEFAULT_NOTIFICATIONS;
@@ -9820,6 +9830,7 @@ namespace DS4Windows
                     catch { missingSetting = true; }
                     preferWindowsKeyboardMouse = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/PreferWindowsKeyboardMouse")?.InnerText, out bool windowsInput) && windowsInput;
                     viiperDebugLogging = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ViiperDebugLogging")?.InnerText, out bool viiperDebug) && viiperDebug;
+                    skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
                     showViiperTrayIcon = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ShowViiperTrayIcon")?.InnerText, out bool visibleTray) || visibleTray;
@@ -9853,6 +9864,7 @@ namespace DS4Windows
 
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/LastChecked"); DateTime.TryParse(Item.InnerText, out lastChecked); }
                     catch { missingSetting = true; }
+                    bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ReopenAfterUpdate")?.InnerText, out reopenAfterUpdate);
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/CheckWhen"); Int32.TryParse(Item.InnerText, out CheckWhen); }
                     catch { missingSetting = true; }
                     try
@@ -10241,6 +10253,9 @@ namespace DS4Windows
             // Ex Mode (+1 line)
             XmlNode xmlUseExclNode = m_Xdoc.CreateNode(XmlNodeType.Element, "useExclusiveMode", null); xmlUseExclNode.InnerText = useExclusiveMode.ToString(); rootElement.AppendChild(xmlUseExclNode);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
+            XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
+            xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
+            rootElement.AppendChild(xmlSkipDelayedMedia);
             XmlNode xmlKeepHidden = m_Xdoc.CreateNode(XmlNodeType.Element, "KeepControllersHiddenOnReconnect", null); xmlKeepHidden.InnerText = keepControllersHiddenOnReconnect.ToString(); rootElement.AppendChild(xmlKeepHidden);
             XmlNode xmlReclaimSteamInput = m_Xdoc.CreateNode(XmlNodeType.Element, "ReclaimSteamInput", null); xmlReclaimSteamInput.InnerText = reclaimSteamInput.ToString(); rootElement.AppendChild(xmlReclaimSteamInput);
             XmlNode xmlStartMinimized = m_Xdoc.CreateNode(XmlNodeType.Element, "startMinimized", null); xmlStartMinimized.InnerText = startMinimized.ToString(); rootElement.AppendChild(xmlStartMinimized);
@@ -10268,6 +10283,9 @@ namespace DS4Windows
 
             XmlNode xmlLastChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastChecked", null); xmlLastChecked.InnerText = lastChecked.ToString(); rootElement.AppendChild(xmlLastChecked);
             XmlNode xmlCheckWhen = m_Xdoc.CreateNode(XmlNodeType.Element, "CheckWhen", null); xmlCheckWhen.InnerText = CheckWhen.ToString(); rootElement.AppendChild(xmlCheckWhen);
+            XmlNode xmlReopenAfterUpdate = m_Xdoc.CreateElement("ReopenAfterUpdate");
+            xmlReopenAfterUpdate.InnerText = reopenAfterUpdate.ToString();
+            rootElement.AppendChild(xmlReopenAfterUpdate);
             if (!string.IsNullOrEmpty(lastVersionChecked))
             {
                 XmlNode xmlLastVersionChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastVersionChecked", null); xmlLastVersionChecked.InnerText = lastVersionChecked.ToString(); rootElement.AppendChild(xmlLastVersionChecked);

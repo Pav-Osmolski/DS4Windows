@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Automatycznie otwórz ponownie DS4Windows po aktualizacji</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Otwiera ponownie DS4Windows po pomyślnej aktualizacji z poziomu aplikacji, jeśli nie trzeba ponownie uruchamiać systemu Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Sprawdź aktualizacje w zakładce Startup DS4Windows</value>
   </data>
@@ -6755,6 +6761,12 @@ i backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Wybierz kolor</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Zmiany są od razu widoczne w podglądzie.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Bieżące wejście i wyjście X/Y.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Pomijaj opóźniony dźwięk i efekty haptyczne kontrolera</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Po zacięciu pomija opóźniony dźwięk głośnika i efekty haptyczne oparte na przebiegach. Wyłącz tę opcję, aby przywrócić poprzedni sposób odtwarzania. Zatrzymaj i ponownie uruchom usługę kontrolerów, aby zastosować zmianę.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Utrzymuj działanie kontrolera Bluetooth w Game Bar</value>
   </data>

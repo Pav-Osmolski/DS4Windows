@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Έλεγχός για Ενημερώσεις Τώρα</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Αυτόματο άνοιγμα του DS4Windows μετά την ενημέρωση</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Ανοίγει ξανά το DS4Windows μετά από επιτυχημένη ενημέρωση μέσα από την εφαρμογή, εφόσον δεν απαιτείται επανεκκίνηση των Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Έλεγχος για ενημερώσεις κατά την εκκίνηση του DS4Windows</value>
   </data>
@@ -6780,6 +6786,12 @@ Example: whyme_DS4Windows</value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Επιλογή χρώματος</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Οι αλλαγές εμφανίζονται αμέσως.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Ζωντανή είσοδος και έξοδος X/Y.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Παράλειψη καθυστερημένου ήχου και απτικής ανάδρασης χειριστηρίου</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Μετά από προσωρινή διακοπή, παραλείπει τον καθυστερημένο ήχο του ηχείου και την απτική ανάδραση κυματομορφής. Απενεργοποιήστε την επιλογή για επαναφορά της προηγούμενης αναπαραγωγής. Διακόψτε και ξεκινήστε ξανά την υπηρεσία χειριστηρίων για να εφαρμοστεί η αλλαγή.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Διατήρηση εισόδου χειριστηρίου Bluetooth στο Game Bar</value>
   </data>

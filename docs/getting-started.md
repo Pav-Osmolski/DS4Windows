@@ -6,11 +6,11 @@ For a first installation, download Setup, connect one controller, and check that
 
 ## What you need
 
-- **64-bit Windows.** Windows 11 is the starting point. If you use Windows 10, check which editions support the bundled .NET 10 runtime. [Windows 10 compatibility](development.md#net-10-compatibility)
+- **64-bit Windows.** Windows 11 is recommended. Users have also confirmed that DS4Windows runs on Windows 10 Home and Pro 22H2 (build 19045). [Windows and .NET compatibility](development.md#net-10-compatibility)
 - **A supported controller** and a data-capable USB cable or compatible Bluetooth adapter. [Controller compatibility](controller-compatibility.md)
-- **The Microsoft Visual C++ x64 runtime** and administrator permission to install or repair drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+- **Administrator permission** to install or repair drivers.
 
-Both downloads include .NET, the matching VIIPER backend and the USB/IP driver used to create virtual controllers. HidHide and FakerInput are included as optional drivers. Install the Visual C++ runtime separately.
+Both downloads include .NET, the matching VIIPER (DS4Windows fork) build and the USB/IP driver used to create virtual controllers. Check the build under **Settings → Components**. The bundled USB/IP installer also installs the Microsoft Visual C++ x64 runtime when needed. If Setup reports missing runtime files on an existing USB/IP installation, repair the runtime and run DS4Windows Setup again. HidHide and FakerInput are included as optional drivers. [Download the Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
 ## Install
 
@@ -42,7 +42,11 @@ DS4Windows and its matching VIIPER copy are installed under `%ProgramFiles%\DS4W
 2. Open `DS4Windows.exe` from the extracted folder. Complete driver setup if prompted and restart Windows if requested.
 3. DS4Windows starts its bundled VIIPER when needed and can reuse a verified matching copy. If it reports a conflict, quit the other VIIPER instance from its tray icon and reopen DS4Windows.
 
-Launching the marked portable package leaves the installed copy’s startup tasks alone. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses briefly during an active repair.
+Launching the marked portable package leaves the installed copy’s startup tasks alone. If you are keeping another DS4Windows copy, use a separate folder and check where each copy stores its settings before editing profiles. Exit one copy from its tray menu before starting the other. [Check the active settings location](user-guide.md#settings-and-profiles-location)
+
+Use [Controller/Driver Setup](user-guide.md#controllerdriver-setup) to check VIIPER and USB/IP. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses during an active repair.
+
+If Repair detects a Citrix USB Monitor conflict, it asks for permission to disable Citrix generic USB redirection. This Citrix feature stays disabled after a restart. Decline if you rely on it. DS4Windows virtual output stays paused. If you approve the change, restart Windows when prompted, reopen the same portable copy and select **Install / Repair VIIPER** again to finish USB/IP setup.
 
 ## Connect and choose a profile
 
@@ -56,7 +60,7 @@ For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2
 
 To enable detected physical controller families as they connect, turn on **Automatically enable controller support** in **Settings → Controllers** or **Device Options**. It starts off, and families you manually disable stay disabled.
 
-Once the first game works, use **Auto Profiles** to select profiles by game. For native DualSense haptics, use **DualSense** output with a game that supports it, enable controller audio or speaker support, and check for overlapping Steam Input. [Controller audio](controller-audio.md) · [Profile Editor](profile-editor.md) · [Generic Joystick for DirectInput and WinMM](directinput-preview-guide.md)
+Once the first game works, use **Auto Profiles** to select profiles by game. For native DualSense haptics, choose **DualSense** output in a supported game and keep the matching virtual playback device enabled in Windows. [Native DualSense feedback](controller-audio.md#native-dualsense-feedback) · [Profile Editor](profile-editor.md) · [Generic Joystick for DirectInput and WinMM](directinput-preview-guide.md)
 
 ## Update without losing your profiles
 

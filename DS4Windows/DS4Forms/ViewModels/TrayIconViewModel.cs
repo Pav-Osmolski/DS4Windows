@@ -29,7 +29,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 {
     public sealed class TrayIconViewModel : IDisposable
     {
-        private string tooltipText = "DS4Windows";
         private string iconSource;
         public const string ballonTitle = "DS4Windows";
         public const string trayTitle = "DS4Windows";
@@ -41,25 +40,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private MenuItem closeItem;
         private bool disposed;
 
-
-        public string TooltipText
-        {
-            get => tooltipText;
-            set
-            {
-                string temp = value;
-                if (value.Length > 63) temp = value.Substring(0, 63);
-                if (tooltipText == temp) return;
-                tooltipText = temp;
-                //Trace.WriteLine(tooltipText);
-                try
-                {
-                    TooltipTextChanged?.Invoke(this, EventArgs.Empty);
-                }
-                catch (InvalidOperationException) { }
-            }
-        }
-        public event EventHandler TooltipTextChanged;
 
         public string IconSource { get => iconSource;
             set
@@ -110,25 +90,16 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             closeItem.Click += ExitMenuItem_Click;
 
             PopulateControllerList();
-            PopulateToolText();
             PopulateContextMenu();
             SetupEvents();
             profileListHolder.ProfileListCol.CollectionChanged += ProfileListCol_CollectionChanged;
 
             service.ServiceStarted += BuildControllerList;
             service.ServiceStarted += HookEvents;
-            service.ServiceStarted += StartPopulateText;
-            service.PreServiceStop += ClearToolText;
             service.PreServiceStop += UnhookEvents;
             service.PreServiceStop += ClearControllerList;
             service.RunningChanged += Service_RunningChanged;
             service.HotplugController += Service_HotplugController;
-            /*tester.StartControllers += HookBatteryUpdate;
-            tester.StartControllers += StartPopulateText;
-            tester.PreRemoveControllers += ClearToolText;
-            tester.HotplugControllers += HookBatteryUpdate;
-            tester.HotplugControllers += StartPopulateText;
-            */
         }
 
         private void Service_RunningChanged(object sender, EventArgs e)
@@ -363,20 +334,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
-        private void StartPopulateText(object sender, EventArgs e)
-        {
-            Application.Current.Dispatcher.BeginInvoke(() =>
-            {
-                PopulateToolText();
-            });
-            //PopulateContextMenu();
-        }
-
-        private void PopulateToolText()
-        {
-            TooltipText = trayTitle;
-        }
-
         private void SetupEvents()
         {
             //IEnumerable<DS4Device> devices = DS4Devices.getDS4Controllers();
@@ -398,8 +355,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
 
             RemoveDeviceEvents(device);
-            device.BatteryChanged += UpdateForBattery;
-            device.ChargingChanged += UpdateForBattery;
             device.Removal += CurrentDev_Removal;
         }
 
@@ -410,8 +365,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 return;
             }
 
-            device.BatteryChanged -= UpdateForBattery;
-            device.ChargingChanged -= UpdateForBattery;
             device.Removal -= CurrentDev_Removal;
         }
 
@@ -441,7 +394,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 }
             }
 
-            PopulateToolText();
         }
 
         private ControllerHolder GetControllerHolderByListIndex(int idx)
@@ -455,24 +407,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private void HookEvents(object sender, EventArgs e)
         {
             SetupEvents();
-        }
-
-        private void UpdateForBattery(object sender, EventArgs e)
-        {
-            // Force invoke from GUI thread
-            Application.Current.Dispatcher.BeginInvoke(() =>
-            {
-                PopulateToolText();
-            });
-        }
-
-        private void ClearToolText(object sender, EventArgs e)
-        {
-            Application.Current.Dispatcher.BeginInvoke(() =>
-            {
-                TooltipText = trayTitle;
-            });
-            //contextMenu.Items.Clear();
         }
 
         private void PopulateStaticItems()
@@ -539,8 +473,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             profileListHolder.ProfileListCol.CollectionChanged -= ProfileListCol_CollectionChanged;
             controlService.ServiceStarted -= BuildControllerList;
             controlService.ServiceStarted -= HookEvents;
-            controlService.ServiceStarted -= StartPopulateText;
-            controlService.PreServiceStop -= ClearToolText;
             controlService.PreServiceStop -= UnhookEvents;
             controlService.PreServiceStop -= ClearControllerList;
             controlService.RunningChanged -= Service_RunningChanged;

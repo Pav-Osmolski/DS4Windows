@@ -99,6 +99,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
         [XmlIgnore]
         public bool UseExclusiveMode { get; private set; }
 
+        [XmlElement("SkipDelayedControllerMedia")]
+        public string SkipDelayedControllerMediaString
+        {
+            get => SkipDelayedControllerMedia.ToString();
+            set => SkipDelayedControllerMedia = !bool.TryParse(value, out bool enabled) || enabled;
+        }
+
+        [XmlIgnore]
+        public bool SkipDelayedControllerMedia { get; private set; } = true;
+
         [XmlElement("GameBarBluetoothInputRecovery")]
         public string GameBarBluetoothInputRecoveryString
         {
@@ -295,6 +305,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
         {
             get; set;
         } = BackingStore.DEFAULT_CHECK_WHEN;
+
+        [XmlElement("ReopenAfterUpdate")]
+        public string ReopenAfterUpdateString
+        {
+            get => ReopenAfterUpdate.ToString();
+            set => ReopenAfterUpdate = bool.TryParse(value, out bool enabled) && enabled;
+        }
+
+        [XmlIgnore]
+        public bool ReopenAfterUpdate { get; private set; }
 
         public string LastVersionChecked
         {
@@ -986,6 +1006,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapFrom(BackingStore source)
         {
             UseExclusiveMode = source.useExclusiveMode;
+            SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
             KeepControllersHiddenOnReconnect = source.keepControllersHiddenOnReconnect;
@@ -1007,6 +1028,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             Controller8CurrentProfile = source.UsedSavedProfileString(7);
             LastChecked = source.lastChecked;
             CheckWhen = source.CheckWhen;
+            ReopenAfterUpdate = source.reopenAfterUpdate;
             LastVersionChecked = source.lastVersionChecked;
             Notifications = source.notifications;
             ProfileChangedNotification = source.profileChangedNotification;
@@ -1119,6 +1141,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapTo(BackingStore destination)
         {
             destination.useExclusiveMode = UseExclusiveMode;
+            destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;
             destination.keepControllersHiddenOnReconnect = KeepControllersHiddenOnReconnect;
@@ -1140,6 +1163,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.profilePath[7] = destination.olderProfilePath[7] = !string.IsNullOrEmpty(Controller8CurrentProfile) ? Controller8CurrentProfile : string.Empty;
             destination.lastChecked = LastChecked;
             destination.CheckWhen = CheckWhen;
+            destination.reopenAfterUpdate = ReopenAfterUpdate;
             destination.lastVersionChecked = LastVersionChecked;
             destination.notifications = Notifications;
             destination.profileChangedNotification = ProfileChangedNotification;

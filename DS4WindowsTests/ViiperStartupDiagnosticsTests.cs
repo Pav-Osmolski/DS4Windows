@@ -45,6 +45,33 @@ namespace DS4Windows.Tests
         }
 
         [TestMethod]
+        [DataRow(true, "verified selected executable")]
+        [DataRow(false, "expected build (selected executable unverified)")]
+        public void BuildDiagnosticsIdentifyThePinnedExecutableAndItsVerification(bool verified, string buildStatus)
+        {
+            var status = Ready();
+            status.ViiperPackageCurrent = verified;
+            var line = ViiperStartupDiagnostics.Describe(status)
+                .Single(entry => entry.StartsWith("VIIPER (DS4Windows fork)", System.StringComparison.Ordinal));
+            StringAssert.Contains(line, buildStatus);
+            StringAssert.Contains(line, ViiperSetupManager.SupportedViiperReleaseTag);
+            StringAssert.Contains(line, ViiperSetupManager.SupportedViiperSourceCommit);
+            StringAssert.Contains(line, ViiperSetupManager.SupportedViiperSha256);
+            StringAssert.Contains(line, "Server running and reachable");
+        }
+
+        [TestMethod]
+        public void PortableLabReportsItsOwnDigest()
+        {
+            var status = Ready();
+            status.AlternateViiperSha256 = new string('A', 64);
+            var line = ViiperStartupDiagnostics.Describe(status)
+                .Single(entry => entry.StartsWith("VIIPER portable lab", System.StringComparison.Ordinal));
+            StringAssert.Contains(line, status.AlternateViiperSha256);
+            Assert.IsFalse(line.Contains(ViiperSetupManager.SupportedViiperSourceCommit));
+        }
+
+        [TestMethod]
         public void ReadyRequiresVerifiedPackageAndReachableServer()
         {
             var status = Ready();

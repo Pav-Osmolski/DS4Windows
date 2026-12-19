@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Tarkista Päivitys Nyt</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Avaa DS4Windows automaattisesti uudelleen päivityksen jälkeen</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Avaa DS4Windows uudelleen onnistuneen sovelluksen sisäisen päivityksen jälkeen, jos Windowsia ei tarvitse käynnistää uudelleen.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Tarkista päivitykset DS4Windowsin käynnistyksen yhteydessä</value>
   </data>
@@ -6778,6 +6784,12 @@ Varmuuskopiointi : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Valitse väri</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Muutokset näkyvät heti esikatselussa.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Reaaliaikainen X/Y-tulo ja -lähtö.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Ohita ohjaimen viivästynyt ääni ja haptinen palaute</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Ohittaa katkoksen jälkeen viivästyneen kaiutinäänen ja aaltomuotoisen haptisen palautteen. Poista asetus käytöstä, jos haluat palauttaa aiemman toistotavan. Pysäytä ohjainpalvelu ja käynnistä se uudelleen, jotta muutos tulee voimaan.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Pidä Bluetooth-ohjaimen syöte toiminnassa Game Barissa</value>
   </data>

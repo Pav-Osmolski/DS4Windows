@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>التحقق من وجود تحديث الأن</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>إعادة فتح DS4Windows تلقائيًا بعد التحديث</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>يُعاد فتح DS4Windows بعد نجاح التحديث من داخل التطبيق إذا لم يلزم إعادة تشغيل Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows التحقق من وجود تحديث عند تشغيل</value>
   </data>
@@ -6759,6 +6765,12 @@ Backup : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>اختيار اللون</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>تُعايَن التغييرات فورًا.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>إدخال وإخراج X/Y مباشرة.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>تخطي صوت وحدة التحكم والاهتزازات المتأخرة</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>تخطَّ صوت مكبر وحدة التحكم والاهتزازات القائمة على الموجات التي تأخرت بسبب توقف مؤقت. عطّل هذا الخيار لاستعادة سلوك التشغيل السابق. أوقف خدمة وحدات التحكم ثم شغّلها لتطبيق التغيير.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>الحفاظ على عمل إدخال وحدة تحكم Bluetooth في Game Bar</value>
   </data>

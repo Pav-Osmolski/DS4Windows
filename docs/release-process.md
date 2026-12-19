@@ -73,6 +73,10 @@ For dependency or SDK changes, follow [dependency maintenance](dependency-mainte
    a new VIIPER build, publish its tested VIIPER draft first and link that
    release from the DS4Windows release notes. Reuse the existing VIIPER release
    when the verified backend is already public.
+   Refer to the bundled backend as **VIIPER (DS4Windows fork)** in the release
+   notes and changelog. Give its version and link to the matching release in
+   Pav-Osmolski/VIIPER. Users should use the backend included in their
+   DS4Windows package.
 6. Publish the tested DS4Windows draft with **Latest** selected. The publication
    workflow verifies the successful draft run, source identity and every recorded
    asset hash without rebuilding, then explicitly selects that release as Latest.
@@ -102,11 +106,11 @@ the full test/build/package path again, including installer layout, install,
 repair, uninstall and both upgrade baselines. It is an explicit recovery path,
 not the default. Existing assets are never overwritten in either mode.
 
-Publish DS4Updater 2.0.10 as the latest stable updater before publishing the
-first DS4Windows release that puts the application DLL and both .NET sidecars
-under `Runtime`. Older DS4Windows releases fetch the latest updater before
-starting an update. That updater accepts both package layouts and removes
-obsolete files recorded in the previous portable ownership manifest.
+Current packages keep the application DLL and both .NET sidecars under
+`Runtime`. DS4Updater 2.0.10 added support for that layout and the previous
+layout, including removal of obsolete files recorded in the portable ownership
+manifest. Older DS4Windows releases can fetch the latest updater before an
+update, so preserve both layouts when changing DS4Updater.
 
 The schema-1 release receipt format remains compatible with DS4Updater 2.0.9.
 Promoted releases additionally record the candidate CI run, attempt and artifact
@@ -126,8 +130,9 @@ ID. The receipt's `runId` identifies the successful release-preparation run;
   WIP branches remain independent; syncing main into one requires fresh tests.
 - Known documentation-only and issue-template-only changes run lightweight
   text, issue-form/chooser YAML and site validation, without Windows tests or
-  installer builds. Only Markdown/YAML files directly in `.github/ISSUE_TEMPLATE/`
-  qualify; mixed application, dependency or workflow changes retain their full
+  installer builds. Changes in `.github/ISSUE_TEMPLATE/` qualify when they
+  affect Markdown or YAML files directly in that directory. Mixed application,
+  dependency or workflow changes retain their full
   gates. Manual runs still perform the requested full validation. The always-present
   **checks** job fails if any selected CI gate fails or is cancelled, and can
   be required by main's branch protection without waiting for skipped jobs.

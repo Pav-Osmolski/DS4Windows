@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Updates ophalen</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>DS4Windows automatisch opnieuw openen na een update</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Opent DS4Windows opnieuw na een geslaagde update vanuit de app als Windows niet opnieuw hoeft te worden opgestart.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Updates ophalen bij opstarten DS4Windows</value>
   </data>
@@ -6784,6 +6790,12 @@ De backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Kleur kiezen</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Wijzigingen worden direct weergegeven.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Live X/Y-invoer en -uitvoer.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Vertraagde controlleraudio en haptiek overslaan</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Slaat na een hapering vertraagd luidsprekergeluid en haptiek op basis van golfvormen over. Schakel dit uit om het eerdere afspeelgedrag te herstellen. Stop en start de controllerservice om de wijziging toe te passen.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Bluetooth-controllerinvoer behouden in Game Bar</value>
   </data>

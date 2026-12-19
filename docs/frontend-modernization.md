@@ -18,41 +18,15 @@ existing light and dark theme dictionaries, so runtime theme switching continues
 
 ## Current navigation and feature coverage
 
-Nothing in the existing UI has been removed. The main shell exposes:
+The [user guide](user-guide.md) documents the live navigation and controls.
+[Overview](user-guide.md#overview) hosts the controller summary, status and
+customisable quick controls. [Settings](user-guide.md#settings) groups related
+controls by purpose, with cross-section search and a remembered section.
 
-- **Controllers**: connection type, access status, battery, selected profile, per-device
-  profile linking, profile editing/creation, temporary lightbar color, and wireless
-  disconnect behavior.
-- **Profiles**: create, edit, rename, duplicate, delete, import, and export.
-- **Auto Profiles**: application-driven profile and controller-slot switching.
-- **Output Slots**: virtual controller slot inspection and control.
-- **Settings**: six full-width sections (General, Appearance, Controllers, Updates & tools,
-  Integrations, Advanced), with cross-section search and a remembered section selection.
-  Related settings share focused cards; language and executable changes show restart or
-  re-launch reminders. See the [illustrated Settings guide](user-guide.md#settings) for
-  the current grouping and screenshot.
-- **Log**: startup/dependency diagnostics, installed or portable deployment mode, live
-  status messages, Copy Text, export, clear, and detailed-message inspection.
-
-The profile editor keeps the interactive controller mapping canvas and makes the dense
-settings rail explicit:
-
-- **Button Mapping**: complete button, stick, trigger, touch, gyro, keyboard, mouse, macro, and
-  unbound mapping support.
-- **Special Actions**: create, edit, remove, enable, and export action definitions.
-- **Controller Readings**: live input, dead-zone, and drift inspection.
-- **Axis Config**: left/right stick radial and axial dead zones, anti-dead zones, max zones,
-  output curves, rotations, outer bindings, delta acceleration, flick stick, L2/R2 tuning,
-  and six-axis acceleration.
-- **Lightbar**: normal color, battery color, flash behavior, empty color, and passthrough.
-- **Touchpad**: mouse, controls, mouse joystick, absolute mouse, passthrough, tap/double-tap,
-  scroll, trackball, smoothing, inversion, and click behavior.
-- **Gyro**: controls, mouse, mouse joystick, directional swipe, passthrough, steering wheel,
-  trigger conditions, toggles, smoothing, jitter compensation, and inversion.
-- **Advanced**: virtual output type and disable switch, output hooks, debouncing, rumble and
-  DualSense rumble translation, controller speaker and microphone passthrough, mute-button
-  lighting, input readout, mouse acceleration, touchpad toggle, DS4 output data, Game Bar,
-  launch-with-profile, idle disconnect, wireless polling, and absolute-mouse options.
+The [Profile Editor](profile-editor.md) keeps the interactive controller
+mapping canvas and gives detailed settings dedicated pages. The
+[Advanced tabs](profile-editor.md#advanced) group output, feedback, audio,
+input and connection options within the editor.
 
 ## Rules for the next UI passes
 

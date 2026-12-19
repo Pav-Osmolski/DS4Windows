@@ -13,6 +13,7 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 | DS4Windows sees the pad, but there is no virtual output | [Check the profile and VIIPER](#viiper-cannot-start-or-no-virtual-output-appears) |
 | A game sees two pads, receives stray mouse or keyboard input, or loses input on Alt+Tab | [Check HidHide and profile switching](#duplicate-input-or-unexpected-keyboardmouse-output) |
 | Input pauses mid-game, or Stop and reconnect hang | [Capture an input dropout](#controller-input-drops-or-pauses-during-play) · [Check Stop and reconnect](#stop-or-reconnect-gets-stuck) |
+| The display turns off or Windows sleeps during controller play | [Check controller activity and Windows idle behaviour](#display-turns-off-during-controller-play) |
 | The touchpad freezes when a Windows gaming overlay is open | [Compare Game Bar and touch keyboard behaviour](#touchpad-mouse-stops-with-game-bar-or-the-gamepad-touch-keyboard) |
 | Audio, the microphone, haptics or triggers fail | [Check the audio and feedback paths](#haptics-triggers-or-audio-do-not-work) |
 | An update failed, profiles will not save, or old downloads are taking up space | [Check update and settings storage](#updates-or-profile-settings-are-missing) |
@@ -21,6 +22,8 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 ## Setup needs attention
 
 In the installer, choose **Open log** or **Copy diagnostics** before retrying. The summary tells you which stage failed. The log has the child-process error that identifies the next step. In `%ProgramData%\DS4Windows\Installer`, see `setup-actions.log` for installer actions and `infrastructure-actions.log` for VIIPER and USB/IP.
+
+If DS4Windows opens, [Controller/Driver Setup](user-guide.md#controllerdriver-setup) shows the current VIIPER and USB/IP checks separately.
 
 | What the log or installer reports | What to do |
 | --- | --- |
@@ -54,6 +57,11 @@ With Steam and DS4Windows fully exited, try each connection order and watch **Wi
 
 ## VIIPER cannot start or no virtual output appears
 
+**Settings → Components** identifies the matching build of **VIIPER (DS4Windows
+fork)**. When reporting a backend issue, include the `VIIPER (DS4Windows fork)`
+line from the DS4Windows log. It records the version, source commit, executable
+SHA-256, verification result and whether the server is reachable.
+
 1. **Read the controller status on Overview.** If it says **Select a profile**, select an active profile. If it reports a backend error, follow the suggested action. **Settings → Components → Install / Repair VIIPER** restores the matching backend.
 2. **Check the selected output.** Use **Overview → Emulated controller** to see what the profile asks for and **Controller info → Emulated controller** to inspect the resulting device. If the profile is meant to create one, make sure **Disable virtual controller** is unchecked in **Profile Editor → Advanced → Output**.
 3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. For Xbox output, you can also use the built-in [XInput controller test](user-guide.md#xinput-controller-test). If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
@@ -64,6 +72,20 @@ With Steam and DS4Windows fully exited, try each connection order and watch **Wi
 For **Select a profile**, choose **Controllers → Active Profile**. If the list is empty, create one in **Profiles** first. A physical connection can be present before a profile requests a virtual device.
 
 For **Needs attention**, open **Controller status** and read the explanation before changing drivers. If output creation or confirmation fails intermittently, reproduce it with both logs before restarting. [Capture VIIPER’s debug log](#capture-viipers-own-debug-log)
+
+### VIIPER rejects the authentication key with error 401
+
+On an installed copy, a separate administrator account can start VIIPER while
+DS4Windows runs under your usual Windows account. Use a current build and look
+for the key repair prompt. If needed, open **Settings → Components → Install /
+Repair VIIPER**. Approve the repair if prompted so DS4Windows can verify the
+accounts and restart the installed backend with the matching key. Start
+DS4Windows from your usual account for the retest. Windows may still ask for
+administrator credentials when VIIPER needs to start. [Mixed-account repair in 5.0.101](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.101)
+
+If error 401 continues, capture both logs from the same launch. Include whether
+you used Setup or the portable ZIP, and whether Windows asked for a different
+administrator account. Keep the key file and its contents private.
 
 ### Switch 2 controller is reached but its slot cannot activate
 
@@ -97,6 +119,29 @@ If a game loses input when you Alt+Tab, check whether **Auto Profiles** switches
 3. **Capture the next failure.** Enable **Controller timing diagnostics** in **Log** or **Device Options** and turn on VIIPER debug logging for the session. Note the approximate time, game, physical controller and connection, emulated output, and what restored input. Copy the timing summary and attach both logs. [VIIPER capture steps](#capture-viipers-own-debug-log)
 
 For Xbox One / Series output, `sequence` and `publishedUs` identify the same feedback request across the logs. DS4Windows can record dispatch start, a direct DualShock 4 HID write when observed, and the acknowledgement write. VIIPER records receipt of a slow or rejected acknowledgement. Some feedback requests are accepted without a direct HID write.
+
+### Input slows down with several Bluetooth DualSense controllers
+
+Update the complete package before comparing controller counts. DS4Windows
+5.0.103 reduced background Bluetooth audio work for DualSense controllers
+using an audio companion when speaker streaming and Audio Haptics are off.
+The reporter confirmed that four controllers recovered normal menu input with
+the same adapter, profiles and Xbox 360 output. [Four-controller retest](https://github.com/Pav-Osmolski/DS4Windows/issues/209#issuecomment-7807046227)
+
+If the slowdown persists, capture a timing summary with one controller and
+again with the full set, using the same profiles and virtual output. Label the
+captures with the controller count and whether speaker streaming or Audio
+Haptics was active. [Controller timing capture](user-guide.md#log-and-diagnostics)
+
+### Display turns off during controller play
+
+Starting with 5.0.103, DS4Windows asks Windows to keep the display and PC awake
+while it receives physical controller activity. It releases the request about
+five seconds after the last activity or when you select **Stop**. A connected
+controller at rest can still idle under Windows' power settings. If the display
+turns off during active play, note the controller and connection, your Windows
+display timeout, and whether the PC slept or only the display went dark.
+[Display idle report](https://github.com/Pav-Osmolski/DS4Windows/issues/211)
 
 ### Stop or reconnect gets stuck
 
@@ -143,6 +188,20 @@ For **Settings → Controllers → Battery alerts**, check the selected device, 
 3. Keep your usual speakers or headphones as **Default Device** and **Default Communications Device**. If the game has its own controller audio selector, assign the matching controller device there. Restart the game if it needs to discover the device again.
 
 The **DS4Windows Controller N Microphone** is a separate recording device. It can stay disabled if you do not use microphone forwarding. [Confirmed playback device fix](https://github.com/Pav-Osmolski/DS4Windows/issues/98#issuecomment-6578485972)
+
+### Audio Haptics are silent on a wired DualSense
+
+Enable the physical DualSense playback device in Windows. In **Audio Haptics**,
+select **System audio · default output** and play audio through your normal
+default speakers or headphones. The wired DualSense should vibrate in response
+to the captured sound. [Audio Haptics setup](controller-audio.md#audio-haptics-from-system-or-app-sound)
+
+DS4Windows 5.0.99 fixed a case where **Accurate** or **Legacy** emulated
+rumble kept control of the actuators while idle. If a current build is silent,
+repeat the same clip with **Rumble mode** set to **Disabled** in **Profile
+Editor → Advanced → Feedback**. Include the rumble mode, whether the change
+restored vibration, and the final `Audio Haptics stats` line from verbose
+logging. [Confirmed USB retest](https://github.com/Pav-Osmolski/DS4Windows/issues/197#issuecomment-7695455446)
 
 ### Delayed or weak DualSense vibration
 

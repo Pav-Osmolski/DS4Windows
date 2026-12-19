@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>今すぐ更新を確認</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>更新後に DS4Windows を自動で開き直す</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>アプリ内での更新に成功し、Windows の再起動が不要な場合に DS4Windows を開き直します。</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows スタートアップの更新をチェック</value>
   </data>
@@ -6755,6 +6761,12 @@ Backup : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>色を選択</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>変更はすぐにプレビューされます。</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>X/Y の入力と出力をリアルタイム表示。</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>遅延したコントローラーの音声と触覚フィードバックをスキップ</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>一時的な停止の後、遅延したスピーカー音声と波形による触覚フィードバックをスキップします。従来の再生動作に戻すにはオフにします。変更を適用するには「停止」をクリックしてから「開始」をクリックしてください。</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Game BarでBluetoothコントローラーの入力を維持する</value>
   </data>

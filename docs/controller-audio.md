@@ -11,19 +11,32 @@
 | Trigger Lab | Supplies your persistent adaptive-trigger effects | Trigger Lab page or editor tab |
 | DSX game mods | Receives supported mod trigger/light commands on this PC; no audio/PCM haptics | Settings → Integrations |
 
-Controller **speaker audio** is another path: it plays sound through a speaker or
-headset. It is not the same signal as advanced haptics. Start by testing one
-source, then combine them deliberately. Trigger Lab overrides incoming adaptive
-effects only on its enabled triggers; Audio Haptics offers Mix and Replace.
+Controller **speaker audio** plays audible sound through the controller speaker
+or a headset. Test each source on its own first. Trigger Lab overrides incoming
+adaptive effects on its enabled triggers. Audio Haptics offers Mix and Replace.
+
+## Audio Haptics from system or app sound
+
+Open **Audio Haptics**, enable it for the active profile, and choose the Windows
+output or application that is actually playing sound. **System audio · default
+output** captures sound playing through your normal default speakers or
+headphones.
+
+For a wired DualSense, leave its physical playback device enabled in Windows
+so DS4Windows can send the generated vibration to the controller's actuators.
+Your regular speakers or headphones can stay the default playback device.
+See the [Audio Haptics controls](user-guide.md#audio-haptics) and
+[wired DualSense troubleshooting](troubleshooting.md#audio-haptics-are-silent-on-a-wired-dualsense).
 
 ## Native DualSense feedback
 
 1. Confirm the game supports DualSense features and ordinary controller input works.
 2. In **Profile Editor → Advanced → Output**, choose a compatible DualSense output.
 3. In **Advanced → Feedback**, keep game feedback to the physical controller enabled.
-4. In **Advanced → Audio**, enable the required controller audio/speaker support.
-   Select the VIIPER virtual `Wireless Controller` render endpoint for game audio;
-   choose that endpoint in the game too when it offers a controller-audio choice.
+4. In Windows Sound settings, leave the matching **DS4Windows Controller N Audio**
+   playback device enabled. Choose that device in the game if it offers a
+   controller-audio selector. For audible controller sound, use **Game Audio**
+   as the source under **Advanced → Audio** and enable **Stream audio to controller**.
 5. Save and restart the game if the output changed. Disable overlapping Steam
    Input remapping for the game. Turn off Trigger Lab on triggers whose native
    effects you want to test, and disable Audio Haptics while checking native haptics.
@@ -35,18 +48,14 @@ rumble test. See [compatibility](controller-compatibility.md).
 
 ### USB native haptics
 
-**Keep the virtual playback device enabled on both USB and Bluetooth.**
-`DS4Windows Controller N Audio` carries game-authored haptics as well as controller
-audio. Your normal headphones/speakers can remain the Windows default output;
-the controller microphone recording device is not required for haptics.
+On USB, DS4Windows sends the two game-authored waveform channels from the
+virtual DualSense/Edge playback device to the matching physical controller.
+Keep both Windows playback devices enabled, unmuted and configured for
+four-channel audio. Your usual headphones or speakers can stay the Windows
+default. The game can send waveform haptics with **Stream audio to controller**
+off. Profile speaker volume affects audible playback.
 See [disabled-playback troubleshooting](troubleshooting.md#dualsense-haptics-stop-after-disabling-a-windows-audio-device).
 
-From 5.0.30, DS4Windows uses a separate USB route for the
-native waveform channels of the matching virtual DualSense/Edge Windows audio
-endpoint. It renders only the two actuator channels to the matching physical
-controller; audible speaker streaming and Audio Haptics remain independent.
-Both Windows audio endpoints must be enabled, unmuted and expose four-channel
-audio. Profile speaker volume/mute does not scale these waveform channels.
 Editor motor previews can also override native USB motor mode,
 then restore the game's cached mode when the preview stops. Follow the [USB acceptance checks](validation/dualsense-bluetooth-haptics-backlog-test.md#quick-usb-acceptance-for-the-added-corrections).
 

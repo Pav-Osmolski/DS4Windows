@@ -951,7 +951,13 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
-        public async Task OpenExistingDeviceStreamTargetsOriginalBusAndDevice()
+        [DoNotParallelize]
+        [DataRow(false, true, "bus/42/9\0")]
+        [DataRow(false, false, "bus/42/9\0")]
+        [DataRow(true, true, "bus/42/9\0")]
+        [DataRow(true, false, "bus/42/9 preserve-queued-media\0")]
+        public async Task OpenExistingDeviceStreamTargetsOriginalBusAndDevice(
+            bool supportsDelayedMediaPolicy, bool skipDelayedMedia, string command)
         {
             var listener = new TcpListener(IPAddress.Loopback, 0);
             listener.Start();
@@ -959,24 +965,27 @@ namespace DS4WindowsTests
             var cleanup = new CleanupCounters();
             var lifetime = cleanup.CreateLifetime(42, "9", 6);
             ViiperDeviceStream opened = null;
+            bool previousSetting = Global.SkipDelayedControllerMedia;
 
             try
             {
+                Global.SkipDelayedControllerMedia = skipDelayedMedia;
                 Task<TcpClient> accept = listener.AcceptTcpClientAsync();
                 var client = new ViiperClient("127.0.0.1", port,
-                    stream => stream);
+                    stream => stream, supportsDelayedMediaPolicy);
                 opened = client.OpenExistingDeviceStream(42, "9", 6,
                     lifetime);
                 using TcpClient accepted = await accept.WaitAsync(
                     TimeSpan.FromSeconds(2));
                 NetworkStream serverStream = accepted.GetStream();
-                byte[] expected = Encoding.UTF8.GetBytes("bus/42/9\0");
+                byte[] expected = Encoding.UTF8.GetBytes(command);
                 byte[] received = new byte[expected.Length];
                 int total = 0;
+                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(2));
                 while (total < received.Length)
                 {
                     int read = await serverStream.ReadAsync(
-                        received.AsMemory(total, received.Length - total));
+                        received.AsMemory(total, received.Length - total), deadline.Token);
                     Assert.IsTrue(read > 0,
                         "VIIPER stream handshake closed early.");
                     total += read;
@@ -990,6 +999,7 @@ namespace DS4WindowsTests
             }
             finally
             {
+                Global.SkipDelayedControllerMedia = previousSetting;
                 opened?.Dispose();
                 listener.Stop();
             }

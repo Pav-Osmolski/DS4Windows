@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Jetzt nach Updates suchen</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>DS4Windows nach einem Update automatisch erneut öffnen</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>DS4Windows wird nach einem erfolgreichen Update aus der Anwendung erneut geöffnet, wenn kein Windows-Neustart erforderlich ist.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Nach Updates beim Starten von DS4Windows suchen</value>
   </data>
@@ -6753,6 +6759,12 @@ Das Backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Farbe auswählen</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Änderungen werden sofort angezeigt.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Live-Eingabe und -Ausgabe für X/Y.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Verzögerten Controller-Ton und Haptik überspringen</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Überspringt nach einem Stocken verspäteten Lautsprecherton und wellenformbasierte Haptik. Deaktivieren Sie die Option für die bisherige Wiedergabe. Halten Sie den Controller-Dienst an und starten Sie ihn erneut, um die Änderung anzuwenden.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Bluetooth-Controllereingaben in Game Bar aufrechterhalten</value>
   </data>

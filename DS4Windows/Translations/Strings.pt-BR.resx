@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Verificar atualizações agora</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Reabrir o DS4Windows automaticamente após uma atualização</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Reabre o DS4Windows após uma atualização bem-sucedida pelo aplicativo que não exija reiniciar o Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Verificar atualizações ao iniciar o DS4Windows</value>
   </data>
@@ -6783,6 +6789,12 @@ Backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Escolher cor</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>As alterações são visualizadas imediatamente.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Entrada e saída X/Y em tempo real.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Ignorar áudio e resposta tátil atrasados do controle</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Ignora o áudio do alto-falante e a resposta tátil por forma de onda que chegam com atraso após um travamento. Desative a opção para voltar ao comportamento anterior de reprodução. Pare e inicie novamente o serviço de controles para aplicar a alteração.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Manter a entrada do controle Bluetooth funcionando na Game Bar</value>
   </data>

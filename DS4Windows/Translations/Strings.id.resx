@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Pembaruan Sekarang</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Buka kembali DS4Windows secara otomatis setelah pembaruan</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Membuka kembali DS4Windows setelah pembaruan dari dalam aplikasi berhasil dan Windows tidak perlu dimulai ulang.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Periksa pembaruan saat DS4Windows mulai</value>
   </data>
@@ -6776,6 +6782,12 @@ Untuk backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Pilih warna</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Perubahan langsung dipratinjau.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Masukan dan keluaran X/Y langsung.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Lewati audio dan haptik pengontrol yang tertunda</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Lewati audio speaker dan haptik bentuk gelombang yang tertunda setelah gangguan. Nonaktifkan opsi ini untuk mengembalikan perilaku pemutaran sebelumnya. Hentikan lalu mulai kembali layanan pengontrol untuk menerapkan perubahan.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Pertahankan input pengontrol Bluetooth di Game Bar</value>
   </data>

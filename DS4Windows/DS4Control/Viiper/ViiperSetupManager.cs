@@ -38,6 +38,7 @@ namespace DS4Windows
     {
         public bool ViiperInstalled { get; set; }
         public bool ViiperPackageCurrent { get; set; }
+        internal string AlternateViiperSha256 { get; set; }
         public bool ServerRunning { get; set; }
         internal bool ViiperProcessRunning { get; set; }
         internal bool PortableViiperCanStart { get; set; }
@@ -62,6 +63,7 @@ namespace DS4Windows
         public string ViiperProcessConflictMessage { get; set; }
         public bool CitrixUsbMonitorConflict { get; set; }
         public string CitrixUsbMonitorConflictMessage { get; set; }
+        internal string PortableDriverRestartMessage { get; set; }
 
         // Runtime readiness is deliberately independent of startup-task
         // maintenance. A healthy compatible VIIPER server must remain usable
@@ -75,7 +77,7 @@ namespace DS4Windows
             !ViiperProcessConflict && ServerRunning && InstalledAuthenticationFailure == null && UsbipInstalled &&
             UsbipExecutableSafe && UsbipDriverFilesSafe &&
             UsbipRuntimeReady &&
-            !CitrixUsbMonitorConflict;
+            !CitrixUsbMonitorConflict && PortableDriverRestartMessage == null;
 
         internal string UsbipDriverStatusText
         {
@@ -96,6 +98,7 @@ namespace DS4Windows
             get
             {
                 if (UsbipPaused) return "Virtual controller output is paused by choice";
+                if (PortableDriverRestartMessage != null) return PortableDriverRestartMessage;
 
                 if (Ready)
                 {
@@ -200,12 +203,13 @@ namespace DS4Windows
             "--run-embedded-viiper-installer";
         private const string InstallerResourceName =
             "DS4Windows.install-viiper-backend.ps1";
-        internal const string BundledViiperName = "VIIPER-0.1.23-x64.exe";
-        internal const string SupportedViiperReleaseTag = "v0.1.23";
+        internal const string BundledViiperName = "VIIPER-0.1.25-x64.exe";
+        internal const string SupportedViiperReleaseTag = "v0.1.25";
+        internal const string SupportedViiperSourceCommit = "4cc612c4920968e0b4f723650fcf13cdaa37f33c";
         private const string BundledViiperHashName =
             BundledViiperName + ".sha256";
         internal const string SupportedViiperSha256 =
-            "87C21AB80547AF41EE2E12A862DC9FA69AA829B1DDCE1BA4FF8FC186AAB2001D";
+            "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1";
         private const string BundledUsbipName = "USBip-0.9.8.1-x64.exe";
         private const string BundledHidHideName =
             "HidHide_1.5.230_x64.exe";
@@ -230,7 +234,6 @@ namespace DS4Windows
         private const int UsbipProbeTimeoutMilliseconds = 3000;
         internal const int UsbipProbePipeDrainMilliseconds = 250;
         private const string CitrixUsbMonitorServiceName = "ctxusbm";
-        private const string CitrixUsbMonitorImageName = "ctxusbmon.sys";
         private const string UsbipUdeServiceName = "usbip2_ude";
         private const string UsbipFilterServiceName = "usbip2_filter";
         internal const string SupportedUsbipUdeSha256 =
@@ -426,6 +429,8 @@ namespace DS4Windows
                 SetupScriptPath = setupScriptPath,
                 ViiperInstalled = File.Exists(viiperPath),
                 ViiperPackageCurrent = viiperPackageCurrent,
+                AlternateViiperSha256 = lab != null && !string.Equals(lab.ExpectedSha256,
+                    SupportedViiperSha256, StringComparison.OrdinalIgnoreCase) ? lab.ExpectedSha256 : null,
                 ViiperProcessConflict = !viiperProcessOwnershipReady,
                 ViiperProcessConflictMessage = viiperProcessConflictMessage,
                 ViiperStartupTaskReady = viiperStartupTaskReady,
@@ -457,6 +462,7 @@ namespace DS4Windows
                 CitrixUsbMonitorConflict = citrixUsbMonitorConflict,
                 CitrixUsbMonitorConflictMessage =
                     citrixUsbMonitorConflictMessage,
+                PortableDriverRestartMessage = portable != null ? GetPortableDriverRestartMessage() : null,
             };
 
             return status;
@@ -524,6 +530,14 @@ namespace DS4Windows
                 runtimePrerequisitesReady && !managedInstallationMissing) return false;
             if (forcePrompt && status.Ready)
             {
+                if (!PortableLabContext.IsActive && !PortableBrokerContext.IsActive &&
+                    ManagedViiperKey.IsInstalledExecutable &&
+                    DS4WinWPF.StartupMethods.ReadRegistrationState().Pending)
+                {
+                    LaunchInstaller(status, owner);
+                    return false;
+                }
+
                 ShowInstallerMessage(owner, "VIIPER is verified and ready. Your files stay in their current location.\n\n" + status.ViiperPath,
                     "VIIPER ready", MessageBoxImage.Information);
                 return true;
@@ -533,7 +547,7 @@ namespace DS4Windows
                 if (!status.Ready || forcePrompt)
                     ShowInstallerMessage(owner, status.Ready
                         ? "VIIPER is verified and ready beside this portable DS4Windows. Your files stay in this folder."
-                        : status.DisplayText + "\n\nYour portable files have not moved. You can retry Install / Repair here.",
+                        : status.DisplayText + "\n\n" + UiText.Get("To continue, open Settings > Components and select Install / Repair VIIPER."),
                         "DS4Windows portable", status.Ready ? MessageBoxImage.Information : MessageBoxImage.Warning);
                 return status.Ready;
             }
@@ -676,7 +690,8 @@ namespace DS4Windows
         internal static bool HasSafeRuntimePrerequisites(ViiperPrerequisiteStatus status) =>
             status != null && !status.UsbipPaused && status.UsbipInstalled && status.UsbipExecutableSafe &&
             status.UsbipDriverFilesSafe && status.UsbipRuntimeReady &&
-            !status.UsbipRebootOrRepairRequired && !status.CitrixUsbMonitorConflict;
+            !status.UsbipRebootOrRepairRequired && !status.CitrixUsbMonitorConflict &&
+            status.PortableDriverRestartMessage == null;
 
         internal static bool RequiresVerifiedViiperUpdate(
             ViiperPrerequisiteStatus status)
@@ -2860,6 +2875,13 @@ namespace DS4Windows
             return Path.GetFullPath(path);
         }
 
+        internal static bool IsKnownCitrixUsbMonitorImage(string imagePath)
+        {
+            string fileName = Path.GetFileName(imagePath?.Trim().Trim('"'));
+            return string.Equals(fileName, "ctxusbm.sys", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(fileName, "ctxusbmon.sys", StringComparison.OrdinalIgnoreCase);
+        }
+
         internal static bool IsUnsafeCitrixUsbMonitorState(bool installed,
             string state, int? startValue, bool runtimeStateVerified = true)
         {
@@ -2869,19 +2891,10 @@ namespace DS4Windows
             }
 
             // A disabled service can still have its kernel driver loaded.
-            // A failed runtime query cannot authorize USB/IP startup.
-            if (!runtimeStateVerified) return true;
-
-            if (string.Equals(state, "Running",
-                    StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-
-            // SERVICE_DISABLED is 4. An installed monitor that is Manual or
-            // Automatic can load on the next USB enumeration even when it
-            // happens to be stopped at the instant we inspect it.
-            return !startValue.HasValue || startValue.Value != 4;
+            // The filter is safe to leave alone only when Windows confirms
+            // that it is stopped and SERVICE_DISABLED (4) prevents a reload.
+            return !runtimeStateVerified || startValue != 4 ||
+                !string.Equals(state, "Stopped", StringComparison.OrdinalIgnoreCase);
         }
 
         private static (bool Conflict, string Message)
@@ -2929,11 +2942,12 @@ namespace DS4Windows
                     {
                         installed = true;
                         state = driver["State"] as string;
-                        imagePath ??= driver["PathName"] as string;
+                        if (string.IsNullOrWhiteSpace(imagePath))
+                            imagePath = driver["PathName"] as string;
                         break;
                     }
                 }
-                runtimeStateVerified = true;
+                runtimeStateVerified = !string.IsNullOrWhiteSpace(state);
             }
             catch
             {
@@ -2946,14 +2960,19 @@ namespace DS4Windows
                 return (false, null);
             }
 
-            if (!string.IsNullOrWhiteSpace(imagePath) &&
-                imagePath.IndexOf(CitrixUsbMonitorImageName,
-                    StringComparison.OrdinalIgnoreCase) < 0)
+            if (!IsKnownCitrixUsbMonitorImage(imagePath))
             {
                 return (true,
                     "A ctxusbm kernel service with an unexpected driver " +
                     "image is installed. DS4Windows cannot validate this " +
                     "USB filter safely, so VIIPER remains stopped.");
+            }
+
+            if (!runtimeStateVerified)
+            {
+                state = DriverDiagnostics.ReadState(CitrixUsbMonitorServiceName);
+                runtimeStateVerified = state is "stopped" or "running" or "starting" or "stopping" or
+                    "continuing" or "pausing" or "paused";
             }
 
             if (!IsUnsafeCitrixUsbMonitorState(installed, state,
@@ -2966,7 +2985,7 @@ namespace DS4Windows
                 return (true, "Citrix USB Monitor is installed, but Windows could not verify whether its driver has stopped. Retry the check or restart Windows before using USB/IP controllers.");
 
             string conflictMessage =
-                "Citrix USB Monitor (ctxusbmon.sys) is enabled. " +
+                "Citrix USB Monitor is enabled or still loaded. " +
                 "It can crash Windows while USB/IP virtual controllers " +
                 "connect or disconnect. DS4Windows has paused VIIPER for " +
                 "system safety. Install / Repair can disable only Citrix " +

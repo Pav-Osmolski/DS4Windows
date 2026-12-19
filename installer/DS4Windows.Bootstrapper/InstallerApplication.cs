@@ -28,6 +28,7 @@ namespace DS4Windows.Bootstrapper
         private string lastError;
         private bool infrastructureHealthy;
         private bool infrastructureFailed;
+        private bool startupPreflightFailed;
         private bool closingProgrammatically;
         private bool applyCompleted;
         private bool failureShown;
@@ -39,6 +40,7 @@ namespace DS4Windows.Bootstrapper
         private bool bundleMutexOwned;
         private int planStarted;
         private bool requestedSetupResume;
+        private bool finishUpdateAutomatically;
         private bool relatedFakerInput;
         private string relatedFakerInputVersion;
 
@@ -250,6 +252,7 @@ namespace DS4Windows.Bootstrapper
             result = 0;
             lastError = null;
             infrastructureFailed = false;
+            startupPreflightFailed = false;
             infrastructureRecoveryPass = false;
             deferInfrastructureUntilUpgradeCompletes = false;
             applyCompleted = false;
@@ -367,7 +370,7 @@ namespace DS4Windows.Bootstrapper
                 // and before the child PowerShell script starts. It therefore
                 // cannot be a stale log from a previous child transaction when
                 // an early helper failure occurs.
-                var path = infrastructureFailed ? SetupActionsLogPath : null;
+                var path = infrastructureFailed || startupPreflightFailed ? SetupActionsLogPath : null;
                 if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 {
                     path = engine.GetVariableString("WixBundleLog");
@@ -580,6 +583,13 @@ namespace DS4Windows.Bootstrapper
             {
                 infrastructureFailed = true;
             }
+            else if (string.Equals(e.PackageId, "CloseRunningApplications", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(e.PackageId, "CloseRunningApplicationsForUninstall", StringComparison.OrdinalIgnoreCase))
+            {
+                startupPreflightFailed = true;
+                lastError ??= "Setup could not safely close running controller software or pause a startup entry. " +
+                    "Open log for details before retrying.";
+            }
         }
 
         internal static bool IsInstallerBusyStatus(int status)
@@ -660,6 +670,12 @@ namespace DS4Windows.Bootstrapper
                 StartPlan(resumeAction);
                 return;
             }
+
+            finishUpdateAutomatically = mode == InstallerMode.Update && command.Relation == RelationType.None &&
+                command.Display == Display.Full && command.Action is LaunchAction.Install or LaunchAction.Unknown &&
+                command.ParseCommandLine().UnknownCommandLineArgs.Contains("--finish-update-automatically", StringComparer.Ordinal);
+            if (finishUpdateAutomatically)
+                engine.Log(LogLevel.Standard, "Setup will close after this update succeeds so DS4Updater can reopen the app.");
 
             string hidHideVersion = OptionalDriverVersions.Installed("HidHide");
             string fakerInputVersion = relatedFakerInputVersion ?? OptionalDriverVersions.Installed("FakerInput");
@@ -842,6 +858,15 @@ namespace DS4Windows.Bootstrapper
             if (startupWarning)
                 engine.Log(LogLevel.Standard,
                     "Installation completed with a startup-task warning. Automatic logon startup may need Repair.");
+
+            if (finishUpdateAutomatically && !restartRequired)
+            {
+                // The updater waits for Setup to exit before reopening the app
+                // in its original Windows session.
+                Ui(window.FinishUpdateWithoutPrompt);
+                return;
+            }
+
             Ui(() =>
             {
                 if (restartRequired)

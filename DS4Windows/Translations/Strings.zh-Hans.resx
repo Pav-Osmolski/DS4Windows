@@ -106,6 +106,12 @@
     <value>立即检查更新</value>
     <comment />
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>更新后自动重新打开 DS4Windows</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>应用内更新成功后，如果无需重新启动 Windows，则重新打开 DS4Windows。</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>在 DS4Windows 启动时查看更新</value>
     <comment />
@@ -6922,6 +6928,12 @@
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>选择颜色</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>更改会立即预览。</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>实时 X/Y 输入和输出。</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>跳过延迟的控制器音频和触觉反馈</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>发生卡顿后，跳过已延迟的扬声器音频和波形触觉反馈。关闭此选项可恢复原先的播放行为。请先点击“停止”，再点击“开始”以应用更改。</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>保持蓝牙控制器在 Game Bar 中的输入</value>
   </data>

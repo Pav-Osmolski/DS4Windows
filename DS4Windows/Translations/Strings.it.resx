@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Controlla Aggiornamenti Ora</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Riapri automaticamente DS4Windows dopo un aggiornamento</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Riapre DS4Windows dopo un aggiornamento riuscito dall’app, se non è necessario riavviare Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Controlla Aggiornamenti di DS4Windows all'Avvio</value>
   </data>
@@ -6752,6 +6758,12 @@ Il backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Scegli colore</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Le modifiche vengono mostrate subito.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Ingresso e uscita X/Y in tempo reale.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Salta l’audio e il feedback aptico in ritardo del controller</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Dopo un blocco, salta l’audio dell’altoparlante e il feedback aptico a forma d’onda arrivati in ritardo. Disattiva l’opzione per ripristinare il comportamento di riproduzione precedente. Arresta e riavvia il servizio dei controller per applicare la modifica.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Mantenere attivo l’input del controller Bluetooth in Game Bar</value>
   </data>

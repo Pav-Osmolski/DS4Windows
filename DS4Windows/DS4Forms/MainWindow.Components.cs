@@ -66,6 +66,8 @@ public partial class MainWindow
         catch (Exception error)
         {
             componentControllerSummary.Text = componentReadiness.Text = UiText.Get("Status unavailable");
+            componentViiperStatus.Text = componentReadiness.Text;
+            componentViiperStatus.ToolTip = null;
             usbipAction = null;
             componentUsbipButton.IsEnabled = false;
             ShowComponentResult(error.Message);
@@ -112,17 +114,17 @@ public partial class MainWindow
         componentUsbipButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled;
         viiperSetupBtn.IsEnabled = !status.UsbipPaused && settingsWrapVM.SystemIntegrationEnabled;
 
-        string version = null;
-        if (status.ViiperInstalled)
-        {
-            try { version = FileVersionInfo.GetVersionInfo(status.ViiperPath).ProductVersion; }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-        }
-        bool portable = PortableBrokerContext.IsActive;
-        componentViiperStatus.Text = UiText.Format("{0} · {1} · {2}", version ?? UiText.Get("Version unavailable"),
+        string labHash = status.AlternateViiperSha256;
+        string build = labHash == null ? ViiperStartupDiagnostics.BuildVersionAndCommit : labHash[..12];
+        string buildStatus = status.ViiperPackageCurrent
+            ? UiText.Get("Verified build") : UiText.Get("Expected build");
+        bool portable = PortableBrokerContext.IsActive || labHash != null;
+        componentViiperStatus.Text = UiText.Format("{0} {1} · {2} · {3}", buildStatus, build,
             UiText.Get(status.ServerRunning ? "Running" : status.ViiperProcessRunning ? "Running · connection unavailable" : "Stopped"),
             UiText.Get(portable ? "Portable copy" : "Managed backend"));
+        componentViiperStatus.ToolTip = labHash == null
+            ? $"{buildStatus} {ViiperStartupDiagnostics.BuildProvenance}"
+            : $"Portable lab executable SHA-256 {labHash}";
 
         componentViiperLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && ViiperSetupManager.CanStartFromComponents(status);
         componentViiperLogo.ToolTip = UiText.Get(status.ViiperProcessRunning ? "VIIPER is already running."
@@ -245,7 +247,7 @@ public partial class MainWindow
     private void ShowComponentResult(string message)
     {
         componentOperationStatus.Text = message;
-        componentOperationStatus.Visibility = Visibility.Visible;
+        componentOperationStatus.Visibility = string.IsNullOrEmpty(message) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async void ComponentViiperStart_Click(object sender, RoutedEventArgs e)
