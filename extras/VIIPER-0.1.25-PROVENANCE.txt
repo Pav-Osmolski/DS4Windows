@@ -1,0 +1,19 @@
+VIIPER bundled artifact provenance
+
+Version: v0.1.25
+Source: https://github.com/Pav-Osmolski/VIIPER
+Source commit: 4cc612c4920968e0b4f723650fcf13cdaa37f33c
+Toolchain: Go 1.27.2 windows/amd64
+Build: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release
+Embedded commit: 4cc612c
+Embedded build date: 2026-12-19T15:17:08Z
+Embedded VCS revision: 4cc612c4920968e0b4f723650fcf13cdaa37f33c
+Embedded VCS time: 2026-12-19T15:13:39Z
+Embedded VCS modified: false
+PE file version: 0.1.25.0
+PE product version: 0.1.25
+Binary: VIIPER-0.1.25-x64.exe
+Binary SHA-256: C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1
+Authenticode status at packaging: NotSigned
+License notice: VIIPER-0.1.25-LICENSES.txt
+License notice SHA-256: B7912B034B38A55F44A10F80F44CFAA427AAE3113C7081F516E82769A8FBC5B3

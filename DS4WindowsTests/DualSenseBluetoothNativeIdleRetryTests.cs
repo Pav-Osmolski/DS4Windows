@@ -268,6 +268,16 @@ public class DualSenseBluetoothNativeIdleRetryTests
             Receive("ReceiveControllerState", nativeShape.AsSpan(1, 47).ToArray());
         }
 
+        internal void ReceiveLocalOutput(DualSenseBluetoothAudioPacer.OutboundCommand template,
+            DualSenseBluetoothAudioPacer.OutboundCommand state)
+        {
+            ReceiveOutputTemplate(template);
+            Receive("ReceiveControllerState", state.Payload.Buffer.AsSpan(0, state.PayloadLength).ToArray());
+        }
+
+        internal void ReceiveOutputTemplate(DualSenseBluetoothAudioPacer.OutboundCommand template) =>
+            Receive("ReceiveTemplate", template.Payload.Buffer.AsSpan(0, template.PayloadLength).ToArray());
+
         internal void ReceiveTemplateShape(byte[] nativeShape, byte localMarker)
         {
             byte[] template = Template();

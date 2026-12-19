@@ -73,6 +73,10 @@ For dependency or SDK changes, follow [dependency maintenance](dependency-mainte
    a new VIIPER build, publish its tested VIIPER draft first and link that
    release from the DS4Windows release notes. Reuse the existing VIIPER release
    when the verified backend is already public.
+   Refer to the bundled backend as **VIIPER (DS4Windows fork)** in the release
+   notes and changelog. Give its version and link to the matching release in
+   Pav-Osmolski/VIIPER. Users should use the backend included in their
+   DS4Windows package.
 6. Publish the tested DS4Windows draft with **Latest** selected. The publication
    workflow verifies the successful draft run, source identity and every recorded
    asset hash without rebuilding, then explicitly selects that release as Latest.

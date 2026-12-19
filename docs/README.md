@@ -1,7 +1,9 @@
 # DS4Windows documentation
 
 Guides for the current Windows x64 app. Start with setup, then choose a feature
-or app page below. Screenshots use example settings.
+or app page below. Screenshots use example settings. DS4Windows packages include
+[VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) for virtual
+controller output.
 
 ## Start here
 

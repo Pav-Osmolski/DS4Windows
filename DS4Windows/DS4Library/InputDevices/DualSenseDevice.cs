@@ -534,7 +534,7 @@ namespace DS4Windows.InputDevices
         private long preparedLocalRightTriggerGeneration;
         private long submittedLocalLeftTriggerGeneration;
         private long submittedLocalRightTriggerGeneration;
-        private readonly byte[] localTriggerStateReport = new byte[398];
+        private readonly byte[] localControlStateReport = new byte[398];
         private byte[] outputBTCrc32Head = new byte[] { 0xA2 };
         //private byte outputPendCount = 0;
         private new GyroMouseSensDualSense gyroMouseSensSettings;
@@ -7064,7 +7064,7 @@ namespace DS4Windows.InputDevices
                 }
 
                 if (published && conType == ConnectionType.BT)
-                    published = TryPublishPreparedLocalTriggerState();
+                    published = TryPublishPreparedLocalControlState();
 
                 if (!published)
                 {
@@ -8173,7 +8173,7 @@ namespace DS4Windows.InputDevices
                 (byte)(selectedTriggers & ~currentlyOwnedTriggers), indicatorFields: releasedFields);
         }
 
-        private bool TryPublishPreparedLocalTriggerState()
+        private bool TryPublishPreparedLocalControlState()
         {
             // Match the native command admission order. The pacer operation
             // below only copies to its bounded queue; no IPC/HID or completion
@@ -8184,9 +8184,9 @@ namespace DS4Windows.InputDevices
                 // admitted native state. Do not follow it with the older claimed
                 // local report, but retain unrelated Trigger Lab/local changes.
                 byte pendingValidity = GetPreparedLocalTriggerValidity();
+                DualSensePhysicalOutputSnapshot latest = physicalOutputStateMailbox.ReadLatest();
                 byte validity = GetCurrentLocalTriggerValidity(pendingValidity,
-                    preparedDsxReleaseFields, activePhysicalOutputState,
-                    physicalOutputStateMailbox.ReadLatest());
+                    preparedDsxReleaseFields, activePhysicalOutputState, latest);
                 byte superseded = (byte)(pendingValidity & ~validity);
                 if ((superseded & 0x04) != 0)
                     submittedLocalRightTriggerGeneration = preparedLocalRightTriggerGeneration;
@@ -8199,31 +8199,33 @@ namespace DS4Windows.InputDevices
                 physicalOutputStateMailbox.AcknowledgeDsxRelease(
                     preparedDsxReleaseRevision, preparedDsxReleaseFields);
                 Volatile.Write(ref preparedDsxReleaseFields, 0);
-                if (validity == 0) return true;
+                // An idle speaker has no media packet to carry the RGB in the
+                // latest template. Schedule a local state update so the helper
+                // can send the new colour on its existing control-only lane.
+                bool publishLightbar = latest.ProfileOwnsLightbar &&
+                    !(latest.EnableSpeakerOutput && IsBluetoothSpeakerClockActive());
+                if (validity == 0 && !publishLightbar) return true;
                 if (!TryPublishPendingBluetoothNativeGameTransition()) return false;
                 if (!TryClaimBluetoothAudioPacer(out DualSenseBluetoothAudioPacer pacer,
                         out _)) return false;
                 try
                 {
-                    // A local trigger edit is an explicit state command. Media
-                    // templates consume trigger validity, and the native cache
-                    // deliberately preserves the game's state on unrelated edits.
-                    // Send only the changed sides through the helper's local lane.
-                    // Its native FIFO orders this command and handles later game
-                    // ownership; no cached rumble, LED, or opposite trigger is replayed.
-                    Array.Clear(localTriggerStateReport);
-                    localTriggerStateReport[BluetoothCombinedStateOffset] = validity;
+                    // Only these local effects belong to this command. Keep
+                    // motors, player LEDs, mic and speaker on their own paths.
+                    Array.Clear(localControlStateReport);
+                    localControlStateReport[BluetoothCombinedStateOffset] = validity;
                     if ((validity & 0x04) != 0)
-                        Buffer.BlockCopy(outputReport, 12, localTriggerStateReport,
+                        Buffer.BlockCopy(outputReport, 12, localControlStateReport,
                             BluetoothCombinedStateOffset + 10, 11);
                     if ((validity & 0x08) != 0)
-                        Buffer.BlockCopy(outputReport, 23, localTriggerStateReport,
+                        Buffer.BlockCopy(outputReport, 23, localControlStateReport,
                             BluetoothCombinedStateOffset + 21, 11);
-                    ApplyDsxOverlayToNativeReport(localTriggerStateReport, BluetoothCombinedStateOffset,
-                        activePhysicalOutputState);
-                    localTriggerStateReport[BluetoothCombinedStateOffset] &= validity;
-                    localTriggerStateReport[BluetoothCombinedStateOffset + 1] = 0;
-                    if (!pacer.UpdateControllerState(localTriggerStateReport)) return false;
+                    ApplyDsxOverlayToNativeReport(localControlStateReport, BluetoothCombinedStateOffset,
+                        latest, indicatorFields: 0);
+                    localControlStateReport[BluetoothCombinedStateOffset] &= validity;
+                    localControlStateReport[BluetoothCombinedStateOffset + 1] = publishLightbar ? (byte)0x04 : (byte)0;
+                    localControlStateReport[BluetoothCombinedStateOffset + 38] &= publishLightbar ? (byte)0x02 : (byte)0;
+                    if (!pacer.UpdateControllerState(localControlStateReport)) return false;
                     submittedLocalLeftTriggerGeneration = preparedLocalLeftTriggerGeneration;
                     submittedLocalRightTriggerGeneration = preparedLocalRightTriggerGeneration;
                     return true;

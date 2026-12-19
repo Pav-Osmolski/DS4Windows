@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.105](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.105) - 2026-12-19
+
+- Update DualSense and DualSense Edge lightbar colours over Bluetooth even when controller audio is idle. The profile sliders and custom colour picker now update the lightbar with Xbox and other emulated outputs. Thanks to [@vipsnt8-commits](https://github.com/vipsnt8-commits) and [@argonik33-coder](https://github.com/argonik33-coder) for the report and the Bluetooth and USB comparisons in [#216](https://github.com/Pav-Osmolski/DS4Windows/issues/216).
+- Make axial and radial stick anti-deadzones symmetric around centre. Apply built-in and custom output curves to the travel above the anti-deadzone. Thanks to [@Pejochan](https://github.com/Pejochan) for the reproduction steps in [#217](https://github.com/Pav-Osmolski/DS4Windows/issues/217) and [#218](https://github.com/Pav-Osmolski/DS4Windows/issues/218).
+- Show the exact bundled backend build in **Settings > Components** and the DS4Windows log. Thanks to [@Alia5](https://github.com/Alia5) for suggesting clearer identification.
+- Preserve device and connection fields in VIIPER's coloured console logs. Thanks to [@Alia5](https://github.com/Alia5) for the [upstream fix](https://github.com/Alia5/VIIPER/commit/642c8a3dea3e7b2b3320a6df451edec0692f9c96).
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with the DS4Windows download. See [PR #219](https://github.com/Pav-Osmolski/DS4Windows/pull/219).
+
 ### [5.0.104](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.104) - 2026-12-18
 
 - Improve recovery after a controller feedback stall by skipping delayed audio and haptics on supported paths and resuming with current feedback. **Skip delayed controller audio and haptics** is on by default under **Settings > Controllers > Connection and device options**. Turn it off to retain queued feedback after a stall.

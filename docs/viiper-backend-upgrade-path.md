@@ -1,6 +1,8 @@
 # VIIPER backend architecture
 
-VIIPER is DS4Windows' only virtual-controller backend. It exposes Xbox 360,
+DS4Windows uses [VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER)
+as its virtual-controller backend. It builds on [hbashton/VIIPER](https://github.com/hbashton/VIIPER)
+and [Alia5/VIIPER](https://github.com/Alia5/VIIPER). It exposes Xbox 360,
 Xbox One / Series, DualShock 3 and 4, DualSense and Edge, Switch 2 Pro,
 GameCube Controller, and Generic Joystick outputs through usbip-win2. Some
 virtual controllers also expose audio interfaces. See the

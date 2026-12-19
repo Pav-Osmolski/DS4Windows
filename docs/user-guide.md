@@ -546,9 +546,11 @@ virtual output status in **Settings > Controllers**.
 
 ![Component management showing backend status, optional drivers and recovery](images/site/settings-components.webp)
 
-- **VIIPER** shows the selected backend and its running status. Click its logo
-  to start a verified backend that is stopped. Use **Install / Repair VIIPER**
-  to fix a backend that needs attention.
+- **VIIPER (DS4Windows fork)** shows the version and abbreviated source commit for
+  the verified executable, or the expected build when verification fails. Hover
+  over the build for the full commit and executable SHA-256. Click the logo to
+  start a verified backend that is stopped. Use **Install / Repair VIIPER** to
+  fix a backend that needs attention.
 - **USB/IP** can be removed from Windows with administrator approval.
   Close games and other applications using USB/IP first. If an import is
   still attached, removal stops. Restart Windows, reopen Components and

@@ -38,6 +38,7 @@ namespace DS4Windows
     {
         public bool ViiperInstalled { get; set; }
         public bool ViiperPackageCurrent { get; set; }
+        internal string AlternateViiperSha256 { get; set; }
         public bool ServerRunning { get; set; }
         internal bool ViiperProcessRunning { get; set; }
         internal bool PortableViiperCanStart { get; set; }
@@ -200,12 +201,13 @@ namespace DS4Windows
             "--run-embedded-viiper-installer";
         private const string InstallerResourceName =
             "DS4Windows.install-viiper-backend.ps1";
-        internal const string BundledViiperName = "VIIPER-0.1.24-x64.exe";
-        internal const string SupportedViiperReleaseTag = "v0.1.24";
+        internal const string BundledViiperName = "VIIPER-0.1.25-x64.exe";
+        internal const string SupportedViiperReleaseTag = "v0.1.25";
+        internal const string SupportedViiperSourceCommit = "4cc612c4920968e0b4f723650fcf13cdaa37f33c";
         private const string BundledViiperHashName =
             BundledViiperName + ".sha256";
         internal const string SupportedViiperSha256 =
-            "45EC79F6637C5BFCC3921B67B271DADCF5C0C9945514A53E6C0BF39105E561B8";
+            "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1";
         private const string BundledUsbipName = "USBip-0.9.8.1-x64.exe";
         private const string BundledHidHideName =
             "HidHide_1.5.230_x64.exe";
@@ -426,6 +428,8 @@ namespace DS4Windows
                 SetupScriptPath = setupScriptPath,
                 ViiperInstalled = File.Exists(viiperPath),
                 ViiperPackageCurrent = viiperPackageCurrent,
+                AlternateViiperSha256 = lab != null && !string.Equals(lab.ExpectedSha256,
+                    SupportedViiperSha256, StringComparison.OrdinalIgnoreCase) ? lab.ExpectedSha256 : null,
                 ViiperProcessConflict = !viiperProcessOwnershipReady,
                 ViiperProcessConflictMessage = viiperProcessConflictMessage,
                 ViiperStartupTaskReady = viiperStartupTaskReady,

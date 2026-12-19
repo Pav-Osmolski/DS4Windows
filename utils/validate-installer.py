@@ -24,12 +24,12 @@ REQUIRED_PUBLISH_FILES = {
     "extras/XBOX-ONE-PERSONA-NOTICE.md",
     "DS4Windows.release",
     "extras/install-viiper-backend.ps1",
-    "extras/VIIPER-0.1.24-x64.exe",
-    "extras/VIIPER-0.1.24-x64.exe.sha256",
-    "extras/VIIPER-0.1.24-LICENSES.txt",
-    "extras/VIIPER-0.1.24-PROVENANCE.txt",
-    "extras/VIIPER-0.1.24-BUILD-NOTES.txt",
-    "extras/VIIPER-0.1.24-SOURCE.zip",
+    "extras/VIIPER-0.1.25-x64.exe",
+    "extras/VIIPER-0.1.25-x64.exe.sha256",
+    "extras/VIIPER-0.1.25-LICENSES.txt",
+    "extras/VIIPER-0.1.25-PROVENANCE.txt",
+    "extras/VIIPER-0.1.25-BUILD-NOTES.txt",
+    "extras/VIIPER-0.1.25-SOURCE.zip",
     "extras/LICENSE.txt",
     "extras/VIIPER-SYSTRAY-NOTICE.md",
     "extras/VIIPER-SYSTRAY-LICENSE.txt",
@@ -40,34 +40,34 @@ REQUIRED_PUBLISH_FILES = {
 }
 
 VIIPER_RELEASE = {
-    "Version": "v0.1.24",
+    "Version": "v0.1.25",
     "Source": "https://github.com/Pav-Osmolski/VIIPER",
-    "Source commit": "ae8a50de69b154ce72904c5d9a52eb388a35da5f",
+    "Source commit": "4cc612c4920968e0b4f723650fcf13cdaa37f33c",
     "Toolchain": "Go 1.27.2 windows/amd64",
     "Build": "GOOS=windows GOARCH=amd64 CGO_ENABLED=0 BUILD_TYPE=Release",
-    "Embedded commit": "ae8a50d",
-    "Embedded build date": "2026-12-18T15:42:50Z",
-    "Embedded VCS revision": "ae8a50de69b154ce72904c5d9a52eb388a35da5f",
-    "Embedded VCS time": "2026-12-18T15:39:02Z",
+    "Embedded commit": "4cc612c",
+    "Embedded build date": "2026-12-19T15:17:08Z",
+    "Embedded VCS revision": "4cc612c4920968e0b4f723650fcf13cdaa37f33c",
+    "Embedded VCS time": "2026-12-19T15:13:39Z",
     "Embedded VCS modified": "false",
-    "PE file version": "0.1.24.0",
-    "PE product version": "0.1.24",
-    "Binary": "VIIPER-0.1.24-x64.exe",
-    "Binary SHA-256": "45EC79F6637C5BFCC3921B67B271DADCF5C0C9945514A53E6C0BF39105E561B8",
+    "PE file version": "0.1.25.0",
+    "PE product version": "0.1.25",
+    "Binary": "VIIPER-0.1.25-x64.exe",
+    "Binary SHA-256": "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1",
     "Authenticode status at packaging": "NotSigned",
-    "License notice": "VIIPER-0.1.24-LICENSES.txt",
-    "License notice SHA-256": "09F81121CF97988EF84C1030AA415725BBA6D6FC09B0161352CCFA3CF72FC280"
+    "License notice": "VIIPER-0.1.25-LICENSES.txt",
+    "License notice SHA-256": "B7912B034B38A55F44A10F80F44CFAA427AAE3113C7081F516E82769A8FBC5B3"
 }
 # Preserve the strict machine-readable provenance tuple and independently bind
 # the complete, unabridged build notes and license documents to this artifact.
 VIIPER_NOTICE_HASHES = {
-    "VIIPER-0.1.24-BUILD-NOTES.txt": "21E9C56211D0C2DB052E349340BF28112CF33B0A72CCE72F09925A51B5CC2336",
+    "VIIPER-0.1.25-BUILD-NOTES.txt": "8DC43BD2ADCC9A7B51D6899D984DFCD641C6F27DA7B7AA95471646A740E787D3",
     "LICENSE.txt": "F24EE094842DC3347A7A06B71373573CE18F6DCB935C81E95623723EE22E6CA6",
     "VIIPER-SYSTRAY-NOTICE.md": "6126849BBF404E8172729DAF992DDF7BE43C84F30721883F51C0FA52CC4CD192",
     "VIIPER-SYSTRAY-LICENSE.txt": "05C55BD8834035C143C17AA218BFF08E22B7A66C5603CBA8F070DCAAFC974B8F",
     "VIIPER-WDL-NOTICE.txt": "2485006947F464C2A69E9F863D50529261FB684A7AC5E6BAE0D03BFE65F9E025"
 }
-VIIPER_INFRASTRUCTURE_MARKER = "VIIPER-0.1.24+USBIP-0.9.8.1"
+VIIPER_INFRASTRUCTURE_MARKER = "VIIPER-0.1.25+USBIP-0.9.8.1"
 
 
 def parse_unique_provenance(source: str) -> dict[str, str]:
@@ -705,7 +705,7 @@ def main() -> int:
         "Commit-InfrastructureReadiness",
         "Test-RecognizedProductExecutable",
         '$script:InstallerLogRoot = Assert-SafeManagedDirectory',
-        '"VIIPER-0.1.24-x64.exe"',
+        '"VIIPER-0.1.25-x64.exe"',
         '[Version]"0.9.8.1"',
         '"USBip-0.9.8.1-x64.exe"',
         'Start-AndVerifyViiper',
@@ -819,10 +819,10 @@ def main() -> int:
         r'ExpectedViiperHash\s*=\s*"([0-9A-F]{64})"', probe
     )
     actual_viiper_hash = sha256(
-        args.publish_root / "extras" / "VIIPER-0.1.24-x64.exe"
+        args.publish_root / "extras" / "VIIPER-0.1.25-x64.exe"
     )
     sidecar_hash = (
-        args.publish_root / "extras" / "VIIPER-0.1.24-x64.exe.sha256"
+        args.publish_root / "extras" / "VIIPER-0.1.25-x64.exe.sha256"
     ).read_text(encoding="utf-8").split()[0].upper()
     if sidecar_hash != actual_viiper_hash:
         raise SystemExit("Packaged VIIPER hash sidecar is stale.")
@@ -830,10 +830,10 @@ def main() -> int:
         raise SystemExit("Bootstrapper VIIPER identity does not match its packaged binary.")
 
     viiper_provenance = (
-        args.publish_root / "extras" / "VIIPER-0.1.24-PROVENANCE.txt"
+        args.publish_root / "extras" / "VIIPER-0.1.25-PROVENANCE.txt"
     ).read_text(encoding="utf-8")
     viiper_license_hash = sha256(
-        args.publish_root / "extras" / "VIIPER-0.1.24-LICENSES.txt"
+        args.publish_root / "extras" / "VIIPER-0.1.25-LICENSES.txt"
     )
     provenance_fields = parse_unique_provenance(viiper_provenance)
     if provenance_fields != VIIPER_RELEASE:
@@ -853,8 +853,8 @@ def main() -> int:
         if sha256(args.publish_root / "extras" / name) != expected_notice_hash:
             raise SystemExit("Packaged VIIPER notice does not match its pinned hash: " + name)
 
-    broker_source = args.publish_root / "extras" / "VIIPER-0.1.24-SOURCE.zip"
-    if sha256(broker_source) != "1676551B664020B713C0866C011721790C25F01496C22A4E4E1B4F48FF4CE308":
+    broker_source = args.publish_root / "extras" / "VIIPER-0.1.25-SOURCE.zip"
+    if sha256(broker_source) != "0416094C54CD8A8EE0802D3817647625355017538F2377EA2F05D49322526CA6":
         raise SystemExit("Bundled VIIPER corresponding source hash mismatch.")
     with zipfile.ZipFile(broker_source) as source_zip:
         if source_zip.comment.decode("ascii") != VIIPER_RELEASE["Source commit"]:
@@ -883,6 +883,7 @@ def main() -> int:
     ).read_text(encoding="utf-8")
     for field, expected in (
         ("SupportedViiperReleaseTag", VIIPER_RELEASE["Version"]),
+        ("SupportedViiperSourceCommit", VIIPER_RELEASE["Source commit"]),
         ("BundledViiperName", VIIPER_RELEASE["Binary"]),
     ):
         matches = re.findall(r'\b' + field + r'\s*=\s*"([^"]+)"', setup_manager)
