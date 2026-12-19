@@ -217,6 +217,28 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ReopenAfterUpdateIsOptInAndRoundTrips(bool enabled)
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var store = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(legacyReader)).MapTo(store);
+            Assert.IsFalse(store.reopenAfterUpdate);
+
+            store.reopenAfterUpdate = enabled;
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            Assert.AreEqual(enabled, restored.reopenAfterUpdate);
+        }
+
+        [TestMethod]
         public void BluetoothIdleShutdownFollowsExistingProfilesAndRoundTripsGlobalOverride()
         {
             var serializer = new XmlSerializer(typeof(AppSettingsDTO));

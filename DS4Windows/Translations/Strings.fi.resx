@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Tarkista Päivitys Nyt</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Avaa DS4Windows automaattisesti uudelleen päivityksen jälkeen</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Avaa DS4Windows uudelleen onnistuneen sovelluksen sisäisen päivityksen jälkeen, jos Windowsia ei tarvitse käynnistää uudelleen.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Tarkista päivitykset DS4Windowsin käynnistyksen yhteydessä</value>
   </data>

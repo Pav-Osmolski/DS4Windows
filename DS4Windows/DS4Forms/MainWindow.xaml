@@ -1220,6 +1220,12 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_22E2BADA8F1C65CD}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_A82D9E1591380823}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <CheckBox Content="{lex:Loc CheckUpdateStartup}" Margin="{StaticResource spaceMargin}" IsEnabled="{Binding SystemIntegrationEnabled}" IsChecked="{Binding CheckForUpdates}" ToolTip="{lex:Loc Strings:UI_1F6A26F958CAE7AE}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:ReopenAfterUpdateLabel}" Margin="{StaticResource spaceMargin}"
+                                                  IsChecked="{Binding ReopenAfterUpdate}"
+                                                  Visibility="{Binding ShowReopenAfterUpdate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                  ToolTip="{lex:Loc Strings:ReopenAfterUpdateDescription}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:ReopenAfterUpdateDescription}"
+                                                  Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <StackPanel x:Name="checkEveryOptionsStack" Orientation="Horizontal" Margin="{StaticResource spaceMargin}" IsEnabled="{Binding CheckForUpdates}">
                                             <Label Content="{lex:Loc CheckEvery}" VerticalAlignment="Center" Padding="0" />
                                             <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding CheckEvery}" MinWidth="80" Margin="8,0,0,0" ButtonSpinnerLocation="Right" Increment="1" Maximum="30" Minimum="0" MinHeight="34" VerticalContentAlignment="Center" />

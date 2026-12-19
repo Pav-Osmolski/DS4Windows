@@ -7,6 +7,13 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.109](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.109) - 2026-12-19
+
+- Recognize both `ctxusbm.sys` and `ctxusbmon.sys` as Citrix USB Monitor drivers while preserving the USB/IP conflict check. The portable **Install / Repair VIIPER** button now handles the Citrix conflict and missing USB/IP driver, with explicit instructions for continuing after a restart. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for the driver details and for testing the portable repair in [#220](https://github.com/Pav-Osmolski/DS4Windows/issues/220).
+- Add **Automatically reopen DS4Windows after an update** for installed copies. Enable it in **Settings > Updates & tools > Updates** to skip the final **Finish** click after a successful in-app update. Thanks to [u/KirkyV](https://www.reddit.com/user/KirkyV/) for explaining how that extra click interrupts controller-based input.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Automatic reopening uses [DS4Updater 2.0.13](https://github.com/Pav-Osmolski/DS4Updater/releases/tag/v2.0.13). See [PR #221](https://github.com/Pav-Osmolski/DS4Windows/pull/221).
+
 ### [5.0.105](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.105) - 2026-12-19
 
 - Update DualSense and DualSense Edge lightbar colours over Bluetooth even when controller audio is idle. The profile sliders and custom colour picker now update the lightbar with Xbox and other emulated outputs. Thanks to [@vipsnt8-commits](https://github.com/vipsnt8-commits) and [@argonik33-coder](https://github.com/argonik33-coder) for the report and the Bluetooth and USB comparisons in [#216](https://github.com/Pav-Osmolski/DS4Windows/issues/216).

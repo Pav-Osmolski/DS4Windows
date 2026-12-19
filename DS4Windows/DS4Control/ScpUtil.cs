@@ -1877,6 +1877,12 @@ namespace DS4Windows
             get { return m_Config.CheckWhen; }
         }
 
+        public static bool ReopenAfterUpdate
+        {
+            get => m_Config.reopenAfterUpdate;
+            set => m_Config.reopenAfterUpdate = value;
+        }
+
         public static string LastVersionChecked
         {
             get { return m_Config.lastVersionChecked; }
@@ -5211,6 +5217,7 @@ namespace DS4Windows
 
         public const int DEFAULT_CHECK_WHEN = 24;
         public int CheckWhen = DEFAULT_CHECK_WHEN;
+        public bool reopenAfterUpdate;
 
         public const int DEFAULT_NOTIFICATIONS = 2;
         public int notifications = DEFAULT_NOTIFICATIONS;
@@ -9857,6 +9864,7 @@ namespace DS4Windows
 
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/LastChecked"); DateTime.TryParse(Item.InnerText, out lastChecked); }
                     catch { missingSetting = true; }
+                    bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ReopenAfterUpdate")?.InnerText, out reopenAfterUpdate);
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/CheckWhen"); Int32.TryParse(Item.InnerText, out CheckWhen); }
                     catch { missingSetting = true; }
                     try
@@ -10275,6 +10283,9 @@ namespace DS4Windows
 
             XmlNode xmlLastChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastChecked", null); xmlLastChecked.InnerText = lastChecked.ToString(); rootElement.AppendChild(xmlLastChecked);
             XmlNode xmlCheckWhen = m_Xdoc.CreateNode(XmlNodeType.Element, "CheckWhen", null); xmlCheckWhen.InnerText = CheckWhen.ToString(); rootElement.AppendChild(xmlCheckWhen);
+            XmlNode xmlReopenAfterUpdate = m_Xdoc.CreateElement("ReopenAfterUpdate");
+            xmlReopenAfterUpdate.InnerText = reopenAfterUpdate.ToString();
+            rootElement.AppendChild(xmlReopenAfterUpdate);
             if (!string.IsNullOrEmpty(lastVersionChecked))
             {
                 XmlNode xmlLastVersionChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastVersionChecked", null); xmlLastVersionChecked.InnerText = lastVersionChecked.ToString(); rootElement.AppendChild(xmlLastVersionChecked);

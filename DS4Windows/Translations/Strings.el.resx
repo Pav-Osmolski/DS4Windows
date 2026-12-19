@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Έλεγχός για Ενημερώσεις Τώρα</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Αυτόματο άνοιγμα του DS4Windows μετά την ενημέρωση</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Ανοίγει ξανά το DS4Windows μετά από επιτυχημένη ενημέρωση μέσα από την εφαρμογή, εφόσον δεν απαιτείται επανεκκίνηση των Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Έλεγχος για ενημερώσεις κατά την εκκίνηση του DS4Windows</value>
   </data>

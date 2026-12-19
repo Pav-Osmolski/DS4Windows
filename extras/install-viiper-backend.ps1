@@ -16,7 +16,7 @@ param(
     [switch]$SetupMutexAlreadyHeld,
     [switch]$InstallerMode,
     [string]$CorrelationId,
-    [ValidateSet("Remove", "Verify", "Restore")]
+    [ValidateSet("Remove", "Verify", "Restore", "DisableCitrix", "InstallPortableUsbip")]
     [string]$UsbipComponentAction
 )
 
@@ -379,38 +379,49 @@ function Get-CitrixUsbMonitorState {
         return $null
     }
 
-    $imagePath = if ($service.PathName) {
+    $imagePath = if ($service -and $service.PathName) {
         [string]$service.PathName
     }
-    elseif ($registry.ImagePath) {
+    elseif ($registry -and $registry.ImagePath) {
         [string]$registry.ImagePath
     }
     else { "" }
-    if ($imagePath -and
-            $imagePath.IndexOf("ctxusbmon.sys",
-                [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-        throw "The ctxusbm service exists but does not point to the known " +
-            "Citrix ctxusbmon.sys driver. Refusing to change it."
+    $fileName = ($imagePath.Trim().Trim('"') -split '[/\\]')[-1]
+    if ($fileName -notin @("ctxusbm.sys", "ctxusbmon.sys")) {
+        throw "The ctxusbm service does not point to a known Citrix USB " +
+            "Monitor driver (ctxusbm.sys or ctxusbmon.sys). Refusing to change it."
+    }
+
+    $state = if ($service) { [string]$service.State } else { "" }
+    if (-not $state -and $registry) {
+        # WMI can omit disabled drivers. Query the registered service
+        # directly, and keep an unverified state blocked if that fails too.
+        try {
+            $controller = [System.ServiceProcess.ServiceController]::new("ctxusbm")
+            try { $state = [string]$controller.Status }
+            finally { $controller.Dispose() }
+        }
+        catch { }
     }
 
     [pscustomobject]@{
-        State = [string]$service.State
-        Start = if ($null -ne $registry.Start) {
+        State = $state
+        Start = if ($registry -and $null -ne $registry.Start) {
             [int]$registry.Start
         } else { $null }
         ImagePath = $imagePath
     }
 }
 
-function Disable-ConflictingCitrixUsbMonitor {
+function Disable-ConflictingCitrixUsbMonitor([string]$bootSession) {
     $state = Get-CitrixUsbMonitorState
     if (-not $state) { return $false }
-    if ($state.State -ne "Running" -and $state.Start -eq 4) {
+    if ($state.State -eq "Stopped" -and $state.Start -eq 4) {
         return $false
     }
 
     Write-SetupLog (
-        "Citrix USB Monitor (ctxusbmon.sys) is enabled. A verified " +
+        "Citrix USB Monitor is enabled or still loaded. A verified " +
         "IRQL_NOT_LESS_OR_EQUAL crash occurs when it races USB/IP virtual " +
         "controller enumeration. VIIPER will not start while it is loaded."
     ) Red
@@ -434,6 +445,9 @@ function Disable-ConflictingCitrixUsbMonitor {
         }
     }
 
+    if ($bootSession) {
+        Set-PortableDriverRepairBoot "CitrixUsbMonitorRepairBoot" $bootSession
+    }
     Set-ItemProperty -LiteralPath `
         "HKLM:\SYSTEM\CurrentControlSet\Services\ctxusbm" `
         -Name Start -Type DWord -Value 4
@@ -1289,15 +1303,63 @@ function Test-PinnedUsbipComponent {
         (Test-UsbipRuntime $script:CanonicalUsbipPath)
 }
 
+function Set-PortableDriverRepairBoot([string]$name, [string]$boot) {
+    if (-not (Test-Path -LiteralPath $script:InfrastructureRegistryPath)) {
+        New-Item -Path $script:InfrastructureRegistryPath | Out-Null
+    }
+    Set-ItemProperty -LiteralPath $script:InfrastructureRegistryPath -Name $name -Value $boot
+}
+
+function Install-VerifiedUsbipComponent {
+    $installer = Start-Process -FilePath $script:BundledUsbipInstallerPath `
+        -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
+        -PassThru -Wait -WindowStyle Hidden
+    if ($installer.ExitCode -eq 3010) { return 3010 }
+    if ($installer.ExitCode -ne 0) { throw "USB/IP setup failed with exit code $($installer.ExitCode)." }
+    if (-not (Test-PinnedUsbipComponent)) { return 3010 }
+    return 0
+}
+
 function Invoke-UsbipComponentAction([string]$action) {
     $state = Get-UsbipComponentState
     $boot = Get-WindowsBootSessionId
+    $repair = Get-ItemProperty -LiteralPath $script:InfrastructureRegistryPath -ErrorAction SilentlyContinue
+    if ($action -ne "Verify" -and $repair.CitrixUsbMonitorRepairBoot -eq $boot) {
+        Write-SetupLog "Restart Windows before continuing USB/IP setup. Citrix USB redirection was disabled in this boot." Yellow
+        return 3010
+    }
+    if ($action -eq "DisableCitrix") {
+        if (Disable-ConflictingCitrixUsbMonitor $boot) { return 3010 }
+        return 0
+    }
     $citrix = Get-CitrixUsbMonitorState
-    if ($action -ne "Verify" -and $citrix -and ($citrix.State -eq "Running" -or $citrix.Start -ne 4)) {
+    if ($action -ne "Verify" -and $citrix -and ($citrix.State -ne "Stopped" -or $citrix.Start -ne 4)) {
         throw "Resolve the Citrix USB Monitor conflict before changing USB/IP."
     }
     if ($state -eq "Removing:$boot" -or $state -eq "Restoring:$boot") {
         return 3010
+    }
+    if ($action -eq "InstallPortableUsbip") {
+        if ($state) { throw "Restore USB/IP from Settings > Components before repairing VIIPER." }
+        if ($repair.PortableUsbipInstallBoot -eq $boot) { return 3010 }
+        if (Test-PinnedUsbipComponent) { return 0 }
+
+        # Portable setup fills in a missing driver only. Replacing an
+        # existing installation uses the separate managed repair workflow.
+        if ((Test-Path -LiteralPath $script:CanonicalUsbipPath) -or
+                (Get-UsbipDriverIntegrity).InstalledServiceCount -ne 0 -or
+                @(Get-UsbipUninstallRecords).Count -gt 0 -or
+                (Test-Path -LiteralPath $script:UsbipReplacementStatePath)) {
+            throw "An existing USB/IP installation needs repair. Use DS4Windows Setup to repair that driver, then reopen the portable copy."
+        }
+        Assert-UsbipPostRebootState
+        Assert-FileSha256 $script:BundledUsbipInstallerPath $script:UsbipInstallerSha256
+        $result = Install-VerifiedUsbipComponent
+        if ($result -eq 3010) {
+            Set-PortableDriverRepairBoot "PortableUsbipInstallBoot" $boot
+            Write-SetupLog "USB/IP installation requires a Windows restart before portable VIIPER can start." Yellow
+        }
+        return $result
     }
     if ($action -eq "Remove") {
         $retryRemoval = $state -like "Removing:*"
@@ -1342,12 +1404,8 @@ function Invoke-UsbipComponentAction([string]$action) {
         Assert-UsbipPostRebootState
         Assert-FileSha256 $script:BundledUsbipInstallerPath $script:UsbipInstallerSha256
         Set-UsbipComponentState ("Restoring:" + $boot)
-        $installer = Start-Process -FilePath $script:BundledUsbipInstallerPath `
-            -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
-            -PassThru -Wait -WindowStyle Hidden
-        if ($installer.ExitCode -eq 3010) { return 3010 }
-        if ($installer.ExitCode -ne 0) { throw "USB/IP setup failed with exit code $($installer.ExitCode)." }
-        if (-not (Test-PinnedUsbipComponent)) { return 3010 }
+        $result = Install-VerifiedUsbipComponent
+        if ($result -ne 0) { return $result }
     }
     Set-UsbipComponentState $null
     return 0

@@ -58,11 +58,7 @@ namespace DS4WinWPF.DS4Forms
             await RunSetupActionAsync();
 
         private async void ViiperInstallBtn_Click(object sender, RoutedEventArgs e) =>
-            await RunSetupActionAsync(() =>
-            {
-                ViiperSetupManager.EnsureReadyWithPrompt(this, forcePrompt: true);
-                return Task.CompletedTask;
-            });
+            await RunSetupActionAsync(() => ViiperSetupManager.RepairFromComponentsAsync(this));
 
         private async void ViiperStartBtn_Click(object sender, RoutedEventArgs e) =>
             await RunSetupActionAsync(() => Task.Run(ViiperSetupManager.StartFromComponents));

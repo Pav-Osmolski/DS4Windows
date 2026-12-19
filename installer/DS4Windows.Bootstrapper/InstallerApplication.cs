@@ -40,6 +40,7 @@ namespace DS4Windows.Bootstrapper
         private bool bundleMutexOwned;
         private int planStarted;
         private bool requestedSetupResume;
+        private bool finishUpdateAutomatically;
         private bool relatedFakerInput;
         private string relatedFakerInputVersion;
 
@@ -670,6 +671,12 @@ namespace DS4Windows.Bootstrapper
                 return;
             }
 
+            finishUpdateAutomatically = mode == InstallerMode.Update && command.Relation == RelationType.None &&
+                command.Display == Display.Full && command.Action is LaunchAction.Install or LaunchAction.Unknown &&
+                command.ParseCommandLine().UnknownCommandLineArgs.Contains("--finish-update-automatically", StringComparer.Ordinal);
+            if (finishUpdateAutomatically)
+                engine.Log(LogLevel.Standard, "Setup will close after this update succeeds so DS4Updater can reopen the app.");
+
             string hidHideVersion = OptionalDriverVersions.Installed("HidHide");
             string fakerInputVersion = relatedFakerInputVersion ?? OptionalDriverVersions.Installed("FakerInput");
             bool startMenuShortcut = ReadStartMenuShortcutPreference();
@@ -851,6 +858,15 @@ namespace DS4Windows.Bootstrapper
             if (startupWarning)
                 engine.Log(LogLevel.Standard,
                     "Installation completed with a startup-task warning. Automatic logon startup may need Repair.");
+
+            if (finishUpdateAutomatically && !restartRequired)
+            {
+                // The updater waits for Setup to exit before reopening the app
+                // in its original Windows session.
+                Ui(window.FinishUpdateWithoutPrompt);
+                return;
+            }
+
             Ui(() =>
             {
                 if (restartRequired)

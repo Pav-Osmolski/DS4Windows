@@ -222,6 +222,12 @@ namespace DS4Windows.Bootstrapper
             ProgressPercent.Text = percent + "%";
         }
 
+        internal void FinishUpdateWithoutPrompt()
+        {
+            applying = false;
+            application.CloseWithCurrentResult();
+        }
+
         internal void ShowComplete(LaunchAction action, bool startupWarning = false)
         {
             HidePages();

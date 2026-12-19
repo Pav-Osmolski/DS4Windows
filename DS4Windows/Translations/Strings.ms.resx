@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Kemaskini Sekarang</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Buka semula DS4Windows secara automatik selepas kemas kini</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Buka semula DS4Windows selepas kemas kini dalam aplikasi berjaya jika Windows tidak perlu dimulakan semula.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Semak Kemas Kini Pada Permulaan DS4Windows</value>
   </data>

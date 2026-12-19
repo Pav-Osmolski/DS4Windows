@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即檢查更新</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>更新後自動重新開啟 DS4Windows</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>在應用程式內成功更新後，如果不需要重新啟動 Windows，將重新開啟 DS4Windows。</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>在 DS4Windows 啟動時檢視更新</value>
   </data>
