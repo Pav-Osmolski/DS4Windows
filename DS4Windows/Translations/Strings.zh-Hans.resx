@@ -7386,4 +7386,21 @@
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有操作均已安装。未做任何更改。</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要导入 {0} 个新操作吗？列有这些操作名称的配置文件可以立即执行它们，包括宏和程序。请仅导入可信的文件。</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>现有操作的分配保持不变。请检查并手动选择已重命名的副本。</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>从 DS4Windows 迁移</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>选择包含 Profiles 和 Actions.xml 的旧数据文件夹。重名的配置文件将被重命名。</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>控制器与配置文件的关联</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>控制器设置</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>窗口和通知设置</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>预览</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>请选择其他数据文件夹。</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>已跳过</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>已保留</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>添加</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>缺失的操作</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>检查</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>程序不可用</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>请检查文件并重新预览。</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>没有可导入的内容</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>请仅导入可信文件。配置文件可能会立即运行宏和程序。</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>迁移完成。备份文件夹</value></data>
 </root>

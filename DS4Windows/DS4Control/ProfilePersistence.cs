@@ -45,6 +45,7 @@ namespace DS4Windows
             try
             {
                 (writeTemporary ?? WriteTemporary)(temporary, xml);
+                LegacyProfile.BackupBeforeChange(originalPath ?? path);
                 // Keep the last valid profile until the complete replacement
                 // is ready. Both files are on the same volume.
                 if (!rename && overwrite && File.Exists(path))

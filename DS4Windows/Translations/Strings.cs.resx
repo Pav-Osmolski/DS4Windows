@@ -7215,4 +7215,21 @@ Zálohování : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Všechny akce jsou již nainstalovány. Nic se nezměnilo.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importovat nové akce ({0})? Profily s těmito názvy akcí je mohou ihned spustit, včetně maker a programů. Importujte pouze důvěryhodné soubory.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Stávající akce si zachovají přiřazení. Přejmenované kopie zkontrolujte a vyberte ručně.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrace z DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Vyberte původní složku dat s Profiles a Actions.xml. Konfliktní profily se přejmenují.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profily přiřazené ovladačům</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Nastavení ovladačů</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Nastavení okna a oznámení</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Náhled</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Vyberte jinou složku dat.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Přeskočeno</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Zachováno</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Přidat</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Chybějící akce</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Zkontrolovat</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program není dostupný</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Zkontrolujte soubory a obnovte náhled.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Není co importovat</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importujte pouze důvěryhodné soubory. Profily mohou ihned spustit makra a programy.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrace dokončena. Složka záloh</value></data>
 </root>

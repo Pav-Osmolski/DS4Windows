@@ -228,7 +228,7 @@ In **Profiles → Settings & profiles**, check whether the current folder is wri
 
 ### Special Actions will not stay enabled, or multiple tap macros fire
 
-When moving from Ryochan7, import both `Actions.xml` and your original profiles. If an earlier save lost the assignments, import a renamed copy of the old profile to check its selections without overwriting your current one. [Moving Special Actions from Ryochan7](profile-editor.md#moving-special-actions-from-ryochan7)
+When moving from Ryochan7, use **Profiles > Migrate from DS4Windows** with a copy of the old data folder. If you already copied the profiles, open **Missing actions > Details** on the Profiles page and import the old `Actions.xml`. Recover lost assignments from the original profile XML. [Moving Special Actions from Ryochan7](profile-editor.md#moving-special-actions-from-ryochan7)
 
 For new actions, enable the checkbox in each intended profile, then save the profile. If a multimedia key still fails after the selection survives reopening, include the affected profile and `Actions.xml`.
 

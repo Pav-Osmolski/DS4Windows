@@ -7217,4 +7217,21 @@ Das Backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle Aktionen sind bereits installiert. Es wurde nichts geändert.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} neue Aktionen importieren? Profile mit diesen Aktionsnamen können sofort Makros und Programme ausführen. Importiere nur vertrauenswürdige Dateien.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Vorhandene Aktionen behalten ihre Zuordnungen. Prüfe die umbenannten Kopien und wähle sie manuell aus.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Von DS4Windows übernehmen</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Wähle den alten Datenordner mit Profiles und Actions.xml. Bei Namenskonflikten werden importierte Profile umbenannt.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profilzuordnungen für Controller</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Controller-Einstellungen</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Fenster und Benachrichtigungen</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Vorschau</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Wähle einen anderen Datenordner.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Übersprungen</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Beibehalten</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Fehlende Aktionen</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Prüfen</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programm nicht verfügbar</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Prüfe die Dateien und aktualisiere die Vorschau.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nichts zu importieren</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importiere nur vertrauenswürdige Dateien. Profile können sofort Makros und Programme starten.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Übernahme abgeschlossen. Sicherungsordner</value></data>
 </root>

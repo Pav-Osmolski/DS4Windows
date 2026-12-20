@@ -3640,6 +3640,11 @@ namespace DS4WinWPF.DS4Forms
 
         private void ImportSpecialActions_OnClick(object sender, RoutedEventArgs e)
         {
+            ImportActions(specialActionsVM);
+        }
+
+        internal static void ImportActions(SpecialActionsListViewModel viewModel = null)
+        {
             var dialog = new OpenFileDialog { Filter = global::DS4Windows.UiText.FileFilter("DS4Windows Special Actions (*.xml)|*.xml"), Multiselect = false };
             if (dialog.ShowDialog() != true) return;
             try
@@ -3666,9 +3671,9 @@ namespace DS4WinWPF.DS4Forms
                     MessageBoxImage.Warning, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
 
                 SpecialActionImport.SaveMerged(System.IO.Path.Combine(Global.appdatapath, "Actions.xml"), Global.GetActions(), plan.Additions);
-                specialActionsVM.ExportEnabledActions();
+                viewModel?.ExportEnabledActions();
                 Global.AppendImportedActions(plan.Additions);
-                specialActionsVM.LoadActions(false);
+                viewModel?.LoadActions(false);
             }
             catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Xml.XmlException || ex is ArgumentException || ex is FormatException || ex is IndexOutOfRangeException)
             {

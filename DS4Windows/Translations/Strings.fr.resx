@@ -7242,4 +7242,21 @@ Le backup : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Toutes les actions sont déjà installées. Aucune modification effectuée.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importer {0} nouvelles actions ? Les profils qui mentionnent ces noms peuvent les exécuter immédiatement, y compris les macros et les programmes. Importez uniquement des fichiers de confiance.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Les actions existantes conservent leurs affectations. Vérifiez et sélectionnez manuellement les copies renommées.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrer depuis DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Choisissez l’ancien dossier de données contenant Profiles et Actions.xml. Les profils en conflit seront renommés.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profils associés aux manettes</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Paramètres des manettes</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Fenêtre et notifications</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Aperçu</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Choisissez un autre dossier de données.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ignoré</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Conservé</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Actions manquantes</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Vérifier</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programme indisponible</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Vérifiez les fichiers et relancez l’aperçu.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Rien à importer</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importez uniquement des fichiers de confiance. Les profils peuvent lancer immédiatement des macros et des programmes.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migration terminée. Dossier de sauvegarde</value></data>
 </root>

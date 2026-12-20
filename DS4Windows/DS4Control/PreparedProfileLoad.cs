@@ -50,28 +50,33 @@ namespace DS4Windows.DS4Control
 
         internal static string ReadMigratedXml(string path, out bool migrated)
         {
+            using var input = File.OpenRead(path);
+            return ReadMigratedXml(input, out migrated);
+        }
+
+        internal static string ReadMigratedXml(Stream stream, out bool migrated)
+        {
             string xml;
-            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read))
+            var migration = new ProfileMigration(stream);
+            try
             {
-                var migration = new ProfileMigration(stream);
-                try
-                {
-                    // Legacy migrations replace the root element. Verify the
-                    // original document first, so arbitrary XML cannot become
-                    // an apparently valid empty/default profile.
-                    XmlReader original = migration.ProfileReader;
-                    if (original == null || original.MoveToContent() != XmlNodeType.Element ||
-                        original.LocalName != "DS4Windows" || original.NamespaceURI.Length != 0)
-                        throw new XmlException("Expected a DS4Windows profile document.");
-                    migrated = migration.RequiresMigration();
-                    if (migrated)
-                        migration.Migrate();
-                    xml = migration.CurrentMigrationText;
-                }
-                finally
-                {
-                    migration.Close();
-                }
+                // Legacy migrations replace the root element. Verify the
+                // original document first, so arbitrary XML cannot become
+                // an apparently valid empty/default profile.
+                XmlReader original = migration.ProfileReader;
+                if (original == null || original.MoveToContent() != XmlNodeType.Element ||
+                    original.LocalName != "DS4Windows" || original.NamespaceURI.Length != 0)
+                    throw new XmlException("Expected a DS4Windows profile document.");
+                if (int.TryParse(original.GetAttribute("config_version"), out int schema) && schema > Global.CONFIG_VERSION)
+                    throw new XmlException("This profile needs a newer version of DS4Windows.");
+                migrated = migration.RequiresMigration();
+                if (migrated)
+                    migration.Migrate();
+                xml = migration.CurrentMigrationText;
+            }
+            finally
+            {
+                migration.Close();
             }
             return xml;
         }
@@ -89,17 +94,7 @@ namespace DS4Windows.DS4Control
             try
             {
                 string xml = ReadMigratedXml(path, out bool migrated);
-                var serializer = ProfileDTO.Serializer;
-                using var reader = new StringReader(xml);
-                var candidate = serializer.Deserialize(reader) as ProfileDTO;
-                if (candidate == null)
-                    throw new InvalidOperationException("The document does not contain a profile.");
-                candidate.DeviceIndex = device;
-
-                // Deserialization alone does not parse colors/macros or exercise
-                // mapping conversions. Do not duplicate those rules in a validator.
-                // Never ResetProfile on the shadow: that has live Mapping effects.
-                candidate.MapTo(BackingStore.CreateProfileValidationStore());
+                var candidate = Validate(xml, device);
                 prepared = new PreparedProfileLoad(path, device, candidate, migrated);
                 return true;
             }
@@ -115,7 +110,7 @@ namespace DS4Windows.DS4Control
                 failure = ProfilePreparationFailure.Unreadable;
                 error = ex.Message;
             }
-            catch (Exception ex) when (ex is XmlException ||
+            catch (Exception ex) when (ex is InvalidDataException || ex is XmlException ||
                 ex is InvalidOperationException || ex is FormatException ||
                 ex is OverflowException || ex is ArgumentException)
             {
@@ -123,6 +118,22 @@ namespace DS4Windows.DS4Control
                 error = ex.InnerException?.Message ?? ex.Message;
             }
             return false;
+        }
+
+        internal static ProfileDTO Validate(string xml, int device)
+        {
+            var serializer = ProfileDTO.Serializer;
+            using var reader = new StringReader(xml);
+            var candidate = serializer.Deserialize(reader) as ProfileDTO;
+            if (candidate == null)
+                throw new InvalidOperationException("The document does not contain a profile.");
+            candidate.DeviceIndex = device;
+
+            // Deserialization alone does not parse colors/macros or exercise
+            // mapping conversions. Do not duplicate those rules in a validator.
+            // Never ResetProfile on the shadow: that has live Mapping effects.
+            candidate.MapTo(BackingStore.CreateProfileValidationStore());
+            return candidate;
         }
 
         internal void ApplyTo(BackingStore destination)

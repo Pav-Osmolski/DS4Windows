@@ -7244,4 +7244,21 @@ Example: whyme_DS4Windows</value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Όλες οι ενέργειες είναι ήδη εγκατεστημένες. Δεν έγινε καμία αλλαγή.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Εισαγωγή {0} νέων ενεργειών; Τα προφίλ που αναφέρουν αυτά τα ονόματα μπορούν να εκτελέσουν αμέσως τις ενέργειες, μαζί με μακροεντολές και προγράμματα. Εισαγάγετε μόνο αξιόπιστα αρχεία.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Οι υπάρχουσες ενέργειες διατηρούν τις αντιστοιχίσεις τους. Ελέγξτε και επιλέξτε χειροκίνητα τα μετονομασμένα αντίγραφα.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Μεταφορά από το DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Επιλέξτε τον παλιό φάκελο δεδομένων με τα Profiles και Actions.xml. Τα προφίλ με ίδιο όνομα θα μετονομαστούν.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Αντιστοιχίσεις προφίλ χειριστηρίων</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ρυθμίσεις χειριστηρίων</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ρυθμίσεις παραθύρου και ειδοποιήσεων</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Προεπισκόπηση</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Επιλέξτε άλλο φάκελο δεδομένων.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Παραλείφθηκε</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Διατηρήθηκε</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Προσθήκη</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Ενέργειες που λείπουν</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Έλεγχος</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Μη διαθέσιμο πρόγραμμα</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Ελέγξτε τα αρχεία και επαναλάβετε την προεπισκόπηση.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Δεν υπάρχει τίποτα για εισαγωγή</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Εισαγάγετε μόνο αξιόπιστα αρχεία. Τα προφίλ μπορούν να εκτελέσουν αμέσως μακροεντολές και προγράμματα.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Η μεταφορά ολοκληρώθηκε. Φάκελος αντιγράφων ασφαλείας</value></data>
 </root>

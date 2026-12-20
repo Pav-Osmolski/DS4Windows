@@ -108,28 +108,54 @@ combining actions that also control triggers.
 
 ### Moving Special Actions from Ryochan7
 
-`Actions.xml` defines the actions. Each XML file in the old `Profiles` folder
-lists the actions enabled for that profile. Keep a backup of both.
+Keep a copy of your old data folder and close the old DS4Windows first.
+`Actions.xml` defines the actions. Each file in `Profiles` lists the actions
+enabled for that profile. If an earlier save removed those names, you need
+the original profile to recover its selections.
 
-1. In **Profile Editor > Special Actions**, choose **Import actions** and
-   select the old `Actions.xml`. Only import files you trust. Existing profiles
-   can run matching programs and macros as soon as you confirm.
-2. In **Profiles > Import**, select the original profile XML. Open it and
-   check the enabled actions. If the profile already exists, import a renamed
-   copy to compare it without overwriting your changes.
+#### Migrate a folder
 
-Exact names reconnect automatically. If you imported profiles first, the editor
-keeps missing names when you save. Import actions first when a name contains
-`/`, since older profiles also used that character to separate names.
+1. Open **Profiles > Migrate from DS4Windows**. Select the old data folder
+   containing `Profiles` and `Actions.xml`. Use a backup if both copies share
+   the same AppData folder.
+2. Choose what to bring over. Profiles, Special Actions, Auto Profiles and
+   controller links are selected by default. Controller settings and window
+   and notification settings are optional. The latter includes start minimised,
+   minimise to taskbar, minimise on close, profile change notifications and
+   latency flashes. Startup tasks, drivers and network settings stay unchanged.
+3. Select **Preview**. Check the names, missing actions, programs and macros.
+   Changing any selection requires a new preview. Only import files you trust.
+   An active profile can run matching actions as soon as you confirm.
+4. Select **Import** and confirm. Check the result in **Profile Editor >
+   Special Actions**. Reconnect controllers to pick up imported device settings.
 
-Identical definitions are reused. If the same name describes a different
-action, the existing definition keeps its name. Review the copy marked
-`(imported 1)` or similar and tick it instead if needed. The previous
-`Actions.xml` is backed up beside it as a `.before-import-….bak` file.
+The assistant leaves the source untouched. It keeps existing rules, links and
+device entries when they conflict. It reuses identical profiles and actions.
+Different items with the same name get a suffix such as `(imported 1)`.
+Incoming references follow the renamed copies. Existing assignments stay
+with the originals. Replaced data files are backed up in
+`Backups/Migration-…` in the current data folder.
 
-If an older save already removed the assignments, use the original profile
-XML to recover them. The action definitions alone cannot tell you which
-profiles used them.
+#### Import or copy profiles individually
+
+Use **Profiles > Import** or copy the old XML files into the current
+`Profiles` folder. Avoid overwriting existing files in Explorer. DS4Windows
+cannot recover a file that Windows has already replaced. The list refreshes
+automatically after you finish editing. Reselect an active profile to load
+external changes. Before rewriting a recognised legacy profile, DS4Windows
+keeps its original bytes under `Backups/Legacy Profiles`. Several forks use
+the same XML format, so a version number alone cannot prove which one wrote it.
+
+If **Missing actions** appears, select **Details** to see the affected profiles,
+then **Import actions** to choose your old `Actions.xml`. You can also use
+**Profile Editor > Special Actions > Import actions**. Exact names reconnect
+automatically, even if you saved the profile before importing its actions.
+For names containing `/`, use the folder assistant or import actions first.
+Older profiles also used that character to separate names.
+
+When importing actions on their own, review any renamed copies and tick the
+ones you want. This path backs up the previous `Actions.xml` beside it as a
+`.before-import-….bak` file.
 
 ## Controller Readings
 

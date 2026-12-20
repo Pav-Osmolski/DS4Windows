@@ -423,10 +423,35 @@
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Export}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
+                                <Button x:Name="migrateProfiles" AutomationProperties.Name="{lex:Loc Strings:MigrationTitle}" ToolTip="{lex:Loc Strings:MigrationHint}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="MigrateProfiles_Click"
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="8,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8DE;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:MigrationTitle}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                             </WrapPanel>
                         </Border>
 
-                        <local:SettingsStorageControl x:Name="settingsStorageControl" Grid.Row="1" />
+                        <StackPanel Grid.Row="1">
+                            <local:SettingsStorageControl x:Name="settingsStorageControl" />
+                            <Border x:Name="missingActionsNotice" Visibility="Collapsed" Style="{StaticResource BridgeCardStyle}" Padding="16,12" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <TextBlock x:Name="missingActionsSummary" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,6" />
+                                        <Button Content="{lex:Loc Strings:ImportSpecialActions}" Click="ImportMissing_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6"/>
+                                        <Button Content="{lex:Loc Strings:UI_45989DE49FB7F66D}" Click="MissingDetails_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6"/>
+                                        <Button Content="{lex:Loc Strings:UI_48845BFF334A50A5}" Click="DismissMissing_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6"/>
+                                    </WrapPanel>
+                                    <TextBox x:Name="missingActionsList" IsReadOnly="True" TextWrapping="Wrap" Visibility="Collapsed"
+                                             MaxHeight="160" VerticalScrollBarVisibility="Auto" Padding="8" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
 
                         <Border x:Name="dupBoxBar" Grid.Row="2" Style="{StaticResource BridgeCardStyle}"
                                 Padding="18" Margin="0,0,0,14" Visibility="Collapsed">

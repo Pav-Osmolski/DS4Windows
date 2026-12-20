@@ -209,7 +209,8 @@ public class ContextualHeaderTests
                 page.Children.Add(toolbar); page.Children.Add(nextSection); host.Children.Add(page);
                 NaturalLayout(host, width);
                 var buttons = ThemeConsistencyValidation.Visuals(toolbar).OfType<Button>().ToArray();
-                Assert.AreEqual(8, buttons.Length);
+                Assert.AreEqual(9, buttons.Length);
+                Assert.IsTrue(buttons.Any(button => button.Name == "migrateProfiles"));
                 foreach (var button in buttons)
                 {
                     Assert.IsFalse(string.IsNullOrWhiteSpace(button.ToolTip?.ToString()), button.Name);

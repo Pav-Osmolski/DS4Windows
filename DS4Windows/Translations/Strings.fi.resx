@@ -7242,4 +7242,21 @@ Varmuuskopiointi : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Kaikki toiminnot on jo asennettu. Muutoksia ei tehty.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Tuodaanko {0} uutta toimintoa? Nämä nimet sisältävät profiilit voivat suorittaa toiminnot heti, myös makrot ja ohjelmat. Tuo vain luotettavia tiedostoja.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Nykyisten toimintojen määritykset säilyvät. Tarkista uudelleennimetyt kopiot ja valitse ne käsin.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Siirrä DS4Windowsista</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Valitse vanha tietokansio, jossa ovat Profiles ja Actions.xml. Samannimiset profiilit nimetään uudelleen.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Ohjainten profiililinkit</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ohjainasetukset</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ikkuna- ja ilmoitusasetukset</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Esikatselu</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Valitse toinen tietokansio.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ohitettu</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Säilytetty</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Lisää</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Puuttuvat toiminnot</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Tarkista</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Ohjelma ei ole käytettävissä</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Tarkista tiedostot ja päivitä esikatselu.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Ei tuotavaa</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Tuo vain luotettavia tiedostoja. Profiilit voivat suorittaa makroja ja ohjelmia heti.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Siirto valmis. Varmuuskopiokansio</value></data>
 </root>

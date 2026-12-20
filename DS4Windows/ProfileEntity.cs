@@ -42,10 +42,15 @@ namespace DS4WinWPF
         public string ModifiedDescription => ModifiedUtc == default ? string.Empty :
             DS4Windows.UiText.Format("Modified {0:g}", ModifiedUtc.ToLocalTime());
 
+        internal bool IsLegacy { get; private set; }
+        internal string[] AssignedActions { get; private set; } = Array.Empty<string>();
+
         internal void RefreshMetadata()
         {
             Summary = DS4Windows.UiText.Get("Controller profile");
             ModifiedUtc = default;
+            IsLegacy = false;
+            AssignedActions = Array.Empty<string>();
             OutputDescription = Summary;
             var loadedAppearance = new DS4Windows.ProfileAppearance();
             try
@@ -58,6 +63,16 @@ namespace DS4WinWPF
                     using var reader = System.Xml.XmlReader.Create(path, new System.Xml.XmlReaderSettings
                         { DtdProcessing = System.Xml.DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 16 * 1024 * 1024 });
                     document.Load(reader);
+                    if (document.DocumentElement is { Name: "DS4Windows" } root)
+                    {
+                        var structured = root["ProfileActionNames"];
+                        var legacy = root["ProfileActions"];
+                        IsLegacy = DS4Windows.LegacyProfile.IsLegacy(root.GetAttribute("app_version"),
+                            root.GetAttribute("config_version"), structured != null, legacy != null);
+                        AssignedActions = DS4Windows.ProfileActionNames.Read(legacy?.InnerText,
+                            structured?.SelectNodes("Action").Cast<System.Xml.XmlNode>().Select(n => n.InnerText),
+                            DS4Windows.Global.GetActions().Select(a => a.name)).ToArray();
+                    }
                     Summary = document.DocumentElement?.SelectSingleNode("OutputContDevice")?.InnerText ?? Summary;
                     if (Enum.TryParse<DS4Windows.OutContType>(Summary, out var output) && Enum.IsDefined(output))
                         Summary = DS4Windows.OutContTypeCompatibility.ToDisplayName(output);

@@ -7215,4 +7215,21 @@
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Усі дії вже встановлено. Змін не внесено.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Імпортувати нові дії ({0})? Профілі з цими назвами дій можуть одразу запускати їх, зокрема макроси й програми. Імпортуйте лише надійні файли.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Наявні дії зберігають свої призначення. Перевірте й виберіть перейменовані копії вручну.</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Перенесення з DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Виберіть стару папку даних із Profiles та Actions.xml. Профілі з однаковими назвами отримають нові назви.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Зв’язки профілів із контролерами</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Налаштування контролерів</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Вікно та сповіщення</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Попередній перегляд</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Виберіть іншу папку даних.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Пропущено</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Збережено</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Додати</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Відсутні дії</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Перевірити</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Програма недоступна</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Перевірте файли й повторіть попередній перегляд.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Немає даних для імпорту</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Імпортуйте лише надійні файли. Профілі можуть одразу запускати макроси й програми.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Перенесення завершено. Папка резервних копій</value></data>
 </root>

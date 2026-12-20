@@ -42,7 +42,16 @@ internal static class SpecialActionImport
     internal static Plan Prepare(Stream source, IReadOnlyList<SpecialAction> existing,
         IEnumerable<string> assignedNames = null)
     {
-        var incoming = Read(source);
+        return Prepare(Read(source), existing, assignedNames);
+    }
+
+    private static bool Equivalent(SpecialAction a, SpecialAction b) =>
+        a != null && a.type == b.type && a.controls == b.controls && a.details == b.details &&
+        a.extra == b.extra && a.delayTime == b.delayTime && a.keyType == b.keyType;
+
+    internal static Plan Prepare(List<SpecialAction> incoming, IReadOnlyList<SpecialAction> existing,
+        IEnumerable<string> assignedNames = null, bool reuseImported = false)
+    {
         var used = existing.Select(a => a.name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         // Never give a conflict the original name of a later action in the file.
         var reserved = incoming.Select(a => a.name).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -57,19 +66,24 @@ internal static class SpecialActionImport
                 // Assignments use exact, case-sensitive names. Never replace a
                 // different program, macro, trigger or key with the same name.
                 var match = existing.Concat(additions).FirstOrDefault(a => a.name == original);
-                if (match != null && match.type == action.type && match.controls == action.controls &&
-                    match.details == action.details && match.extra == action.extra &&
-                    match.delayTime == action.delayTime && match.keyType == action.keyType)
-                    continue;
+                if (Equivalent(match, action)) continue;
 
                 int suffix = 1;
+                bool reused = false;
                 do
                 {
                     string ending = " (imported " + suffix++ + ")";
                     int length = Math.Min(original.Length, 128 - ending.Length);
                     if (char.IsHighSurrogate(original[length - 1])) length--;
                     action.name = original[..length] + ending;
+                    if (reuseImported && !incoming.Any(a => a != action && a.name == action.name) &&
+                        Equivalent(existing.FirstOrDefault(a => a.name == action.name), action))
+                    {
+                        reused = true;
+                        break;
+                    }
                 } while (reserved.Contains(action.name) || !used.Add(action.name));
+                if (reused) continue;
                 renamed.Add(action.name);
             }
             additions.Add(action);
@@ -77,18 +91,28 @@ internal static class SpecialActionImport
         return new Plan(additions, renamed);
     }
 
-    internal static void SaveMerged(string path, IEnumerable<SpecialAction> existing, IEnumerable<SpecialAction> imported)
+    internal static byte[] Serialize(IEnumerable<SpecialAction> actions)
     {
         var store = new BackingStore();
-        store.actions.Clear(); store.actions.AddRange(existing); store.actions.AddRange(imported);
-        var dto = new ActionsDTO(); dto.MapFrom(store);
+        store.actions.Clear();
+        store.actions.AddRange(actions);
+        var dto = new ActionsDTO();
+        dto.MapFrom(store);
+        using var stream = new MemoryStream();
+        using (var writer = XmlWriter.Create(stream, new XmlWriterSettings { Encoding = new UTF8Encoding(false), Indent = true }))
+            new XmlSerializer(typeof(ActionsDTO)).Serialize(writer, dto);
+        return stream.ToArray();
+    }
+
+    internal static void SaveMerged(string path, IEnumerable<SpecialAction> existing, IEnumerable<SpecialAction> imported)
+    {
+        byte[] bytes = Serialize(existing.Concat(imported));
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
             using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
-                using (var writer = XmlWriter.Create(stream, new XmlWriterSettings { Encoding = new UTF8Encoding(false), Indent = true, CloseOutput = false }))
-                    new XmlSerializer(typeof(ActionsDTO)).Serialize(writer, dto);
+                stream.Write(bytes);
                 stream.Flush(true);
             }
             if (File.Exists(path)) File.Replace(temporary, path, path + ".before-import-" + Guid.NewGuid().ToString("N") + ".bak");

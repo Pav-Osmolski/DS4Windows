@@ -62,7 +62,7 @@ public partial class MainWindow
         }
     }
 
-    private bool BeforeSettingsLocationChange()
+    private bool CanChangeProfileFiles()
     {
         if (mainWinVM?.ProfileEditorMode == true || overviewFailedWrites.Count > 0 || overviewDirtyControllerIndices.Count > 0)
         {
@@ -70,6 +70,12 @@ public partial class MainWindow
                 "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
+        return true;
+    }
+
+    private bool BeforeSettingsLocationChange()
+    {
+        if (!CanChangeProfileFiles()) return false;
         if (!Global.Save())
         {
             // A read-only source must still be migratable. Copy the last saved
