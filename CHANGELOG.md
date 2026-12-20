@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.110](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.110) - 2026-12-20
+
+- In **Profile Editor → Gyro → DualShock 3 motion**, enable **Estimate pitch and roll** to smooth out small movements while aiming. Adjust **Motion smoothing** from 0 to 250 ms per profile. The default is 100 ms. **Reduce smoothing during fast movements** is on by default so quick turns stay responsive. Measured yaw is unchanged. Thanks to [@eVenent](https://github.com/eVenent) for describing the choppiness during sustained aiming in [#222](https://github.com/Pav-Osmolski/DS4Windows/issues/222).
+- **Show controller readings** now follows the selected **Axis Config** tab. Compare physical input and processed output on separate trigger bars, see both markers even when they overlap, and check motion readings together. DualShock 3 users can also preview pressure scaling. Overview and Button Mapping now label their previews as physical input. Thanks to [@cyanojar](https://github.com/cyanojar) for the detailed examples and layout suggestions in [#223](https://github.com/Pav-Osmolski/DS4Windows/issues/223).
+- Update the microphone mute light immediately on DualSense and DualSense Edge over Bluetooth, even when controller audio is idle. Thanks to [u/WingQWERTY](https://www.reddit.com/user/WingQWERTY/) for confirming that Windows muted the mic correctly while the light stayed stuck until reconnecting.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). See [PR #224](https://github.com/Pav-Osmolski/DS4Windows/pull/224).
+
 ### [5.0.109](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.109) - 2026-12-19
 
 - Recognize both `ctxusbm.sys` and `ctxusbmon.sys` as Citrix USB Monitor drivers while preserving the USB/IP conflict check. The portable **Install / Repair VIIPER** button now handles the Citrix conflict and missing USB/IP driver, with explicit instructions for continuing after a restart. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for the driver details and for testing the portable repair in [#220](https://github.com/Pav-Osmolski/DS4Windows/issues/220).
