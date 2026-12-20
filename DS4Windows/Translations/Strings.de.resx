@@ -7191,7 +7191,7 @@ Das Backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kartenpositionen sperren</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Karte zum Verschieben ziehen</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Quadrate zeigen die gemessene Beschleunigung, Ringe die X/Z-Ausgabe. Gyro und Y zeigen nur die Eingabe.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Das Quadrat zeigt die Eingabe, der Ring die Profilausgabe. Rot markiert Totzonen und Drift.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Das farbige Quadrat zeigt die Eingabe, das graue die Profilausgabe. Rot markiert Totzonen und Drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-Eingabe und Profilausgabe</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Schließe einen DualShock 3 im SXS-Modus an, um den Tastendruck zu sehen.</value></data>
 </root>

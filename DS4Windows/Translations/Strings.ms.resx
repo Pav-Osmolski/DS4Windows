@@ -7216,7 +7216,7 @@ Sokongan : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kunci kedudukan kad</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Seret untuk mengalihkan kad</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Segi empat menunjukkan input pecutan dan gelang menunjukkan output X/Z. Giroskop dan Y hanya menunjukkan input.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Segi empat menunjukkan input dan gelang menunjukkan output profil. Merah menandakan zon mati dan hanyutan.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Petak berwarna menunjukkan input dan petak kelabu menunjukkan output profil. Merah menandakan zon mati dan hanyutan.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Input X/Z dan output profil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sambungkan DualShock 3 dalam mod SXS untuk melihat tekanan butang.</value></data>
 </root>

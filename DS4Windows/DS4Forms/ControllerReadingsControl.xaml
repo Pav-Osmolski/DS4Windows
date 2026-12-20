@@ -15,6 +15,17 @@
     Foreground="{DynamicResource ForegroundColor}">
     <ScrollViewer x:Name="readingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <ScrollViewer.Resources>
+            <SolidColorBrush x:Key="PlotOutputBrush" Color="#FFABABAB"/>
+            <Style x:Key="PlotOutput" TargetType="Rectangle">
+                <Setter Property="Width" Value="6"/>
+                <Setter Property="Height" Value="6"/>
+                <Setter Property="Fill" Value="{StaticResource PlotOutputBrush}"/>
+            </Style>
+            <Style x:Key="PlotInput" TargetType="Rectangle" BasedOn="{StaticResource PlotOutput}">
+                <Setter Property="Fill" Value="{DynamicResource AccentColor}"/>
+                <Setter Property="Stroke" Value="{StaticResource PlotOutputBrush}"/>
+                <Setter Property="StrokeThickness" Value="0"/>
+            </Style>
             <Style x:Key="TriggerReading" TargetType="ProgressBar">
                 <Setter Property="Maximum" Value="255"/>
                 <Setter Property="Height" Value="8"/>
@@ -66,8 +77,8 @@
                                 <Line X1="0" Y1="65" X2="130" Y2="65" Stroke="{DynamicResource BorderColor}"/>
                                 <Ellipse x:Name="lsDeadEllipse" Width="{Binding Path=Width, ElementName=lsCanvas}" Height="{Binding Path=Height, ElementName=lsCanvas}" Fill="#4FCF1F1F"/>
                                 <Ellipse x:Name="lsDriftEllipse" Width="{Binding Path=Width, ElementName=lsCanvas}" Height="{Binding Path=Height, ElementName=lsCanvas}" Fill="#FFCF1F1F"/>
-                                <Ellipse x:Name="lsMapValRec" Width="12" Height="12" Canvas.Left="59" Canvas.Top="59" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="1.8"/>
-                                <Rectangle x:Name="lsValRec" Width="6" Height="6" Canvas.Left="62" Canvas.Top="62" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle x:Name="lsMapValRec" Style="{StaticResource PlotOutput}" Canvas.Left="62" Canvas.Top="62"/>
+                                <Rectangle x:Name="lsValRec" Style="{StaticResource PlotInput}" Canvas.Left="62" Canvas.Top="62"/>
                             </Canvas>
                         </Viewbox>
                         <Grid>
@@ -82,11 +93,11 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="0,0,0,8">
-                                <Rectangle Width="7" Height="7" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle Style="{StaticResource PlotInput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="0,0,0,8">
-                                <Ellipse Width="10" Height="10" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="2"/>
+                                <Rectangle Style="{StaticResource PlotOutput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="X" VerticalAlignment="Center" Grid.Row="1"/>
@@ -109,8 +120,8 @@
                                 <Line X1="0" Y1="65" X2="130" Y2="65" Stroke="{DynamicResource BorderColor}"/>
                                 <Ellipse x:Name="rsDeadEllipse" Width="{Binding Path=Width, ElementName=rsCanvas}" Height="{Binding Path=Height, ElementName=rsCanvas}" Fill="#4FCF1F1F"/>
                                 <Ellipse x:Name="rsDriftEllipse" Width="{Binding Path=Width, ElementName=rsCanvas}" Height="{Binding Path=Height, ElementName=rsCanvas}" Fill="#FFCF1F1F"/>
-                                <Ellipse x:Name="rsMapValRec" Width="12" Height="12" Canvas.Left="59" Canvas.Top="59" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="1.8"/>
-                                <Rectangle x:Name="rsValRec" Width="6" Height="6" Canvas.Left="62" Canvas.Top="62" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle x:Name="rsMapValRec" Style="{StaticResource PlotOutput}" Canvas.Left="62" Canvas.Top="62"/>
+                                <Rectangle x:Name="rsValRec" Style="{StaticResource PlotInput}" Canvas.Left="62" Canvas.Top="62"/>
                             </Canvas>
                         </Viewbox>
                         <Grid>
@@ -125,11 +136,11 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="0,0,0,8">
-                                <Rectangle Width="7" Height="7" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle Style="{StaticResource PlotInput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="0,0,0,8">
-                                <Ellipse Width="10" Height="10" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="2"/>
+                                <Rectangle Style="{StaticResource PlotOutput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="X" VerticalAlignment="Center" Grid.Row="1"/>
@@ -151,8 +162,8 @@
                                 <Line X1="65" Y1="0" X2="65" Y2="130" Stroke="{DynamicResource BorderColor}"/>
                                 <Line X1="0" Y1="65" X2="130" Y2="65" Stroke="{DynamicResource BorderColor}"/>
                                 <Ellipse x:Name="sixAxisDeadEllipse" Width="{Binding Path=Width, ElementName=sixaxisCanvas}" Height="{Binding Path=Height, ElementName=sixaxisCanvas}" Fill="#FFCF1F1F"/>
-                                <Ellipse x:Name="sixAxisMapValRec" Width="12" Height="12" Canvas.Left="59" Canvas.Top="59" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="1.8"/>
-                                <Rectangle x:Name="sixAxisValRec" Width="6" Height="6" Canvas.Left="62" Canvas.Top="62" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle x:Name="sixAxisMapValRec" Style="{StaticResource PlotOutput}" Canvas.Left="62" Canvas.Top="62"/>
+                                <Rectangle x:Name="sixAxisValRec" Style="{StaticResource PlotInput}" Canvas.Left="62" Canvas.Top="62"/>
                                 <Ellipse x:Name="gyroCalEllipse" Fill="#FF1FCF1F" Height="32" Canvas.Left="90" Canvas.Top="10" Width="32" Visibility="Hidden"/>
                             </Canvas>
                         </Viewbox>
@@ -168,11 +179,11 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="0,0,0,8">
-                                <Rectangle Width="7" Height="7" Fill="{DynamicResource AccentColor}"/>
+                                <Rectangle Style="{StaticResource PlotInput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="0,0,0,8">
-                                <Ellipse Width="10" Height="10" Stroke="{DynamicResource ForegroundColor}" StrokeThickness="2"/>
+                                <Rectangle Style="{StaticResource PlotOutput}"/>
                                 <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Margin="5,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="X" VerticalAlignment="Center" Grid.Row="1"/>

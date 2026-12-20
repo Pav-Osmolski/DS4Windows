@@ -7193,7 +7193,7 @@ i backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Zablokuj pozycje kart</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Przeciągnij, aby przenieść kartę</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kwadraty pokazują odczyty przyspieszenia, a okręgi wyjście X/Z. Żyroskop i oś Y pokazują tylko wejście.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kwadrat oznacza wejście, a okrąg wyjście profilu. Czerwony kolor wskazuje martwe strefy i dryf.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kolorowy kwadrat wskazuje sygnał wejściowy, a szary sygnał wyjściowy profilu. Czerwień oznacza martwe strefy i dryf.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Wejście X/Z i wyjście profilu</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Podłącz kontroler DualShock 3 w trybie SXS, aby zobaczyć siłę nacisku przycisków.</value></data>
 </root>

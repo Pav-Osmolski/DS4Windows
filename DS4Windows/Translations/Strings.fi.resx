@@ -7216,7 +7216,7 @@ Varmuuskopiointi : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lukitse korttien sijainnit</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Siirrä korttia vetämällä</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Neliöt näyttävät kiihtyvyyden syötteen ja renkaat X/Z-tuloksen. Gyro ja Y näyttävät vain syötteen.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Neliö näyttää syötteen ja rengas profiilin tuloksen. Punainen osoittaa kuolleet alueet ja ajelehtimisen.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Värillinen neliö näyttää syötteen ja harmaa neliö profiilin lähdön. Punainen osoittaa kuolleet alueet ja ajautumisen.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-syöte ja profiilin tulos</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Näet painikkeiden paineen liittämällä DualShock 3 -ohjaimen SXS-tilassa.</value></data>
 </root>

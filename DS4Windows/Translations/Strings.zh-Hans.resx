@@ -7360,7 +7360,7 @@
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>锁定卡片位置</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖动以移动卡片</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>方块表示加速度输入，圆环表示 X/Z 输出。陀螺仪和 Y 轴仅显示输入。</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>方块表示输入，圆环表示配置文件输出。红色表示死区和漂移。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>彩色方块表示输入，灰色方块表示配置文件的输出。红色表示死区和漂移。</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 输入和配置文件输出</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式连接 DualShock 3 即可查看按键压力。</value></data>
 </root>

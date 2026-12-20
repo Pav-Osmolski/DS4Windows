@@ -3238,7 +3238,10 @@ namespace DS4WinWPF.DS4Forms
         }
 
         private void AxisReadingsToggle_Changed(object sender, RoutedEventArgs e)
-            => RefreshControllerReadingsPresentation();
+        {
+            Global.ShowAxisReadings = axisReadingsToggle.IsChecked == true;
+            RefreshControllerReadingsPresentation();
+        }
 
         private void AxisContentArea_SizeChanged(object sender, SizeChangedEventArgs e)
         {

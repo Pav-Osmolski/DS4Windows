@@ -7190,7 +7190,7 @@ A háttérben: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kártyapozíciók zárolása</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Húzással mozgathatja a kártyát</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>A négyzetek a gyorsulás bemenetét, a körök az X/Z kimenetet jelzik. A giroszkóp és az Y tengely csak bemenetet mutat.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>A négyzet a bemenetet, a kör a profil kimenetét jelzi. A piros a holtzónákat és a sodródást mutatja.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>A színes négyzet a bemenetet, a szürke a profil kimenetét jelzi. A piros a holtzónákat és a sodródást mutatja.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z bemenet és profilkimenet</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>A gombnyomás erősségének megtekintéséhez csatlakoztass egy DualShock 3 vezérlőt SXS módban.</value></data>
 </root>

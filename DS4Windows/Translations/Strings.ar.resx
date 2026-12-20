@@ -7197,7 +7197,7 @@ Backup : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>قفل مواضع البطاقات</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>اسحب لنقل البطاقة</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>تُظهر المربعات دخل التسارع والحلقات خرج X/Z. يعرض الجيروسكوب والمحور Y الدخل فقط.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>المربع للدخل والحلقة للخرج بعد تطبيق ملف التعريف. يشير الأحمر إلى المناطق الميتة والانحراف.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>يعرض المربع الملوّن الإدخال ويعرض المربع الرمادي إخراج ملف التعريف. يشير الأحمر إلى المناطق الميتة والانحراف.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>دخل X/Z وخرج ملف التعريف</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>وصّل DualShock 3 في وضع SXS لعرض ضغط الأزرار.</value></data>
 </root>

@@ -7216,7 +7216,7 @@ Le backup : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Verrouiller la position des cartes</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Faire glisser pour déplacer la carte</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Les carrés indiquent l’accélération mesurée et les anneaux la sortie X/Z. Le gyroscope et l’axe Y affichent uniquement l’entrée.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Le carré indique l’entrée et l’anneau la sortie du profil. Le rouge signale les zones mortes et la dérive.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Le carré de couleur indique l’entrée et le carré gris la sortie du profil. Le rouge indique les zones mortes et la dérive.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrée X/Z et sortie du profil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Connectez une DualShock 3 en mode SXS pour voir la pression sur les touches.</value></data>
 </root>

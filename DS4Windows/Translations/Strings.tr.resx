@@ -7216,7 +7216,7 @@ backup için: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kart konumlarını kilitle</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kartı taşımak için sürükleyin</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kareler ivme girişini, halkalar X/Z çıkışını gösterir. Jiroskop ve Y yalnızca girişi gösterir.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kare girişi, halka profil çıkışını gösterir. Kırmızı renk ölü bölgeleri ve kaymayı belirtir.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Renkli kare girişi, gri kare profil çıkışını gösterir. Kırmızı, ölü bölgeleri ve kaymayı belirtir.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z girişi ve profil çıkışı</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Tuş basıncını görmek için SXS modunda bir DualShock 3 bağlayın.</value></data>
 </root>

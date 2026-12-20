@@ -7222,7 +7222,7 @@ De backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kaartposities vergrendelen</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Sleep om de kaart te verplaatsen</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Vierkanten tonen de gemeten versnelling en ringen de X/Z-uitvoer. De gyroscoop en Y tonen alleen invoer.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het vierkant toont de invoer en de ring de profieluitvoer. Rood markeert dode zones en drift.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het gekleurde vierkant toont de invoer en het grijze vierkant de profieluitvoer. Rood markeert dode zones en drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-invoer en profieluitvoer</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sluit een DualShock 3 in SXS-modus aan om de druk op de knoppen te zien.</value></data>
 </root>

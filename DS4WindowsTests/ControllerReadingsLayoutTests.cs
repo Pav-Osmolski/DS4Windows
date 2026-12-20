@@ -49,9 +49,31 @@ public sealed class ControllerReadingsLayoutTests
             raw.Motion.accelX = 128;
             mapped.Motion.outputAccelX = -128;
             readings.UpdateMotion(raw.Motion, mapped.Motion);
+            foreach (string name in new[] { "ls", "rs", "sixAxis" })
+            {
+                var input = (System.Windows.Shapes.Rectangle)readings.FindName(name + "ValRec");
+                var output = (System.Windows.Shapes.Rectangle)readings.FindName(name + "MapValRec");
+                Assert.AreEqual(6d, input.Width);
+                Assert.AreEqual(input.Width, input.Height);
+                Assert.AreEqual(input.Width, output.Width);
+                Assert.AreEqual(input.Height, output.Height);
+                Assert.AreEqual(Color.FromRgb(171, 171, 171), ((SolidColorBrush)output.Fill).Color);
+            }
+            var point = (System.Windows.Shapes.Rectangle)readings.FindName("sixAxisValRec");
+            var result = (System.Windows.Shapes.Rectangle)readings.FindName("sixAxisMapValRec");
+            Assert.AreEqual(127d, Canvas.GetLeft(point));
+            Assert.AreEqual(-3d, Canvas.GetLeft(result));
+            Assert.AreEqual(0d, point.StrokeThickness);
             Assert.AreEqual(171d, Canvas.GetLeft((FrameworkElement)readings.FindName("accelXInput")));
             Assert.AreEqual(0d, Canvas.GetLeft((FrameworkElement)readings.FindName("accelXOutput")));
             Assert.AreEqual(-128, ((Label)readings.FindName("sixAxisXOutValLb")).Content);
+            mapped.Motion.outputAccelX = raw.Motion.accelX;
+            readings.UpdateMotion(raw.Motion, mapped.Motion);
+            Assert.AreEqual(Canvas.GetLeft(point), Canvas.GetLeft(result));
+            Assert.AreEqual(1d, point.StrokeThickness);
+            mapped.Motion.outputAccelX = 100;
+            readings.UpdateMotion(raw.Motion, mapped.Motion);
+            Assert.AreEqual(0d, point.StrokeThickness);
             readings.SelectAxisCategory(ControllerReadingsControl.AxisCategory.Pressure);
             Expect("pressureCard");
             var range = new DS4Windows.DS3ButtonPressureSettings();

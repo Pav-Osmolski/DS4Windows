@@ -8693,7 +8693,7 @@ X axis: {0}, Y axis: {1}</value>
     <value>Squares show acceleration input. Rings show X/Z output. Gyro and Y show input only.</value>
   </data>
   <data name="ReadingsMarkerGuide" xml:space="preserve">
-    <value>The square shows input and the ring shows profile output. Red marks dead zones and drift.</value>
+    <value>The coloured square shows input and the grey square shows profile output. Red marks dead zones and drift.</value>
   </data>
   <data name="ReadingsMotionComparison" xml:space="preserve">
     <value>X/Z input and profile output</value>
