@@ -54,8 +54,9 @@ or a combination of both.
 
 Choose **New Action**, give it a descriptive name, select its trigger combination
 and configure the action. Then check its **Enabled** box for this profile.
-Select a row to **Edit Action** or **Remove Action**; use **Export actions** to
-share or back up an export. Save the profile after changing its enabled actions.
+Select a row to **Edit Action** or **Remove Action**. Use **Export actions** to
+back up definitions and **Import actions** to load them. Save the profile after
+changing its enabled actions.
 
 Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
 including letters, modifiers, F1 to F24, numpad and media keys.
@@ -115,6 +116,11 @@ the original profile to recover its selections.
 
 #### Migrate a folder
 
+If you are switching from Ryochan7, [set up separate data folders first](getting-started.md#moving-from-another-fork).
+Use **Back up all** under **Profiles > Settings & profiles** if you also want
+a complete snapshot of your current settings. The toolbar’s **Migrate** button
+imports from a folder. **Restore backup** takes a ZIP created by **Back up all**.
+
 1. Open **Profiles > Migrate**. Select the old data folder
    containing `Profiles` and `Actions.xml`. Use a backup if both copies share
    the same AppData folder.
@@ -135,6 +141,13 @@ Different items with the same name get a suffix such as `(imported 1)`.
 Incoming references follow the renamed copies. Existing assignments stay
 with the originals. Replaced data files are backed up in
 `Backups/Migration-…` in the current data folder.
+
+For example, if both folders contain different profiles named `Default`, the
+old one becomes `Default (imported 1)` when that name is available. A new game
+rule from the backup will use that copy. Select **Compare** on the Profiles
+page to check the differences. If the preview shows a missing program, check
+its path before using the profile. If a destination changes during review,
+preview again before importing.
 
 #### Import or copy profiles individually
 

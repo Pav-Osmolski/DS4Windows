@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.112](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.112) - 2026-12-20
+
+- Open **Profiles > Migrate** to preview profiles, Special Actions, Auto Profiles and controller links from an older DS4Windows data folder. The assistant keeps existing profiles and actions, renames conflicting copies and updates their incoming references. Controller settings and selected window and notification preferences are optional.
+- Copied an old profile before bringing over its actions? The Profiles page now flags missing actions. Choose **Details** to see which profiles need them, then **Import actions** to load the old `Actions.xml`. Saving a profile keeps its missing assignments. Thanks to [u/MusicInTheAir55](https://www.reddit.com/user/MusicInTheAir55/) for reporting the lost assignments when moving from Ryochan7.
+- The profile list refreshes when you add, edit, rename or remove XML files outside DS4Windows. Before rewriting a recognised legacy profile, DS4Windows saves a copy under `Backups/Legacy Profiles`.
+- Special Actions rows now stay the same height. Hover over shortened text to read it in full. Thanks to [u/MusicInTheAir55](https://www.reddit.com/user/MusicInTheAir55/) for suggesting this improvement.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows. See [PR #228](https://github.com/Pav-Osmolski/DS4Windows/pull/228).
+
 ### [5.0.111](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.111) - 2026-12-20
 
 - In **Profiles**, select a profile and choose **Compare** to see what differs from another saved profile or from **Factory defaults**. Search by setting or value and copy the differences you see. **Find duplicates** checks all saved profiles and shows known uses, so you can review matches before deciding what to keep. Thanks to [@pawrequest](https://github.com/pawrequest) for the idea in [#225](https://github.com/Pav-Osmolski/DS4Windows/issues/225).
