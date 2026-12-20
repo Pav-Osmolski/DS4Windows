@@ -592,7 +592,7 @@ Desativado:
     <value>Minimizar para a Barra de Tarefas</value>
   </data>
   <data name="MinimizeToTaskbarTip" xml:space="preserve">
-    <value>Minimizar para a Barra de Tarefas em vez da Bandeja do Sistema</value>
+    <value>Minimizar para a Barra de Tarefas em vez da Bandeja do Sistema.</value>
   </data>
   <data name="OutputSlots" xml:space="preserve">
     <value>Slots de Saída</value>
@@ -1741,7 +1741,7 @@ Para configurar via Bluetooth (opcional): mantenha pressionados os botões PS e 
     <value>Escolha uma cor temporária para a barra de luz</value>
   </data>
   <data name="UI_0F1E5C07276841E3" xml:space="preserve">
-    <value>Instruções de captura</value>
+    <value>Instruções de Captura</value>
   </data>
   <data name="UI_0F34CC054CC2FB26" xml:space="preserve">
     <value>Outra instância do DS4Windows foi iniciada antes. Esta inicialização foi cancelada.</value>
@@ -3288,7 +3288,7 @@ Backup: </value>
     <value>Reinicie o DS4Windows e o VIIPER para aplicar. Use 'Abrir Pasta de Registros' para encontrar viiper-debug.log. O registro de pacotes brutos permanece desativado.</value>
   </data>
   <data name="UI_635AE219AD13DC71" xml:space="preserve">
-    <value>Informar um problema</value>
+    <value>Informar um Problema</value>
   </data>
   <data name="UI_639A40E82B9A96F0" xml:space="preserve">
     <value>Conexão</value>
@@ -6273,7 +6273,7 @@ Backup: </value>
   </value>
   </data>
   <data name="UI_FF2E191E58860B73" xml:space="preserve">
-    <value>Limpar registros armazenados</value>
+    <value>Limpar Registros Armazenados</value>
   </data>
   <data name="UI_FF4D329282BD0BAE" xml:space="preserve">
     <value>{0}: salvo neste PC e aplicado a esta conexão do controle.</value>
