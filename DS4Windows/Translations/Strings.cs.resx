@@ -7183,4 +7183,8 @@ Zálohování : </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Pravý sloupec</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Uzamknout polohu karet</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Přetáhněte kartu</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Čtverce ukazují vstup zrychlení a kroužky výstup X/Z. Gyroskop a osa Y ukazují jen vstup.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Čtverec značí vstup a kroužek výstup profilu. Červená označuje mrtvé zóny a drift.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Vstup X/Z a výstup profilu</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Pro zobrazení tlaku na tlačítka připojte DualShock 3 v režimu SXS.</value></data>
 </root>

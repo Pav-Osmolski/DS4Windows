@@ -176,6 +176,12 @@ namespace DS4WinWPF.DS4Forms
         {
             axisReadingsToggle = e.Find<CheckBox>("axisReadingsToggle");
             axisReadingsHost = e.Find<ContentControl>("axisReadingsHost");
+            foreach (var category in Enum.GetValues<ControllerReadingsControl.AxisCategory>())
+            {
+                var button = e.Find<RadioButton>($"profileAxis{(int)category}Nav");
+                button.Checked += (_, _) => conReadingsUserCon.SelectAxisCategory(category);
+                if (button.IsChecked == true) conReadingsUserCon.SelectAxisCategory(category);
+            }
             axialLSStickControl = e.Find<AxialStickUserControl>("axialLSStickControl");
             lsOuterBindLb = e.Find<Label>("lsOuterBindLb");
             axialRSStickControl = e.Find<AxialStickUserControl>("axialRSStickControl");

@@ -118,10 +118,14 @@ combining actions that also control triggers.
 Use the live cards to check battery, observed physical report interval, sticks,
 triggers, motion sensors and the first touchpad contact.
 
-- **Input** is the physical reading; **Output** is the profile-mapped value.
-- Blue plot markers represent input, gray markers output, and red areas show
-  dead zones or drift.
-- Sensor bars are read-only. Change response settings in Axis Config or Gyro.
+- **Input** shows the physical reading. **Output** shows how the profile
+  processes that axis before button remapping. Overview and Button Mapping
+  show physical input only.
+- Squares show input, rings show output, and red areas mark dead zones or
+  drift. When the values match, the square sits inside the ring.
+- Each trigger has separate input and output bars on the same 0–255 scale.
+- The motion plot and acceleration bars compare X and Z. Y acceleration
+  and the three gyro rates show sensor input only.
 - The observed report interval is not end-to-end game latency.
 
 For stick drift, first leave the stick untouched and inspect Input, then compare
@@ -132,14 +136,16 @@ Output after changing its dead zone. Choose the readout controller under
 
 ![Axis Config with left-stick response settings](images/site/profile-editor-axis-config.webp)
 
-Choose **Left stick**, **Right stick**, **Triggers** or **Motion axes**. Begin with
-the normal output mode before tuning response.
+Choose **Left stick**, **Right stick**, **Triggers** or **Motion-axis response**.
+Begin with the normal output mode before tuning response.
 
 Enable **Show controller readings** to compare live Input/Output while adjusting
-axes. In wide windows the readings sit to the left of the controls; in narrow
-windows they stack below them. Both regions scroll independently. Turning it off
+axes. The dock follows the selected tab. **Pressure-sensitive buttons** shows
+how the configured pressure range scales DualShock 3 inputs for analogue
+assignments. The readings sit to the left of the controls in wide windows
+and stack below them in narrow windows. Both regions scroll independently. Turning it off
 restores the full settings width. The separate Controller Readings page remains
-available; the dock uses the same live view and calibration markers.
+available with all the usual readings together.
 
 | Setting group | What to adjust |
 | --- | --- |
@@ -254,8 +260,10 @@ ordinary mouse/stick aiming by themselves.
 
 A DualShock 3 measures yaw directly. To use estimated pitch and roll as well,
 enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
-Your selected gyro mode and activation settings still apply. Quick hand
-movements can affect the estimate because it uses the accelerometer.
+DS4Windows smooths the estimated rates over time so repeated sensor samples
+produce steadier aim. Your selected gyro mode and activation settings still
+apply. Quick hand movements can affect the estimate because it uses the
+accelerometer.
 
 With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
 emulated output, DS4Windows also passes the physical motion readings to the

@@ -7187,4 +7187,8 @@ Backup : </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>右の列</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>カードの位置を固定する</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>ドラッグしてカードを移動</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>四角は加速度の入力、リングは X/Z の出力です。ジャイロと Y 軸は入力のみ表示します。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>四角は入力、リングはプロファイルの出力です。赤はデッドゾーンとドリフトを示します。</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 入力とプロファイル出力</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>ボタンの押し込みの強さを表示するには、DualShock 3 を SXS モードで接続してください。</value></data>
 </root>

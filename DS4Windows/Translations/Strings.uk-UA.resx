@@ -7183,4 +7183,8 @@
   <data name="OverviewRightColumn" xml:space="preserve"><value>Правий стовпець</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закріпити позиції карток</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетягніть картку, щоб перемістити її</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Квадрати показують вхідні значення прискорення, кільця — вихід X/Z. Для гіроскопа й осі Y показано лише вхід.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Квадрат показує вхід, кільце — вихід профілю. Червоним позначено мертві зони й дрейф.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вхід X/Z і вихід профілю</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Підключіть DualShock 3 у режимі SXS, щоб побачити силу натискання кнопок.</value></data>
 </root>

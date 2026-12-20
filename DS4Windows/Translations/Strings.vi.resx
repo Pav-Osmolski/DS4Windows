@@ -7188,4 +7188,8 @@ Backup : </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Cột phải</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Khóa vị trí thẻ</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kéo để di chuyển thẻ</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Hình vuông chỉ đầu vào gia tốc, vòng tròn chỉ đầu ra X/Z. Con quay hồi chuyển và trục Y chỉ hiển thị đầu vào.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Hình vuông chỉ đầu vào và vòng tròn chỉ đầu ra của hồ sơ. Màu đỏ đánh dấu vùng chết và độ trôi.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Đầu vào X/Z và đầu ra hồ sơ</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Kết nối DualShock 3 ở chế độ SXS để xem lực nhấn nút.</value></data>
 </root>

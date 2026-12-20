@@ -7212,4 +7212,8 @@ Example: whyme_DS4Windows</value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Δεξιά στήλη</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Κλείδωμα θέσεων καρτών</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Σύρετε για μετακίνηση της κάρτας</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Τα τετράγωνα δείχνουν την είσοδο επιτάχυνσης και οι κύκλοι την έξοδο X/Z. Το γυροσκόπιο και ο άξονας Y δείχνουν μόνο είσοδο.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Το τετράγωνο δείχνει την είσοδο και ο κύκλος την έξοδο του προφίλ. Το κόκκινο δείχνει νεκρές ζώνες και απόκλιση.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Είσοδος X/Z και έξοδος προφίλ</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Συνδέστε ένα DualShock 3 σε λειτουργία SXS για να δείτε την πίεση των κουμπιών.</value></data>
 </root>

@@ -7208,4 +7208,8 @@ Untuk backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Kolom kanan</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kunci posisi kartu</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Seret untuk memindahkan kartu</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kotak menunjukkan masukan percepatan dan lingkaran menunjukkan keluaran X/Z. Giroskop dan Y hanya menampilkan masukan.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kotak menunjukkan masukan dan lingkaran menunjukkan keluaran profil. Merah menandai zona mati dan pergeseran.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Masukan X/Z dan keluaran profil</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Hubungkan DualShock 3 dalam mode SXS untuk melihat tekanan tombol.</value></data>
 </root>

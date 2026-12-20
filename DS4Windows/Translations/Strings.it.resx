@@ -7184,4 +7184,8 @@ Il backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Colonna destra</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Blocca le posizioni delle schede</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Trascina per spostare la scheda</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>I quadrati indicano l’accelerazione in ingresso e gli anelli l’uscita X/Z. Il giroscopio e l’asse Y mostrano solo l’ingresso.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Il quadrato indica l’ingresso e l’anello l’uscita del profilo. Il rosso indica zone morte e deriva.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Ingresso X/Z e uscita del profilo</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Collega un DualShock 3 in modalità SXS per vedere la pressione sui tasti.</value></data>
 </root>

@@ -7224,4 +7224,8 @@
   <data name="OverviewRightColumn" xml:space="preserve"><value>Правый столбец</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закрепить позиции карточек</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетащите карточку, чтобы переместить её</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Квадраты показывают входные значения ускорения, кольца — выход X/Z. Для гироскопа и оси Y показан только вход.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Квадрат показывает вход, кольцо — выход профиля. Красным отмечены мёртвые зоны и дрейф.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вход X/Z и выход профиля</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Подключите DualShock 3 в режиме SXS, чтобы увидеть силу нажатия кнопок.</value></data>
 </root>

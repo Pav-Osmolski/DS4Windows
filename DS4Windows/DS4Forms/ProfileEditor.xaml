@@ -636,7 +636,7 @@
                         <RadioButton Content="{lex:Loc Strings:UI_674E595229EA2709}" GroupName="ProfileAxisCategory" IsChecked="True" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis0Nav"/>
                         <RadioButton Content="{lex:Loc Strings:UI_20FCDBFB7BC65BDC}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis1Nav"/>
                         <RadioButton Content="{lex:Loc Strings:UI_E62F2148A64D96BB}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis2Nav"/>
-                        <RadioButton Content="{lex:Loc Strings:UI_EDF61AF9E1947310}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis3Nav"/>
+                        <RadioButton Content="{lex:Loc Strings:UI_958CAB00DD11AF81}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis3Nav"/>
                         <RadioButton Content="{lex:Loc Strings:DS3PressureButtonsTitle}" GroupName="ProfileAxisCategory" IsChecked="False"
                                      Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis4Nav"/>
                         <CheckBox x:Name="axisReadingsToggle" Content="{lex:Loc Strings:UI_F329ED2091EA8DAE}"
