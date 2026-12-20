@@ -68,10 +68,10 @@
     <value>Adicionar Programas</value>
   </data>
   <data name="ALocactionNeeded" xml:space="preserve">
-    <value>Um local precisa ser escolhido para continuar</value>
+    <value>É necessário escolher um local para continuar.</value>
   </data>
   <data name="AlwaysRainbow" xml:space="preserve">
-    <value>Modo Arco-íris Sempre Ativo</value>
+    <value>Modo Arco-íris Permanente</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
     <value>Atribuir ao Controle *number*</value>
@@ -80,19 +80,19 @@
     <value>Bateria: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
-    <value>Funciona melhor com o lado direito configurado como função de mouse</value>
+    <value>Recomendado usar o lado direito como função de mouse</value>
   </data>
   <data name="Browse" xml:space="preserve">
     <value>Procurar...</value>
   </data>
   <data name="BTPollRate" xml:space="preserve">
-    <value>Determina a taxa de leitura usada pelo hardware DS4 quando conectado via Bluetooth. (Aplicada ao salvar o perfil)</value>
+    <value>Determina a taxa de leitura usada pelo controle DS4 quando conectado via Bluetooth. (Aplicada ao salvar o perfil)</value>
   </data>
   <data name="CannotMoveFiles" xml:space="preserve">
     <value>Não é possível mover os arquivos para o novo local. Renomeie a pasta DS4Tool para "DS4Windows"</value>
   </data>
   <data name="CannotWriteHere" xml:space="preserve">
-    <value>Não é possível escrever no local atual. Copiar as configurações para appdata?</value>
+    <value>Não é possível gravar no local atual. Deseja copiar as configurações para AppData?</value>
   </data>
   <data name="ChargeController" xml:space="preserve">
     <value>Carregar a Bateria</value>
@@ -113,7 +113,7 @@
     <value>Fechar o DS4Windows?</value>
   </data>
   <data name="CloseMinimize" xml:space="preserve">
-    <value>Fechar a janela principal minimiza o aplicativo. Para encerrar o aplicativo, use o ícone da área de notificação</value>
+    <value>Fechar a janela principal minimiza o aplicativo. Para sair, use o ícone da área de notificação.</value>
   </data>
   <data name="Color" xml:space="preserve">
     <value>Cor</value>
@@ -137,7 +137,7 @@
     <value>O controle *Mac address* foi removido ou perdeu a conexão</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
-    <value>Cópia concluída. Reinicie o DS4Windows e remova as configurações da pasta do programa</value>
+    <value>Cópia concluída. Reinicie o DS4Windows e remova as configurações do diretório do programa.</value>
   </data>
   <data name="CopyFullColor" xml:space="preserve">
     <value>Clique para copiar a cor completa</value>
@@ -189,28 +189,28 @@
     <value>Alternar para *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
-    <value>5º Botão do Mouse para Baixo</value>
+    <value>Pressionar o 5º Botão do Mouse</value>
   </data>
   <data name="FifthMouseUp" xml:space="preserve">
-    <value>5º Botão do Mouse para Cima</value>
+    <value>Soltar o 5º Botão do Mouse</value>
   </data>
   <data name="FlashAtTip" xml:space="preserve">
     <value>Clique para alterar a cor do flash. Preto = cor padrão</value>
   </data>
   <data name="FlushHID" xml:space="preserve">
-    <value>Limpar HID</value>
+    <value>Esvaziar HID</value>
   </data>
   <data name="FlushHIDTip" xml:space="preserve">
-    <value>Limpar a fila HID após cada leitura</value>
+    <value>Esvaziar a fila HID após cada leitura</value>
   </data>
   <data name="FoundController" xml:space="preserve">
     <value>Controle encontrado:</value>
   </data>
   <data name="FourthMouseDown" xml:space="preserve">
-    <value>4º Botão do Mouse para Baixo</value>
+    <value>Pressionar o 4º Botão do Mouse</value>
   </data>
   <data name="FourthMouseUp" xml:space="preserve">
-    <value>4º Botão do Mouse para Cima</value>
+    <value>Soltar o 4º Botão do Mouse</value>
   </data>
   <data name="Full" xml:space="preserve">
     <value>Completa</value>
@@ -222,13 +222,13 @@
     <value>Marque para manter o giroscópio ativo enquanto o gatilho estiver pressionado. Desmarque para desativar o giroscópio enquanto o gatilho estiver pressionado.</value>
   </data>
   <data name="GyroX" xml:space="preserve">
-    <value>GyroX, Inclinação para a Esquerda e para a Direita</value>
+    <value>Giroscópio X, inclinação para a esquerda e para a direita</value>
   </data>
   <data name="GyroY" xml:space="preserve">
-    <value>GyroY, Inclinação para Frente e para Trás</value>
+    <value>Giroscópio Y, inclinação para a frente e para trás</value>
   </data>
   <data name="GyroZ" xml:space="preserve">
-    <value>GyroZ, Inclinação para Cima e para Baixo</value>
+    <value>Giroscópio Z, inclinação para cima e para baixo</value>
   </data>
   <data name="Hour" xml:space="preserve">
     <value>hora</value>
@@ -294,10 +294,10 @@
     <value>Criar Novo Perfil</value>
   </data>
   <data name="MultiAction" xml:space="preserve">
-    <value>Botão de Ação Múltipla</value>
+    <value>Botão de Ações Múltiplas</value>
   </data>
   <data name="NA" xml:space="preserve">
-    <value>N/A</value>
+    <value>N/D</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Novo</value>
@@ -324,7 +324,7 @@
     <value>Abrindo o instalador</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Abra Configurações &gt; Componentes e selecione Instalar / Reparar VIIPER.</value>
+    <value>Abra Configurações &gt; Componentes e selecione 'Instalar / Reparar VIIPER'.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Os arquivos dos outros locais serão excluídos</value>
@@ -333,7 +333,7 @@
     <value>Baixe o atualizador agora, coloque-o na pasta de programas e renomeie-o para DS4Updater.exe caso esteja usando a versão x86. Depois, verifique a atualização novamente. Quando esta janela for fechada, o DS4Windows tentará abrir a página de lançamento do DS4Updater.</value>
   </data>
   <data name="PleaseImport" xml:space="preserve">
-    <value>Por favor, importe ou crie um perfil</value>
+    <value>Importe ou crie um perfil.</value>
   </data>
   <data name="PlusNewProfile" xml:space="preserve">
     <value>Novo Perfil</value>
@@ -351,7 +351,7 @@
     <value>Desativar Automaticamente o Bluetooth ao Conectar via USB</value>
   </data>
   <data name="QuitOtherPrograms" xml:space="preserve">
-    <value>Feche os aplicativos que estão usando o controle físico antes de ativar a opção "Usar o HidHide para evitar entrada dupla".</value>
+    <value>Feche os aplicativos que estiverem usando o controle físico antes de ativar a opção 'Usar o HidHide para evitar entrada dupla'.</value>
   </data>
   <data name="RecordText" xml:space="preserve">
     <value>Gravar</value>
@@ -390,13 +390,13 @@
     <value>Calibração da Emulação de Volante Sixaxis</value>
   </data>
   <data name="SASteeringWheelEmulationCalibrateInstruction1" xml:space="preserve">
-    <value>(1) Centralize o controle, mantenha-o firme e pressione "X"</value>
+    <value>(1) Centralize o controle, mantenha-o firme e pressione 'X'.</value>
   </data>
   <data name="SASteeringWheelEmulationCalibrateInstruction2" xml:space="preserve">
-    <value>(2) Gire o controle 90° para a esquerda (ou direita) e pressione "X"</value>
+    <value>(2) Gire o controle 90° para a esquerda (ou direita) e pressione 'X'.</value>
   </data>
   <data name="SASteeringWheelEmulationCalibrateInstruction3" xml:space="preserve">
-    <value>(3) Gire o controle 90° para a direita (ou esquerda) e pressione "X"</value>
+    <value>(3) Gire o controle 90° para a direita (ou esquerda) e pressione 'X'.</value>
   </data>
   <data name="SASteeringWheelEmulationCalibrateInstruction" xml:space="preserve">
     <value>Todos os pontos de calibração são definidos quando a barra de luz fica verde. Ao girar o controle, a barra de luz pisca quando ele chega a um ponto de calibração. Aceite a calibração com o botão OK</value>
@@ -417,7 +417,7 @@
     <value>Iniciar</value>
   </data>
   <data name="Step1" xml:space="preserve">
-    <value>Passo 1: Instale o VIIPER e o USB/IP</value>
+    <value>Etapa 1: Instalar VIIPER e USB/IP</value>
   </data>
   <data name="StopHText" xml:space="preserve">
     <value>Parar Vibração Forte</value>
@@ -429,10 +429,10 @@
     <value>DS4Windows interrompido</value>
   </data>
   <data name="StoppingDS4" xml:space="preserve">
-    <value>Interrompendo os controles de entrada DS4</value>
+    <value>Parando os controles DS4 de entrada</value>
   </data>
   <data name="StoppingX360" xml:space="preserve">
-    <value>Interrompendo os controles de saída virtual</value>
+    <value>Parando os controles virtuais de saída</value>
   </data>
   <data name="StopText" xml:space="preserve">
     <value>Parar</value>
@@ -510,7 +510,7 @@
     <value>O aplicativo DS4Windows está atualizado.</value>
   </data>
   <data name="UseControllerForMapping" xml:space="preserve">
-    <value>Você também pode usar o controle para alterar os comandos</value>
+    <value>Você também pode usar o controle para alterar os mapeamentos</value>
   </data>
   <data name="UsingExclusive" xml:space="preserve">
     <value>Usando o Modo Exclusivo</value>
@@ -543,7 +543,7 @@
     <value>Ativa o servidor UDP. Endereço e porta de escuta do servidor. Opções de endereço: 127.0.0.1 somente para localhost | 0.0.0.0 todos os endereços | Nome de host ou endereço IP específico.</value>
   </data>
   <data name="AutoProfilePathAndWindowTitleEditTip" xml:space="preserve">
-    <value>^ABC = Corresponde ao início da string (^) | ABC$ = Corresponde ao final da string ($) | *ABC = Contém uma string (*)</value>
+    <value>^ABC = Corresponde ao início da string (^) | ABC$ = Corresponde ao fim da string ($) | *ABC = Contém uma string (*)</value>
   </data>
   <data name="ShowAutoProfileDebugLogTip" xml:space="preserve">
     <value>Se ativado, a página Registro mostra mensagens detalhadas sobre eventos de perfil automático.</value>
@@ -597,6 +597,6 @@
     <value>Não foi possível renomear o perfil. O nome não foi alterado. Verifique as permissões do arquivo ou se outro programa está usando-o.</value>
   </data>
   <data name="ResolvePendingProfileSave" xml:space="preserve">
-    <value>Este perfil possui alterações não salvas na Visão geral. Tente novamente ou descarte os salvamentos pendentes em Visão geral antes de editar ou renomear o perfil.</value>
+    <value>Este perfil tem alterações não salvas na Visão Geral. Tente salvar novamente ou descarte as alterações pendentes na Visão Geral antes de editá-lo ou renomeá-lo.</value>
   </data>
 </root>
