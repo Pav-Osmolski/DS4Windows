@@ -6823,6 +6823,11 @@ Untuk backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Gunakan input Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Kelola driver bersama…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Salin diagnostik komponen</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Penerusan gerakan DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Penghalusan gerakan</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Nilai tinggi menstabilkan bidikan. Nilai rendah mempercepat respons. Atur ke 0 untuk menonaktifkan penghalusan.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kurangi penghalusan saat bergerak cepat</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Gunakan akselerometer DualShock 3 untuk membidik dengan mulus dengan memiringkan kontroler ke atas, ke bawah, atau ke samping.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona mati giroskop</value>
   </data>
@@ -7208,4 +7213,8 @@ Untuk backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Kolom kanan</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kunci posisi kartu</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Seret untuk memindahkan kartu</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kotak menunjukkan masukan percepatan dan lingkaran menunjukkan keluaran X/Z. Giroskop dan Y hanya menampilkan masukan.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kotak menunjukkan masukan dan lingkaran menunjukkan keluaran profil. Merah menandai zona mati dan pergeseran.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Masukan X/Z dan keluaran profil</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Hubungkan DualShock 3 dalam mode SXS untuk melihat tekanan tombol.</value></data>
 </root>

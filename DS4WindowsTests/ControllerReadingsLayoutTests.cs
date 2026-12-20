@@ -12,6 +12,66 @@ namespace DS4WindowsTests;
 public sealed class ControllerReadingsLayoutTests
 {
     [TestMethod]
+    public void DockTracksSelectedCategoryAndReturnsToFullPage()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var readings = new ControllerReadingsControl();
+            void Expect(params string[] names)
+            {
+                var panel = (WrapPanel)readings.FindName("readingsCards");
+                CollectionAssert.AreEqual(names, panel.Children.OfType<Border>()
+                    .Where(card => card.Visibility == Visibility.Visible).Select(card => card.Name).ToArray());
+            }
+
+            readings.SetDockedInAxisConfig(true);
+            Expect("leftStickCard");
+            readings.SelectAxisCategory(ControllerReadingsControl.AxisCategory.RightStick);
+            Expect("rightStickCard");
+            readings.SelectAxisCategory(ControllerReadingsControl.AxisCategory.Triggers);
+            Expect("triggerCard");
+            readings.UpdateTriggers(new DS4Windows.DS4State { L2 = 136, R2 = 255 },
+                new DS4Windows.DS4State { L2 = 90, R2 = 0 });
+            void CheckTrigger(string bar, string label, byte value)
+            {
+                Assert.AreEqual((double)value, ((ProgressBar)readings.FindName(bar)).Value);
+                Assert.AreEqual(value, ((Label)readings.FindName(label)).Content);
+            }
+            CheckTrigger("l2Input", "l2InValLb", 136);
+            CheckTrigger("l2Output", "l2OutValLb", 90);
+            CheckTrigger("r2Input", "r2InValLb", 255);
+            CheckTrigger("r2Output", "r2OutValLb", 0);
+
+            readings.SelectAxisCategory(ControllerReadingsControl.AxisCategory.Motion);
+            Expect("motionCard", "sensorCard");
+            var raw = new DS4Windows.DS4State();
+            var mapped = new DS4Windows.DS4State();
+            raw.Motion.accelX = 128;
+            mapped.Motion.outputAccelX = -128;
+            readings.UpdateMotion(raw.Motion, mapped.Motion);
+            Assert.AreEqual(171d, Canvas.GetLeft((FrameworkElement)readings.FindName("accelXInput")));
+            Assert.AreEqual(0d, Canvas.GetLeft((FrameworkElement)readings.FindName("accelXOutput")));
+            Assert.AreEqual(-128, ((Label)readings.FindName("sixAxisXOutValLb")).Content);
+            readings.SelectAxisCategory(ControllerReadingsControl.AxisCategory.Pressure);
+            Expect("pressureCard");
+            var range = new DS4Windows.DS3ButtonPressureSettings();
+            range.SetRange(10, 80);
+            var pressure = new DS4Windows.DS3ButtonPressure { IsAvailable = true, Cross = 204 };
+            readings.UpdatePressure(pressure, range);
+            var values = (Panel)readings.FindName("pressureValues");
+            Assert.AreEqual(Visibility.Visible, values.Visibility);
+            Assert.AreEqual("204", ((TextBlock)values.Children[4]).Text);
+            Assert.AreEqual("255", ((TextBlock)values.Children[5]).Text);
+            readings.UpdatePressure(default, range);
+            Assert.AreEqual(Visibility.Collapsed, values.Visibility);
+            readings.SetDockedInAxisConfig(false);
+            Expect("leftStickCard", "rightStickCard", "motionCard", "sensorCard", "triggerCard", "touchCard");
+            readings.SetDockedInAxisConfig(true);
+            Expect("pressureCard");
+        });
+    }
+
+    [TestMethod]
     [DataRow("DarkTheme", 480d)]
     [DataRow("DefaultTheme", 480d)]
     [DataRow("DarkTheme", 980d)]
@@ -26,7 +86,6 @@ public sealed class ControllerReadingsLayoutTests
                 Grid root = ProfileAdvancedLayoutTests.Load(theme, "ControllerReadings");
                 ((Label)root.FindName("inputDelayLb")).Content = "Observed physical report interval: 123.456 ms (not end-to-end latency)";
                 ((Label)root.FindName("batteryLvlLb")).Content = "Battery: 100%";
-                ((SolidColorBrush)root.FindName("inpuDelayForeBrush")).Color = ((SolidColorBrush)root.FindResource("ForegroundColor")).Color;
                 foreach (string name in new[] { "lxInValLb", "lxOutValLb", "lyInValLb", "lyOutValLb", "rxInValLb", "rxOutValLb", "ryInValLb", "ryOutValLb", "l2InValLb", "l2OutValLb", "r2InValLb", "r2OutValLb" })
                     ((Label)root.FindName(name)).Content = 255;
                 foreach (string name in new[] { "sixAxisXInValLb", "sixAxisZInValLb", "sixAxisXOutValLb", "sixAxisZOutValLb" })
@@ -37,12 +96,19 @@ public sealed class ControllerReadingsLayoutTests
                     Assert.AreEqual(130d, canvas.Width);
                     Assert.AreEqual(130d, canvas.Height);
                 }
-                foreach (string name in new[] { "l2Slider", "r2Slider" })
+                foreach (string side in new[] { "l2", "r2" })
                 {
-                    var slider = (Slider)root.FindName(name);
-                    slider.Value = 255;
-                    Assert.AreEqual(255d, slider.Maximum);
-                    Assert.IsFalse(slider.IsHitTestVisible, "Live telemetry must not look like an editable setting.");
+                    var input = (ProgressBar)root.FindName(side + "Input");
+                    var output = (ProgressBar)root.FindName(side + "Output");
+                    foreach (var bar in new[] { input, output })
+                    {
+                        Assert.AreEqual(255d, bar.Maximum);
+                        Assert.IsFalse(bar.IsHitTestVisible, "Live telemetry must not look like an editable setting.");
+                    }
+                    input.Value = 136;
+                    output.Value = 90;
+                    ((Label)root.FindName(side + "InValLb")).Content = 136;
+                    ((Label)root.FindName(side + "OutValLb")).Content = 90;
                 }
                 var scroll = root.Children.OfType<ScrollViewer>().Single();
                 foreach (bool end in new[] { false, true })

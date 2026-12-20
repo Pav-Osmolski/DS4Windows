@@ -284,12 +284,48 @@ namespace DS4WindowsTests
                             mode.SelectedIndex = 1;
                             ThemeConsistencyValidation.Layout(content, 640, 600);
                             Assert.IsTrue(distance.IsEnabled, "Controls mode must enable the distance field.");
+                            ValidateDs3Smoothing(editor);
                         }
                     }
                     finally { editor.RetireEditorSession(); }
                 }
             }
             finally { application.Resources.Remove("NoBGHoverBtn"); }
+        }
+
+        private static void ValidateDs3Smoothing(ProfileEditor editor)
+        {
+            const int slot = DS4Windows.Global.TEST_PROFILE_INDEX;
+            var gyro = (DeferredProfilePage)editor.FindName("gyroPage");
+            // The headless editor never opens a profile, which normally supplies this context.
+            gyro.DataContext = typeof(ProfileEditor).GetField("profileSettingsVM",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(editor);
+            gyro.Ready = true;
+            gyro.EnsureContent();
+            var page = (FrameworkElement)gyro.Content;
+            var estimate = (CheckBox)page.FindName("ds3EstimateMotion");
+            var slider = (Slider)page.FindName("ds3SmoothingSlider");
+            var adaptive = (CheckBox)page.FindName("ds3AdaptiveSmoothing");
+            var reset = (Button)page.FindName("ds3ResetSmoothing");
+            ThemeConsistencyValidation.Layout(page, 480, 620);
+            Assert.IsFalse(slider.IsEnabled);
+            estimate.IsChecked = true;
+            Assert.IsTrue(slider.IsEnabled);
+            Assert.AreEqual(100d, slider.Value);
+            Assert.IsTrue(adaptive.IsChecked == true);
+            slider.Value = 0;
+            Assert.AreEqual(0, DS4Windows.Global.Ds3MotionSmoothingMs[slot]);
+            Assert.IsFalse(adaptive.IsEnabled);
+            slider.Value = 250;
+            Assert.IsTrue(adaptive.IsEnabled);
+            adaptive.IsChecked = false;
+            Assert.IsFalse(DS4Windows.Global.Ds3AdaptiveSmoothing[slot]);
+            reset.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(100d, slider.Value);
+            Assert.AreEqual(100, DS4Windows.Global.Ds3MotionSmoothingMs[slot]);
+            Assert.IsFalse(adaptive.IsChecked == true);
+            adaptive.IsChecked = true;
+            estimate.IsChecked = false;
         }
 
         private static void ValidateDualShock3Hover(ProfileEditor editor, string resultsDirectory,

@@ -670,6 +670,29 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public event EventHandler DebouncingMsChanged;
 
+        public int Ds3MotionSmoothingMs
+        {
+            get => Global.Ds3MotionSmoothingMs[device];
+            set
+            {
+                int clamped = Math.Clamp(value, 0, DS3PitchRollEstimator.MaxSmoothingMs);
+                if (clamped == Ds3MotionSmoothingMs) return;
+                Global.Ds3MotionSmoothingMs[device] = clamped;
+                Ds3MotionSmoothingMsChanged?.Invoke(this, EventArgs.Empty);
+                CanAdaptDs3SmoothingChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public event EventHandler Ds3MotionSmoothingMsChanged;
+        public bool CanAdaptDs3Smoothing => Ds3MotionSmoothingMs > DS3PitchRollEstimator.FastWindowMs;
+        public event EventHandler CanAdaptDs3SmoothingChanged;
+
+        public bool Ds3AdaptiveSmoothing
+        {
+            get => Global.Ds3AdaptiveSmoothing[device];
+            set => Global.Ds3AdaptiveSmoothing[device] = value;
+        }
+
         public bool UseDs3PitchRollSim
         {
             get => Global.UseDs3PitchRollSim[device];

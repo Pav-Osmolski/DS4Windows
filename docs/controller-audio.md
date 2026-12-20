@@ -169,7 +169,9 @@ native USB headset path remains separate, as described below.
 In **Profile Editor > Advanced > Audio**, turn on **Mute Button Mutes
 Input/Output** and **Mute controller microphone with mute button**, then save
 the active profile. The speaker mute option also depends on the master toggle.
-**Enable mute button light** controls the indicator separately.
+On DualSense and DualSense Edge, the light follows the selected mute targets
+over USB and Bluetooth, even when no audio is playing. With the master toggle
+off, **Enable mute button light** lets the button toggle the light alone.
 
 Check which microphone your game uses, then test that same input in Windows
 Sound settings with the button muted and unmuted. If the input meter still

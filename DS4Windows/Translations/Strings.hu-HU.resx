@@ -6799,6 +6799,11 @@ A háttérben: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows-bemenet használata</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Megosztott illesztőprogramok kezelése…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Összetevők diagnosztikájának másolása</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense mozgásadatok továbbítása</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Mozgássimítás</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>A magasabb érték stabilabb célzást, az alacsonyabb gyorsabb reakciót ad. A 0 kikapcsolja a simítást.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kevesebb simítás gyors mozgásoknál</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>A DualShock 3 gyorsulásmérőjével finoman célozhatsz a kontroller felfelé, lefelé vagy oldalra döntésével.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Giroszkóp holtzónája</value>
   </data>
@@ -7184,4 +7189,8 @@ A háttérben: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Jobb oszlop</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kártyapozíciók zárolása</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Húzással mozgathatja a kártyát</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>A négyzetek a gyorsulás bemenetét, a körök az X/Z kimenetet jelzik. A giroszkóp és az Y tengely csak bemenetet mutat.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>A négyzet a bemenetet, a kör a profil kimenetét jelzi. A piros a holtzónákat és a sodródást mutatja.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z bemenet és profilkimenet</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>A gombnyomás erősségének megtekintéséhez csatlakoztass egy DualShock 3 vezérlőt SXS módban.</value></data>
 </root>

@@ -3400,6 +3400,11 @@ namespace DS4WinWPF.DS4Forms
             ApplyProfileStep();
         }
 
+        private void ResetDs3Smoothing_Click(object sender, RoutedEventArgs e)
+        {
+            profileSettingsVM.Ds3MotionSmoothingMs = DS3PitchRollEstimator.DefaultSmoothingMs;
+        }
+
         private void GyroCalibration_Click(object sender, RoutedEventArgs e)
         {
             int slot = ResolveControllerContextIndex(deviceNum, profileSettingsVM.FuncDevNum);

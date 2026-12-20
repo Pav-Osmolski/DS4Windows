@@ -6802,6 +6802,11 @@ i backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Użyj wejścia Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Zarządzaj udostępnionymi sterownikami…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiuj dane diagnostyczne składników</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Przekazywanie ruchu DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Wygładzanie ruchu</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Wyższe wartości stabilizują celowanie. Niższe przyspieszają reakcję. Ustaw 0, aby wyłączyć wygładzanie.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Zmniejsz wygładzanie przy szybkich ruchach</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Akcelerometr kontrolera DualShock 3 pozwala płynnie celować, przechylając kontroler w górę, w dół lub na boki.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Martwa strefa żyroskopu</value>
   </data>
@@ -7187,4 +7192,8 @@ i backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Prawa kolumna</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Zablokuj pozycje kart</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Przeciągnij, aby przenieść kartę</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kwadraty pokazują odczyty przyspieszenia, a okręgi wyjście X/Z. Żyroskop i oś Y pokazują tylko wejście.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kwadrat oznacza wejście, a okrąg wyjście profilu. Czerwony kolor wskazuje martwe strefy i dryf.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Wejście X/Z i wyjście profilu</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Podłącz kontroler DualShock 3 w trybie SXS, aby zobaczyć siłę nacisku przycisków.</value></data>
 </root>

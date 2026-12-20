@@ -17,7 +17,7 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="{lex:Loc Strings:UI_ED46B5581A2D7863}" FontWeight="SemiBold" FontSize="12" />
-                    <TextBlock Text="{lex:Loc Strings:UI_BF7D745C494B23A7}" FontSize="10" Margin="0,2,0,0"
+                    <TextBlock Text="{lex:Loc Strings:UI_BF7D745C494B23A7}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"
                                Foreground="{DynamicResource MutedForegroundColor}" />
                 </StackPanel>
                 <TextBlock x:Name="liveStatus" Grid.Column="1" Text="{lex:Loc Strings:UI_6E293A8C009E0011}" FontSize="10"

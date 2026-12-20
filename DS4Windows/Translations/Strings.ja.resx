@@ -6802,6 +6802,11 @@ Backup : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows の入力を使用</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>共有ドライバーを管理…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>コンポーネントの診断情報をコピー</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense パススルー</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>モーションの平滑化</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>値を大きくすると照準が安定し、小さくすると反応が速くなります。0 にすると平滑化を無効にします。</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>素早い動きでは平滑化を弱める</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3 の加速度センサーを使って、コントローラーを上下左右に傾けることで滑らかに照準を合わせます。</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>ジャイロのデッドゾーン</value>
   </data>
@@ -7187,4 +7192,8 @@ Backup : </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>右の列</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>カードの位置を固定する</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>ドラッグしてカードを移動</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>四角は加速度の入力、リングは X/Z の出力です。ジャイロと Y 軸は入力のみ表示します。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>四角は入力、リングはプロファイルの出力です。赤はデッドゾーンとドリフトを示します。</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 入力とプロファイル出力</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>ボタンの押し込みの強さを表示するには、DualShock 3 を SXS モードで接続してください。</value></data>
 </root>
