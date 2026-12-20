@@ -6823,6 +6823,8 @@ Untuk backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Gunakan input Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Kelola driver bersama…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Salin diagnostik komponen</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Penerusan gerakan DualSense</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Gunakan akselerometer DualShock 3 untuk membidik dengan mulus dengan memiringkan kontroler ke atas, ke bawah, atau ke samping.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona mati giroskop</value>
   </data>

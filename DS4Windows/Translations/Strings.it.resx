@@ -6799,6 +6799,8 @@ Il backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Usa l’input di Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gestisci driver condivisi…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copia diagnostica dei componenti</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Passaggio diretto DualSense</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Usa l’accelerometro del DualShock 3 per mirare in modo fluido inclinando il controller verso l’alto, il basso o i lati.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona morta del giroscopio</value>
   </data>

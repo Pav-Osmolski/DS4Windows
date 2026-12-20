@@ -2078,6 +2078,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2172,7 +2173,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn4" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2288,7 +2289,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn1" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2363,7 +2364,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn2" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2375,17 +2376,18 @@
                                 <StackPanel x:Name="passthruPanel">
                                     <Border Visibility="{Binding ShowDualSenseGyroDeadband, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
+                                            <TextBlock Text="{lex:Loc Strings:GyroDualSensePassthroughTitle}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc DualSenseGyroDeadbandHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <WrapPanel>
                                                 <Label Target="{Binding ElementName=dualSenseGyroDeadbandInput}" Content="{lex:Loc DualSenseGyroDeadband}" VerticalAlignment="Center" Padding="0"/>
                                                 <xctk:IntegerUpDown x:Name="dualSenseGyroDeadbandInput" Value="{Binding DualSenseGyroDeadband}" Minimum="0" Maximum="256" DefaultValue="32" MinWidth="80" MinHeight="34" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             </WrapPanel>
-                                            <TextBlock Text="{lex:Loc DualSenseGyroDeadbandHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,8,0,0"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn3" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2397,6 +2399,7 @@
                         <Border Style="{DynamicResource BridgeCardStyle}">
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_C3F69237BF80E047}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                <TextBlock Text="{lex:Loc Strings:Ds3MotionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                     <CheckBox Content="{lex:Loc UseDs3PitchRollSim}" IsChecked="{Binding UseDs3PitchRollSim}" ToolTip="{lex:Loc Strings:UI_B019C0B703C7AF13}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                 </StackPanel>

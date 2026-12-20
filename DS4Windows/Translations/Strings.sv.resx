@@ -6801,6 +6801,8 @@ och backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Använd Windows-inmatning</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hantera delade drivrutiner…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiera komponentdiagnostik</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Direktöverföring för DualSense</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Använd accelerometern i DualShock 3 för att sikta mjukt genom att luta handkontrollen uppåt, nedåt eller åt sidan.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskopets dödzon</value>
   </data>

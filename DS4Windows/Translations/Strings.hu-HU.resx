@@ -6799,6 +6799,8 @@ A háttérben: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows-bemenet használata</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Megosztott illesztőprogramok kezelése…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Összetevők diagnosztikájának másolása</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense mozgásadatok továbbítása</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>A DualShock 3 gyorsulásmérőjével finoman célozhatsz a kontroller felfelé, lefelé vagy oldalra döntésével.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Giroszkóp holtzónája</value>
   </data>

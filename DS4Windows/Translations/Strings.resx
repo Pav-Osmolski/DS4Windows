@@ -8574,6 +8574,8 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Use Windows input</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Manage shared drivers…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copy component diagnostics</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense passthrough</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Use the DualShock 3’s accelerometer to aim smoothly by tilting the controller up, down or sideways.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyro deadband</value>
   </data>

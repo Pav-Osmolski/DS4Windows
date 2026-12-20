@@ -6802,6 +6802,8 @@ i backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Użyj wejścia Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Zarządzaj udostępnionymi sterownikami…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiuj dane diagnostyczne składników</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Przekazywanie ruchu DualSense</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Akcelerometr kontrolera DualShock 3 pozwala płynnie celować, przechylając kontroler w górę, w dół lub na boki.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Martwa strefa żyroskopu</value>
   </data>

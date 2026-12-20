@@ -6806,6 +6806,8 @@ Backup : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>استخدام إدخال Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>إدارة برامج التشغيل المشتركة…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>نسخ تشخيصات المكوّنات</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>تمرير حركة DualSense</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>استخدم مقياس التسارع في DualShock 3 للتصويب بسلاسة عن طريق إمالة وحدة التحكم لأعلى أو لأسفل أو إلى أحد الجانبين.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>المنطقة الميتة للجيروسكوب</value>
   </data>

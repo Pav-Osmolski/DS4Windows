@@ -6802,6 +6802,8 @@ Backup : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows の入力を使用</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>共有ドライバーを管理…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>コンポーネントの診断情報をコピー</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense パススルー</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3 の加速度センサーを使って、コントローラーを上下左右に傾けることで滑らかに照準を合わせます。</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>ジャイロのデッドゾーン</value>
   </data>
