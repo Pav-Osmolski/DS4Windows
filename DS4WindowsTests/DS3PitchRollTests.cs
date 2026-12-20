@@ -81,6 +81,52 @@ public sealed class DS3PitchRollTests
     }
 
     [TestMethod]
+    [DataRow(1000, true)]
+    [DataRow(4000, false)]
+    [DataRow(8000, true)]
+    public void QuantizedContinuousAimStaysSmoothAndPreservesTravel(int intervalUs, bool roll)
+    {
+        var estimator = new DS3PitchRollEstimator();
+        const double speed = 24;
+        double sum = 0, squaredError = 0;
+        int samples = 0;
+        // SXS can return the same physical sample over several host polls.
+        for (int time = 0; time <= 2_000_000; time += intervalUs)
+        {
+            int sampleTime = time / 8000 * 8000;
+            double angle = (sampleTime / 1_000_000d - 1) * speed * Math.PI / 180;
+            int tilt = (int)Math.Round(113 * Math.Sin(angle)) * Gravity / 113;
+            int y = (int)Math.Round(113 * Math.Cos(angle)) * Gravity / 113;
+            var rate = estimator.Update(roll ? tilt : 0, y, roll ? 0 : tilt, (ulong)time, 1);
+            if (time < 100_000) continue;
+            double value = (roll ? rate.Roll : -rate.Pitch) / (double)SixAxis.GYRO_RES_IN_DEG_SEC;
+            sum += value;
+            squaredError += (value - speed) * (value - speed);
+            samples++;
+        }
+        double rms = Math.Sqrt(squaredError / samples);
+        Console.WriteLine($"Poll {intervalUs} us, mean {sum / samples:F2}, RMS error {rms:F2} deg/s");
+        Assert.AreEqual(speed, sum / samples, 1.0);
+        Assert.IsTrue(rms < 10, $"Uneven steady movement, RMS error {rms:F2} deg/s");
+    }
+
+    [TestMethod]
+    public void StopAndProfileChangeClearSmoothedMotion()
+    {
+        var estimator = new DS3PitchRollEstimator();
+        for (ulong time = 0; time < 100_000; time += 4000)
+            estimator.Update((int)(time / 100), Gravity, 0, time, 1);
+        Assert.IsGreaterThan(0, estimator.Update(1000, Gravity, 0, 100_000, 1).Roll);
+        Assert.IsGreaterThan(0, estimator.Update(1000, Gravity, 0, 116_000, 1).Roll);
+        Assert.AreEqual((0, 0), estimator.Update(1000, Gravity, 0, 120_000, 2));
+        for (ulong time = 124_000; time < 200_000; time += 4000)
+            estimator.Update((int)((time - 124_000) / 100), Gravity, 0, time, 2);
+        for (ulong time = 200_000; time <= 400_000; time += 4000)
+            estimator.Update(760, Gravity, 0, time, 2);
+        Assert.AreEqual((0, 0), estimator.Update(760, Gravity, 0, 404_000, 2));
+    }
+
+    [TestMethod]
     public void DisablingEstimationClearsTheSamplingWindow()
     {
         var estimator = new DS3PitchRollEstimator();
