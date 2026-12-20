@@ -65,7 +65,7 @@ public sealed class ControllerReadingsLayoutTests
             readings.UpdatePressure(default, range);
             Assert.AreEqual(Visibility.Collapsed, values.Visibility);
             readings.SetDockedInAxisConfig(false);
-            Expect("leftStickCard", "rightStickCard", "triggerCard", "motionCard", "sensorCard", "touchCard");
+            Expect("leftStickCard", "rightStickCard", "motionCard", "sensorCard", "triggerCard", "touchCard");
             readings.SetDockedInAxisConfig(true);
             Expect("pressureCard");
         });

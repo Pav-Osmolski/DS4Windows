@@ -141,52 +141,10 @@
                         </Grid>
                     </StackPanel>
                 </Border>
-                <Border x:Name="triggerCard" Style="{DynamicResource BridgeCardStyle}" Width="292" Margin="0,0,12,14">
-                    <StackPanel>
-                        <TextBlock Text="{lex:Loc Strings:UI_E62F2148A64D96BB}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-                        <TextBlock Text="{lex:Loc Strings:UI_A6164F725C39C5E3}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
-                        <Label x:Name="l2ValLb" Content="L2" VerticalAlignment="Center" HorizontalAlignment="Left" RenderTransformOrigin="0.5,1" Padding="0,0,0,8" Margin="0"/>
-                        <Grid Margin="0,0,0,14">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="38"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="26"/>
-                                <RowDefinition Height="26"/>
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <ProgressBar x:Name="l2Input" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource AccentColor}"/>
-                            <Label x:Name="l2InValLb" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
-                            <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <ProgressBar x:Name="l2Output" Grid.Row="1" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource ForegroundColor}"/>
-                            <Label x:Name="l2OutValLb" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
-                        </Grid>
-                        <Label x:Name="r2ValLb" Content="R2" VerticalAlignment="Center" HorizontalAlignment="Left" RenderTransformOrigin="0.5,1" Padding="0,0,0,8" Margin="0"/>
-                        <Grid Margin="0,0,0,14">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="38"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="26"/>
-                                <RowDefinition Height="26"/>
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <ProgressBar x:Name="r2Input" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource AccentColor}"/>
-                            <Label x:Name="r2InValLb" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
-                            <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <ProgressBar x:Name="r2Output" Grid.Row="1" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource ForegroundColor}"/>
-                            <Label x:Name="r2OutValLb" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
-                        </Grid>
-                    </StackPanel>
-                </Border>
                 <Border x:Name="motionCard" Style="{DynamicResource BridgeCardStyle}" Width="292" Margin="0,0,12,14">
                     <StackPanel>
                         <TextBlock Text="{lex:Loc Strings:UI_958CAB00DD11AF81}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-                        <TextBlock Text="{lex:Loc Strings:ReadingsMotionComparison}" Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{lex:Loc Strings:ReadingsMotionComparison}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Height="18" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                         <Viewbox Width="170" Height="170" Stretch="Uniform" Margin="0,8,0,16" HorizontalAlignment="Center">
                             <Canvas x:Name="sixaxisCanvas" Width="130" Height="130" ClipToBounds="True">
                                 <Rectangle Width="{Binding Path=Width, ElementName=sixaxisCanvas}" Height="{Binding Path=Height, ElementName=sixaxisCanvas}" Stroke="{DynamicResource BorderColor}"/>
@@ -299,6 +257,48 @@
                                     <Rectangle x:Name="accelZInput" Width="8" Height="8" Canvas.Left="87" Canvas.Top="10" Fill="{DynamicResource AccentColor}"/>
                                 </Canvas>
                             </Viewbox>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="triggerCard" Style="{DynamicResource BridgeCardStyle}" Width="292" Margin="0,0,12,14">
+                    <StackPanel>
+                        <TextBlock Text="{lex:Loc Strings:UI_E62F2148A64D96BB}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                        <TextBlock Text="{lex:Loc Strings:UI_A6164F725C39C5E3}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                        <Label x:Name="l2ValLb" Content="L2" VerticalAlignment="Center" HorizontalAlignment="Left" RenderTransformOrigin="0.5,1" Padding="0,0,0,8" Margin="0"/>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="38"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="26"/>
+                                <RowDefinition Height="26"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ProgressBar x:Name="l2Input" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource AccentColor}"/>
+                            <Label x:Name="l2InValLb" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
+                            <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ProgressBar x:Name="l2Output" Grid.Row="1" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource ForegroundColor}"/>
+                            <Label x:Name="l2OutValLb" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
+                        </Grid>
+                        <Label x:Name="r2ValLb" Content="R2" VerticalAlignment="Center" HorizontalAlignment="Left" RenderTransformOrigin="0.5,1" Padding="0,0,0,8" Margin="0"/>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="38"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="26"/>
+                                <RowDefinition Height="26"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{lex:Loc Strings:UI_36ECB4F8669133CE}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ProgressBar x:Name="r2Input" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource AccentColor}"/>
+                            <Label x:Name="r2InValLb" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
+                            <TextBlock Text="{lex:Loc Strings:UI_B2439BCB8DEE14B6}" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ProgressBar x:Name="r2Output" Grid.Row="1" Grid.Column="1" Style="{StaticResource TriggerReading}" Foreground="{DynamicResource ForegroundColor}"/>
+                            <Label x:Name="r2OutValLb" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Padding="0"/>
                         </Grid>
                     </StackPanel>
                 </Border>
