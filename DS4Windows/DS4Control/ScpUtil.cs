@@ -2573,6 +2573,8 @@ namespace DS4Windows
         }
 
         public static bool[] UseDs3PitchRollSim => m_Config.useDs3PitchRollSim;
+        internal static int[] Ds3MotionSmoothingMs => m_Config.ds3MotionSmoothingMs;
+        internal static bool[] Ds3AdaptiveSmoothing => m_Config.ds3AdaptiveSmoothing;
 
         // controller/profile specfic values
         public static ButtonMouseInfo[] ButtonMouseInfos => m_Config.buttonMouseInfos;
@@ -5341,6 +5343,10 @@ namespace DS4Windows
         };
 
         public readonly bool[] useDs3PitchRollSim = new bool[Global.TEST_PROFILE_ITEM_COUNT];
+        internal readonly int[] ds3MotionSmoothingMs =
+            Enumerable.Repeat(DS3PitchRollEstimator.DefaultSmoothingMs, Global.TEST_PROFILE_ITEM_COUNT).ToArray();
+        internal readonly bool[] ds3AdaptiveSmoothing =
+            Enumerable.Repeat(true, Global.TEST_PROFILE_ITEM_COUNT).ToArray();
 
         public ControlServiceDeviceOptions deviceOptions =
             new ControlServiceDeviceOptions();
@@ -5966,6 +5972,16 @@ namespace DS4Windows
                 XmlNode xmlRightTriggerMiddle = m_Xdoc.CreateNode(XmlNodeType.Element, "RightTriggerMiddle", null); xmlRightTriggerMiddle.InnerText = r2ModInfo[device].deadZone.ToString(); rootElement.AppendChild(xmlRightTriggerMiddle);
                 XmlNode xmlTouchpadInvert = m_Xdoc.CreateNode(XmlNodeType.Element, "TouchpadInvert", null); xmlTouchpadInvert.InnerText = touchpadInvert[device].ToString(); rootElement.AppendChild(xmlTouchpadInvert);
                 XmlNode xmlTouchClickPasthru = m_Xdoc.CreateNode(XmlNodeType.Element, "TouchpadClickPassthru", null); xmlTouchClickPasthru.InnerText = touchClickPassthru[device].ToString(); rootElement.AppendChild(xmlTouchClickPasthru);
+
+                foreach (var (name, value) in new[] {
+                    ("UseDs3PitchRollSim", XmlConvert.ToString(useDs3PitchRollSim[device])),
+                    ("Ds3MotionSmoothingMs", ds3MotionSmoothingMs[device].ToString(CultureInfo.InvariantCulture)),
+                    ("Ds3AdaptiveSmoothing", XmlConvert.ToString(ds3AdaptiveSmoothing[device])) })
+                {
+                    var setting = m_Xdoc.CreateElement(name);
+                    setting.InnerText = value;
+                    rootElement.AppendChild(setting);
+                }
 
                 XmlNode xmlDS3PressureStart = m_Xdoc.CreateNode(XmlNodeType.Element, "DS3PressureStartPercent", null);
                 xmlDS3PressureStart.InnerText = ds3PressureSettings[device].StartPercent.ToString(CultureInfo.InvariantCulture); rootElement.AppendChild(xmlDS3PressureStart);
@@ -7277,6 +7293,12 @@ namespace DS4Windows
                 catch { missingSetting = true; }
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/RightTriggerMiddle"); byte.TryParse(Item.InnerText, out r2ModInfo[device].deadZone); }
                 catch { missingSetting = true; }
+
+                useDs3PitchRollSim[device] = bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/UseDs3PitchRollSim")?.InnerText, out bool estimate) && estimate;
+                ds3MotionSmoothingMs[device] = int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/Ds3MotionSmoothingMs")?.InnerText,
+                    NumberStyles.Integer, CultureInfo.InvariantCulture, out int ds3Ms)
+                    ? Math.Clamp(ds3Ms, 0, DS3PitchRollEstimator.MaxSmoothingMs) : DS3PitchRollEstimator.DefaultSmoothingMs;
+                ds3AdaptiveSmoothing[device] = !bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/Ds3AdaptiveSmoothing")?.InnerText, out bool adaptDs3) || adaptDs3;
 
                 int ds3Start = 0, ds3Full = 100;
                 ds3PressureSettings[device].OutputRules = DualShock3PressureXml.Read(
@@ -11527,6 +11549,8 @@ namespace DS4Windows
             buttonAbsMouseInfos[device].Reset();
             gyroControlsInf[device].Reset();
             useDs3PitchRollSim[device] = false;
+            ds3MotionSmoothingMs[device] = DS3PitchRollEstimator.DefaultSmoothingMs;
+            ds3AdaptiveSmoothing[device] = true;
 
             enableTouchToggle[device] = DEFAULT_TOUCH_TOGGLE;
             idleDisconnectTimeout[device] = 0;

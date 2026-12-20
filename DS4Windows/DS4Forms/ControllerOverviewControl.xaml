@@ -878,6 +878,8 @@
                                     <TextBlock Text="{lex:Loc Strings:UI_CC65C9F2BFA624AF}" FontSize="15" FontWeight="SemiBold"
                                                TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </DockPanel>
+                                <TextBlock Text="{lex:Loc Strings:UI_BF7D745C494B23A7}" TextWrapping="Wrap" Margin="0,0,0,10"
+                                           Foreground="{DynamicResource MutedForegroundColor}" />
                                 <TextBlock x:Name="overviewReadingsStatus" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}" />
                                 <Grid x:Name="overviewReadingsValues" Visibility="Collapsed">
                                     <Grid.ColumnDefinitions>

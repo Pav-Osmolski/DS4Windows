@@ -6808,6 +6808,11 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>使用 Windows 輸入</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>管理共用驅動程式…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>複製元件診斷資訊</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense 直通</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>動作平滑</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>數值越高，瞄準越穩。數值越低，反應越快。設為 0 可關閉平滑。</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>快速移動時減少平滑</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>使用 DualShock 3 的加速度計，向上、向下或向兩側傾斜控制器即可平穩瞄準。</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>陀螺儀死區</value>
   </data>
@@ -7193,4 +7198,8 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>右欄</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>鎖定卡片位置</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖曳以移動卡片</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>方塊表示加速度輸入，圓環表示 X/Z 輸出。陀螺儀和 Y 軸僅顯示輸入。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>方塊表示輸入，圓環表示設定檔輸出。紅色表示死區和漂移。</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 輸入和設定檔輸出</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式連接 DualShock 3 即可查看按鍵壓力。</value></data>
 </root>

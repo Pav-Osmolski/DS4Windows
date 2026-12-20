@@ -108,6 +108,8 @@ public class AxisConfigAlignmentTests
             if (theme is not "DefaultTheme" and not "DarkTheme")
                 readings.Resources.MergedDictionaries.Add(DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Create(
                     Enum.Parse<DS4Windows.AppThemeChoice>(theme), highContrast: false));
+            // Include the pressure card, normally shown only in the dock.
+            ((Border)readings.FindName("pressureCard")).Visibility = Visibility.Visible;
             readings.Measure(new Size(330, 1200));
             readings.Arrange(new Rect(0, 0, 330, 1200));
             readings.UpdateLayout();

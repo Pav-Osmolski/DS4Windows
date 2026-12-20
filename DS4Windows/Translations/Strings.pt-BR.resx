@@ -6801,6 +6801,11 @@ O backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Usar a entrada do Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gerenciar drivers compartilhados…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copiar diagnóstico dos componentes</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Repasse de movimento do DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Suavização de movimento</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Valores altos estabilizam a mira. Valores baixos aceleram a resposta. Use 0 para desativar a suavização.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Reduzir a suavização em movimentos rápidos</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Use o acelerômetro do DualShock 3 para mirar suavemente inclinando o controle para cima, para baixo ou para os lados.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona morta do giroscópio</value>
   </data>
@@ -7186,4 +7191,8 @@ O backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Coluna direita</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Bloquear a posição dos cartões</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Arraste para mover o cartão</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Os quadrados mostram a aceleração medida e os anéis a saída X/Z. O giroscópio e o eixo Y mostram apenas a entrada.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>O quadrado mostra a entrada e o anel a saída do perfil. O vermelho indica zonas mortas e desvio.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrada X/Z e saída do perfil</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Conecte um DualShock 3 no modo SXS para ver a pressão dos botões.</value></data>
 </root>

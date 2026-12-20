@@ -6839,6 +6839,11 @@
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Использовать ввод Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Управление общими драйверами…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Копировать диагностику компонентов</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Прямая передача движений DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Сглаживание движений</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Чем выше значение, тем стабильнее прицел. Чем ниже, тем быстрее отклик. Установите 0, чтобы отключить сглаживание.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Уменьшать сглаживание при быстрых движениях</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Акселерометр DualShock 3 позволяет плавно прицеливаться, наклоняя контроллер вверх, вниз или в стороны.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Мёртвая зона гироскопа</value>
   </data>
@@ -7224,4 +7229,8 @@
   <data name="OverviewRightColumn" xml:space="preserve"><value>Правый столбец</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закрепить позиции карточек</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетащите карточку, чтобы переместить её</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Квадраты показывают входные значения ускорения, кольца — выход X/Z. Для гироскопа и оси Y показан только вход.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Квадрат показывает вход, кольцо — выход профиля. Красным отмечены мёртвые зоны и дрейф.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вход X/Z и выход профиля</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Подключите DualShock 3 в режиме SXS, чтобы увидеть силу нажатия кнопок.</value></data>
 </root>

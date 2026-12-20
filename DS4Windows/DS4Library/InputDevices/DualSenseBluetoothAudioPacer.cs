@@ -1444,6 +1444,10 @@ namespace DS4Windows.InputDevices
                         ReleaseRemovedOutboundCommandsLocked(removedCount);
                         Buffer.BlockCopy(command.Payload.Buffer, sizeof(long),
                             latestTemplate, 0, ReportLength);
+                        // A media interval may have changed the LED since the last
+                        // idle write. Do not suppress the next idle transition.
+                        InvalidateMuteLedProofLocked(latestTemplate.AsSpan(
+                            DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset));
                         latestTemplateHapticsExpiryQpc = hapticsExpiryQpc;
                         outboundAvailable.Set();
                         return true;
@@ -1687,8 +1691,16 @@ namespace DS4Windows.InputDevices
             return true;
         }
 
+        private void InvalidateMuteLedProofLocked(ReadOnlySpan<byte> state)
+        {
+            if (latestControllerStateAvailable && (state[1] & latestControllerState[1] & 0x01) != 0 &&
+                state[8] != latestControllerState[8])
+                latestControllerStateAvailable = false;
+        }
+
         private void InvalidateLocalStateProofLocked(ReadOnlySpan<byte> admittedState)
         {
+            InvalidateMuteLedProofLocked(admittedState);
             if (!latestControllerStateAvailable) return;
 
             bool replacesTrigger = (admittedState[0] & latestControllerState[0] & 0x0C) != 0;

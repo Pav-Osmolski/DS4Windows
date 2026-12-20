@@ -6801,6 +6801,11 @@ och backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Använd Windows-inmatning</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hantera delade drivrutiner…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiera komponentdiagnostik</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Direktöverföring för DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Rörelseutjämning</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Högre värden ger stadigare sikte. Lägre värden ger snabbare respons. Ställ in 0 för att stänga av utjämningen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minska utjämningen vid snabba rörelser</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Använd accelerometern i DualShock 3 för att sikta mjukt genom att luta handkontrollen uppåt, nedåt eller åt sidan.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskopets dödzon</value>
   </data>
@@ -7186,4 +7191,8 @@ och backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Höger kolumn</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lås kortens placering</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Dra för att flytta kortet</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kvadrater visar uppmätt acceleration och ringar visar utdata för X/Z. Gyrot och Y visar bara indata.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kvadraten visar indata och ringen profilens utdata. Rött markerar dödzoner och drift.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-indata och profilens utdata</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Anslut en DualShock 3 i SXS-läge för att se knapptryckets styrka.</value></data>
 </root>

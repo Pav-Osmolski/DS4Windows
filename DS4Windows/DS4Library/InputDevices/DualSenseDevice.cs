@@ -8199,12 +8199,12 @@ namespace DS4Windows.InputDevices
                 physicalOutputStateMailbox.AcknowledgeDsxRelease(
                     preparedDsxReleaseRevision, preparedDsxReleaseFields);
                 Volatile.Write(ref preparedDsxReleaseFields, 0);
-                // An idle speaker has no media packet to carry the RGB in the
-                // latest template. Schedule a local state update so the helper
-                // can send the new colour on its existing control-only lane.
-                bool publishLightbar = latest.ProfileOwnsLightbar &&
-                    !(latest.EnableSpeakerOutput && IsBluetoothSpeakerClockActive());
-                if (validity == 0 && !publishLightbar) return true;
+                // No media packet will carry the template while audio is idle.
+                // Send owned indicators independently, including an explicit LED off.
+                bool idle = !(latest.EnableSpeakerOutput && IsBluetoothSpeakerClockActive());
+                bool publishLightbar = idle && latest.ProfileOwnsLightbar;
+                bool publishMuteLed = idle && (latest.MuteLedOverride || latest.MicrophoneMuteOverride);
+                if (validity == 0 && !publishLightbar && !publishMuteLed) return true;
                 if (!TryPublishPendingBluetoothNativeGameTransition()) return false;
                 if (!TryClaimBluetoothAudioPacer(out DualSenseBluetoothAudioPacer pacer,
                         out _)) return false;
@@ -8221,9 +8221,10 @@ namespace DS4Windows.InputDevices
                         Buffer.BlockCopy(outputReport, 23, localControlStateReport,
                             BluetoothCombinedStateOffset + 21, 11);
                     ApplyDsxOverlayToNativeReport(localControlStateReport, BluetoothCombinedStateOffset,
-                        latest, indicatorFields: 0);
+                        latest, indicatorFields: publishMuteLed ? DualSenseDsxOverlay.MicField : 0);
                     localControlStateReport[BluetoothCombinedStateOffset] &= validity;
-                    localControlStateReport[BluetoothCombinedStateOffset + 1] = publishLightbar ? (byte)0x04 : (byte)0;
+                    localControlStateReport[BluetoothCombinedStateOffset + 1] &=
+                        (byte)((publishLightbar ? 0x04 : 0) | (publishMuteLed ? DualSenseOutputFlag1MicrophoneMuteLedControlEnable : 0));
                     localControlStateReport[BluetoothCombinedStateOffset + 38] &= publishLightbar ? (byte)0x02 : (byte)0;
                     if (!pacer.UpdateControllerState(localControlStateReport)) return false;
                     submittedLocalLeftTriggerGeneration = preparedLocalLeftTriggerGeneration;

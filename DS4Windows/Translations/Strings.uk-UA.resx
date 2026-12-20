@@ -6798,6 +6798,11 @@
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Використовувати введення Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Керувати спільними драйверами…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Копіювати діагностику компонентів</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Пряма передача рухів DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Згладжування рухів</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Вищі значення стабілізують приціл. Нижчі пришвидшують відгук. Установіть 0, щоб вимкнути згладжування.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Зменшувати згладжування під час швидких рухів</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Акселерометр DualShock 3 дає змогу плавно прицілюватися, нахиляючи контролер угору, униз або вбік.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Мертва зона гіроскопа</value>
   </data>
@@ -7183,4 +7188,8 @@
   <data name="OverviewRightColumn" xml:space="preserve"><value>Правий стовпець</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закріпити позиції карток</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетягніть картку, щоб перемістити її</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Квадрати показують вхідні значення прискорення, кільця — вихід X/Z. Для гіроскопа й осі Y показано лише вхід.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Квадрат показує вхід, кільце — вихід профілю. Червоним позначено мертві зони й дрейф.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вхід X/Z і вихід профілю</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Підключіть DualShock 3 у режимі SXS, щоб побачити силу натискання кнопок.</value></data>
 </root>

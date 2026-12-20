@@ -6825,6 +6825,11 @@ backup için: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows girişini kullan</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Paylaşılan sürücüleri yönet…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Bileşen tanı bilgilerini kopyala</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense hareket aktarımı</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Hareket yumuşatma</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Yüksek değerler nişanı sabitler. Düşük değerler tepkiyi hızlandırır. Yumuşatmayı kapatmak için 0 seçin.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Hızlı hareketlerde yumuşatmayı azalt</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3 ivmeölçerini kullanarak kontrol cihazını yukarı, aşağı veya yana eğip akıcı bir şekilde nişan alın.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Jiroskop ölü bölgesi</value>
   </data>
@@ -7210,4 +7215,8 @@ backup için: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Sağ sütun</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kart konumlarını kilitle</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kartı taşımak için sürükleyin</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kareler ivme girişini, halkalar X/Z çıkışını gösterir. Jiroskop ve Y yalnızca girişi gösterir.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kare girişi, halka profil çıkışını gösterir. Kırmızı renk ölü bölgeleri ve kaymayı belirtir.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z girişi ve profil çıkışı</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Tuş basıncını görmek için SXS modunda bir DualShock 3 bağlayın.</value></data>
 </root>

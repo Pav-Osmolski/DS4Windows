@@ -6825,6 +6825,11 @@ Le backup : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Utiliser la saisie Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gérer les pilotes partagés…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copier le diagnostic des composants</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Transmission directe DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Lissage des mouvements</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Une valeur élevée stabilise la visée. Une valeur basse accélère la réponse. Réglez sur 0 pour désactiver le lissage.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Réduire le lissage lors des mouvements rapides</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Utilisez l’accéléromètre de la DualShock 3 pour viser en douceur en inclinant la manette vers le haut, le bas ou les côtés.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zone morte du gyroscope</value>
   </data>
@@ -7210,4 +7215,8 @@ Le backup : </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Colonne de droite</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Verrouiller la position des cartes</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Faire glisser pour déplacer la carte</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Les carrés indiquent l’accélération mesurée et les anneaux la sortie X/Z. Le gyroscope et l’axe Y affichent uniquement l’entrée.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Le carré indique l’entrée et l’anneau la sortie du profil. Le rouge signale les zones mortes et la dérive.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrée X/Z et sortie du profil</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Connectez une DualShock 3 en mode SXS pour voir la pression sur les touches.</value></data>
 </root>

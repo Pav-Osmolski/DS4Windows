@@ -6831,6 +6831,11 @@ De backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows-invoer gebruiken</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gedeelde stuurprogramma’s beheren…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Diagnosegegevens van onderdelen kopiëren</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-doorgifte</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Bewegingen afvlakken</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Een hogere waarde geeft stabieler richten. Een lagere waarde reageert sneller. Stel in op 0 om afvlakking uit te schakelen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minder afvlakking bij snelle bewegingen</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Gebruik de versnellingsmeter van de DualShock 3 om soepel te richten door de controller omhoog, omlaag of opzij te kantelen.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Dode zone van gyroscoop</value>
   </data>
@@ -7216,4 +7221,8 @@ De backup: </value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Rechterkolom</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kaartposities vergrendelen</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Sleep om de kaart te verplaatsen</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Vierkanten tonen de gemeten versnelling en ringen de X/Z-uitvoer. De gyroscoop en Y tonen alleen invoer.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het vierkant toont de invoer en de ring de profieluitvoer. Rood markeert dode zones en drift.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-invoer en profieluitvoer</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sluit een DualShock 3 in SXS-modus aan om de druk op de knoppen te zien.</value></data>
 </root>
