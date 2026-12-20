@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.111](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.111) - 2026-12-20
+
+- In **Profiles**, select a profile and choose **Compare** to see what differs from another saved profile or from **Factory defaults**. Search by setting or value and copy the differences you see. **Find duplicates** checks all saved profiles and shows known uses, so you can review matches before deciding what to keep. Thanks to [@pawrequest](https://github.com/pawrequest) for the idea in [#225](https://github.com/Pav-Osmolski/DS4Windows/issues/225).
+- Scroll the Profiles page with the mouse wheel over a profile in Tiles, List or Details. The toolbar now uses **Import** and **Export**, with tooltips for all eight actions.
+- DualShock 3 **Motion smoothing** now defaults to **120 ms** for new profiles and when reset. Existing saved values stay unchanged. Thanks to [@eVenent](https://github.com/eVenent) for testing both settings and recommending 120 ms in [#222](https://github.com/Pav-Osmolski/DS4Windows/issues/222).
+- In **Profile Editor → Axis Config**, the stick and motion plots use two equal-sized squares for input and output. A grey edge keeps the output visible when they overlap. Thanks to [@cyanojar](https://github.com/cyanojar) for the comparison and suggestion in [#223](https://github.com/Pav-Osmolski/DS4Windows/issues/223). **Show controller readings** is centred beside the tabs and remembers your choice across profiles and restarts.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). See [PR #227](https://github.com/Pav-Osmolski/DS4Windows/pull/227).
+
 ### [5.0.110](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.110) - 2026-12-20
 
 - In **Profile Editor → Gyro → DualShock 3 motion**, enable **Estimate pitch and roll** to smooth out small movements while aiming. Adjust **Motion smoothing** from 0 to 250 ms per profile. The default is 100 ms. **Reduce smoothing during fast movements** is on by default so quick turns stay responsive. Measured yaw is unchanged. Thanks to [@eVenent](https://github.com/eVenent) for describing the choppiness during sustained aiming in [#222](https://github.com/Pav-Osmolski/DS4Windows/issues/222).
