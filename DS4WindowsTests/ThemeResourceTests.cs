@@ -285,12 +285,44 @@ namespace DS4WindowsTests
                             ThemeConsistencyValidation.Layout(content, 640, 600);
                             Assert.IsTrue(distance.IsEnabled, "Controls mode must enable the distance field.");
                             ValidateDs3Smoothing(editor);
+                            ValidateAxisReadingsPreference(editor);
                         }
                     }
                     finally { editor.RetireEditorSession(); }
                 }
             }
             finally { application.Resources.Remove("NoBGHoverBtn"); }
+        }
+
+        private static void ValidateAxisReadingsPreference(ProfileEditor editor)
+        {
+            bool previous = DS4Windows.Global.ShowAxisReadings;
+            try
+            {
+                DS4Windows.Global.ShowAxisReadings = true;
+                var axis = (DeferredProfilePage)editor.FindName("axisPage");
+                axis.Ready = true;
+                editor.SelectWorkspaceSection(3); // Axis Config
+                var page = (FrameworkElement)axis.Content;
+                var toggle = (CheckBox)page.FindName("axisReadingsToggle");
+                var dock = (ContentControl)page.FindName("axisReadingsHost");
+                Assert.IsTrue(toggle.IsChecked == true);
+                Assert.AreEqual(Visibility.Visible, dock.Visibility);
+                toggle.IsChecked = false;
+                Assert.IsFalse(DS4Windows.Global.ShowAxisReadings);
+                Assert.AreEqual(Visibility.Collapsed, dock.Visibility);
+                editor.SelectWorkspaceSection(0);
+                editor.SelectWorkspaceSection(3);
+                Assert.IsFalse(toggle.IsChecked == true);
+                toggle.IsChecked = true;
+                Assert.IsTrue(DS4Windows.Global.ShowAxisReadings);
+                Assert.AreEqual(Visibility.Visible, dock.Visibility);
+            }
+            finally
+            {
+                editor.SelectWorkspaceSection(0);
+                DS4Windows.Global.ShowAxisReadings = previous;
+            }
         }
 
         private static void ValidateDs3Smoothing(ProfileEditor editor)
@@ -311,7 +343,7 @@ namespace DS4WindowsTests
             Assert.IsFalse(slider.IsEnabled);
             estimate.IsChecked = true;
             Assert.IsTrue(slider.IsEnabled);
-            Assert.AreEqual(100d, slider.Value);
+            Assert.AreEqual(120d, slider.Value);
             Assert.IsTrue(adaptive.IsChecked == true);
             slider.Value = 0;
             Assert.AreEqual(0, DS4Windows.Global.Ds3MotionSmoothingMs[slot]);
@@ -321,8 +353,8 @@ namespace DS4WindowsTests
             adaptive.IsChecked = false;
             Assert.IsFalse(DS4Windows.Global.Ds3AdaptiveSmoothing[slot]);
             reset.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Assert.AreEqual(100d, slider.Value);
-            Assert.AreEqual(100, DS4Windows.Global.Ds3MotionSmoothingMs[slot]);
+            Assert.AreEqual(120d, slider.Value);
+            Assert.AreEqual(120, DS4Windows.Global.Ds3MotionSmoothingMs[slot]);
             Assert.IsFalse(adaptive.IsChecked == true);
             adaptive.IsChecked = true;
             estimate.IsChecked = false;

@@ -7360,7 +7360,27 @@
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>锁定卡片位置</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖动以移动卡片</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>方块表示加速度输入，圆环表示 X/Z 输出。陀螺仪和 Y 轴仅显示输入。</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>方块表示输入，圆环表示配置文件输出。红色表示死区和漂移。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>彩色方块表示输入，灰色方块表示配置文件的输出。红色表示死区和漂移。</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 输入和配置文件输出</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式连接 DualShock 3 即可查看按键压力。</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>比较</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>比较配置文件</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>创建配置文件</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>编辑所选配置文件</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>复制所选配置文件</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>重命名所选配置文件</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>删除所选配置文件</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>出厂默认设置</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>仅显示差异</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>查找重复项</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>复制差异</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>交换配置文件</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>差异</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>设置相同</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>未找到重复项</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>无法比较</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>已复制</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>无法复制。请重试。</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>滑动切换</value></data>
 </root>

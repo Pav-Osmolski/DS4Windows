@@ -7192,7 +7192,27 @@
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>נעילת מיקומי הכרטיסים</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>גרירה להזזת הכרטיס</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>הריבועים מציגים את קלט התאוצה והטבעות את פלט X/Z. הגירוסקופ וציר Y מציגים קלט בלבד.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>הריבוע מציג קלט והטבעת את פלט הפרופיל. אדום מסמן אזורים מתים וסחיפה.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>הריבוע הצבעוני מציג את הקלט והריבוע האפור את פלט הפרופיל. אדום מסמן אזורים מתים וסחיפה.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>קלט X/Z ופלט הפרופיל</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>כדי לראות את הלחץ על הכפתורים יש לחבר DualShock 3 במצב SXS.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>השוואה</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>השוואת פרופילים</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>יצירת פרופיל</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>עריכת הפרופיל הנבחר</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>העתקת הפרופיל הנבחר</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>שינוי שם הפרופיל הנבחר</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>מחיקת הפרופיל הנבחר</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>הגדרות יצרן</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>הצגת הבדלים בלבד</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>חיפוש כפילויות</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>העתקת הבדלים</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>החלפת מיקום הפרופילים</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>הבדלים</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>הגדרות זהות</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>לא נמצאו כפילויות</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>לא ניתן להשוות</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>הועתק</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>ההעתקה נכשלה. נסו שוב.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>בשימוש על ידי</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>החלפה בהחלקה</value></data>
 </root>

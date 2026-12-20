@@ -2,6 +2,8 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using System.Windows.Input;
+using Mouse = System.Windows.Input.Mouse;
 using System.Windows.Media;
 using System.Xml.Linq;
 using DS4Windows;
@@ -52,7 +54,7 @@ internal static class SettingsStorageLayoutValidation
                 var list = (ListBox)content.FindName("profilesListBox");
                 list.ItemsSource = new[] { "Default", "MAME", "Windows Control" }.Select(name => new ProfileEntity { Name = name }).ToArray();
                 list.SelectedIndex = 0;
-                foreach (string name in new[] { "editProfBtn", "dupProfBtn", "renameProfBtn", "deleteProfBtn", "exportProfBtn" })
+                foreach (string name in new[] { "editProfBtn", "dupProfBtn", "compareProfBtn", "renameProfBtn", "deleteProfBtn", "exportProfBtn" })
                     ((Button)content.FindName(name)).IsEnabled = true;
                 var sort = (ComboBox)content.FindName("profileSortCombo");
                 sort.Items.Add("Name: A–Z"); sort.SelectedIndex = 0;
@@ -135,6 +137,30 @@ internal static class SettingsStorageLayoutValidation
                         path = Path.Combine(directory, "profiles-" + view + "-Dark-200pct.png");
                         using (var stream = File.Create(path)) encoder.Save(stream);
                         files.Add(path);
+                    }
+                }
+                if (choice == AppThemeChoice.Dark)
+                {
+                    // Exercise the actual routed event above a card, with more content than fits.
+                    list.ItemsSource = Enumerable.Range(1, 24).Select(i => new ProfileEntity { Name = $"Pad {i}" }).ToArray();
+                    list.SelectedIndex = 0;
+                    foreach (var view in new[] { ProfileViewChoice.Tiles, ProfileViewChoice.List, ProfileViewChoice.Details })
+                    {
+                        browser.Apply(view);
+                        content.ScrollToTop();
+                        ThemeConsistencyValidation.Layout(host, 900, 560);
+                        var row = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(0);
+                        void Wheel(int delta)
+                        {
+                            row.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, 0, delta)
+                                { RoutedEvent = Mouse.MouseWheelEvent });
+                            ThemeConsistencyValidation.Layout(host, 900, 560);
+                        }
+                        Wheel(-120);
+                        Assert.IsTrue(content.VerticalOffset > 0, view + " must scroll down over a profile.");
+                        Wheel(120);
+                        Assert.AreEqual(0d, content.VerticalOffset, 0.5, view + " must scroll back up.");
+                        Assert.AreEqual(0, list.SelectedIndex);
                     }
                 }
                 var iconWindow = new ProfileIconWindow((ProfileEntity)selected);

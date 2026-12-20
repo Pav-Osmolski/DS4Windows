@@ -2039,6 +2039,12 @@ namespace DS4Windows
             return m_Config.minToTaskbar;
         }
 
+        internal static bool ShowAxisReadings
+        {
+            get => m_Config.showAxisReadings;
+            set => m_Config.showAxisReadings = value;
+        }
+
         internal static DS4WinWPF.DS4Control.MacroEditorWindowBounds MacroEditorBounds
         {
             get => m_Config.macroEditorBounds;
@@ -5204,6 +5210,7 @@ namespace DS4Windows
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
+        internal bool showAxisReadings;
         internal DS4WinWPF.DS4Control.MacroEditorWindowBounds macroEditorBounds;
         public int formWidth = DEFAULT_FORM_WIDTH;
 
@@ -11540,7 +11547,18 @@ namespace DS4Windows
         internal readonly IReadOnlyDictionary<DS4Controls, int>[] buttonDebounceOverrides =
             new IReadOnlyDictionary<DS4Controls, int>[Global.TEST_PROFILE_ITEM_COUNT];
 
-        private void ResetProfile(int device)
+        // Use the same initial settings as SaveAsNewProfile, without resetting
+        // filters or pending output on a connected controller.
+        internal static BackingStore CreateComparisonStore()
+        {
+            var store = CreateProfileValidationStore();
+            store.InitializeProfile(0, resetLiveMapping: false);
+            return store;
+        }
+
+        private void ResetProfile(int device) => InitializeProfile(device, resetLiveMapping: true);
+
+        private void InitializeProfile(int device, bool resetLiveMapping)
         {
             genericJoystickSettings[device] = new GenericJoystickProfileSettings();
             debouncingMs[device] = 0;
@@ -11588,9 +11606,12 @@ namespace DS4Windows
             switch2AutoDisconnectTimeoutSeconds[device] = 0;
             switch2ModeShiftSettings[device] =
                 Switch2ModeShiftSettings.Default;
-            Mapping.ResetSwitch2ModeShiftState(device);
-            Mapping.ResetStickFilters(device);
-            Mapping.RequestPostMapStickReset(device);
+            if (resetLiveMapping)
+            {
+                Mapping.ResetSwitch2ModeShiftState(device);
+                Mapping.ResetStickFilters(device);
+                Mapping.RequestPostMapStickReset(device);
+            }
             touchSensitivity[device] = DEFAULT_TOUCHPAD_SENS;
             touchpadSwipeDistance[device] = DefaultTouchpadSwipeDistance;
 

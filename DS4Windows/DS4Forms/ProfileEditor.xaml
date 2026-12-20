@@ -640,7 +640,7 @@
                         <RadioButton Content="{lex:Loc Strings:DS3PressureButtonsTitle}" GroupName="ProfileAxisCategory" IsChecked="False"
                                      Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis4Nav"/>
                         <CheckBox x:Name="axisReadingsToggle" Content="{lex:Loc Strings:UI_F329ED2091EA8DAE}"
-                                  Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Margin="12,0,0,6" VerticalAlignment="Center"
                                   Checked="AxisReadingsToggle_Changed" Unchecked="AxisReadingsToggle_Changed"
                                   Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                     </WrapPanel>

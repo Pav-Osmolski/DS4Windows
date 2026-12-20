@@ -121,8 +121,9 @@ triggers, motion sensors and the first touchpad contact.
 - **Input** shows the physical reading. **Output** shows how the profile
   processes that axis before button remapping. Overview and Button Mapping
   show physical input only.
-- Squares show input, rings show output, and red areas mark dead zones or
-  drift. When the values match, the square sits inside the ring.
+- On stick and motion plots, the coloured square shows input and the grey
+  square shows output. When both match, a grey edge surrounds the input.
+  Red areas mark dead zones or drift.
 - Each trigger has separate input and output bars on the same 0–255 scale.
 - The motion plot and acceleration bars compare X and Z. Y acceleration
   and the three gyro rates show sensor input only.
@@ -140,7 +141,8 @@ Choose **Left stick**, **Right stick**, **Triggers** or **Motion-axis response**
 Begin with the normal output mode before tuning response.
 
 Enable **Show controller readings** to compare live Input/Output while adjusting
-axes. The dock follows the selected tab. **Pressure-sensitive buttons** shows
+axes. DS4Windows remembers this choice across profiles and restarts.
+The dock follows the selected tab. **Pressure-sensitive buttons** shows
 how the configured pressure range scales DualShock 3 inputs for analogue
 assignments. The readings sit to the left of the controls in wide windows
 and stack below them in narrow windows. Both regions scroll independently. Turning it off
@@ -264,8 +266,8 @@ The accelerometer supplies the tilt estimate. Your chosen gyro mode and
 activation settings still apply. Sudden pushes can affect the estimate.
 
 - **Motion smoothing** averages estimated pitch and roll over 0–250 ms.
-  Start at **100 ms**. Increase it for steadier aiming or lower it for
-  quicker corrections. **Reset** restores 100 ms. Set it to 0 to bypass
+  The default is **120 ms**. Increase it for steadier aiming or lower it for
+  quicker corrections. **Reset** restores 120 ms. Set it to 0 to bypass
   this extra smoothing.
 - **Reduce smoothing during fast movements** is on by default. Quick
   turns use a shorter 16 ms window. The option becomes available

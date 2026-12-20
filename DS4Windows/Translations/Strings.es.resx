@@ -7192,7 +7192,27 @@ El backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Bloquear la posición de las tarjetas</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Arrastra para mover la tarjeta</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Los cuadrados indican la aceleración de entrada y los anillos la salida X/Z. El giroscopio y el eje Y solo muestran la entrada.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>El cuadrado muestra la entrada y el anillo la salida del perfil. El rojo indica zonas muertas y deriva.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>El cuadrado de color indica la entrada y el gris, la salida del perfil. El rojo indica las zonas muertas y la deriva.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrada X/Z y salida del perfil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Conecta un DualShock 3 en modo SXS para ver la presión de los botones.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Comparar</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Comparar perfiles</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Crear un perfil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Editar el perfil seleccionado</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Copiar el perfil seleccionado</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Cambiar el nombre del perfil seleccionado</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Eliminar el perfil seleccionado</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Valores de fábrica</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Mostrar solo diferencias</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Buscar duplicados</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Copiar diferencias</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Intercambiar perfiles</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Diferencias</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Ajustes idénticos</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>No se encontraron duplicados</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>No se pudo comparar</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>No se pudo copiar. Inténtalo de nuevo.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Usado por</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Cambio por deslizamiento</value></data>
 </root>

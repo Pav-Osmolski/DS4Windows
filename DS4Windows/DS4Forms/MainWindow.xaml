@@ -358,35 +358,48 @@
                         <Border x:Name="profOptsToolbar" Background="Transparent" BorderThickness="0"
                                 Padding="0" Margin="0,0,0,16">
                             <WrapPanel VerticalAlignment="Center">
-                                <Button x:Name="newProfListBtn" Click="NewProfListBtn_Click"
+                                <Button x:Name="newProfListBtn" ToolTip="{lex:Loc Strings:ProfileNewTip}" ToolTipService.ShowOnDisabled="True"
+                                        Click="NewProfListBtn_Click"
                                         Style="{StaticResource BridgePrimaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_FCF4F3F4D5F73EF8}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="editProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="EditProfBtn_Click"
+                                <Button x:Name="editProfBtn" ToolTip="{lex:Loc Strings:ProfileEditTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="EditProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Edit}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="dupProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DupProfBtn_Click"
+                                <Button x:Name="dupProfBtn" ToolTip="{lex:Loc Strings:ProfileDuplicateTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DupProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Duplicate}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="renameProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="RenameProfBtn_Click"
+                                <Button x:Name="compareProfBtn" ToolTip="{lex:Loc Strings:ProfileCompareTitle}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="CompareProfBtn_Click"
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8AB;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:ProfileCompare}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="renameProfBtn" ToolTip="{lex:Loc Strings:ProfileRenameTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="RenameProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc RenameProfile}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="deleteProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DeleteProfBtn_Click"
+                                <Button x:Name="deleteProfBtn" ToolTip="{lex:Loc Strings:ProfileDeleteTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DeleteProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Foreground="{DynamicResource DangerColor}"
                                         Margin="0,0,16,6">
                                     <StackPanel Orientation="Horizontal">
@@ -394,18 +407,20 @@
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Delete}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="importProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="ImportProfBtn_Click"
+                                <Button x:Name="importProfBtn" ToolTip="{lex:Loc Strings:UI_02B3630D80342B2E}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="ImportProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8B5;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_02B3630D80342B2E}" VerticalAlignment="Center" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Import}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="exportProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="ExportProfBtn_Click"
+                                <Button x:Name="exportProfBtn" ToolTip="{lex:Loc Strings:UI_AC909944B8B33F4B}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="ExportProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8B6;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_AC909944B8B33F4B}" VerticalAlignment="Center" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Export}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                             </WrapPanel>
@@ -512,18 +527,14 @@
                                     </Grid>
                                     <ListBox Grid.Row="1" x:Name="profilesListBox" Background="Transparent" BorderThickness="0"
                                              Padding="1" SelectionChanged="ProfilesListBox_SelectionChanged"
-                                             MouseDoubleClick="ProfilesListBox_MouseDoubleClick"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                             MouseDoubleClick="ProfilesListBox_MouseDoubleClick">
+                                        <!-- The page owns scrolling. An inner ScrollViewer consumes wheel
+                                             input over rows even when its own scroll range is zero. -->
                                         <ListBox.Template>
                                             <ControlTemplate TargetType="ListBox">
-                                                <ScrollViewer Style="{DynamicResource BridgeDropDownScrollViewerStyle}"
-                                                              Padding="{TemplateBinding Padding}"
-                                                              VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
-                                                              HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                                              CanContentScroll="False">
+                                                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
                                                     <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-                                                </ScrollViewer>
+                                                </Border>
                                             </ControlTemplate>
                                         </ListBox.Template>
                                         <ListBox.Resources>

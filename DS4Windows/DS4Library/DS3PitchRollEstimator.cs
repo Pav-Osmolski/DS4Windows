@@ -8,7 +8,7 @@ internal sealed class DS3PitchRollEstimator
     // A DS3 accelerometer count is about half a degree at level. Differencing
     // repeated SXS reads a millisecond apart turns each step into a spike.
     private const ulong MinSampleIntervalUs = 4_000;
-    internal const int DefaultSmoothingMs = 100;
+    internal const int DefaultSmoothingMs = 120;
     internal const int MaxSmoothingMs = 250;
     internal const int FastWindowMs = 16;
     private const int FastWindowUs = FastWindowMs * 1000;

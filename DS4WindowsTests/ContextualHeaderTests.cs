@@ -209,7 +209,12 @@ public class ContextualHeaderTests
                 page.Children.Add(toolbar); page.Children.Add(nextSection); host.Children.Add(page);
                 NaturalLayout(host, width);
                 var buttons = ThemeConsistencyValidation.Visuals(toolbar).OfType<Button>().ToArray();
-                Assert.AreEqual(7, buttons.Length);
+                Assert.AreEqual(8, buttons.Length);
+                foreach (var button in buttons)
+                {
+                    Assert.IsFalse(string.IsNullOrWhiteSpace(button.ToolTip?.ToString()), button.Name);
+                    Assert.IsTrue(ToolTipService.GetShowOnDisabled(button), button.Name);
+                }
                 foreach (var button in buttons) Assert.AreEqual(buttons[0].ActualHeight, button.ActualHeight, 0.1);
                 Assert.AreEqual(new Thickness(0), toolbar.BorderThickness);
                 Assert.AreEqual(new Thickness(0), toolbar.Padding);

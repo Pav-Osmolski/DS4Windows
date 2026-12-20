@@ -7189,7 +7189,27 @@
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Закріпити позиції карток</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Перетягніть картку, щоб перемістити її</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Квадрати показують вхідні значення прискорення, кільця — вихід X/Z. Для гіроскопа й осі Y показано лише вхід.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Квадрат показує вхід, кільце — вихід профілю. Червоним позначено мертві зони й дрейф.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Кольоровий квадрат показує вхідний сигнал, сірий — вихідний сигнал профілю. Червоним позначено мертві зони та дрейф.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вхід X/Z і вихід профілю</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Підключіть DualShock 3 у режимі SXS, щоб побачити силу натискання кнопок.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Порівняти</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Порівняти профілі</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Створити профіль</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Редагувати вибраний профіль</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Скопіювати вибраний профіль</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Перейменувати вибраний профіль</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Видалити вибраний профіль</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Заводські налаштування</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Лише відмінності</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Знайти дублікати</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Копіювати відмінності</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Поміняти профілі місцями</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Відмінності</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Налаштування однакові</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Дублікатів не знайдено</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Не вдалося порівняти</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Скопійовано</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Не вдалося скопіювати. Спробуйте ще раз.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Використовується</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Зміна жестом</value></data>
 </root>

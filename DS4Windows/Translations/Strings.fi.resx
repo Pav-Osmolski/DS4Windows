@@ -7216,7 +7216,27 @@ Varmuuskopiointi : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lukitse korttien sijainnit</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Siirrä korttia vetämällä</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Neliöt näyttävät kiihtyvyyden syötteen ja renkaat X/Z-tuloksen. Gyro ja Y näyttävät vain syötteen.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Neliö näyttää syötteen ja rengas profiilin tuloksen. Punainen osoittaa kuolleet alueet ja ajelehtimisen.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Värillinen neliö näyttää syötteen ja harmaa neliö profiilin lähdön. Punainen osoittaa kuolleet alueet ja ajautumisen.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-syöte ja profiilin tulos</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Näet painikkeiden paineen liittämällä DualShock 3 -ohjaimen SXS-tilassa.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vertaa</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Vertaa profiileja</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Luo profiili</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Muokkaa valittua profiilia</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopioi valittu profiili</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Nimeä valittu profiili uudelleen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Poista valittu profiili</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Tehdasasetukset</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Näytä vain erot</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Etsi kaksoiskappaleet</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopioi erot</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Vaihda profiilien paikkoja</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Erot</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Samat asetukset</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Ei kaksoiskappaleita</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vertailu epäonnistui</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopioitu</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiointi epäonnistui. Yritä uudelleen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Käytössä</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Vaihto pyyhkäisemällä</value></data>
 </root>

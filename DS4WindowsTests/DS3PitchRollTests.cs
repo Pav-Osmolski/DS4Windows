@@ -26,6 +26,7 @@ public sealed class DS3PitchRollTests
         disabled.DeviceIndex = 1;
         disabled.MapTo(store);
         Assert.IsTrue(store.useDs3PitchRollSim[0]);
+        Assert.AreEqual(120, store.ds3MotionSmoothingMs[0]);
         Assert.IsFalse(store.useDs3PitchRollSim[1]);
 
         var saved = new ProfileDTO { DeviceIndex = 0 };
@@ -130,6 +131,7 @@ public sealed class DS3PitchRollTests
     [DataRow(-1, 0)]
     [DataRow(0, 0)]
     [DataRow(73, 73)]
+    [DataRow(100, 100)]
     [DataRow(999, 250)]
     public void SmoothingSettingsRoundTripPerSlotAndClampAtTheProfileBoundary(int requested, int expected)
     {
@@ -142,7 +144,7 @@ public sealed class DS3PitchRollTests
         dto.MapTo(store);
         Assert.AreEqual(expected, store.ds3MotionSmoothingMs[0]);
         Assert.IsFalse(store.ds3AdaptiveSmoothing[0]);
-        Assert.AreEqual(100, store.ds3MotionSmoothingMs[1]);
+        Assert.AreEqual(120, store.ds3MotionSmoothingMs[1]);
         Assert.IsTrue(store.ds3AdaptiveSmoothing[1]);
         var copy = new ProfileDTO { DeviceIndex = 0 };
         copy.MapFrom(store);
@@ -153,12 +155,12 @@ public sealed class DS3PitchRollTests
         Assert.AreEqual(expected, result.Ds3MotionSmoothingMs);
         Assert.IsFalse(result.Ds3AdaptiveSmoothing);
         new ProfileDTO { DeviceIndex = 0 }.MapTo(store);
-        Assert.AreEqual(100, store.ds3MotionSmoothingMs[0]);
+        Assert.AreEqual(120, store.ds3MotionSmoothingMs[0]);
         Assert.IsTrue(store.ds3AdaptiveSmoothing[0]);
     }
 
     private static double Tilt(DS3PitchRollEstimator estimator, int ms, double angle,
-        int smoothing = 100, bool adaptive = true, double magnitude = 1)
+        int smoothing = DS3PitchRollEstimator.DefaultSmoothingMs, bool adaptive = true, double magnitude = 1)
     {
         double radians = angle * Math.PI / 180;
         int rawX = (int)Math.Round(113 * magnitude * Math.Sin(radians));
@@ -192,8 +194,8 @@ public sealed class DS3PitchRollTests
             return Math.Sqrt(error / n);
         }
 
-        double off = Rms(0), medium = Rms(80), standard = Rms(100), max = Rms(250);
-        Console.WriteLine($"{speed} deg/s at {interval} ms, RMS for 0/80/100/250 ms = {off:F2}/{medium:F2}/{standard:F2}/{max:F2}");
+        double off = Rms(0), medium = Rms(80), standard = Rms(DS3PitchRollEstimator.DefaultSmoothingMs), max = Rms(250);
+        Console.WriteLine($"{speed} deg/s at {interval} ms, RMS for 0/80/{DS3PitchRollEstimator.DefaultSmoothingMs}/250 ms = {off:F2}/{medium:F2}/{standard:F2}/{max:F2}");
         Assert.IsTrue(standard < 2.5 && standard < off / 2);
         Assert.IsTrue(max < 1.5);
     }
@@ -212,7 +214,7 @@ public sealed class DS3PitchRollTests
             {
                 // 200 ms at 180 degrees/s, starting and ending at rest.
                 double angle = 0.18 * Math.Clamp(time / 8 * 8 - 400, 0, 200);
-                double rate = Tilt(estimator, time, angle, 100, adaptive);
+                double rate = Tilt(estimator, time, angle, adaptive: adaptive);
                 if (time == 440) speed = rate;
                 distance += rate * poll / 1000;
                 if (time >= 640) tail += Math.Abs(rate) * poll / 1000;

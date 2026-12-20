@@ -7216,7 +7216,27 @@ backup için: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kart konumlarını kilitle</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kartı taşımak için sürükleyin</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kareler ivme girişini, halkalar X/Z çıkışını gösterir. Jiroskop ve Y yalnızca girişi gösterir.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kare girişi, halka profil çıkışını gösterir. Kırmızı renk ölü bölgeleri ve kaymayı belirtir.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Renkli kare girişi, gri kare profil çıkışını gösterir. Kırmızı, ölü bölgeleri ve kaymayı belirtir.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z girişi ve profil çıkışı</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Tuş basıncını görmek için SXS modunda bir DualShock 3 bağlayın.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Karşılaştır</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profilleri karşılaştır</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profil oluştur</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Seçili profili düzenle</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Seçili profili kopyala</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Seçili profili yeniden adlandır</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Seçili profili sil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabrika ayarları</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Yalnızca farkları göster</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Yinelenenleri bul</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Farkları kopyala</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profilleri yer değiştir</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Farklar</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Ayarlar aynı</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Yinelenen profil bulunamadı</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Karşılaştırılamadı</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopyalandı</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopyalanamadı. Yeniden deneyin.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Kullanan</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Kaydırarak geçiş</value></data>
 </root>
