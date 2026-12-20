@@ -7194,4 +7194,24 @@ Das Backup: </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Das farbige Quadrat zeigt die Eingabe, das graue die Profilausgabe. Rot markiert Totzonen und Drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-Eingabe und Profilausgabe</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Schließe einen DualShock 3 im SXS-Modus an, um den Tastendruck zu sehen.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vergleichen</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profile vergleichen</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profil erstellen</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Ausgewähltes Profil bearbeiten</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Ausgewähltes Profil kopieren</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Ausgewähltes Profil umbenennen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Ausgewähltes Profil löschen</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Werkseinstellungen</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Nur Unterschiede anzeigen</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Duplikate suchen</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Unterschiede kopieren</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profile tauschen</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Unterschiede</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identische Einstellungen</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Keine Duplikate gefunden</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vergleich nicht möglich</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopiert</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopieren fehlgeschlagen. Erneut versuchen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Verwendet von</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Profilwechsel per Wischgeste</value></data>
 </root>

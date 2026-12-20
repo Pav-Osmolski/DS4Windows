@@ -7192,4 +7192,24 @@ Zálohování : </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Barevný čtverec značí vstup, šedý čtverec výstup profilu. Červená označuje mrtvé zóny a drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Vstup X/Z a výstup profilu</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Pro zobrazení tlaku na tlačítka připojte DualShock 3 v režimu SXS.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Porovnat</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Porovnat profily</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Vytvořit profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Upravit vybraný profil</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Zkopírovat vybraný profil</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Přejmenovat vybraný profil</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Odstranit vybraný profil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Tovární nastavení</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Zobrazit pouze rozdíly</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Najít duplicity</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopírovat rozdíly</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Prohodit profily</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Rozdíly</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Shodná nastavení</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Žádné duplicity</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Nelze porovnat</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Zkopírováno</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopírování se nezdařilo. Zkuste to znovu.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Používá</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Přepínání gestem</value></data>
 </root>

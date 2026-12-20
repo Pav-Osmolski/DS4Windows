@@ -7195,4 +7195,24 @@ och backup: </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Den färgade rutan visar indata och den grå visar profilens utdata. Rött markerar dödzoner och drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-indata och profilens utdata</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Anslut en DualShock 3 i SXS-läge för att se knapptryckets styrka.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Jämför</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Jämför profiler</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Skapa en profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Redigera vald profil</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopiera vald profil</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Byt namn på vald profil</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Ta bort vald profil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabriksinställningar</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Visa bara skillnader</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Hitta dubbletter</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopiera skillnader</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Byt plats på profiler</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Skillnader</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identiska inställningar</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Inga dubbletter hittades</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Kunde inte jämföra</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopierat</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kunde inte kopiera. Försök igen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Används av</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Byt med svep</value></data>
 </root>

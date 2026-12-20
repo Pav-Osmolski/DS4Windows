@@ -7197,4 +7197,24 @@ Backup : </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Ô vuông màu hiển thị đầu vào, ô vuông xám hiển thị đầu ra của hồ sơ. Màu đỏ đánh dấu vùng chết và độ trôi.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Đầu vào X/Z và đầu ra hồ sơ</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Kết nối DualShock 3 ở chế độ SXS để xem lực nhấn nút.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>So sánh</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>So sánh hồ sơ</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Tạo hồ sơ</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Sửa hồ sơ đã chọn</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Sao chép hồ sơ đã chọn</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Đổi tên hồ sơ đã chọn</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Xóa hồ sơ đã chọn</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Mặc định ban đầu</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Chỉ hiện khác biệt</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Tìm bản trùng</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Sao chép khác biệt</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Đổi chỗ hồ sơ</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Khác biệt</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Cài đặt giống nhau</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Không có bản trùng</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Không thể so sánh</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Đã sao chép</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Không thể sao chép. Hãy thử lại.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Được dùng bởi</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Đổi bằng vuốt</value></data>
 </root>

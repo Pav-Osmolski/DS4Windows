@@ -7193,4 +7193,24 @@ A háttérben: </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>A színes négyzet a bemenetet, a szürke a profil kimenetét jelzi. A piros a holtzónákat és a sodródást mutatja.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z bemenet és profilkimenet</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>A gombnyomás erősségének megtekintéséhez csatlakoztass egy DualShock 3 vezérlőt SXS módban.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Összevetés</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profilok összehasonlítása</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profil létrehozása</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>A kijelölt profil szerkesztése</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>A kijelölt profil másolása</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>A kijelölt profil átnevezése</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>A kijelölt profil törlése</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Gyári beállítások</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Csak az eltérések</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Másolatok keresése</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Eltérések másolása</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profilok felcserélése</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Eltérések</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Azonos beállítások</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Nincsenek másolatok</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Nem hasonlítható össze</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Másolva</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Sikertelen másolás. Próbálja újra.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Használja</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Váltás csúsztatással</value></data>
 </root>

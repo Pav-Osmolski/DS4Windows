@@ -7219,4 +7219,24 @@ Le backup : </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Le carré de couleur indique l’entrée et le carré gris la sortie du profil. Le rouge indique les zones mortes et la dérive.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrée X/Z et sortie du profil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Connectez une DualShock 3 en mode SXS pour voir la pression sur les touches.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Comparer</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Comparer les profils</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Créer un profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Modifier le profil sélectionné</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Copier le profil sélectionné</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Renommer le profil sélectionné</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Supprimer le profil sélectionné</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Réglages d’usine</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Afficher uniquement les différences</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Rechercher les doublons</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Copier les différences</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Permuter les profils</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Différences</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Réglages identiques</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Aucun doublon trouvé</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Comparaison impossible</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Copié</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Copie impossible. Réessayez.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Utilisé par</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Changement par balayage</value></data>
 </root>

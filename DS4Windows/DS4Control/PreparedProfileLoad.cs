@@ -48,6 +48,34 @@ namespace DS4Windows.DS4Control
         internal void QueuePostLoadAfterResume() =>
             Interlocked.Exchange(ref deferredPostLoad, null)?.Invoke();
 
+        internal static string ReadMigratedXml(string path, out bool migrated)
+        {
+            string xml;
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read))
+            {
+                var migration = new ProfileMigration(stream);
+                try
+                {
+                    // Legacy migrations replace the root element. Verify the
+                    // original document first, so arbitrary XML cannot become
+                    // an apparently valid empty/default profile.
+                    XmlReader original = migration.ProfileReader;
+                    if (original == null || original.MoveToContent() != XmlNodeType.Element ||
+                        original.LocalName != "DS4Windows" || original.NamespaceURI.Length != 0)
+                        throw new XmlException("Expected a DS4Windows profile document.");
+                    migrated = migration.RequiresMigration();
+                    if (migrated)
+                        migration.Migrate();
+                    xml = migration.CurrentMigrationText;
+                }
+                finally
+                {
+                    migration.Close();
+                }
+            }
+            return xml;
+        }
+
         internal static bool TryPrepare(string path, int device,
             out PreparedProfileLoad prepared, out ProfilePreparationFailure failure,
             out string error)
@@ -60,31 +88,7 @@ namespace DS4Windows.DS4Control
 
             try
             {
-                string xml;
-                bool migrated;
-                using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read))
-                {
-                    var migration = new ProfileMigration(stream);
-                    try
-                    {
-                        // Legacy migrations replace the root element. Verify the
-                        // original document first, so arbitrary XML cannot become
-                        // an apparently valid empty/default profile.
-                        XmlReader original = migration.ProfileReader;
-                        if (original == null || original.MoveToContent() != XmlNodeType.Element ||
-                            original.LocalName != "DS4Windows" || original.NamespaceURI.Length != 0)
-                            throw new XmlException("Expected a DS4Windows profile document.");
-                        migrated = migration.RequiresMigration();
-                        if (migrated)
-                            migration.Migrate();
-                        xml = migration.CurrentMigrationText;
-                    }
-                    finally
-                    {
-                        migration.Close();
-                    }
-                }
-
+                string xml = ReadMigratedXml(path, out bool migrated);
                 var serializer = ProfileDTO.Serializer;
                 using var reader = new StringReader(xml);
                 var candidate = serializer.Deserialize(reader) as ProfileDTO;

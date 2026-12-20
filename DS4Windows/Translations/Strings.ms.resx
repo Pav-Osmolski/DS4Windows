@@ -7219,4 +7219,24 @@ Sokongan : </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Petak berwarna menunjukkan input dan petak kelabu menunjukkan output profil. Merah menandakan zon mati dan hanyutan.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Input X/Z dan output profil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sambungkan DualShock 3 dalam mod SXS untuk melihat tekanan butang.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Bandingkan</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Bandingkan profil</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Cipta profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Edit profil yang dipilih</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Salin profil yang dipilih</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Namakan semula profil yang dipilih</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Padam profil yang dipilih</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Tetapan kilang</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Papar perbezaan sahaja</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Cari pendua</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Salin perbezaan</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Tukar kedudukan profil</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Perbezaan</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Tetapan sama</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Tiada pendua ditemui</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Tidak dapat membandingkan</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Disalin</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Gagal menyalin. Cuba lagi.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Digunakan oleh</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Tukar profil dengan leretan</value></data>
 </root>

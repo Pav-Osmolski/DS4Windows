@@ -7202,4 +7202,24 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>彩色方塊表示輸入，灰色方塊表示設定檔的輸出。紅色表示死區和漂移。</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 輸入和設定檔輸出</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式連接 DualShock 3 即可查看按鍵壓力。</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>比較</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>比較設定檔</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>建立設定檔</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>編輯所選設定檔</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>複製所選設定檔</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>重新命名所選設定檔</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>刪除所選設定檔</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>原廠預設值</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>僅顯示差異</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>尋找重複項目</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>複製差異</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>交換設定檔</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>差異</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>設定相同</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>找不到重複項目</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>無法比較</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>已複製</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>無法複製。請再試一次。</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>滑動切換</value></data>
 </root>

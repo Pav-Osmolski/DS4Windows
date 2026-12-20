@@ -7196,4 +7196,24 @@ Backup : </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>色付きの四角は入力、灰色の四角はプロファイルの出力を示します。赤はデッドゾーンとドリフトを示します。</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 入力とプロファイル出力</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>ボタンの押し込みの強さを表示するには、DualShock 3 を SXS モードで接続してください。</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>比較</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>プロファイルを比較</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>プロファイルを作成</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>選択したプロファイルを編集</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>選択したプロファイルをコピー</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>選択したプロファイルの名前を変更</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>選択したプロファイルを削除</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>初期設定</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>差分のみ表示</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>重複を検索</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>差分をコピー</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>左右を入れ替え</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>差分</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>設定は同一です</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>重複はありません</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>比較できませんでした</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>コピーしました</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>コピーできませんでした。再試行してください。</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>使用先</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>スワイプ切り替え</value></data>
 </root>

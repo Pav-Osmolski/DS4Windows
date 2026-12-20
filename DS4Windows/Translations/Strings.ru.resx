@@ -7233,4 +7233,24 @@
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Цветной квадрат показывает входной сигнал, серый — выходной сигнал профиля. Красным обозначены мёртвые зоны и дрейф.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Вход X/Z и выход профиля</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Подключите DualShock 3 в режиме SXS, чтобы увидеть силу нажатия кнопок.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Сравнить</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Сравнить профили</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Создать профиль</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Изменить выбранный профиль</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Скопировать выбранный профиль</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Переименовать выбранный профиль</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Удалить выбранный профиль</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Заводские настройки</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Только различия</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Найти дубликаты</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Копировать различия</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Поменять профили местами</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Различия</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Настройки совпадают</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Дубликаты не найдены</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Не удалось сравнить</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Скопировано</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Не удалось скопировать. Повторите попытку.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Используется</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Смена свайпом</value></data>
 </root>

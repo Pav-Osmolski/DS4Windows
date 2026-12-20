@@ -7225,4 +7225,24 @@ De backup: </value>
   <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het gekleurde vierkant toont de invoer en het grijze vierkant de profieluitvoer. Rood markeert dode zones en drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-invoer en profieluitvoer</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sluit een DualShock 3 in SXS-modus aan om de druk op de knoppen te zien.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vergelijken</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profielen vergelijken</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profiel maken</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Geselecteerd profiel bewerken</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Geselecteerd profiel kopiëren</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Geselecteerd profiel hernoemen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Geselecteerd profiel verwijderen</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabrieksinstellingen</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Alleen verschillen tonen</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Duplicaten zoeken</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Verschillen kopiëren</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profielen omwisselen</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Verschillen</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identieke instellingen</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Geen duplicaten gevonden</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vergelijken mislukt</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Gekopieerd</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiëren mislukt. Probeer het opnieuw.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Gebruikt door</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Wisselen met veeggebaar</value></data>
 </root>

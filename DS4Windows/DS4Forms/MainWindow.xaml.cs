@@ -1999,6 +1999,13 @@ Suspend support not enabled.", true);
             }
         }
 
+        private void CompareProfBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (profilesListBox.SelectedItem is not ProfileEntity selected) return;
+            new ProfileCompareWindow(profileListHolder.ProfileListCol, selected, autoProfileHolder)
+                { Owner = this }.ShowDialog();
+        }
+
         private void ProfilesListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (dupBoxBar != null) dupBoxBar.Visibility = Visibility.Collapsed;
@@ -2009,6 +2016,7 @@ Suspend support not enabled.", true);
             deleteProfBtn.IsEnabled = hasSelection;
             renameProfBtn.IsEnabled = hasSelection && (profilesListBox.SelectedItem as ProfileEntity)?.Name != "Default";
             dupProfBtn.IsEnabled = hasSelection;
+            compareProfBtn.IsEnabled = hasSelection;
             importProfBtn.IsEnabled = true;
             exportProfBtn.IsEnabled = hasSelection;
         }

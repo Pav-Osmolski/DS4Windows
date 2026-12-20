@@ -102,6 +102,25 @@ You can rename, duplicate, import and export profiles from the Profiles page.
 one replaces the other; selecting a different profile closes the pending panel.
 Rename prefills the existing name, while Duplicate starts with an empty name.
 
+### Compare saved profiles
+
+Select a profile in **Profiles** and choose **Compare**. Pick another saved
+profile or **Factory defaults**. Factory defaults are the settings DS4Windows
+starts with, even if you have edited the profile named `Default`.
+
+- **Show differences only** starts on. Turn it off to check matching settings too.
+- Search by setting or value. **Copy differences** copies the changes matching
+  the search, in left-to-right order. Check for personal paths and macro details
+  before sharing the text.
+- **Find duplicates** checks all saved profiles, including those hidden by the
+  Profiles search. Each group lists matching profiles and known uses such as
+  controller assignments, Auto Profiles and special actions. Unreadable or
+  unsupported files are listed separately.
+
+Comparison uses saved controller settings and ignores profile names, icons and
+file dates. It leaves the active profile and all files unchanged. Two profiles
+can have identical settings and still be needed by different games.
+
 ### DualShock 3 pressure-sensitive mappings
 
 A DualShock 3 can report how firmly its face buttons, D-pad, L1 and R1 are
