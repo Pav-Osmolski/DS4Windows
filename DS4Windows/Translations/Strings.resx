@@ -8937,4 +8937,7 @@ X axis: {0}, Y axis: {1}</value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Could not copy. Try again.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Used by</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Swipe profiles</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>All actions are already installed. No changes were made.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Import {0} new actions? Profiles that list these names can run them immediately, including macros and programs. Only import files you trust.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Existing actions keep their assignments. Review and select renamed copies manually.</value></data>
 </root>

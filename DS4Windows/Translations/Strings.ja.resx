@@ -7216,4 +7216,7 @@ Backup : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>コピーできませんでした。再試行してください。</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>使用先</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>スワイプ切り替え</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>すべてのアクションが登録済みです。変更はありません。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>新しいアクションを {0} 件インポートしますか？これらの名前を含むプロファイルでは、マクロやプログラムもすぐに実行できます。信頼できるファイルのみインポートしてください。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>既存のアクションの割り当ては維持されます。名前が変更されたコピーは内容を確認し、手動で選択してください。</value></data>
 </root>

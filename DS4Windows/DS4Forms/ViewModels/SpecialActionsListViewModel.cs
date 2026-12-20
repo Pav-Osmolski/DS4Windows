@@ -34,6 +34,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private ObservableCollection<SpecialActionItem> actionCol =
             new ObservableCollection<SpecialActionItem>();
         private int specialActionIndex = -1;
+        private readonly HashSet<string> missingActions = new(StringComparer.Ordinal);
         private readonly LatestPreferenceWriter<string[]> orderWriter;
         internal Func<SettingsStorage> Storage = () => SettingsStorage.Current;
         internal Task OrderSaved => orderWriter.Saved;
@@ -119,12 +120,17 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             actionCol.Clear();
 
             List<string> pactions = Global.ProfileActions[deviceNum];
+            // A legacy profile can arrive before Actions.xml. Remember only names
+            // missing at load time, so deleting or renaming a row leaves no ghost.
+            missingActions.Clear();
+            missingActions.UnionWith(pactions);
             int idx = 0;
             foreach (SpecialAction action in actions)
             {
                 string displayName = GetActionDisplayName(action);
                 SpecialActionItem item = new SpecialActionItem(action, displayName, idx);
 
+                missingActions.Remove(action.name);
                 if (pactions.Contains(action.name))
                 {
                     item.Active = true;
@@ -251,10 +257,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             // existing enabled order and append only newly enabled actions in
             // the stable global action order.
             var enabled = pactions.ToHashSet(StringComparer.Ordinal);
+            missingActions.ExceptWith(actionCol.Select(item => item.ActionName));
             Global.ProfileActions[deviceNum] = Global.ProfileActions[deviceNum]
-                .Concat(Global.GetActions().Select(action => action.name))
+                .Where(name => enabled.Contains(name) || missingActions.Contains(name))
+                .Concat(Global.GetActions().Select(action => action.name).Where(enabled.Contains))
                 .Concat(pactions)
-                .Where(enabled.Contains).Distinct(StringComparer.Ordinal).ToList();
+                .Distinct(StringComparer.Ordinal).ToList();
             Global.CacheExtraProfileInfo(deviceNum);
         }
 

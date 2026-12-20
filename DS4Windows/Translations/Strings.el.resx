@@ -7241,4 +7241,7 @@ Example: whyme_DS4Windows</value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Αποτυχία αντιγραφής. Δοκιμάστε ξανά.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Χρήση από</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Εναλλαγή με σάρωση</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Όλες οι ενέργειες είναι ήδη εγκατεστημένες. Δεν έγινε καμία αλλαγή.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Εισαγωγή {0} νέων ενεργειών; Τα προφίλ που αναφέρουν αυτά τα ονόματα μπορούν να εκτελέσουν αμέσως τις ενέργειες, μαζί με μακροεντολές και προγράμματα. Εισαγάγετε μόνο αξιόπιστα αρχεία.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Οι υπάρχουσες ενέργειες διατηρούν τις αντιστοιχίσεις τους. Ελέγξτε και επιλέξτε χειροκίνητα τα μετονομασμένα αντίγραφα.</value></data>
 </root>

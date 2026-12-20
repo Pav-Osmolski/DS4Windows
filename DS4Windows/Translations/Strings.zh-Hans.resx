@@ -7383,4 +7383,7 @@
   <data name="ProfileCopyError" xml:space="preserve"><value>无法复制。请重试。</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>滑动切换</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有操作均已安装。未做任何更改。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要导入 {0} 个新操作吗？列有这些操作名称的配置文件可以立即执行它们，包括宏和程序。请仅导入可信的文件。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>现有操作的分配保持不变。请检查并手动选择已重命名的副本。</value></data>
 </root>

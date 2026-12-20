@@ -7253,4 +7253,7 @@
   <data name="ProfileCopyError" xml:space="preserve"><value>Не удалось скопировать. Повторите попытку.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Используется</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Смена свайпом</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Все действия уже установлены. Изменений нет.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Импортировать новые действия ({0})? Профили с этими именами действий смогут сразу запускать их, в том числе макросы и программы. Импортируйте только проверенные файлы.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Назначения существующих действий сохранятся. Проверьте и выберите переименованные копии вручную.</value></data>
 </root>

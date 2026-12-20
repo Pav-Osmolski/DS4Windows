@@ -7239,4 +7239,7 @@ Le backup : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Copie impossible. Réessayez.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Utilisé par</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Changement par balayage</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Toutes les actions sont déjà installées. Aucune modification effectuée.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importer {0} nouvelles actions ? Les profils qui mentionnent ces noms peuvent les exécuter immédiatement, y compris les macros et les programmes. Importez uniquement des fichiers de confiance.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Les actions existantes conservent leurs affectations. Vérifiez et sélectionnez manuellement les copies renommées.</value></data>
 </root>

@@ -7213,4 +7213,7 @@ Il backup: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Copia non riuscita. Riprova.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Usato da</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Cambio con scorrimento</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tutte le azioni sono già installate. Nessuna modifica effettuata.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importare {0} nuove azioni? I profili che riportano questi nomi possono eseguirle subito, inclusi macro e programmi. Importa solo file affidabili.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Le azioni esistenti conservano le assegnazioni. Controlla e seleziona manualmente le copie rinominate.</value></data>
 </root>

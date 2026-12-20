@@ -7220,4 +7220,7 @@ Backup : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>تعذر النسخ. حاول مجددًا.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>مستخدم بواسطة</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>تبديل الملفات بالسحب</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>جميع الإجراءات مثبتة بالفعل. لم يتم إجراء أي تغييرات.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>هل تريد استيراد {0} من الإجراءات الجديدة؟ يمكن لملفات التعريف التي تحتوي على هذه الأسماء تشغيلها فورًا، بما في ذلك وحدات الماكرو والبرامج. استورد الملفات الموثوقة فقط.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>تحتفظ الإجراءات الحالية بتعييناتها. راجع النسخ التي تغيرت أسماؤها وحددها يدويًا.</value></data>
 </root>

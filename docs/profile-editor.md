@@ -64,7 +64,8 @@ with a controller button to target the controller that presses the button. The
 keys still reach other apps. Trigger sections start collapsed and
 remember which ones you open.
 
-Double-click an action row to edit it. Use **Move Up / Move Down** to arrange
+Hover over a shortened name, trigger or action to see the full text.
+Double-click a row to edit it. Use **Move Up / Move Down** to arrange
 selected rows, or click **Name**, **Trigger** or **Action** headings to sort;
 click again to reverse the direction. The app remembers this display order for
 the installation. Enabled actions and their execution order remain separate
@@ -72,12 +73,6 @@ from list organisation. Checkboxes still enable/disable actions rather than
 opening the editor ([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
 
 ![Edit Action with trigger buttons, action settings and Save and Cancel controls](images/site/profile-editor-special-actions-edit-action.webp)
-
-**Import actions** reads an exported `Actions.xml` file without replacing your
-existing actions. Duplicate names receive an imported suffix; a copy of the
-previous action file is kept beside `Actions.xml` as a `.before-import-….bak`
-file. Imported actions are disabled until you enable them for a profile. Review
-program-launch and macro actions before enabling them.
 
 For a **Multi-action button**, record any combination of single-tap, hold,
 double-tap and optional triple-tap macros. **Hold for** sets the hold duration
@@ -110,6 +105,31 @@ For example, a Bluetooth disconnect action can use PS + Options so an ordinary
 game button does not disconnect the controller accidentally. Test combinations
 for conflicts with your game. Read any Trigger Lab protection notice before
 combining actions that also control triggers.
+
+### Moving Special Actions from Ryochan7
+
+`Actions.xml` defines the actions. Each XML file in the old `Profiles` folder
+lists the actions enabled for that profile. Keep a backup of both.
+
+1. In **Profile Editor > Special Actions**, choose **Import actions** and
+   select the old `Actions.xml`. Only import files you trust. Existing profiles
+   can run matching programs and macros as soon as you confirm.
+2. In **Profiles > Import**, select the original profile XML. Open it and
+   check the enabled actions. If the profile already exists, import a renamed
+   copy to compare it without overwriting your changes.
+
+Exact names reconnect automatically. If you imported profiles first, the editor
+keeps missing names when you save. Import actions first when a name contains
+`/`, since older profiles also used that character to separate names.
+
+Identical definitions are reused. If the same name describes a different
+action, the existing definition keeps its name. Review the copy marked
+`(imported 1)` or similar and tick it instead if needed. The previous
+`Actions.xml` is backed up beside it as a `.before-import-….bak` file.
+
+If an older save already removed the assignments, use the original profile
+XML to recover them. The action definitions alone cannot tell you which
+profiles used them.
 
 ## Controller Readings
 

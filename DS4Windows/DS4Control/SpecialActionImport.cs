@@ -11,7 +11,7 @@ namespace DS4Windows;
 
 internal static class SpecialActionImport
 {
-    internal static List<SpecialAction> Read(Stream source, IEnumerable<string> existingNames)
+    internal static List<SpecialAction> Read(Stream source)
     {
         using var reader = XmlReader.Create(source, new XmlReaderSettings {
             DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 2 * 1024 * 1024 });
@@ -34,14 +34,47 @@ internal static class SpecialActionImport
         if (temporary.actions.Any(a => a.typeID == SpecialAction.ActionTypeId.Key &&
             !ushort.TryParse(a.details, out _)))
             throw new InvalidDataException("An imported key action has an invalid key code.");
-        var names = new HashSet<string>(existingNames, StringComparer.OrdinalIgnoreCase);
-        foreach (var action in temporary.actions)
+        return temporary.actions;
+    }
+
+    internal sealed record Plan(List<SpecialAction> Additions, List<string> Renamed);
+
+    internal static Plan Prepare(Stream source, IReadOnlyList<SpecialAction> existing,
+        IEnumerable<string> assignedNames = null)
+    {
+        var incoming = Read(source);
+        var used = existing.Select(a => a.name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Never give a conflict the original name of a later action in the file.
+        var reserved = incoming.Select(a => a.name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (assignedNames != null) reserved.UnionWith(assignedNames);
+        var additions = new List<SpecialAction>();
+        var renamed = new List<string>();
+        foreach (var action in incoming)
         {
             string original = action.name;
-            int suffix = 1;
-            while (!names.Add(action.name)) action.name = original + " (imported " + suffix++ + ")";
+            if (!used.Add(original))
+            {
+                // Assignments use exact, case-sensitive names. Never replace a
+                // different program, macro, trigger or key with the same name.
+                var match = existing.Concat(additions).FirstOrDefault(a => a.name == original);
+                if (match != null && match.type == action.type && match.controls == action.controls &&
+                    match.details == action.details && match.extra == action.extra &&
+                    match.delayTime == action.delayTime && match.keyType == action.keyType)
+                    continue;
+
+                int suffix = 1;
+                do
+                {
+                    string ending = " (imported " + suffix++ + ")";
+                    int length = Math.Min(original.Length, 128 - ending.Length);
+                    if (char.IsHighSurrogate(original[length - 1])) length--;
+                    action.name = original[..length] + ending;
+                } while (reserved.Contains(action.name) || !used.Add(action.name));
+                renamed.Add(action.name);
+            }
+            additions.Add(action);
         }
-        return temporary.actions;
+        return new Plan(additions, renamed);
     }
 
     internal static void SaveMerged(string path, IEnumerable<SpecialAction> existing, IEnumerable<SpecialAction> imported)

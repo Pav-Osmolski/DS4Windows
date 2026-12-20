@@ -7213,4 +7213,7 @@ A háttérben: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Sikertelen másolás. Próbálja újra.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Használja</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Váltás csúsztatással</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Már minden művelet telepítve van. Nem történt változás.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importál {0} új műveletet? Az ezeket a neveket tartalmazó profilok azonnal futtathatják a műveleteket, beleértve a makrókat és a programokat is. Csak megbízható fájlokat importáljon.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>A meglévő műveletek hozzárendelései megmaradnak. Ellenőrizze és válassza ki kézzel az átnevezett másolatokat.</value></data>
 </root>

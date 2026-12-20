@@ -7222,4 +7222,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ProfileCopyError" xml:space="preserve"><value>無法複製。請再試一次。</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>滑動切換</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有動作都已安裝。未進行任何變更。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要匯入 {0} 個新動作嗎？列有這些動作名稱的設定檔可以立即執行這些動作，包括巨集和程式。請只匯入信任的檔案。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>現有動作的指派保持不變。請檢查並手動選取已重新命名的副本。</value></data>
 </root>

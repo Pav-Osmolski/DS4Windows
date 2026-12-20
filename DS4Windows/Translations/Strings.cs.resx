@@ -7212,4 +7212,7 @@ Zálohování : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Kopírování se nezdařilo. Zkuste to znovu.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Používá</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Přepínání gestem</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Všechny akce jsou již nainstalovány. Nic se nezměnilo.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importovat nové akce ({0})? Profily s těmito názvy akcí je mohou ihned spustit, včetně maker a programů. Importujte pouze důvěryhodné soubory.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Stávající akce si zachovají přiřazení. Přejmenované kopie zkontrolujte a vyberte ručně.</value></data>
 </root>

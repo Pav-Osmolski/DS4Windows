@@ -7239,4 +7239,7 @@ Varmuuskopiointi : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Kopiointi epäonnistui. Yritä uudelleen.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Käytössä</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Vaihto pyyhkäisemällä</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Kaikki toiminnot on jo asennettu. Muutoksia ei tehty.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Tuodaanko {0} uutta toimintoa? Nämä nimet sisältävät profiilit voivat suorittaa toiminnot heti, myös makrot ja ohjelmat. Tuo vain luotettavia tiedostoja.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Nykyisten toimintojen määritykset säilyvät. Tarkista uudelleennimetyt kopiot ja valitse ne käsin.</value></data>
 </root>

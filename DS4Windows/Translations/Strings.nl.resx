@@ -7245,4 +7245,7 @@ De backup: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Kopiëren mislukt. Probeer het opnieuw.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Gebruikt door</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Wisselen met veeggebaar</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle acties zijn al geïnstalleerd. Er is niets gewijzigd.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} nieuwe acties importeren? Profielen met deze actienamen kunnen de acties meteen uitvoeren, ook macro’s en programma’s. Importeer alleen vertrouwde bestanden.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Bestaande acties behouden hun toewijzingen. Controleer de kopieën met een nieuwe naam en selecteer ze handmatig.</value></data>
 </root>
