@@ -6826,6 +6826,9 @@ Varmuuskopiointi : </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hallitse jaettuja ajureita…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopioi komponenttien diagnostiikka</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-läpivienti</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Liikkeen tasoitus</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Suurempi arvo vakauttaa tähtäystä. Pienempi arvo nopeuttaa vastetta. Arvo 0 poistaa tasoituksen käytöstä.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Vähennä tasoitusta nopeissa liikkeissä</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3:n kiihtyvyysanturin avulla voit tähdätä sulavasti kallistamalla ohjainta ylös, alas tai sivuille.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskoopin kuollut alue</value>

@@ -6803,6 +6803,9 @@ i backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Zarządzaj udostępnionymi sterownikami…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiuj dane diagnostyczne składników</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Przekazywanie ruchu DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Wygładzanie ruchu</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Wyższe wartości stabilizują celowanie. Niższe przyspieszają reakcję. Ustaw 0, aby wyłączyć wygładzanie.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Zmniejsz wygładzanie przy szybkich ruchach</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Akcelerometr kontrolera DualShock 3 pozwala płynnie celować, przechylając kontroler w górę, w dół lub na boki.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Martwa strefa żyroskopu</value>

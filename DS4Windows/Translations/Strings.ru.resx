@@ -6840,6 +6840,9 @@
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Управление общими драйверами…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Копировать диагностику компонентов</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Прямая передача движений DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Сглаживание движений</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Чем выше значение, тем стабильнее прицел. Чем ниже, тем быстрее отклик. Установите 0, чтобы отключить сглаживание.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Уменьшать сглаживание при быстрых движениях</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Акселерометр DualShock 3 позволяет плавно прицеливаться, наклоняя контроллер вверх, вниз или в стороны.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Мёртвая зона гироскопа</value>

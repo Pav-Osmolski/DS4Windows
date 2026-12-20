@@ -875,6 +875,15 @@ namespace DS4WinWPF.DS4Control.DTOXml
             get; set;
         }
 
+        private int ds3MotionSmoothingMs = DS3PitchRollEstimator.DefaultSmoothingMs;
+        public int Ds3MotionSmoothingMs
+        {
+            get => ds3MotionSmoothingMs;
+            set => ds3MotionSmoothingMs = Math.Clamp(value, 0, DS3PitchRollEstimator.MaxSmoothingMs);
+        }
+
+        public bool Ds3AdaptiveSmoothing { get; set; } = true;
+
         [XmlElement("RumbleBoost")]
         public byte RumbleBoost
         {
@@ -2375,6 +2384,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
             LightbarDS4WinInfo lightInfo = lightbarSettings.ds4winSettings;
 
             UseDs3PitchRollSim = source.useDs3PitchRollSim[deviceIndex];
+            Ds3MotionSmoothingMs = source.ds3MotionSmoothingMs[deviceIndex];
+            Ds3AdaptiveSmoothing = source.ds3AdaptiveSmoothing[deviceIndex];
             TouchToggle = source.enableTouchToggle[deviceIndex];
             IdleDisconnect = source.idleDisconnectTimeout[deviceIndex];
             OutputDataToDS4 = source.enableOutputDataToDS4[deviceIndex];
@@ -3120,6 +3131,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
             lightInfo.m_Led = _ledColor;
 
             destination.useDs3PitchRollSim[deviceIndex] = UseDs3PitchRollSim;
+            destination.ds3MotionSmoothingMs[deviceIndex] = Ds3MotionSmoothingMs;
+            destination.ds3AdaptiveSmoothing[deviceIndex] = Ds3AdaptiveSmoothing;
             destination.debouncingMs[deviceIndex] = DebouncingMs;
             var debounceOverrides = new Dictionary<DS4Controls, int>();
             foreach (ButtonDebounceDTO entry in ButtonDebounceOverrides ?? [])

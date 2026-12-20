@@ -6824,6 +6824,9 @@ Untuk backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Kelola driver bersama…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Salin diagnostik komponen</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Penerusan gerakan DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Penghalusan gerakan</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Nilai tinggi menstabilkan bidikan. Nilai rendah mempercepat respons. Atur ke 0 untuk menonaktifkan penghalusan.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kurangi penghalusan saat bergerak cepat</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Gunakan akselerometer DualShock 3 untuk membidik dengan mulus dengan memiringkan kontroler ke atas, ke bawah, atau ke samping.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona mati giroskop</value>

@@ -6799,6 +6799,9 @@ Zálohování : </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Spravovat sdílené ovladače…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopírovat diagnostiku součástí</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Přímý přenos pohybu DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Vyhlazení pohybu</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Vyšší hodnoty stabilizují míření. Nižší zrychlují odezvu. Hodnota 0 vyhlazení vypne.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Omezit vyhlazení při rychlých pohybech</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Pomocí akcelerometru DualShock 3 můžete plynule mířit nakláněním ovladače nahoru, dolů nebo do stran.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Mrtvá zóna gyroskopu</value>

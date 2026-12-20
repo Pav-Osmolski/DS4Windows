@@ -220,7 +220,7 @@ namespace DS4Windows
         private ulong gyroCalibrationRevision;
         private Stopwatch gyroAverageTimer = new Stopwatch();
 
-        private readonly DS3PitchRollEstimator ds3PitchRoll = new();
+        private DS3PitchRollEstimator ds3PitchRoll;
 
         public long CntCalibrating
         {
@@ -458,13 +458,15 @@ namespace DS4Windows
                 if ((uint)device < Global.MAX_DS4_CONTROLLER_COUNT &&
                     Global.UseDs3PitchRollSim[device])
                 {
+                    ds3PitchRoll ??= new DS3PitchRollEstimator();
                     (currentPitch, currentRoll) = ds3PitchRoll.Update(
                         AccelX, AccelY, AccelZ, state.totalMicroSec,
-                        Global.ReadProfileSwitchRevision(device));
+                        Global.ReadProfileSwitchRevision(device), Global.Ds3MotionSmoothingMs[device],
+                        Global.Ds3AdaptiveSmoothing[device]);
                 }
                 else
                 {
-                    ds3PitchRoll.Reset();
+                    ds3PitchRoll?.Reset();
                 }
 
                 SixAxisEventArgs args = null;

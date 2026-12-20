@@ -6802,6 +6802,9 @@
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>ניהול מנהלי התקנים משותפים…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>העתקת פרטי האבחון של הרכיבים</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>העברת תנועה ישירה של DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>החלקת תנועה</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>ערכים גבוהים מייצבים את הכוונת. ערכים נמוכים מקצרים את זמן התגובה. ערך 0 מבטל את ההחלקה.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>הפחתת ההחלקה בתנועות מהירות</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>מד התאוצה של DualShock 3 מאפשר לכוון בצורה חלקה על ידי הטיית הבקר למעלה, למטה או לצדדים.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>אזור מת של הג׳יירוסקופ</value>

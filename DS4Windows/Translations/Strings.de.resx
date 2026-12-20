@@ -6801,6 +6801,9 @@ Das Backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gemeinsam genutzte Treiber verwalten…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Komponentendiagnose kopieren</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-Durchleitung</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Bewegungsglättung</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Höhere Werte stabilisieren das Zielen. Niedrigere Werte verkürzen die Reaktionszeit. Bei 0 ist die Glättung aus.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Glättung bei schnellen Bewegungen reduzieren</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Mit dem Beschleunigungssensor des DualShock 3 kannst du durch Neigen des Controllers nach oben, unten oder zur Seite flüssig zielen.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyro-Totzone</value>

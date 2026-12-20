@@ -8575,6 +8575,9 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Manage shared drivers…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copy component diagnostics</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense passthrough</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Motion smoothing</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Higher values steady your aim. Lower values respond faster. Set to 0 to turn smoothing off.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Reduce smoothing during fast movements</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Use the DualShock 3’s accelerometer to aim smoothly by tilting the controller up, down or sideways.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyro deadband</value>

@@ -6802,6 +6802,9 @@ och backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hantera delade drivrutiner…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiera komponentdiagnostik</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Direktöverföring för DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Rörelseutjämning</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Högre värden ger stadigare sikte. Lägre värden ger snabbare respons. Ställ in 0 för att stänga av utjämningen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minska utjämningen vid snabba rörelser</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Använd accelerometern i DualShock 3 för att sikta mjukt genom att luta handkontrollen uppåt, nedåt eller åt sidan.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskopets dödzon</value>

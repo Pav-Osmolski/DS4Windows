@@ -6826,6 +6826,9 @@ Sokongan : </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Urus pemacu dikongsi…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Salin diagnostik komponen</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Laluan terus DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Pelicinan gerakan</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Nilai tinggi menstabilkan bidikan. Nilai rendah mempercepat tindak balas. Tetapkan kepada 0 untuk mematikan pelicinan.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kurangkan pelicinan semasa gerakan pantas</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Gunakan pecutan yang diukur oleh DualShock 3 untuk membidik dengan lancar apabila anda mencondongkan alat kawalan ke atas, ke bawah atau ke sisi.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zon mati giroskop</value>

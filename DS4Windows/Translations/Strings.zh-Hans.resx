@@ -6970,6 +6970,9 @@
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>管理共享驱动程序…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>复制组件诊断信息</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense 直通</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>运动平滑</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>数值越高，瞄准越稳。数值越低，响应越快。设为 0 可关闭平滑。</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>快速移动时减少平滑</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>使用 DualShock 3 的加速度计，向上、向下或向两侧倾斜控制器即可平稳瞄准。</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>陀螺仪死区</value>

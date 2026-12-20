@@ -6800,6 +6800,9 @@ A háttérben: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Megosztott illesztőprogramok kezelése…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Összetevők diagnosztikájának másolása</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense mozgásadatok továbbítása</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Mozgássimítás</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>A magasabb érték stabilabb célzást, az alacsonyabb gyorsabb reakciót ad. A 0 kikapcsolja a simítást.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kevesebb simítás gyors mozgásoknál</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>A DualShock 3 gyorsulásmérőjével finoman célozhatsz a kontroller felfelé, lefelé vagy oldalra döntésével.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Giroszkóp holtzónája</value>

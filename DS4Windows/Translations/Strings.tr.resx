@@ -6826,6 +6826,9 @@ backup için: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Paylaşılan sürücüleri yönet…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Bileşen tanı bilgilerini kopyala</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense hareket aktarımı</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Hareket yumuşatma</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Yüksek değerler nişanı sabitler. Düşük değerler tepkiyi hızlandırır. Yumuşatmayı kapatmak için 0 seçin.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Hızlı hareketlerde yumuşatmayı azalt</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3 ivmeölçerini kullanarak kontrol cihazını yukarı, aşağı veya yana eğip akıcı bir şekilde nişan alın.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Jiroskop ölü bölgesi</value>

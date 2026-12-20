@@ -6832,6 +6832,9 @@ De backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gedeelde stuurprogramma’s beheren…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Diagnosegegevens van onderdelen kopiëren</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-doorgifte</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Bewegingen afvlakken</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Een hogere waarde geeft stabieler richten. Een lagere waarde reageert sneller. Stel in op 0 om afvlakking uit te schakelen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minder afvlakking bij snelle bewegingen</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Gebruik de versnellingsmeter van de DualShock 3 om soepel te richten door de controller omhoog, omlaag of opzij te kantelen.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Dode zone van gyroscoop</value>

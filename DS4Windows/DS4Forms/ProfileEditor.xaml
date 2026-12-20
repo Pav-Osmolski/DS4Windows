@@ -2400,8 +2400,22 @@
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_C3F69237BF80E047}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                 <TextBlock Text="{lex:Loc Strings:Ds3MotionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                    <CheckBox Content="{lex:Loc UseDs3PitchRollSim}" IsChecked="{Binding UseDs3PitchRollSim}" ToolTip="{lex:Loc Strings:UI_B019C0B703C7AF13}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                <CheckBox x:Name="ds3EstimateMotion" Content="{lex:Loc UseDs3PitchRollSim}" IsChecked="{Binding UseDs3PitchRollSim}"
+                                          ToolTip="{lex:Loc Strings:UI_B019C0B703C7AF13}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                <StackPanel Margin="0,16,0,0" IsEnabled="{Binding IsChecked, ElementName=ds3EstimateMotion, FallbackValue=False}">
+                                    <Label Content="{lex:Loc Strings:Ds3MotionSmoothing}" Target="{Binding ElementName=ds3SmoothingSlider}" Padding="0" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{lex:Loc Strings:Ds3MotionSmoothingHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,4,0,8"/>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <Button x:Name="ds3ResetSmoothing" DockPanel.Dock="Right" Content="{lex:Loc Strings:UI_DAEE7606B339F3C3}" Click="ResetDs3Smoothing_Click"
+                                                Style="{DynamicResource BridgeSecondaryButtonStyle}" MinHeight="34" Padding="12,7"/>
+                                        <TextBlock DockPanel.Dock="Right" Width="66" TextAlignment="Center" VerticalAlignment="Center"
+                                                   Text="{Binding Value, ElementName=ds3SmoothingSlider, StringFormat='{}{0:0} ms'}"/>
+                                        <Slider x:Name="ds3SmoothingSlider" Minimum="0" Maximum="250" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="{lex:Loc Strings:Ds3MotionSmoothing}" VerticalAlignment="Center"
+                                                Value="{Binding Ds3MotionSmoothingMs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DockPanel>
+                                    <CheckBox x:Name="ds3AdaptiveSmoothing" Content="{lex:Loc Strings:Ds3AdaptiveSmoothing}" IsChecked="{Binding Ds3AdaptiveSmoothing}"
+                                              IsEnabled="{Binding CanAdaptDs3Smoothing}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>

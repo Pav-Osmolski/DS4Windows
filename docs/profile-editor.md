@@ -260,10 +260,19 @@ ordinary mouse/stick aiming by themselves.
 
 A DualShock 3 measures yaw directly. To use estimated pitch and roll as well,
 enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
-DS4Windows smooths the estimated rates over time so repeated sensor samples
-produce steadier aim. Your selected gyro mode and activation settings still
-apply. Quick hand movements can affect the estimate because it uses the
-accelerometer.
+The accelerometer supplies the tilt estimate. Your chosen gyro mode and
+activation settings still apply. Sudden pushes can affect the estimate.
+
+- **Motion smoothing** averages estimated pitch and roll over 0–250 ms.
+  Start at **100 ms**. Increase it for steadier aiming or lower it for
+  quicker corrections. **Reset** restores 100 ms. Set it to 0 to bypass
+  this extra smoothing.
+- **Reduce smoothing during fast movements** is on by default. Quick
+  turns use a shorter 16 ms window. The option becomes available
+  above 16 ms. Turn it off to use the same window at every speed.
+
+Both settings are saved per profile. Neither changes measured yaw, raw
+sensor data or motion on other controllers.
 
 With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
 emulated output, DS4Windows also passes the physical motion readings to the

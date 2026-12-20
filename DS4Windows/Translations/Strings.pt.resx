@@ -6803,6 +6803,9 @@ O backup: </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gerir controladores partilhados…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copiar diagnóstico dos componentes</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Transmissão direta do DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Suavização de movimento</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Valores altos estabilizam a mira. Valores baixos aceleram a resposta. Use 0 para desativar a suavização.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Reduzir a suavização em movimentos rápidos</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Use o acelerómetro do DualShock 3 para apontar suavemente inclinando o comando para cima, para baixo ou para os lados.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona morta do giroscópio</value>

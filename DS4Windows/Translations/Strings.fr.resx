@@ -6826,6 +6826,9 @@ Le backup : </value>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gérer les pilotes partagés…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Copier le diagnostic des composants</value></data>
   <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Transmission directe DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Lissage des mouvements</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Une valeur élevée stabilise la visée. Une valeur basse accélère la réponse. Réglez sur 0 pour désactiver le lissage.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Réduire le lissage lors des mouvements rapides</value></data>
   <data name="Ds3MotionDescription" xml:space="preserve"><value>Utilisez l’accéléromètre de la DualShock 3 pour viser en douceur en inclinant la manette vers le haut, le bas ou les côtés.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zone morte du gyroscope</value>
