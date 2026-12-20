@@ -5628,7 +5628,7 @@ Backup: </value>
     <value>Copiar Registro</value>
   </data>
   <data name="UI_DBA25ECB1CC7E4FE" xml:space="preserve">
-    <value>Nenhum controle selecionado</value>
+    <value>Nenhum Controle Selecionado</value>
   </data>
   <data name="UI_DBB740E530E25A5F" xml:space="preserve">
     <value>As duas mãos começam ativas. Mantenha um botão selecionado pressionado para pausar o Joy-Con correspondente; solte-o para retomar a mira. Esses botões pausam a mira, não a ativam enquanto pressionados.</value>
