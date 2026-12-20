@@ -348,7 +348,7 @@
     <value>Programas</value>
   </data>
   <data name="QuickCharge" xml:space="preserve">
-    <value>Desativar Automaticamente o Bluetooth ao Conectar via USB</value>
+    <value>Desativar Automaticamente o Bluetooth ao Conectar via USB.</value>
   </data>
   <data name="QuitOtherPrograms" xml:space="preserve">
     <value>Feche os aplicativos que estiverem usando o controle físico antes de ativar a opção 'Usar o HidHide para evitar entrada dupla'.</value>
@@ -489,7 +489,7 @@
     <value>Reative pressionando PS + Touchpad</value>
   </data>
   <data name="TwoFingerSwipe" xml:space="preserve">
-    <value>Deslize com dois dedos para a esquerda ou direita no Touchpad</value>
+    <value>Deslize com dois dedos para a esquerda ou direita no Touchpad.</value>
   </data>
   <data name="TypeNewName" xml:space="preserve">
     <value>Digite o novo nome aqui</value>
