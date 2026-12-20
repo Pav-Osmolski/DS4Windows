@@ -7220,6 +7220,7 @@ Backup : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tất cả thao tác đã được cài đặt. Không có thay đổi nào.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Nhập {0} thao tác mới? Các hồ sơ liệt kê những tên này có thể chạy ngay các thao tác đó, bao gồm cả macro và chương trình. Chỉ nhập tệp bạn tin cậy.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Các thao tác hiện có vẫn giữ nguyên liên kết. Hãy xem lại và chọn thủ công các bản sao đã đổi tên.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Di chuyển</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Chuyển từ DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Chọn thư mục dữ liệu cũ chứa Profiles và Actions.xml. Các hồ sơ trùng tên sẽ được đổi tên.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Liên kết hồ sơ với tay cầm</value></data>

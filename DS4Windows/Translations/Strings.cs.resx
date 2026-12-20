@@ -7215,6 +7215,7 @@ Zálohování : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Všechny akce jsou již nainstalovány. Nic se nezměnilo.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importovat nové akce ({0})? Profily s těmito názvy akcí je mohou ihned spustit, včetně maker a programů. Importujte pouze důvěryhodné soubory.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Stávající akce si zachovají přiřazení. Přejmenované kopie zkontrolujte a vyberte ručně.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Přenést</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrace z DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Vyberte původní složku dat s Profiles a Actions.xml. Konfliktní profily se přejmenují.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Profily přiřazené ovladačům</value></data>

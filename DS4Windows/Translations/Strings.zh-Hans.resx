@@ -7386,6 +7386,7 @@
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有操作均已安装。未做任何更改。</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要导入 {0} 个新操作吗？列有这些操作名称的配置文件可以立即执行它们，包括宏和程序。请仅导入可信的文件。</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>现有操作的分配保持不变。请检查并手动选择已重命名的副本。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>迁移</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>从 DS4Windows 迁移</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>选择包含 Profiles 和 Actions.xml 的旧数据文件夹。重名的配置文件将被重命名。</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>控制器与配置文件的关联</value></data>

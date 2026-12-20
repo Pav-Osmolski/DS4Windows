@@ -7256,6 +7256,7 @@
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Все действия уже установлены. Изменений нет.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Импортировать новые действия ({0})? Профили с этими именами действий смогут сразу запускать их, в том числе макросы и программы. Импортируйте только проверенные файлы.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Назначения существующих действий сохранятся. Проверьте и выберите переименованные копии вручную.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Перенести</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Перенос из DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Выберите старую папку данных с Profiles и Actions.xml. При совпадении имён профили получат новые имена.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Привязки профилей к контроллерам</value></data>

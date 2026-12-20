@@ -7225,6 +7225,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有動作都已安裝。未進行任何變更。</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要匯入 {0} 個新動作嗎？列有這些動作名稱的設定檔可以立即執行這些動作，包括巨集和程式。請只匯入信任的檔案。</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>現有動作的指派保持不變。請檢查並手動選取已重新命名的副本。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>移轉</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>從 DS4Windows 移轉</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>選擇包含 Profiles 和 Actions.xml 的舊資料夾。名稱衝突的設定檔將重新命名。</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>控制器與設定檔的關聯</value></data>

@@ -7218,6 +7218,7 @@ och backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alla åtgärder är redan installerade. Inga ändringar gjordes.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importera {0} nya åtgärder? Profiler som listar dessa namn kan köra åtgärderna direkt, inklusive makron och program. Importera bara filer du litar på.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Befintliga åtgärder behåller sina tilldelningar. Granska och välj kopiorna med nya namn manuellt.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrera</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrera från DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Välj den gamla datamappen med Profiles och Actions.xml. Profiler med samma namn får nya namn.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Profilkopplingar för handkontroller</value></data>

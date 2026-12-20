@@ -417,18 +417,18 @@
                                 </Button>
                                 <Button x:Name="exportProfBtn" ToolTip="{lex:Loc Strings:UI_AC909944B8B33F4B}" ToolTipService.ShowOnDisabled="True"
                                         MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="ExportProfBtn_Click"
-                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6">
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8B6;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Export}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="migrateProfiles" AutomationProperties.Name="{lex:Loc Strings:MigrationTitle}" ToolTip="{lex:Loc Strings:MigrationHint}" ToolTipService.ShowOnDisabled="True"
+                                <Button x:Name="migrateProfiles" AutomationProperties.Name="{lex:Loc Strings:Migrate}" ToolTip="{lex:Loc Strings:MigrationHint}" ToolTipService.ShowOnDisabled="True"
                                         MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="MigrateProfiles_Click"
-                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="8,0,0,6">
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8DE;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:MigrationTitle}" VerticalAlignment="Center" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:Migrate}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                             </WrapPanel>

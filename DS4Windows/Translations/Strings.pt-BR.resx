@@ -7218,6 +7218,7 @@ O backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Todas as ações já estão instaladas. Nada foi alterado.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importar {0} novas ações? Os perfis que contêm esses nomes podem executar as ações imediatamente, inclusive macros e programas. Importe apenas arquivos confiáveis.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>As ações existentes mantêm suas atribuições. Revise e selecione manualmente as cópias renomeadas.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrar</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrar do DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Selecione a pasta de dados antiga com Profiles e Actions.xml. Os perfis em conflito serão renomeados.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Perfis vinculados aos controles</value></data>

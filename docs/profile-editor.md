@@ -115,7 +115,7 @@ the original profile to recover its selections.
 
 #### Migrate a folder
 
-1. Open **Profiles > Migrate from DS4Windows**. Select the old data folder
+1. Open **Profiles > Migrate**. Select the old data folder
    containing `Profiles` and `Actions.xml`. Use a backup if both copies share
    the same AppData folder.
 2. Choose what to bring over. Profiles, Special Actions, Auto Profiles and

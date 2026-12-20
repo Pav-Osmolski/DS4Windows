@@ -7219,6 +7219,7 @@ Backup : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>すべてのアクションが登録済みです。変更はありません。</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>新しいアクションを {0} 件インポートしますか？これらの名前を含むプロファイルでは、マクロやプログラムもすぐに実行できます。信頼できるファイルのみインポートしてください。</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>既存のアクションの割り当ては維持されます。名前が変更されたコピーは内容を確認し、手動で選択してください。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>移行</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>DS4Windows から移行</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Profiles と Actions.xml がある以前のデータフォルダーを選択してください。名前が重複するプロファイルは改名されます。</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>コントローラーとプロファイルの関連付け</value></data>

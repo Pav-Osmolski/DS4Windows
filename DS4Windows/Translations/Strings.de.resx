@@ -7217,6 +7217,7 @@ Das Backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle Aktionen sind bereits installiert. Es wurde nichts geändert.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} neue Aktionen importieren? Profile mit diesen Aktionsnamen können sofort Makros und Programme ausführen. Importiere nur vertrauenswürdige Dateien.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Vorhandene Aktionen behalten ihre Zuordnungen. Prüfe die umbenannten Kopien und wähle sie manuell aus.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrieren</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Von DS4Windows übernehmen</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Wähle den alten Datenordner mit Profiles und Actions.xml. Bei Namenskonflikten werden importierte Profile umbenannt.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Profilzuordnungen für Controller</value></data>

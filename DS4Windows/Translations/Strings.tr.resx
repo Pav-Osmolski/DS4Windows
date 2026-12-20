@@ -7242,6 +7242,7 @@ backup için: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tüm eylemler zaten yüklü. Değişiklik yapılmadı.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} yeni eylem içe aktarılsın mı? Bu adları içeren profiller, makrolar ve programlar dahil olmak üzere eylemleri hemen çalıştırabilir. Yalnızca güvendiğiniz dosyaları içe aktarın.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Mevcut eylemlerin atamaları korunur. Yeniden adlandırılan kopyaları inceleyip elle seçin.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Aktar</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>DS4Windows’tan aktar</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Profiles ve Actions.xml içeren eski veri klasörünü seçin. Çakışan profillere yeni adlar verilir.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Denetleyici profil bağlantıları</value></data>

@@ -7216,6 +7216,7 @@ Il backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tutte le azioni sono già installate. Nessuna modifica effettuata.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importare {0} nuove azioni? I profili che riportano questi nomi possono eseguirle subito, inclusi macro e programmi. Importa solo file affidabili.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Le azioni esistenti conservano le assegnazioni. Controlla e seleziona manualmente le copie rinominate.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migra</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migra da DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Scegli la vecchia cartella dati contenente Profiles e Actions.xml. I profili in conflitto verranno rinominati.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Profili associati ai controller</value></data>

@@ -7215,6 +7215,7 @@
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Усі дії вже встановлено. Змін не внесено.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Імпортувати нові дії ({0})? Профілі з цими назвами дій можуть одразу запускати їх, зокрема макроси й програми. Імпортуйте лише надійні файли.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Наявні дії зберігають свої призначення. Перевірте й виберіть перейменовані копії вручну.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Перенести</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Перенесення з DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Виберіть стару папку даних із Profiles та Actions.xml. Профілі з однаковими назвами отримають нові назви.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Зв’язки профілів із контролерами</value></data>

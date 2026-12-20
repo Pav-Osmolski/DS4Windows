@@ -7219,6 +7219,7 @@ i backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Wszystkie akcje są już zainstalowane. Nie wprowadzono zmian.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Zaimportować nowe akcje ({0})? Profile zawierające te nazwy mogą od razu uruchamiać akcje, w tym makra i programy. Importuj tylko zaufane pliki.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Istniejące akcje zachowują swoje przypisania. Sprawdź kopie ze zmienionymi nazwami i wybierz je ręcznie.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Przenieś</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Przenieś z DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Wybierz stary folder danych zawierający folder Profiles i plik Actions.xml. Profile o takich samych nazwach otrzymają nowe nazwy.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Powiązania profili z kontrolerami</value></data>

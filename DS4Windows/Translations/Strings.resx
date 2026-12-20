@@ -8940,6 +8940,7 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>All actions are already installed. No changes were made.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Import {0} new actions? Profiles that list these names can run them immediately, including macros and programs. Only import files you trust.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Existing actions keep their assignments. Review and select renamed copies manually.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrate</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrate from DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Choose your old data folder containing Profiles and Actions.xml. Conflicting profiles get a new name.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Controller profile links</value></data>

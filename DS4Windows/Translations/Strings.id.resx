@@ -7240,6 +7240,7 @@ Untuk backup: </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Semua tindakan sudah terpasang. Tidak ada perubahan.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Impor {0} tindakan baru? Profil yang mencantumkan nama tersebut dapat langsung menjalankannya, termasuk makro dan program. Hanya impor berkas yang Anda percaya.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Penetapan tindakan yang ada dipertahankan. Periksa dan pilih salinan yang berganti nama secara manual.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrasi</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrasi dari DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Pilih folder data lama berisi Profiles dan Actions.xml. Profil yang bentrok akan diberi nama baru.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Tautan profil pengontrol</value></data>

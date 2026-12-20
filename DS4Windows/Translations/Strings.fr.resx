@@ -7242,6 +7242,7 @@ Le backup : </value>
   <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Toutes les actions sont déjà installées. Aucune modification effectuée.</value></data>
   <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importer {0} nouvelles actions ? Les profils qui mentionnent ces noms peuvent les exécuter immédiatement, y compris les macros et les programmes. Importez uniquement des fichiers de confiance.</value></data>
   <data name="UI_3F4567616D887486" xml:space="preserve"><value>Les actions existantes conservent leurs affectations. Vérifiez et sélectionnez manuellement les copies renommées.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrer</value></data>
   <data name="MigrationTitle" xml:space="preserve"><value>Migrer depuis DS4Windows</value></data>
   <data name="MigrationHint" xml:space="preserve"><value>Choisissez l’ancien dossier de données contenant Profiles et Actions.xml. Les profils en conflit seront renommés.</value></data>
   <data name="MigrationLinks" xml:space="preserve"><value>Profils associés aux manettes</value></data>
