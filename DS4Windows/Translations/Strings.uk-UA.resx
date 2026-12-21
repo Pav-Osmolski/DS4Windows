@@ -7235,4 +7235,5 @@
   <data name="MigrationDone" xml:space="preserve"><value>Перенесення завершено. Папка резервних копій</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Показувати лише ввімкнені</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>У цьому профілі немає ввімкнених дій.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Увімкнути сповіщення про заряд батареї</value></data>
 </root>

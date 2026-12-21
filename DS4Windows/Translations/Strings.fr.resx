@@ -7262,4 +7262,5 @@ Le backup : </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migration terminée. Dossier de sauvegarde</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Afficher uniquement les actions activées</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Aucune action n’est activée pour ce profil.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Activer l’alerte de batterie</value></data>
 </root>

@@ -154,8 +154,7 @@ namespace DS4WindowsTests
                     SessionInstanceIdentifier = "instance",
                 },
             };
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
 
             string xml;
             using (StringWriter writer = new StringWriter())
@@ -193,8 +192,7 @@ namespace DS4WindowsTests
         public void DefaultAudioHapticsSettingsAreNotSerialized()
         {
             ProfileDTO profile = new ProfileDTO();
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
 
             string xml;
             using (StringWriter writer = new StringWriter())

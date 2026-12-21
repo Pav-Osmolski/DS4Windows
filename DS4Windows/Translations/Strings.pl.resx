@@ -7239,4 +7239,5 @@ i backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Przenoszenie zakończone. Folder kopii zapasowej</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Pokaż tylko włączone</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>W tym profilu nie włączono żadnych akcji.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Włącz ostrzeżenie o stanie baterii</value></data>
 </root>

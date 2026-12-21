@@ -7262,4 +7262,5 @@ Sokongan : </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder sandaran</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Tunjukkan yang didayakan sahaja</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Tiada tindakan didayakan untuk profil ini.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Dayakan amaran bateri</value></data>
 </root>

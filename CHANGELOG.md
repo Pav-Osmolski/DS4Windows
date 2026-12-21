@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.114](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.114) - 2026-12-21
+
+- DS4Windows now clears active flash timings on a connected DualShock 4 when you press **Stop** or exit from the system tray. You can keep your chosen colour without first setting it to black. Thanks to [u/soxed](https://www.reddit.com/user/soxed/) for reporting that the lightbar kept flashing after exit.
+- For a steady colour at low battery, go to **Profile Editor > Lightbar > Battery alert**, clear **Enable battery alert** and save. DS4Windows remembers your threshold if you turn the alert back on. Missing or invalid battery readings no longer trigger the alert.
+- The DualShock 4 lightbar now responds to requests to start and stop flashing while audio streams to the controller speaker over Bluetooth.
+- Strengthened tests for controller cleanup, virtual audio outputs and DualShock 3 pressure-sensitive buttons. Battery and gyro tests now simulate elapsed time to reduce waiting.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows. See [PR #231](https://github.com/Pav-Osmolski/DS4Windows/pull/231).
+
 ### [5.0.113](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.113) - 2026-12-21
 
 - A special thank-you to [@WadyJorge](https://github.com/WadyJorge) for your first contribution to DS4Windows! You went through more than 2,100 Brazilian Portuguese strings, made the instructions match the controls people see on screen and restored missing program and profile names in Special Actions. I really appreciate the care you put into [PR #229](https://github.com/Pav-Osmolski/DS4Windows/pull/229). Muito obrigado! 🇧🇷

@@ -108,8 +108,7 @@ namespace DS4WindowsTests
                     },
                 },
             };
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
 
             string xml;
             using (StringWriter writer = new StringWriter())

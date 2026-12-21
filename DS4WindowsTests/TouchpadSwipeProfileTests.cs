@@ -1,5 +1,4 @@
 using System.IO;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 
@@ -15,7 +14,7 @@ public class TouchpadSwipeProfileTests
     [DataRow("<TouchpadSwipeDistance>900</TouchpadSwipeDistance>", 600)]
     public void DistanceLoadsAndRoundTripsThroughProfileXml(string elements, int expected)
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader("<DS4Windows>" + elements + "</DS4Windows>");
         var loaded = (ProfileDTO)serializer.Deserialize(reader);
         loaded.DeviceIndex = 0;

@@ -7235,4 +7235,5 @@ Zálohování : </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migrace dokončena. Složka záloh</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Zobrazit pouze povolené</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Pro tento profil nejsou povoleny žádné akce.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Povolit upozornění na stav baterie</value></data>
 </root>

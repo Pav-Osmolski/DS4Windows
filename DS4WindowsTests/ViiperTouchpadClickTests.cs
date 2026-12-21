@@ -4,7 +4,6 @@ using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4Windows.DS4Control;
 using DS4Windows.InputDevices;
@@ -198,7 +197,7 @@ public sealed class ViiperTouchpadClickTests
             .UpdateSettings(false, action, string.Empty, DS4KeyType.None);
         var dto = new ProfileDTO { DeviceIndex = Slot, SerializeAppAttrs = false };
         dto.MapFrom(profile);
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var writer = new StringWriter();
         serializer.Serialize(writer, dto);
         string xml = writer.ToString();

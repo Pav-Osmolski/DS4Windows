@@ -193,7 +193,7 @@ internal sealed class BatteryAlertService
                         lock (policies) foreach (var policy in policies.Values) policy.Pause();
                     }
                 }
-                await Task.Delay(1000, token).ConfigureAwait(false);
+                await Task.Delay(TimeSpan.FromSeconds(1), clock, token).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException) { }

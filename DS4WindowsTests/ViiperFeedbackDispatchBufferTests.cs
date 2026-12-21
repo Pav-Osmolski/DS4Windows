@@ -169,52 +169,21 @@ namespace DS4Windows.Tests
         }
 
         [TestMethod]
-        public void VirtualSpeakerPoliciesKeepDs4AndDualSenseIndependent()
+        public void EveryVirtualPersonaHasTheExpectedSpeakerFormatAndQueue()
         {
-            Assert.AreEqual(16,
-                ViiperOutDevice.GetFeedbackSpeakerQueueCapacity(
-                    ViiperVirtualDeviceType.DualShock4));
-            Assert.AreEqual(0,
-                ViiperOutDevice.GetFeedbackSpeakerMaximumAgeMilliseconds(
-                    ViiperVirtualDeviceType.DualShock4));
-            Assert.AreEqual(8,
-                ViiperOutDevice.GetFeedbackSpeakerQueueCapacity(
-                    ViiperVirtualDeviceType.DualSense));
-            Assert.AreEqual(0,
-                ViiperOutDevice.GetFeedbackSpeakerMaximumAgeMilliseconds(
-                    ViiperVirtualDeviceType.DualSense));
-            Assert.AreEqual(0,
-                ViiperOutDevice.GetFeedbackSpeakerQueueCapacity(
-                    ViiperVirtualDeviceType.Xbox360));
-            Assert.AreEqual(0,
-                ViiperOutDevice.GetFeedbackSpeakerMaximumAgeMilliseconds(
-                    ViiperVirtualDeviceType.Xbox360));
-        }
-
-        [TestMethod]
-        public void VirtualSonySpeakerFormatsAreExplicitAndIndependent()
-        {
-            Assert.AreEqual(32000,
-                ViiperOutDevice.GetVirtualSpeakerPcmSampleRate(
-                    ViiperVirtualDeviceType.DualShock4));
-            Assert.AreEqual(48000,
-                ViiperOutDevice.GetVirtualSpeakerPcmSampleRate(
-                    ViiperVirtualDeviceType.DualSense));
-            Assert.AreEqual(48000,
-                ViiperOutDevice.GetVirtualSpeakerPcmSampleRate(
-                    ViiperVirtualDeviceType.DualSenseEdge));
-            Assert.AreEqual(0,
-                ViiperOutDevice.GetVirtualSpeakerPcmSampleRate(
-                    ViiperVirtualDeviceType.Xbox360));
-        }
-
-        [TestMethod]
-        public void EveryVirtualPersonaConstructsWithoutBorrowingSonyAudio()
-        {
-            foreach (ViiperVirtualDeviceType type in
-                Enum.GetValues<ViiperVirtualDeviceType>())
+            foreach (var type in Enum.GetValues<ViiperVirtualDeviceType>())
             {
-                _ = new ViiperOutDevice(OutContType.None, type);
+                var (sampleRate, capacity) = type switch
+                {
+                    ViiperVirtualDeviceType.DualShock4 => (32000, 16),
+                    ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge => (48000, 8),
+                    _ => (0, 0)
+                };
+                var output = new ViiperOutDevice(OutContType.None, type);
+                Assert.AreEqual(sampleRate != 0, output.CanProvideDirectSpeakerPcm, type.ToString());
+                Assert.AreEqual(sampleRate, ViiperOutDevice.GetVirtualSpeakerPcmSampleRate(type), type.ToString());
+                Assert.AreEqual(capacity, ViiperOutDevice.GetFeedbackSpeakerQueueCapacity(type), type.ToString());
+                Assert.AreEqual(0, ViiperOutDevice.GetFeedbackSpeakerMaximumAgeMilliseconds(type), type.ToString());
             }
         }
 

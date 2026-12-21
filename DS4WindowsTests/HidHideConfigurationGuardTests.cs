@@ -297,13 +297,13 @@ public class HidHideConfigurationGuardTests
         int begin = source.IndexOf("private async void HidHideBtn_Click", StringComparison.Ordinal);
         int end = source.IndexOf("private void FakeExeNameExplainBtn_Click", begin, StringComparison.Ordinal);
         string handler = source.Substring(begin, end - begin);
-        Assert.IsTrue(handler.IndexOf("try", StringComparison.Ordinal) <
-            handler.IndexOf("Util.GetHidHideClientPath()", StringComparison.Ordinal));
-        Assert.IsTrue(handler.IndexOf("InspectHidHideConfiguration()", StringComparison.Ordinal) <
-            handler.IndexOf("Process.Start(", StringComparison.Ordinal));
+        Assert.IsTrue(handler.RequiredIndexOf("try") <
+            handler.RequiredIndexOf("Util.GetHidHideClientPath()"));
+        Assert.IsTrue(handler.RequiredIndexOf("InspectHidHideConfiguration()") <
+            handler.RequiredIndexOf("Process.Start("));
         StringAssert.Contains(handler, "MessageBoxResult.No) != MessageBoxResult.Yes)");
-        Assert.IsTrue(handler.IndexOf("MessageBoxResult.No) != MessageBoxResult.Yes)", StringComparison.Ordinal) <
-            handler.IndexOf("RepairHidHideConfiguration(audit)", StringComparison.Ordinal));
+        Assert.IsTrue(handler.RequiredIndexOf("MessageBoxResult.No) != MessageBoxResult.Yes)") <
+            handler.RequiredIndexOf("RepairHidHideConfiguration(audit)"));
         StringAssert.Contains(handler, "finally { hidHideClientLaunchPending = false; }");
         StringAssert.Contains(handler, "repair.BackupPath");
         Assert.IsFalse(handler.Contains("catch { }", StringComparison.Ordinal));
@@ -317,8 +317,8 @@ public class HidHideConfigurationGuardTests
         int end = source.IndexOf("internal static bool CanRegisterHidHideApplication", begin, StringComparison.Ordinal);
         string registration = source.Substring(begin, end - begin);
         StringAssert.Contains(registration, "AddExe && !CanRegisterHidHideApplication(ExePath");
-        Assert.IsTrue(registration.IndexOf("CanRegisterHidHideApplication(ExePath", StringComparison.Ordinal) <
-            registration.IndexOf("new HidHideAPIDevice()", StringComparison.Ordinal));
+        Assert.IsTrue(registration.RequiredIndexOf("CanRegisterHidHideApplication(ExePath") <
+            registration.RequiredIndexOf("new HidHideAPIDevice()"));
         string autoProfile = RepositorySource("DS4Windows", "DS4Forms", "ViewModels", "AutoProfilesViewModel.cs");
         StringAssert.Contains(autoProfile, "CheckHidHidePresence(autoProf.Path, autoProf.Filename, addExe)");
     }

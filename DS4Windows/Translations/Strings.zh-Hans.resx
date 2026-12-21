@@ -7406,4 +7406,5 @@
   <data name="MigrationDone" xml:space="preserve"><value>迁移完成。备份文件夹</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>仅显示已启用的操作</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>此配置文件未启用任何操作。</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>启用电量提醒</value></data>
 </root>

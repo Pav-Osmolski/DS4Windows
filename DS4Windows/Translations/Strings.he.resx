@@ -7238,4 +7238,5 @@
   <data name="MigrationDone" xml:space="preserve"><value>ההעברה הושלמה. תיקיית הגיבוי</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>הצג רק פעולות מופעלות</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>אין פעולות מופעלות בפרופיל זה.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>הפעל התראת סוללה</value></data>
 </root>

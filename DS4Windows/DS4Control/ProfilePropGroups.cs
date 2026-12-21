@@ -688,7 +688,35 @@ namespace DS4Windows
         public DS4Color m_FlashLed;
         public double rainbow;
         public double maxRainbowSat = DEFAULT_MAX_RAINBOW_SAT;
-        public int flashAt; // Battery % when flashing occurs. <0 means disabled
+        // Negative values mean disabled in older profiles. Keep the last
+        // threshold separately so toggling off and saving is reversible.
+        public int flashAt;
+        public int savedFlashThreshold;
+        public bool BatteryAlertEnabled
+        {
+            get => flashAt >= 0;
+            set
+            {
+                if (value == BatteryAlertEnabled) return;
+                if (value) flashAt = savedFlashThreshold;
+                else
+                {
+                    savedFlashThreshold = FlashThreshold;
+                    flashAt = -10;
+                }
+            }
+        }
+
+        public int FlashThreshold
+        {
+            get => Math.Clamp(BatteryAlertEnabled ? flashAt : savedFlashThreshold, 0, 100);
+            set
+            {
+                int percent = Math.Clamp(value, 0, 100);
+                if (BatteryAlertEnabled) flashAt = percent;
+                else savedFlashThreshold = percent;
+            }
+        }
         public byte flashType;
         public int chargingType;
     }

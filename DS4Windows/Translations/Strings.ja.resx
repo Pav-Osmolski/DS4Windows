@@ -7239,4 +7239,5 @@ Backup : </value>
   <data name="MigrationDone" xml:space="preserve"><value>移行が完了しました。バックアップフォルダー</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>有効なアクションのみ表示</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>このプロファイルで有効なアクションはありません。</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>バッテリー警告を有効にする</value></data>
 </root>

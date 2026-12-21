@@ -7,17 +7,6 @@ namespace DS4WindowsTests
     public class PlayStationFeatureOutputPolicyTests
     {
         [TestMethod]
-        [DataRow((int)OutContType.ViiperX360)]
-        [DataRow((int)OutContType.ViiperXboxOne)]
-        [DataRow((int)OutContType.ViiperSwitch2Pro)]
-        public void NonPlayStationPersonaNeedsAudioOnlyCompanion(
-            int outputType)
-        {
-            Assert.IsTrue(PlayStationFeatureOutputPolicy
-                .NeedsAudioOnlySidecar((OutContType)outputType));
-        }
-
-        [TestMethod]
         public void AudioAndGamepadRolesAreMutuallyExclusive()
         {
             Assert.ThrowsExactly<System.ArgumentException>(() =>
@@ -27,33 +16,35 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
-        [DataRow((int)OutContType.ViiperDS4)]
-        [DataRow((int)OutContType.ViiperDualSense)]
-        [DataRow((int)OutContType.ViiperDualSenseEdge)]
-        public void PlayStationPrimaryOutputsOwnCompositeAudio(int outputType)
+        [DataRow(OutContType.ViiperDS4, true, false)]
+        [DataRow(OutContType.ViiperDualSense, true, false)]
+        [DataRow(OutContType.ViiperDualSenseEdge, true, false)]
+        [DataRow(OutContType.ViiperX360, false, true)]
+        [DataRow(OutContType.ViiperXboxOne, false, true)]
+        [DataRow(OutContType.ViiperSwitch2Pro, false, true)]
+        [DataRow(OutContType.ViiperDS3, false, false)]
+        [DataRow(OutContType.ViiperGameCube, false, false)]
+        [DataRow(OutContType.ViiperGenericJoystick, false, false)]
+        [DataRow(OutContType.DS4, true, false)]
+        [DataRow(OutContType.X360, false, true)]
+        [DataRow(OutContType.None, false, false)]
+        public void PrimaryAudioAndCompanionMatchTheSelectedOutput(
+            OutContType type, bool compositeAudio, bool needsCompanion)
         {
-            var manager = new OutputSlotManager();
-            var output = manager.AllocateController((OutContType)outputType)
-                as ViiperOutDevice;
+            Assert.AreEqual(compositeAudio, PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(type));
+            Assert.AreEqual(needsCompanion, PlayStationFeatureOutputPolicy.NeedsAudioOnlySidecar(type));
+            var primary = new OutputSlotManager().AllocateController(type);
+            if (type == OutContType.None)
+            {
+                Assert.IsNull(primary);
+                return;
+            }
 
-            Assert.IsNotNull(output);
-            Assert.IsFalse(output.IsGamepadOnly);
+            var output = Assert.IsInstanceOfType<ViiperOutDevice>(primary);
+            Assert.AreEqual(type.Normalize(), output.OutputType);
+            Assert.AreEqual(compositeAudio, output.CanProvideDirectSpeakerPcm);
             Assert.IsFalse(output.IsAudioOnlySidecar);
-        }
-
-        [TestMethod]
-        [DataRow((int)OutContType.ViiperX360)]
-        [DataRow((int)OutContType.ViiperXboxOne)]
-        [DataRow((int)OutContType.ViiperSwitch2Pro)]
-        public void NonPlayStationPrimaryOutputsDoNotOwnAudio(int outputType)
-        {
-            var manager = new OutputSlotManager();
-            var output = manager.AllocateController((OutContType)outputType)
-                as ViiperOutDevice;
-
-            Assert.IsNotNull(output);
             Assert.IsFalse(output.IsGamepadOnly);
-            Assert.IsFalse(output.IsAudioOnlySidecar);
         }
 
         [TestMethod]

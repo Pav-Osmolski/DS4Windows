@@ -7240,4 +7240,5 @@ Backup : </value>
   <data name="MigrationDone" xml:space="preserve"><value>Đã chuyển xong. Thư mục sao lưu</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Chỉ hiện các hành động đã bật</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Không có hành động nào được bật cho hồ sơ này.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Bật cảnh báo pin</value></data>
 </root>

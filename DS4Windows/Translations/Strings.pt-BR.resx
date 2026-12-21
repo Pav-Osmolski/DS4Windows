@@ -7267,4 +7267,5 @@ Backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migração concluída. Pasta de backup</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar apenas as ativadas</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Nenhuma ação está ativada neste perfil.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ativar alerta de bateria</value></data>
 </root>

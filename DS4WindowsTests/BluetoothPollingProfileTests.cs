@@ -1,5 +1,4 @@
 using System.IO;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 
@@ -10,7 +9,7 @@ namespace DS4WindowsTests
     {
         private static ProfileDTO Read(string elements)
         {
-            var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             using var reader = new StringReader("<DS4Windows>" + elements + "</DS4Windows>");
             return (ProfileDTO)serializer.Deserialize(reader);
         }
@@ -61,7 +60,7 @@ namespace DS4WindowsTests
             source.btPollRate[0] = 2;
             var dto = new ProfileDTO { DeviceIndex = 0 };
             dto.MapFrom(source);
-            var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             using var writer = new StringWriter();
             serializer.Serialize(writer, dto);
             using var reader = new StringReader(writer.ToString());

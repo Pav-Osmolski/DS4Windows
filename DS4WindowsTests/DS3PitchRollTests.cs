@@ -1,5 +1,4 @@
 using System.IO;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 
@@ -13,7 +12,7 @@ public sealed class DS3PitchRollTests
     [TestMethod]
     public void OldProfileSettingRoundTripsAndRemainsIndependentAcrossSlots()
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader(
             "<DS4Windows><UseDs3PitchRollSim>true</UseDs3PitchRollSim></DS4Windows>");
         var enabled = (ProfileDTO)serializer.Deserialize(reader);

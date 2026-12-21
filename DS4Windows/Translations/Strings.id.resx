@@ -7258,4 +7258,5 @@ Untuk backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder cadangan</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Tampilkan yang aktif saja</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Tidak ada tindakan yang diaktifkan untuk profil ini.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktifkan peringatan baterai</value></data>
 </root>

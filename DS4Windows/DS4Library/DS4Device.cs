@@ -228,6 +228,8 @@ namespace DS4Windows
         // Only sendOutputReport, under outputReportStateLock, acknowledges this.
         private long dualShock4ProfileStopAdmitted;
         private volatile bool dualShock4RumbleMayBeActive;
+        private int dualShock4FlashMayBeActive;
+        private int dualShock4LightbarStopping;
         protected DS4State cState = new DS4State();
         protected DS4State pState = new DS4State();
         protected ConnectionType conType;
@@ -1162,6 +1164,45 @@ namespace DS4Windows
             }
         }
 
+        private bool TryBeginFlashWrite(int flagsOffset, out bool clearsFlash)
+        {
+            clearsFlash = false;
+            if ((outReportBuffer[flagsOffset] & 0x04) == 0) return true;
+            if (outReportBuffer[flagsOffset + 8] == 0 && outReportBuffer[flagsOffset + 9] == 0)
+            {
+                clearsFlash = Volatile.Read(ref dualShock4FlashMayBeActive) != 0;
+                return true;
+            }
+
+            // Publish before entering the transport. A failed write can still
+            // reach the controller. Pair with the stop request so it cannot
+            // miss an in-flight flash or let late feedback re-arm it.
+            Interlocked.Exchange(ref dualShock4FlashMayBeActive, 1);
+            return Volatile.Read(ref dualShock4LightbarStopping) == 0;
+        }
+
+        // Service stop only. The controller can keep flashing without the app.
+        // Let the existing input writer send the reset before its handle closes.
+        // Never open another handle or issue a blocking control transfer from the
+        // teardown thread, especially on read failure or an unplugged controller.
+        internal bool ClearDualShock4FlashForStop()
+        {
+            if (DeviceType != InputDevices.InputDeviceType.DS4 ||
+                !SupportsPhysicalOutput || IsDisconnecting || IsRemoved)
+                return true;
+
+            Interlocked.Exchange(ref dualShock4LightbarStopping, 1);
+            if (Volatile.Read(ref dualShock4FlashMayBeActive) == 0) return true;
+            Thread input = ds4Input;
+            if (input == null || ReferenceEquals(input, Thread.CurrentThread))
+                return false;
+
+            // One or more ordinary input ticks, bounded even if the radio stalls.
+            SpinWait.SpinUntil(() => Volatile.Read(ref dualShock4FlashMayBeActive) == 0 ||
+                !input.IsAlive, 120);
+            return Volatile.Read(ref dualShock4FlashMayBeActive) == 0;
+        }
+
         public virtual void StopUpdate()
         {
             if (ds4Input != null &&
@@ -1712,7 +1753,9 @@ namespace DS4Windows
                 currentHap.lightbarState.LightBarFlashDurationOn,
                 currentHap.lightbarState.LightBarFlashDurationOff,
                 bluetoothPollRate: (byte)Math.Clamp(btPollRate, 0, 16),
-                stopRumbleOnly: stopRumbleOnly || DualShock4ProfileOutputDisabled);
+                stopRumbleOnly: stopRumbleOnly || DualShock4ProfileOutputDisabled,
+                updateFlash: destination == bluetoothAudioEffectReport &&
+                    Volatile.Read(ref dualShock4FlashMayBeActive) != 0);
             // Mode-changing audio control also carries motors and can precede
             // the next ordinary effect pass. Its existing audio-state transition
             // excludes that pass; conservatively retain any nonzero publication
@@ -1742,7 +1785,7 @@ namespace DS4Windows
             // byte 2. Sending it after the A0/A1 arm report silently replaces
             // the controller's audio-plane state and makes valid SBC reports
             // disappear at the hardware decoder. Rebuild the same rumble,
-            // lightbar, flash, and volume state as an A0/A1 F3 control report
+            // lightbar, flash, and volume state as an A0/A1 control report
             // and hand its latest value to the single audio output owner. The
             // input thread performs one bounded copy; it never drains or waits
             // for an OVERLAPPED HID completion.
@@ -2659,8 +2702,15 @@ namespace DS4Windows
                 return true;
             }
 
+            // Stop takes precedence over late game feedback. Wait for the speaker
+            // lane to retire: mailbox admission is not a physical completion.
+            bool clearingFlash = Volatile.Read(ref dualShock4LightbarStopping) != 0;
+            if (clearingFlash && (Volatile.Read(ref dualShock4FlashMayBeActive) == 0 ||
+                bluetoothAudio.SpeakerEnabled || IsDisconnecting || IsRemoved))
+                return true;
+
             long profileOutputRevision = Volatile.Read(ref dualShock4ProfileOutputRevision);
-            bool profileStopRequired = (profileOutputRevision & 1) != 0;
+            bool profileStopRequired = !clearingFlash && (profileOutputRevision & 1) != 0;
             bool profileStopAccepted = false;
             if (profileStopRequired)
             {
@@ -2691,11 +2741,19 @@ namespace DS4Windows
             PrepareOutputReportInner(ref change, ref haptime,
                 bluetoothAudio);
 
-            if (profileStopRequired)
+            int flagsOffset = usingBT &&
+                (featureSet & VidPidFeatureSet.OnlyOutputData0x05) == 0 ? 3 : 1;
+            if (clearingFlash)
+            {
+                // Flash only. Preserve the last RGB and audio settings, and
+                // never replay an old motor command on the final write.
+                outReportBuffer[flagsOffset] = 0x04;
+                Array.Clear(outReportBuffer, flagsOffset + 3, 7);
+                haptime = true;
+            }
+            else if (profileStopRequired)
             {
                 // Do not change lightbar/flash when disabling profile output.
-                int flagsOffset = usingBT &&
-                    (featureSet & VidPidFeatureSet.OnlyOutputData0x05) == 0 ? 3 : 1;
                 outReportBuffer[flagsOffset] = 0x01;
             }
 
@@ -2741,6 +2799,8 @@ namespace DS4Windows
             {
                 if (haptime)
                 {
+                    if (!TryBeginFlashWrite(flagsOffset, out bool clearsFlash))
+                        return false;
                     if (change)
                     {
                         standbySw.Reset();
@@ -2817,7 +2877,9 @@ namespace DS4Windows
                                 outputWritten = writeOutput();
                             }
                         }
-                        if (outputWritten && !reportHasRumble)
+                        if (outputWritten && clearsFlash && !audioEffectPath)
+                            Volatile.Write(ref dualShock4FlashMayBeActive, 0);
+                        if (outputWritten && !reportHasRumble && !clearingFlash)
                             dualShock4RumbleMayBeActive = false;
                         if (outputWritten && profileStopRequired)
                         {
@@ -2840,7 +2902,7 @@ namespace DS4Windows
                         }
                         if (!outputWritten && !audioEffectDeferred)
                         {
-                            if (quitOutputThreadOnError)
+                            if (quitOutputThreadOnError && !clearingFlash)
                             {
                                 int winError = Marshal.GetLastWin32Error();
 

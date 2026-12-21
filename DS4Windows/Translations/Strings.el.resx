@@ -7264,4 +7264,5 @@ Example: whyme_DS4Windows</value>
   <data name="MigrationDone" xml:space="preserve"><value>Η μεταφορά ολοκληρώθηκε. Φάκελος αντιγράφων ασφαλείας</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Εμφάνιση μόνο ενεργοποιημένων</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Δεν υπάρχουν ενεργοποιημένες ενέργειες για αυτό το προφίλ.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ενεργοποίηση ειδοποίησης μπαταρίας</value></data>
 </root>

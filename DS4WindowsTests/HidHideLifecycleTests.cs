@@ -248,20 +248,37 @@ namespace DS4WindowsTests
             string perDevice = Extract(source,
                 "private void ReleaseHidHideManagedDevice",
                 "private void QueueSteamInputReclaim");
-            string removal = Extract(source,
-                "protected void On_DS4Removal",
-                "public bool[] lag");
+            string presentation = Extract(source,
+                "private void RetireControllerPresentation(",
+                "private static void CommitNeutralMapping(");
 
             Assert.IsFalse(perDevice.Contains("ClearSessionBlacklist",
                 StringComparison.Ordinal));
             StringAssert.Contains(perDevice,
                 "hidHideManagedDevices.Disconnect(device)");
-            Assert.IsTrue(removal.LastIndexOf(
-                    "ReleaseHidHideManagedDevice(device);",
-                    StringComparison.Ordinal) >
-                removal.IndexOf("UnplugOutDev(ind, device);",
-                    StringComparison.Ordinal),
-                "Persistent fallback ownership was released before the virtual output retired.");
+            StringAssert.Contains(presentation, "UnplugOutDev(index, device);");
+            Assert.IsFalse(presentation.Contains("ReleaseHidHideManagedDevice("));
+
+            // Require the markers in each path. A later method's release must
+            // not satisfy a missing or out-of-order release in another path.
+            AssertCleanupOrder(Extract(source, "private void RetireLegacyController(",
+                "private void RetireTypedLegacyController("));
+            AssertCleanupOrder(Extract(source, "private void RetireTypedLegacyController(",
+                "private bool RetireTypedLegacyControllerForServiceStop("));
+            string stop = Extract(source, "private bool RetireTypedLegacyControllerForServiceStop(",
+                "internal bool TryCaptureProfileActionTarget(");
+            int normal = stop.RequiredIndexOf("if (!legacyHidSlotAuthority.TryBeginRetirement(");
+            AssertCleanupOrder(stop[..normal]);
+            AssertCleanupOrder(stop[normal..]);
+
+            static void AssertCleanupOrder(string path)
+            {
+                int retire = path.RequiredIndexOf("RetireControllerPresentation(device,");
+                int clear = path.RequiredIndexOf("ClearExactControllerSlot(device,");
+                int release = path.RequiredIndexOf("ReleaseHidHideManagedDevice(device);");
+                Assert.IsTrue(retire < clear && clear < release,
+                    "Retire the virtual output and clear the exact slot before releasing HidHide ownership.");
+            }
         }
 
         [TestMethod]
@@ -403,18 +420,14 @@ namespace DS4WindowsTests
 
             StringAssert.Contains(presence,
                 "if (!hidHideDevice.TryGetWhitelistInverseState(");
-            Assert.IsTrue(presence.IndexOf(
-                    "TryGetWhitelistInverseState(",
-                    StringComparison.Ordinal) <
-                presence.IndexOf("SetWhitelist(",
-                    StringComparison.Ordinal),
+            Assert.IsTrue(presence.RequiredIndexOf(
+                    "TryGetWhitelistInverseState(") <
+                presence.RequiredIndexOf("SetWhitelist("),
                 "Whitelist policy was mutated before inverse-mode semantics were proven.");
             StringAssert.Contains(ensure,
                 "if (!hidHideDevice.TryGetActiveState(out bool active))");
-            Assert.IsTrue(ensure.IndexOf("TryGetActiveState(",
-                    StringComparison.Ordinal) <
-                ensure.IndexOf("hidHideActiveStateBeforeManagedSession ??= active",
-                    StringComparison.Ordinal),
+            Assert.IsTrue(ensure.RequiredIndexOf("TryGetActiveState(") <
+                ensure.RequiredIndexOf("hidHideActiveStateBeforeManagedSession ??= active"),
                 "The original active policy was cached without proving the query succeeded.");
             int refreshActive = attributes.IndexOf("TryGetActiveState(",
                 StringComparison.Ordinal);

@@ -8960,4 +8960,5 @@ X axis: {0}, Y axis: {1}</value>
   <data name="MigrationDone" xml:space="preserve"><value>Migration complete. Backup folder</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Show enabled only</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>No actions are enabled for this profile.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Enable battery alert</value></data>
 </root>

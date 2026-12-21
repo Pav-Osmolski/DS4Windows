@@ -12,16 +12,18 @@ public sealed class GyroCalibrationTests
     {
         var device = new TestDevice();
         var service = CreateService(device);
-        using var cancellation = new CancellationTokenSource();
-        Task<GyroCalibrationResult> result = service.RestartGyroCalibrationAsync(0, device, cancellation.Token);
+        var clock = new ManualPollClock();
+        Task<GyroCalibrationResult> result = service.RestartGyroCalibrationAsync(0, device, default, clock);
         Assert.IsFalse(result.IsCompleted);
         device.AdvanceBoth(); // A bias published before the manual reset is not the result.
         device.StartQueuedCalibration();
         Assert.AreEqual(1, device.Resets);
         device.AdvanceFirst();
-        await Task.Delay(150);
+        await clock.AdvanceAsync();
+        await clock.WaitForPollAsync();
         Assert.IsFalse(result.IsCompleted);
         device.AdvanceSecond();
+        await clock.AdvanceAsync();
         Assert.AreEqual(GyroCalibrationResult.Completed, await result.WaitAsync(TimeSpan.FromSeconds(3)));
     }
 
@@ -46,10 +48,39 @@ public sealed class GyroCalibrationTests
     {
         var device = new TestDevice();
         var service = CreateService(device);
-        Task<GyroCalibrationResult> result = service.RestartGyroCalibrationAsync(0, device, default);
+        var clock = new ManualPollClock();
+        var result = service.RestartGyroCalibrationAsync(0, device, default, clock);
         device.StartQueuedCalibration();
+        await clock.AdvanceAsync(TimeSpan.FromMilliseconds(14900));
+        await clock.WaitForPollAsync();
+        Assert.IsFalse(result.IsCompleted);
+        await clock.AdvanceAsync(TimeSpan.FromMilliseconds(100));
+        Assert.AreEqual(GyroCalibrationResult.TimedOut, await result.WaitAsync(TimeSpan.FromSeconds(3)));
+    }
 
-        Assert.AreEqual(GyroCalibrationResult.TimedOut, await result.WaitAsync(TimeSpan.FromSeconds(20)));
+    [TestMethod]
+    public async Task ExpiredOrCancelledRequestCannotResetAControllerLater()
+    {
+        foreach (bool cancel in new[] { false, true })
+        {
+            var device = new TestDevice();
+            var clock = new ManualPollClock();
+            using var cancellation = new CancellationTokenSource();
+            var result = CreateService(device).RestartGyroCalibrationAsync(0, device, cancellation.Token, clock);
+            if (cancel)
+            {
+                cancellation.Cancel();
+                await Assert.ThrowsAsync<OperationCanceledException>(
+                    () => result.WaitAsync(TimeSpan.FromSeconds(3)));
+            }
+            else
+            {
+                await clock.AdvanceAsync(TimeSpan.FromSeconds(15));
+                Assert.AreEqual(GyroCalibrationResult.TimedOut, await result.WaitAsync(TimeSpan.FromSeconds(3)));
+            }
+            device.StartQueuedCalibration();
+            Assert.AreEqual(0, device.Resets);
+        }
     }
 
     private static ControlService CreateService(DS4Device device)

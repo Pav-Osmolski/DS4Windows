@@ -7267,4 +7267,5 @@ De backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Alleen ingeschakelde acties tonen</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Er zijn geen acties ingeschakeld voor dit profiel.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Batterijwaarschuwing inschakelen</value></data>
 </root>
