@@ -74,10 +74,10 @@
     <value>دائمًا Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>تحديد رقم التحكم *</value>
+    <value>تعيين ليد التحكم *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>البطارية: * عدد * %</value>
+    <value>البطارية: *number*٪</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>أفضل استخدام مع الجانب الأيسر كخدمة الماوس</value>
@@ -101,7 +101,7 @@
     <value>شراء</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>تخصيص: * عدد * %</value>
+    <value>جارٍ الشحن: *number*٪</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>التحقق من البطارية</value>
@@ -134,7 +134,7 @@
     <value>إنشاء فايسبوك لـ Controller *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>جهاز التحكم *دورة Mac* تم حذفها أو فقدت الاتصال</value>
+    <value>تم فصل يد التحكم *Mac address* أو انقطع الاتصال بها</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>نسخة كاملة ، يرجى إعادة تشغيل DS4Windows وإزالة الإعدادات من مكتب البرامج</value>
@@ -164,10 +164,10 @@
     <value>متلازمة</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>تنزيل * عدد * %</value>
+    <value>جارٍ التنزيل: *number*٪</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Download Version *number * now؟</value>
+    <value>هل تريد تنزيل الإصدار *number* الآن؟</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>أدناه</value>
@@ -186,7 +186,7 @@
     <value>انخفاض</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>العودة إلى *Button*</value>
+    <value>الرجوع إلى *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5 دقائق على الفئران</value>
@@ -273,7 +273,7 @@
     <value>التوقف عن التحكم {0} أكثر من 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>إطلاق برنامج *</value>
+    <value>تشغيل *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>أيضا ضوء الضوء عن طريق وقت الفراغ إذا تم تشغيله عند شحن DS4 بالكامل</value>
@@ -282,7 +282,7 @@
     <value>شحن ...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>تحميل الملف *Profile*</value>
+    <value>تحميل ملف التعريف *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>ماكرو</value>
@@ -324,7 +324,7 @@
     <value>فتح المستشفيات</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>اذهب إلى Settings &gt; Controllers واختر Install / Repair VIIPER.</value>
+    <value>افتح الإعدادات ← المكوّنات واختر «تثبيت / إصلاح VIIPER».</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>سيتم حذف ملفات الموقع الأخرى</value>
@@ -339,7 +339,7 @@
     <value>ملف تعريف جديد</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>* لا يمكن استعادة اسم الملف.</value>
+    <value>تعذّرت استعادة ملف التعريف *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>إرسال الملف إلى ملف البرامج</value>
@@ -528,7 +528,7 @@
     <value>يرجى إدخال اسم صحيح</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>انتظر *مجموع *ms</value>
+    <value>انتظر *number* مللي ثانية</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>سوف تبقى</value>

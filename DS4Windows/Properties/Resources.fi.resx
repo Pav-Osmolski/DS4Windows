@@ -74,10 +74,10 @@
     <value>Always Rainbow -tila</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Määritä ohjain *numero *</value>
+    <value>Määritä ohjaimelle *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Akku: * Määrä * %</value>
+    <value>Akku: *number* %</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Käytetään parhaiten oikealla puolella hiiren funktiona</value>
@@ -101,7 +101,7 @@
     <value>Ladattu</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Lataus: *määrä *%</value>
+    <value>Ladataan akkua: *number* %</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Tarkista akku</value>
@@ -131,10 +131,10 @@
     <value>Muokkaa Profile for Controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Luo profiili valvojalle *numero*</value>
+    <value>Luo profiili ohjaimelle *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Ohjain *Mac-osoite* poistettiin tai yhteys katosi</value>
+    <value>Ohjain *Mac address* irrotettiin tai sen yhteys katkesi</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Kopioi täydellinen, käynnistä uudelleen DS4Windows ja poista asetukset Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Klikkaa kopioidaksesi koko värin</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Varoitus: DS4 *Mac-osoitetta* ei voi avata yksinomaan.</value>
+    <value>Varoitus: DS4-ohjainta *Mac address* ei voitu avata yksinoikeustilassa.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Päivä</value>
@@ -164,10 +164,10 @@
     <value>Yhteyden katkaiseminen</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Lataa *määrä *%</value>
+    <value>Ladataan: *number* %</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Lataa versio *numero* nyt</value>
+    <value>Ladataanko versio *number* nyt?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>alaspäin</value>
@@ -186,7 +186,7 @@
     <value>putoaa takaisin</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Palaa sivulle * Button</value>
+    <value>Palaa painikkeeseen *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5. Hiiren painiketta alas</value>
@@ -273,7 +273,7 @@
     <value>Ohjaimen latenssi {0} yli 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Käynnistä ohjelma *</value>
+    <value>Käynnistä *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Myös hämärtää valoa tyhjästä, jos DS4 on käytössä, kun se on täysin ladattu</value>
@@ -282,7 +282,7 @@
     <value>Lataus...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Lataa * profiili *</value>
+    <value>Lataa profiili *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>makro</value>
@@ -324,7 +324,7 @@
     <value>Avaa asennus</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Avaa Settings &gt; Controllers ja valitse Install / Repair VIIPER.</value>
+    <value>Avaa Asetukset &gt; Komponentit ja valitse ”Asennus / korjaus VIIPER”.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Muut sijaintitiedostot poistetaan</value>
@@ -339,7 +339,7 @@
     <value>Uusi Profiili</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Profiilin nimeä ei voi palauttaa.</value>
+    <value>Profiilia *Profile name* ei voi palauttaa.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profile Folder Siirrettiin ohjelma-kansioon</value>
@@ -372,7 +372,7 @@
     <value>Tarkkailijoita etsitään...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Valitse toiminta * toimenpide *</value>
+    <value>Valitse toiminto kohteelle *action*</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Valitse makro</value>
@@ -528,7 +528,7 @@
     <value>Ole hyvä ja syötä voimassa oleva nimi</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Odota *numero * ms</value>
+    <value>Odota *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Jääköön</value>
@@ -567,7 +567,7 @@
     <value>Square Stick kulmien ympäri</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>.xml-tiedosto oli vioittunut alusta alkaen.</value>
+    <value>Actions.xml oli vioittunut. Toimintoluettelo luodaan uudelleen.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Käynnistä OSC Server. Kuuntele porttia kaikissa osoitteissa.</value>

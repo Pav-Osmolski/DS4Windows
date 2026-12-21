@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -2937,9 +2936,9 @@ namespace DS4WinWPF.DS4Forms
 
         internal void RefreshSpecialActionView()
         {
-            // The collection owns the persisted display order. A second sort
-            // hides moves and makes displayed and collection indexes disagree.
-            CollectionViewSource.GetDefaultView(specialActionsVM.ActionCol).SortDescriptions.Clear();
+            specialActionsVM.ShowEnabledOnly = false;
+            specialActionsVM.SetEnabledSort(null);
+            foreach (var column in specialActionsLV.Columns) column.SortDirection = null;
         }
 
         private void MoveActionUp_Click(object sender, RoutedEventArgs e) => MoveAction(-1);
@@ -2957,10 +2956,26 @@ namespace DS4WinWPF.DS4Forms
         {
             e.Handled = true;
             var selected = specialActionsVM.CurrentSpecialActionItem;
-            bool descending = e.Column.SortDirection == ListSortDirection.Ascending;
+            var previous = e.Column.SortDirection;
             foreach (var column in specialActionsLV.Columns) column.SortDirection = null;
-            specialActionsVM.SortActions(e.Column.SortMemberPath, descending);
-            e.Column.SortDirection = descending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            if (e.Column.SortMemberPath == nameof(SpecialActionItem.Active))
+            {
+                ListSortDirection? direction = previous switch
+                {
+                    null => ListSortDirection.Descending,
+                    ListSortDirection.Descending => ListSortDirection.Ascending,
+                    _ => null
+                };
+                specialActionsVM.SetEnabledSort(direction);
+                e.Column.SortDirection = direction;
+            }
+            else
+            {
+                specialActionsVM.SetEnabledSort(null);
+                bool descending = previous == ListSortDirection.Ascending;
+                specialActionsVM.SortActions(e.Column.SortMemberPath, descending);
+                e.Column.SortDirection = descending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            }
             specialActionsLV.SelectedItem = selected;
         }
 

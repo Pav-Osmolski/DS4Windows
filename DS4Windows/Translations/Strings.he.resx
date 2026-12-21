@@ -396,7 +396,7 @@
     <value>מומלץ. מספק רמקולים, אפקטיקות DualSense המוחלפות, אפקטים תואמים ל-Adaptive-Trigger, תאורה של מנהל משחקים למנהל הפיזי מחובר. כבה את זה רק כאשר מנהל אינו יכול לקבל את היציאה; כשלעצמה, הוא מסיר את ההשפעות המשחקים האלה.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>המנהל הווירטואלי לא יכול להתחיל (שגיאה {0}). פתח הגדרות &gt; מנהלים ובחר התקנה / תיקון VIIPER.</value>
+    <value>לא ניתן להפעיל את הבקר הווירטואלי (שגיאה {0}). פתחו את הגדרות ← רכיבים ובחרו באפשרות „התקנה / תיקון VIIPER”. פרטים נוספים מופיעים ביומן.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>בדיקת שלמות הנתונים נכשלה עבור מכשיר אלחוטי.</value>
@@ -831,7 +831,7 @@
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>זקוק לגרסאות VIIPER ו- USB/IP המומלצות. פתח הגדרות &gt; מנהלים ובחר התקנה / תיקון VIIPER.</value>
+    <value>נדרשות גרסאות נתמכות של VIIPER ושל USB/IP. פתחו את הגדרות ← רכיבים ובחרו באפשרות „התקנה / תיקון VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>עכבר מוחלט</value>
@@ -7236,4 +7236,6 @@
   <data name="MigrationEmpty" xml:space="preserve"><value>אין מה לייבא</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>יש לייבא רק קבצים מהימנים. פרופילים יכולים להריץ מיד פקודות מאקרו ותוכניות.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>ההעברה הושלמה. תיקיית הגיבוי</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>הצג רק פעולות מופעלות</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>אין פעולות מופעלות בפרופיל זה.</value></data>
 </root>

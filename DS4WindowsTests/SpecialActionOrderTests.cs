@@ -43,6 +43,40 @@ public class SpecialActionOrderTests
     }
 
     [TestMethod]
+    public void FilteredMovesSkipDisabledRowsAndKeepAllDefinitions()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            string root = Directory.CreateTempSubdirectory("ds4w-action-moves-").FullName;
+            var storage = new SettingsStorage(root + "/program", root + "/appdata", root + "/preferences");
+            var vm = new SpecialActionsListViewModel(0) { Storage = () => storage };
+            try
+            {
+                foreach (string name in new[] { "A", "B", "C", "D", "E" })
+                {
+                    var item = vm.CreateActionItem(new SpecialAction(name, "Cross", "Macro", "65/65"));
+                    item.Active = name is "B" or "D";
+                    vm.ActionCol.Add(item);
+                }
+                vm.ShowEnabledOnly = true;
+                var selected = vm.ActionCol[1];
+                vm.CurrentSpecialActionItem = selected;
+                Assert.IsFalse(vm.CanMoveUp);
+                Assert.IsTrue(vm.CanMoveDown);
+                vm.MoveSelectedAction(1);
+                Assert.AreSame(selected, vm.ActionView.GetItemAt(1));
+                Assert.IsTrue(vm.CanMoveUp);
+                Assert.IsFalse(vm.CanMoveDown);
+                vm.OrderSaved.GetAwaiter().GetResult();
+                CollectionAssert.AreEqual(new[] { "A", "C", "D", "B", "E" }, storage.SpecialActionOrder.ToArray());
+                vm.ShowEnabledOnly = false;
+                Assert.AreEqual(5, vm.ActionView.Count);
+            }
+            finally { vm.OrderSaved.GetAwaiter().GetResult(); Directory.Delete(root, true); }
+        });
+    }
+
+    [TestMethod]
     public async Task BoundaryMovesAreNoOpsAndUnreadablePreferencesDoNotBreakActions()
     {
         var original = Global.ProfileActions[0];

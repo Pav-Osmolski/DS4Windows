@@ -330,7 +330,7 @@ Example: whyme_DS4Windows</value>
     <value>Αντιστοιχεί την έξοδο του χειριστηρίου ως εικονικοί χειρισμοί KB+M. Χρήσιμο για παιχνίδια FPS χωρίς υποστήριξη χειριστηρίου. Το Γυροσκόπιο αντιστοιχείται ως εικονικό Ποντίκι.</value>
   </data>
   <data name="KBMGyroMouseName" xml:space="preserve">
-    <value>Χειρισμοί KB+M με Γυροσκοπικό Ποντίκι </value>
+    <value>Χειρισμοί KB+M με Γυροσκοπικό Ποντίκι</value>
   </data>
   <data name="KBMPresetDescription" xml:space="preserve">
     <value>Αντιστοιχεί την έξοδο του χειριστηρίου ως εικονικοί χειρισμοί KB+M. Χρήσιμο για παιχνίδια FPS χωρίς υποστήριξη χειριστηρίου.</value>
@@ -372,7 +372,7 @@ Example: whyme_DS4Windows</value>
     <value>Κανένα Συνδεδεμένο Χειριστήριο (Μέγιστο {0})</value>
   </data>
   <data name="FlickThreshold" xml:space="preserve">
-    <value>Όριο Τινάγματος </value>
+    <value>Όριο Τινάγματος</value>
   </data>
   <data name="FlickTime" xml:space="preserve">
     <value>Χρόνος Τινάγματος</value>
@@ -384,13 +384,13 @@ Example: whyme_DS4Windows</value>
     <value>Βαθμονόμηση Πραγματικού Κόσμου</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Ο εικονικός ελεγκτής δεν μπορούσε να ξεκινήσει (σφάλμα {0}). Ανοίξτε Ρυθμίσεις &gt; Ελεγκτές και επιλέξτε Εγκατάσταση / Επισκευή VIIPER.</value>
+    <value>Δεν ήταν δυνατή η εκκίνηση του εικονικού χειριστηρίου (σφάλμα {0}). Ανοίξτε Ρυθμίσεις &gt; Στοιχεία και επιλέξτε «Εγκατάσταση / επισκευή VIIPER». Δείτε το αρχείο καταγραφής για λεπτομέρειες.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Ο έλεγχος Ακεραιότητας Δεδομένων απέτυχε για ασύρματη συσκευή. Τερματισμός συσκευής.</value>
   </data>
   <data name="FutureNetNotInstalled" xml:space="preserve">
-    <value> Το .NET 5 Runtime δε βρέθηκε στο σύστημά σας.  Παρακαλώ κατεβάστε και εγκαταστήστε το .NET 5 Runtime για να διασφαλίσετε την συμβατότητα με μελλοντικές εκδόσεις DS4Windows. Θα γίνει ανακατεύθυνση στη σελίδα λήψης του .NET 5 Runtime μόλις κλέισετε το παράθυρο.</value>
+    <value>Το .NET 5 Runtime δε βρέθηκε στο σύστημά σας.  Παρακαλώ κατεβάστε και εγκαταστήστε το .NET 5 Runtime για να διασφαλίσετε την συμβατότητα με μελλοντικές εκδόσεις DS4Windows. Θα γίνει ανακατεύθυνση στη σελίδα λήψης του .NET 5 Runtime μόλις κλέισετε το παράθυρο.</value>
   </data>
   <data name="UpgradeNetCaption" xml:space="preserve">
     <value>Παρακαλώ ενημερώστε το .NET Runtime</value>
@@ -459,7 +459,7 @@ Example: whyme_DS4Windows</value>
     <value>Η ευαισθησία που χρησιμοποιείται για να εκκινηθεί η ενέργεια multi-touch Mouse Wheel Scroll</value>
   </data>
   <data name="TouchpadTapTooltip" xml:space="preserve">
-    <value> Ενεργοποιήστε το αριστερό κλικ με απλό άγγιγμα στην Επιφάνεια Αφής. Ο μέγιστος χρόνος διαστήματος ορίζεται σε (τιμή * 2) ms.</value>
+    <value>Ενεργοποιήστε το αριστερό κλικ με απλό άγγιγμα στην Επιφάνεια Αφής. Ο μέγιστος χρόνος διαστήματος ορίζεται σε (τιμή * 2) ms.</value>
   </data>
   <data name="TouchpadTrackballEnableTooltip" xml:space="preserve">
     <value>Προσθέτει ορμή σε κύλιση στην Επιφάνεια αφής μόλις σηκωθεί το δάχτυλο. Προσθέτει επιπλέον travel στον δείκτη του ποντικιού από ό,τι θα ήταν δυνατό με τον περιορισμένο χώρο στην Επιφάνεια</value>
@@ -477,7 +477,7 @@ Example: whyme_DS4Windows</value>
     <value>Ενέργεια που θα εκτελεστεί όταν το travel του μοχλού ξεπεράσει ένα όριο. Χρήσιμο για την αντιστοίχιση κουμπιών για ενέργειες Περπάτημα ή Τρέξιμο. Η αντιστροφή κάνει την ενέργεια να εκκινείται μέχρι το όριο</value>
   </data>
   <data name="SASteeringWheelFuzzTooltip" xml:space="preserve">
-    <value> Το Fuzz προσδιορίζει τον ελάχιστο αριθμό συσκευών, σε ενεργή ζώνη, όπου το Επιταχυνσιόμετρο πρέπει να περιστραφεί πριν η έξοδος καταγραφεί ως αλλαγμένη στην αντιστοίχιση. Η τιμή προσδιορίζεται ως μονάδες Επιταχυνσιόμετρου.</value>
+    <value>Το Fuzz προσδιορίζει τον ελάχιστο αριθμό συσκευών, σε ενεργή ζώνη, όπου το Επιταχυνσιόμετρο πρέπει να περιστραφεί πριν η έξοδος καταγραφεί ως αλλαγμένη στην αντιστοίχιση. Η τιμή προσδιορίζεται ως μονάδες Επιταχυνσιόμετρου.</value>
   </data>
   <data name="StickRotationTooltip" xml:space="preserve">
     <value>+ = Δεξιόστροφα. - = Αριστερόστροφα.
@@ -857,7 +857,7 @@ Example: whyme_DS4Windows</value>
     <value>Το άγγιγμα</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Απαιτεί τις υποστηριζόμενες εκδόσεις VIIPER και USB/IP. Ανοίξτε Ρυθμίσεις &gt; Ελεγκτές και επιλέξτε Εγκατάσταση / Επισκευή VIIPER.</value>
+    <value>Απαιτούνται υποστηριζόμενες εκδόσεις των VIIPER και USB/IP. Ανοίξτε Ρυθμίσεις &gt; Στοιχεία και επιλέξτε «Εγκατάσταση / επισκευή VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Το απόλυτο ποντίκι</value>
@@ -7262,4 +7262,6 @@ Example: whyme_DS4Windows</value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Δεν υπάρχει τίποτα για εισαγωγή</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Εισαγάγετε μόνο αξιόπιστα αρχεία. Τα προφίλ μπορούν να εκτελέσουν αμέσως μακροεντολές και προγράμματα.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Η μεταφορά ολοκληρώθηκε. Φάκελος αντιγράφων ασφαλείας</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Εμφάνιση μόνο ενεργοποιημένων</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Δεν υπάρχουν ενεργοποιημένες ενέργειες για αυτό το προφίλ.</value></data>
 </root>

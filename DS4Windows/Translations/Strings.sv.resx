@@ -384,7 +384,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Riktiga världen Kalibrering</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Den virtuella styrenheten kunde inte starta (fel {0}). Öppna Inställningar &gt; Styrenheter och välj Installera / Reparera VIIPER.</value>
+    <value>Det gick inte att starta den virtuella handkontrollen (fel {0}). Öppna Inställningar &gt; Komponenter och välj ”Installera / reparera VIIPER”. Se loggen för mer information.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Dataintegritetskontroller misslyckades för trådlös enhet. Stängningsanordning.</value>
@@ -831,7 +831,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Kräver stödda VIIPER- och USB/IP-versioner. Öppna Inställningar &gt; Styrenheter och välj Installera / Reparera VIIPER.</value>
+    <value>Du behöver versioner av VIIPER och USB/IP som stöds. Öppna Inställningar &gt; Komponenter och välj ”Installera / reparera VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolut mus</value>
@@ -7236,4 +7236,6 @@ och backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Inget att importera</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importera bara betrodda filer. Profiler kan köra makron och program direkt.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migrering klar. Mapp för säkerhetskopior</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Visa endast aktiverade</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Inga åtgärder är aktiverade för den här profilen.</value></data>
 </root>

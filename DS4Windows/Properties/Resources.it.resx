@@ -74,10 +74,10 @@
     <value>Il nuovo Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Assegnare al Controller *Numero *</value>
+    <value>Assegna al controller *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Numero di batteria *%</value>
+    <value>Batteria: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Meglio usato con il lato destro come funzione del mouse</value>
@@ -101,7 +101,7 @@
     <value>carico</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Caricamento: * Numero *%</value>
+    <value>In carica: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Controlla la batteria</value>
@@ -128,13 +128,13 @@
     <value>Connettersi...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Modifica profilo per Controller *numero*</value>
+    <value>Modifica il profilo del controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Crea un profilo per Controller *numero*</value>
+    <value>Crea un profilo per il controller *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Controller *indirizzo Mac* è stato rimosso o la connessione è stata persa</value>
+    <value>Il controller *Mac address* è stato rimosso o ha perso la connessione</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Copia completa, si prega di riavviare DS4Windows e rimuovere le impostazioni da Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Clicca per copiare il colore completo</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Attenzione: non è possibile aprire DS4 *indirizzo Mac* esclusivamente.</value>
+    <value>Attenzione: impossibile aprire il DS4 *Mac address* in modalità esclusiva.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Giorno</value>
@@ -164,10 +164,10 @@
     <value>disconnessi</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Scarica il numero *%</value>
+    <value>Download: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Scarica la versione *numero* ora?</value>
+    <value>Scaricare la versione *number* ora?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>in basso</value>
@@ -186,7 +186,7 @@
     <value>Caduta indietro</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Torna al pulsante *</value>
+    <value>Torna a *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5° Mouse Button Down</value>
@@ -267,13 +267,13 @@
     <value>La modifica del pacchetto linguistico entrerà in vigore dopo il riavvio dell'applicazione DS4Windows.</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>La latenza del controller *numero* è ora inferiore a 10 ms</value>
+    <value>La latenza del controller *number* è di nuovo inferiore a 10 ms</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>La latenza del controller {0} superiore a 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Avvio * Programma *</value>
+    <value>Avvia *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Anche l'illuminazione sbiadita quando DS4 è completamente carico</value>
@@ -282,7 +282,7 @@
     <value>Il carico...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Carica il profilo *</value>
+    <value>Carica il profilo *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>macro</value>
@@ -324,7 +324,7 @@
     <value>Apertura installazione</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Aprire Impostazioni &gt; Controllori e selezionare Install / Repair VIIPER.</value>
+    <value>Apri Opzioni &gt; Componenti e seleziona «Installazione / Riparazione VIIPER».</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Gli altri file di localizzazione saranno cancellati.</value>
@@ -339,7 +339,7 @@
     <value>Nuovo Profilo</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Nome del profilo* non può essere ripristinato.</value>
+    <value>Impossibile ripristinare il profilo *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profilo Cartella spostata in cartella del programma</value>
@@ -372,7 +372,7 @@
     <value>Alla ricerca dei controllori...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Seleziona un'azione per *azione*</value>
+    <value>Seleziona un’azione per *action*</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Selezionare una macro</value>
@@ -528,7 +528,7 @@
     <value>Inserisci un nome valido</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Attenzione *numero *ms</value>
+    <value>Attendi *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Continuerà a</value>

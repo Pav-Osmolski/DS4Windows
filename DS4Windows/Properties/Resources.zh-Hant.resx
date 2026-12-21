@@ -74,10 +74,10 @@
     <value>永遠的彩虹模式</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>指定控制器 * 號碼*</value>
+    <value>指派給控制器 *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>電池: * 數量*%</value>
+    <value>電池電量：*number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>最好用右側作為滑鼠功能</value>
@@ -101,7 +101,7 @@
     <value>充電</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>充電量: * 數量*%</value>
+    <value>充電中：*number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>檢查電池</value>
@@ -128,13 +128,13 @@
     <value>連線...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>編輯控制器配置檔案 * 號碼*</value>
+    <value>編輯控制器 *number* 的設定檔</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>建立控制器配置檔案 * 號碼*</value>
+    <value>為控制器 *number* 建立設定檔</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>控制器 * Mac 地址* 已移除或連線丟失</value>
+    <value>控制器 *Mac address* 已移除或連線中斷</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>複製完成,請重新啟動DS4Windows並從程式目錄中刪除設定</value>
@@ -143,7 +143,7 @@
     <value>點選複製完整顏色</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>警告:無法單獨開啟 DS4 * Mac 地址*。</value>
+    <value>警告：無法以獨佔模式開啟 DS4 *Mac address*。</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>天</value>
@@ -164,7 +164,7 @@
     <value>離線</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>下載 * 數量*%</value>
+    <value>下載中：*number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>下載版本 *number* 現在嗎?</value>
@@ -186,7 +186,7 @@
     <value>落後</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>返回“按鈕”</value>
+    <value>回復為 *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>第5集 滑鼠按鈕</value>
@@ -267,13 +267,13 @@
     <value>語言包的更改將在DS4Windows應用程式重新啟動後生效。</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>控制器 * 號碼* 的延遲現在低於 10ms</value>
+    <value>控制器 *number* 的延遲已降至 10 毫秒以下</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>控制器 {0} 的延遲超過 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>啟動 * 計劃*</value>
+    <value>啟動 *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>當DS4完全充電時,如果啟用時,無線時間也會使燈光變暗</value>
@@ -282,7 +282,7 @@
     <value>充電...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>載入 * 個人資料 *</value>
+    <value>載入設定檔 *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>宏</value>
@@ -324,7 +324,7 @@
     <value>開啟安裝器</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>開啟“設定” &gt; “控制器”,然後選擇安裝 / 修復 VIIPER。</value>
+    <value>開啟「設置 &gt; 元件」，然後選取「安裝 / 修復 VIIPER」。</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>其他位置檔案將被刪除</value>
@@ -339,7 +339,7 @@
     <value>新增設定檔</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>* 檔案名稱 * 無法恢復。</value>
+    <value>無法還原設定檔 *Profile name*。</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>配置資料夾 移動到程式資料夾</value>
@@ -528,7 +528,7 @@
     <value>請輸入有效的名稱</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>等待 * 數字 * ms</value>
+    <value>等待 *number* 毫秒</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>將繼續</value>

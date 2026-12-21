@@ -853,7 +853,7 @@ Desativado:
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Requer as versões VIIPER e USB/IP suportadas. Abra 'Configurações &gt; Controles' e selecione 'Instalar / Reparar VIIPER'.</value>
+    <value>Requer versões compatíveis do VIIPER e do USB/IP. Abra 'Configurações &gt; Componentes' e selecione 'Instalar / Reparar VIIPER'.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Mouse Absoluto</value>
@@ -1241,7 +1241,7 @@ Observação: esta opção não funciona quando o programa está em uma pasta ad
     <value>Etapa 2: Verificar o suporte a controles virtuais</value>
   </data>
   <data name="Welcome.Step3BluetoothHelpText" xml:space="preserve">
-    <value>Depois de concluir o processo, acesse as configurações de Bluetooth e conecte-se a 'Controle sem fio'. Se solicitado, insira o código de pareamento 0000. Após o pareamento, está tudo pronto. Divirta-se!</value>
+    <value>Quando a barra de luz começar a piscar, abra as configurações de Bluetooth e conecte-se a 'Wireless Controller'. Se solicitado, digite o código de pareamento 0000. Assim que o pareamento terminar, você já pode jogar!</value>
   </data>
   <data name="Welcome.Step3HelpText" xml:space="preserve">
     <value>Etapa 3: Conectar o controle DualShock 4.
@@ -1907,7 +1907,7 @@ Para configurar via Bluetooth (opcional): mantenha pressionados os botões PS e 
     <value>Este controle não tem uma rota de áudio nativa ativa.</value>
   </data>
   <data name="UI_170E0F969CBFF2EE" xml:space="preserve">
-    <value>Atribua cliques do mouse em 'Mapeamento de Botões'. Para usar ações diferentes somente quando o controle estiver sobre a mesa, use o Sensor IR correspondente como 'Modificador de Alternância'.</value>
+    <value>Atribua cliques do mouse em 'Mapeamento de Botões'. Para usar ações diferentes somente quando o controle estiver sobre a mesa, use o Sensor IR correspondente como 'Modificador Shift'.</value>
   </data>
   <data name="UI_1725C7A6C529B8E7" xml:space="preserve">
     <value>Dispositivo de áudio virtual salvo (não disponível no momento)</value>
@@ -2415,7 +2415,7 @@ Backup: </value>
     <value>Botões que estabilizam a mira:</value>
   </data>
   <data name="UI_308E60FD01C6B05E" xml:space="preserve">
-    <value>Capturar Código</value>
+    <value>Código de Varredura</value>
   </data>
   <data name="UI_30A04FDCB6BB10B0" xml:space="preserve">
     <value>Forte</value>
@@ -2563,7 +2563,7 @@ Backup: </value>
     <value>Todos os Monitores</value>
   </data>
   <data name="UI_38CB7E08FF501881" xml:space="preserve">
-    <value>Conecte o Switch 2 Pro ao PC por USB e conecte um fone de ouvido. Selecione 'Fones de Ouvido (Controle Switch 2 Pro)' no jogo ou nas configurações de Som do Windows e ajuste o volume por lá.</value>
+    <value>Conecte o Switch 2 Pro ao PC por USB e conecte os fones de ouvido ou o headset ao controle. Selecione 'Headphones (Switch 2 Pro Controller)' no jogo ou nas configurações de som do Windows e ajuste o volume por lá.</value>
   </data>
   <data name="UI_38FC9B6594945F6F" xml:space="preserve">
     <value>segundos/ciclo</value>
@@ -2889,7 +2889,7 @@ Backup: </value>
     <value>Procurar no Menu Iniciar</value>
   </data>
   <data name="UI_4A4861D651249696" xml:space="preserve">
-    <value>Pause um dos lados quando precisar reposicioná-lo.</value>
+    <value>As duas mãos começam ativas. Pause um dos lados quando precisar reposicioná-lo.</value>
   </data>
   <data name="UI_4ACACCFBACB76AB5" xml:space="preserve">
     <value>PS + Options</value>
@@ -3135,7 +3135,7 @@ Backup: </value>
     <value>Permita que suas duas mãos compartilhem a mira ou alternem entre si.</value>
   </data>
   <data name="UI_5860713B3045C69D" xml:space="preserve">
-    <value>SR esquerdo do Joy-Con</value>
+    <value>Switch 2 Joy-Con Esquerdo SR</value>
   </data>
   <data name="UI_5866C71A16EC75B3" xml:space="preserve">
     <value>electrobrains</value>
@@ -3661,7 +3661,7 @@ Backup: </value>
     <value>Construído com o trabalho da comunidade.</value>
   </data>
   <data name="UI_775DAE84FA4DF731" xml:space="preserve">
-    <value>Joy-Con Esquerdo SL do Switch 2</value>
+    <value>Switch 2 Joy-Con Esquerdo SL</value>
   </data>
   <data name="UI_7769F402ED6C1060" xml:space="preserve">
     <value>Velocidade de Mira do Mouse:</value>
@@ -4103,7 +4103,7 @@ Backup: </value>
     <value>Manter pressionado</value>
   </data>
   <data name="UI_8E9A4E066F9D6690" xml:space="preserve">
-    <value>Reinicie o Windows para concluir a instalação do VIIPER. A instalação será retomada no próximo login.</value>
+    <value>Reinicie o Windows para concluir a instalação do VIIPER. A instalação será retomada no próximo login </value>
   </data>
   <data name="UI_8ED4DCE8B648CE47" xml:space="preserve">
     <value>O controle virtual apresentado aos jogos.</value>
@@ -4369,7 +4369,7 @@ Backup: </value>
     <value>A localização da configuração do Laboratório de Gatilhos está definida.</value>
   </data>
   <data name="UI_9A51D6D35B204462" xml:space="preserve">
-    <value>Aplica-se quando este perfil é usado via Bluetooth; não altera a taxa de atualização por USB.</value>
+    <value> Aplica-se quando este perfil é usado via Bluetooth; não altera a taxa de atualização por USB.</value>
   </data>
   <data name="UI_9A64C6C506572DC7" xml:space="preserve">
     <value>Use o movimento do analógico para ativar ou parar o giroscópio. Aplica-se à direção do giroscópio mapeada e ao giroscópio do controle virtual; o movimento por UDP permanece inalterado. A mira mapeada também mantém as configurações do botão de ativação.</value>
@@ -5300,7 +5300,7 @@ Backup: </value>
     <value>Aguardando {0} estabilizar.</value>
   </data>
   <data name="UI_C9D4739D7E6FA770" xml:space="preserve">
-    <value>Transmite o áudio selecionado para o controle. Usa o alto-falante integrado, a menos que a opção 'Headset' encaminhe o áudio exclusivamente para a porta AUX.</value>
+    <value>Transmite o áudio selecionado para o controle. Usa o alto-falante integrado, a menos que a opção 'Somente fones de ouvido' encaminhe o áudio exclusivamente para a porta AUX.</value>
   </data>
   <data name="UI_C9E8EE0AA63061E3" xml:space="preserve">
     <value>Manter Pressionado para Ações Secundárias</value>
@@ -5948,7 +5948,7 @@ Backup: </value>
   <data name="UI_EDE0E9F79E8EBC3E" xml:space="preserve">
     <value>1. Ative o registro de depuração do VIIPER nesta página.
 
-  </value>
+</value>
   </data>
   <data name="UI_EDF61AF9E1947310" xml:space="preserve">
     <value>Eixos de Movimento</value>
@@ -5981,7 +5981,7 @@ Backup: </value>
     <value>Ações de Inclinação</value>
   </data>
   <data name="UI_EF451E38FFCD4127" xml:space="preserve">
-    <value>Ative 'Usar áudio e vibração no alerta de bateria' em uma Ação Especial 'Verificar Bateria' e, em seguida, escolha a combinação de botões.</value>
+    <value>Ative 'Usar áudio e vibração nos alertas de bateria' em uma Ação Especial 'Verificar Bateria' e, em seguida, escolha a combinação de botões.</value>
   </data>
   <data name="UI_EF8BE469C1C17ACE" xml:space="preserve">
     <value>Ativação por Botão</value>
@@ -6227,7 +6227,7 @@ Backup: </value>
     <value>Selecione os botões e as condições que ativam as ações de inclinação mapeadas.</value>
   </data>
   <data name="UI_FC54224DB1E0134F" xml:space="preserve">
-    <value>Ative 'Transmitir Áudio para o Controle' em Editor de Perfil &gt; Avançado &gt; Áudio e desative 'Somente headset'.</value>
+    <value>No Editor de Perfil &gt; Avançado &gt; Áudio, ative 'Transmitir áudio para o controle' e desative 'Somente fones de ouvido'.</value>
   </data>
   <data name="UI_FC7EA15A4EFE0526" xml:space="preserve">
     <value>Sensibilidade Direita:</value>
@@ -6270,7 +6270,7 @@ Backup: </value>
   </data>
   <data name="UI_FF29CE5DF37B0246" xml:space="preserve">
     <value>• Desativar somente o redirecionamento USB genérico do Citrix
-  </value>
+</value>
   </data>
   <data name="UI_FF2E191E58860B73" xml:space="preserve">
     <value>Limpar Registros Armazenados</value>
@@ -7065,7 +7065,7 @@ Backup: </value>
     <value>Ativa o suporte a controles físicos reconhecidos quando são conectados. Os tipos desativados manualmente permanecem desativados.</value>
   </data>
   <data name="UI_F541E9DD0FDFFBCD" xml:space="preserve">
-    <value>{0} detectado. Ative o suporte em 'Opções de dispositivos' para usá-lo com o DS4Windows.</value>
+    <value>{0} detectado. Ative o suporte em 'Opções do Dispositivo' para usá-lo com o DS4Windows.</value>
   </data>
   <data name="UI_3399EDC7128B0442" xml:space="preserve">
     <value>Ativar Suporte</value>
@@ -7265,4 +7265,6 @@ Backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nada a importar</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importe apenas arquivos confiáveis. Os perfis podem executar macros e programas imediatamente.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migração concluída. Pasta de backup</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar apenas as ativadas</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Nenhuma ação está ativada neste perfil.</value></data>
 </root>

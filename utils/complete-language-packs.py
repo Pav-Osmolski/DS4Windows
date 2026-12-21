@@ -16,11 +16,13 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from language_tokens import FILENAME, FORMAT, LEGACY, WILDCARD, boundaries, filenames_intact, slots
+
 ROOT = Path(__file__).resolve().parent.parent
 CULTURES = ["ar", "cs", "de", "el", "es", "fi", "fr", "he", "hu-HU", "id", "it", "ja", "ms", "nl", "pl", "pt", "pt-BR", "ru", "sv", "tr", "uk-UA", "vi", "zh-Hans", "zh-Hant"]
 MODEL_LANGUAGE = {"hu-HU": "hu", "uk-UA": "uk", "pt-BR": "pt", "zh-Hans": "zh", "zh-Hant": "zh"}
-FORMAT = re.compile(r"(?<!\{)\{\d+(?:\s*,\s*-?\d+)?(?::[^{}]*)?\}(?!\})")
-TOKEN = re.compile(r"(?<!\{)\{\d+(?:\s*,\s*-?\d+)?(?::[^{}]*)?\}(?!\})|https?://[^\s<>]+|\*\.[A-Za-z0-9*]+|\b[LR][123]\b")
+TOKEN = re.compile("|".join((FORMAT.pattern, LEGACY.pattern, r"https?://[^\s<>]+",
+                             WILDCARD.pattern, f"(?ai:{FILENAME.pattern})", r"\b[LR][123]\b")))
 BRANDS = ["DS4Windows", "VIIPER", "USB/IP", "HidHide", "HidGuardian", "FakerInput", "DsHidMini", "DualSense", "DualShock", "PlayStation", "Bluetooth", "DirectInput", "XInput", "Windows", "Nintendo", "Nefarius", "Steam"]
 TOKEN = re.compile(TOKEN.pattern + "|" + "|".join(re.escape(value) for value in sorted(BRANDS, key=len, reverse=True)))
 INVARIANT = set(BRANDS + ["DS4", "DS3", "Xbox", "Xbox 360", "Xbox One / Series", "DualShock 4", "DualSense Edge", "Switch 2 Pro", "Switch Pro", "Joy-Con", "Joy-Con 2", "RGB", "UDP", "OSC", "DSU", "MHz", "Hz", "ms", "dB", "CRC", "CPU", "VID", "PID", "MIT", "GPL", "GPL-3.0", "TCP", "USB", "N/A", "LX", "LY", "RX", "RY", "R1", "R2", "R3", "L1", "L2", "L3", "Ctrl", "Alt", "Shift", "Tab", "Esc", "Enter", "Space", "DS4 v.1", "DS4 v.2", "Windows 10", "Windows 11", "hbashton", "schmaldeo", "Ryochan7", "Jays2Kings", "nefarius", "Pav-Osmolski"])
@@ -28,14 +30,13 @@ INVARIANT = set(BRANDS + ["DS4", "DS3", "Xbox", "Xbox 360", "Xbox One / Series",
 def phrases(path):
     return {d.get("name"): d.findtext("value") or "" for d in ET.parse(path).findall("data") if not d.get("type") and not d.get("mimetype")}
 
-def slots(text):
-    return sorted(FORMAT.findall(text))
-
 def translatable(text):
     value = text.strip()
     return value not in INVARIANT and bool(re.search(r"[A-Za-z]{3}", value)) and not re.fullmatch(r"https?://\S+", value)
 
 def technical_names_intact(source, value):
+    if slots(source) != slots(value) or not filenames_intact(source, value) or boundaries(source) != boundaries(value):
+        return False
     return all(not re.search(r"\b" + re.escape(brand) + r"\b", source) or brand in value for brand in BRANDS)
 
 def atomic_save(tree, path):
@@ -96,7 +97,7 @@ def main():
             existing[family] = phrases(path) if path.exists() else {}
             for name, source in bases[family].items():
                 value = existing[family].get(name, "")
-                if name not in corrections.get(family, []) and value.strip() and slots(value) == slots(source) and value.strip() != source.strip() and technical_names_intact(source, value):
+                if name not in corrections.get(family, []) and value.strip() and value.strip() != source.strip() and technical_names_intact(source, value):
                     memory.setdefault(source, value)
         cache.update(memory)
         for source, value in zip(["Follow Windows", "Graphite", "Paper", "Midnight", "High contrast"], manual[culture]):
@@ -120,8 +121,7 @@ def main():
             for brand in BRANDS:
                 translated = re.sub(re.escape(brand), brand, translated, flags=re.IGNORECASE)
             # Keep spacing at concatenation boundaries, not arbitrary model spaces.
-            leading = source[:len(source) - len(source.lstrip())]
-            trailing = source[len(source.rstrip()):]
+            leading, trailing = boundaries(source)
             return leading + translated.strip() + trailing
 
         for offset in range(0, len(sources), 32):
@@ -143,7 +143,8 @@ def main():
                         translated = re.sub(pattern, lambda _: token, translated, flags=re.I)
                     else:
                         intact = False
-                if not intact or slots(source) != slots(translated) or not translated.strip():
+                if (not intact or not translated.strip() or slots(source) != slots(translated)
+                        or not filenames_intact(source, translated)):
                     # Never lose or invent a format placeholder. Translate the
                     # surrounding segments if the model fails to copy a token.
                     parts = TOKEN.split(source)
@@ -158,8 +159,9 @@ def main():
                     translated = "".join(rebuilt)
                     constrained.append(source)
                 cache[source] = restore(source, translated)
-                if slots(cache[source]) != slots(source) or not cache[source].strip():
-                    raise ValueError("Unresolved placeholder/empty translation: " + culture + " " + source)
+                if (not cache[source].strip() or slots(cache[source]) != slots(source)
+                        or not filenames_intact(source, cache[source])):
+                    raise ValueError("Invalid placeholder, filename or empty translation: " + culture + " " + source)
             cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"culture": culture, "done": min(offset + 32, len(sources)), "total": len(sources)}, ensure_ascii=True), flush=True)
 
@@ -177,10 +179,13 @@ def main():
                     node = ET.SubElement(tree.getroot(), "data", {"name": name, "{http://www.w3.org/XML/1998/namespace}space": "preserve"})
                     ET.SubElement(node, "value")
                 current = existing[family].get(name, "")
-                keep = name not in corrections.get(family, []) and current.strip() and slots(current) == slots(source) and technical_names_intact(source, current) and (current.strip() != source.strip() or not translatable(source))
+                keep = name not in corrections.get(family, []) and current.strip() and technical_names_intact(source, current) and (current.strip() != source.strip() or not translatable(source))
                 value = labels.get(source, current if keep else cache.get(source, source))
                 if translatable(source) and source not in cache and not keep:
                     raise ValueError("Translation missing: " + culture + " " + name)
+                if (slots(source) != slots(value) or not filenames_intact(source, value)
+                        or boundaries(source) != boundaries(value)):
+                    raise ValueError(f"Invalid translation for {culture} {family}:{name}")
                 node.find("value").text = value
             atomic_save(tree, path)
         item = {"culture": culture, "machine_completed_phrases": len(sources), "preserved_memory": len(memory),

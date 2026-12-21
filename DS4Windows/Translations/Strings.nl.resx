@@ -131,7 +131,7 @@
     <value>Controleurs</value>
   </data>
   <data name="ControlPanel" xml:space="preserve">
-    <value>Configuratiescherm </value>
+    <value>Configuratiescherm</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Verwijderen</value>
@@ -407,7 +407,7 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
     <value>Gedeelde toegang</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>De virtuele controller kon niet starten (fout {0}). Open Settings &gt; Controllers en selecteer Install / Repair VIIPER.</value>
+    <value>De virtuele controller kon niet worden gestart (fout {0}). Ga naar Instellingen &gt; Onderdelen en kies ‘Installatie / reparatie VIIPER’. Zie het logboek voor meer informatie.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Data-integriteit checks gefaald voor draadloos apparaat. Apparaat afsluiten.</value>
@@ -518,14 +518,13 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
     <value>Fuzz specifieert hoeveel de analoge stick moet bewegen, in de actieve zone, voor de uitvoer geregistreerd wordt. Deze instelling kan handig zijn voor versleten sticks die geen constante positie kunnen houden. De uitgedrukte waarde is ruwe invoer.</value>
   </data>
   <data name="StickMaxOutputForceTooltip" xml:space="preserve">
-    <value>Gebruik altijd maximum Uitvoer. Handig voor 100% max uitvoer en om de uitvoer te beperken tot een cirkel. </value>
+    <value>Gebruik altijd maximum Uitvoer. Handig voor 100% max uitvoer en om de uitvoer te beperken tot een cirkel.</value>
   </data>
   <data name="StickMaxOutputTooltip" xml:space="preserve">
     <value>Beperkt de maximale uitvoerwaarde van de analoge stick door alle hogere invoerwaarden te verlagen tot de maximum waarde.</value>
   </data>
   <data name="AntiDeadzoneTooltip" xml:space="preserve">
-    <value>Een anti-deadzone geeft de minimum uitvoerwaarde die wordt gegenereerd als een as de toegewezen deadzone heeft verlaten. Als er geen anti-deadzone is toegewezen, zou een as voorbij de toegewezen deadzone in DS4Windows moeten bewegen en dan nog eens voorbij de toegewezen deadzone van het spel. De typische toegewezen deadzone voor XInput LS in een videogame is ongeveer 8000 (25%). 
-</value>
+    <value>Een anti-deadzone geeft de minimum uitvoerwaarde die wordt gegenereerd als een as de toegewezen deadzone heeft verlaten. Als er geen anti-deadzone is toegewezen, zou een as voorbij de toegewezen deadzone in DS4Windows moeten bewegen en dan nog eens voorbij de toegewezen deadzone van het spel. De typische toegewezen deadzone voor XInput LS in een videogame is ongeveer 8000 (25%).</value>
   </data>
   <data name="StickInputCurveTooltip" xml:space="preserve">
     <value>VEROUDERDE INSTELLING. Probeert een curve toe te passen gebaseerd op ruwe invoercoördinaten vóór de deadzone toegepast is. Onstabiel</value>
@@ -1299,7 +1298,7 @@ Uitgeschakeld:
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Vereist de ondersteunde versies VIIPER en USB/IP. Open Settings &gt; Controllers en selecteer Install / Repair VIIPER.</value>
+    <value>Er zijn ondersteunde versies van VIIPER en USB/IP nodig. Ga naar Instellingen &gt; Onderdelen en kies ‘Installatie / reparatie VIIPER’.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolute muis</value>
@@ -7192,7 +7191,7 @@ De backup: </value>
   <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Een controller verbinden</value></data>
   <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Gebruik voor USB een datakabel. Zie je de controller niet, controleer dan of het type bij Apparaatopties is ingeschakeld.</value></data>
   <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Zet de controller voor Bluetooth in de koppelmodus en open de Bluetooth-instellingen van Windows. Sommige Nintendo-controllers koppel je via DS4Windows. Bekijk de handleiding Aan de slag voor de stappen voor jouw model.</value></data>
-  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Open Instellingen → Componenten voor de volgende stap om USB/IP te herstellen.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Open Instellingen → Onderdelen voor de volgende stap om USB/IP te herstellen.</value></data>
   <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide installeren</value></data>
   <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput installeren</value></data>
   <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Geïnstalleerd</value></data>
@@ -7266,4 +7265,6 @@ De backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Niets om te importeren</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importeer alleen vertrouwde bestanden. Profielen kunnen direct macro’s en programma’s uitvoeren.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Alleen ingeschakelde acties tonen</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Er zijn geen acties ingeschakeld voor dit profiel.</value></data>
 </root>

@@ -74,10 +74,10 @@
     <value>Toujours en mode Rainbow</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Sélectionnez le contrôleur *Numéro*</value>
+    <value>Attribuer à la manette *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Batterie : * Nombre de batteries * %</value>
+    <value>Batterie : *number* %</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Meilleur utilisé avec le côté droit comme fonction de souris</value>
@@ -101,7 +101,7 @@
     <value>chargé</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Téléchargement : *Numéro* %</value>
+    <value>En charge : *number* %</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Vérifier la batterie</value>
@@ -128,13 +128,13 @@
     <value>Connexion...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Modifier le profil du contrôleur *numéro*</value>
+    <value>Modifier le profil de la manette *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Créer un profil pour le contrôleur *numéro*</value>
+    <value>Créer un profil pour la manette *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Contrôleur *L'adresse Mac* a été supprimée ou la connexion est perdue</value>
+    <value>La manette *Mac address* a été retirée ou la connexion a été perdue</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Copie complète, veuillez redémarrer DS4Windows et supprimer les paramètres de Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Cliquez pour copier la couleur complète</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Attention : ne peut pas ouvrir DS4 * Adresse Mac* exclusivement.</value>
+    <value>Avertissement : impossible d’ouvrir la manette DS4 *Mac address* en mode exclusif.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Journée</value>
@@ -164,10 +164,10 @@
     <value>déconnecté</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Téléchargement * Nombre * %</value>
+    <value>Téléchargement : *number* %</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Télécharger la version *numéro* maintenant?</value>
+    <value>Télécharger la version *number* maintenant ?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>en bas</value>
@@ -186,7 +186,7 @@
     <value>tomber en arrière</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Revenir au bouton *</value>
+    <value>Revenir à *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5ème bouton de souris</value>
@@ -267,13 +267,13 @@
     <value>Le changement de pack linguistique prendra effet après le redémarrage de l'application DS4Windows.</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>La latence du contrôleur *numéro* est maintenant inférieure à 10 ms</value>
+    <value>La latence de la manette *number* est repassée sous les 10 ms</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>La latence du contrôleur {0} est supérieure à 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Démarrage du programme *</value>
+    <value>Lancer *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>En outre, la lumière s'estompe en cas de temps d'arrêt si elle est activée lorsque le DS4 est pleinement chargé</value>
@@ -282,7 +282,7 @@
     <value>Le chargement...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Téléchargez le profil *</value>
+    <value>Charger le profil *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>macro</value>
@@ -324,7 +324,7 @@
     <value>Ouvrir l’installateur</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Ouvrez Réglages &gt; Contrôleurs et sélectionnez Installation / Réparation VIIPER.</value>
+    <value>Ouvrez Paramètres &gt; Composants et sélectionnez « Installation / réparation VIIPER ».</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Les autres fichiers de localisation seront supprimés.</value>
@@ -339,7 +339,7 @@
     <value>Nouveau profil</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Nom du profil* ne peut pas être restauré.</value>
+    <value>Impossible de restaurer le profil *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Fichier de profil déplacé dans le dossier du programme</value>
@@ -528,7 +528,7 @@
     <value>Veuillez saisir un nom valide</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Attendez *numéro *ms</value>
+    <value>Attendre *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Il restera</value>
@@ -567,7 +567,7 @@
     <value>Rondeur des coins de Square Stick</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>Le fichier .xml était corrompu. à partir de zéro.</value>
+    <value>Le fichier Actions.xml était endommagé. La liste des actions sera recréée.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Activer OSC Server. Écoutez le port sur toutes les adresses.</value>

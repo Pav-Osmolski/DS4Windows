@@ -74,10 +74,10 @@
     <value>Always Rainbow Modası</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Kontrolör numarası * Numara *</value>
+    <value>*number* numaralı denetleyiciye ata</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Batarya Sayısı *%</value>
+    <value>Pil: %*number*</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Sağ tarafı bir fare işlevi olarak en iyi kullanılır</value>
@@ -101,7 +101,7 @@
     <value>Şarj</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Şarj: *Sayı *%</value>
+    <value>Şarj ediliyor: %*number*</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Batarya Kontrolü</value>
@@ -128,13 +128,13 @@
     <value>Bağlantı...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Kontrolör Profili Edit *Number*</value>
+    <value>*number* numaralı denetleyicinin profilini düzenle</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
     <value>Kontrolör numarası için Profil oluşturun *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Kontrolör *Mac adresi* kaldırıldı veya bağlantı kayboldu</value>
+    <value>*Mac address* numaralı denetleyici çıkarıldı veya bağlantısı kesildi</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Tamamlayın, lütfen DS4Windows'u yeniden başlatın ve Program Directory'den ayarları kaldırın</value>
@@ -143,7 +143,7 @@
     <value>Renk kopyalamak için tıklayın</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Uyarı: DS4 *Mac adresi* yalnızca açılamaz.</value>
+    <value>Uyarı: DS4 *Mac address* özel kullanım modunda açılamadı.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>gün</value>
@@ -164,10 +164,10 @@
     <value>Bağlantısız</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>İndirme Sayısı *%</value>
+    <value>İndiriliyor: %*number*</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Download Version *Number* şimdi mi?</value>
+    <value>*number* sürümü şimdi indirilsin mi?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>aşağıya</value>
@@ -186,7 +186,7 @@
     <value>Geri Düşüş</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>* Butonuna geri dön</value>
+    <value>*button* düğmesine dön</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>Beşinci Mouse Button Down</value>
@@ -267,13 +267,13 @@
     <value>Dil paketi değişikliği, DS4Windows uygulaması yeniden başlatıldıktan sonra etkili olacaktır.</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>Kontrolörün *sayı* gecikmesi şimdi 10ms altında</value>
+    <value>*number* numaralı denetleyicinin gecikmesi yeniden 10 ms'nin altında</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>Kontrolör {0} 10ms ({1} ms) üzerinde latans</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Başlangıç * Program *</value>
+    <value>*program* programını başlat</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Ayrıca DS4 tam şarj olduğunda devre dışı bırakılırsa</value>
@@ -282,7 +282,7 @@
     <value>Yükleme ...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Yükleme * Profil *</value>
+    <value>*profile* profilini yükle</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>makro</value>
@@ -324,7 +324,7 @@
     <value>Açık Installer</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Ayarlar &gt; Kontrolörler'i açın ve Install / Repair VIIPER'i seçin.</value>
+    <value>Ayarlar &gt; Bileşenler bölümünü açın ve “Yükleme / Onarım VIIPER” seçeneğini seçin.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Diğer yer dosyaları silinecektir</value>
@@ -339,7 +339,7 @@
     <value>Yeni Profil</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Profil adı* kurtarılamaz.</value>
+    <value>*Profile name* profili geri yüklenemiyor.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profil klasörü Program klasörüne taşındı</value>
@@ -372,7 +372,7 @@
     <value>Kontrolörler arıyor...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>*Action için bir eylem seçin*</value>
+    <value>*action* için bir eylem seçin</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Bir makro seçin</value>
@@ -528,7 +528,7 @@
     <value>Lütfen geçerli bir isim girin</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Bekleme sayısı *ms</value>
+    <value>*number* ms bekle</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>kalacak</value>

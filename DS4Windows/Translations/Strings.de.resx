@@ -395,7 +395,7 @@ Beispiel: whyme_DS4Windows</value>
     <value>Echtwelt-Kalibrierung</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Der virtuelle Controller konnte nicht gestartet werden (Fehler {0}). Öffnen Sie Einstellungen &gt; Controllers und wählen Sie Installieren / Reparieren VIIPER.</value>
+    <value>Der virtuelle Controller konnte nicht gestartet werden (Fehler {0}). Öffnen Sie Einstellungen &gt; Komponenten und wählen Sie „Installation / Reparatur von VIIPER“. Details finden Sie im Protokoll.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Datenintegritätsprüfungen für drahtloses Gerät fehlgeschlagen. Gerät getrennt.</value>
@@ -830,7 +830,7 @@ Beispiel: whyme_DS4Windows</value>
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Erfordert die unterstützten VIIPER- und USB/IP-Versionen. Öffnen Sie Einstellungen &gt; Controllers und wählen Sie Installation / Reparatur von VIIPER aus.</value>
+    <value>Unterstützte Versionen von VIIPER und USB/IP sind erforderlich. Öffnen Sie Einstellungen &gt; Komponenten und wählen Sie „Installation / Reparatur von VIIPER“.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolute Maus</value>
@@ -7235,4 +7235,6 @@ Das Backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nichts zu importieren</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importiere nur vertrauenswürdige Dateien. Profile können sofort Makros und Programme starten.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Übernahme abgeschlossen. Sicherungsordner</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Nur aktivierte anzeigen</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Für dieses Profil sind keine Aktionen aktiviert.</value></data>
 </root>

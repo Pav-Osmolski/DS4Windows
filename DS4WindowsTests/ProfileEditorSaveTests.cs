@@ -264,7 +264,7 @@ public sealed class ProfileEditorSaveTests
             typeof(ProfileEditor).GetField("specialActionsLV", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(editor, table);
             // Reproduce the old Reload path's extra view sort. Production
             // initialization must remove it, not hide collection reordering.
-            var view = System.Windows.Data.CollectionViewSource.GetDefaultView(vm.ActionCol);
+            var view = vm.ActionView;
             view.SortDescriptions.Add(new System.ComponentModel.SortDescription("ActionName", System.ComponentModel.ListSortDirection.Ascending));
             editor.RefreshSpecialActionView();
             root.Measure(new Size(1000, 700));
@@ -279,7 +279,7 @@ public sealed class ProfileEditorSaveTests
                     typeof(ProfileEditor).GetMethod("MoveAction", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(editor, new object[] { direction });
                     AssertAligned();
                 }
-                foreach (var column in table.Columns.Where(c => !string.IsNullOrEmpty(c.SortMemberPath)))
+                foreach (var column in table.Columns.OfType<DataGridTextColumn>())
                 {
                     for (int pass = 0; pass < 2; pass++)
                     {
@@ -311,6 +311,130 @@ public sealed class ProfileEditorSaveTests
                 Assert.AreEqual(vm.ActionCol.IndexOf(selected), vm.SpecialActionIndex);
                 Assert.AreSame(selected.SpecialAction, vm.CurrentSpecialActionItem.SpecialAction, "Edit must receive the action shown in the selected row.");
             }
+        });
+    }
+
+    [TestMethod]
+    [DataRow("DarkTheme")]
+    [DataRow("DefaultTheme")]
+    public void EnabledHeaderAndFilterTrackProfileWithoutReorderingItsActions(string theme)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var storage = new SettingsStorage(directory + "/program", directory + "/appdata", directory + "/preferences");
+            var vm = new SpecialActionsListViewModel(0) { Storage = () => storage };
+            var actions = Enumerable.Range(0, 125).Select(i => new SpecialAction($"Action {i}", "Cross", "Macro", "65/65")).ToArray();
+            Global.ProfileActions[0] = new() { "Action 122", "Action 3" };
+            vm.LoadActions(actions);
+            var editor = CreateEditor(null);
+            var root = ProfileAdvancedLayoutTests.Load(theme, "Special Actions");
+            root.DataContext = vm;
+            var table = (DataGrid)root.FindName("specialActionsLV");
+            var filter = (CheckBox)root.FindName("showEnabledActionsOnly");
+            var header = table.Columns.Single(c => c.SortMemberPath == nameof(SpecialActionItem.Active));
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(ProfileEditor).GetField("specialActionsVM", flags)!.SetValue(editor, vm);
+            typeof(ProfileEditor).GetField("specialActionsLV", flags)!.SetValue(editor, table);
+            root.Measure(new Size(900, 640));
+            root.Arrange(new Rect(0, 0, 900, 640));
+            void Flush()
+            {
+                root.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+            }
+            table.Sorting += (_, args) => typeof(ProfileEditor).GetMethod("SpecialActions_Sorting", flags)!
+                .Invoke(editor, new object[] { table, args });
+            void Sort()
+            {
+                var button = Visuals(table).OfType<System.Windows.Controls.Primitives.DataGridColumnHeader>()
+                    .Single(h => h.Column == header);
+                button.GetType().GetMethod("OnClick", flags)!.Invoke(button, null);
+                Flush();
+            }
+            void Click(CheckBox box) => typeof(CheckBox).GetMethod("OnClick", flags)!.Invoke(box, null);
+            void DisableSelected()
+            {
+                var box = Visuals(table).OfType<CheckBox>().Single(b => b.DataContext == table.SelectedItem);
+                box.Click += (_, args) => typeof(ProfileEditor).GetMethod("SpecialActionCheckBox_Click", flags)!
+                    .Invoke(editor, new object[] { box, args });
+                Click(box);
+                Flush();
+            }
+
+            Flush();
+            Assert.IsTrue(header.CanUserSort);
+            Assert.IsFalse(filter.IsChecked);
+            var original = vm.ActionCol.ToArray();
+            table.SelectedItem = original[3];
+            Sort();
+            Assert.AreSame(original[3], table.Items[0]);
+            Assert.AreSame(original[122], table.Items[1]);
+            Assert.AreSame(original[3], table.SelectedItem);
+            Assert.IsFalse(vm.CanMoveDown);
+            Sort();
+            Assert.AreSame(original[3], table.Items[123]);
+            Assert.AreSame(original[122], table.Items[124]);
+            Sort();
+            CollectionAssert.AreEqual(original, table.Items.Cast<SpecialActionItem>().ToArray());
+            Assert.IsTrue(vm.CanMoveDown);
+            Sort();
+            original[5].Active = true;
+            Flush();
+            Assert.AreSame(original[5], table.Items[1]);
+            original[5].Active = false;
+            Flush();
+            Click(filter);
+            Flush();
+            Assert.IsTrue(vm.ShowEnabledOnly);
+            Assert.AreEqual(2, table.Items.Count);
+            Assert.AreSame(original[3], vm.CurrentSpecialActionItem);
+            Assert.AreEqual(3, vm.SpecialActionIndex);
+            vm.ExportEnabledActions();
+            CollectionAssert.AreEqual(new[] { "Action 122", "Action 3" }, Global.ProfileActions[0]);
+            DisableSelected();
+            Assert.AreEqual(1, table.Items.Count);
+            Assert.AreSame(original[122], table.Items[0]);
+            Assert.IsNull(vm.CurrentSpecialActionItem);
+            Assert.IsFalse(vm.ItemSelected);
+            CollectionAssert.AreEqual(new[] { "Action 122" }, Global.ProfileActions[0]);
+            table.SelectedItem = original[122];
+            DisableSelected();
+            Assert.IsFalse(table.HasItems);
+            Assert.IsEmpty(Global.ProfileActions[0]);
+            Assert.IsTrue(Visuals(root).OfType<TextBlock>().Any(b => b.Text == "No actions are enabled for this profile."));
+            Click(filter);
+            Flush();
+            Assert.AreEqual(125, table.Items.Count);
+            CollectionAssert.AreEqual(original, vm.ActionCol.ToArray());
+            Assert.IsEmpty(storage.SpecialActionOrder);
+            Click(filter);
+            Global.ProfileActions[0] = new() { "Action 41" };
+            vm.LoadActions(actions);
+            Flush();
+            Assert.AreEqual("Action 41", ((SpecialActionItem)table.Items[0]).ActionName);
+            Assert.AreEqual(1, table.Items.Count);
+            editor.RefreshSpecialActionView();
+            Flush();
+            Assert.IsFalse(filter.IsChecked);
+            Assert.IsNull(header.SortDirection);
+            Assert.AreEqual(125, table.Items.Count);
+            Assert.IsTrue(((SpecialActionItem)table.Items[41]).Active);
+            table.SelectedIndex = 0;
+            Click(filter);
+            Flush();
+            Assert.IsNull(table.SelectedItem);
+            Assert.IsFalse(vm.ItemSelected);
+            Assert.AreEqual(1, table.Items.Count);
+            // An imported, unassigned action is kept, and a new enabled action appears immediately.
+            var added = vm.CreateActionItem(new SpecialAction("Added", "Cross", "Macro", "66/66"));
+            vm.ActionCol.Add(added);
+            Flush();
+            Assert.AreEqual(1, table.Items.Count);
+            added.Active = true;
+            Flush();
+            Assert.AreEqual(2, table.Items.Count);
+            Assert.AreSame(added, table.Items[1]);
         });
     }
 

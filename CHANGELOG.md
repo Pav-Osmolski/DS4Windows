@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.113](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.113) - 2026-12-21
+
+- A special thank-you to [@WadyJorge](https://github.com/WadyJorge) for your first contribution to DS4Windows! You went through more than 2,100 Brazilian Portuguese strings, made the instructions match the controls people see on screen and restored missing program and profile names in Special Actions. I really appreciate the care you put into [PR #229](https://github.com/Pav-Osmolski/DS4Windows/pull/229). Muito obrigado! 🇧🇷
+- In **Profile Editor > Special Actions**, select **Show enabled only** to see what’s active for the current profile. Click **Enabled** to sort enabled actions first, click again for disabled actions first, then once more to restore your saved order. Sorting leaves the order in which actions run unchanged. Thanks to [u/MusicInTheAir55](https://www.reddit.com/user/MusicInTheAir55/) for suggesting both improvements.
+- Fixed a Bluetooth microphone issue on DualSense and DualSense Edge. If the microphone went silent after reconnecting, you should no longer need to switch it off and back on in the profile. Thanks to [u/WingQWERTY](https://www.reddit.com/user/WingQWERTY/) for testing in Windows Sound settings and sharing the log.
+- Fixed missing controller addresses, program names, profile names and other values in translated messages. Corrected filenames, spacing and VIIPER repair instructions across the language packs. Automated checks now cover all 24 languages to catch these mistakes before release.
+
+This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows. See [PR #230](https://github.com/Pav-Osmolski/DS4Windows/pull/230).
+
 ### [5.0.112](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.112) - 2026-12-20
 
 - Open **Profiles > Migrate** to preview profiles, Special Actions, Auto Profiles and controller links from an older DS4Windows data folder. The assistant keeps existing profiles and actions, renames conflicting copies and updates their incoming references. Controller settings and selected window and notification preferences are optional.

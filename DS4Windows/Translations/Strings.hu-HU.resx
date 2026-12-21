@@ -275,7 +275,7 @@
     <value>Ablak címe. ^ABC = Egyezés a string elején (^) | ABC$ = Egyezés a string végén ($) | *ABC = Tartalmazza a stringet (*)</value>
   </data>
   <data name="GamepadTest" xml:space="preserve">
-    <value>Játékvezerlő teszt </value>
+    <value>Játékvezerlő teszt</value>
   </data>
   <data name="EnableOutputDataToDS4" xml:space="preserve">
     <value>Kimenő adat engedélyezése a DS4-nek</value>
@@ -394,7 +394,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Ajánlott. Hangot, átalakított DualSense haptikát, kompatibilis adaptív kiváltó hatásokat és a játékokból származó vezérlőfényt küld a csatlakoztatott fizikai vezérlőhöz. Csak akkor kapcsolja ki ezt, ha a vezérlő nem tud kimeneteket fogadni; kikapcsolása eltávolítja a játék visszajelzési hatásait. A beállítás módosítása után csatlakoztassa újra a vezérlőt.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>A virtuális vezérlő nem tudott elindulni (hiba {0}). Nyissa meg a Beállítások &gt; Vezérlők lehetőséget, majd válassza az Install / Repair VIIPER lehetőséget.</value>
+    <value>A virtuális vezérlő nem indítható el (hibakód: {0}). Nyissa meg a(z) Beállítások &gt; Összetevők lapot, és válassza a „A VIIPER telepítése / javítása” lehetőséget. A részleteket a naplóban találja.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>A vezeték nélküli eszköz adatintegritási ellenőrzése sikertelen.</value>
@@ -829,7 +829,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>érintés</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Szükséges a támogatott VIIPER és USB/IP verziók. Nyissa meg a Beállítások &gt; Vezérlők lehetőséget, majd válassza az Install / Repair VIIPER lehetőséget.</value>
+    <value>A VIIPER és az USB/IP támogatott verziójára van szükség. Nyissa meg a(z) Beállítások &gt; Összetevők lapot, és válassza a „A VIIPER telepítése / javítása” lehetőséget.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Abszolút egér</value>
@@ -6178,7 +6178,7 @@ A háttérben: </value>
     <value>Az eredeti vezérlő-kalibrálás használata, vagy alapértelmezés szerint, ha nem áll rendelkezésre.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Beépítés / javítás VIIPER</value>
+    <value>A VIIPER telepítése / javítása</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER állapot ismeretlen</value>
@@ -7234,4 +7234,6 @@ A háttérben: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nincs mit importálni</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Csak megbízható fájlokat importáljon. A profilok azonnal futtathatnak makrókat és programokat.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Az átvitel befejeződött. Biztonsági mentések mappája</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Csak az engedélyezettek megjelenítése</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Ehhez a profilhoz nincs engedélyezett művelet.</value></data>
 </root>

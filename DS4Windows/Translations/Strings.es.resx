@@ -396,7 +396,7 @@
     <value>Recomendado. Envía rumbo, háptica DualSense convertida, efectos de desencadenante adaptativo compatibles y iluminación del controlador desde los juegos al controlador físico conectado. Apaga esto sólo cuando un controlador no puede recibir la salida; desactivándolo elimina esos efectos de retroalimentación del juego.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>El controlador virtual no pudo arrancar (error {0}). Abra Configuración &gt; Controladores y seleccione Instalar / Reparar VIIPER.</value>
+    <value>No se pudo iniciar el mando virtual (error {0}). Abre Opciones &gt; Componentes y selecciona «Instalación / Reparación VIIPER». Consulta el registro para ver los detalles.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Las verificaciones de integridad de datos fallaron para el dispositivo inalámbrico.</value>
@@ -831,7 +831,7 @@
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Requiere las versiones VIIPER y USB/IP compatibles. Abra Configuración &gt; Controladores y seleccione Instalar / Reparar VIIPER.</value>
+    <value>Se necesitan versiones compatibles de VIIPER y USB/IP. Abre Opciones &gt; Componentes y selecciona «Instalación / Reparación VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>El ratón absoluto</value>
@@ -7162,7 +7162,7 @@ El backup: </value>
   <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Conecta un mando</value></data>
   <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Usa un cable de datos para la conexión USB. Si el mando no aparece, comprueba que su tipo esté habilitado en Opciones de dispositivo.</value></data>
   <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Para usar Bluetooth, pon el mando en modo de emparejamiento y abre la configuración de Bluetooth de Windows. Algunos mandos de Nintendo se emparejan desde DS4Windows. Consulta la guía de inicio para ver los pasos de tu modelo.</value></data>
-  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abre Configuración → Componentes para ver el siguiente paso para restaurar USB/IP.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abre Opciones → Componentes para ver el siguiente paso para restaurar USB/IP.</value></data>
   <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Instalar HidHide</value></data>
   <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Instalar FakerInput</value></data>
   <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Instalado</value></data>
@@ -7236,4 +7236,6 @@ El backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nada que importar</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importa solo archivos de confianza. Los perfiles pueden ejecutar macros y programas de inmediato.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migración completada. Carpeta de copias de seguridad</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar solo las activadas</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>No hay acciones activadas para este perfil.</value></data>
 </root>

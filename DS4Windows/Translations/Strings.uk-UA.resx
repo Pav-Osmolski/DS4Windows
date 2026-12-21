@@ -393,7 +393,7 @@
     <value>Рекомендовано. Відправляє гучні звуки, перетворені гаптики DualSense, сумісні ефекти адаптивного виклику та освітлення контролера від ігор до підключеного фізичного контролера. Вимкніть це тільки тоді, коли контролер не може отримувати вихід; вимкнення його видаляє ці ефекти відгуків про гру. Перев'яжіть контролер після зміни цього налаштування.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Віртуальний контролер не міг запуститися (помилка {0}). Відкрийте Налаштування &gt; Контролери і виберіть Інсталяція / Ремонт VIIPER.</value>
+    <value>Не вдалося запустити віртуальний контролер (помилка {0}). Відкрийте «Налаштування &gt; Компоненти» і виберіть «Встановлення / відновлення VIIPER». Докладні відомості див. у журналі.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Перевірка цілісності даних не вдалася для бездротового пристрою.</value>
@@ -828,7 +828,7 @@
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Вимагає підтримуваних версій VIIPER і USB/IP. Відкрийте Налаштування &gt; Контролери та виберіть Інсталяція / Ремонт VIIPER.</value>
+    <value>Потрібні підтримувані версії VIIPER і USB/IP. Відкрийте «Налаштування &gt; Компоненти» і виберіть «Встановлення / відновлення VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Абсолютна миша</value>
@@ -6177,7 +6177,7 @@
     <value>Використання оригінальної калібрації контролера або за замовчуванням, якщо вона недоступна.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Встановлення / ремонт VIIPER</value>
+    <value>Встановлення / відновлення VIIPER</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER статус невідомий</value>
@@ -7233,4 +7233,6 @@
   <data name="MigrationEmpty" xml:space="preserve"><value>Немає даних для імпорту</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Імпортуйте лише надійні файли. Профілі можуть одразу запускати макроси й програми.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Перенесення завершено. Папка резервних копій</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Показувати лише ввімкнені</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>У цьому профілі немає ввімкнених дій.</value></data>
 </root>

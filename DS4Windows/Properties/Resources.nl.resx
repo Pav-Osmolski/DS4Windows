@@ -74,10 +74,10 @@
     <value>Altijd Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Toewijzen aan Controller *nummer *</value>
+    <value>Toewijzen aan controller *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Batterij: * aantal *%</value>
+    <value>Batterij: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Best gebruikt met de rechterkant als muisfunctie</value>
@@ -101,7 +101,7 @@
     <value>Opgeladen</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Laden: * aantal *%</value>
+    <value>Opladen: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Controleer de batterij</value>
@@ -131,10 +131,10 @@
     <value>Profiel bewerken voor Controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Maak een profiel voor Controller *nummer*</value>
+    <value>Profiel voor controller *number* maken</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Controller *Mac-adres* verwijderd of verbinding verloren</value>
+    <value>Controller *Mac address* is verwijderd of de verbinding is verbroken</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Kopieer compleet, herstart DS4Windows en verwijder de instellingen uit Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Klik om de volledige kleur te kopiëren</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Waarschuwing: Kan DS4 *Mac-adres* niet exclusief openen.</value>
+    <value>Waarschuwing: DS4 *Mac address* kon niet in exclusieve modus worden geopend.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>dag</value>
@@ -164,7 +164,7 @@
     <value>ontkoppeld</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Downloaden * aantal *%</value>
+    <value>Downloaden: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>Download versie *number* nu?</value>
@@ -186,7 +186,7 @@
     <value>Vallen terug</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Terug naar *knop</value>
+    <value>Terugvallen op *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5e muisknop naar beneden</value>
@@ -273,7 +273,7 @@
     <value>Latentie van de controller {0} meer dan 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Start van het programma *</value>
+    <value>*program* starten</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Ook verduisterd licht door tijdloosheid als ingeschakeld wanneer DS4 volledig opgeladen is</value>
@@ -282,7 +282,7 @@
     <value>Laden...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Load * profiel *</value>
+    <value>Profiel *profile* laden</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>Macro</value>
@@ -324,13 +324,13 @@
     <value>Installatie openen</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Open Settings &gt; Controllers en selecteer Install / Repair VIIPER.</value>
+    <value>Ga naar Instellingen &gt; Onderdelen en kies ‘Installatie / reparatie VIIPER’.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Andere locatiebestanden worden verwijderd</value>
   </data>
   <data name="PleaseDownloadUpdater" xml:space="preserve">
-    <value>Download de Updater nu, plaats deze in de map Programma's en hernoem deze op x86, controleer dan opnieuw voor updates. DS4Windows probeert de DS4Updater Release-pagina te openen wanneer dit venster wordt gesloten.</value>
+    <value>Download de updater en plaats deze in de programmamap. Geef het bestand op x86-systemen de naam DS4Updater.exe. Controleer daarna opnieuw op updates. Wanneer u dit venster sluit, probeert DS4Windows de releasepagina van DS4Updater te openen.</value>
   </data>
   <data name="PleaseImport" xml:space="preserve">
     <value>Importeer of maak een profiel</value>
@@ -339,7 +339,7 @@
     <value>Nieuw profiel</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Profielnaam* kan niet worden hersteld.</value>
+    <value>Profiel *Profile name* kan niet worden hersteld.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profiel Folder Verplaatst naar programma-map</value>
@@ -372,7 +372,7 @@
     <value>Op zoek naar controller...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Selecteer een actie voor *actie*</value>
+    <value>Selecteer een actie voor *action*</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Selecteer een macro</value>
@@ -528,7 +528,7 @@
     <value>Voer een geldige naam in</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Wacht op *nummer *ms</value>
+    <value>*number* ms wachten</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>zal blijven</value>

@@ -384,7 +384,7 @@
     <value>リアルワールドカリブレーション</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>仮想コントローラは起動できませんでした(エラー {0})。Settings &gt; Controllers を開いて、Install / Repair VIIPER を選択します。</value>
+    <value>仮想コントローラーを起動できませんでした（エラー {0}）。「設定 &gt; コンポーネント」を開き、「VIIPER のインストール / 修復」を選択してください。詳細はログを確認してください。</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>ワイヤレスデバイスのデータ整合性チェックに失敗しました。デバイスを閉じます。</value>
@@ -831,7 +831,7 @@
     <value>タッチ</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>サポートされている VIIPER および USB/IP バージョンが必要です. Open Settings &gt; Controllers and select Install / Repair VIIPER.</value>
+    <value>対応するバージョンの VIIPER と USB/IP が必要です。「設定 &gt; コンポーネント」を開き、「VIIPER のインストール / 修復」を選択してください。</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>絶対マウス</value>
@@ -6181,7 +6181,7 @@ Backup : </value>
     <value>オリジナルコントローラのカリブレーションを使用するか、またはデフォルトでは利用できません。</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>VIIPERのインストール/修理</value>
+    <value>VIIPER のインストール / 修復</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER Status Unknown</value>
@@ -7237,4 +7237,6 @@ Backup : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>インポートする項目はありません</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>信頼できるファイルのみインポートしてください。プロファイルはマクロやプログラムをすぐに実行できます。</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>移行が完了しました。バックアップフォルダー</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>有効なアクションのみ表示</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>このプロファイルで有効なアクションはありません。</value></data>
 </root>
