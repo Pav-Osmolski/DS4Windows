@@ -9,8 +9,12 @@ public sealed class ControllerCardPanel : StackPanel
 {
     private const int MaxCards = 4;
 
-    // The sidebar reserves room for navigation. Device Options can use all available height.
-    public double ReservedHeight { get; set; }
+    // Inherit the measured navigation height through the list template.
+    // Device Options has no navigation to reserve space for.
+    internal static readonly DependencyProperty ReservedHeightProperty = DependencyProperty.RegisterAttached(
+        "ReservedHeight", typeof(double), typeof(ControllerCardPanel),
+        new FrameworkPropertyMetadata(0d, FrameworkPropertyMetadataOptions.Inherits |
+            FrameworkPropertyMetadataOptions.AffectsMeasure));
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -24,7 +28,8 @@ public sealed class ControllerCardPanel : StackPanel
         double pitch = card.DesiredSize.Height;
         if (pitch > 0)
         {
-            double rows = Math.Clamp(Math.Floor((availableSize.Height - ReservedHeight) / pitch), 2, MaxCards);
+            double reserved = (double)GetValue(ReservedHeightProperty);
+            double rows = Math.Clamp(Math.Floor((availableSize.Height - reserved) / pitch), 1, MaxCards);
             availableSize.Height = Math.Min(availableSize.Height, rows * pitch);
         }
 

@@ -752,7 +752,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
-                                <DockPanel Margin="18,18,18,14">
+                                <local:SidebarPanel Margin="18,18,18,14">
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="60" HorizontalAlignment="Center" Margin="0,0,0,20">
                                         <Image x:Name="SidebarBrandIconImage" Width="44" Height="44" Margin="0,0,4,0" VerticalAlignment="Center"
                                                Source="{DynamicResource SidebarBrandIcon}"
@@ -783,8 +783,7 @@
                                                 </ListBox.Resources>
                                                 <ListBox.ItemsPanel>
                                                     <ItemsPanelTemplate>
-                                                        <!-- Leave room for the navigation heading and about seven tabs. -->
-                                                        <local:ControllerCardPanel ReservedHeight="326" />
+                                                        <local:ControllerCardPanel />
                                                     </ItemsPanelTemplate>
                                                 </ListBox.ItemsPanel>
                                                 <ListBox.ItemTemplate>
@@ -853,13 +852,15 @@
                                     <TextBlock DockPanel.Dock="Top" Text="NAVIGATION" Margin="10,0,0,8"
                                                FontSize="10" FontWeight="Bold"
                                                Foreground="{DynamicResource MutedForegroundColor}" />
-                                    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                                  HorizontalScrollBarVisibility="Disabled"
-                                                  Focusable="False">
-                                        <TabPanel IsItemsHost="True"
-                                                  KeyboardNavigation.TabNavigation="Once" />
+                                    <ScrollViewer x:Name="SidebarNavigation" Style="{StaticResource BridgeDropDownScrollViewerStyle}">
+                                        <ScrollViewer.Resources>
+                                            <Style TargetType="ScrollBar" BasedOn="{StaticResource CompactVerticalScrollBarStyle}">
+                                                <Setter Property="Margin" Value="8,0,0,0" />
+                                            </Style>
+                                        </ScrollViewer.Resources>
+                                        <TabPanel IsItemsHost="True" KeyboardNavigation.TabNavigation="Once" />
                                     </ScrollViewer>
-                                </DockPanel>
+                                </local:SidebarPanel>
                             </Border>
 
                             <Border Panel.ZIndex="1" Background="{DynamicResource SidebarBackgroundColor}"
