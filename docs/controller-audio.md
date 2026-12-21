@@ -119,6 +119,31 @@ microphone route; a USB controller's physical microphone remains available for
 direct recording. A virtual endpoint being listed does not mean microphone
 forwarding is enabled. Reopen an application's device list if it caches names.
 
+## Recover a disabled controller audio device
+
+With the controller connected and the profile active, look for a notice on
+**Overview**, **Audio Haptics** or **Profile Editor → Advanced → Audio**. The
+notice names the controller slot and Windows device. The selected controller
+also gets a temporary banner. Dismissing it leaves the inline controls available.
+
+- Choose **Enable audio device** to enable just that playback device. Your
+  headphones or speakers can remain the default. A wired DualSense or Edge
+  needs its physical four-channel device for Audio Haptics even with Xbox
+  emulation. Native game haptics can also require the virtual playback device.
+- **Enable microphone** requires separate confirmation. Only enable recording
+  if you want microphone forwarding. A wired setup can need both the physical
+  input and the virtual microphone.
+- If a device is missing, disconnected, ambiguous or has an incompatible format,
+  follow the notice. DS4Windows offers direct enabling only for an identified,
+  disabled device. **Open Windows Sound settings** opens Playback or Recording.
+  Right-click the list, choose **Show Disabled Devices**, then enable the named
+  device. Use this route if Windows refuses the in-app request.
+
+DS4Windows checks again and retries the active audio route when the device
+becomes usable. Reopen the game's audio device list or restart the game if it
+cached the previous list. Enabling a Windows device persists after DS4Windows
+closes. You can disable it again in Windows Sound.
+
 ## Microphone
 
 Enable controller microphone input where available, then select the appropriate

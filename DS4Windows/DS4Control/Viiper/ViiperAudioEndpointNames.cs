@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Threading;
 using NAudio.CoreAudioApi;
 
@@ -107,7 +106,7 @@ namespace DS4Windows
                         {
                             lock (writeGate)
                             {
-                                if (!retired && isCurrent()) Rename(id, name);
+                                if (!retired && isCurrent()) WindowsAudioPolicy.Rename(id, name);
                             }
                         }) == 3) return;
                 }
@@ -116,30 +115,6 @@ namespace DS4Windows
             }
             if (!stop.WaitOne(0) && isCurrent() && lastError != null)
                 AppLogger.LogToGui($"Virtual controller audio names could not be updated: {lastError.Message}", false);
-        }
-
-        internal static void Rename(string endpointId, string name)
-        {
-            // Windows' audio-policy client supports the same endpoint-label edit
-            // as Sound settings for standard users. IMMDevice's writable store
-            // alone requires elevation. Isolate this Windows compatibility API:
-            // errors are reported by the worker without affecting audio.
-            // DeviceDesc is the editable label. FriendlyName (property 14) is
-            // synthesized by Windows with the adapter suffix and is protected.
-            object client = new PolicyConfigClient();
-            IntPtr text = Marshal.StringToCoTaskMemUni(name);
-            try
-            {
-                var key = PropertyKeys.PKEY_Device_DeviceDesc;
-                var value = new StringVariant { Type = 31, Text = text }; // VT_LPWSTR
-                Marshal.ThrowExceptionForHR(((IPolicyConfig)client).SetPropertyValue(
-                    endpointId, false, ref key, ref value));
-            }
-            finally
-            {
-                Marshal.FreeCoTaskMem(text);
-                if (Marshal.IsComObject(client)) Marshal.ReleaseComObject(client);
-            }
         }
 
         public void Dispose()
@@ -159,42 +134,8 @@ namespace DS4Windows
         {
             if (role is not (Role.Console or Role.Multimedia))
                 throw new ArgumentOutOfRangeException(nameof(role));
-            object client = new PolicyConfigClient();
-            try { Marshal.ThrowExceptionForHR(((IPolicyConfig)client).SetDefaultEndpoint(endpointId, role)); }
-            finally { if (Marshal.IsComObject(client)) Marshal.ReleaseComObject(client); }
+            WindowsAudioPolicy.RestoreDefault(endpointId, role);
         }
 
-        [StructLayout(LayoutKind.Explicit, Size = 24)]
-        private struct StringVariant
-        {
-            [FieldOffset(0)] internal ushort Type;
-            [FieldOffset(8)] internal IntPtr Text;
-        }
-
-        [ComImport, Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9")]
-        private class PolicyConfigClient { }
-
-        // Windows 10/11 IPolicyConfig ABI (with the FX-store selector), as
-        // used by SoundSwitch. Do not use the older three-argument ABI.
-        // Only SetPropertyValue is invoked; preceding slots retain COM order.
-        [ComImport, Guid("F8679F50-850A-41CF-9C72-430F290290C8"),
-            InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IPolicyConfig
-        {
-            void Unused1();
-            void Unused2();
-            void Unused3();
-            void Unused4();
-            void Unused5();
-            void Unused6();
-            void Unused7();
-            void Unused8();
-            void Unused9();
-            [PreserveSig] int SetPropertyValue(
-                [MarshalAs(UnmanagedType.LPWStr)] string endpointId,
-                [MarshalAs(UnmanagedType.Bool)] bool fxStore, ref PropertyKey key, ref StringVariant value);
-            [PreserveSig] int SetDefaultEndpoint(
-                [MarshalAs(UnmanagedType.LPWStr)] string endpointId, Role role);
-        }
     }
 }

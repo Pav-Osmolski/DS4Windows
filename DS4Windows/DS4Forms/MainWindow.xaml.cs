@@ -159,6 +159,7 @@ namespace DS4WinWPF.DS4Forms
             overviewStatusRefreshTimer.Tick += (sender, e) =>
             {
                 mainWinVM.RefreshRuntimeState(App.rootHub);
+                RefreshAudioBanner();
                 RefreshSwitch2JoyConManualRows();
                 RefreshDSXUdpStatus();
             };

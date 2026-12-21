@@ -3293,6 +3293,7 @@ namespace DS4Windows
                     LogDebug(DS4WinWPF.Properties.Resources.StoppingDS4);
 
                 StartupDiag("ControlService.Stop DualSenseAudio reset begin");
+                for (int slot = 0; slot < audioWatches.Length; slot++) SetAudioWatch(slot, null);
                 dualSenseAudioPassthrough.ResetForServiceStop();
                 dualSenseUsbHaptics.StopAll();
                 StartupDiag("ControlService.Stop DualSenseAudio reset end");
@@ -4341,7 +4342,7 @@ namespace DS4Windows
                 playStationFeatureOutputType,
                 DualSenseAudioSpeakerEndpointId[ind],
                 playStationFeatureOutput?.DirectSpeakerUsbipPort ?? -1);
-
+            WatchControllerAudio(ind, device);
         }
 
         internal bool ApplyAudioHapticsToGameReport(int deviceIndex,
@@ -5004,6 +5005,7 @@ namespace DS4Windows
                 LogDebug(removed);
                 AppLogger.LogToTray(removed);
             }
+            SetAudioWatch(index, null);
             dualSenseAudioPassthrough.Stop(index);
             dualSenseUsbHaptics.Stop(index);
             dualShock4AudioPassthrough.Stop(index);
@@ -5223,7 +5225,7 @@ namespace DS4Windows
                 profileSelected: !string.IsNullOrWhiteSpace(Global.useTempProfile[index]
                     ? Global.tempprofilename[index] : Global.ProfilePath[index]),
                 virtualHapticsPlaybackDisabled: advancedHapticsRequired &&
-                    advancedHapticsOutput?.IsVirtualHapticsPlaybackDisabled == true);
+                    VirtualPlaybackDisabled(index, advancedHapticsOutput));
         }
 
         internal static bool ShouldUseGameBarControllerCompatibility(bool enabled,

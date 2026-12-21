@@ -7281,4 +7281,18 @@ De backup: </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Windows-apparaten in detectievolgorde. A = as, POV = richtingsschakelaar.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Geen compatibele apparaten gevonden.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput ondersteunt vier controllers. Probeer voor meer spelers DualShock 4 of Generic Joystick als het spel dit ondersteunt.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-microfoon</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio van USB-controller</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Microfoon inschakelen</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Audioapparaat inschakelen</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Opname uitgeschakeld. Schakel deze in om de controllermicrofoon door te sturen.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Afspelen uitgeschakeld. Haptische feedback vereist dit ook met een hoofdtelefoon.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Schakel afspelen in voor controlleraudio.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptische feedback vereist vier kanalen. Controleer de geluidsindeling in Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Audioapparaat losgekoppeld. Sluit het opnieuw aan.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Audioapparaat ontbreekt. Sluit de controller opnieuw aan en controleer het geluid in Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Meerdere apparaten gevonden. Controleer het geluid in Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Controleer het apparaat bij Geluid in Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Apparaat ingeschakeld. Audio wordt opnieuw geprobeerd.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Inschakelen mislukt. Controleer het geluid in Windows.</value></data>
 </root>

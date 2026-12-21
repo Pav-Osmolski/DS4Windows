@@ -49,6 +49,7 @@ namespace DS4WinWPF.DS4Forms
         private Label gyroSwipeLeftLb;
         private Label gyroSwipeRightLb;
         private Button gyroSwipeTrigBtn;
+        private AudioDeviceNotice advancedAudioNotice;
         private AudioHapticsControl profileAudioHapticsControl;
         private TriggerLabControl profileTriggerLabControl;
         private Expander switch2MotionCard;
@@ -112,7 +113,7 @@ namespace DS4WinWPF.DS4Forms
             gyroOutModeCombo.SelectionChanged += GyroOutModeCombo_SelectionChanged;
         }
 
-        private void InitialiseAudioHapticsPage() => profileAudioHapticsControl.SetDevice(deviceNum);
+        private void InitialiseAudioHapticsPage() => profileAudioHapticsControl.SetDevice(deviceNum, triggerPreviewDeviceIndex);
         private void InitialiseTriggerLabPage() => profileTriggerLabControl.SetDevice(deviceNum, triggerPreviewDeviceIndex);
 
         private void InitialiseNintendoPage()
@@ -148,7 +149,9 @@ namespace DS4WinWPF.DS4Forms
                 profileSettingsVM.PopulateTouchDisInver(touchDisInvertBtn.ContextMenu);
             }
             if (gyroOutModeCombo != null) RefreshGyroMenus();
-            profileAudioHapticsControl?.SetDevice(deviceNum);
+            profileAudioHapticsControl?.SetDevice(deviceNum, triggerPreviewDeviceIndex);
+            if (advancedAudioNotice != null)
+                advancedAudioNotice.Slot = ResolveReadingsDeviceIndex(deviceNum, triggerPreviewDeviceIndex);
             profileTriggerLabControl?.SetDevice(deviceNum, triggerPreviewDeviceIndex);
             UpdateOutputControllerHint(profileSettingsVM.TempConType);
             ColorByBatteryPerCheck();
@@ -272,6 +275,8 @@ namespace DS4WinWPF.DS4Forms
             heavyRumbleTestBtn = e.Find<Button>("heavyRumbleTestBtn");
             lightRumbleTestBtn = e.Find<Button>("lightRumbleTestBtn");
             useControllerUD = e.Find<Xceed.Wpf.Toolkit.IntegerUpDown>("useControllerUD");
+            advancedAudioNotice = e.Find<AudioDeviceNotice>("advancedAudioNotice");
+            advancedAudioNotice.Slot = ResolveReadingsDeviceIndex(deviceNum, triggerPreviewDeviceIndex);
             InitialiseAdvancedPage();
         }
     }

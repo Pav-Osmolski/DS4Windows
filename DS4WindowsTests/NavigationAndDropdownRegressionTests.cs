@@ -197,5 +197,41 @@ public class NavigationAndDropdownRegressionTests
         write.Invoke(element, new object[] { flag, value });
     }
 
+    [TestMethod]
+    public void CustomizeUsesCompactScrollBarWithRoomForLabels()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            foreach (var theme in Themes)
+            {
+                var markup = LocalizedSource.Load(Source("OverviewHeaderActionsControl.xaml"));
+                var viewer = markup.Descendants().Single(n => n.Attributes().Any(a =>
+                    a.Name.LocalName == "Name" && a.Value == "customizeScroll"));
+                XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+                viewer.Elements(wpf + "StackPanel").Single().ReplaceWith(new XElement(wpf + "Border",
+                    new XAttribute("Height", 720)));
+                var template = new System.Windows.Markup.ParserContext();
+                template.XmlnsDictionary["x"] = "http://schemas.microsoft.com/winfx/2006/xaml";
+                var resources = viewer.Element(wpf + "ScrollViewer.Resources");
+                var style = resources.Elements().Single();
+                style.Remove();
+                resources.Add(new XElement(wpf + "ResourceDictionary",
+                    new XElement(wpf + "ResourceDictionary.MergedDictionaries",
+                        new XElement(wpf + "ResourceDictionary", new XAttribute("Source",
+                            "/DS4Windows;component/DS4Forms/Themes/BridgeShellStyles.xaml"))), style));
+                var scroll = (ScrollViewer)System.Windows.Markup.XamlReader.Parse(viewer.ToString(), template);
+                scroll.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(theme, highContrast: false));
+                ThemeConsistencyValidation.Layout(scroll, 224, 540);
+                var bar = ThemeConsistencyValidation.Visuals(scroll).OfType<ScrollBar>()
+                    .Single(b => b.Visibility == Visibility.Visible);
+                Assert.AreEqual(16d, bar.ActualWidth);
+                Assert.AreEqual(8d, bar.Margin.Left);
+                scroll.ScrollToBottom();
+                scroll.UpdateLayout();
+                Assert.AreEqual(scroll.ScrollableHeight, scroll.VerticalOffset);
+            }
+        });
+    }
+
     private static string Source(string name, [CallerFilePath] string file = "") => Path.Combine(Path.GetDirectoryName(file)!, "..", "DS4Windows", "DS4Forms", name);
 }

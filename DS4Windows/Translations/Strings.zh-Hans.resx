@@ -7420,4 +7420,18 @@
   <data name="RawControllerHint" xml:space="preserve"><value>按检测顺序显示 Windows 设备。A = 轴，POV = 方向帽。</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>未检测到兼容设备。</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput 最多支持四个手柄。若有更多玩家且游戏支持，请尝试 DualShock 4 或 Generic Joystick。</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB 麦克风</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB 控制器音频</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>启用麦克风</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>启用音频设备</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>录音设备已禁用。请启用它以转发控制器麦克风的声音。</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>播放设备已禁用。即使使用耳机，触觉反馈也需要它。</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>请启用播放设备以使用控制器音频。</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>触觉反馈需要四声道。请检查 Windows 播放格式。</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>设备已断开，请重新连接。</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>找不到设备。请重新连接控制器并检查 Windows 声音设置。</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>多个设备匹配。请检查 Windows 声音设置。</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>请在 Windows 声音设置中检查此设备。</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>设备已启用，正在重试控制器音频。</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>无法启用设备。请检查 Windows 声音设置。</value></data>
 </root>

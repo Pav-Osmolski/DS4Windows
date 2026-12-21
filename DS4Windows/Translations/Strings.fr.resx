@@ -7276,4 +7276,18 @@ Le backup : </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Périphériques Windows par ordre de détection. A = axe, POV = chapeau directionnel.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Aucun périphérique compatible détecté.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput accepte quatre manettes. Pour plus de joueurs, essayez DualShock 4 ou Generic Joystick si le jeu le permet.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Microphone USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio de la manette USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Activer le micro</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Activer le périphérique audio</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Enregistrement désactivé. Activez-le pour transmettre le micro de la manette.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Lecture désactivée. Le retour haptique en a besoin même avec un casque.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Lecture désactivée. Activez-la pour le son de la manette.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Le retour haptique nécessite quatre canaux. Vérifiez le format audio Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Périphérique audio déconnecté. Reconnectez-le.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Périphérique introuvable. Reconnectez la manette et vérifiez le son Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Plusieurs périphériques correspondent. Vérifiez le son Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Vérifiez ce périphérique dans les paramètres audio Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Périphérique activé. Nouvelle tentative audio.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Échec de l’activation. Vérifiez le son Windows.</value></data>
 </root>

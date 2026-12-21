@@ -8974,4 +8974,18 @@ X axis: {0}, Y axis: {1}</value>
   <data name="RawControllerHint" xml:space="preserve"><value>Windows devices in detection order. A = axis, POV = hat switch.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>No compatible devices detected.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput supports four controllers. For more players, try DualShock 4 or Generic Joystick if your game supports it.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB microphone</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB controller audio</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Enable microphone</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Enable audio device</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>This recording device is disabled. Enable it to forward the controller microphone.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>This playback device is disabled. Haptics need it, even when you use headphones.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>This playback device is disabled. Enable it for controller audio.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptics need four channels. Check the playback format in Windows Sound.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Audio device disconnected. Reconnect it to try again.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Audio device missing. Reconnect the controller and check Windows Sound.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Multiple devices match. Check the device in Windows Sound.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Check this device in Windows Sound.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Audio device enabled. Retrying controller audio.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Could not enable this device. Check Windows Sound.</value></data>
 </root>

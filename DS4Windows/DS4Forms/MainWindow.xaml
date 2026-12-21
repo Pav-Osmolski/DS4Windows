@@ -1585,6 +1585,7 @@
         <StackPanel Panel.ZIndex="10" HorizontalAlignment="Center" VerticalAlignment="Top"
                     Margin="24,16,24,0" MaxWidth="560">
             <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Margin="0,0,0,8"/>
+            <local:ActionConfirmationBanner x:Name="audioDeviceBanner" Margin="0,0,0,8"/>
             <local:ActionConfirmationBanner x:Name="controllerSupportBanner"/>
         </StackPanel>
     </Grid>

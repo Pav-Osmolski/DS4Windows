@@ -50,6 +50,8 @@ namespace DS4Windows
         private readonly int[] bluetoothStartGeneration = new int[ControllerCount];
         private readonly bool[] bluetoothStartPending = new bool[ControllerCount];
         private readonly bool[] startFailed = new bool[ControllerCount];
+        private readonly bool[] speakerMissing = new bool[ControllerCount];
+        internal bool UsbSpeakerMissing(int slot) => Volatile.Read(ref speakerMissing[slot]);
         private readonly object[] bluetoothStartGates = Enumerable.Range(0,
             ControllerCount).Select(_ => new object()).ToArray();
         private IWaveIn capture;
@@ -165,11 +167,12 @@ namespace DS4Windows
                         if (disposed || generation != bluetoothStartGeneration[slot])
                             return;
 
+                        if (endpoint != null) speakerMissing[slot] = false;
                         if (endpoint == null)
                         {
-                            AppLogger.LogToGui(
-                                "DualSense audio passthrough could not find a controller speaker endpoint.",
-                                true);
+                            if (!speakerMissing[slot])
+                                AppLogger.LogToGui($"Controller {slot + 1} USB speaker unavailable. Check the audio device on Overview.", true);
+                            speakerMissing[slot] = true;
                             playbackToDispose = slots[slot];
                             slots[slot] = null;
                             if (!slots.Any(item => item != null))
@@ -273,6 +276,7 @@ namespace DS4Windows
                     bluetoothStartPending[slot] = false;
                     bluetoothStartGeneration[slot]++;
                     startFailed[slot] = true;
+                    speakerMissing[slot] = false;
 
                     if (!slots.Any(item => item != null))
                     {
@@ -293,6 +297,7 @@ namespace DS4Windows
             lock (syncRoot)
             {
                 disposed = false;
+                Array.Clear(speakerMissing);
                 for (int i = 0; i < slots.Length; i++)
                 {
                     playbacks[i] = slots[i];
@@ -788,6 +793,7 @@ namespace DS4Windows
                     {
                         return requested;
                     }
+                    requested.Dispose();
                 }
                 catch
                 {
@@ -804,20 +810,6 @@ namespace DS4Windows
             {
                 autoEndpoint.Dispose();
                 autoEndpoint = null;
-            }
-
-            if (autoEndpoint == null)
-            {
-                string endpointNames = string.Join(", ", enumerator
-                    .EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active)
-                    .Where(device => !usedIds.Contains(device.ID))
-                    .Select(endpoint => endpoint.FriendlyName));
-
-                AppLogger.LogToGui(
-                    string.IsNullOrEmpty(endpointNames) ?
-                        "No active Windows playback endpoints were found for DualSense speaker passthrough." :
-                        $"DualSense speaker auto-detect failed. Active playback endpoints: {endpointNames}",
-                    true);
             }
 
             return autoEndpoint;

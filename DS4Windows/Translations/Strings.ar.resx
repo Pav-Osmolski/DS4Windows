@@ -7257,4 +7257,18 @@ Backup : </value>
   <data name="RawControllerHint" xml:space="preserve"><value>أجهزة Windows بترتيب اكتشافها. A = المحور، POV = مفتاح الاتجاهات.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>لم تُكتشف أجهزة متوافقة.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>يدعم XInput أربع وحدات تحكم. للمزيد من اللاعبين جرّب DualShock 4 أو Generic Joystick إذا كانت اللعبة تدعمهما.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>ميكروفون USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>صوت وحدة التحكم USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>تمكين الميكروفون</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>تمكين جهاز الصوت</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>التسجيل معطّل. مكّنه لتمرير صوت ميكروفون وحدة التحكم.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>التشغيل معطّل. تتطلبه الاستجابة اللمسية حتى مع سماعات الرأس.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>مكّن التشغيل لاستخدام صوت وحدة التحكم.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>تتطلب الاستجابة اللمسية أربع قنوات. تحقق من تنسيق الصوت في Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>انقطع اتصال الجهاز. أعد توصيله.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>الجهاز غير موجود. أعد توصيل وحدة التحكم وتحقق من صوت Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>تطابق عدة أجهزة. تحقق من صوت Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>تحقق من الجهاز في إعدادات صوت Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>تم تمكين الجهاز. تجري إعادة محاولة تشغيل الصوت.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>تعذر تمكين الجهاز. تحقق من صوت Windows.</value></data>
 </root>
