@@ -37,16 +37,28 @@ context are welcome; include the language and exact screen or resource key.
 ## Checks for contributors
 
 Run `python utils/validate-language-packs.py` before submitting translation work.
-CI rejects missing/empty entries, duplicate keys, damaged numbered placeholders,
-unresolved translation tokens and obsolete backend repair guidance. Compiled
+Use `--json report.json` to see affected keys by language and resource family.
+Run `python utils/test-language-packs.py` when changing the checks.
+CI rejects missing or empty entries, duplicate keys, damaged placeholders,
+changed filenames or boundary whitespace, unresolved translation tokens
+and obsolete backend repair guidance. Compiled
 tests check that every satellite contains both resource families, with no
 neutral-language fallback, and that formatted strings can actually be rendered.
 
 Use `utils/localization-interface-catalog.json` to find the source phrase and
 screen for newer `UI_` keys. Their identities are the first 16 uppercase hex
 digits of the source phrase's SHA-256 hash. Keep numbered placeholders such as
-`{0}` and format suffixes intact; their order may change to suit the language.
-Do not translate file paths, extensions, URLs or backend option names.
+`{0}` and format suffixes intact. You can reorder them to suit the language.
+
+- Copy older placeholders such as `*Mac address*`, `*program*` and `*Profile name*`
+  exactly, including case, spaces and asterisks. The app replaces these with
+  actual controller addresses, program names and profile names.
+- Preserve spaces and line breaks at the start and end of each value. Some
+  messages join several translated fragments into a single sentence.
+- Keep file paths, filenames such as `Actions.xml`, filters such as `*.xml`,
+  URLs and backend option names unchanged.
+- In VIIPER setup instructions, use the translated **Settings** and **Components**
+  labels and the **Install / Repair VIIPER** button name shown in the app.
 
 `utils/LocalizationTools` extracts C# UI text with Roslyn, while
 `utils/extract-interface-strings.py` handles XAML attributes. Review the inventory
