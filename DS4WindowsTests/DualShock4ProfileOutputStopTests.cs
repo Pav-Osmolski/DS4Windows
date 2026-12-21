@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Xml.Serialization;
 using DS4WinWPF.DS4Control.DTOXml;
 using System.Runtime.CompilerServices;
 using DS4Windows;
@@ -449,11 +448,10 @@ public sealed class DualShock4ProfileOutputStopTests
     }
 
     [TestMethod, DoNotParallelize]
-    [DataRow(OutContType.ViiperDS4, ViiperVirtualDeviceType.DualShock4)]
-    [DataRow(OutContType.ViiperDualSense, ViiperVirtualDeviceType.DualSense)]
-    [DataRow(OutContType.ViiperDualSenseEdge, ViiperVirtualDeviceType.DualSenseEdge)]
-    public void GameLightingHonoursProfileOwnershipAndStopsCleanly(
-        OutContType type, ViiperVirtualDeviceType persona)
+    [DataRow(OutContType.ViiperDS4)]
+    [DataRow(OutContType.ViiperDualSense)]
+    [DataRow(OutContType.ViiperDualSenseEdge)]
+    public void GameLightingHonoursProfileOwnershipAndStopsCleanly(OutContType type)
     {
         const int slot = 0;
         var previousHub = DS4Windows.Program.rootHub;
@@ -467,11 +465,12 @@ public sealed class DualShock4ProfileOutputStopTests
             hub.DS4Controllers = new DS4Device[] { device };
             DS4Windows.Program.rootHub = hub;
             Global.EnableOutputDataToDS4[slot] = true;
-            var output = new ViiperOutDevice(type, persona);
+            var output = Assert.IsInstanceOfType<ViiperOutDevice>(new OutputSlotManager().AllocateController(type));
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             typeof(ViiperOutDevice).GetField("lastInputDeviceIndex", flags)!.SetValue(output, slot);
             var apply = typeof(ViiperOutDevice).GetMethod("ApplyFeedback", flags)!;
-            byte[] feedback = persona == ViiperVirtualDeviceType.DualShock4 ?
+            bool ds4 = type == OutContType.ViiperDS4;
+            byte[] feedback = ds4 ?
                 [0, 0, 41, 23, 93, 10, 20] : [0, 0, 41, 23, 93, 0];
             void Send() => apply.Invoke(output, [feedback, feedback.Length, slot, true, null, 0L]);
             lighting.mode = LightbarMode.DS4Win;
@@ -485,7 +484,6 @@ public sealed class DualShock4ProfileOutputStopTests
             device.Pump();
             var report = device.Reports.Last();
             CollectionAssert.AreEqual(feedback[2..5], report[8..11]);
-            bool ds4 = persona == ViiperVirtualDeviceType.DualShock4;
             Assert.AreEqual(ds4 ? 10 : 0, (int)report[11]);
             Assert.AreEqual(ds4 ? 20 : 0, (int)report[12]);
             Assert.IsTrue(device.FlushOnWriter());
@@ -552,7 +550,7 @@ public sealed class DualShock4ProfileOutputStopTests
         light.BatteryAlertEnabled = false;
         var dto = new ProfileDTO { DeviceIndex = 0 };
         dto.MapFrom(store);
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var text = new StringWriter();
         serializer.Serialize(text, dto);
         StringAssert.Contains(text.ToString(), "<flashBatteryAt>-10</flashBatteryAt>");
