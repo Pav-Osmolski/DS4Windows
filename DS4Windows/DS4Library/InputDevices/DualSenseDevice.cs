@@ -7958,7 +7958,7 @@ namespace DS4Windows.InputDevices
             combined[combined.Length - 1] = (byte)(crc >> 24);
         }
 
-        public bool SetBluetoothMicrophoneStreaming(bool enabled)
+        public virtual bool SetBluetoothMicrophoneStreaming(bool enabled)
         {
             DualSensePhysicalOutputSnapshot outputState =
                 physicalOutputStateMailbox.ReadLatest();

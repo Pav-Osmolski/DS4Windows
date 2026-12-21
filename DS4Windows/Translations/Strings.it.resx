@@ -7234,4 +7234,6 @@ Il backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nulla da importare</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importa solo file attendibili. I profili possono eseguire subito macro e programmi.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migrazione completata. Cartella di backup</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostra solo le azioni attive</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Nessuna azione è attiva per questo profilo.</value></data>
 </root>

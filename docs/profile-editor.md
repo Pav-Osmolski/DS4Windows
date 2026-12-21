@@ -65,13 +65,22 @@ with a controller button to target the controller that presses the button. The
 keys still reach other apps. Trigger sections start collapsed and
 remember which ones you open.
 
+Select **Show enabled only** to see the actions enabled for the current profile.
+Unticking an action removes it from the filtered list. Clear the filter to show
+all actions again, including any you want to re-enable.
+
+Click **Enabled** once to put enabled actions first, twice to put disabled
+actions first and a third time to restore your saved order. This sort is
+temporary because each profile can enable different actions. Clear the
+**Enabled** sort to use **Move Up** and **Move Down**. With the filter on,
+these buttons skip hidden actions.
+
 Hover over a shortened name, trigger or action to see the full text.
-Double-click a row to edit it. Use **Move Up / Move Down** to arrange
-selected rows, or click **Name**, **Trigger** or **Action** headings to sort;
-click again to reverse the direction. The app remembers this display order for
-the installation. Enabled actions and their execution order remain separate
-from list organisation. Checkboxes still enable/disable actions rather than
-opening the editor ([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
+Double-click a row to edit it. Click **Name**, **Trigger** or **Action** to
+sort and click again to reverse the direction. DS4Windows remembers these
+sorts and manual moves across profiles. Sorting and filtering leave action
+assignments and execution priority unchanged
+([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
 
 ![Edit Action with trigger buttons, action settings and Save and Cancel controls](images/site/profile-editor-special-actions-edit-action.webp)
 

@@ -7237,4 +7237,6 @@ Backup : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>インポートする項目はありません</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>信頼できるファイルのみインポートしてください。プロファイルはマクロやプログラムをすぐに実行できます。</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>移行が完了しました。バックアップフォルダー</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>有効なアクションのみ表示</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>このプロファイルで有効なアクションはありません。</value></data>
 </root>

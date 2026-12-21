@@ -7256,4 +7256,6 @@ Untuk backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Tidak ada yang dapat diimpor</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Hanya impor berkas tepercaya. Profil dapat langsung menjalankan makro dan program.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder cadangan</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Tampilkan yang aktif saja</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Tidak ada tindakan yang diaktifkan untuk profil ini.</value></data>
 </root>

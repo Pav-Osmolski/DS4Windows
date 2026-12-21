@@ -7237,4 +7237,6 @@ i backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Brak danych do zaimportowania</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importuj tylko zaufane pliki. Profile mogą od razu uruchamiać makra i programy.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Przenoszenie zakończone. Folder kopii zapasowej</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Pokaż tylko włączone</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>W tym profilu nie włączono żadnych akcji.</value></data>
 </root>

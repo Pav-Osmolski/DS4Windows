@@ -7265,4 +7265,6 @@ De backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Niets om te importeren</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importeer alleen vertrouwde bestanden. Profielen kunnen direct macro’s en programma’s uitvoeren.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Alleen ingeschakelde acties tonen</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Er zijn geen acties ingeschakeld voor dit profiel.</value></data>
 </root>

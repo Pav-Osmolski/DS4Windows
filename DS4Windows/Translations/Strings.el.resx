@@ -7262,4 +7262,6 @@ Example: whyme_DS4Windows</value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Δεν υπάρχει τίποτα για εισαγωγή</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Εισαγάγετε μόνο αξιόπιστα αρχεία. Τα προφίλ μπορούν να εκτελέσουν αμέσως μακροεντολές και προγράμματα.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Η μεταφορά ολοκληρώθηκε. Φάκελος αντιγράφων ασφαλείας</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Εμφάνιση μόνο ενεργοποιημένων</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Δεν υπάρχουν ενεργοποιημένες ενέργειες για αυτό το προφίλ.</value></data>
 </root>

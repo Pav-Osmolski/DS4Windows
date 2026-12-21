@@ -7241,4 +7241,6 @@ Backup : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>لا شيء لاستيراده</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>استورد الملفات الموثوقة فقط. يمكن للملفات الشخصية تشغيل برامج ووحدات ماكرو فورًا.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>اكتمل الترحيل. مجلد النسخ الاحتياطية</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>عرض الإجراءات المفعّلة فقط</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>لا توجد إجراءات مفعّلة لهذا الملف الشخصي.</value></data>
 </root>
