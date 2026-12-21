@@ -783,7 +783,8 @@
                                                 </ListBox.Resources>
                                                 <ListBox.ItemsPanel>
                                                     <ItemsPanelTemplate>
-                                                        <local:SidebarControllerPanel />
+                                                        <!-- Leave room for the navigation heading and about seven tabs. -->
+                                                        <local:ControllerCardPanel ReservedHeight="326" />
                                                     </ItemsPanelTemplate>
                                                 </ListBox.ItemsPanel>
                                                 <ListBox.ItemTemplate>

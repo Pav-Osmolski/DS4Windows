@@ -674,10 +674,40 @@ namespace DS4WindowsTests
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         var controllerScroll = ThemeConsistencyValidation.Visuals(controllerList).OfType<ScrollViewer>().First();
-                        Assert.IsGreaterThan(0d, controllerScroll.ScrollableHeight, "Long controller lists must scroll.");
-                        var fourth = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(3);
-                        var bottom = fourth.TranslatePoint(new Point(0, fourth.ActualHeight + fourth.Margin.Bottom), controllerScroll).Y;
-                        Assert.AreEqual(bottom, controllerScroll.ViewportHeight, 0.1, "Four complete rows must fit before scrolling.");
+                        Assert.AreEqual(4d, controllerScroll.ViewportHeight, "Four complete cards must fit before scrolling.");
+                        Assert.AreEqual(4d, controllerScroll.ScrollableHeight);
+                        var bar = (System.Windows.Controls.Primitives.ScrollBar)controllerScroll.Template.FindName("PART_VerticalScrollBar", controllerScroll);
+                        Assert.AreEqual(16d, bar.ActualWidth, 0.1);
+                        ListBoxItem Card(int index) => (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(index);
+                        double gap = Card(1).TranslatePoint(new Point(), controllerScroll).Y -
+                            Card(0).TranslatePoint(new Point(0, Card(0).ActualHeight), controllerScroll).Y;
+                        Assert.AreEqual(gap, bar.TranslatePoint(new Point(), controllerScroll).X -
+                            Card(0).TranslatePoint(new Point(Card(0).ActualWidth, 0), controllerScroll).X, 0.1,
+                            "The scrollbar gap must match the gap between detected controllers.");
+
+                        void CheckVisibleCards()
+                        {
+                            ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                            int first = (int)controllerScroll.VerticalOffset;
+                            Assert.AreEqual((double)first, controllerScroll.VerticalOffset, "Scroll by whole cards.");
+                            Assert.AreEqual(Card(first).Margin.Top, Card(first).TranslatePoint(new Point(), controllerScroll).Y, 0.1);
+                            var last = Card(first + 3);
+                            Assert.AreEqual(last.Margin.Bottom, controllerScroll.ActualHeight -
+                                last.TranslatePoint(new Point(0, last.ActualHeight), controllerScroll).Y, 0.1);
+                        }
+
+                        controllerScroll.LineDown();
+                        CheckVisibleCards();
+                        Assert.AreEqual(1d, controllerScroll.VerticalOffset);
+                        var panel = ThemeConsistencyValidation.Visuals(controllerList).OfType<ControllerCardPanel>().Single();
+                        panel.MouseWheelDown();
+                        CheckVisibleCards();
+                        controllerScroll.ScrollToEnd();
+                        CheckVisibleCards();
+                        Assert.AreEqual(4d, controllerScroll.VerticalOffset);
+                        controllerScroll.ScrollToHome();
+                        CheckVisibleCards();
+                        Assert.AreEqual(0d, controllerScroll.VerticalOffset);
                         controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 0);
                         ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
                         var compatibility = (CheckBox)devices.FindName("ds4CompatibilityToggle");
