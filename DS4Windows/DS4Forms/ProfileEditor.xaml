@@ -1537,12 +1537,16 @@
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_C01932122161F43A}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                             <TextBlock Text="{lex:Loc Strings:UI_2FE9FD087181A439}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+                                            <CheckBox x:Name="lightbarBatteryAlertEnabled" Margin="0,0,0,10"
+                                                      Content="{lex:Loc Strings:EnableLightbarBatteryAlert}"
+                                                      IsChecked="{Binding LightbarBatteryAlertEnabled, Mode=TwoWay}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center"
+                                                        IsEnabled="{Binding IsChecked, ElementName=lightbarBatteryAlertEnabled}">
                                                 <ComboBox x:Name="flashTypeCombo" Margin="0,0,8,0" SelectedIndex="{Binding FlashTypeIndex,FallbackValue=0}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_CFE6FCB880DCAC80}"/>
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_8652A56735CD92D4}"/>
                                                 </ComboBox>
-                                                <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding FlashAt,FallbackValue=0}" MinWidth="80" Minimum="-10" Maximum="100" Increment="10" MinHeight="34" VerticalAlignment="Center"/>
+                                                <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding FlashAt,FallbackValue=0}" MinWidth="80" Minimum="0" Maximum="100" Increment="10" MinHeight="34" VerticalAlignment="Center"/>
                                                 <Label Content="%" Padding="0" VerticalAlignment="Center" Margin="12,0,12,0" VerticalContentAlignment="Center"/>
                                                 <Button x:Name="flashColorBtn" Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Background="{Binding FlashColor,FallbackValue=Blue}" ToolTip="{lex:Loc Resources:FlashAtTip}" Click="FlashColorBtn_Click"/>
                                             </StackPanel>

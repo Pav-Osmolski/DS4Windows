@@ -7245,4 +7245,5 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="MigrationDone" xml:space="preserve"><value>移轉完成。備份資料夾</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>僅顯示已啟用的動作</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>此設定檔未啟用任何動作。</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>啟用電量提醒</value></data>
 </root>

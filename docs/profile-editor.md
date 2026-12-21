@@ -247,8 +247,19 @@ Choose **Output Mode** first. In normal mode, use **Profile colors** to adjust
 RGB and optionally **Color by Battery %**. Editing the normal RGB sliders
 updates the color swatch and previews a solid color on the connected controller
 when its active lightbar mode is Normal. Leaving the page, applying, saving or
-canceling ends the preview. **Battery alert** selects a threshold, flash/pulse
-pattern and alert color. **Charging** controls behaviour while charging.
+canceling ends the preview.
+
+Under **Battery alert**, clear **Enable battery alert** to keep a steady color
+at low battery. Your threshold, flash or pulse pattern and alert color are
+saved for next time. A threshold of **0%** still triggers an enabled alert
+when the controller reports an empty battery. Missing or invalid readings
+and charging do not trigger this alert.
+
+If a DualShock 4 is flashing, DS4Windows asks it to stop flashing when you
+stop the service or exit from the tray. Leave the controller connected until
+then so it can receive the final command.
+
+**Charging** controls behaviour while charging.
 **Rainbow and brightness** controls the cycle and maximum light level, including
 the always-rainbow option.
 

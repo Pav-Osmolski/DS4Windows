@@ -7238,4 +7238,5 @@ och backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Migrering klar. Mapp för säkerhetskopior</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Visa endast aktiverade</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Inga åtgärder är aktiverade för den här profilen.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktivera batterivarning</value></data>
 </root>

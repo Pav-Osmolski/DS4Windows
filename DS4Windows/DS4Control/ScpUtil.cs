@@ -5969,6 +5969,12 @@ namespace DS4Windows
                 XmlNode xmlLedAsBatteryIndicator = m_Xdoc.CreateNode(XmlNodeType.Element, "ledAsBatteryIndicator", null); xmlLedAsBatteryIndicator.InnerText = lightInfo.ledAsBattery.ToString(); rootElement.AppendChild(xmlLedAsBatteryIndicator);
                 XmlNode xmlLowBatteryFlash = m_Xdoc.CreateNode(XmlNodeType.Element, "FlashType", null); xmlLowBatteryFlash.InnerText = lightInfo.flashType.ToString(); rootElement.AppendChild(xmlLowBatteryFlash);
                 XmlNode xmlFlashBatterAt = m_Xdoc.CreateNode(XmlNodeType.Element, "flashBatteryAt", null); xmlFlashBatterAt.InnerText = lightInfo.flashAt.ToString(); rootElement.AppendChild(xmlFlashBatterAt);
+                if (!lightInfo.BatteryAlertEnabled && lightInfo.FlashThreshold > 0)
+                {
+                    XmlNode savedThreshold = m_Xdoc.CreateNode(XmlNodeType.Element, "SavedFlashThreshold", null);
+                    savedThreshold.InnerText = lightInfo.FlashThreshold.ToString();
+                    rootElement.AppendChild(savedThreshold);
+                }
                 XmlNode xmlTouchSensitivity = m_Xdoc.CreateNode(XmlNodeType.Element, "touchSensitivity", null); xmlTouchSensitivity.InnerText = touchSensitivity[device].ToString(); rootElement.AppendChild(xmlTouchSensitivity);
                 XmlNode xmlLowColor = m_Xdoc.CreateNode(XmlNodeType.Element, "LowColor", null);
                 xmlLowColor.InnerText = lightInfo.m_LowLed.red.ToString() + "," + lightInfo.m_LowLed.green.ToString() + "," + lightInfo.m_LowLed.blue.ToString();
@@ -7217,6 +7223,9 @@ namespace DS4Windows
 
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/flashBatteryAt"); Int32.TryParse(Item.InnerText, out lightInfo.flashAt); }
                 catch { missingSetting = true; }
+
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/SavedFlashThreshold")?.InnerText, out int savedFlashThreshold);
+                lightInfo.savedFlashThreshold = Math.Clamp(savedFlashThreshold, 0, 100);
 
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/touchSensitivity"); Byte.TryParse(Item.InnerText, out touchSensitivity[device]); }
                 catch { missingSetting = true; }
@@ -11689,6 +11698,7 @@ namespace DS4Windows
             lightInfo.m_ChargingLed = new DS4Color(Color.Black);
             lightInfo.m_FlashLed = new DS4Color(Color.Black);
             lightInfo.flashAt = 0;
+            lightInfo.savedFlashThreshold = 0;
             lightInfo.flashType = 0;
             lightInfo.chargingType = 0;
             lightInfo.rainbow = 0;

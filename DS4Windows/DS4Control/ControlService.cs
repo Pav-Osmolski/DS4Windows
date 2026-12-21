@@ -3324,6 +3324,13 @@ namespace DS4Windows
                             anyUnplugged |= hadOutput;
                             continue;
                         }
+                        if (tempDevice.DeviceType == InputDevices.InputDeviceType.DS4)
+                        {
+                            if (tempDevice.BluetoothSpeakerStreaming)
+                                dualShock4AudioPassthrough.Stop(i);
+                            if (!tempDevice.ClearDualShock4FlashForStop())
+                                StartupDiag($"DS4 flash reset not confirmed before stop, slot {i}");
+                        }
                         if ((DCBTatStop && !tempDevice.isCharging()) || suspending)
                         {
                             if (tempDevice.getConnectionType() == ConnectionType.BT)
@@ -5000,6 +5007,9 @@ namespace DS4Windows
                 StartupDiag($"Typed legacy stop terminal neutral failed index={index}: {neutralFailure}/{tableFailure}");
                 return false;
             }
+
+            if (!device.ClearDualShock4FlashForStop())
+                StartupDiag($"DS4 flash reset not confirmed before stop, slot {index}");
 
             Action<DS4Device> afterStop = null;
             if ((DCBTatStop && !device.isCharging()) || suspending)

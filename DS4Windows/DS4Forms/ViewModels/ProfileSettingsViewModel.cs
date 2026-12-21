@@ -494,10 +494,16 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => Global.LightbarSettingsInfo[device].ds4winSettings.flashType = (byte)value;
         }
 
+        public bool LightbarBatteryAlertEnabled
+        {
+            get => Global.LightbarSettingsInfo[device].ds4winSettings.BatteryAlertEnabled;
+            set => Global.LightbarSettingsInfo[device].ds4winSettings.BatteryAlertEnabled = value;
+        }
+
         public int FlashAt
         {
-            get => Global.LightbarSettingsInfo[device].ds4winSettings.flashAt; //Global.FlashAt[device];
-            set => Global.LightbarSettingsInfo[device].ds4winSettings.flashAt = value;
+            get => Global.LightbarSettingsInfo[device].ds4winSettings.FlashThreshold;
+            set => Global.LightbarSettingsInfo[device].ds4winSettings.FlashThreshold = value;
         }
 
         public string FlashColor

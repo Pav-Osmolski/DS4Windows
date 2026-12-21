@@ -7262,4 +7262,5 @@ backup için: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Aktarım tamamlandı. Yedekleme klasörü</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Yalnızca etkin olanları göster</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Bu profil için etkinleştirilmiş eylem yok.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Pil uyarısını etkinleştir</value></data>
 </root>

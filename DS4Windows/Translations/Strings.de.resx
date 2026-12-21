@@ -7237,4 +7237,5 @@ Das Backup: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Übernahme abgeschlossen. Sicherungsordner</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Nur aktivierte anzeigen</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Für dieses Profil sind keine Aktionen aktiviert.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Akkuwarnung aktivieren</value></data>
 </root>

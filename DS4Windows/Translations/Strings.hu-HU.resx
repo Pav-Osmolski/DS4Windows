@@ -7236,4 +7236,5 @@ A háttérben: </value>
   <data name="MigrationDone" xml:space="preserve"><value>Az átvitel befejeződött. Biztonsági mentések mappája</value></data>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Csak az engedélyezettek megjelenítése</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Ehhez a profilhoz nincs engedélyezett művelet.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Akkumulátorriasztás engedélyezése</value></data>
 </root>

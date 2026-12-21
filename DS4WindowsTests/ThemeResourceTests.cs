@@ -272,6 +272,21 @@ namespace DS4WindowsTests
                             var batterySwatch = (Button)lightbarContent.FindName("flashColorBtn");
                             Assert.AreEqual(34d, batterySwatch.ActualHeight);
                             Assert.AreEqual(batterySwatch.ActualHeight, batterySwatch.ActualWidth);
+                            var alert = (CheckBox)lightbarContent.FindName("lightbarBatteryAlertEnabled");
+                            var effects = (ComboBox)lightbarContent.FindName("flashTypeCombo");
+                            bool? previousAlert = alert.IsChecked;
+                            try
+                            {
+                                alert.SetCurrentValue(CheckBox.IsCheckedProperty, false);
+                                ThemeConsistencyValidation.Layout(lightbarContent, 640, 600);
+                                Assert.IsFalse(batterySwatch.IsEnabled);
+                                Assert.IsFalse(effects.IsEnabled);
+                                alert.SetCurrentValue(CheckBox.IsCheckedProperty, true);
+                                ThemeConsistencyValidation.Layout(lightbarContent, 640, 600);
+                                Assert.IsTrue(batterySwatch.IsEnabled);
+                                Assert.IsTrue(effects.IsEnabled);
+                            }
+                            finally { alert.SetCurrentValue(CheckBox.IsCheckedProperty, previousAlert); }
                             var touchpad = (DeferredProfilePage)editor.FindName("touchpadPage");
                             touchpad.Ready = true;
                             touchpad.EnsureContent();
