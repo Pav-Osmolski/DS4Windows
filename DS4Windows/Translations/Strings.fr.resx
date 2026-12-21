@@ -642,10 +642,13 @@ Désactivé:
     <value>Support manette Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>copie</value>
+    <value>Compatibilité avec les DS4 tiers</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Essayez cette option si les vibrations ou la barre lumineuse d’une DS4 tierce ne fonctionnent pas. Laissez-la désactivée pour les manettes Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Modifie certains flags utilisés par les manettes DS4 non officielles. Cela pourrait corriger la prise en charge des vibrations et de la barre lumineuse pour certaines "fausses" DS4.</value>
+    <value>Copycat modifie la façon dont cette manette reçoit les effets via USB et Bluetooth. Ce mode désactive l’audio Bluetooth et les commandes de clignotement de la barre lumineuse.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Sombre</value>
@@ -7263,4 +7266,14 @@ Le backup : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Afficher uniquement les actions activées</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Aucune action n’est activée pour ce profil.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Activer l’alerte de batterie</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multijoueur local</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Choisir les sorties par emplacement d’entrée</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Arrêtez puis démarrez DS4Windows pour appliquer. Les profils enregistrés et les sorties désactivées restent inchangés.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Entrées 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Entrées 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Utiliser le réglage du profil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test des manettes</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Périphériques Windows par ordre de détection. A = axe, POV = chapeau directionnel.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Aucun périphérique compatible détecté.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput accepte quatre manettes. Pour plus de joueurs, essayez DualShock 4 ou Generic Joystick si le jeu le permet.</value></data>
 </root>

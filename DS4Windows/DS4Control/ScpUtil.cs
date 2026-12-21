@@ -1842,6 +1842,39 @@ namespace DS4Windows
             return UseExclusiveMode;
         }
 
+        public static bool MultiplayerEnabled
+        {
+            get => m_Config.multiplayerEnabled;
+            set => m_Config.multiplayerEnabled = value;
+        }
+
+        public static OutContType MultiplayerFirst
+        {
+            get => m_Config.multiplayerFirst;
+            set => m_Config.multiplayerFirst = value;
+        }
+
+        public static OutContType MultiplayerSecond
+        {
+            get => m_Config.multiplayerSecond;
+            set => m_Config.multiplayerSecond = value;
+        }
+
+        public static bool ExtraMotionServer
+        {
+            get => m_Config.extraMotionServer;
+            set => m_Config.extraMotionServer = value;
+        }
+
+        public static int ExtraMotionPort
+        {
+            get => m_Config.extraMotionPort;
+            set => m_Config.extraMotionPort = value;
+        }
+
+        internal static OutContType RuntimeOutput(int slot) =>
+            Program.rootHub?.ResolveOutput(slot, OutContType[slot]) ?? OutContType[slot].Normalize();
+
         public static bool SkipDelayedControllerMedia
         {
             get => m_Config.skipDelayedControllerMedia;
@@ -5215,6 +5248,11 @@ namespace DS4Windows
         public Boolean useExclusiveMode = false; // Re-enable Ex Mode
         public bool reclaimSteamInput = false;
         public bool keepControllersHiddenOnReconnect = true;
+        public bool multiplayerEnabled = false;
+        public OutContType multiplayerFirst = OutContType.None;
+        public OutContType multiplayerSecond = OutContType.None;
+        public bool extraMotionServer = false;
+        public int extraMotionPort = 26761;
         public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
@@ -9877,6 +9915,11 @@ namespace DS4Windows
                     catch { missingSetting = true; }
                     preferWindowsKeyboardMouse = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/PreferWindowsKeyboardMouse")?.InnerText, out bool windowsInput) && windowsInput;
                     viiperDebugLogging = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ViiperDebugLogging")?.InnerText, out bool viiperDebug) && viiperDebug;
+                    multiplayerEnabled = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerEnabled")?.InnerText, out bool routeBySlot) && routeBySlot;
+                    multiplayerFirst = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerFirst")?.InnerText);
+                    multiplayerSecond = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerSecond")?.InnerText);
+                    extraMotionServer = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionServer")?.InnerText, out bool extra) && extra;
+                    extraMotionPort = int.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionPort")?.InnerText, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
                     skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
@@ -10299,6 +10342,21 @@ namespace DS4Windows
 
             // Ex Mode (+1 line)
             XmlNode xmlUseExclNode = m_Xdoc.CreateNode(XmlNodeType.Element, "useExclusiveMode", null); xmlUseExclNode.InnerText = useExclusiveMode.ToString(); rootElement.AppendChild(xmlUseExclNode);
+            var xmlMultiplayerEnabled = m_Xdoc.CreateElement("MultiplayerEnabled");
+            xmlMultiplayerEnabled.InnerText = multiplayerEnabled.ToString();
+            rootElement.AppendChild(xmlMultiplayerEnabled);
+            var xmlMultiplayerFirst = m_Xdoc.CreateElement("MultiplayerFirst");
+            xmlMultiplayerFirst.InnerText = multiplayerFirst.ToString();
+            rootElement.AppendChild(xmlMultiplayerFirst);
+            var xmlMultiplayerSecond = m_Xdoc.CreateElement("MultiplayerSecond");
+            xmlMultiplayerSecond.InnerText = multiplayerSecond.ToString();
+            rootElement.AppendChild(xmlMultiplayerSecond);
+            var xmlExtraMotionServer = m_Xdoc.CreateElement("ExtraMotionServer");
+            xmlExtraMotionServer.InnerText = extraMotionServer.ToString();
+            rootElement.AppendChild(xmlExtraMotionServer);
+            var xmlExtraMotionPort = m_Xdoc.CreateElement("ExtraMotionPort");
+            xmlExtraMotionPort.InnerText = extraMotionPort.ToString();
+            rootElement.AppendChild(xmlExtraMotionPort);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
             XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
             xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
@@ -12329,6 +12387,7 @@ namespace DS4Windows
 
             if (device < ControlService.CURRENT_DS4_CONTROLLER_LIMIT)
             {
+                var desired = control.ResolveOutput(device, outputDevType[device]);
                 bool oldUseDInputOnly = Global.useDInputOnly[device];
                 DS4Device tempDevice = control.DS4Controllers[device];
                 bool exists = tempBool = (tempDevice != null);
@@ -12348,8 +12407,8 @@ namespace DS4Windows
                     }
                 }
                 else if (!dinputOnly[device] &&
-                    (oldContType != outputDevType[device] ||
-                     outputDevType[device] == OutContType.ViiperGenericJoystick &&
+                    (oldContType != desired ||
+                     desired == OutContType.ViiperGenericJoystick &&
                      control.outputDevices[device] is ViiperOutDevice joystick && !joystick.CanReuseForPhysicalController(device)))
                 {
                     xinputPlug = true;
@@ -12373,7 +12432,7 @@ namespace DS4Windows
 
             DS4Device tempDev = control.DS4Controllers[device];
             OutContType oldContType = Global.activeOutDevType[device];
-            OutContType requestedContType = outputDevType[device].Normalize();
+            OutContType requestedContType = control.ResolveOutput(device, outputDevType[device]);
             if (tempDev != null && tempDev.isSynced())
             {
                 Action transition = () =>
@@ -12423,11 +12482,11 @@ namespace DS4Windows
                         // profile loader returns. A newer quick-setting change
                         // may already have superseded it; never let an old
                         // callback unplug or recreate the newly requested pad.
-                        if (outputDevType[device].Normalize() !=
+                        if (control.ResolveOutput(device, outputDevType[device]) !=
                             requestedContType)
                         {
                             ControlService.StartupDiag(
-                                $"Profile output transition skipped stale index={device} requested={requestedContType} current={outputDevType[device].Normalize()}");
+                                $"Profile output transition skipped stale index={device} requested={requestedContType} current={control.ResolveOutput(device, outputDevType[device])}");
                             return;
                         }
 
@@ -12467,11 +12526,11 @@ namespace DS4Windows
                                             $"Profile output transition plug skipped stale revision index={device} revision={transitionRevision}");
                                         return;
                                     }
-                                    if (outputDevType[device].Normalize() !=
+                                    if (control.ResolveOutput(device, outputDevType[device]) !=
                                         requestedContType)
                                     {
                                         ControlService.StartupDiag(
-                                            $"Profile output transition plug skipped stale index={device} requested={requestedContType} current={outputDevType[device].Normalize()}");
+                                            $"Profile output transition plug skipped stale index={device} requested={requestedContType} current={control.ResolveOutput(device, outputDevType[device])}");
                                         return;
                                     }
                                     ControlService.StartupDiag($"Profile output transition plugin begin index={device} type={requestedContType}");

@@ -503,7 +503,7 @@ diagnose it instead of repeatedly adding more outputs.
 | --- | --- |
 | General | Startup, window behavior, notifications and latency warnings |
 | Appearance | App theme, sidebar icon, tray icon, language and tooltips |
-| Controllers | Device Options, automatic controller support, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
+| Controllers | [Local multiplayer](#local-multiplayer-with-up-to-eight-controllers), Device Options, automatic controller support, device hiding, Steam Input recovery, connection options, swipe profiles and Nintendo pairing |
 | Components | VIIPER setup and logs, USB/IP removal and restoration, and optional HidHide and FakerInput drivers |
 | Updates & tools | Update checks, profile folder, setup tools, verbose logging, VIIPER debug logging, controller timing diagnostics and profile-editor timing logs |
 | Integrations | DSX game mods, UDP motion output and OSC control/monitoring |
@@ -766,24 +766,72 @@ is off by default. Enable the relevant capture for a reproduction, collect it,
 then turn it off. Auto Profiles has its own debug message option.
 See [Troubleshooting](troubleshooting.md) for the first checks.
 
-### XInput controller test
+## Local multiplayer with up to eight controllers
 
-Open **Settings > Updates & tools > XInputChecker** to show the built-in XInput
-controller test. It replaces the former external-program launcher; no separate
-XInputChecker download is needed. Pressing the button again brings the same
-window forward.
+DS4Windows has eight input slots. Each supported controller can keep its own
+profile. A joined Joy-Con pair plays as one controller. Original Joy-Con halves
+can still occupy two input slots. The number of players a game accepts depends
+on the game and its input API.
 
-The four cards show Windows XInput slots 1-4, their connection status, pressed
-buttons, trigger values (0-255) and signed raw stick values (-32768 to 32767).
-Move each control to see which slot responds. These are Windows XInput slots,
-not DS4Windows controller/output slot numbers. A physical Xbox controller and an
-emulated Xbox output can each occupy a slot.
+[**XInput supports up to four controllers.**](https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput#multiple-controllers) Physical Xbox
+controllers and virtual Xbox outputs can both use those positions. DS4Windows
+warns when its own attached Xbox 360 and Xbox One / Series outputs exceed four,
+including permanent outputs. Windows assigns the XInput indices. Switching
+between the two Xbox types does not raise this limit.
 
-Virtual DS4 and DualSense outputs do not appear here; use a compatible PlayStation
-tester for them. The test is read-only: it does not assign slots, create virtual
-controllers, trigger rumble or measure latency. If Windows XInput is unavailable,
-the window explains the error; close and reopen it to retry. Close the window
-when finished.
+**Example for eight players.** Check that the game allows eight local players
+and can use Xbox and DualShock 4 controllers together. If it can, try four of
+each. These choices control what the game sees, so the physical controllers
+can be different models.
+
+1. Open **Settings > Controllers > Local multiplayer** and enable **Choose outputs by input slot**.
+2. Set **Input slots 1–4** to **Xbox 360**.
+3. Set **Input slots 5–8** to **DualShock 4**. If the game expects DirectInput
+   joysticks instead, try [Generic Joystick](directinput-preview-guide.md).
+   This option is input-only and may require manual button assignments.
+4. Press **Stop**, then **Start** in DS4Windows. Connect the controllers and
+   check the assigned inputs and **Output Slots** before launching the game.
+5. Open [Controller tester](#controller-tester) and press a button on each pad.
+   Check the Xbox outputs under **XInput** and the others under **Windows HID**.
+   If the game still stops at player four, [check its input support](troubleshooting.md#only-four-players-can-join).
+
+You can leave either group on **Use profile setting** to keep its usual outputs.
+Both groups support every [emulated controller](controller-compatibility.md#choose-the-controller-the-game-should-see).
+This optional setting follows the input slot, including when another controller
+takes a vacant slot. It leaves saved profiles unchanged. If a profile disables
+virtual output, the group setting will keep it disabled. The Overview output selector is locked while a group overrides
+it. To restore normal profile behaviour, turn the option off and stop and
+start DS4Windows again.
+
+The sidebar shows up to four whole controller cards at a time. On smaller
+windows it shows fewer cards to keep Navigation visible. Scroll over the
+cards to reach the other controllers. **Device Options > Detected Controllers**
+also scrolls by whole cards.
+
+### Controller tester
+
+Open **Settings > Updates & tools > Controller tester**. The built-in tester
+reads controls without changing mappings or creating new outputs.
+
+- **XInput** shows four Windows positions with buttons, triggers and stick values.
+- **Windows HID** shows compatible devices exposed by Windows, including devices
+  beyond the first four. Move a control to identify its card. The numbers follow
+  detection order and can change after reconnecting. A is an axis and POV is a
+  hat switch. Windows may expose both a physical and a virtual device to DS4Windows.
+  Visibility here does not guarantee that a particular game supports the device.
+
+### Motion for input slots 5 to 8
+
+Under **Settings > Integrations**, enable the UDP motion server. Slots 1–4
+keep the usual port (26760 by default). Enable **Input slots 5–8**, choose a
+different unused port (default 26761) and click **Apply / Retry**. Both servers
+use the same listen address. Keep the default loopback address for local use.
+
+Each DSU endpoint advertises four pads numbered 0–3. For example, input slot 5
+is pad 0 on the second port. Select that endpoint in the receiving app. Using
+both groups together requires a client that supports multiple endpoints or
+separate clients. If the second port is busy, the first group keeps working.
+Choose a free port and apply again.
 
 ## Hotkeys and About
 

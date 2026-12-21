@@ -652,10 +652,13 @@ Desativado:
     <value>Suporte ao Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Clonagem</value>
+    <value>Compatibilidade com DS4 de terceiros</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Teste se a vibração ou a barra de luz de um DS4 de terceiros não funcionar. Deixe desativado nos controles da Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Altera algumas opções usadas para controles DS4 não oficiais da Sony. Pode corrigir o suporte à vibração e à barra de luz em alguns clones de DS4 de terceiros</value>
+    <value>O modo Copycat altera como este controle recebe efeitos via USB e Bluetooth. Ele desativa o áudio Bluetooth e os comandos para piscar a barra de luz.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Escuro</value>
@@ -7268,4 +7271,14 @@ Backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar apenas as ativadas</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Nenhuma ação está ativada neste perfil.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ativar alerta de bateria</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multijogador local</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Escolher saídas por posição de entrada</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Pare e inicie o DS4Windows para aplicar. Os perfis salvos e as saídas desativadas permanecem inalterados.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Entradas 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Entradas 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Usar configuração do perfil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Teste de controles</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Dispositivos do Windows por ordem de detecção. A = eixo, POV = direcional.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nenhum dispositivo compatível detectado.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>O XInput aceita quatro controles. Para mais jogadores, tente DualShock 4 ou Generic Joystick se o jogo permitir.</value></data>
 </root>

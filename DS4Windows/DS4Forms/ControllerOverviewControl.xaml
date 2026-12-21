@@ -635,16 +635,25 @@
                                     <TextBlock Text="{lex:Loc Strings:UI_8ED4DCE8B648CE47}"
                                                Margin="0,3,0,11" FontSize="11" TextWrapping="Wrap"
                                                Foreground="{DynamicResource MutedForegroundColor}" />
-                                    <ComboBox x:Name="outputControllerCombo"
-                                              ToolTip="{lex:Loc Strings:UI_D072432036B7D428}"
+                                    <ComboBox x:Name="outputControllerCombo" IsEnabled="{Binding CanChooseOutput}"
+                                              ToolTipService.ShowOnDisabled="True"
                                               ItemsSource="{Binding OutputControllerChoices}"
                                               SelectedValuePath="Type"
                                               SelectedValue="{Binding SelectedOutputController, Mode=OneWay}"
                                               SelectionChanged="OutputControllerCombo_SelectionChanged"
                                               DropDownOpened="OutputControllerCombo_DropDownOpened"
                                               DropDownClosed="OutputControllerCombo_DropDownClosed"
-                                              PreviewKeyDown="OutputControllerCombo_PreviewKeyDown"
-                                              Style="{StaticResource OverviewSettingsComboBoxStyle}">
+                                              PreviewKeyDown="OutputControllerCombo_PreviewKeyDown">
+                                        <ComboBox.Style>
+                                            <Style TargetType="ComboBox" BasedOn="{StaticResource OverviewSettingsComboBoxStyle}">
+                                                <Setter Property="ToolTip" Value="{lex:Loc Strings:UI_D072432036B7D428}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CanChooseOutput}" Value="False">
+                                                        <Setter Property="ToolTip" Value="{lex:Loc Strings:MultiplayerTitle}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ComboBox.Style>
                                         <ComboBox.ItemContainerStyle>
                                             <Style TargetType="ComboBoxItem" BasedOn="{StaticResource BridgeDropDownItemStyle}">
                                                 <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />

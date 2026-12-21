@@ -638,10 +638,13 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Dukungan Kontroler Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopi</value>
+    <value>Kompatibilitas DS4 pihak ketiga</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Coba jika getaran atau bilah lampu pada DS4 pihak ketiga tidak berfungsi. Biarkan nonaktif untuk kontroler Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Mengubah beberapa flag yang digunakan untuk kontroler DS4 non-Sony. Ini mungkin memperbaiki getar dan lampu indikator untuk beberapa klon DS4 buatan pihak ketiga</value>
+    <value>Copycat mengubah cara kontroler ini menerima efek melalui USB dan Bluetooth. Mode ini menonaktifkan audio Bluetooth dan perintah untuk mengedipkan bilah lampu.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Gelap</value>
@@ -7259,4 +7262,14 @@ Untuk backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Tampilkan yang aktif saja</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Tidak ada tindakan yang diaktifkan untuk profil ini.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktifkan peringatan baterai</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multipemain lokal</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Pilih keluaran sesuai slot masukan</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Hentikan dan mulai DS4Windows untuk menerapkan. Profil tersimpan dan keluaran yang dinonaktifkan tidak berubah.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Slot masukan 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Slot masukan 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Gunakan pengaturan profil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Penguji kontroler</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Perangkat Windows sesuai urutan deteksi. A = sumbu, POV = sakelar arah.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Tidak ada perangkat kompatibel yang terdeteksi.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput mendukung empat kontroler. Untuk pemain tambahan, coba DualShock 4 atau Generic Joystick jika didukung gim.</value></data>
 </root>

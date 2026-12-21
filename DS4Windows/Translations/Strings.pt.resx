@@ -630,10 +630,13 @@ Exemplo: whyme_DS4Windows</value>
     <value>Suporte ao controlador Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Cópia</value>
+    <value>Compatibilidade com DS4 de terceiros</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Experimente se a vibração ou a barra de luz de um DS4 de terceiros não funcionar. Mantenha a opção desativada nos comandos Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Altere algumas bandeiras usadas para um controlador DS4 não Sony. Pode corrigir o suporte ao rumble e à barra de luz para alguns clones DS4 de terceiros</value>
+    <value>O modo Copycat altera a forma como este comando recebe efeitos por USB e Bluetooth. Desativa o áudio Bluetooth e as instruções para fazer piscar a barra de luz.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>escuro</value>
@@ -7239,4 +7242,14 @@ O backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar apenas as ativadas</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Não há ações ativadas neste perfil.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ativar alerta de bateria</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multijogador local</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Escolher saídas por posição de entrada</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Pare e inicie o DS4Windows para aplicar. Os perfis guardados e as saídas desativadas não são alterados.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Entradas 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Entradas 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Usar definição do perfil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Teste de comandos</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Dispositivos do Windows por ordem de deteção. A = eixo, POV = botão direcional.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nenhum dispositivo compatível detetado.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>O XInput suporta quatro comandos. Para mais jogadores, experimente DualShock 4 ou Generic Joystick se o jogo o permitir.</value></data>
 </root>

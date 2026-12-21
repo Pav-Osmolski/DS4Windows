@@ -653,10 +653,13 @@ Beispiel: whyme_DS4Windows</value>
     <value>Switch Pro Controller unterstützt</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopieren</value>
+    <value>Kompatibilität mit DS4 von Drittanbietern</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Bei Problemen mit Vibration oder Leuchtleiste eines DS4 von Drittanbietern ausprobieren. Bei Sony-Controllern ausgeschaltet lassen.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Ändern Sie einige Flaggen, die für einen nicht-Sony DS4-Controller verwendet werden. Es könnte Rumble und Lightbar-Unterstützung für einige Drittanbieter-DS4-Klone beheben</value>
+    <value>Copycat ändert, wie dieser Controller Effekte über USB und Bluetooth empfängt. Bluetooth-Audio und Blinkbefehle für die Leuchtleiste werden deaktiviert.</value>
   </data>
   <data name="EnableVerboseLog" xml:space="preserve">
     <value>Verbose Log erlauben</value>
@@ -7238,4 +7241,14 @@ Das Backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Nur aktivierte anzeigen</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Für dieses Profil sind keine Aktionen aktiviert.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Akkuwarnung aktivieren</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokaler Mehrspielermodus</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Ausgaben nach Eingabeplatz wählen</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Zum Anwenden DS4Windows stoppen und starten. Gespeicherte Profile und deaktivierte Ausgaben bleiben unverändert.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Eingabeplätze 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Eingabeplätze 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profileinstellung verwenden</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Controllertest</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-Geräte in Erkennungsreihenfolge. A = Achse, POV = Rundblickschalter.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Keine kompatiblen Geräte erkannt.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput unterstützt vier Controller. Versuche für weitere Spieler DualShock 4 oder Generic Joystick, sofern das Spiel dies unterstützt.</value></data>
 </root>

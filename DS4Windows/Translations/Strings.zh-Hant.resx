@@ -636,10 +636,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>支援Switch Pro控制器</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>複製</value>
+    <value>第三方 DS4 相容模式</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>如果第三方 DS4 的震動或光條無法正常運作，請試用此選項。Sony 控制器請保持關閉。</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>更改一些用於非索尼 DS4 控制器的旗幟,它可能會修復對某些第三方 DS4 克隆的 ⁇ 聲和燈欄的支援</value>
+    <value>Copycat 會變更此控制器透過 USB 和藍牙接收效果的方式，並停用藍牙音訊和光條閃爍指令。</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>黑暗</value>
@@ -7246,4 +7249,14 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>僅顯示已啟用的動作</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>此設定檔未啟用任何動作。</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>啟用電量提醒</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>本機多人遊戲</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>依輸入插槽選擇輸出</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>停止並啟動 DS4Windows 以套用變更。已儲存的設定檔與已停用的輸出維持不變。</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>輸入插槽 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>輸入插槽 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>使用設定檔設定</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>控制器測試</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>依偵測順序顯示 Windows 裝置。A = 軸，POV = 方向帽。</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>未偵測到相容裝置。</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput 最多支援四個控制器。若有更多玩家且遊戲支援，請嘗試 DualShock 4 或 Generic Joystick。</value></data>
 </root>

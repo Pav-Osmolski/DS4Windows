@@ -635,10 +635,13 @@
     <value>دعم Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>نسخة</value>
+    <value>التوافق مع وحدات DS4 من جهات أخرى</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>جرّب هذا الخيار إذا تعطل الاهتزاز أو شريط الإضاءة في وحدة DS4 من جهة أخرى. اتركه معطلاً لوحدات Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>تغيير بعض العلامات التي تستخدم لـ DS4 غير سوني. قد يتم تحسين دعم الرماد واللون الضوئي لبعض زوايا DS4 من جهة ثانية</value>
+    <value>يغيّر وضع Copycat طريقة تلقّي وحدة التحكم هذه للمؤثرات عبر USB وBluetooth. ويعطّل الصوت عبر Bluetooth وأوامر وميض شريط الإضاءة.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>الظلام</value>
@@ -7244,4 +7247,14 @@ Backup : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>عرض الإجراءات المفعّلة فقط</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>لا توجد إجراءات مفعّلة لهذا الملف الشخصي.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>تفعيل تنبيه البطارية</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>اللعب الجماعي المحلي</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>اختيار المخارج حسب منفذ الإدخال</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>أوقف DS4Windows ثم شغّله لتطبيق التغييرات. تبقى الملفات المحفوظة والمخارج المعطلة كما هي.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>منافذ الإدخال 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>منافذ الإدخال 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>استخدام إعداد الملف الشخصي</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>اختبار وحدات التحكم</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>أجهزة Windows بترتيب اكتشافها. A = المحور، POV = مفتاح الاتجاهات.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>لم تُكتشف أجهزة متوافقة.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>يدعم XInput أربع وحدات تحكم. للمزيد من اللاعبين جرّب DualShock 4 أو Generic Joystick إذا كانت اللعبة تدعمهما.</value></data>
 </root>

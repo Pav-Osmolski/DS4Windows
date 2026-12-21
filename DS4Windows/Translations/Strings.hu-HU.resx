@@ -628,10 +628,13 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Switch Pro Controller támogatás</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopírozás</value>
+    <value>Kompatibilitás más gyártók DS4 vezérlőivel</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Próbáld ki, ha más gyártó DS4 vezérlőjén nem működik a rezgés vagy a fénysáv. Sony vezérlőn hagyd kikapcsolva.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Változtassa meg a nem Sony DS4 vezérlőhöz használt néhány zászlót. Megjavíthatja a harmadik fél DS4 klónjaira vonatkozó rumble és lightbar-támogatást</value>
+    <value>A Copycat mód megváltoztatja, hogyan fogadja ez a vezérlő az effekteket USB-n és Bluetooth-on. Letiltja a Bluetooth-hangot és a fénysáv villogtatási parancsait.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Sötét</value>
@@ -7237,4 +7240,14 @@ A háttérben: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Csak az engedélyezettek megjelenítése</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Ehhez a profilhoz nincs engedélyezett művelet.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Akkumulátorriasztás engedélyezése</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Helyi többjátékos mód</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Kimenetek kiválasztása bemeneti hely szerint</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Állítsd le és indítsd el a DS4Windows alkalmazást. A mentett profilok és a letiltott kimenetek változatlanok maradnak.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Bemeneti helyek 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Bemeneti helyek 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profilbeállítás használata</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Kontrollerteszt</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-eszközök észlelési sorrendben. A = tengely, POV = iránykapcsoló.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nincs észlelt kompatibilis eszköz.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>Az XInput négy kontrollert támogat. Több játékoshoz próbáld ki a DualShock 4 vagy Generic Joystick módot, ha a játék támogatja.</value></data>
 </root>

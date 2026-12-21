@@ -26,6 +26,18 @@ Bluetooth adapter or game. Device Options are under **Settings → Controllers**
 See [Nintendo setup](nintendo-options.md) and [Moonlight/Sunshine](moonlight-support.md)
 for their distinct connection procedures.
 
+## Third-party DualShock 4 controllers
+
+If buttons work but rumble or the lightbar does not, open **Device Options**,
+select the affected controller under **Detected Controllers** and try
+**Third-party DS4 compatibility** (previously **Copycat**). Test rumble and
+a steady lightbar colour. Turn the option back off if it makes no difference.
+
+This setting changes how DS4Windows sends effects to that controller over
+USB and Bluetooth. It skips lightbar flash commands and disables DS4Windows
+Bluetooth audio for that controller. Leave it off for genuine Sony controllers.
+The choice is saved per controller and applies across profiles.
+
 ## Controller polling
 
 **Profile Editor → Advanced → Connection → Controller polling** shows whether DS4Windows can
@@ -83,6 +95,9 @@ Open **Profile Editor → Advanced → Output** and choose **Emulated Controller
 
 Restart a game after changing output if it keeps using the old device. Configure
 HidHide and overlapping Steam Input mappings so the game sees the intended pad.
+
+For five to eight controllers, see [Local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers)
+for per-group output choices, the four-controller XInput limit and motion ports.
 
 ## Hardware and connection limits
 

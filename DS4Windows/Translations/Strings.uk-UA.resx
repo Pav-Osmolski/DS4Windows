@@ -627,10 +627,13 @@
     <value>Підтримка контролера Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Копіювати</value>
+    <value>Сумісність із DS4 інших виробників</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Спробуйте, якщо на DS4 іншого виробника не працює вібрація або світлова панель. Для контролерів Sony залиште вимкненим.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Змінити деякі прапори, які використовуються для контролера DS4, який не є контролером Sony. Це може виправити підтримку шуму та світлодіодних панелей для деяких клонів DS4 третіх осіб</value>
+    <value>Режим Copycat змінює спосіб отримання ефектів цим контролером через USB і Bluetooth. Він вимикає звук через Bluetooth і команди блимання світлової панелі.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Темні</value>
@@ -7236,4 +7239,14 @@
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Показувати лише ввімкнені</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>У цьому профілі немає ввімкнених дій.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Увімкнути сповіщення про заряд батареї</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Локальна гра</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Вибирати виходи за вхідними слотами</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Зупиніть і запустіть DS4Windows, щоб застосувати зміни. Збережені профілі та вимкнені виходи не зміняться.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Вхідні слоти 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Вхідні слоти 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>З профілю</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Тест контролерів</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Пристрої Windows у порядку виявлення. A = вісь, POV = перемикач напрямків.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Сумісних пристроїв не знайдено.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput підтримує чотири контролери. Для інших гравців спробуйте DualShock 4 або Generic Joystick, якщо гра їх підтримує.</value></data>
 </root>

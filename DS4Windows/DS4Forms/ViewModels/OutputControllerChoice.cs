@@ -19,13 +19,15 @@ public sealed class OutputControllerChoice
         new OutputControllerChoice(OutContType.ViiperGenericJoystick, "Input-only DirectInput and WinMM joystick."),
     });
 
-    private OutputControllerChoice(OutContType type, string toolTip = null)
+    internal OutputControllerChoice(OutContType type, string toolTip = null)
     {
         Type = type;
         ToolTip = toolTip;
     }
 
-    public string Name => Type.ToDisplayName();
+    public string Name => Type == OutContType.None
+        ? Translations.Strings.ResourceManager.GetString("UseProfileOutput") : Type.ToDisplayName();
+    public override string ToString() => Name;
     public OutContType Type { get; }
     public string ToolTip { get; }
     public bool IsEnabled => true;

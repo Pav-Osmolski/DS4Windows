@@ -1031,6 +1031,25 @@
                                 </Border>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:MultiplayerTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:MultiplayerHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <CheckBox x:Name="multiplayerCk" Content="{lex:Loc Strings:RouteBySlot}" IsChecked="{Binding MultiplayerEnabled}" Margin="0" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <WrapPanel IsEnabled="{Binding IsChecked, ElementName=multiplayerCk}">
+                                            <StackPanel Margin="0,10,16,0" Width="240">
+                                                <TextBlock Text="{lex:Loc Strings:FirstFourSlots}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
+                                                <ComboBox ItemsSource="{Binding MultiplayerOutputs}" DisplayMemberPath="Name" SelectedValuePath="Type" IsSynchronizedWithCurrentItem="False"
+                                                          SelectedValue="{Binding MultiplayerFirst}" AutomationProperties.Name="{lex:Loc Strings:FirstFourSlots}" MinHeight="34" />
+                                            </StackPanel>
+                                            <StackPanel Margin="0,10,16,0" Width="240">
+                                                <TextBlock Text="{lex:Loc Strings:LastFourSlots}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
+                                                <ComboBox ItemsSource="{Binding MultiplayerOutputs}" DisplayMemberPath="Name" SelectedValuePath="Type" IsSynchronizedWithCurrentItem="False"
+                                                          SelectedValue="{Binding MultiplayerSecond}" AutomationProperties.Name="{lex:Loc Strings:LastFourSlots}" MinHeight="34" />
+                                            </StackPanel>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource BridgeCardStyle}">
+                                    <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_0F1679DB641954F9}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_422876F80D6BCC21}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <StackPanel Margin="0">
@@ -1285,7 +1304,7 @@
                                             <Button x:Name="profFolderBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ProfFolderBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc ProfileFolder}" VerticalAlignment="Center" />
                                             <Button x:Name="controlPanelBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ControlPanelBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc ControlPanel}" VerticalAlignment="Center" />
                                             <Button x:Name="html5GameBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="Html5GameBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc GamepadTest}" VerticalAlignment="Center" />
-                                            <Button x:Name="xinputCheckerBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="XinputCheckerBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc XInputChecker}" ToolTip="{lex:Loc Strings:UI_AC7C721963EF69E5}" VerticalAlignment="Center" />
+                                            <Button x:Name="xinputCheckerBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="XinputCheckerBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc Strings:ControllerTester}" ToolTip="{lex:Loc Strings:UI_ABAF526A45DDBA31}" VerticalAlignment="Center" />
                                             <Button x:Name="driverSetupBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding SystemIntegrationEnabled}" Click="DriverSetupBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc DriverSetup}" VerticalAlignment="Center" />
                                         </WrapPanel>
                                     </StackPanel>
@@ -1353,6 +1372,13 @@
                                                 <TextBlock Text="{lex:Loc Strings:UI_72E9A59F5A1D6289}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
                                                 <xctk:IntegerUpDown d:IsHidden="True" x:Name="updPortNum" IsEnabled="{Binding UseUDPServer}" MinWidth="80" Value="{Binding UdpPort, UpdateSourceTrigger=LostFocus,FallbackValue='26760'}" ButtonSpinnerLocation="Right" Increment="1" Maximum="65535" Minimum="0" MinHeight="34" VerticalContentAlignment="Center" />
                                             </StackPanel>
+                                        </WrapPanel>
+                                        <WrapPanel IsEnabled="{Binding UseUDPServer,Mode=OneWay}" Margin="0,0,0,12">
+                                            <CheckBox x:Name="extraMotionCk" Content="{lex:Loc Strings:LastFourSlots}" IsChecked="{Binding ExtraMotionServer}"
+                                                      VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,12,0" />
+                                            <xctk:IntegerUpDown AutomationProperties.Name="{lex:Loc Strings:LastFourSlots}" IsEnabled="{Binding IsChecked, ElementName=extraMotionCk}"
+                                                                Value="{Binding ExtraMotionPort, UpdateSourceTrigger=LostFocus}" Minimum="1" Maximum="65535" Increment="1" MinWidth="100" MinHeight="34" />
+                                            <Button Content="{lex:Loc Strings:UI_59C2372C62E35069}" Click="UseUdpServerCk_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="12,0,0,0" />
                                         </WrapPanel>
                                         <CheckBox Content="{lex:Loc UseSmoothing}" IsChecked="{Binding UseUdpSmoothing,FallbackValue='False'}" IsEnabled="{Binding UseUDPServer,Mode=OneWay}" Margin="0,4,0,10" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
                                         <WrapPanel x:Name="udpEuroPanel" Margin="{StaticResource spaceMargin}" Visibility="{Binding UdpServerOneEuroPanelVisibility,FallbackValue='Collapsed'}">

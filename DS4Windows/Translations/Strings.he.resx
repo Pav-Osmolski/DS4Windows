@@ -630,10 +630,13 @@
     <value>תמיכה ב-Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>עותק</value>
+    <value>תאימות לבקרי DS4 של יצרנים אחרים</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>כדאי לנסות אם הרטט או פס התאורה לא פועלים בבקר DS4 של יצרן אחר. בבקרי Sony יש להשאיר את האפשרות כבויה.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>לשנות כמה דגלים המשמשים עבור מנהל DS4 שאינו של Sony. ייתכן שתוקן תמיכה ב- rumble ו- lightbar עבור כמה קליונים DS4 של צד שלישי</value>
+    <value>מצב Copycat משנה את אופן קבלת האפקטים בבקר זה דרך USB ו־Bluetooth. הוא משבית שמע דרך Bluetooth ופקודות הבהוב של פס התאורה.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>אפל</value>
@@ -7239,4 +7242,14 @@
   <data name="ShowEnabledOnly" xml:space="preserve"><value>הצג רק פעולות מופעלות</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>אין פעולות מופעלות בפרופיל זה.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>הפעל התראת סוללה</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>משחק מקומי מרובה משתתפים</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>בחירת פלט לפי חריץ קלט</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>יש לעצור ולהפעיל את DS4Windows כדי להחיל את השינויים. פרופילים שמורים ופלטים מושבתים יישארו ללא שינוי.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>חריצי קלט 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>חריצי קלט 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>שימוש בהגדרת הפרופיל</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>בדיקת בקרים</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>התקני Windows בסדר הזיהוי. A = ציר, POV = מתג כיוונים.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>לא זוהו התקנים תואמים.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput תומך בארבעה בקרים. לשחקנים נוספים כדאי לנסות DualShock 4 או Generic Joystick אם המשחק תומך בכך.</value></data>
 </root>

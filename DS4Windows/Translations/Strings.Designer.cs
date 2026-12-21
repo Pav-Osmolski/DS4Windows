@@ -834,7 +834,7 @@ namespace DS4WinWPF.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copycat.
+        ///   Looks up a localized string similar to Third-party DS4 compatibility.
         /// </summary>
         public static string Copycat {
             get {
@@ -843,7 +843,16 @@ namespace DS4WinWPF.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change some flags used for a non-Sony DS4 controller. It might fix rumble and lightbar support for some third party DS4 clones.
+        ///   Looks up a localized string similar to Try this if rumble or the lightbar fails on a third-party DS4. Leave it off for Sony controllers.
+        /// </summary>
+        public static string CopycatHint {
+            get {
+                return ResourceManager.GetString("CopycatHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Copycat changes how this controller receives effects over USB and Bluetooth. It disables Bluetooth audio and lightbar flash commands.
         /// </summary>
         public static string CopycatTip {
             get {

@@ -99,6 +99,56 @@ namespace DS4WinWPF.DS4Control.DTOXml
         [XmlIgnore]
         public bool UseExclusiveMode { get; private set; }
 
+        [XmlIgnore]
+        public bool MultiplayerEnabled { get; private set; } = false;
+
+        [XmlElement("MultiplayerEnabled")]
+        public string MultiplayerEnabledString
+        {
+            get => MultiplayerEnabled.ToString();
+            set => MultiplayerEnabled = bool.TryParse(value, out bool enabled) && enabled;
+        }
+
+        [XmlIgnore]
+        public OutContType MultiplayerFirst { get; private set; } = OutContType.None;
+
+        [XmlElement("MultiplayerFirst")]
+        public string MultiplayerFirstString
+        {
+            get => MultiplayerFirst.ToString();
+            set => MultiplayerFirst = MultiplayerRouting.Parse(value);
+        }
+
+        [XmlIgnore]
+        public OutContType MultiplayerSecond { get; private set; } = OutContType.None;
+
+        [XmlElement("MultiplayerSecond")]
+        public string MultiplayerSecondString
+        {
+            get => MultiplayerSecond.ToString();
+            set => MultiplayerSecond = MultiplayerRouting.Parse(value);
+        }
+
+        [XmlIgnore]
+        public bool ExtraMotionServer { get; private set; } = false;
+
+        [XmlElement("ExtraMotionServer")]
+        public string ExtraMotionServerString
+        {
+            get => ExtraMotionServer.ToString();
+            set => ExtraMotionServer = bool.TryParse(value, out bool extra) && extra;
+        }
+
+        [XmlIgnore]
+        public int ExtraMotionPort { get; private set; } = 26761;
+
+        [XmlElement("ExtraMotionPort")]
+        public string ExtraMotionPortString
+        {
+            get => ExtraMotionPort.ToString();
+            set => ExtraMotionPort = int.TryParse(value, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
+        }
+
         [XmlElement("SkipDelayedControllerMedia")]
         public string SkipDelayedControllerMediaString
         {
@@ -1016,6 +1066,11 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapFrom(BackingStore source)
         {
             UseExclusiveMode = source.useExclusiveMode;
+            MultiplayerEnabled = source.multiplayerEnabled;
+            MultiplayerFirst = source.multiplayerFirst;
+            MultiplayerSecond = source.multiplayerSecond;
+            ExtraMotionServer = source.extraMotionServer;
+            ExtraMotionPort = source.extraMotionPort;
             SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
@@ -1152,6 +1207,11 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapTo(BackingStore destination)
         {
             destination.useExclusiveMode = UseExclusiveMode;
+            destination.multiplayerEnabled = MultiplayerEnabled;
+            destination.multiplayerFirst = MultiplayerFirst;
+            destination.multiplayerSecond = MultiplayerSecond;
+            destination.extraMotionServer = ExtraMotionServer;
+            destination.extraMotionPort = ExtraMotionPort;
             destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;

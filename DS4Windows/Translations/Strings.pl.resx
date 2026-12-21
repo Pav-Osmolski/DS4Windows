@@ -631,10 +631,13 @@ Przykład: 1_DS4Windows</value>
     <value>Wsparcie dla Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopiuj</value>
+    <value>Zgodność z DS4 innych producentów</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Wypróbuj tę opcję, jeśli w DS4 innego producenta nie działają wibracje lub pasek świetlny. W kontrolerach Sony pozostaw ją wyłączoną.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Zmień niektóre flagi używane dla sterownika DS4, który nie jest kontrolerem firmy Sony. Może to naprawić obsługę rumble i lightbar dla niektórych klonów DS4 innych firm</value>
+    <value>Tryb Copycat zmienia sposób odbierania efektów przez ten kontroler przez USB i Bluetooth. Wyłącza dźwięk przez Bluetooth i polecenia migania paska świetlnego.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>ciemności</value>
@@ -7240,4 +7243,14 @@ i backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Pokaż tylko włączone</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>W tym profilu nie włączono żadnych akcji.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Włącz ostrzeżenie o stanie baterii</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokalna gra wieloosobowa</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Wybierz wyjścia według gniazd wejściowych</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Zatrzymaj i uruchom DS4Windows, aby zastosować zmiany. Zapisane profile i wyłączone wyjścia pozostaną bez zmian.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Gniazda wejściowe 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Gniazda wejściowe 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Użyj ustawienia profilu</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Tester kontrolerów</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Urządzenia Windows w kolejności wykrycia. A = oś, POV = przełącznik kierunkowy.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nie wykryto zgodnych urządzeń.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput obsługuje cztery kontrolery. Dla kolejnych graczy wypróbuj DualShock 4 lub Generic Joystick, jeśli gra je obsługuje.</value></data>
 </root>

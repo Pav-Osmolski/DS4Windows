@@ -535,10 +535,13 @@
     <value>Поддержка контроллера Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Имитатор</value>
+    <value>Совместимость со сторонними DS4</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Попробуйте, если на стороннем DS4 не работает вибрация или световая панель. Для контроллеров Sony оставьте выключенным.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Измените некоторые флаги, используемые для контроллера DS4, отличного от Sony. Это может исправить поддержку вибрации и световой панели для некоторых сторонних клонов DS4.</value>
+    <value>Режим Copycat меняет способ получения эффектов этим контроллером по USB и Bluetooth. Он отключает звук по Bluetooth и команды мигания световой панели.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Темная</value>
@@ -7277,4 +7280,14 @@
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Показывать только включённые</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Для этого профиля нет включённых действий.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Включить предупреждение о заряде батареи</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Локальная игра</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Выбирать выходы по входным слотам</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Остановите и запустите DS4Windows для применения. Сохранённые профили и отключённые выходы не изменятся.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Входные слоты 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Входные слоты 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Из профиля</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Тест контроллеров</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Устройства Windows в порядке обнаружения. A = ось, POV = переключатель направлений.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Совместимые устройства не найдены.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput поддерживает четыре контроллера. Для других игроков попробуйте DualShock 4 или Generic Joystick, если игра их поддерживает.</value></data>
 </root>

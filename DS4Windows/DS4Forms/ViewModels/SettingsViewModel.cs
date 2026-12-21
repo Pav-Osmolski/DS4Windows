@@ -44,6 +44,39 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => DS4Windows.Global.UseExclusiveMode = value;
         }
 
+        public IReadOnlyList<OutputControllerChoice> MultiplayerOutputs { get; } =
+            OutputControllerChoice.All.Prepend(new OutputControllerChoice(OutContType.None)).ToArray();
+
+        public bool MultiplayerEnabled
+        {
+            get => Global.MultiplayerEnabled;
+            set => Global.MultiplayerEnabled = value;
+        }
+
+        public OutContType MultiplayerFirst
+        {
+            get => Global.MultiplayerFirst;
+            set => Global.MultiplayerFirst = value;
+        }
+
+        public OutContType MultiplayerSecond
+        {
+            get => Global.MultiplayerSecond;
+            set => Global.MultiplayerSecond = value;
+        }
+
+        public bool ExtraMotionServer
+        {
+            get => Global.ExtraMotionServer;
+            set => Global.ExtraMotionServer = value;
+        }
+
+        public int ExtraMotionPort
+        {
+            get => Global.ExtraMotionPort;
+            set => Global.ExtraMotionPort = value;
+        }
+
         public bool SkipDelayedControllerMedia
         {
             get => Global.SkipDelayedControllerMedia;

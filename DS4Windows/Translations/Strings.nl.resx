@@ -1097,10 +1097,13 @@ Uitgeschakeld:
     <value>Switch Pro controller ondersteuning</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopieer</value>
+    <value>Compatibiliteit met DS4 van andere fabrikanten</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Probeer dit als de trilling of lichtbalk van een DS4 van een andere fabrikant niet werkt. Laat dit uit voor Sony-controllers.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Verander enkele waarden die gebruikt worden voor een non-Sony DS4-controller. Dit kan vibratie en lightbar ondersteuning herstellen voor bepaalde onofficiële DS4-controllers.</value>
+    <value>Copycat verandert hoe deze controller effecten via USB en Bluetooth ontvangt. Bluetooth-audio en knipperopdrachten voor de lichtbalk worden uitgeschakeld.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Donker</value>
@@ -7268,4 +7271,14 @@ De backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Alleen ingeschakelde acties tonen</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Er zijn geen acties ingeschakeld voor dit profiel.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Batterijwaarschuwing inschakelen</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokale multiplayer</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Uitvoer per invoerpositie kiezen</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Stop en start DS4Windows om toe te passen. Opgeslagen profielen en uitgeschakelde uitvoer blijven ongewijzigd.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Invoerposities 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Invoerposities 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profielinstelling gebruiken</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Controllertest</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-apparaten in detectievolgorde. A = as, POV = richtingsschakelaar.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Geen compatibele apparaten gevonden.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput ondersteunt vier controllers. Probeer voor meer spelers DualShock 4 of Generic Joystick als het spel dit ondersteunt.</value></data>
 </root>

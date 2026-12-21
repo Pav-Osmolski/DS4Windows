@@ -642,10 +642,13 @@ Liikuntarajoitteinen:
     <value>Switch Pro-Ohjaimen Tuki</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopioi</value>
+    <value>Muiden valmistajien DS4-ohjainten tuki</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Kokeile tätä, jos muun valmistajan DS4-ohjaimen värinä tai valopalkki ei toimi. Pidä asetus pois käytöstä Sonyn ohjaimilla.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Muuta joitain muussa kuin Sony DS4 -ohjaimessa käytettyjä lippuja. Se saattaa korjata rumble- ja lightbar-tuen joillekin kolmannen osapuolen DS4-klooneille</value>
+    <value>Copycat muuttaa tapaa, jolla tämä ohjain vastaanottaa tehosteita USB- ja Bluetooth-yhteydellä. Se poistaa Bluetooth-äänen ja valopalkin vilkkumiskomennot käytöstä.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tumma</value>
@@ -7263,4 +7266,14 @@ Varmuuskopiointi : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Näytä vain käytössä olevat</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Tässä profiilissa ei ole käytössä yhtään toimintoa.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ota akun varoitus käyttöön</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Paikallinen moninpeli</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Valitse lähdöt tulopaikan mukaan</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Pysäytä ja käynnistä DS4Windows. Tallennetut profiilit ja käytöstä poistetut lähdöt säilyvät ennallaan.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Tulopaikat 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Tulopaikat 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Käytä profiilin asetusta</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Ohjaintesti</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-laitteet havaitsemisjärjestyksessä. A = akseli, POV = suuntakytkin.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Yhteensopivia laitteita ei löytynyt.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput tukee neljää ohjainta. Kokeile useammalle pelaajalle DualShock 4- tai Generic Joystick -ohjainta, jos peli tukee sitä.</value></data>
 </root>

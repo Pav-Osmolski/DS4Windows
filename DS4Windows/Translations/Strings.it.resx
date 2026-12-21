@@ -604,10 +604,13 @@ Le modifiche a questa opzione hanno effetto al momento della connessione del gam
     <value>Supporto per controller Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>copia</value>
+    <value>Compatibilità con DS4 di terze parti</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Prova questa opzione se la vibrazione o la barra luminosa di un DS4 di terze parti non funziona. Lasciala disattivata sui controller Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Cambiare alcune bandiere usate per un controller DS4 non Sony. potrebbe risolvere il rumble e il supporto della lightbar per alcuni cloni DS4 di terze parti</value>
+    <value>Copycat cambia il modo in cui questo controller riceve gli effetti tramite USB e Bluetooth. Disattiva l’audio Bluetooth e i comandi di lampeggio della barra luminosa.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Scuro</value>
@@ -7237,4 +7240,14 @@ Il backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostra solo le azioni attive</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Nessuna azione è attiva per questo profilo.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Attiva avviso batteria</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multigiocatore locale</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Scegli le uscite per slot di ingresso</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Arresta e avvia DS4Windows per applicare. I profili salvati e le uscite disabilitate restano invariati.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Slot di ingresso 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Slot di ingresso 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Usa impostazione del profilo</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test dei controller</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Dispositivi Windows in ordine di rilevamento. A = asse, POV = croce direzionale.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nessun dispositivo compatibile rilevato.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput supporta quattro controller. Per altri giocatori prova DualShock 4 o Generic Joystick se il gioco lo consente.</value></data>
 </root>

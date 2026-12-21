@@ -481,10 +481,12 @@ namespace DS4WindowsTests
 
         private sealed class DeviceOptionsTestController : DS4Windows.DS4Device
         {
-            internal DeviceOptionsTestController()
-                : base("DualSense", DS4Windows.InputDevices.InputDeviceType.DualSense, DS4Windows.ConnectionType.USB)
+            internal DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType type = DS4Windows.InputDevices.InputDeviceType.DualSense)
+                : base(type.ToString(), type, DS4Windows.ConnectionType.USB)
             {
-                optionsStore = new DS4Windows.DualSenseControllerOptions(DeviceType);
+                optionsStore = type == DS4Windows.InputDevices.InputDeviceType.DS4
+                    ? new DS4Windows.DS4ControllerOptions(type)
+                    : new DS4Windows.DualSenseControllerOptions(type);
             }
         }
 
@@ -507,6 +509,8 @@ namespace DS4WindowsTests
                         .GetUninitializedObject(typeof(DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel));
                     var devices = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
                     var detectedDevice = new DeviceOptionsTestController();
+                    var pads = Enumerable.Range(0, 8).Select(_ =>
+                        new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
                     try
                     {
                         Color expected = ((SolidColorBrush)devices.FindResource("SurfaceBackgroundColor")).Color;
@@ -665,11 +669,57 @@ namespace DS4WindowsTests
                         Assert.AreEqual(2, details.SelectedIndex, "Selecting the controller again must restore its options.");
                         controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
 
-                        controllerList.ItemsSource = Enumerable.Repeat(detectedController, 8).ToArray();
+                        service.DS4Controllers = pads;
+                        devices.RefreshDetectedControllers();
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         var controllerScroll = ThemeConsistencyValidation.Visuals(controllerList).OfType<ScrollViewer>().First();
-                        Assert.IsGreaterThan(0d, controllerScroll.ScrollableHeight, "Long controller lists must scroll.");
+                        Assert.AreEqual(4d, controllerScroll.ViewportHeight, "Four complete cards must fit before scrolling.");
+                        Assert.AreEqual(4d, controllerScroll.ScrollableHeight);
+                        var bar = (System.Windows.Controls.Primitives.ScrollBar)controllerScroll.Template.FindName("PART_VerticalScrollBar", controllerScroll);
+                        Assert.AreEqual(16d, bar.ActualWidth, 0.1);
+                        ListBoxItem Card(int index) => (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(index);
+                        double gap = Card(1).TranslatePoint(new Point(), controllerScroll).Y -
+                            Card(0).TranslatePoint(new Point(0, Card(0).ActualHeight), controllerScroll).Y;
+                        Assert.AreEqual(gap, bar.TranslatePoint(new Point(), controllerScroll).X -
+                            Card(0).TranslatePoint(new Point(Card(0).ActualWidth, 0), controllerScroll).X, 0.1,
+                            "The scrollbar gap must match the gap between detected controllers.");
+
+                        void CheckVisibleCards()
+                        {
+                            ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                            int first = (int)controllerScroll.VerticalOffset;
+                            Assert.AreEqual((double)first, controllerScroll.VerticalOffset, "Scroll by whole cards.");
+                            Assert.AreEqual(Card(first).Margin.Top, Card(first).TranslatePoint(new Point(), controllerScroll).Y, 0.1);
+                            var last = Card(first + 3);
+                            Assert.AreEqual(last.Margin.Bottom, controllerScroll.ActualHeight -
+                                last.TranslatePoint(new Point(0, last.ActualHeight), controllerScroll).Y, 0.1);
+                        }
+
+                        controllerScroll.LineDown();
+                        CheckVisibleCards();
+                        Assert.AreEqual(1d, controllerScroll.VerticalOffset);
+                        var panel = ThemeConsistencyValidation.Visuals(controllerList).OfType<ControllerCardPanel>().Single();
+                        panel.MouseWheelDown();
+                        CheckVisibleCards();
+                        controllerScroll.ScrollToEnd();
+                        CheckVisibleCards();
+                        Assert.AreEqual(4d, controllerScroll.VerticalOffset);
+                        controllerScroll.ScrollToHome();
+                        CheckVisibleCards();
+                        Assert.AreEqual(0d, controllerScroll.VerticalOffset);
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 0);
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                        var compatibility = (CheckBox)devices.FindName("ds4CompatibilityToggle");
+                        Assert.AreEqual(DS4WinWPF.Translations.Strings.Copycat, compatibility.Content);
+                        Assert.AreEqual(DS4WinWPF.Translations.Strings.CopycatTip, System.Windows.Automation.AutomationProperties.GetHelpText(compatibility));
+                        Assert.IsFalse(compatibility.IsChecked == true);
+                        compatibility.SetCurrentValue(CheckBox.IsCheckedProperty, true);
+                        Assert.IsTrue(((DS4Windows.DS4ControllerOptions)pads[0].optionsStore).IsCopyCat);
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 7);
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                        Assert.AreEqual(false, compatibility.IsChecked, "Compatibility belongs to the selected controller.");
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
                         controllerList.ItemsSource = Array.Empty<object>();
                         Assert.AreEqual(Visibility.Visible, emptyGuidance.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);
@@ -682,7 +732,10 @@ namespace DS4WindowsTests
                     }
                     finally
                     {
+                        // The dialog saves every controller it has seen on close, including disconnected ones.
                         detectedDevice.optionsStore = null;
+                        foreach (var pad in pads)
+                            pad.optionsStore = null;
                         service.DS4Controllers = Array.Empty<DS4Windows.DS4Device>();
                         service.running = false;
                         devices.Close();

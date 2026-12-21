@@ -620,10 +620,13 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Hỗ trợ tay cầm Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>sao chép</value>
+    <value>Tương thích với DS4 bên thứ ba</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Hãy thử nếu tính năng rung hoặc thanh đèn trên DS4 bên thứ ba không hoạt động. Giữ tùy chọn này ở trạng thái tắt với tay cầm Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Thay đổi một số cờ được sử dụng cho bộ điều khiển DS4 không phải của Sony. Nó có thể khắc phục hỗ trợ rumble và lightbar cho một số bản sao DS4 của bên thứ ba</value>
+    <value>Copycat thay đổi cách tay cầm này nhận hiệu ứng qua USB và Bluetooth. Chế độ này tắt âm thanh Bluetooth và lệnh nháy thanh đèn.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tối</value>
@@ -7241,4 +7244,14 @@ Backup : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Chỉ hiện các hành động đã bật</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Không có hành động nào được bật cho hồ sơ này.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Bật cảnh báo pin</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Nhiều người chơi cục bộ</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Chọn đầu ra theo khe đầu vào</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Dừng rồi khởi động DS4Windows để áp dụng. Hồ sơ đã lưu và đầu ra đã tắt sẽ không thay đổi.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Khe đầu vào 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Khe đầu vào 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Dùng cài đặt hồ sơ</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Kiểm tra tay cầm</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Thiết bị Windows theo thứ tự phát hiện. A = trục, POV = nút điều hướng.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Không phát hiện thiết bị tương thích.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput hỗ trợ bốn tay cầm. Để thêm người chơi, hãy thử DualShock 4 hoặc Generic Joystick nếu trò chơi hỗ trợ.</value></data>
 </root>

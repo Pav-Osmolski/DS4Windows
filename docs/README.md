@@ -11,8 +11,9 @@ controller output.
 | --- | --- |
 | Install, connect or update | [Getting started](getting-started.md), including portable setup and profile backups |
 | Choose a physical controller and virtual output | [Compatibility and feature limits](controller-compatibility.md) |
+| Play with five to eight controllers | [Local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers) and [motion for the second group](user-guide.md#motion-for-input-slots-5-to-8) |
 | Fix detection, double input, missing feedback or updates | [Troubleshooting](troubleshooting.md) |
-| Collect information for an issue | [Log and diagnostics](user-guide.md#log-and-diagnostics), including the [XInput controller test](user-guide.md#xinput-controller-test) |
+| Collect information for an issue | [Log and diagnostics](user-guide.md#log-and-diagnostics), including the [Controller tester](user-guide.md#controller-tester) |
 | Check driver installation or backend readiness | [Controller/Driver Setup](user-guide.md#controllerdriver-setup) and [USB/IP upgrade](usbip-upgrade.md) |
 
 ## Explore the app

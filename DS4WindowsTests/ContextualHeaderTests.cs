@@ -179,7 +179,81 @@ public class ContextualHeaderTests
                 var scroller = ThemeConsistencyValidation.Visuals(list).OfType<ScrollViewer>().First();
                 Assert.IsTrue(scroller.ScrollableHeight > 0, "Additional controllers must retain a scrollable viewport.");
                 Assert.AreEqual(Visibility.Visible, scroller.ComputedVerticalScrollBarVisibility);
-                Assert.IsNotNull(list.ItemContainerGenerator.ContainerFromIndex(7));
+                var last = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(7);
+                Assert.IsNotNull(last);
+                var bar = (System.Windows.Controls.Primitives.ScrollBar)scroller.Template.FindName("PART_VerticalScrollBar", scroller);
+                var lastCard = (Border)last.Template.FindName("ControllerSelectorCard", last);
+                var frame = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(list));
+                double gap = bar.TranslatePoint(new Point(), frame).X - lastCard.TranslatePoint(new Point(lastCard.ActualWidth, 0), frame).X;
+                Assert.AreEqual(lastCard.TranslatePoint(new Point(), frame).X, gap, 0.1, $"{theme}: gap before the scrollbar.");
+                Assert.AreEqual(16d, bar.ActualWidth, 0.1, $"{theme}: sidebar scrollbar hit area.");
+                var track = (System.Windows.Controls.Primitives.Track)bar.Template.FindName("PART_Track", bar);
+                var grip = (Border)track.Thumb.Template.FindName("Grip", track.Thumb);
+                Assert.AreEqual(bar.ActualWidth, track.Thumb.ActualWidth, .1, $"{theme}: full-width drag target.");
+                Assert.AreEqual(8d, grip.ActualWidth, .1, $"{theme}: visible thumb.");
+                Assert.IsGreaterThan(0d, grip.ActualHeight);
+                foreach (string arrow in new[] { "PART_LineUpButton", "PART_LineDownButton" })
+                {
+                    var button = (System.Windows.Controls.Primitives.RepeatButton)bar.Template.FindName(arrow, bar);
+                    Assert.IsTrue(button.ActualHeight >= 24);
+                    var glyph = ThemeConsistencyValidation.Visuals(button).OfType<System.Windows.Shapes.Path>().Single();
+                    Assert.IsTrue(glyph.ActualWidth >= 10 && glyph.ActualHeight >= 6);
+                }
+
+                // With just two tabs even a small window has room for four cards.
+                ThemeConsistencyValidation.Layout(shell, 1180, 540);
+                Assert.AreEqual(4d, scroller.ViewportHeight);
+                shell.Items.Insert(1, new TabItem { Header = "Controllers" });
+                shell.Items.Insert(2, new TabItem { Header = "Audio Haptics" });
+                shell.Items.Insert(3, new TabItem { Header = "Trigger Lab", Tag = "TriggerPair" });
+                foreach (string title in new[] { "Auto Profiles", "Output Slots", "Settings", "Log" })
+                    shell.Items.Add(new TabItem { Header = title });
+                shell.SelectedIndex = 7;
+                var settings = (TabItem)shell.SelectedItem;
+                var navigation = (ScrollViewer)shell.Template.FindName("SidebarNavigation", shell);
+                foreach (var (height, count) in new[] { (540, 1), (610, 1), (652, 2), (710, 3), (800, 4), (1024, 4), (550, 1) })
+                {
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    scroller.ScrollToEnd();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual((double)count, scroller.ViewportHeight, $"{theme}: whole rows at {height}.");
+                    var highlight = (Border)settings.Template.FindName("NavItem", settings);
+                    double rightEdge = highlight.TranslatePoint(new Point(highlight.ActualWidth, 0), navigation).X;
+                    if (height is 540 or 550)
+                    {
+                        Assert.AreEqual(Visibility.Visible, navigation.ComputedVerticalScrollBarVisibility);
+                        var navBar = (System.Windows.Controls.Primitives.ScrollBar)navigation.Template.FindName("PART_VerticalScrollBar", navigation);
+                        Assert.AreEqual(16d, navBar.ActualWidth, .1);
+                        Assert.AreEqual(8d, navBar.TranslatePoint(new Point(), navigation).X - rightEdge, .1,
+                            $"{theme}: selected Settings must stay clear of the compact scrollbar.");
+                        navigation.ScrollToEnd();
+                        ThemeConsistencyValidation.Layout(shell, 1180, height);
+                        Assert.IsGreaterThan(0d, navigation.VerticalOffset);
+                    }
+                    else
+                    {
+                        Assert.AreEqual(Visibility.Collapsed, navigation.ComputedVerticalScrollBarVisibility, $"{theme}: all tabs should fit at {height}.");
+                        Assert.AreEqual(navigation.ActualWidth, rightEdge, .1);
+                        Assert.AreEqual(0d, navigation.VerticalOffset);
+                    }
+                    if (height is 540 or 652 && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
+                    {
+                        var sidebar = (SidebarPanel)VisualTreeHelper.GetParent(frame);
+                        var surface = (Border)VisualTreeHelper.GetParent(sidebar);
+                        string path = Path.Combine(TestContext.TestResultsDirectory, $"sidebar-{theme}-{height}.png");
+                        ThemeConsistencyValidation.Save(sidebar, path, (int)surface.ActualWidth, height, surface.Background);
+                        TestContext.AddResultFile(path);
+                    }
+                    Assert.AreEqual(8d - count, scroller.VerticalOffset, $"{theme}: scroll to last controller.");
+                    var top = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(8 - count);
+                    double firstY = top.TranslatePoint(new Point(), scroller).Y;
+                    double lastY = last.TranslatePoint(new Point(0, last.ActualHeight), scroller).Y;
+                    Assert.AreEqual(top.Margin.Top, firstY, 0.1, $"{theme}: complete first card.");
+                    Assert.AreEqual(last.Margin.Bottom, scroller.ActualHeight - lastY, 0.1, $"{theme}: complete last card.");
+                    scroller.LineUp();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual(7d - count, scroller.VerticalOffset, $"{theme}: one card per arrow step.");
+                }
             }
         });
     }
