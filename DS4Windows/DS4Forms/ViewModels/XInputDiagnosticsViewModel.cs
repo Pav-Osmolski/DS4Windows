@@ -88,6 +88,37 @@ internal sealed class XInputDiagnosticsViewModel : XInputDiagnosticObservable
     public XInputDiagnosticSlot[] Slots { get; }
     public string Error { get => error; private set => Set(ref error, value); }
 
+    private readonly RawControllerDiagnostics raw = new();
+    private bool rawBusy;
+    private string rawStatus;
+    public string RawStatus { get => rawStatus; private set => Set(ref rawStatus, value); }
+    public System.Collections.ObjectModel.ObservableCollection<RawControllerCard> RawDevices { get; } = new();
+
+    internal async Task PollRawAsync(Func<RawReading[]> read = null)
+    {
+        if (closed || rawBusy) return;
+        rawBusy = true;
+        try
+        {
+            var readings = await Task.Run(read ?? raw.Read);
+            if (closed) return;
+            RawStatus = readings.Length == 0 ? Translations.Strings.ResourceManager.GetString("NoRawControllers") : null;
+            while (RawDevices.Count > readings.Length) RawDevices.RemoveAt(RawDevices.Count - 1);
+            for (int i = 0; i < readings.Length; i++)
+            {
+                if (i == RawDevices.Count) RawDevices.Add(new RawControllerCard());
+                RawDevices[i].Apply(readings[i]);
+            }
+        }
+        catch (Exception)
+        {
+            if (closed) return;
+            RawDevices.Clear();
+            RawStatus = Translations.Strings.ResourceManager.GetString("UI_CA184496974204A0");
+        }
+        finally { rawBusy = false; }
+    }
+
     internal async Task PollAsync()
     {
         if (closed || busy || failed) return;

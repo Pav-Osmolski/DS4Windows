@@ -254,6 +254,67 @@ public sealed class UdpServerSessionTests
         finally { server.Stop(); }
     }
 
+    [TestMethod]
+    public async Task EightSlotsUseTwoIsolatedFourPadServersAndRecoverFromBindConflicts()
+    {
+        static void Lookup(int index, ref DualShockPadMeta meta)
+        {
+            GetMeta(index, ref meta);
+            meta.PadId = DsuEndpoints.PadId(index);
+            meta.PadMacAddress = new PhysicalAddress(new byte[] { 2, 3, 4, 5, 6, (byte)index });
+        }
+        using var occupied = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+        occupied.ExclusiveAddressUse = true;
+        occupied.Bind(new IPEndPoint(IPAddress.Loopback, 0));
+        int port = ((IPEndPoint)occupied.LocalEndPoint).Port;
+        var pair = new DsuEndpoints(Lookup);
+        int errors = 0;
+        void Apply(int? extra) => pair.Apply("127.0.0.1", 0, extra, (_, error) => { if (error) errors++; });
+        try
+        {
+            Apply(null);
+            var first = pair.Session(0);
+            Assert.IsNotNull(first);
+            Assert.IsNull(pair.Session(4));
+            Apply(0);
+            Apply(port);
+            Assert.AreEqual(2, errors);
+            Assert.IsNull(pair.Session(7));
+            occupied.Close();
+            Apply(port);
+            Assert.AreSame(first, pair.Session(3));
+            var second = pair.Session(7);
+            Assert.IsNotNull(second);
+            Assert.AreNotSame(first, second);
+            Assert.IsNull(pair.Session(8));
+            for (int i = 0; i < 8; i++)
+            {
+                var session = pair.Session(i);
+                using var client = Connect(session);
+                byte local = (byte)(i % 4);
+                await Send(client, Request(Ports, local));
+                var info = await Receive(client);
+                ValidateReply(info, 32, Ports);
+                Assert.AreEqual(local, info[20]);
+                Assert.AreEqual((byte)i, info[29]);
+                Parse(session, Request(Data), (IPEndPoint)client.Client.LocalEndPoint);
+                DualShockPadMeta meta = default;
+                Lookup(i, ref meta);
+                session.NewReportIncoming(ref meta, new DS4State(), new byte[100]);
+                var report = await Receive(client);
+                ValidateReply(report, 100, Data);
+                Assert.AreEqual(local, report[20]);
+                Assert.AreEqual((byte)i, report[29]);
+            }
+            Apply(null);
+            Assert.IsFalse(second.IsRunning);
+            Assert.IsTrue(first.IsRunning);
+        }
+        finally { pair.Stop(); }
+        Assert.IsNull(pair.Session(0));
+        Assert.IsNull(pair.Session(4));
+    }
+
     private static UdpClient Connect(UdpServerSession session)
     {
         var client = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
@@ -270,7 +331,7 @@ public sealed class UdpServerSessionTests
         return (await client.ReceiveAsync(cancel.Token)).Buffer;
     }
 
-    private static byte[] Request(uint type)
+    private static byte[] Request(uint type, byte pad = 0)
     {
         byte[] packet = new byte[type == Ports ? 25 : type == Data ? 28 : 20];
         "DSUC"u8.CopyTo(packet);
@@ -279,7 +340,10 @@ public sealed class UdpServerSessionTests
         BinaryPrimitives.WriteUInt32LittleEndian(packet.AsSpan(12), 777);
         BinaryPrimitives.WriteUInt32LittleEndian(packet.AsSpan(16), type);
         if (type == Ports)
+        {
             BinaryPrimitives.WriteInt32LittleEndian(packet.AsSpan(20), 1);
+            packet[24] = pad;
+        }
         BinaryPrimitives.WriteUInt32LittleEndian(packet.AsSpan(8), ReferenceCrc32(packet));
         return packet;
     }

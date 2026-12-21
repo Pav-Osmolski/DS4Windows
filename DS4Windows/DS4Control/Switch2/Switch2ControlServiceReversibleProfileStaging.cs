@@ -1017,7 +1017,7 @@ internal sealed class Switch2ControlServiceReversibleProfileSlotHost :
             try
             {
                 record.UdpObservation = udpObserver?.Register(token);
-                if (udpObserver != null && token.Slot < UdpServer.NUMBER_SLOTS && record.UdpObservation == null)
+                if (udpObserver != null && token.Slot < Global.MAX_DS4_CONTROLLER_COUNT && record.UdpObservation == null)
                     Interlocked.Increment(ref udpObservationFailures);
             }
             catch { Interlocked.Increment(ref udpObservationFailures); }

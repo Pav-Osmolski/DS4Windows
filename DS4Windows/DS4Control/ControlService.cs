@@ -100,21 +100,16 @@ namespace DS4Windows
         private System.Threading.Timer gameBarStateTimer;
         private int gameBarStateUpdateGate = 0;
         public OutputDevice[] outputDevices = new OutputDevice[MAX_DS4_CONTROLLER_COUNT] { null, null, null, null, null, null, null, null };
-        private OneEuroFilter3D[] udpEuroPairAccel = new OneEuroFilter3D[UdpServer.NUMBER_SLOTS]
-        {
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-        };
-        private OneEuroFilter3D[] udpEuroPairGyro = new OneEuroFilter3D[UdpServer.NUMBER_SLOTS]
-        {
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-        };
+        private readonly OneEuroFilter3D[] udpEuroPairAccel = CreateUdpFilters();
+        private readonly OneEuroFilter3D[] udpEuroPairGyro = CreateUdpFilters();
+        private static OneEuroFilter3D[] CreateUdpFilters() =>
+            Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT).Select(_ => new OneEuroFilter3D()).ToArray();
+
         Thread eventDispatchThread;
         Dispatcher eventDispatcher;
         public bool suspending;
 
-        private UdpServer _udpServer;
+        private volatile DsuEndpoints _udpServer;
         private readonly UdpMotionObservationWorker switch2UdpObservations;
         private DSXUdpServer _dsxUdpServer;
         private object dsxOutputGate = new();
@@ -250,11 +245,8 @@ namespace DS4Windows
             }
         }
 
-        private byte[][] udpOutBuffers = new byte[UdpServer.NUMBER_SLOTS][]
-        {
-            new byte[UdpServer.DATA_RSP_PACKET_LEN], new byte[UdpServer.DATA_RSP_PACKET_LEN],
-            new byte[UdpServer.DATA_RSP_PACKET_LEN], new byte[UdpServer.DATA_RSP_PACKET_LEN],
-        };
+        private readonly byte[][] udpOutBuffers = Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT)
+            .Select(_ => new byte[UdpServer.DATA_RSP_PACKET_LEN]).ToArray();
 
         private DS4State[] oscState = new DS4State[MAX_DS4_CONTROLLER_COUNT];
         private readonly DS4State[] oscMonitorPreviousState =
@@ -274,7 +266,7 @@ namespace DS4Windows
         void GetPadDetailForIdx(int padIdx, ref DualShockPadMeta meta)
         {
             //meta = new DualShockPadMeta();
-            meta.PadId = (byte)padIdx;
+            meta.PadId = DsuEndpoints.PadId(padIdx);
             meta.Model = DsModel.DS4;
 
             var d = DS4Controllers[padIdx];
@@ -286,7 +278,7 @@ namespace DS4Windows
                     switch2UdpObservations.TryGetMetadata(padIdx, d, out var observed))
                     meta = observed;
                 else
-                    meta = new DualShockPadMeta { PadId = (byte)padIdx, PadState = DsState.Disconnected };
+                    meta = new DualShockPadMeta { PadId = DsuEndpoints.PadId(padIdx), PadState = DsState.Disconnected };
                 return;
             }
             if (d == null || d is InputDevices.JoyConDevice { PrimaryDevice: false })
@@ -383,7 +375,7 @@ namespace DS4Windows
                     DS4Controllers, touchPad, slotManager,
                     new Switch2ControlServiceProfileStage(this),
                     On_Report, new Switch2UdpMotionObserver(switch2UdpObservations,
-                        () => Volatile.Read(ref _udpServer)?.CurrentSession),
+                        slot => _udpServer?.Session(slot)),
                     reportDiagnosticsWorker, On_Report);
 
             Switch2JoyConPairFileStore.TryOpen(
@@ -470,7 +462,8 @@ namespace DS4Windows
 
             outputslotMan = new OutputSlotManager(
                 EnsureHidHideDoesNotCloakVirtualSonyOutputs);
-            //outputslotMan.SlotAssigned += OutputslotMan_SlotAssigned;
+            outputslotMan.SlotAssigned += CheckXboxCapacity;
+            outputslotMan.SlotUnassigned += CheckXboxCapacity;
             deviceOptions = Global.DeviceOptions;
 
             DS4Devices.RequestElevation += DS4Devices_RequestElevation;
@@ -1913,64 +1906,42 @@ namespace DS4Windows
             }
         }
 
-        private void TestQueueBus(Action temp)
+        private void StartDsu()
         {
-            eventDispatcher.BeginInvoke(() =>
-            {
-                temp?.Invoke();
-            });
+            _udpServer.Apply(Global.getUDPServerListenAddress(), Global.getUDPServerPortNum(),
+                Global.ExtraMotionServer ? Global.ExtraMotionPort : null, (message, error) =>
+                {
+                    LogDebug(message, error);
+                    if (error) AppLogger.LogToTray(message, true, true);
+                });
         }
 
-        public void ChangeUDPStatus(bool state, bool openPort = true)
+        private void StopDsu()
         {
+            var previous = _udpServer;
+            _udpServer = null;
+            previous?.Stop();
+            for (int i = 0; i < MAX_DS4_CONTROLLER_COUNT; i++)
+                ResetUdpSmoothingFilters(i);
+        }
 
-            if (state && _udpServer == null)
+        internal void ApplyMotionSettings()
+        {
+            lock (serviceLifecycleLock)
             {
-                udpChangeStatus = true;
-                TestQueueBus(() =>
+                if (!running) return;
+                if (Global.isUsingUDPServer())
                 {
-                    _udpServer = new UdpServer(GetPadDetailForIdx);
-                    if (openPort)
-                    {
-                        // Change thread affinity of object to have normal priority
-                        Task.Run(() =>
-                        {
-                            var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-                            var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-                            try
-                            {
-                                _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                                LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-                            }
-                            catch (System.Net.Sockets.SocketException ex)
-                            {
-                                var errMsg = String.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                                LogDebug(errMsg, true);
-                                AppLogger.LogToTray(errMsg, true, true);
-                            }
-                        }).Wait();
-                    }
-
-                    udpChangeStatus = false;
-                });
-            }
-            else if (!state && _udpServer != null)
-            {
-                TestQueueBus(() =>
+                    bool attach = _udpServer == null;
+                    _udpServer ??= new DsuEndpoints(GetPadDetailForIdx);
+                    StartDsu();
+                    if (attach) ChangeMotionEventStatus();
+                }
+                else if (_udpServer != null)
                 {
-                    udpChangeStatus = true;
-                    _udpServer.Stop();
-                    _udpServer = null;
-                    AppLogger.LogToGui("Closed UDP server", false);
-                    udpChangeStatus = false;
-
-                    for (int i = 0; i < UdpServer.NUMBER_SLOTS; i++)
-                    {
-                        ResetUdpSmoothingFilters(i);
-                    }
-                });
+                    StopDsu();
+                    ChangeMotionEventStatus();
+                }
             }
         }
 
@@ -2191,78 +2162,22 @@ namespace DS4Windows
             }
         }
 
-        public void ChangeMotionEventStatus(bool state)
+        private void ChangeMotionEventStatus()
         {
-            IEnumerable<DS4Device> devices = DS4Devices.getDS4Controllers();
-            if (state)
+            // Discovery order can change after a disconnect. Retain the exact
+            // owner and recheck it when the queued callback actually runs.
+            for (int i = 0; i < DS4Controllers.Length; i++)
             {
-                int i = 0;
-                foreach (DS4Device dev in devices)
+                int slot = i;
+                var device = DS4Controllers[slot];
+                if (device == null || device is Switch2RuntimeInputDevice) continue;
+                device.queueEvent(() =>
                 {
-                    int tempIdx = i;
-                    dev.queueEvent(() =>
-                    {
-                        if (tempIdx < UdpServer.NUMBER_SLOTS)
-                        {
-                            PrepareDevUDPMotion(dev, tempIdx);
-                        }
-                    });
-
-                    i++;
-                }
-            }
-            else
-            {
-                foreach (DS4Device dev in devices)
-                {
-                    dev.queueEvent(() =>
-                    {
-                        RemoveDevUDPMotion(dev);
-                    });
-                }
-            }
-        }
-
-        private bool udpChangeStatus = false;
-        public bool changingUDPPort = false;
-        public async void UseUDPPort()
-        {
-            changingUDPPort = true;
-            IEnumerable<DS4Device> devices = DS4Devices.getDS4Controllers();
-            foreach (DS4Device dev in devices)
-            {
-                dev.queueEvent(() =>
-                {
-                    SetDevUDPMotionSubscription(dev, subscribe: false);
+                    if (!ReferenceEquals(DS4Controllers[slot], device)) return;
+                    if (_udpServer == null) RemoveDevUDPMotion(device);
+                    else if (device.MotionEvent == null) PrepareDevUDPMotion(device, slot);
                 });
             }
-
-            await Task.Delay(100);
-
-            var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-            var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-            try
-            {
-                _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                foreach (DS4Device dev in devices)
-                {
-                    dev.queueEvent(() =>
-                    {
-                        SetDevUDPMotionSubscription(dev, subscribe: true);
-                    });
-                }
-                LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-            }
-            catch (System.Net.Sockets.SocketException ex)
-            {
-                var errMsg = String.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                LogDebug(errMsg, true);
-                AppLogger.LogToTray(errMsg, true, true);
-            }
-
-            changingUDPPort = false;
         }
 
         private void WarnExclusiveModeFailure(DS4Device device)
@@ -2373,6 +2288,7 @@ namespace DS4Windows
             {
                 Global.OutContType[index] = contType;
             }
+            contType = ResolveOutput(index, contType);
             Global.outDevTypeTemp[index] = Global.outDevTypeTemp[index].Normalize();
             StartupDiag($"PluginOutDev enter index={index} contType={contType} useDInputOnly={useDInputOnly[index]} profileDInputOnly={getDInputOnly(index)}");
 
@@ -2570,6 +2486,8 @@ namespace DS4Windows
                 controllerDiscoveryProgress = new(ControllerDiscoveryPhase.Starting);
                 try
                 {
+                    routing = new MultiplayerRouting(Global.MultiplayerEnabled,
+                        Global.MultiplayerFirst, Global.MultiplayerSecond);
                     return StartCore(showlog);
                 }
                 finally
@@ -2840,16 +2758,8 @@ namespace DS4Windows
                     StartupDiag("OSC sender start requested");
                 }
 
-                if (isUsingUDPServer() && _udpServer == null)
-                {
-                    StartupDiag("UDP change-status start begin");
-                    ChangeUDPStatus(true, false);
-                    while (udpChangeStatus == true)
-                    {
-                        Thread.SpinWait(500);
-                    }
-                    StartupDiag("UDP change-status start end");
-                }
+                if (isUsingUDPServer())
+                    _udpServer ??= new DsuEndpoints(GetPadDetailForIdx);
 
                 if (!legacyHidSlotAuthority.TryOpenNext(
                         out ulong inputServiceGeneration,
@@ -2946,27 +2856,7 @@ namespace DS4Windows
                 BeginSwitch2BluetoothDiscovery(inputServiceGeneration);
 
                 if (_udpServer != null)
-                {
-                    //var UDP_SERVER_PORT = 26760;
-                    var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-                    var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-                    try
-                    {
-                        StartupDiag($"UDP server Start begin address={UDP_SERVER_LISTEN_ADDRESS} port={UDP_SERVER_PORT}");
-                        _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                        LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-                        StartupDiag("UDP server Start end");
-                    }
-                    catch (System.Net.Sockets.SocketException ex)
-                    {
-                        StartupDiag($"UDP server Start exception {ex.SocketErrorCode}: {ex.Message}");
-                        var errMsg = string.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                        LogDebug(errMsg, true);
-                        AppLogger.LogToTray(errMsg, true, true);
-                    }
-                }
+                    StartDsu();
 
                 if (Global.IsUsingDSXUDPServer())
                 {
@@ -3045,6 +2935,8 @@ namespace DS4Windows
                 if (!ReferenceEquals(sender, sourceDevice) ||
                     !ReferenceEquals(DS4Controllers[tempIdx], sourceDevice))
                     return;
+                var session = _udpServer?.Session(tempIdx);
+                if (session == null && tempIdx >= UdpServer.NUMBER_SLOTS) return;
                 DualShockPadMeta padDetail = new DualShockPadMeta();
                 GetPadDetailForIdx(tempIdx, ref padDetail);
                 udpObservation.Capture(CurrentState[tempIdx]);
@@ -3079,7 +2971,7 @@ namespace DS4Windows
                             Global.Switch2CemuhookYawSensitivity[tempIdx]);
                 }
 
-                _udpServer?.NewReportIncoming(ref padDetail, stateForUdp, udpOutBuffers[tempIdx]);
+                session?.NewReportIncoming(ref padDetail, stateForUdp, udpOutBuffers[tempIdx]);
             };
         }
 
@@ -3434,7 +3326,7 @@ namespace DS4Windows
                 if (_udpServer != null)
                 {
                     StartupDiag("ControlService.Stop UDP stop begin");
-                    ChangeUDPStatus(false);
+                    StopDsu();
                     StartupDiag("ControlService.Stop UDP stop requested");
                 }
 
@@ -3666,7 +3558,7 @@ namespace DS4Windows
             };
             StartupDiag($"Report hook added index={index}");
 
-            if (_udpServer != null && index < UdpServer.NUMBER_SLOTS)
+            if (_udpServer != null && index < MAX_DS4_CONTROLLER_COUNT)
             {
                 StartupDiag($"PrepareDevUDPMotion begin index={index}");
                 PrepareDevUDPMotion(device, tempIdx);
@@ -3752,7 +3644,7 @@ namespace DS4Windows
             }
             StartupDiag($"Typed report hook added index={index}");
 
-            if (_udpServer != null && index < UdpServer.NUMBER_SLOTS)
+            if (_udpServer != null && index < MAX_DS4_CONTROLLER_COUNT)
             {
                 StartupDiag($"PrepareDevUDPMotion begin index={index}");
                 PrepareDevUDPMotion(device, index);
@@ -3924,7 +3816,7 @@ namespace DS4Windows
 
         public void ResetUdpSmoothingFilters(int idx)
         {
-            if (idx < UdpServer.NUMBER_SLOTS)
+            if ((uint)idx < MAX_DS4_CONTROLLER_COUNT)
             {
                 OneEuroFilter3D temp = udpEuroPairAccel[idx] = new OneEuroFilter3D();
                 temp.SetFilterAttrs(Global.UDPServerSmoothingMincutoff, Global.UDPServerSmoothingBeta);
@@ -3987,7 +3879,7 @@ namespace DS4Windows
         {
             ViiperOutDevice primary = outputDevices[index] as ViiperOutDevice;
             OutContType primaryType = primary?.OutputType ??
-                Global.OutContType[index].Normalize();
+                ResolveOutput(index, Global.OutContType[index]);
 
             if (primary?.IsRuntimeConnected == true &&
                 PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(
@@ -5212,7 +5104,7 @@ namespace DS4Windows
             bool physicalSynced = physicalPresent && device.isSynced();
             bool physicalAlive = physicalSynced && device.IsAlive();
             bool virtualRequired = !Global.getDInputOnly(index);
-            OutContType desiredType = Global.OutContType[index].Normalize();
+            OutContType desiredType = ResolveOutput(index, Global.OutContType[index]);
             ViiperOutDevice viiperOutput = outputDevices[index] as ViiperOutDevice;
             ViiperOutDevice playStationFeatureOutput =
                 GetPlayStationFeatureOutput(index);
@@ -5395,7 +5287,7 @@ namespace DS4Windows
                 if (DS4Controllers[i] != null &&
                     ShouldUseGameBarControllerCompatibility(
                         Global.GameBarControllerCompatibility[i],
-                        Global.OutContType[i], getDInputOnly(i)))
+                        ResolveOutput(i, Global.OutContType[i]), getDInputOnly(i)))
                 {
                     return true;
                 }
@@ -5458,7 +5350,7 @@ namespace DS4Windows
 
             if (ShouldUseGameBarControllerCompatibility(
                 Global.GameBarControllerCompatibility[ind],
-                Global.OutContType[ind], getDInputOnly(ind)))
+                ResolveOutput(ind, Global.OutContType[ind]), getDInputOnly(ind)))
             {
                 cState.PS = false;
                 tempControlState.PS = false;
@@ -5503,7 +5395,7 @@ namespace DS4Windows
                     DS4Controllers[i] != null &&
                     ShouldUseGameBarControllerCompatibility(
                         Global.GameBarControllerCompatibility[i],
-                        Global.OutContType[i], getDInputOnly(i));
+                        ResolveOutput(i, Global.OutContType[i]), getDInputOnly(i));
                 if (shouldRoute)
                 {
                     ActivateGameBarCompatibilityOutput(i);
@@ -5543,7 +5435,7 @@ namespace DS4Windows
             // creating a companion or neutralizing the current native output.
             if (!ShouldUseGameBarControllerCompatibility(
                     Global.GameBarControllerCompatibility[index],
-                    Global.OutContType[index], getDInputOnly(index)))
+                    ResolveOutput(index, Global.OutContType[index]), getDInputOnly(index)))
             {
                 return;
             }

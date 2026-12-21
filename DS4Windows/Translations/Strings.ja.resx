@@ -7240,4 +7240,14 @@ Backup : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>有効なアクションのみ表示</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>このプロファイルで有効なアクションはありません。</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>バッテリー警告を有効にする</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>ローカルマルチプレイ</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>入力スロットごとに出力を選択</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>DS4Windows を停止してから開始すると適用されます。保存済みのプロファイルと無効な出力は変更されません。</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>入力スロット 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>入力スロット 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>プロファイルの設定を使用</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>コントローラーテスト</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows デバイスを検出順に表示します。A = 軸、POV = ハットスイッチ。</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>対応デバイスが見つかりません。</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput は最大 4 台まで対応します。5 人以上の場合は、ゲームが対応していれば DualShock 4 または Generic Joystick をお試しください。</value></data>
 </root>

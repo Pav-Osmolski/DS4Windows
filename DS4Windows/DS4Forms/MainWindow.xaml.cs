@@ -2980,23 +2980,7 @@ Suspend support not enabled.", true);
 
         private async void UseUdpServerCk_Click(object sender, RoutedEventArgs e)
         {
-            bool status = useUdpServerCk.IsChecked == true;
-            if (!status)
-            {
-                App.rootHub.ChangeMotionEventStatus(status);
-                await Task.Delay(200).ContinueWith((t) =>
-                {
-                    App.rootHub.ChangeUDPStatus(status);
-                });
-            }
-            else
-            {
-                Program.rootHub.ChangeUDPStatus(status);
-                await Task.Delay(200).ContinueWith((t) =>
-                {
-                    App.rootHub.ChangeMotionEventStatus(status);
-                });
-            }
+            await Task.Run(() => App.rootHub.ApplyMotionSettings());
         }
 
         private bool changingDSXUdp;

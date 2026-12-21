@@ -177,6 +177,11 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public event EventHandler CanChangeMicrophoneInputChanged;
         public event EventHandler MicrophoneLevelControlsEnabledChanged;
         public event EventHandler SelectedControllerIsWirelessChanged;
+        public event EventHandler CanChooseOutputChanged
+        {
+            add => SelectedOutputControllerChanged += value;
+            remove => SelectedOutputControllerChanged -= value;
+        }
         public event EventHandler SelectedOutputControllerChanged;
         public event EventHandler SelectedOutputControllerNameChanged;
         public event EventHandler HapticStrengthPercentChanged;
@@ -326,15 +331,18 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public bool SelectedControllerIsWireless => selectedController?.IsWireless == true;
 
+        public bool CanChooseOutput => HasValidSelectedDevice &&
+            App.rootHub?.HasMultiplayerOverride(selectedController.DevIndex) != true;
+
         public OutContType SelectedOutputController
         {
             get => HasValidSelectedDevice ?
-                Global.OutContType[selectedController.DevIndex].Normalize() :
+                Global.RuntimeOutput(selectedController.DevIndex) :
                 OutContType.None;
             set
             {
                 value = value.Normalize();
-                if (!HasSelectedProfile || value == OutContType.None ||
+                if (!HasSelectedProfile || !CanChooseOutput || value == OutContType.None ||
                     Global.OutContType[selectedController.DevIndex].Normalize() == value)
                 {
                     return;

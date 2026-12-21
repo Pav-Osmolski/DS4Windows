@@ -2980,7 +2980,7 @@ namespace DS4Windows
                 fieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
                 outputfieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
             }
-            bool mapsDualShock3Pressure = Global.OutContType[device].Normalize() == OutContType.ViiperDS3;
+            bool mapsDualShock3Pressure = Global.RuntimeOutput(device) == OutContType.ViiperDS3;
             outputfieldMapping.MappedDS3Pressure = default;
             if (mapsDualShock3Pressure)
             {
@@ -4622,7 +4622,7 @@ namespace DS4Windows
                         _ => DS4Controls.None
                     };
                     if (xboxControl is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR &&
-                        Global.OutContType[device] != OutContType.ViiperDualSenseEdge)
+                        Global.RuntimeOutput(device) != OutContType.ViiperDualSenseEdge)
                         return;
 
                     if (mappedControl != DS4Controls.None)
@@ -4643,7 +4643,7 @@ namespace DS4Windows
                     }
                     else if (xboxControl is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
                     {
-                        if (!Global.OutContType[device].SupportsTouchpadSideClicks())
+                        if (!Global.RuntimeOutput(device).SupportsTouchpadSideClicks())
                             return;
 
                         if (GetBoolMappingForMappedAction(device, dcs.control, cState, eState,
@@ -7992,16 +7992,15 @@ namespace DS4Windows
                 double sxAntiDead = getSXAntiDeadzone(device);
 
                 int outputAxisMax, outputAxisMin, outputAxisZero;
-                if ( Global.OutContType[device].Normalize() == OutContType.ViiperDS4 ||
-                    Global.OutContType[device] == OutContType.ViiperDualSense ||
-                    Global.OutContType[device] == OutContType.ViiperDualSenseEdge )
+                var runtimeType = Global.RuntimeOutput(device);
+                if (runtimeType is OutContType.ViiperDS4 or OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge)
                 {
                     // DS4 analog stick axis supports only 0...255 output value range (not the best one for steering wheel usage)
                     outputAxisMax = 255;
                     outputAxisMin = 0;
                     outputAxisZero = 128;
                 }
-                else if (Global.OutContType[device] is OutContType.ViiperSwitch2Pro or OutContType.ViiperGameCube)
+                else if (runtimeType is OutContType.ViiperSwitch2Pro or OutContType.ViiperGameCube)
                 {
                     outputAxisMax = 4095;
                     outputAxisMin = 0;

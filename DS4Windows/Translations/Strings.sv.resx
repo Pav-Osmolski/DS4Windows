@@ -7239,4 +7239,14 @@ och backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Visa endast aktiverade</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Inga åtgärder är aktiverade för den här profilen.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktivera batterivarning</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokalt flerspelarläge</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Välj utgångar efter ingångsplats</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Stoppa och starta DS4Windows för att tillämpa. Sparade profiler och inaktiverade utgångar ändras inte.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Ingångsplatser 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Ingångsplatser 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Använd profilinställning</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test av handkontroller</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-enheter i upptäcktsordning. A = axel, POV = riktningsknapp.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Inga kompatibla enheter hittades.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput stöder fyra handkontroller. Prova DualShock 4 eller Generic Joystick för fler spelare om spelet stöder det.</value></data>
 </root>

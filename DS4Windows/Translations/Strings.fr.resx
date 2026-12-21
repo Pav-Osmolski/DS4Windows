@@ -7263,4 +7263,14 @@ Le backup : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Afficher uniquement les actions activées</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Aucune action n’est activée pour ce profil.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Activer l’alerte de batterie</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multijoueur local</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Choisir les sorties par emplacement d’entrée</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Arrêtez puis démarrez DS4Windows pour appliquer. Les profils enregistrés et les sorties désactivées restent inchangés.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Entrées 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Entrées 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Utiliser le réglage du profil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test des manettes</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Périphériques Windows par ordre de détection. A = axe, POV = chapeau directionnel.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Aucun périphérique compatible détecté.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput accepte quatre manettes. Pour plus de joueurs, essayez DualShock 4 ou Generic Joystick si le jeu le permet.</value></data>
 </root>

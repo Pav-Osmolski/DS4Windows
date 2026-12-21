@@ -7263,4 +7263,14 @@ Sokongan : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Tunjukkan yang didayakan sahaja</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Tiada tindakan didayakan untuk profil ini.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Dayakan amaran bateri</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Berbilang pemain setempat</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Pilih output mengikut slot input</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Hentikan dan mulakan DS4Windows untuk menggunakan perubahan. Profil yang disimpan dan output yang dilumpuhkan tidak berubah.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Slot input 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Slot input 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Gunakan tetapan profil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Penguji pengawal</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Peranti Windows mengikut turutan pengesanan. A = paksi, POV = suis arah.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Tiada peranti serasi dikesan.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput menyokong empat pengawal. Untuk pemain tambahan, cuba DualShock 4 atau Generic Joystick jika disokong oleh permainan.</value></data>
 </root>

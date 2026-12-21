@@ -84,6 +84,9 @@ Open **Profile Editor → Advanced → Output** and choose **Emulated Controller
 Restart a game after changing output if it keeps using the old device. Configure
 HidHide and overlapping Steam Input mappings so the game sees the intended pad.
 
+For five to eight controllers, see [Local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers)
+for per-group output choices, the four-controller XInput limit and motion ports.
+
 ## Hardware and connection limits
 
 | Feature | Requirement or boundary |

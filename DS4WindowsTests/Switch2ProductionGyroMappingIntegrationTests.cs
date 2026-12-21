@@ -402,7 +402,7 @@ public sealed class Switch2ProductionGyroMappingIntegrationTests
                     .SetValue(controlShell, UdpWorker);
                 UdpServer = new UdpServer(static (int slot, ref DualShockPadMeta meta) => { });
                 UdpServer.Start(0, "127.0.0.1");
-                observer = new Switch2UdpMotionObserver(UdpWorker, () =>
+                observer = new Switch2UdpMotionObserver(UdpWorker, _ =>
                 {
                     if (ThrowObserver) throw new InvalidOperationException("Test-only observer failure");
                     // This callback runs at capture/enqueue, not at eventual

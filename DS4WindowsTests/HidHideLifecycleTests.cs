@@ -294,7 +294,7 @@ namespace DS4WindowsTests
                 "private void QueueSteamInputReclaim");
             string exemption = Extract(source,
                 "private void EnsureHidHideDoesNotCloakVirtualSonyOutputs",
-                "private void TestQueueBus");
+                "private void StartDsu");
 
             StringAssert.Contains(ensure,
                 "lock (hidHideDriverMutationLock)");

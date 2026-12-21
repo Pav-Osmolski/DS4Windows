@@ -7263,4 +7263,14 @@ backup için: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Yalnızca etkin olanları göster</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Bu profil için etkinleştirilmiş eylem yok.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Pil uyarısını etkinleştir</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Yerel çok oyunculu oyun</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Giriş yuvasına göre çıkış seç</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Uygulamak için DS4Windows'u durdurup başlatın. Kayıtlı profiller ve devre dışı çıkışlar değişmez.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Giriş yuvaları 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Giriş yuvaları 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profil ayarını kullan</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Kontrolcü testi</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Algılama sırasına göre Windows cihazları. A = eksen, POV = yön düğmesi.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Uyumlu cihaz algılanmadı.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput dört kontrolcüyü destekler. Daha fazla oyuncu için oyun destekliyorsa DualShock 4 veya Generic Joystick deneyin.</value></data>
 </root>

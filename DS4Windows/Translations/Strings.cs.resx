@@ -7236,4 +7236,14 @@ Zálohování : </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Zobrazit pouze povolené</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>Pro tento profil nejsou povoleny žádné akce.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Povolit upozornění na stav baterie</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Místní hra více hráčů</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Vybrat výstupy podle vstupní pozice</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Zastavte a spusťte DS4Windows. Uložené profily a vypnuté výstupy se nezmění.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Vstupní pozice 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Vstupní pozice 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Použít nastavení profilu</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test ovladačů</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Zařízení Windows v pořadí detekce. A = osa, POV = směrový klobouček.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nebyla zjištěna kompatibilní zařízení.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput podporuje čtyři ovladače. Pro další hráče zkuste DualShock 4 nebo Generic Joystick, pokud je hra podporuje.</value></data>
 </root>

@@ -7239,4 +7239,14 @@ El backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar solo las activadas</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>No hay acciones activadas para este perfil.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Activar alerta de batería</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multijugador local</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Elegir salidas por ranura de entrada</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Detén e inicia DS4Windows para aplicar. Los perfiles guardados y las salidas desactivadas no cambian.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Ranuras de entrada 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Ranuras de entrada 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Usar ajuste del perfil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Prueba de mandos</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Dispositivos de Windows por orden de detección. A = eje, POV = cruceta.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>No se detectaron dispositivos compatibles.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput admite cuatro mandos. Para más jugadores, prueba DualShock 4 o Generic Joystick si el juego es compatible.</value></data>
 </root>

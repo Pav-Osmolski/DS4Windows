@@ -7407,4 +7407,14 @@
   <data name="ShowEnabledOnly" xml:space="preserve"><value>仅显示已启用的操作</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>此配置文件未启用任何操作。</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>启用电量提醒</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>本地多人游戏</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>按输入槽位选择输出</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>停止并启动 DS4Windows 以应用更改。已保存的配置和已禁用的输出保持不变。</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>输入槽位 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>输入槽位 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>使用配置文件设置</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>手柄测试</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>按检测顺序显示 Windows 设备。A = 轴，POV = 方向帽。</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>未检测到兼容设备。</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput 最多支持四个手柄。若有更多玩家且游戏支持，请尝试 DualShock 4 或 Generic Joystick。</value></data>
 </root>

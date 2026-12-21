@@ -7240,4 +7240,14 @@ i backup: </value>
   <data name="ShowEnabledOnly" xml:space="preserve"><value>Pokaż tylko włączone</value></data>
   <data name="NoEnabledActions" xml:space="preserve"><value>W tym profilu nie włączono żadnych akcji.</value></data>
   <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Włącz ostrzeżenie o stanie baterii</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokalna gra wieloosobowa</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Wybierz wyjścia według gniazd wejściowych</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Zatrzymaj i uruchom DS4Windows, aby zastosować zmiany. Zapisane profile i wyłączone wyjścia pozostaną bez zmian.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Gniazda wejściowe 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Gniazda wejściowe 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Użyj ustawienia profilu</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Tester kontrolerów</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Urządzenia Windows w kolejności wykrycia. A = oś, POV = przełącznik kierunkowy.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nie wykryto zgodnych urządzeń.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput obsługuje cztery kontrolery. Dla kolejnych graczy wypróbuj DualShock 4 lub Generic Joystick, jeśli gra je obsługuje.</value></data>
 </root>
