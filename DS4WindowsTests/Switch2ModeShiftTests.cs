@@ -1,5 +1,4 @@
 using System.IO;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4Windows.Switch2;
 using DS4WinWPF.DS4Control.DTOXml;
@@ -367,8 +366,7 @@ public sealed class Switch2ModeShiftTests
         var dto = new ProfileDTO { DeviceIndex = 0 };
         dto.MapFrom(source);
 
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var writer = new StringWriter();
         serializer.Serialize(writer, dto);
         string xml = writer.ToString();
@@ -455,8 +453,7 @@ public sealed class Switch2ModeShiftTests
         var dto = new ProfileDTO { DeviceIndex = 0 };
         dto.MapFrom(source);
         Assert.AreEqual(3, dto.Switch2ModeShiftMappings.Count);
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         string xml;
         using (var writer = new StringWriter())
         {
@@ -542,8 +539,7 @@ public sealed class Switch2ModeShiftTests
         Assert.AreEqual(legacy.shiftExtras,
             dto.ShiftControl.Extras.CustomMapExtras[DS4Controls.Cross]);
 
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         string xml;
         using (var writer = new StringWriter())
         {

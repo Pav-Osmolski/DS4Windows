@@ -67,7 +67,7 @@ public class ProfileSerializerCacheTests
     // Builds a profile the way BackingStore.SaveProfileNew writes one.
     private static string CreateSavedProfileXml(string rsCurveMode, string rsCurveCustom)
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var strWriter = new Utf8StringWriter();
         using (XmlWriter xmlWriter = XmlWriter.Create(strWriter,
             new XmlWriterSettings { Encoding = Encoding.UTF8, Indent = true }))

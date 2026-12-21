@@ -300,8 +300,7 @@ namespace DS4WindowsTests
         public void CheckMappingConversion()
         {
             // Test profile reading. Will fail if an XML exception is thrown
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                   ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
             using StringReader sr = new StringReader(testProfileXml);
             ProfileDTO dto = serializer.Deserialize(sr) as ProfileDTO;
             dto.DeviceIndex = 8; // Use test slot

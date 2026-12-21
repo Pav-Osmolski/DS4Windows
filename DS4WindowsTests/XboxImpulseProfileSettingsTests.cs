@@ -11,7 +11,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Xml.Linq;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4Windows.InputDevices;
 using DS4WinWPF.DS4Control.DTOXml;
@@ -200,7 +199,7 @@ public sealed class XboxImpulseProfileSettingsTests
     [DataRow(true)]
     public void ExistingProfileSettingRoundTripsThroughTheOriginalXmlField(bool enabled)
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader("<DS4Windows config_version=\"5\"><Switch2MapXboxImpulseTriggersToHdRumble>" +
             enabled.ToString().ToLowerInvariant() + "</Switch2MapXboxImpulseTriggersToHdRumble></DS4Windows>");
         var input = (ProfileDTO)serializer.Deserialize(reader);
@@ -225,7 +224,7 @@ public sealed class XboxImpulseProfileSettingsTests
     [TestMethod]
     public void ProfilesWithoutTheOptionKeepTheEnabledDefault()
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader("<DS4Windows config_version=\"5\" />");
         var profile = (ProfileDTO)serializer.Deserialize(reader);
         profile.DeviceIndex = 0;
@@ -272,7 +271,7 @@ public sealed class XboxImpulseProfileSettingsTests
         Assert.AreEqual(adaptive, store.xboxImpulseToAdaptiveTriggers[0]);
         var output = new ProfileDTO { DeviceIndex = 0, SerializeAppAttrs = false };
         output.MapFrom(store);
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var writer = new StringWriter();
         serializer.Serialize(writer, output);
         Assert.AreEqual(adaptive.ToString().ToLowerInvariant(),

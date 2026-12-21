@@ -1,5 +1,4 @@
 using System.IO;
-using System.Xml.Serialization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using DS4Windows;
@@ -101,7 +100,7 @@ public class ProfileIndicatorTests
         var store = new BackingStore();
         store.lightbarSettingInfo[0].PlayerIndicators = ProfilePlayerIndicators.Off;
         store.lightbarSettingInfo[0].MicrophoneIndicator = ProfileMicrophoneIndicator.On;
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader("<DS4Windows><LightbarMode>DS4Win</LightbarMode></DS4Windows>");
         var profile = (ProfileDTO)serializer.Deserialize(reader);
         profile.DeviceIndex = 0;
@@ -119,7 +118,7 @@ public class ProfileIndicatorTests
         store.lightbarSettingInfo[0].mode = LightbarMode.Passthru;
         var profile = new ProfileDTO { DeviceIndex = 0 };
         profile.MapFrom(store);
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var writer = new StringWriter();
         serializer.Serialize(writer, profile);
         using var reader = new StringReader(writer.ToString());

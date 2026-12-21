@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 
@@ -99,7 +98,7 @@ public sealed class AudioHapticsFrequencyFilterTests
     [TestMethod]
     public void OlderProfileWithoutFilterFieldsKeepsLegacyResponse()
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         // Use the real serializer's root and defaults, as old profiles omit only the new fields.
         using var writer = new StringWriter();
         serializer.Serialize(writer, new ProfileDTO { AudioHapticsSettings = new() { Enabled = true } });

@@ -511,8 +511,7 @@ public sealed class Switch2ProfileMappingSchemaTests
     [TestMethod]
     public void DualGyroMultipleFlagsAndIrRoundTripWithoutChangingLegacyFields()
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         foreach (var left in new[]
         {
             Switch2JoyConProfileButton.None,

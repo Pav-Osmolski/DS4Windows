@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Reflection;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4Windows.Switch2;
 using DS4WinWPF.DS4Control.DTOXml;
@@ -776,7 +775,7 @@ public sealed class Switch2DualSenseFeedbackPolicyTests
         var store = new BackingStore();
         Assert.IsTrue(store.switch2DualSenseAudioHapticsEnabled.All(value => value));
         Assert.IsTrue(store.switch2DualSenseAdaptiveTriggersEnabled.All(value => value));
-        var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader("<DS4Windows config_version=\"5\" />");
         var legacy = (ProfileDTO)serializer.Deserialize(reader)!;
         Assert.IsTrue(legacy.Switch2DualSenseAudioHapticsEnabled);

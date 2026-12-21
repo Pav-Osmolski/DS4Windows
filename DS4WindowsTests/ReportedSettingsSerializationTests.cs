@@ -102,8 +102,7 @@ public class ReportedSettingsSerializationTests
     public void LegacyProfileLightbarChannelsMapIndependently(
         string colorElements, int red, int green, int blue)
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader(
             $"<DS4Windows config_version=\"5\">{colorElements}</DS4Windows>");
         var dto = (ProfileDTO)serializer.Deserialize(reader);
@@ -228,8 +227,7 @@ public class ReportedSettingsSerializationTests
     {
         var dto = new ProfileDTO { DeviceIndex = Global.TEST_PROFILE_INDEX };
         dto.MapFrom(store);
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var writer = new StringWriter(CultureInfo.InvariantCulture);
         serializer.Serialize(writer, dto);
         return writer.ToString();
@@ -237,8 +235,7 @@ public class ReportedSettingsSerializationTests
 
     private static BackingStore ReadProfile(string xml)
     {
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         using var reader = new StringReader(xml);
         var dto = (ProfileDTO)serializer.Deserialize(reader);
         dto.DeviceIndex = Global.TEST_PROFILE_INDEX;
