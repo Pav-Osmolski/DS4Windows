@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.115](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.115) - 2026-12-21
+
+- **Bring up to eight controllers to local multiplayer.** In **Settings > Controllers > Local multiplayer**, enable **Choose outputs by input slot**. For a game that accepts both types, try **Xbox 360** for inputs 1–4 and **DualShock 4** for 5–8. Press **Stop**, then **Start**. Your saved profiles stay intact and disabled virtual outputs stay off.
+- **XInput still has four slots.** Games need to accept additional controllers through another input method and support that many local players. Check each pad under **Settings > Updates & tools > Controller tester**. The new **Windows HID** tab can show devices beyond the four XInput positions.
+- Send motion from inputs 5–8 through an optional second UDP server. Each server has its own four pad numbers. The usual server keeps running if the second port is busy.
+- The sidebar now keeps as many as four whole controller cards visible while giving Navigation priority. Navigation and **Device Options** use the compact scrollbar, and both controller lists scroll by whole cards.
+- Renamed **Copycat** to **Third-party DS4 compatibility** in **Device Options**. Try it if a third-party DualShock 4 responds to buttons but ignores rumble or lightbar changes. It disables flash commands and Bluetooth audio for that controller.
+
+See the [local multiplayer guide](docs/user-guide.md#local-multiplayer-with-up-to-eight-controllers) and [PR #232](https://github.com/Pav-Osmolski/DS4Windows/pull/232). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
+
 ### [5.0.114](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.114) - 2026-12-21
 
 - DS4Windows now clears active flash timings on a connected DualShock 4 when you press **Stop** or exit from the system tray. You can keep your chosen colour without first setting it to black. Thanks to [u/soxed](https://www.reddit.com/user/soxed/) for reporting that the lightbar kept flashing after exit.

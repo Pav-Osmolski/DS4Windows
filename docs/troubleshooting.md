@@ -11,6 +11,7 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 | The installer says **Setup needs attention**, or asks you to restart again | [Read the setup log](#setup-needs-attention) · [Finish USB/IP replacement](#setup-stops-after-the-usbip-replacement-reboot) |
 | The physical pad is missing, stays hidden after exit, or a second Bluetooth pad will not connect | [Check detection and pairing](#controller-is-not-detected) |
 | DS4Windows sees the pad, but there is no virtual output | [Check the profile and VIIPER](#viiper-cannot-start-or-no-virtual-output-appears) |
+| Players five to eight cannot join | [Check the game and controller types](#only-four-players-can-join) |
 | A game sees two pads, receives stray mouse or keyboard input, or loses input on Alt+Tab | [Check HidHide and profile switching](#duplicate-input-or-unexpected-keyboardmouse-output) |
 | Input pauses mid-game, or Stop and reconnect hang | [Capture an input dropout](#controller-input-drops-or-pauses-during-play) · [Check Stop and reconnect](#stop-or-reconnect-gets-stuck) |
 | The display turns off or Windows sleeps during controller play | [Check controller activity and Windows idle behaviour](#display-turns-off-during-controller-play) |
@@ -64,7 +65,7 @@ SHA-256, verification result and whether the server is reachable.
 
 1. **Read the controller status on Overview.** If it says **Select a profile**, select an active profile. If it reports a backend error, follow the suggested action. **Settings → Components → Install / Repair VIIPER** restores the matching backend.
 2. **Check the selected output.** Use **Overview → Emulated controller** to see what the profile asks for and **Controller info → Emulated controller** to inspect the resulting device. If the profile is meant to create one, make sure **Disable virtual controller** is unchecked in **Profile Editor → Advanced → Output**.
-3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. For Xbox output, you can also use the built-in [XInput controller test](user-guide.md#xinput-controller-test). If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
+3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. You can also use the built-in [Controller tester](user-guide.md#controller-tester) for XInput and Windows HID devices. If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
 4. **Deal with backend conflicts if reported.** Quit the conflicting VIIPER instance through its tray icon. If you use a portable copy, extract the whole release ZIP, including backend files and `Lang`. Keep the app and its bundled backend together.
 
 ### Connected, Select a profile, or Needs attention
@@ -105,6 +106,13 @@ Run **Settings → Components → Install / Repair VIIPER**, or use the installe
 ### Windows application control blocked VIIPER
 
 Open **Event Viewer → Applications and Services Logs → Microsoft → Windows → CodeIntegrity → Operational**. Find an event naming `viiper.exe` at the time of the attempted launch. Include the event ID, policy name and Windows error code with the setup log or application log. On a managed device, share the event with your administrator. [Example Code Integrity report](https://github.com/hbashton/DS4Windows/issues/161)
+
+## Only four players can join
+
+1. Check the game’s **local** player limit. Online player counts can be higher. A game that reads controllers only through XInput can see at most four, even if DS4Windows shows eight.
+2. Check **Controllers** and **Output Slots**. If all outputs are Xbox controllers, try the [mixed output setup](user-guide.md#local-multiplayer-with-up-to-eight-controllers) with a type the game supports. Press **Stop**, then **Start** in DS4Windows. A profile with **Disable virtual controller** checked still creates no output.
+3. In **Settings > Updates & tools > Controller tester**, move one stick at a time. Check **XInput** for the Xbox outputs and **Windows HID** for the others. An existing Xbox controller can already occupy an XInput position.
+4. If the extra pads respond in Windows, relaunch the game with them connected. Check its input settings for manual bindings and whether Steam Input is converting the additional pads back to Xbox controllers.
 
 ## Duplicate input or unexpected keyboard/mouse output
 
