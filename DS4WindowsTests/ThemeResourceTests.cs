@@ -509,6 +509,8 @@ namespace DS4WindowsTests
                         .GetUninitializedObject(typeof(DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel));
                     var devices = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
                     var detectedDevice = new DeviceOptionsTestController();
+                    var pads = Enumerable.Range(0, 8).Select(_ =>
+                        new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
                     try
                     {
                         Color expected = ((SolidColorBrush)devices.FindResource("SurfaceBackgroundColor")).Color;
@@ -667,8 +669,6 @@ namespace DS4WindowsTests
                         Assert.AreEqual(2, details.SelectedIndex, "Selecting the controller again must restore its options.");
                         controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
 
-                        var pads = Enumerable.Range(0, 8).Select(_ =>
-                            new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
                         service.DS4Controllers = pads;
                         devices.RefreshDetectedControllers();
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
@@ -702,7 +702,10 @@ namespace DS4WindowsTests
                     }
                     finally
                     {
+                        // The dialog saves every controller it has seen on close, including disconnected ones.
                         detectedDevice.optionsStore = null;
+                        foreach (var pad in pads)
+                            pad.optionsStore = null;
                         service.DS4Controllers = Array.Empty<DS4Windows.DS4Device>();
                         service.running = false;
                         devices.Close();

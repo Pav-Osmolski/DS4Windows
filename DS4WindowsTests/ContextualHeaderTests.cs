@@ -186,7 +186,36 @@ public class ContextualHeaderTests
                 var frame = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(list));
                 double gap = bar.TranslatePoint(new Point(), frame).X - lastCard.TranslatePoint(new Point(lastCard.ActualWidth, 0), frame).X;
                 Assert.AreEqual(lastCard.TranslatePoint(new Point(), frame).X, gap, 0.1, $"{theme}: gap before the scrollbar.");
-                Assert.AreEqual(12d, bar.ActualWidth, 0.1, $"{theme}: compact sidebar scrollbar.");
+                Assert.AreEqual(16d, bar.ActualWidth, 0.1, $"{theme}: sidebar scrollbar hit area.");
+                var track = (System.Windows.Controls.Primitives.Track)bar.Template.FindName("PART_Track", bar);
+                var grip = (Border)track.Thumb.Template.FindName("Grip", track.Thumb);
+                Assert.AreEqual(bar.ActualWidth, track.Thumb.ActualWidth, .1, $"{theme}: full-width drag target.");
+                Assert.AreEqual(8d, grip.ActualWidth, .1, $"{theme}: visible thumb.");
+                Assert.IsGreaterThan(0d, grip.ActualHeight);
+                foreach (string arrow in new[] { "PART_LineUpButton", "PART_LineDownButton" })
+                {
+                    var button = (System.Windows.Controls.Primitives.RepeatButton)bar.Template.FindName(arrow, bar);
+                    Assert.IsTrue(button.ActualHeight >= 24);
+                    var glyph = ThemeConsistencyValidation.Visuals(button).OfType<System.Windows.Shapes.Path>().Single();
+                    Assert.IsTrue(glyph.ActualWidth >= 10 && glyph.ActualHeight >= 6);
+                }
+
+                foreach (var (height, count) in new[] { (540, 2), (660, 3), (750, 4), (1024, 4), (560, 2) })
+                {
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    scroller.ScrollToEnd();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual((double)count, scroller.ViewportHeight, $"{theme}: whole rows at {height}.");
+                    Assert.AreEqual(8d - count, scroller.VerticalOffset, $"{theme}: scroll to last controller.");
+                    var top = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(8 - count);
+                    double firstY = top.TranslatePoint(new Point(), scroller).Y;
+                    double lastY = last.TranslatePoint(new Point(0, last.ActualHeight), scroller).Y;
+                    Assert.AreEqual(top.Margin.Top, firstY, 0.1, $"{theme}: complete first card.");
+                    Assert.AreEqual(last.Margin.Bottom, scroller.ActualHeight - lastY, 0.1, $"{theme}: complete last card.");
+                    scroller.LineUp();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual(7d - count, scroller.VerticalOffset, $"{theme}: one card per arrow step.");
+                }
             }
         });
     }
