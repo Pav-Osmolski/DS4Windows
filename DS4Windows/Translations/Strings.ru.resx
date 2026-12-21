@@ -7274,4 +7274,6 @@
   <data name="MigrationEmpty" xml:space="preserve"><value>Нет данных для импорта</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Импортируйте только проверенные файлы. Профили могут сразу запускать макросы и программы.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Перенос завершён. Папка резервных копий</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Показывать только включённые</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Для этого профиля нет включённых действий.</value></data>
 </root>

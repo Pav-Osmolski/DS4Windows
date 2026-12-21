@@ -7260,4 +7260,6 @@ backup için: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>İçe aktarılacak öğe yok</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Yalnızca güvenilir dosyaları içe aktarın. Profiller makroları ve programları hemen çalıştırabilir.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Aktarım tamamlandı. Yedekleme klasörü</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Yalnızca etkin olanları göster</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Bu profil için etkinleştirilmiş eylem yok.</value></data>
 </root>

@@ -7234,4 +7234,6 @@ A háttérben: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nincs mit importálni</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Csak megbízható fájlokat importáljon. A profilok azonnal futtathatnak makrókat és programokat.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Az átvitel befejeződött. Biztonsági mentések mappája</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Csak az engedélyezettek megjelenítése</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Ehhez a profilhoz nincs engedélyezett művelet.</value></data>
 </root>

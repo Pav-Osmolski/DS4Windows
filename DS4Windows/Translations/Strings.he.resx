@@ -7236,4 +7236,6 @@
   <data name="MigrationEmpty" xml:space="preserve"><value>אין מה לייבא</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>יש לייבא רק קבצים מהימנים. פרופילים יכולים להריץ מיד פקודות מאקרו ותוכניות.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>ההעברה הושלמה. תיקיית הגיבוי</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>הצג רק פעולות מופעלות</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>אין פעולות מופעלות בפרופיל זה.</value></data>
 </root>

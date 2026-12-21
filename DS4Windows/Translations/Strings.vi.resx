@@ -7238,4 +7238,6 @@ Backup : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Không có gì để nhập</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Chỉ nhập tệp đáng tin cậy. Hồ sơ có thể chạy macro và chương trình ngay lập tức.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Đã chuyển xong. Thư mục sao lưu</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Chỉ hiện các hành động đã bật</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Không có hành động nào được bật cho hồ sơ này.</value></data>
 </root>

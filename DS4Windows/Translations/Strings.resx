@@ -8958,4 +8958,6 @@ X axis: {0}, Y axis: {1}</value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nothing to import</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Only import trusted files. Profiles can run macros and programs immediately.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migration complete. Backup folder</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Show enabled only</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>No actions are enabled for this profile.</value></data>
 </root>

@@ -7260,4 +7260,6 @@ Sokongan : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Tiada apa untuk diimport</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Import fail yang dipercayai sahaja. Profil boleh terus menjalankan makro dan program.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder sandaran</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Tunjukkan yang didayakan sahaja</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Tiada tindakan didayakan untuk profil ini.</value></data>
 </root>

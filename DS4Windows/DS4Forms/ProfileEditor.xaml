@@ -520,7 +520,27 @@
                                     <Button Content="{lex:Loc MoveUp}" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding CanMoveUp}" Margin="0,0,8,8" Click="MoveActionUp_Click"/>
                                     <Button Content="{lex:Loc MoveDown}" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding CanMoveDown}" Margin="0,0,8,8" Click="MoveActionDown_Click"/>
                                 </WrapPanel>
-                                <TextBlock Text="{lex:Loc Strings:UI_E681FDD85EBE9480}" Foreground="{DynamicResource MutedForegroundColor}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <CheckBox x:Name="showEnabledActionsOnly" Content="{lex:Loc ShowEnabledOnly}"
+                                              IsChecked="{Binding ShowEnabledOnly, Mode=TwoWay}"
+                                              VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="0,0,18,0" />
+                                    <TextBlock Foreground="{DynamicResource MutedForegroundColor}" VerticalAlignment="Center" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{lex:Loc Strings:UI_E681FDD85EBE9480}" />
+                                                <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsChecked, ElementName=showEnabledActionsOnly}" Value="True" />
+                                                            <Condition Binding="{Binding HasItems, ElementName=specialActionsLV}" Value="False" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Text" Value="{lex:Loc NoEnabledActions}" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
 
@@ -547,7 +567,8 @@
                             </Grid>
                         </Border>
 
-                        <DataGrid x:Name="specialActionsLV" ItemsSource="{Binding ActionCol}"
+                        <DataGrid x:Name="specialActionsLV" ItemsSource="{Binding ActionView}"
+                                  IsSynchronizedWithCurrentItem="False"
                                   SelectedItem="{Binding CurrentSpecialActionItem,Mode=OneWayToSource}"
                                   Margin="0,12,0,0" AutoGenerateColumns="False" IsReadOnly="True"
                                   CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="True"
@@ -590,7 +611,7 @@
                                 </Style>
                             </DataGrid.Resources>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="{lex:Loc Strings:UI_92C1CDFDF4CB9CF6}" Width="Auto" MinWidth="80" CanUserSort="False">
+                                <DataGridTemplateColumn Header="{lex:Loc Strings:UI_92C1CDFDF4CB9CF6}" Width="Auto" MinWidth="80" CanUserSort="True" SortMemberPath="Active">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <!-- Update before Click exports the list, rather than waiting for a DataGrid row commit. -->

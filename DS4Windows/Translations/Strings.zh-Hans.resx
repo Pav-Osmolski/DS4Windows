@@ -7404,4 +7404,6 @@
   <data name="MigrationEmpty" xml:space="preserve"><value>没有可导入的内容</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>请仅导入可信文件。配置文件可能会立即运行宏和程序。</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>迁移完成。备份文件夹</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>仅显示已启用的操作</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>此配置文件未启用任何操作。</value></data>
 </root>

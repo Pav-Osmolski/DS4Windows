@@ -7260,4 +7260,6 @@ Varmuuskopiointi : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Ei tuotavaa</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Tuo vain luotettavia tiedostoja. Profiilit voivat suorittaa makroja ja ohjelmia heti.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Siirto valmis. Varmuuskopiokansio</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Näytä vain käytössä olevat</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Tässä profiilissa ei ole käytössä yhtään toimintoa.</value></data>
 </root>

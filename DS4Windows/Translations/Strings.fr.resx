@@ -7260,4 +7260,6 @@ Le backup : </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Rien à importer</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importez uniquement des fichiers de confiance. Les profils peuvent lancer immédiatement des macros et des programmes.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migration terminée. Dossier de sauvegarde</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Afficher uniquement les actions activées</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Aucune action n’est activée pour ce profil.</value></data>
 </root>

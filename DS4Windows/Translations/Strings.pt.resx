@@ -7237,4 +7237,6 @@ O backup: </value>
   <data name="MigrationEmpty" xml:space="preserve"><value>Nada a importar</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>Importe apenas ficheiros de confiança. Os perfis podem executar macros e programas de imediato.</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>Migração concluída. Pasta de cópias de segurança</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Mostrar apenas as ativadas</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Não há ações ativadas neste perfil.</value></data>
 </root>

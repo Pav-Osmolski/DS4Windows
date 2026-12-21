@@ -7243,4 +7243,6 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="MigrationEmpty" xml:space="preserve"><value>沒有可匯入的項目</value></data>
   <data name="MigrationTrust" xml:space="preserve"><value>請只匯入可信任的檔案。設定檔可能會立即執行巨集和程式。</value></data>
   <data name="MigrationDone" xml:space="preserve"><value>移轉完成。備份資料夾</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>僅顯示已啟用的動作</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>此設定檔未啟用任何動作。</value></data>
 </root>
