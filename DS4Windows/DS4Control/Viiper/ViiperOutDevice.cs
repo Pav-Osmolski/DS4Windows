@@ -433,6 +433,9 @@ namespace DS4Windows
         private SbcDecoder microphoneSbcDecoder;
         private DS4Device microphoneSourceDevice;
         private long microphoneSourceGeneration;
+        private long attachedMicrophoneGeneration;
+        private readonly DualSenseMicrophoneRecovery microphoneRecovery = new();
+        private readonly long[] preparedMicrophoneSourceGenerations = new long[MaxPreparedMicrophoneFrames];
         private DS4Device legacyDualSenseRumbleDevice;
         private byte legacyDualSenseLightFast;
         private byte legacyDualSenseHeavySlow;
@@ -578,8 +581,9 @@ namespace DS4Windows
         private readonly struct PendingMicrophoneFrame
         {
             public PendingMicrophoneFrame(MicrophoneCodec codec, byte[] data,
-                int length, ushort sequence = 0, bool hasSequence = false)
+                int length, ushort sequence, bool hasSequence, long sourceGeneration)
             {
+                SourceGeneration = sourceGeneration;
                 Codec = codec;
                 Data = data;
                 Length = length;
@@ -587,6 +591,7 @@ namespace DS4Windows
                 HasSequence = hasSequence;
             }
 
+            public long SourceGeneration { get; }
             public MicrophoneCodec Codec { get; }
             public byte[] Data { get; }
             public int Length { get; }
@@ -805,7 +810,8 @@ namespace DS4Windows
                     pendingMicrophoneCodecs[slot],
                     microphoneCompressedWorkBuffer, length,
                     pendingMicrophoneSequences[slot],
-                    pendingMicrophoneHasSequences[slot]);
+                    pendingMicrophoneHasSequences[slot],
+                    pendingMicrophoneSourceGenerations[slot]);
                 pendingMicrophoneLengths[slot] = 0;
                 pendingMicrophoneHasSequences[slot] = false;
                 pendingMicrophoneSourceGenerations[slot] = 0;
@@ -1281,6 +1287,7 @@ namespace DS4Windows
             Interlocked.Exchange(ref submittedPacketCount, 0);
             Interlocked.Exchange(ref writtenPacketCount, 0);
             ResetMicrophoneLiveness();
+            microphoneRecovery.Reset();
             ResetTriggerLabRumbleState();
             Interlocked.Exchange(ref lastMicrophoneArmTimestamp, 0);
             Interlocked.Exchange(ref microphoneArmAttempts, 0);
@@ -2594,6 +2601,7 @@ namespace DS4Windows
             }
 
             microphoneInterfaceThread = null;
+            microphoneRecovery.Reset();
             StopUsbMicrophoneBridge();
             Volatile.Write(ref virtualMicrophoneInterfaceActive, 0);
             Volatile.Write(ref virtualMicrophoneInterfaceStateKnown, 0);
@@ -2747,9 +2755,8 @@ namespace DS4Windows
                     ref microphoneWorkerGeneration) &&
                 !microphoneInterfaceStopSignal.WaitOne(0))
             {
-                // State events wake immediately. The bounded timeout exists
-                // only to advance a previously failed physical disable retry;
-                // it performs no VIIPER API/status request.
+                // Events wake immediately. The timeout also drives physical
+                // retries and recovery without polling the VIIPER API.
                 microphoneInterfaceStateSignal.WaitOne(
                     MicrophoneDisableRetryMilliseconds);
                 if (!connected || microphoneInterfaceStopSignal.WaitOne(0) ||
@@ -2811,8 +2818,12 @@ namespace DS4Windows
                 unchecked((long)remoteGeneration));
             Volatile.Write(ref virtualMicrophoneInterfaceRemoteGenerationKnown,
                 1);
-            Volatile.Write(ref virtualMicrophoneInterfaceActive,
-                active ? 1 : 0);
+            // The wake-up is coalesced. Retire the old capture immediately so
+            // an open following a close cannot hide the boundary from the
+            // monitor or replay its queued audio. No HID I/O on this reader.
+            if (Interlocked.Exchange(ref virtualMicrophoneInterfaceActive,
+                    active ? 1 : 0) == 1 && !active)
+                Interlocked.Increment(ref microphoneSourceGeneration);
             Volatile.Write(ref virtualMicrophoneInterfaceStateKnown, 1);
             microphoneInterfaceStateSignal.Set();
         }
@@ -5061,6 +5072,7 @@ namespace DS4Windows
             int payloadLength;
             long queuedAt;
             long usbRouteGeneration;
+            long sourceGeneration;
             lock (preparedMicrophoneQueueLock)
             {
                 if (preparedMicrophoneCount == 0)
@@ -5072,6 +5084,7 @@ namespace DS4Windows
                 payloadLength = preparedMicrophoneLengths[slot];
                 queuedAt = preparedMicrophoneTimestamps[slot];
                 usbRouteGeneration = preparedMicrophoneUsbRouteGenerations[slot];
+                sourceGeneration = preparedMicrophoneSourceGenerations[slot];
                 Buffer.BlockCopy(preparedMicrophoneFrames[slot], 0,
                     microphoneTransportPayload, 0, payloadLength);
                 preparedMicrophoneLengths[slot] = 0;
@@ -5083,8 +5096,11 @@ namespace DS4Windows
 
             while (IsStateWriterCurrent(writerGeneration))
             {
-                // Recheck after dequeue and after transport recovery: an old
-                // USB capture lease cannot reach a successor or a disabled mic.
+                // Recheck after dequeue and after transport recovery. A retired
+                // capture must never feed a successor, including in the same slot.
+                if (usbRouteGeneration < 0 && (!IsVirtualMicrophoneInterfaceActive ||
+                    sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)))
+                    return true;
                 if (usbRouteGeneration >= 0 &&
                     (usbRouteGeneration != UsbMicrophoneRouteGeneration ||
                      Volatile.Read(ref usbMicrophoneBridge)?.CanSubmit != true)) return true;
@@ -5587,17 +5603,17 @@ namespace DS4Windows
             switch (frame.Codec)
             {
                 case MicrophoneCodec.Opus:
-                    WriteMicrophoneOpusFrame(frame.Data, frame.Length);
+                    WriteMicrophoneOpusFrame(frame.Data, frame.Length, frame.SourceGeneration);
                     break;
                 case MicrophoneCodec.Sbc:
                     WriteMicrophoneSbcFrame(frame.Sequence,
-                        frame.HasSequence, frame.Data, frame.Length);
+                        frame.HasSequence, frame.Data, frame.Length, frame.SourceGeneration);
                     break;
             }
         }
 
         private void WriteMicrophoneOpusFrame(byte[] opusFrame,
-            int opusFrameLength)
+            int opusFrameLength, long sourceGeneration)
         {
             if (!activeStreamSupportsMicrophone ||
                 !activeStreamUsesFramedProtocol ||
@@ -5610,6 +5626,7 @@ namespace DS4Windows
 
             lock (microphoneProcessingLock)
             {
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
                 bool muted = Volatile.Read(ref microphoneMuted) == 1;
                 IOpusDecoder decoder = microphoneDecoder;
                 if (decoder == null)
@@ -5639,7 +5656,7 @@ namespace DS4Windows
         }
 
         private void WriteMicrophoneSbcFrame(ushort sequence,
-            bool hasSequence, byte[] sbcFrame, int sbcFrameLength)
+            bool hasSequence, byte[] sbcFrame, int sbcFrameLength, long sourceGeneration)
         {
             if (!activeStreamSupportsMicrophone ||
                 !activeStreamUsesFramedProtocol ||
@@ -5651,6 +5668,7 @@ namespace DS4Windows
 
             lock (microphoneProcessingLock)
             {
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
                 // A prior stream write can fail after a complete 10 ms packet
                 // has been assembled. Flush it before examining the retried
                 // compressed frame; the sequence guard below then prevents a
@@ -5989,6 +6007,7 @@ namespace DS4Windows
                 preparedMicrophoneLengths[tail] = payload.Length;
                 preparedMicrophoneTimestamps[tail] = queuedAt;
                 preparedMicrophoneUsbRouteGenerations[tail] = usbRouteGeneration;
+                preparedMicrophoneSourceGenerations[tail] = Interlocked.Read(ref attachedMicrophoneGeneration);
                 preparedMicrophoneCount++;
             }
 
@@ -8339,6 +8358,7 @@ namespace DS4Windows
             if (!profileEnabled || Program.rootHub == null ||
                 deviceIndex >= Program.rootHub.DS4Controllers.Length)
             {
+                microphoneRecovery.Reset();
                 StopUsbMicrophoneBridge();
                 DetachBluetoothMicrophoneSource();
                 return;
@@ -8347,6 +8367,7 @@ namespace DS4Windows
             DS4Device source = Program.rootHub.DS4Controllers[deviceIndex];
             if (activeStreamSupportsMicrophone && ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(source))
             {
+                microphoneRecovery.Reset();
                 if (microphoneSourceDevice != null) DetachBluetoothMicrophoneSource();
                 UsbControllerMicrophoneBridge bridge = Volatile.Read(ref usbMicrophoneBridge);
                 if (bridge == null || !bridge.Matches(source, deviceIndex))
@@ -8372,8 +8393,9 @@ namespace DS4Windows
                     activeStreamSupportsMicrophone);
             bool requested = routeEligible &&
                 Volatile.Read(ref virtualMicrophoneInterfaceActive) == 1;
-            if (!requested)
+            if (!requested || source.IsRemoved || source.IsDisconnecting)
             {
+                microphoneRecovery.Reset();
                 if (profileEnabled &&
                     ControllerMicrophoneRoutePolicy
                         .SupportsVirtualMicrophoneOutput(outputType) &&
@@ -8407,6 +8429,13 @@ namespace DS4Windows
             }
             if (sourceAlreadyAttached)
             {
+                if (Interlocked.Read(ref attachedMicrophoneGeneration) !=
+                    Interlocked.Read(ref microphoneSourceGeneration))
+                {
+                    microphoneRecovery.Reset();
+                    DetachBluetoothMicrophoneSource();
+                    return;
+                }
                 MaintainBluetoothMicrophoneStreaming(source,
                     workerGeneration);
                 return;
@@ -8414,7 +8443,10 @@ namespace DS4Windows
 
             DetachBluetoothMicrophoneSource();
             if (!connected || workerGeneration != Interlocked.Read(
-                    ref microphoneWorkerGeneration))
+                    ref microphoneWorkerGeneration) ||
+                !IsVirtualMicrophoneInterfaceActive ||
+                !Global.DualSenseEnableMicrophonePassthrough[deviceIndex] ||
+                !ReferenceEquals(ResolveMicrophoneSource(deviceIndex), source))
             {
                 return;
             }
@@ -8433,7 +8465,8 @@ namespace DS4Windows
                 }
 
                 microphoneSourceDevice = source;
-                Interlocked.Increment(ref microphoneSourceGeneration);
+                Interlocked.Exchange(ref attachedMicrophoneGeneration,
+                    Interlocked.Increment(ref microphoneSourceGeneration));
                 if (source is DualSenseDevice attachedDualSense)
                 {
                     attachedDualSense.BluetoothMicrophoneOpusFrameReceived +=
@@ -8485,6 +8518,21 @@ namespace DS4Windows
                     hasArmedSource: lastArm != 0);
             LogMicrophoneHealthIfNeeded(source, now, healthStage,
                 lastCompressedRx, lastProcessed, lastSubmitted);
+            // Repeating "enable" cannot recover a controller waiting for a
+            // falling edge. Use the normal detach path once per receive outage.
+            // The next monitor pass rechecks the user setting, Windows demand
+            // and exact controller before enabling again.
+            if (source is DualSenseDevice dualSense &&
+                microphoneRecovery.ShouldRestart(dualSense, now, oneSecond,
+                    lastCompressedRx, Volatile.Read(ref microphoneMuted) != 0) &&
+                healthStage == MicrophonePipelineHealthStage.PhysicalReceiveStalled &&
+                lastCompressedRx == Interlocked.Read(ref lastMicrophoneCompressedRxTimestamp))
+            {
+                if (Global.VerboseStartupLogging)
+                    AppLogger.LogToGui($"VIIPER {viiperType} restarting Bluetooth microphone capture after missing input packets.", false);
+                DetachBluetoothMicrophoneSource();
+                return;
+            }
             if (healthStage == MicrophonePipelineHealthStage.Healthy)
             {
                 return;
@@ -8511,6 +8559,9 @@ namespace DS4Windows
                     workerGeneration == Interlocked.Read(
                         ref microphoneWorkerGeneration) &&
                     ReferenceEquals(microphoneSourceDevice, source) &&
+                    IsVirtualMicrophoneInterfaceActive &&
+                    Interlocked.Read(ref attachedMicrophoneGeneration) ==
+                        Interlocked.Read(ref microphoneSourceGeneration) &&
                     !source.IsRemoved && !source.IsDisconnecting;
             }
 
@@ -8936,6 +8987,13 @@ namespace DS4Windows
             }
             lock (microphoneProcessingLock)
             {
+                if (source != null)
+                {
+                    // Forget PCM already decoded for the retired capture.
+                    // An in-flight writer checks its generation separately.
+                    lock (preparedMicrophoneQueueLock)
+                        preparedMicrophoneHead = preparedMicrophoneCount = 0;
+                }
                 resetProcessor |= microphoneDecoder != null ||
                     microphoneSbcDecoder != null ||
                     dualShock4DecodedPcmFifoCount > 0 ||
@@ -9075,7 +9133,9 @@ namespace DS4Windows
                 }
                 while (sourceEpoch != Interlocked.Read(
                     ref microphoneControlEpoch));
-                bool desiredState = connected &&
+                bool desiredState = connected && IsVirtualMicrophoneInterfaceActive &&
+                    Interlocked.Read(ref attachedMicrophoneGeneration) ==
+                        Interlocked.Read(ref microphoneSourceGeneration) &&
                     ReferenceEquals(currentSource, source) &&
                     !source.IsRemoved && !source.IsDisconnecting;
                 if (desiredState == requestedState)
@@ -9111,18 +9171,16 @@ namespace DS4Windows
             long sourceGeneration;
             lock (microphoneSourceLock)
             {
-                if (!connected || !ReferenceEquals(source, microphoneSourceDevice))
-                {
+                sourceGeneration = Interlocked.Read(ref attachedMicrophoneGeneration);
+                if (!connected || !ReferenceEquals(source, microphoneSourceDevice) ||
+                    sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration))
                     return;
-                }
-                sourceGeneration = Interlocked.Read(
-                    ref microphoneSourceGeneration);
+                Interlocked.Exchange(ref lastMicrophoneCompressedRxTimestamp,
+                    Stopwatch.GetTimestamp());
             }
 
             Interlocked.Increment(ref microphoneCompressedFramesReceived);
             Interlocked.Increment(ref microphoneOpusFramesReceived);
-            Interlocked.Exchange(ref lastMicrophoneCompressedRxTimestamp,
-                Stopwatch.GetTimestamp());
             TryEnqueuePendingMicrophoneFrame(MicrophoneCodec.Opus,
                 opusFrame, DualSenseMicrophoneOpusFrameLength,
                 sourceGeneration: sourceGeneration);
@@ -9145,8 +9203,8 @@ namespace DS4Windows
                 {
                     return;
                 }
-                sourceGeneration = Interlocked.Read(
-                    ref microphoneSourceGeneration);
+                sourceGeneration = Interlocked.Read(ref attachedMicrophoneGeneration);
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
             }
 
             Interlocked.Increment(ref microphoneCompressedFramesReceived);
@@ -10627,6 +10685,45 @@ namespace DS4Windows
             }
 
             AppLogger.LogToGui($"VIIPER {viiperType} output stopped: {message}", true);
+        }
+    }
+
+    // Owned by the microphone monitor. Measure packet arrival, never audio
+    // amplitude: silence, suppression and a user mute are not transport faults.
+    internal sealed class DualSenseMicrophoneRecovery
+    {
+        private DualSenseDevice source;
+        private long lastActivity;
+        private bool restarted;
+
+        internal void Reset()
+        {
+            source = null;
+            restarted = false;
+        }
+
+        internal bool ShouldRestart(DualSenseDevice current, long now,
+            long timeout, long receivedAt, bool muted)
+        {
+            if (!ReferenceEquals(source, current) || muted)
+            {
+                source = current;
+                lastActivity = now;
+                restarted = false;
+                return false;
+            }
+
+            if (receivedAt > lastActivity)
+            {
+                lastActivity = receivedAt;
+                restarted = false;
+            }
+
+            if (restarted || now - lastActivity < timeout)
+                return false;
+
+            restarted = true;
+            return true;
         }
     }
 
