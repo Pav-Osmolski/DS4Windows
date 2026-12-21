@@ -66,8 +66,9 @@ namespace DS4WinWPF.DS4Forms
 
         public int DeviceIndex => deviceIndex;
 
-        public void SetDevice(int index)
+        public void SetDevice(int index, int contextIndex = -1)
         {
+            hapticsAudioNotice.Slot = ProfileEditor.ResolveReadingsDeviceIndex(index, contextIndex);
             deviceIndex = index >= 0 && index < Global.TEST_PROFILE_ITEM_COUNT ? index : -1;
             refreshPending = true;
             RefreshWhenVisible();

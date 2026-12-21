@@ -7290,4 +7290,18 @@
   <data name="RawControllerHint" xml:space="preserve"><value>Устройства Windows в порядке обнаружения. A = ось, POV = переключатель направлений.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Совместимые устройства не найдены.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput поддерживает четыре контроллера. Для других игроков попробуйте DualShock 4 или Generic Joystick, если игра их поддерживает.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Микрофон USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Звук USB-контроллера</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Включить микрофон</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Включить аудиоустройство</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Запись отключена. Включите её для передачи звука с микрофона контроллера.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Воспроизведение отключено. Оно нужно для тактильной отдачи даже с наушниками.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Включите воспроизведение звука контроллера.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Для тактильной отдачи нужны четыре канала. Проверьте формат звука Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Устройство отключено. Подключите его снова.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Устройство не найдено. Переподключите контроллер и проверьте звук Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Найдено несколько устройств. Проверьте звук Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Проверьте устройство в настройках звука Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Устройство включено. Повторный запуск звука.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Не удалось включить устройство. Проверьте звук Windows.</value></data>
 </root>

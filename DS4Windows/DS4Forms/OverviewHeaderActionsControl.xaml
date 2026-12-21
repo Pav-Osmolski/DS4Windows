@@ -82,7 +82,12 @@
                     BorderThickness="1" CornerRadius="6" Padding="14" Width="254" KeyboardNavigation.TabNavigation="Cycle"
                     TextElement.Foreground="{DynamicResource ForegroundColor}"
                     PreviewKeyDown="OverviewCustomization_PreviewKeyDown">
-                <ScrollViewer MaxHeight="540" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer x:Name="customizeScroll" MaxHeight="540" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource CompactVerticalScrollBarStyle}">
+                            <Setter Property="Margin" Value="8,0,0,0" />
+                        </Style>
+                    </ScrollViewer.Resources>
                     <StackPanel>
                         <TextBlock x:Name="overviewCustomizationTitle" Text="{lex:Loc Strings:OverviewCustomizeTitle}"
                                    FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />

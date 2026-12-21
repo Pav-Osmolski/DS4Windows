@@ -187,7 +187,7 @@ public sealed class ProfileAdvancedLayoutTests
         markup.SetAttributeValue(XNamespace.Xmlns + "localConvert", converters.NamespaceName);
         foreach (XElement converter in markup.Descendants().Where(e => e.Name.LocalName == "ControllerVolumePercentConverter"))
             converter.Name = converters + converter.Name.LocalName;
-        foreach (XElement editor in markup.Descendants().Where(e => e.Name.LocalName == "DualShock3PressureEditor"))
+        foreach (XElement editor in markup.Descendants().Where(e => e.Name.LocalName is "DualShock3PressureEditor" or "AudioDeviceNotice"))
             editor.Name = controls + editor.Name.LocalName;
         var strings = LocalizedSource.Load(Path.Combine(Path.GetDirectoryName(SourcePath())!, "..", "Translations", "Strings.resx"))
             .Descendants("data").ToDictionary(e => (string)e.Attribute("name"), e => e.Element("value")?.Value ?? "");

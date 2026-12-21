@@ -37,6 +37,8 @@ namespace DS4Windows
         private readonly object[] slotLocks = Enumerable.Range(0,
             ControllerCount).Select(_ => new object()).ToArray();
         private readonly SlotRuntime[] slots = new SlotRuntime[ControllerCount];
+        private readonly string[] lastStartErrors = new string[ControllerCount];
+        internal bool UsbStartFailed(int slot) => Volatile.Read(ref lastStartErrors[slot]) != null;
         private readonly NonBlockingRuntimeStatus<AudioHapticsRuntimeStatus>[] statusSnapshots =
             NonBlockingRuntimeStatus<AudioHapticsRuntimeStatus>.CreateSlots(ControllerCount,
                 AudioHapticsRuntimeStatus.Starting);
@@ -92,6 +94,7 @@ namespace DS4Windows
                 {
                     runtime.Start();
                     slots[slot] = runtime;
+                    lastStartErrors[slot] = null;
                     AppLogger.LogToGui(
                         $"Audio Haptics started for controller {slot + 1}: {runtime.SourceDisplayName}.",
                         false);
@@ -99,6 +102,8 @@ namespace DS4Windows
                 catch (Exception exception)
                 {
                     runtime.Dispose();
+                    if (lastStartErrors[slot] == exception.Message) return;
+                    lastStartErrors[slot] = exception.Message;
                     AppLogger.LogToGui(
                         $"Audio Haptics could not start for controller {slot + 1}: {exception.Message}",
                         true);
@@ -117,6 +122,7 @@ namespace DS4Windows
             {
                 SlotRuntime runtime = slots[slot];
                 slots[slot] = null;
+                lastStartErrors[slot] = null;
                 runtime?.Dispose();
             }
         }

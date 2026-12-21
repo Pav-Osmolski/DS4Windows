@@ -7276,4 +7276,18 @@ Varmuuskopiointi : </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Windows-laitteet havaitsemisjärjestyksessä. A = akseli, POV = suuntakytkin.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Yhteensopivia laitteita ei löytynyt.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput tukee neljää ohjainta. Kokeile useammalle pelaajalle DualShock 4- tai Generic Joystick -ohjainta, jos peli tukee sitä.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-mikrofoni</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB-ohjaimen ääni</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Ota mikrofoni käyttöön</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Ota äänilaite käyttöön</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Tallennus ei ole käytössä. Ota se käyttöön mikrofonin äänen välitystä varten.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Toisto ei ole käytössä. Tuntopalaute edellyttää sitä myös kuulokkeilla.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Ota toisto käyttöön ohjaimen ääntä varten.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Tuntopalaute vaatii neljä kanavaa. Tarkista Windowsin äänimuoto.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Laite irrotettu. Yhdistä se uudelleen.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Laite puuttuu. Yhdistä ohjain uudelleen ja tarkista Windowsin ääniasetukset.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Useita sopivia laitteita. Tarkista Windowsin ääniasetukset.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Tarkista laite Windowsin ääniasetuksista.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Laite käytössä. Ääntä yritetään käynnistää uudelleen.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Käyttöönotto epäonnistui. Tarkista Windowsin ääniasetukset.</value></data>
 </root>

@@ -7250,4 +7250,18 @@ Il backup: </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Dispositivi Windows in ordine di rilevamento. A = asse, POV = croce direzionale.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Nessun dispositivo compatibile rilevato.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput supporta quattro controller. Per altri giocatori prova DualShock 4 o Generic Joystick se il gioco lo consente.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Microfono USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio controller USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Attiva microfono</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Attiva dispositivo audio</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Registrazione disattivata. Attivala per inoltrare il microfono del controller.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Riproduzione disattivata. Il feedback aptico la richiede anche con le cuffie.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Riproduzione disattivata. Attivala per l’audio del controller.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Il feedback aptico richiede quattro canali. Controlla il formato audio di Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Dispositivo disconnesso. Ricollegalo.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Dispositivo mancante. Ricollega il controller e controlla l’audio di Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Più dispositivi corrispondenti. Controlla l’audio di Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Verifica il dispositivo nelle impostazioni audio di Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Dispositivo attivato. Nuovo tentativo audio.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Attivazione non riuscita. Controlla l’audio di Windows.</value></data>
 </root>

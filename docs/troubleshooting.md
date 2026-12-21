@@ -191,6 +191,10 @@ For **Settings → Controllers → Battery alerts**, check the selected device, 
 
 ### DualSense haptics stop after disabling a Windows audio device
 
+Select the affected controller on **Overview** and choose **Enable audio device**
+if offered. [Controller audio recovery](controller-audio.md#recover-a-disabled-controller-audio-device)
+also covers USB audio and microphone forwarding. To check manually, follow these steps.
+
 1. In **Windows Sound settings → More sound settings → Playback**, right-click the list and enable **Show Disabled Devices**. You can also open it with `mmsys.cpl`.
 2. Enable **DS4Windows Controller N Audio** for the affected virtual DualSense or Edge. Games send native haptics through this playback device over USB or Bluetooth.
 3. Keep your usual speakers or headphones as **Default Device** and **Default Communications Device**. If the game has its own controller audio selector, assign the matching controller device there. Restart the game if it needs to discover the device again.

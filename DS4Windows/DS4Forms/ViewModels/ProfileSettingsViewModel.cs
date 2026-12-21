@@ -4530,7 +4530,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         {
             if (editorRetired || discoveryStarted) return;
             discoveryStarted = true;
-            _ = ObserveDiscoveryAsync(RefreshAudioEndpointChoicesAsync);
+            _ = ObserveDiscoveryAsync(() => RefreshAudioEndpointChoicesAsync(false));
             _ = ObserveDiscoveryAsync(() => RefreshUsbPollingAsync(discoveryControllerPath,
                 discoveryVendorId, discoveryProductId));
         }
@@ -4545,10 +4545,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
-        private async System.Threading.Tasks.Task RefreshAudioEndpointChoicesAsync()
+        internal void RefreshEditorAudioDevices() => _ = ObserveDiscoveryAsync(() => RefreshAudioEndpointChoicesAsync(true));
+
+        private async System.Threading.Tasks.Task RefreshAudioEndpointChoicesAsync(bool force)
         {
             if (editorRetired) return;
-            await AudioEndpointChoiceCache.RefreshAsync().ConfigureAwait(false);
+            await AudioEndpointChoiceCache.RefreshAsync(force).ConfigureAwait(false);
 
             System.Windows.Threading.Dispatcher dispatcher =
                 Application.Current?.Dispatcher;

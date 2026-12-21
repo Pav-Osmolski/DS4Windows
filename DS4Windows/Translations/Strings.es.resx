@@ -7252,4 +7252,18 @@ El backup: </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Dispositivos de Windows por orden de detección. A = eje, POV = cruceta.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>No se detectaron dispositivos compatibles.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>XInput admite cuatro mandos. Para más jugadores, prueba DualShock 4 o Generic Joystick si el juego es compatible.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Micrófono USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio del mando USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Activar micrófono</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Activar dispositivo de audio</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Grabación desactivada. Actívala para transmitir el micrófono del mando.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Reproducción desactivada. La respuesta háptica la necesita incluso con auriculares.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Reproducción desactivada. Actívala para el audio del mando.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>La respuesta háptica requiere cuatro canales. Revisa el formato de audio de Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Dispositivo desconectado. Vuelve a conectarlo.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>No se encuentra el dispositivo. Reconecta el mando y revisa el sonido de Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Hay varios dispositivos posibles. Revisa el sonido de Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Comprueba el dispositivo en Sonido de Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Dispositivo activado. Reintentando el audio.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>No se pudo activar. Revisa el sonido de Windows.</value></data>
 </root>

@@ -3630,6 +3630,7 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedAudioNav, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid Margin="0,0,12,8">
                                 <StackPanel Visibility="{Binding ShowPlayStationControllerSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <local:AudioDeviceNotice x:Name="advancedAudioNotice" />
                                     <StackPanel Visibility="{Binding ShowControllerAudioSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
                                         <TextBlock Text="{Binding ControllerAudioHeader}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{Binding ControllerAudioDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />

@@ -7250,4 +7250,18 @@ A háttérben: </value>
   <data name="RawControllerHint" xml:space="preserve"><value>Windows-eszközök észlelési sorrendben. A = tengely, POV = iránykapcsoló.</value></data>
   <data name="NoRawControllers" xml:space="preserve"><value>Nincs észlelt kompatibilis eszköz.</value></data>
   <data name="XboxSlotWarning" xml:space="preserve"><value>Az XInput négy kontrollert támogat. Több játékoshoz próbáld ki a DualShock 4 vagy Generic Joystick módot, ha a játék támogatja.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-mikrofon</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB-vezérlő hangja</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Mikrofon engedélyezése</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Hangeszköz engedélyezése</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>A felvétel le van tiltva. Engedélyezze a mikrofon hangjának továbbításához.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>A lejátszás le van tiltva. A haptikus visszajelzéshez fejhallgatóval is szükséges.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Engedélyezze a lejátszást a vezérlő hangjához.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>A haptikus visszajelzés négy csatornát igényel. Ellenőrizze a Windows hangformátumát.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Az eszköz levált. Csatlakoztassa újra.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Hiányzó eszköz. Csatlakoztassa újra a vezérlőt és ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Több megfelelő eszköz van. Ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Ellenőrizze az eszközt a Windows hangbeállításaiban.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Eszköz engedélyezve. A hang újraindítása folyamatban.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Sikertelen engedélyezés. Ellenőrizze a Windows hangbeállításait.</value></data>
 </root>
