@@ -7193,7 +7193,48 @@ O backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Bloquear a posição dos cartões</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Arraste para mover o cartão</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Os quadrados mostram a aceleração medida e os anéis a saída X/Z. O giroscópio e o eixo Y mostram apenas a entrada.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>O quadrado mostra a entrada e o anel a saída do perfil. O vermelho indica zonas mortas e desvio.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>O quadrado colorido mostra a entrada e o cinzento mostra a saída do perfil. O vermelho indica zonas mortas e desvio.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Entrada X/Z e saída do perfil</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Ligue um DualShock 3 no modo SXS para ver a pressão dos botões.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Comparar</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Comparar perfis</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Criar um perfil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Editar o perfil selecionado</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Copiar o perfil selecionado</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Mudar o nome do perfil selecionado</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Eliminar o perfil selecionado</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Definições de fábrica</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Mostrar apenas diferenças</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Procurar duplicados</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Copiar diferenças</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Trocar perfis</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Diferenças</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Definições idênticas</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Não foram encontrados duplicados</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Não foi possível comparar</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Não foi possível copiar. Tente novamente.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Utilizado por</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Troca por gesto</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Todas as ações já estão instaladas. Não foram feitas alterações.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importar {0} novas ações? Os perfis com estes nomes de ações podem executá-las de imediato, incluindo macros e programas. Importe apenas ficheiros de confiança.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>As ações existentes mantêm as atribuições. Verifique e selecione manualmente as cópias com novos nomes.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrar</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrar do DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Escolha a pasta de dados antiga com Profiles e Actions.xml. Os perfis em conflito terão um novo nome.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Perfis associados aos comandos</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Definições dos comandos</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Janela e notificações</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Pré-visualizar</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Escolha outra pasta de dados.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ignorado</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Mantido</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Ações em falta</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Rever</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programa indisponível</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Verifique os ficheiros e repita a pré-visualização.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nada a importar</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importe apenas ficheiros de confiança. Os perfis podem executar macros e programas de imediato.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migração concluída. Pasta de cópias de segurança</value></data>
 </root>

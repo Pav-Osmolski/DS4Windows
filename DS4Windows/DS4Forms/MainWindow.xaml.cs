@@ -210,6 +210,7 @@ namespace DS4WinWPF.DS4Forms
                 Filter = ProfileMatchesSearch,
             };
             profilesListBox.ItemsSource = profilesCollectionView;
+            StartProfileMonitoring();
 
             conLvViewModel = new ControllerListViewModel(App.rootHub, profileListHolder);
             footerControl.UpdateControllerCount(conLvViewModel.ControllerCol.Count);
@@ -1511,7 +1512,7 @@ Suspend support not enabled.", true);
                 settingsStorageControl.BeforeChange = BeforeSettingsLocationChange;
                 settingsStorageControl.CloseRequested = RequestApplicationShutdown;
                 settingsStorageControl.Refresh();
-                foreach (var profile in profileListHolder.ProfileListCol) profile.RefreshMetadata();
+                RefreshProfileDirectory();
             }
         }
 
@@ -1999,6 +2000,13 @@ Suspend support not enabled.", true);
             }
         }
 
+        private void CompareProfBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (profilesListBox.SelectedItem is not ProfileEntity selected) return;
+            new ProfileCompareWindow(profileListHolder.ProfileListCol, selected, autoProfileHolder)
+                { Owner = this }.ShowDialog();
+        }
+
         private void ProfilesListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (dupBoxBar != null) dupBoxBar.Visibility = Visibility.Collapsed;
@@ -2009,6 +2017,7 @@ Suspend support not enabled.", true);
             deleteProfBtn.IsEnabled = hasSelection;
             renameProfBtn.IsEnabled = hasSelection && (profilesListBox.SelectedItem as ProfileEntity)?.Name != "Default";
             dupProfBtn.IsEnabled = hasSelection;
+            compareProfBtn.IsEnabled = hasSelection;
             importProfBtn.IsEnabled = true;
             exportProfBtn.IsEnabled = hasSelection;
         }
@@ -2260,6 +2269,7 @@ Suspend support not enabled.", true);
         private void MainDS4Window_Closed(object sender, EventArgs e)
         {
             mainWindowClosed = true;
+            StopProfileMonitoring();
             KeyboardSpecialActionInput.Stop();
             controllerSupportNoticesClosed = true;
             App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
@@ -3719,7 +3729,7 @@ Suspend support not enabled.", true);
         private void ImportProfBtn_Click(object sender, RoutedEventArgs e)
         {
             if (!RequireWritableProfiles()) return;
-            OpenFileDialog dialog = new OpenFileDialog();
+            OpenFileDialog dialog = new OpenFileDialog { Multiselect = true };
             dialog.AddExtension = true;
             dialog.DefaultExt = ".xml";
             dialog.Filter = global::DS4Windows.UiText.FileFilter("DS4Windows Profile (*.xml)|*.xml");
@@ -3739,12 +3749,10 @@ Suspend support not enabled.", true);
                         "DS4Windows", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) continue;
                     try
                     {
-                        var document = new System.Xml.XmlDocument { XmlResolver = null };
-                        using var reader = System.Xml.XmlReader.Create(dialog.FileNames[i],
-                            new System.Xml.XmlReaderSettings { DtdProcessing = System.Xml.DtdProcessing.Prohibit, XmlResolver = null });
-                        document.Load(reader);
-                        if (document.DocumentElement?.Name != "DS4Windows") throw new IOException(UiText.Get("This file is not a DS4Windows profile."));
-                        byte[] bytes = File.ReadAllBytes(dialog.FileNames[i]);
+                        byte[] bytes = LegacyProfile.Read(files[i]);
+                        var xml = DS4Windows.DS4Control.PreparedProfileLoad.ReadMigratedXml(new MemoryStream(bytes), out _);
+                        DS4Windows.DS4Control.PreparedProfileLoad.Validate(xml, Global.TEST_PROFILE_INDEX);
+                        LegacyProfile.BackupBeforeChange(destination);
                         string temporary = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
                         try { File.WriteAllBytes(temporary, bytes); File.Move(temporary, destination, true); }
                         finally { if (File.Exists(temporary)) File.Delete(temporary); }
@@ -3752,9 +3760,10 @@ Suspend support not enabled.", true);
                             profileListHolder.AddProfileSort(basename);
                         else profileListHolder.ProfileListCol.First(item => item.Name.Equals(basename, StringComparison.OrdinalIgnoreCase)).FireSaved();
                     }
-                    catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Xml.XmlException)
+                    catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Xml.XmlException or InvalidDataException or InvalidOperationException or FormatException or OverflowException or ArgumentException or IndexOutOfRangeException)
                     { MessageBox.Show(this, error.Message, "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Warning); }
                 }
+                UpdateMissingActions();
             }
         }
 

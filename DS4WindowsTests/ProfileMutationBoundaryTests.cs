@@ -859,6 +859,8 @@ public class ProfileMutationBoundaryTests
         Assert.IsTrue(Global.TryLoadAutoProfile(Slot, source, "Candidate", false, fixture.Service));
         Assert.IsTrue(source.FireReport);
         Assert.AreNotEqual(original, File.ReadAllText(fixture.Path));
+        var backups = System.IO.Path.Combine(Global.appdatapath, "Backups", "Legacy Profiles");
+        Assert.AreEqual(original, File.ReadAllText(Directory.GetFiles(backups, "Candidate.xml", SearchOption.AllDirectories).Single()));
         StringAssert.Contains(File.ReadAllText(fixture.Path), "config_version=\"5\"");
     }
 
@@ -1125,6 +1127,8 @@ public class ProfileMutationBoundaryTests
             File.Delete(Path);
             if (otherPath != null) File.Delete(otherPath);
             Directory.Delete(profiles);
+            var backups = System.IO.Path.Combine(directory, "Backups");
+            if (Directory.Exists(backups)) Directory.Delete(backups, recursive: true);
             Directory.Delete(directory);
         }
     }

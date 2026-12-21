@@ -7197,7 +7197,48 @@ Backup : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>قفل مواضع البطاقات</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>اسحب لنقل البطاقة</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>تُظهر المربعات دخل التسارع والحلقات خرج X/Z. يعرض الجيروسكوب والمحور Y الدخل فقط.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>المربع للدخل والحلقة للخرج بعد تطبيق ملف التعريف. يشير الأحمر إلى المناطق الميتة والانحراف.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>يعرض المربع الملوّن الإدخال ويعرض المربع الرمادي إخراج ملف التعريف. يشير الأحمر إلى المناطق الميتة والانحراف.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>دخل X/Z وخرج ملف التعريف</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>وصّل DualShock 3 في وضع SXS لعرض ضغط الأزرار.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>مقارنة الملفات الشخصية</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>إنشاء ملف شخصي</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>تحرير الملف المحدد</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>نسخ الملف المحدد</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>إعادة تسمية الملف المحدد</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>حذف الملف المحدد</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>إعدادات المصنع</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>عرض الاختلافات فقط</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>البحث عن التكرارات</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>نسخ الاختلافات</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>تبديل الملفين</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>الاختلافات</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>إعدادات متطابقة</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>لم يُعثر على تكرارات</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>تعذرت المقارنة</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>تم النسخ</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>تعذر النسخ. حاول مجددًا.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>مستخدم بواسطة</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>تبديل الملفات بالسحب</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>جميع الإجراءات مثبتة بالفعل. لم يتم إجراء أي تغييرات.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>هل تريد استيراد {0} من الإجراءات الجديدة؟ يمكن لملفات التعريف التي تحتوي على هذه الأسماء تشغيلها فورًا، بما في ذلك وحدات الماكرو والبرامج. استورد الملفات الموثوقة فقط.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>تحتفظ الإجراءات الحالية بتعييناتها. راجع النسخ التي تغيرت أسماؤها وحددها يدويًا.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>ترحيل</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>الترحيل من DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>اختر مجلد البيانات القديم الذي يضم Profiles وActions.xml. تُعاد تسمية الملفات الشخصية المتعارضة.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>روابط الملفات الشخصية بأجهزة التحكم</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>إعدادات أجهزة التحكم</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>إعدادات النوافذ والإشعارات</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>معاينة</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>اختر مجلد بيانات آخر.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>تم التخطي</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>تم الاحتفاظ</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>إضافة</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>إجراءات مفقودة</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>مراجعة</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>البرنامج غير متاح</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>تحقق من الملفات وأعد المعاينة.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>لا شيء لاستيراده</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>استورد الملفات الموثوقة فقط. يمكن للملفات الشخصية تشغيل برامج ووحدات ماكرو فورًا.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>اكتمل الترحيل. مجلد النسخ الاحتياطية</value></data>
 </root>

@@ -145,7 +145,15 @@ public sealed class DualSenseManualDisconnectTests
         if (expected) Assert.IsTrue(device.RequestedRemoval);
     }
 
-    private static void RunSpecialAction(DS4Device device, int slot, bool optionsPressed = true)
+    [TestMethod]
+    public void ImportedAssignmentAfterUnselectedActionsWorksOnTheFirstPress()
+    {
+        var device = new NoHidDevice(ConnectionType.BT, true, false);
+        RunSpecialAction(device, 2, import: true);
+        Assert.AreEqual(1, device.DisconnectCalls);
+    }
+
+    private static void RunSpecialAction(DS4Device device, int slot, bool optionsPressed = true, bool import = false)
     {
         // Exercise the real action dispatcher with isolated in-memory profiles.
         // The selected action contains no awaits, file writes or native input.
@@ -157,9 +165,20 @@ public sealed class DualSenseManualDisconnectTests
             storeField.SetValue(null, new BackingStore());
             Mapping.actionDone = new();
             var action = new SpecialAction("Synthetic disconnect", "PS/Options", "DisconnectBT", "0");
-            Global.GetActions().Add(action);
             Global.store.profileActions[slot].Add(action.name);
-            Global.CalculateProfileActionDicts(slot);
+            if (import)
+            {
+                Global.CalculateProfileActionDicts(slot);
+                Assert.AreEqual(-1, Global.GetProfileActionIndexOf(slot, action.name));
+                var unused = Enumerable.Range(0, 10).Select(i => new SpecialAction("Other " + i, "Cross", "Key", "65"));
+                Global.AppendImportedActions(unused.Append(action));
+                Assert.AreEqual(10, Global.GetProfileActionIndexOf(slot, action.name));
+            }
+            else
+            {
+                Global.GetActions().Add(action);
+                Global.CalculateProfileActionDicts(slot);
+            }
             var control = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
             control.DS4Controllers = new DS4Device[Global.MAX_DS4_CONTROLLER_COUNT];
             control.DS4Controllers[slot] = device;
@@ -175,6 +194,7 @@ public sealed class DualSenseManualDisconnectTests
         {
             Mapping.actionDone = previousActions;
             storeField.SetValue(null, previousStore);
+            if (import) KeyboardSpecialActionInput.Configure(Global.GetActions());
         }
     }
 

@@ -77,15 +77,21 @@ Settings may be in `%APPDATA%\DS4Windows` or beside the application. Check both 
 
 ### Moving from another fork
 
-1. **Back up profiles and settings.** Check `%APPDATA%\DS4Windows` and the old application folder, including any `portable-data` folder.
-2. **Stop the old copy.** Disable its startup entry, close games, and exit DS4Windows and VIIPER from their tray menus. Remove shortcuts that still launch the old copy.
-3. **Start with fresh program files.** Uninstall an installed fork through Windows **Installed apps**. Keep an old portable copy as a backup and extract the new one into a separate folder.
-4. **Install the matching backend and drivers.** Use this fork’s Setup EXE or complete the driver prompts from the portable copy. Follow any USB/IP restart instructions below.
-5. **Test with fresh settings.** A fresh app folder can still load settings from `%APPDATA%\DS4Windows`. If it does, close the app and rename that settings folder to keep it as a backup. Leave the old portable settings with their backup.
-6. **Restore individual profiles first.** Copy the individual XML files from the backup’s `Profiles` folder. `Profiles.xml` at the root stores application settings. Recreate linked profiles, Auto Profiles and permanent Output Slots assignments as needed. Test after each change.
-7. **Test each controller alone, then together.** If you use Joy-Cons, try connecting them after another controller is active. Enable startup for the new copy once setup works.
+If you use **Ryochan7’s DS4Windows 3.3.3 with ViGEmBus**, you can try this fork
+with a copy of your profiles. This fork uses its bundled VIIPER and USB/IP
+for virtual controllers. You can leave ViGEmBus installed for your old copy.
 
-Keep the old program files and driver installers in the backup folder. Reuse the new package’s matching app, updater and backend.
+1. **Close the old copy and back up the whole data folder.** Disable its startup entry, close your games and exit DS4Windows from the tray. If you used AppData, press <kbd>Win</kbd> + <kbd>R</kbd> and enter `%APPDATA%\DS4Windows`. If you used the program folder, look beside the old `DS4Windows.exe`. Copy the folder containing `Profiles` and `Actions.xml` to a separate backup location. Include `Auto Profiles.xml` and `LinkedProfiles.xml` if present.
+2. **Keep the two copies separate.** A new program folder can still use the same AppData. If the old copy uses AppData, rename that folder to a unique backup name while both apps are closed, before starting the new copy. Extract the [portable ZIP](#portable-zip) into a new writable folder and choose **Program folder** when prompted to keep test settings beside the new EXE. For an installed copy, use Setup and let it create fresh AppData. Check the active folder under **Profiles > Settings & profiles** before importing.
+3. **Set up virtual controllers.** Complete any driver prompts and restart Windows if requested. Exit any other running VIIPER copy. Use the backend supplied with this fork.
+4. **Open Profiles > Migrate** and select the backup folder that contains `Profiles`. Choose **Preview**, review conflicts, macros and programs, then select **Import** only if you trust the files. [What gets migrated and how conflicts are handled](profile-editor.md#migrate-a-folder)
+5. **Check the result.** Select the imported profile in **Controllers**, check **Profile Editor > Special Actions** and test one controller before trying several. Check game rules in **Auto Profiles** and set up permanent **Output Slots** separately if needed. Enable startup for the new copy once you are happy with it.
+
+Already copied the XML files? Check **Profiles > Missing actions** and follow
+[the individual import steps](profile-editor.md#import-or-copy-profiles-individually).
+To go back, exit the new copy first. If you renamed the old AppData folder,
+move any new settings aside before restoring the old folder’s original name.
+Run only one copy at a time.
 
 #### Existing USB/IP drivers
 

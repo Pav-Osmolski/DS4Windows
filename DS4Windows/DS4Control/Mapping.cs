@@ -5065,15 +5065,18 @@ namespace DS4Windows
                     string actionname = profileActions[actionIndex];
                     SpecialAction action = GetProfileAction(device, actionname);
                     int index = GetProfileActionIndexOf(device, actionname);
-                    if (action == null || (action.typeID == SpecialAction.ActionTypeId.MultiAction) != (actionPhase == 0))
+                    if (action == null || (uint)index >= (uint)totalActionCount ||
+                        (action.typeID == SpecialAction.ActionTypeId.MultiAction) != (actionPhase == 0))
                         continue;
 
-                    if (actionDoneCount < index + 1)
+                    // A migrated profile may enable only the last action in a large file.
+                    // Its state must exist on the first press, even with gaps in the list.
+                    while (actionDoneCount <= index)
                     {
                         actionDone.Add(new ActionState());
                         actionDoneCount++;
                     }
-                    else if (actionDoneCount > totalActionCount)
+                    if (actionDoneCount > totalActionCount)
                     {
                         actionDone.RemoveAt(actionDoneCount - 1);
                         actionDoneCount--;

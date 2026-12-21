@@ -1,0 +1,137 @@
+<Window x:Class="DS4WinWPF.DS4Forms.ProfileCompareWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
+        lex:ResxLocalizationProvider.DefaultDictionary="Strings"
+        Title="{lex:Loc ProfileCompareTitle}" Width="920" Height="660" MinWidth="650" MinHeight="440"
+        WindowStartupLocation="CenterOwner" Style="{DynamicResource WindowStyle}"
+        Background="{DynamicResource SurfaceBackgroundColor}" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="Cell" TargetType="TextBlock">
+            <Setter Property="Margin" Value="8,8,12,8"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
+        </Style>
+        <Style x:Key="ValueCell" TargetType="TextBlock" BasedOn="{StaticResource Cell}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Changed}" Value="True">
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12">
+            <Button x:Name="mode" DockPanel.Dock="Right" Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                    Content="{lex:Loc ProfileFindDuplicates}" Click="ToggleMode"/>
+            <TextBlock x:Name="heading" Style="{DynamicResource BridgeSectionTitleStyle}"
+                       Text="{lex:Loc ProfileCompareTitle}" FontSize="21" VerticalAlignment="Center"/>
+        </DockPanel>
+        <StackPanel x:Name="filters" Grid.Row="1">
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="left" Style="{DynamicResource BridgeProfileComboBoxStyle}" Width="Auto"
+                          AutomationProperties.Name="{lex:Loc OverviewLeftColumn}" DisplayMemberPath="Name"/>
+                <Button Grid.Column="1" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="8,0"
+                        FontFamily="Segoe MDL2 Assets" Content="&#xE8AB;" Click="Swap"
+                        ToolTip="{lex:Loc ProfileSwap}" AutomationProperties.Name="{lex:Loc ProfileSwap}"/>
+                <ComboBox x:Name="right" Grid.Column="2" Style="{DynamicResource BridgeProfileComboBoxStyle}" Width="Auto"
+                          AutomationProperties.Name="{lex:Loc OverviewRightColumn}" DisplayMemberPath="Name"/>
+            </Grid>
+            <DockPanel>
+                <CheckBox x:Name="onlyChanges" DockPanel.Dock="Right" IsChecked="True" Margin="16,0,0,0"
+                          VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"
+                          Content="{lex:Loc ProfileOnlyChanges}" Click="FilterChanged"/>
+                <Grid>
+                    <TextBox x:Name="search" Style="{DynamicResource TextBoxStyle}" MinHeight="34"
+                             Padding="8,4" VerticalContentAlignment="Center" TextChanged="FilterChanged"
+                             AutomationProperties.Name="{lex:Loc Strings:UI_57054C5A04BEAFFF}"/>
+                    <TextBlock IsHitTestVisible="False" Margin="11,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedForegroundColor}" Text="{lex:Loc Strings:UI_57054C5A04BEAFFF}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=search}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger></Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </DockPanel>
+        </StackPanel>
+        <Grid Grid.Row="2" Margin="0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/><ColumnDefinition/><ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="summary" TextWrapping="Wrap" MaxHeight="72" Grid.ColumnSpan="3"
+                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource MutedForegroundColor}" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock Grid.Column="1" x:Name="leftHeader" Text="{Binding SelectedItem.Name, ElementName=left}"
+                       TextTrimming="CharacterEllipsis" FontWeight="SemiBold" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <TextBlock Grid.Column="2" x:Name="rightHeader" Text="{Binding SelectedItem.Name, ElementName=right}"
+                       TextTrimming="CharacterEllipsis" FontWeight="SemiBold" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        </Grid>
+        <ScrollViewer x:Name="results" Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <ItemsControl x:Name="sections">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{DynamicResource BridgeCardStyle}" Padding="12,10" Margin="0,0,6,10">
+                                <Expander IsExpanded="True">
+                                    <Expander.Header>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"
+                                                   Foreground="{DynamicResource ForegroundColor}"/>
+                                    </Expander.Header>
+                                    <ItemsControl ItemsSource="{Binding Rows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderThickness="3,0,0,0" Margin="0,1">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Changed}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource RaisedBackgroundColor}"/>
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="1.2*"/><ColumnDefinition/><ColumnDefinition/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Style="{StaticResource Cell}" Text="{Binding Label}" ToolTip="{Binding Key}"/>
+                                                        <TextBlock Grid.Column="1" Style="{StaticResource ValueCell}" Text="{Binding Left}"/>
+                                                        <TextBlock Grid.Column="2" Style="{StaticResource ValueCell}" Text="{Binding Right}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel x:Name="duplicateGroups"/>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Row="4" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Right" Style="{DynamicResource BridgeSecondaryButtonStyle}" MinWidth="90"
+                    Content="{lex:Loc Close}" IsCancel="True"/>
+            <Button x:Name="copy" DockPanel.Dock="Left" Style="{DynamicResource BridgePrimaryButtonStyle}"
+                    Content="{lex:Loc ProfileCopyChanges}" IsEnabled="False" Click="Copy"/>
+            <TextBlock x:Name="notice" Style="{StaticResource Cell}" AutomationProperties.LiveSetting="Polite"/>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -8693,7 +8693,7 @@ X axis: {0}, Y axis: {1}</value>
     <value>Squares show acceleration input. Rings show X/Z output. Gyro and Y show input only.</value>
   </data>
   <data name="ReadingsMarkerGuide" xml:space="preserve">
-    <value>The square shows input and the ring shows profile output. Red marks dead zones and drift.</value>
+    <value>The coloured square shows input and the grey square shows profile output. Red marks dead zones and drift.</value>
   </data>
   <data name="ReadingsMotionComparison" xml:space="preserve">
     <value>X/Z input and profile output</value>
@@ -8917,4 +8917,45 @@ X axis: {0}, Y axis: {1}</value>
   <data name="OverviewRightColumn" xml:space="preserve"><value>Right column</value></data>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lock card positions</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Drag to move card</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Compare</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Compare profiles</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Create a profile</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Edit the selected profile</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Copy the selected profile</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Rename the selected profile</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Delete the selected profile</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Factory defaults</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Show differences only</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Find duplicates</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Copy differences</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Swap profiles</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Differences</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identical settings</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>No duplicates found</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Could not compare</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Copied</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Could not copy. Try again.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Used by</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Swipe profiles</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>All actions are already installed. No changes were made.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Import {0} new actions? Profiles that list these names can run them immediately, including macros and programs. Only import files you trust.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Existing actions keep their assignments. Review and select renamed copies manually.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrate</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrate from DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Choose your old data folder containing Profiles and Actions.xml. Conflicting profiles get a new name.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Controller profile links</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Controller settings</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Window and notification settings</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Preview</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Choose a different data folder.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Skipped</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Kept</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Missing actions</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Review</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program unavailable</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Check the files and preview again.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nothing to import</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Only import trusted files. Profiles can run macros and programs immediately.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migration complete. Backup folder</value></data>
 </root>

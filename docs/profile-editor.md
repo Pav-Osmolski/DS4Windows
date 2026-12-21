@@ -54,8 +54,9 @@ or a combination of both.
 
 Choose **New Action**, give it a descriptive name, select its trigger combination
 and configure the action. Then check its **Enabled** box for this profile.
-Select a row to **Edit Action** or **Remove Action**; use **Export actions** to
-share or back up an export. Save the profile after changing its enabled actions.
+Select a row to **Edit Action** or **Remove Action**. Use **Export actions** to
+back up definitions and **Import actions** to load them. Save the profile after
+changing its enabled actions.
 
 Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
 including letters, modifiers, F1 to F24, numpad and media keys.
@@ -64,7 +65,8 @@ with a controller button to target the controller that presses the button. The
 keys still reach other apps. Trigger sections start collapsed and
 remember which ones you open.
 
-Double-click an action row to edit it. Use **Move Up / Move Down** to arrange
+Hover over a shortened name, trigger or action to see the full text.
+Double-click a row to edit it. Use **Move Up / Move Down** to arrange
 selected rows, or click **Name**, **Trigger** or **Action** headings to sort;
 click again to reverse the direction. The app remembers this display order for
 the installation. Enabled actions and their execution order remain separate
@@ -72,12 +74,6 @@ from list organisation. Checkboxes still enable/disable actions rather than
 opening the editor ([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
 
 ![Edit Action with trigger buttons, action settings and Save and Cancel controls](images/site/profile-editor-special-actions-edit-action.webp)
-
-**Import actions** reads an exported `Actions.xml` file without replacing your
-existing actions. Duplicate names receive an imported suffix; a copy of the
-previous action file is kept beside `Actions.xml` as a `.before-import-….bak`
-file. Imported actions are disabled until you enable them for a profile. Review
-program-launch and macro actions before enabling them.
 
 For a **Multi-action button**, record any combination of single-tap, hold,
 double-tap and optional triple-tap macros. **Hold for** sets the hold duration
@@ -111,6 +107,69 @@ game button does not disconnect the controller accidentally. Test combinations
 for conflicts with your game. Read any Trigger Lab protection notice before
 combining actions that also control triggers.
 
+### Moving Special Actions from Ryochan7
+
+Keep a copy of your old data folder and close the old DS4Windows first.
+`Actions.xml` defines the actions. Each file in `Profiles` lists the actions
+enabled for that profile. If an earlier save removed those names, you need
+the original profile to recover its selections.
+
+#### Migrate a folder
+
+If you are switching from Ryochan7, [set up separate data folders first](getting-started.md#moving-from-another-fork).
+Use **Back up all** under **Profiles > Settings & profiles** if you also want
+a complete snapshot of your current settings. The toolbar’s **Migrate** button
+imports from a folder. **Restore backup** takes a ZIP created by **Back up all**.
+
+1. Open **Profiles > Migrate**. Select the old data folder
+   containing `Profiles` and `Actions.xml`. Use a backup if both copies share
+   the same AppData folder.
+2. Choose what to bring over. Profiles, Special Actions, Auto Profiles and
+   controller links are selected by default. Controller settings and window
+   and notification settings are optional. The latter includes start minimised,
+   minimise to taskbar, minimise on close, profile change notifications and
+   latency flashes. Startup tasks, drivers and network settings stay unchanged.
+3. Select **Preview**. Check the names, missing actions, programs and macros.
+   Changing any selection requires a new preview. Only import files you trust.
+   An active profile can run matching actions as soon as you confirm.
+4. Select **Import** and confirm. Check the result in **Profile Editor >
+   Special Actions**. Reconnect controllers to pick up imported device settings.
+
+The assistant leaves the source untouched. It keeps existing rules, links and
+device entries when they conflict. It reuses identical profiles and actions.
+Different items with the same name get a suffix such as `(imported 1)`.
+Incoming references follow the renamed copies. Existing assignments stay
+with the originals. Replaced data files are backed up in
+`Backups/Migration-…` in the current data folder.
+
+For example, if both folders contain different profiles named `Default`, the
+old one becomes `Default (imported 1)` when that name is available. A new game
+rule from the backup will use that copy. Select **Compare** on the Profiles
+page to check the differences. If the preview shows a missing program, check
+its path before using the profile. If a destination changes during review,
+preview again before importing.
+
+#### Import or copy profiles individually
+
+Use **Profiles > Import** or copy the old XML files into the current
+`Profiles` folder. Avoid overwriting existing files in Explorer. DS4Windows
+cannot recover a file that Windows has already replaced. The list refreshes
+automatically after you finish editing. Reselect an active profile to load
+external changes. Before rewriting a recognised legacy profile, DS4Windows
+keeps its original bytes under `Backups/Legacy Profiles`. Several forks use
+the same XML format, so a version number alone cannot prove which one wrote it.
+
+If **Missing actions** appears, select **Details** to see the affected profiles,
+then **Import actions** to choose your old `Actions.xml`. You can also use
+**Profile Editor > Special Actions > Import actions**. Exact names reconnect
+automatically, even if you saved the profile before importing its actions.
+For names containing `/`, use the folder assistant or import actions first.
+Older profiles also used that character to separate names.
+
+When importing actions on their own, review any renamed copies and tick the
+ones you want. This path backs up the previous `Actions.xml` beside it as a
+`.before-import-….bak` file.
+
 ## Controller Readings
 
 ![Controller Readings with live status and stick plots](images/site/profile-editor-controller-readings.webp)
@@ -121,8 +180,9 @@ triggers, motion sensors and the first touchpad contact.
 - **Input** shows the physical reading. **Output** shows how the profile
   processes that axis before button remapping. Overview and Button Mapping
   show physical input only.
-- Squares show input, rings show output, and red areas mark dead zones or
-  drift. When the values match, the square sits inside the ring.
+- On stick and motion plots, the coloured square shows input and the grey
+  square shows output. When both match, a grey edge surrounds the input.
+  Red areas mark dead zones or drift.
 - Each trigger has separate input and output bars on the same 0–255 scale.
 - The motion plot and acceleration bars compare X and Z. Y acceleration
   and the three gyro rates show sensor input only.
@@ -140,7 +200,8 @@ Choose **Left stick**, **Right stick**, **Triggers** or **Motion-axis response**
 Begin with the normal output mode before tuning response.
 
 Enable **Show controller readings** to compare live Input/Output while adjusting
-axes. The dock follows the selected tab. **Pressure-sensitive buttons** shows
+axes. DS4Windows remembers this choice across profiles and restarts.
+The dock follows the selected tab. **Pressure-sensitive buttons** shows
 how the configured pressure range scales DualShock 3 inputs for analogue
 assignments. The readings sit to the left of the controls in wide windows
 and stack below them in narrow windows. Both regions scroll independently. Turning it off
@@ -264,8 +325,8 @@ The accelerometer supplies the tilt estimate. Your chosen gyro mode and
 activation settings still apply. Sudden pushes can affect the estimate.
 
 - **Motion smoothing** averages estimated pitch and roll over 0–250 ms.
-  Start at **100 ms**. Increase it for steadier aiming or lower it for
-  quicker corrections. **Reset** restores 100 ms. Set it to 0 to bypass
+  The default is **120 ms**. Increase it for steadier aiming or lower it for
+  quicker corrections. **Reset** restores 120 ms. Set it to 0 to bypass
   this extra smoothing.
 - **Reduce smoothing during fast movements** is on by default. Quick
   turns use a shorter 16 ms window. The option becomes available

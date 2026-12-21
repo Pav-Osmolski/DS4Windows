@@ -456,8 +456,7 @@ namespace DS4WinWPF.DS4Forms
                         UpdatePressure(baseState.DS3Pressure, Global.store.ds3PressureSettings[profileIndex]);
                     if (leftStickCard.Visibility == Visibility.Visible)
                     {
-                        Plot(lsValRec, baseState.LX, baseState.LY);
-                        Plot(lsMapValRec, interState.LX, interState.LY);
+                        Plot(lsValRec, lsMapValRec, baseState.LX, baseState.LY, interState.LX, interState.LY);
                         lxInValLb.Content = baseState.LX;
                         lxOutValLb.Content = interState.LX;
                         lyInValLb.Content = baseState.LY;
@@ -465,8 +464,7 @@ namespace DS4WinWPF.DS4Forms
                     }
                     if (rightStickCard.Visibility == Visibility.Visible)
                     {
-                        Plot(rsValRec, baseState.RX, baseState.RY);
-                        Plot(rsMapValRec, interState.RX, interState.RY);
+                        Plot(rsValRec, rsMapValRec, baseState.RX, baseState.RY, interState.RX, interState.RY);
                         rxInValLb.Content = baseState.RX;
                         rxOutValLb.Content = interState.RX;
                         ryInValLb.Content = baseState.RY;
@@ -517,16 +515,25 @@ namespace DS4WinWPF.DS4Forms
 
         }
 
-        private static void Plot(FrameworkElement marker, int x, int y, int range = 255)
+        private static void Plot(Rectangle input, Rectangle output, int x, int y, int mappedX, int mappedY, int range = 255)
         {
-            Canvas.SetLeft(marker, Math.Clamp(x, 0, range) * (double)CANVAS_WIDTH / range - marker.Width / 2);
-            Canvas.SetTop(marker, Math.Clamp(y, 0, range) * (double)CANVAS_WIDTH / range - marker.Height / 2);
+            void Position(Rectangle marker, int px, int py)
+            {
+                Canvas.SetLeft(marker, Math.Clamp(px, 0, range) * (double)CANVAS_WIDTH / range - marker.Width / 2);
+                Canvas.SetTop(marker, Math.Clamp(py, 0, range) * (double)CANVAS_WIDTH / range - marker.Height / 2);
+            }
+
+            Position(input, x, y);
+            Position(output, mappedX, mappedY);
+            // Keep both colours visible at identical coordinates without enlarging either marker.
+            double edge = x == mappedX && y == mappedY ? 1 : 0;
+            if (input.StrokeThickness != edge) input.StrokeThickness = edge;
         }
 
         internal void UpdateMotion(SixAxis input, SixAxis mapped)
         {
-            Plot(sixAxisValRec, input.accelX + 128, input.accelZ + 128, 256);
-            Plot(sixAxisMapValRec, mapped.outputAccelX + 128, mapped.outputAccelZ + 128, 256);
+            Plot(sixAxisValRec, sixAxisMapValRec, input.accelX + 128, input.accelZ + 128,
+                mapped.outputAccelX + 128, mapped.outputAccelZ + 128, 256);
             sixAxisXInValLb.Content = input.accelX;
             sixAxisXOutValLb.Content = mapped.outputAccelX;
             sixAxisZInValLb.Content = input.accelZ;

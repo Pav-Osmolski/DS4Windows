@@ -7190,7 +7190,48 @@ Il backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Blocca le posizioni delle schede</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Trascina per spostare la scheda</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>I quadrati indicano l’accelerazione in ingresso e gli anelli l’uscita X/Z. Il giroscopio e l’asse Y mostrano solo l’ingresso.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Il quadrato indica l’ingresso e l’anello l’uscita del profilo. Il rosso indica zone morte e deriva.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Il quadrato colorato indica l’ingresso e quello grigio l’uscita del profilo. Il rosso indica le zone morte e la deriva.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>Ingresso X/Z e uscita del profilo</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Collega un DualShock 3 in modalità SXS per vedere la pressione sui tasti.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Confronta</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Confronta profili</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Crea un profilo</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Modifica il profilo selezionato</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Copia il profilo selezionato</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Rinomina il profilo selezionato</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Elimina il profilo selezionato</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Impostazioni di fabbrica</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Mostra solo differenze</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Trova duplicati</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Copia differenze</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Scambia profili</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Differenze</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Impostazioni identiche</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Nessun duplicato trovato</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Confronto non riuscito</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Copiato</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Copia non riuscita. Riprova.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Usato da</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Cambio con scorrimento</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tutte le azioni sono già installate. Nessuna modifica effettuata.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importare {0} nuove azioni? I profili che riportano questi nomi possono eseguirle subito, inclusi macro e programmi. Importa solo file affidabili.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Le azioni esistenti conservano le assegnazioni. Controlla e seleziona manualmente le copie rinominate.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migra</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migra da DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Scegli la vecchia cartella dati contenente Profiles e Actions.xml. I profili in conflitto verranno rinominati.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profili associati ai controller</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Impostazioni controller</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Finestra e notifiche</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Anteprima</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Scegli un’altra cartella dati.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ignorato</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Mantenuto</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Azioni mancanti</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Verifica</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programma non disponibile</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Controlla i file e aggiorna l’anteprima.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nulla da importare</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importa solo file attendibili. I profili possono eseguire subito macro e programmi.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrazione completata. Cartella di backup</value></data>
 </root>

@@ -7216,7 +7216,48 @@ Varmuuskopiointi : </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lukitse korttien sijainnit</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Siirrä korttia vetämällä</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Neliöt näyttävät kiihtyvyyden syötteen ja renkaat X/Z-tuloksen. Gyro ja Y näyttävät vain syötteen.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Neliö näyttää syötteen ja rengas profiilin tuloksen. Punainen osoittaa kuolleet alueet ja ajelehtimisen.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Värillinen neliö näyttää syötteen ja harmaa neliö profiilin lähdön. Punainen osoittaa kuolleet alueet ja ajautumisen.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-syöte ja profiilin tulos</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Näet painikkeiden paineen liittämällä DualShock 3 -ohjaimen SXS-tilassa.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vertaa</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Vertaa profiileja</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Luo profiili</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Muokkaa valittua profiilia</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopioi valittu profiili</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Nimeä valittu profiili uudelleen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Poista valittu profiili</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Tehdasasetukset</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Näytä vain erot</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Etsi kaksoiskappaleet</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopioi erot</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Vaihda profiilien paikkoja</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Erot</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Samat asetukset</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Ei kaksoiskappaleita</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vertailu epäonnistui</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopioitu</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiointi epäonnistui. Yritä uudelleen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Käytössä</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Vaihto pyyhkäisemällä</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Kaikki toiminnot on jo asennettu. Muutoksia ei tehty.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Tuodaanko {0} uutta toimintoa? Nämä nimet sisältävät profiilit voivat suorittaa toiminnot heti, myös makrot ja ohjelmat. Tuo vain luotettavia tiedostoja.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Nykyisten toimintojen määritykset säilyvät. Tarkista uudelleennimetyt kopiot ja valitse ne käsin.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Siirrä</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Siirrä DS4Windowsista</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Valitse vanha tietokansio, jossa ovat Profiles ja Actions.xml. Samannimiset profiilit nimetään uudelleen.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Ohjainten profiililinkit</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ohjainasetukset</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ikkuna- ja ilmoitusasetukset</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Esikatselu</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Valitse toinen tietokansio.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ohitettu</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Säilytetty</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Lisää</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Puuttuvat toiminnot</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Tarkista</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Ohjelma ei ole käytettävissä</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Tarkista tiedostot ja päivitä esikatselu.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Ei tuotavaa</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Tuo vain luotettavia tiedostoja. Profiilit voivat suorittaa makroja ja ohjelmia heti.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Siirto valmis. Varmuuskopiokansio</value></data>
 </root>

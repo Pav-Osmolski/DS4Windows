@@ -39,9 +39,11 @@ without claiming to fix that un-reproduced haptics report.
    A comfortable initial setup is hold 0.75 seconds and tap interval 0.25 seconds.
    Confirm each gesture produces only its assigned macro. Remove the triple
    macro and confirm double tap no longer waits for a possible third tap.
-4. Export actions, then import that file. Existing definitions must remain;
-   duplicates get an imported suffix and newly imported actions stay disabled.
-   Review imported macros/program actions before enabling them.
+4. Export actions, then import the same file. Check that identical definitions
+   are reused. Try a conflicting definition and verify that it gets a suffix.
+   Save a legacy profile before importing its actions, then confirm that only
+   assigned names activate and unticked actions stay off. Repeat in reverse
+   order. Use trusted test files with harmless actions.
 5. Use the editor's Settings shortcut and verify Save, Discard and Cancel.
 6. With verbose off, confirm there are no `VIIPER feedback path` summaries.
    With verbose on, trigger game feedback and compare frame/request observations

@@ -552,6 +552,7 @@
                                   Margin="0,12,0,0" AutoGenerateColumns="False" IsReadOnly="True"
                                   CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="True"
                                   Sorting="SpecialActions_Sorting" MouseDoubleClick="SpecialActions_DoubleClick"
+                                  CanUserResizeRows="False" RowHeight="38"
                                   CanUserReorderColumns="False" SelectionMode="Single" SelectionUnit="FullRow"
                                   HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                                   HorizontalGridLinesBrush="{DynamicResource BorderColor}"
@@ -581,8 +582,9 @@
                                     <Setter Property="FontWeight" Value="SemiBold" />
                                 </Style>
                                 <Style x:Key="ActionTextStyle" TargetType="TextBlock">
-                                    <Setter Property="TextWrapping" Value="Wrap" />
-                                    <Setter Property="Margin" Value="12,10" />
+                                    <Setter Property="TextWrapping" Value="NoWrap" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="Margin" Value="12,4" />
                                     <Setter Property="VerticalAlignment" Value="Center" />
                                     <Setter Property="ToolTip" Value="{Binding Text,RelativeSource={RelativeSource Self}}" />
                                 </Style>
@@ -593,14 +595,14 @@
                                         <DataTemplate>
                                             <!-- Update before Click exports the list, rather than waiting for a DataGrid row commit. -->
                                             <CheckBox IsChecked="{Binding Active,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Click="SpecialActionCheckBox_Click"
-                                                      HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,10"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,4"
                                                       ToolTip="{lex:Loc Strings:UI_420ECD7EBD107A42}" />
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="{lex:Loc Name}" Binding="{Binding ActionName}" SortMemberPath="ActionName" Width="2*" MinWidth="160" ElementStyle="{StaticResource ActionTextStyle}" />
-                                <DataGridTextColumn Header="{lex:Loc Trigger}" Binding="{Binding Controls}" SortMemberPath="Controls" Width="2*" MinWidth="160" ElementStyle="{StaticResource ActionTextStyle}" />
-                                <DataGridTextColumn Header="{lex:Loc Action}" Binding="{Binding TypeName}" SortMemberPath="TypeName" Width="*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Name}" Binding="{Binding ActionName}" SortMemberPath="ActionName" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Trigger}" Binding="{Binding Controls}" SortMemberPath="Controls" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Action}" Binding="{Binding TypeName}" SortMemberPath="TypeName" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
                             </DataGrid.Columns>
                         </DataGrid>
                     </DockPanel>
@@ -640,7 +642,7 @@
                         <RadioButton Content="{lex:Loc Strings:DS3PressureButtonsTitle}" GroupName="ProfileAxisCategory" IsChecked="False"
                                      Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis4Nav"/>
                         <CheckBox x:Name="axisReadingsToggle" Content="{lex:Loc Strings:UI_F329ED2091EA8DAE}"
-                                  Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Margin="12,0,0,6" VerticalAlignment="Center"
                                   Checked="AxisReadingsToggle_Changed" Unchecked="AxisReadingsToggle_Changed"
                                   Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                     </WrapPanel>

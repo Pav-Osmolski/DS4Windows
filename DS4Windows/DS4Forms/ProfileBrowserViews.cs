@@ -32,7 +32,6 @@ internal sealed class ProfileBrowserViews
         rowsStyle.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(6)));
         rowsPanel = new ItemsPanelTemplate(new FrameworkElementFactory(typeof(StackPanel)));
         list.SizeChanged += (_, _) => list.Dispatcher.BeginInvoke((Action)AlignHeader, DispatcherPriority.Loaded);
-        list.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) => AlignHeader()));
         listTemplate = Template("""
             <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/></Grid.ColumnDefinitions>
             <local:ProfileIconBadge Width="30" Height="30"/>
@@ -73,10 +72,7 @@ internal sealed class ProfileBrowserViews
         if (grid == null || grid.ActualWidth <= 0) return;
         double x = grid.TranslatePoint(new Point(), (UIElement)header.Parent).X;
         header.HorizontalAlignment = HorizontalAlignment.Left;
-        // Stack-based rows use physical scrolling. Account for the actual
-        // themed list inset (including its border), rather than guessing it.
-        var scroll = Find<ScrollViewer>(list);
-        double inset = item.TranslatePoint(new Point(), list).Y + (scroll?.VerticalOffset ?? 0);
+        double inset = item.TranslatePoint(new Point(), list).Y;
         double gap = Math.Max(10, inset);
         header.Margin = new Thickness(x, gap, 0, gap - inset);
         header.Width = grid.ActualWidth;

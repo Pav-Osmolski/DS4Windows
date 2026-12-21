@@ -70,7 +70,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
                         actionSerializer.Name = action.name;
                         actionSerializer.Trigger = action.controls;
                         actionSerializer.TypeString = action.type;
-                        actionSerializer.Details = action.details;
+                        actionSerializer.Details = action.details +
+                            (action.keyType.HasFlag(DS4KeyType.ScanCode) ? " Scan Code" : "");
                         if (!string.IsNullOrEmpty(action.extra))
                         {
                             string[] exts = action.extra.Split('\n');
@@ -88,7 +89,11 @@ namespace DS4WinWPF.DS4Control.DTOXml
                         actionSerializer.Name = action.name;
                         actionSerializer.Trigger = action.controls;
                         actionSerializer.TypeString = action.type;
-                        if (action.typeID == SpecialAction.ActionTypeId.BatteryCheck)
+                        if (action.typeID == SpecialAction.ActionTypeId.GyroCalibrate)
+                        {
+                            actionSerializer.Details = action.delayTime.ToString(Global.configFileDecimalCulture);
+                        }
+                        else if (action.typeID == SpecialAction.ActionTypeId.BatteryCheck)
                         {
                             actionSerializer.Details = string.Join("|", action.details.Split(","));
                         }

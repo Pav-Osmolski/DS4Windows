@@ -188,6 +188,7 @@ namespace DS4WinWPF.DS4Forms
             rsOuterBindLb = e.Find<Label>("rsOuterBindLb");
             axisContentArea = e.Find<Grid>("axisContentArea");
             InitialiseAxisPage();
+            axisReadingsToggle.IsChecked = Global.ShowAxisReadings;
         }
 
         private void LightbarPage_Materializing(object sender, ProfilePageMaterializingEventArgs e)

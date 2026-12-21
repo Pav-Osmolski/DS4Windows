@@ -338,6 +338,28 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void AxisReadingsAreOptionalAndRememberBothChoicesAcrossRestarts()
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var store = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(legacyReader)).MapTo(store);
+            Assert.IsFalse(store.showAxisReadings);
+            foreach (bool visible in new[] { true, false })
+            {
+                store.showAxisReadings = visible;
+                var saved = new AppSettingsDTO();
+                saved.MapFrom(store);
+                using var writer = new StringWriter();
+                serializer.Serialize(writer, saved);
+                using var reader = new StringReader(writer.ToString());
+                store = new BackingStore { showAxisReadings = !visible };
+                ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(store);
+                Assert.AreEqual(visible, store.showAxisReadings);
+            }
+        }
+
+        [TestMethod]
         public void MacroEditorBoundsSurviveReloadAndInvalidBoundsAreIgnored()
         {
             var serializer = new XmlSerializer(typeof(AppSettingsDTO));

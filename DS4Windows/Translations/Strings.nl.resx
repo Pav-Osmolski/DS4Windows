@@ -7222,7 +7222,48 @@ De backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kaartposities vergrendelen</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Sleep om de kaart te verplaatsen</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Vierkanten tonen de gemeten versnelling en ringen de X/Z-uitvoer. De gyroscoop en Y tonen alleen invoer.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het vierkant toont de invoer en de ring de profieluitvoer. Rood markeert dode zones en drift.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het gekleurde vierkant toont de invoer en het grijze vierkant de profieluitvoer. Rood markeert dode zones en drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-invoer en profieluitvoer</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sluit een DualShock 3 in SXS-modus aan om de druk op de knoppen te zien.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vergelijken</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profielen vergelijken</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profiel maken</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Geselecteerd profiel bewerken</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Geselecteerd profiel kopiëren</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Geselecteerd profiel hernoemen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Geselecteerd profiel verwijderen</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabrieksinstellingen</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Alleen verschillen tonen</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Duplicaten zoeken</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Verschillen kopiëren</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profielen omwisselen</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Verschillen</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identieke instellingen</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Geen duplicaten gevonden</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vergelijken mislukt</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Gekopieerd</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiëren mislukt. Probeer het opnieuw.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Gebruikt door</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Wisselen met veeggebaar</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle acties zijn al geïnstalleerd. Er is niets gewijzigd.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} nieuwe acties importeren? Profielen met deze actienamen kunnen de acties meteen uitvoeren, ook macro’s en programma’s. Importeer alleen vertrouwde bestanden.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Bestaande acties behouden hun toewijzingen. Controleer de kopieën met een nieuwe naam en selecteer ze handmatig.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migreren</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migreren vanuit DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Kies de oude gegevensmap met Profiles en Actions.xml. Conflicterende profielen krijgen een nieuwe naam.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profielkoppelingen voor controllers</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Controllerinstellingen</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Venster en meldingen</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Voorbeeld</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Kies een andere gegevensmap.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Overgeslagen</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Behouden</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Ontbrekende acties</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Controleren</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programma niet beschikbaar</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Controleer de bestanden en vernieuw het voorbeeld.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Niets om te importeren</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importeer alleen vertrouwde bestanden. Profielen kunnen direct macro’s en programma’s uitvoeren.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
 </root>

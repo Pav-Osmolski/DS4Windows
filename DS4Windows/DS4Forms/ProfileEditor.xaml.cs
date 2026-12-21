@@ -3238,7 +3238,10 @@ namespace DS4WinWPF.DS4Forms
         }
 
         private void AxisReadingsToggle_Changed(object sender, RoutedEventArgs e)
-            => RefreshControllerReadingsPresentation();
+        {
+            Global.ShowAxisReadings = axisReadingsToggle.IsChecked == true;
+            RefreshControllerReadingsPresentation();
+        }
 
         private void AxisContentArea_SizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -3637,21 +3640,42 @@ namespace DS4WinWPF.DS4Forms
 
         private void ImportSpecialActions_OnClick(object sender, RoutedEventArgs e)
         {
+            ImportActions(specialActionsVM);
+        }
+
+        internal static void ImportActions(SpecialActionsListViewModel viewModel = null)
+        {
             var dialog = new OpenFileDialog { Filter = global::DS4Windows.UiText.FileFilter("DS4Windows Special Actions (*.xml)|*.xml"), Multiselect = false };
             if (dialog.ShowDialog() != true) return;
             try
             {
-                using var input = File.OpenRead(dialog.FileName);
-                var imported = SpecialActionImport.Read(input, Global.GetActions().Select(a => a.name));
-                if (MessageBox.Show(global::DS4Windows.UiText.Format("Import {0} actions? Existing actions are kept. Duplicate names receive an imported suffix. Imported actions remain disabled until you enable them for a profile.", imported.Count),
-                    "DS4Windows", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
-                specialActionsVM.ExportEnabledActions();
-                SpecialActionImport.SaveMerged(System.IO.Path.Combine(Global.appdatapath, "Actions.xml"), Global.GetActions(), imported);
-                Global.LoadActions();
-                for (int i = 0; i < Global.TEST_PROFILE_ITEM_COUNT; i++) Global.CacheExtraProfileInfo(i);
-                specialActionsVM.LoadActions(false);
+                SpecialActionImport.Plan plan;
+                using (var input = File.OpenRead(dialog.FileName))
+                    plan = SpecialActionImport.Prepare(input, Global.GetActions(),
+                        Global.ProfileActions.SelectMany(names => names));
+                if (plan.Additions.Count == 0)
+                {
+                    MessageBox.Show(UiText.Get("All actions are already installed. No changes were made."),
+                        "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                string message = UiText.Format("Import {0} new actions? Profiles that list these names can run them immediately, including macros and programs. Only import files you trust.", plan.Additions.Count);
+                if (plan.Renamed.Count > 0)
+                {
+                    message += "\n\n" + UiText.Get("Existing actions keep their assignments. Review and select renamed copies manually.") +
+                        "\n" + string.Join("\n", plan.Renamed.Take(6));
+                    if (plan.Renamed.Count > 6) message += "\n…";
+                }
+                if (MessageBox.Show(message, "DS4Windows", MessageBoxButton.OKCancel,
+                    MessageBoxImage.Warning, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
+
+                SpecialActionImport.SaveMerged(System.IO.Path.Combine(Global.appdatapath, "Actions.xml"), Global.GetActions(), plan.Additions);
+                viewModel?.ExportEnabledActions();
+                Global.AppendImportedActions(plan.Additions);
+                viewModel?.LoadActions(false);
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Xml.XmlException || ex is ArgumentException || ex is FormatException || ex is IndexOutOfRangeException)
+            catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Xml.XmlException || ex is ArgumentException || ex is FormatException || ex is IndexOutOfRangeException)
             {
                 MessageBox.Show(global::DS4Windows.UiText.Get("Actions could not be imported. Existing actions were kept.") + "\n" + ex.Message,
                     "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Warning);

@@ -97,10 +97,34 @@ DualSense when the game supports that controller's features. Choose
 DirectInput or WinMM joystick input. Restart the game
 after changing output type if it does not detect the new virtual controller.
 
-You can rename, duplicate, import and export profiles from the Profiles page.
+Use **Import** for individual profile XML files. To bring over Special Actions,
+Auto Profiles and controller links too, choose **Migrate** and select a backup
+of the old data folder. **Preview** shows what will change before you import.
+[Moving from another fork](getting-started.md#moving-from-another-fork)
+
+You can also rename, duplicate and export profiles from the Profiles page.
 **Rename** and **Duplicate** use the same inline panel below the toolbar. Opening
 one replaces the other; selecting a different profile closes the pending panel.
 Rename prefills the existing name, while Duplicate starts with an empty name.
+
+### Compare saved profiles
+
+Select a profile in **Profiles** and choose **Compare**. Pick another saved
+profile or **Factory defaults**. Factory defaults are the settings DS4Windows
+starts with, even if you have edited the profile named `Default`.
+
+- **Show differences only** starts on. Turn it off to check matching settings too.
+- Search by setting or value. **Copy differences** copies the changes matching
+  the search, in left-to-right order. Check for personal paths and macro details
+  before sharing the text.
+- **Find duplicates** checks all saved profiles, including those hidden by the
+  Profiles search. Each group lists matching profiles and known uses such as
+  controller assignments, Auto Profiles and special actions. Unreadable or
+  unsupported files are listed separately.
+
+Comparison uses saved controller settings and ignores profile names, icons and
+file dates. It leaves the active profile and all files unchanged. Two profiles
+can have identical settings and still be needed by different games.
 
 ### DualShock 3 pressure-sensitive mappings
 
@@ -266,9 +290,10 @@ tasks. Use [Nintendo Options](nintendo-options.md) and
 
 Special Actions uses an **Enabled** checkbox for each action. Check it to use
 that action in this profile. Select a row before choosing **Edit Action** or
-**Remove Action**; **New Action** creates a shortcut and **Export actions** saves
-an export. Long names and triggers wrap, and narrow windows allow horizontal
-scrolling. Trigger Lab protection notices remain visible above the list.
+**Remove Action**. Use **New Action** to create a shortcut, **Export actions**
+to save definitions and **Import actions** to bring them back. Each row stays
+the same height. Hover over shortened text to read it in full.
+[Restore profile assignments](profile-editor.md#moving-special-actions-from-ryochan7)
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
 

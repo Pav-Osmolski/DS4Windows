@@ -7192,7 +7192,48 @@ och backup: </value>
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lås kortens placering</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Dra för att flytta kortet</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kvadrater visar uppmätt acceleration och ringar visar utdata för X/Z. Gyrot och Y visar bara indata.</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kvadraten visar indata och ringen profilens utdata. Rött markerar dödzoner och drift.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Den färgade rutan visar indata och den grå visar profilens utdata. Rött markerar dödzoner och drift.</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-indata och profilens utdata</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Anslut en DualShock 3 i SXS-läge för att se knapptryckets styrka.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Jämför</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Jämför profiler</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Skapa en profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Redigera vald profil</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopiera vald profil</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Byt namn på vald profil</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Ta bort vald profil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabriksinställningar</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Visa bara skillnader</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Hitta dubbletter</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopiera skillnader</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Byt plats på profiler</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Skillnader</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identiska inställningar</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Inga dubbletter hittades</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Kunde inte jämföra</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopierat</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kunde inte kopiera. Försök igen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Används av</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Byt med svep</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alla åtgärder är redan installerade. Inga ändringar gjordes.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importera {0} nya åtgärder? Profiler som listar dessa namn kan köra åtgärderna direkt, inklusive makron och program. Importera bara filer du litar på.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Befintliga åtgärder behåller sina tilldelningar. Granska och välj kopiorna med nya namn manuellt.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrera</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrera från DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Välj den gamla datamappen med Profiles och Actions.xml. Profiler med samma namn får nya namn.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profilkopplingar för handkontroller</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Inställningar för handkontroller</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Fönster och aviseringar</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Förhandsgranska</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Välj en annan datamapp.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Överhoppad</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Behållen</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Åtgärder som saknas</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Granska</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programmet är inte tillgängligt</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Kontrollera filerna och förhandsgranska igen.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Inget att importera</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importera bara betrodda filer. Profiler kan köra makron och program direkt.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrering klar. Mapp för säkerhetskopior</value></data>
 </root>

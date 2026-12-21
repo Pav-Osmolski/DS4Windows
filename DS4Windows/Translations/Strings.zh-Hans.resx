@@ -7360,7 +7360,48 @@
   <data name="OverviewLockCardPositions" xml:space="preserve"><value>锁定卡片位置</value></data>
   <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖动以移动卡片</value></data>
   <data name="ReadingsSensorGuide" xml:space="preserve"><value>方块表示加速度输入，圆环表示 X/Z 输出。陀螺仪和 Y 轴仅显示输入。</value></data>
-  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>方块表示输入，圆环表示配置文件输出。红色表示死区和漂移。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>彩色方块表示输入，灰色方块表示配置文件的输出。红色表示死区和漂移。</value></data>
   <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 输入和配置文件输出</value></data>
   <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式连接 DualShock 3 即可查看按键压力。</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>比较</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>比较配置文件</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>创建配置文件</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>编辑所选配置文件</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>复制所选配置文件</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>重命名所选配置文件</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>删除所选配置文件</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>出厂默认设置</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>仅显示差异</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>查找重复项</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>复制差异</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>交换配置文件</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>差异</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>设置相同</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>未找到重复项</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>无法比较</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>已复制</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>无法复制。请重试。</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>滑动切换</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有操作均已安装。未做任何更改。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要导入 {0} 个新操作吗？列有这些操作名称的配置文件可以立即执行它们，包括宏和程序。请仅导入可信的文件。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>现有操作的分配保持不变。请检查并手动选择已重命名的副本。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>迁移</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>从 DS4Windows 迁移</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>选择包含 Profiles 和 Actions.xml 的旧数据文件夹。重名的配置文件将被重命名。</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>控制器与配置文件的关联</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>控制器设置</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>窗口和通知设置</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>预览</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>请选择其他数据文件夹。</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>已跳过</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>已保留</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>添加</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>缺失的操作</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>检查</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>程序不可用</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>请检查文件并重新预览。</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>没有可导入的内容</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>请仅导入可信文件。配置文件可能会立即运行宏和程序。</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>迁移完成。备份文件夹</value></data>
 </root>
