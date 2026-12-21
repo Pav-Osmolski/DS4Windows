@@ -345,6 +345,12 @@ in the editor for the profile you are configuring.
 5. In the editor, use Apply/Save to keep the profile configuration. Main-page
    changes are live profile changes; resolve any unsaved-change notice on Overview.
 
+On a wired DualSense or DualSense Edge, keep the controller's playback device
+enabled even if you use headphones or emulate an Xbox controller. If you see a
+warning, select **Enable audio device** for the named controller. The controls
+stay on the page after the banner fades. You can keep listening through your
+usual output. See [Recover a disabled controller audio device](controller-audio.md#recover-a-disabled-controller-audio-device).
+
 System audio uses Windows' default output, not every output from an audio router
 such as Sonar. App capture follows the selected app on its output. **Automatically
 follow games** switches to recognized games using Windows game records and

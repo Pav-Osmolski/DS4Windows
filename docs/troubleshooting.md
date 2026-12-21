@@ -196,14 +196,20 @@ if offered. [Controller audio recovery](controller-audio.md#recover-a-disabled-c
 also covers USB audio and microphone forwarding. To check manually, follow these steps.
 
 1. In **Windows Sound settings → More sound settings → Playback**, right-click the list and enable **Show Disabled Devices**. You can also open it with `mmsys.cpl`.
-2. Enable **DS4Windows Controller N Audio** for the affected virtual DualSense or Edge. Games send native haptics through this playback device over USB or Bluetooth.
+2. For **Audio Haptics over USB**, enable the physical controller's playback device, often called **Speakers (DualSense Wireless Controller)** even with a cable connected. For **native game haptics**, also check **DS4Windows Controller N Audio** for the affected virtual DualSense or Edge. Games can send native haptics through this virtual device over USB or Bluetooth.
 3. Keep your usual speakers or headphones as **Default Device** and **Default Communications Device**. If the game has its own controller audio selector, assign the matching controller device there. Restart the game if it needs to discover the device again.
 
 The **DS4Windows Controller N Microphone** is a separate recording device. It can stay disabled if you do not use microphone forwarding. [Confirmed playback device fix](https://github.com/Pav-Osmolski/DS4Windows/issues/98#issuecomment-6578485972)
 
 ### Audio Haptics are silent on a wired DualSense
 
-Enable the physical DualSense playback device in Windows. In **Audio Haptics**,
+If the log says “No compatible four-channel playback endpoint was found”,
+select the controller and open **Audio Haptics**. Choose **Enable audio device**
+if offered. If Windows cannot find the physical device, reconnect the controller
+with a USB data cable. If the notice mentions the format, check that Windows
+offers four channels for the controller. [Audio recovery steps](controller-audio.md#recover-a-disabled-controller-audio-device)
+
+To test, in **Audio Haptics**,
 select **System audio · default output** and play audio through your normal
 default speakers or headphones. The wired DualSense should vibrate in response
 to the captured sound. [Audio Haptics setup](controller-audio.md#audio-haptics-from-system-or-app-sound)

@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.116](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.116) - 2026-12-21
+
+- **Restore controller audio from DS4Windows.** If Windows has disabled a device your active profile needs, choose **Enable audio device** on **Overview**, **Audio Haptics** or **Profile Editor > Advanced > Audio**. A wired DualSense or DualSense Edge needs its physical four-channel playback device for Audio Haptics, even with Xbox emulation. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for sharing the log that helped us track this down.
+- DS4Windows identifies the affected controller and checks its playback and recording devices. **Enable microphone** asks for confirmation. If a device is missing, disconnected or ambiguous, the notice helps you check Windows Sound. DS4Windows retries the audio connection when the device becomes available and reduces repeated log warnings.
+- Floating banners now fade in and out when Windows animations are enabled. **Customize Overview** uses the compact scrollbar.
+
+See the [audio recovery guide](docs/controller-audio.md#recover-a-disabled-controller-audio-device) and [PR #233](https://github.com/Pav-Osmolski/DS4Windows/pull/233). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
+
 ### [5.0.115](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.115) - 2026-12-21
 
 - **Bring up to eight controllers to local multiplayer.** In **Settings > Controllers > Local multiplayer**, enable **Choose outputs by input slot**. For a game that accepts both types, try **Xbox 360** for inputs 1–4 and **DualShock 4** for 5–8. Press **Stop**, then **Start**. Your saved profiles stay intact and disabled virtual outputs stay off.
