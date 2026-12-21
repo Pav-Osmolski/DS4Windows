@@ -188,7 +188,7 @@
     <value>Chemin de l'ordinateur</value>
   </data>
   <data name="Profile" xml:space="preserve">
-    <value>Profil </value>
+    <value>Profil</value>
   </data>
   <data name="ProfileFolder" xml:space="preserve">
     <value>Dossier des profils</value>
@@ -384,7 +384,7 @@ Exemple : tu_es_tilte_boubou_DS4Windows</value>
     <value>Calibration dans le monde réel</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Le contrôleur virtuel ne pouvait pas démarrer (erreur {0}). Ouvrez Paramètres &gt; Contrôleurs et sélectionnez Installation / Réparation VIIPER.</value>
+    <value>Impossible de démarrer la manette virtuelle (erreur {0}). Ouvrez Paramètres &gt; Composants et sélectionnez « Installation / réparation VIIPER ». Consultez le journal pour plus de détails.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Vérfications d'intégrité des données du périphérique échouées. Fermeture du périphérique.</value>
@@ -615,7 +615,7 @@ Désactivé:
     <value>Thème de l'application</value>
   </data>
   <data name="CheckEvery" xml:space="preserve">
-    <value>Vérifiez tous les </value>
+    <value>Vérifiez tous les</value>
   </data>
   <data name="OscServerHeading" xml:space="preserve">
     <value>Contrôle et surveillance OSC externe</value>
@@ -855,7 +855,7 @@ Désactivé:
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Requiert les versions VIIPER et USB/IP prises en charge.Ouvrez Réglages &gt; Controllers et sélectionnez Installation / Réparation de VIIPER.</value>
+    <value>Des versions compatibles de VIIPER et d’USB/IP sont requises. Ouvrez Paramètres &gt; Composants et sélectionnez « Installation / réparation VIIPER ».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>La souris absolue</value>

@@ -418,7 +418,7 @@
     <comment>Profiles tab&gt;Edit&gt;Axis Config&gt;Flick Stick</comment>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Виртуальный контролер не мог запуститься (ошибка {0}). Откройте Настройки &gt; Контроллеры и выберите Установка / Ремонт VIIPER.</value>
+    <value>Не удалось запустить виртуальный контроллер (ошибка {0}). Откройте «Настройки &gt; Компоненты» и выберите «Установка / восстановление VIIPER». Подробности см. в журнале.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Сбой проверки целостности данных для беспроводного устройства. Закрытие устройства.</value>
@@ -736,7 +736,7 @@
     <value>Тачпад</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Требуется поддерживаемая версия VIIPER и USB/IP. Откройте Настройки &gt; Контроллеры и выберите Установка / Ремонт VIIPER.</value>
+    <value>Требуются поддерживаемые версии VIIPER и USB/IP. Откройте «Настройки &gt; Компоненты» и выберите «Установка / восстановление VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Мышь с абсолютным указанием положения</value>
@@ -6218,7 +6218,7 @@
     <value>Используя оригинальную калибровку контроллера или по умолчанию, если она недоступна.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Установка / ремонт VIIPER</value>
+    <value>Установка / восстановление VIIPER</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER статус неизвестен</value>

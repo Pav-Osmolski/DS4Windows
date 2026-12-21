@@ -381,7 +381,7 @@
     <value>Realistická kalibrace</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Virtuální ovladač se nemohl spustit (chyba {0}). Otevřete Nastavení &gt; Ovladače a vyberte možnost Instalace / Oprava VIIPER.</value>
+    <value>Virtuální ovladač se nepodařilo spustit (chyba {0}). Otevřete Nastavení &gt; Součásti a vyberte „Instalace / oprava VIIPER“. Podrobnosti najdete v protokolu.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Kontrola integrity dat selhala u bezdrátového zařízení.</value>
@@ -828,7 +828,7 @@
     <value>dotykový</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Vyžaduje podporované verze VIIPER a USB/IP. Otevřete Nastavení &gt; Ovladače a vyberte možnost Instalace / Oprava VIIPER.</value>
+    <value>Jsou vyžadovány podporované verze VIIPER a USB/IP. Otevřete Nastavení &gt; Součásti a vyberte „Instalace / oprava VIIPER“.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolutní myš</value>

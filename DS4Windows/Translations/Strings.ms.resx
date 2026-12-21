@@ -384,7 +384,7 @@ Contoh: whyme_DS4Windows</value>
     <value>Penentukuran Dunia Sebenar</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Pengawal maya tidak boleh memulakan (kesalahan {0}).Buka Settings &gt; Controllers dan pilih Install / Repair VIIPER.</value>
+    <value>Pengawal maya tidak dapat dimulakan (ralat {0}). Buka Tetapan &gt; Komponen dan pilih “Pemasangan / pembaikan VIIPER”. Lihat log untuk butiran lanjut.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Pemeriksaan integriti data gagal untuk peranti nirwayar. Menutup peranti.</value>
@@ -855,7 +855,7 @@ Dilumpuhkan:
     <value>sentuhan</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Memerlukan versi VIIPER dan USB/IP yang disokong.Buka Settings &gt; Controllers dan pilih Install / Repair VIIPER.</value>
+    <value>Versi VIIPER dan USB/IP yang disokong diperlukan. Buka Tetapan &gt; Komponen dan pilih “Pemasangan / pembaikan VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>tikus mutlak</value>
@@ -6204,7 +6204,7 @@ Sokongan : </value>
     <value>Menggunakan kalibrasi kawalan asal, atau lalai jika tidak tersedia.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Pembinaan / pembaikan VIIPER</value>
+    <value>Pemasangan / pembaikan VIIPER</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER status tidak diketahui</value>

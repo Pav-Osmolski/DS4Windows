@@ -384,14 +384,13 @@ Exemplo: whyme_DS4Windows</value>
     <value>Calibração Real World</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>O controlador virtual não conseguiu iniciar (erro {0}). Abra Configurações &gt; Controladores e selecione Instalar / Reparar VIIPER.</value>
+    <value>Não foi possível iniciar o comando virtual (erro {0}). Abra Configurações &gt; Componentes e selecione «Instalação / Reparação VIIPER». Consulte o registo para obter detalhes.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>A validação de integridade de dados falhou para o dispositivo wireless. A fechar dispositivo.</value>
   </data>
   <data name="FutureNetNotInstalled" xml:space="preserve">
-    <value>Não detectámos o .NET 5 Runtime no teu sistem. Faz o download e instala o .NET 5 Runtime para garantires a compatibilidade com versões futuras do DS4Windows. Irás ser redirecionado para a página de download do .NET 5 Runtime ao fechar esta janela.
-     </value>
+    <value>Não detectámos o .NET 5 Runtime no teu sistem. Faz o download e instala o .NET 5 Runtime para garantires a compatibilidade com versões futuras do DS4Windows. Irás ser redirecionado para a página de download do .NET 5 Runtime ao fechar esta janela.</value>
   </data>
   <data name="UpgradeNetCaption" xml:space="preserve">
     <value>Por favor atualiza o .NET Runtime</value>
@@ -832,7 +831,7 @@ Exemplo: whyme_DS4Windows</value>
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Requer as versões VIIPER e USB/IP suportadas. Abra Configurações &gt; Controladores e selecione Instalar / Reparar VIIPER.</value>
+    <value>São necessárias versões compatíveis do VIIPER e do USB/IP. Abra Configurações &gt; Componentes e selecione «Instalação / Reparação VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Rato Absoluto</value>
@@ -7163,7 +7162,7 @@ O backup: </value>
   <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Ligar um comando</value></data>
   <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Para ligar por USB, utilize um cabo de dados. Se o comando não aparecer, verifique se o tipo de comando está ativado em Opções do dispositivo.</value></data>
   <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Para ligar por Bluetooth, coloque o comando em modo de emparelhamento e abra as definições de Bluetooth do Windows. Alguns comandos Nintendo são emparelhados através do DS4Windows. Consulte o guia de início para ver os passos do seu modelo.</value></data>
-  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abra Definições → Componentes para ver o próximo passo para restaurar o USB/IP.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Abra Configurações → Componentes para ver o próximo passo para restaurar o USB/IP.</value></data>
   <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Instalar HidHide</value></data>
   <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Instalar FakerInput</value></data>
   <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Instalado</value></data>

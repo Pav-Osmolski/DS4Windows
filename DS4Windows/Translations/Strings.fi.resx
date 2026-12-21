@@ -384,7 +384,7 @@ Esimerkki: Whyme_DS4Windows</value>
     <value>Tosimaailman kalibrointi</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Virtuaalinen ohjain ei pystynyt käynnistämään (virhe {0}). Avaa Asetukset &gt; Ohjaimet ja valitse Install / Repair VIIPER.</value>
+    <value>Virtuaaliohjaimen käynnistys epäonnistui (virhe {0}). Avaa Asetukset &gt; Komponentit ja valitse ”Asennus / korjaus VIIPER”. Katso lisätietoja lokista.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Langattoman laitteen tietojen eheystarkistukset epäonnistuivat. Sulkeva laite.</value>
@@ -855,7 +855,7 @@ Liikuntarajoitteinen:
     <value>kosketusnäyttö</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Vaatii tuetut VIIPER- ja USB/IP-versiot. Avaa Asetukset &gt; Ohjaimet ja valitse Install / Repair VIIPER.</value>
+    <value>Tarvitset tuetut VIIPER- ja USB/IP-versiot. Avaa Asetukset &gt; Komponentit ja valitse ”Asennus / korjaus VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Täydellinen hiiri</value>

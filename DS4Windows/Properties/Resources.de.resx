@@ -74,10 +74,10 @@
     <value>Immer im Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Geben Sie den Controller an *Nummer*</value>
+    <value>Controller *number* zuweisen</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Batterie: * Anzahl *%</value>
+    <value>Akku: *number* %</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Am besten mit der rechten Seite als Mausfunktion verwendet</value>
@@ -101,7 +101,7 @@
     <value>aufgeladen</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Ladewert: *Nummer*%</value>
+    <value>Wird geladen: *number* %</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Batterie überprüfen</value>
@@ -128,13 +128,13 @@
     <value>verbinden...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Profil bearbeiten für Controller *Nummer*</value>
+    <value>Profil für Controller *number* bearbeiten</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Erstellen Sie ein Profil für Controller *Nummer*</value>
+    <value>Profil für Controller *number* erstellen</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Controller *Mac-Adresse* wurde entfernt oder die Verbindung verloren</value>
+    <value>Controller *Mac address* wurde entfernt oder die Verbindung wurde unterbrochen</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Kopieren Sie vollständig, starten Sie bitte DS4Windows neu und entfernen Sie die Einstellungen aus dem Programmverzeichnis</value>
@@ -143,7 +143,7 @@
     <value>Klicken Sie hier, um die volle Farbe zu kopieren</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Warnung: DS4 *Mac-Adresse* kann nicht ausschließlich geöffnet werden.</value>
+    <value>Warnung: DS4 *Mac address* konnte nicht im exklusiven Modus geöffnet werden.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Tag</value>
@@ -164,10 +164,10 @@
     <value>Entkoppelt</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Herunterladen *Anzahl *%</value>
+    <value>Download: *number* %</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Download Version *Nummer* jetzt?</value>
+    <value>Version *number* jetzt herunterladen?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>nach unten</value>
@@ -186,7 +186,7 @@
     <value>Fall zurück</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Zurück zu *Button*</value>
+    <value>Zurück zu *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5. Mouse Button nach unten</value>
@@ -273,7 +273,7 @@
     <value>Latenz des Controller {0} über 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Start * Programm *</value>
+    <value>*program* starten</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Auch dämpft das Licht durch leere Zeit, wenn es aktiviert ist, wenn DS4 voll geladen ist</value>
@@ -282,7 +282,7 @@
     <value>Ladung ...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Laden * Profil *</value>
+    <value>Profil *profile* laden</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>Makro</value>
@@ -324,13 +324,13 @@
     <value>Installer öffnen</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Öffnen Sie Einstellungen &gt; Controllers und wählen Sie Installieren / Reparieren VIIPER.</value>
+    <value>Öffnen Sie Einstellungen &gt; Komponenten und wählen Sie „Installation / Reparatur von VIIPER“.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Andere Standortdateien werden gelöscht</value>
   </data>
   <data name="PleaseDownloadUpdater" xml:space="preserve">
-    <value>Bitte laden Sie den Updater jetzt herunter, platzieren Sie ihn in den Ordner Programme und umbenennen Sie es auf x86.exe, wenn auf x86, dann überprüfen Sie erneut nach einem Update. DS4Windows versucht, die DS4Updater Release-Seite zu öffnen, wenn dieses Fenster geschlossen wird.</value>
+    <value>Laden Sie den Updater herunter und legen Sie ihn im Programmordner ab. Benennen Sie ihn auf x86-Systemen in DS4Updater.exe um. Suchen Sie dann erneut nach Updates. Wenn Sie dieses Fenster schließen, versucht DS4Windows, die Seite mit den DS4Updater-Versionen zu öffnen.</value>
   </data>
   <data name="PleaseImport" xml:space="preserve">
     <value>Bitte importieren oder ein Profil erstellen</value>
@@ -339,7 +339,7 @@
     <value>Neues Profil</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>* Profilname* kann nicht wiederhergestellt werden.</value>
+    <value>Profil *Profile name* kann nicht wiederhergestellt werden.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profilordner in Programmordner verschoben</value>
@@ -372,7 +372,7 @@
     <value>Auf der Suche nach Controllern...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Wählen Sie eine Aktion für *Aktion*</value>
+    <value>Aktion für *action* auswählen</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Wählen Sie ein Makro</value>
@@ -528,7 +528,7 @@
     <value>Bitte geben Sie einen gültigen Namen ein</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Warten Sie auf *Nummer*ms</value>
+    <value>*number* ms warten</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Will bleibt</value>
@@ -567,7 +567,7 @@
     <value>Roundness von Square Stick Ecken</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>Aktions.xml-Datei war beschädigt, beginnend bei Null.</value>
+    <value>Die Datei Actions.xml war beschädigt. Die Aktionen werden neu angelegt.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Aktivieren Sie OSC Server. Hören Sie auf Port auf allen Adressen.</value>

@@ -384,7 +384,7 @@ Bu seçenekteki değişiklikler denetleyici bağlandığında geçerli olur.</va
     <value>Gerçek Dünya Kalibrasyonu</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Sanal denetleyici başlatılamadı ( hatası {0}). Ayarlar &gt; Denetleyiciler'i açın ve Install / Repair VIIPER'i seçin.</value>
+    <value>Sanal denetleyici başlatılamadı (hata {0}). Ayarlar &gt; Bileşenler bölümünü açın ve “Yükleme / Onarım VIIPER” seçeneğini seçin. Ayrıntılar için günlüğe bakın.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Kablosuz cihaz için Veri bütünlüğü kontrolleri başarısız oldu. Cihaz Kapatılıyor.</value>
@@ -438,7 +438,7 @@ Bu seçenekteki değişiklikler denetleyici bağlandığında geçerli olur.</va
     <value>Fuzz, analog çubuk hareketinin en düşük birimi sayısını belirler, aktif bölgede, çıktı eşleyicide değiştirildiği şekilde kaydedilmeden önce. Bu ayar sabit bir posizyon koruyamayan eskimiş çubuklar için kullanışlı olabilir. Değer, ham çubuk biriminde ifade edilmiştir.</value>
   </data>
   <data name="StickMaxOutputForceTooltip" xml:space="preserve">
-    <value>Her zaman maksimum çıktı ayarını tercih etmeye zorla. Dairesel çıktı değeri için 100% Maksimum Çıktı ve kısıtlama değerinde kullanışlıdır. </value>
+    <value>Her zaman maksimum çıktı ayarını tercih etmeye zorla. Dairesel çıktı değeri için 100% Maksimum Çıktı ve kısıtlama değerinde kullanışlıdır.</value>
   </data>
   <data name="StickMaxOutputTooltip" xml:space="preserve">
     <value>Bazı durumlarda, analog çubuk çıktısının maksimum çıktı değerini limitlemek kullanışlı olabilir. Maksimum Çıktı analog çubuğun final çıktı değerini kısıtlayabilmeyi sağlar.</value>
@@ -855,7 +855,7 @@ Devre Dışı:
     <value>Dokunma</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Desteklenen VIIPER ve USB/IP sürümlerini gerektirir. Ayarlar &gt; Kontrolörler'i açın ve VIIPER'i Kurun / Onar'ı seçin.</value>
+    <value>VIIPER ve USB/IP'nin desteklenen sürümleri gereklidir. Ayarlar &gt; Bileşenler bölümünü açın ve “Yükleme / Onarım VIIPER” seçeneğini seçin.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Mutlak Fare</value>
@@ -3282,7 +3282,7 @@ backup için: </value>
     <value>Temayı ve aksan rengini seçin. Windows güncellemelerini otomatik olarak takip edin; Windows kontrast ayarları önceliklidir.</value>
   </data>
   <data name="UI_635661E968564E2C" xml:space="preserve">
-    <value>DS4Windows ve VIIPER'i yeniden başlatın. viper-debug.log'ı bulmak için Open log klasörünü kullanın. Raw paket kayıtları kapalı kalır.</value>
+    <value>Değişikliği uygulamak için DS4Windows ve VIIPER’i yeniden başlatın. viiper-debug.log dosyasını bulmak için günlük klasörünü açın. Ham paket kaydı kapalı kalır.</value>
   </data>
   <data name="UI_635AE219AD13DC71" xml:space="preserve">
     <value>Raporlama Bir Konu</value>

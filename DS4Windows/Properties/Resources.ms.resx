@@ -74,10 +74,10 @@
     <value>Sentiasa dalam Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Tentukan nombor pengawal *</value>
+    <value>Tetapkan kepada pengawal *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Baterai : * Jumlah *%</value>
+    <value>Bateri: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Digunakan dengan sisi kanan sebagai fungsi tetikus</value>
@@ -101,7 +101,7 @@
     <value>Tertanggung</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Pengecasan: * nombor *%</value>
+    <value>Mengecas: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Periksa Baterai</value>
@@ -131,10 +131,10 @@
     <value>Edit Profile untuk Controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Buat Profil Pengawal *Nombor*</value>
+    <value>Cipta profil untuk pengawal *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Pengendali *Adres Mac* telah dipadamkan atau rangkaian hilang</value>
+    <value>Pengawal *Mac address* telah ditanggalkan atau terputus sambungan</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Salin lengkap, sila mulakan semula DS4Windows dan hapuskan seting daripada Direktori Program</value>
@@ -143,7 +143,7 @@
     <value>Klik untuk menyalin warna penuh</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Amaran: Tidak boleh membuka DS4 * Alamat Mac* secara eksklusif.</value>
+    <value>Amaran: DS4 *Mac address* tidak dapat dibuka dalam mod eksklusif.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>hari</value>
@@ -164,7 +164,7 @@
     <value>Disambungkan</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Mengunduh * Jumlah *%</value>
+    <value>Memuat turun: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>Download versi *number* sekarang?</value>
@@ -273,7 +273,7 @@
     <value>Latensi pengawal {0} lebih daripada 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Melancarkan * Program*</value>
+    <value>Jalankan *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Juga gelap cahaya oleh timeout kosong jika diaktifkan apabila DS4 diisi penuh</value>
@@ -282,7 +282,7 @@
     <value>Pengecasan ...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Load * profil anda *</value>
+    <value>Muatkan profil *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>Makro</value>
@@ -324,7 +324,7 @@
     <value>Pembukaan Installer</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Buka Settings &gt; Controller dan pilih Install / Repair VIIPER.</value>
+    <value>Buka Tetapan &gt; Komponen dan pilih “Pemasangan / pembaikan VIIPER”.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>fail lokasi lain akan dipadamkan</value>
@@ -339,7 +339,7 @@
     <value>Profil Baharu</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Nama profil* tidak boleh dipulihkan.</value>
+    <value>Profil *Profile name* tidak dapat dipulihkan.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profil Folder Dipindahkan ke folder program</value>
@@ -528,7 +528,7 @@
     <value>Sila masukkan nama yang sah</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Tunggu * nombor * ms</value>
+    <value>Tunggu *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>akan kekal</value>
@@ -567,7 +567,7 @@
     <value>Gambaran keseluruhan Square Stick corners</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>Fail .xml telah rosak. bermula daripada awal.</value>
+    <value>Fail Actions.xml rosak. Senarai tindakan akan dibuat semula dari awal.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Membolehkan OSC Server. Dengarkan port pada semua alamat.</value>

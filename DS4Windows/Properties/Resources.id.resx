@@ -74,10 +74,10 @@
     <value>Selalu Mode Rainbow</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Menggunakan Controller * Number</value>
+    <value>Tetapkan ke kontroler *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Baterai : * Jumlah *%</value>
+    <value>Baterai: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Lebih baik digunakan dengan sisi kanan sebagai fungsi mouse</value>
@@ -101,7 +101,7 @@
     <value>Tertanggung</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Pengisian : * Jumlah *%</value>
+    <value>Mengisi daya: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Periksa Baterai</value>
@@ -131,10 +131,10 @@
     <value>Edit Profile untuk Controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Membuat Profil untuk Controller *Number*</value>
+    <value>Buat profil untuk kontroler *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Kontroler * Alamat Mac* dihapus atau koneksi hilang</value>
+    <value>Kontroler *Mac address* dilepas atau koneksinya terputus</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Copy lengkap, silakan restart DS4Windows dan hapus pengaturan dari Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Klik untuk menyalin warna penuh</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Peringatan: Tidak dapat membuka DS4 * Alamat Mac* secara eksklusif.</value>
+    <value>Peringatan: DS4 *Mac address* tidak dapat dibuka dalam mode eksklusif.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>hari</value>
@@ -164,7 +164,7 @@
     <value>Disconnected</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Mengunduh * Jumlah *%</value>
+    <value>Mengunduh: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>Download versi *number* sekarang?</value>
@@ -273,7 +273,7 @@
     <value>Latensinya {0} lebih dari 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Luncurkan * Program*</value>
+    <value>Jalankan *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Juga mematikan cahaya oleh waktu kosong jika diaktifkan ketika DS4 diisi penuh</value>
@@ -282,7 +282,7 @@
     <value>Mengisi ...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Mengunggah * Profil *</value>
+    <value>Muat profil *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>makro</value>
@@ -324,7 +324,7 @@
     <value>Pembukaan Installer</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Buka Settings &gt; Controller dan pilih Install / Repair VIIPER.</value>
+    <value>Buka Pengaturan &gt; Komponen dan pilih “Instalasi / perbaikan VIIPER”.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>File lokasi lainnya akan dihapus.</value>
@@ -339,7 +339,7 @@
     <value>Profil Baru</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Nama profil* tidak dapat dipulihkan.</value>
+    <value>Profil *Profile name* tidak dapat dipulihkan.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profile Folder Dipindahkan ke folder program</value>
@@ -528,7 +528,7 @@
     <value>Silakan masukkan nama yang valid</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Tinggalkan *Number *ms</value>
+    <value>Tunggu *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>akan tetap</value>
@@ -567,7 +567,7 @@
     <value>Spesifikasi Square Stick Corner</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>File .xml rusak, dimulai dari awal.</value>
+    <value>Berkas Actions.xml rusak. Daftar tindakan akan dibuat ulang dari awal.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Aktifkan OSC Server. Dengarkan port pada semua alamat.</value>

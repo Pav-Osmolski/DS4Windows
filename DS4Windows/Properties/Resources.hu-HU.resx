@@ -74,10 +74,10 @@
     <value>Mindig Rainbow mód</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Adja meg a vezérlő számát *</value>
+    <value>Hozzárendelés a(z) *number*. vezérlőhöz</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Akkumulátor: *szám *%</value>
+    <value>Akkumulátor: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Legjobb jobb oldali használata egérfunkcióként</value>
@@ -101,7 +101,7 @@
     <value>töltött</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Töltés: *szám *%</value>
+    <value>Töltés: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Ellenőrizze az akkumulátort</value>
@@ -131,10 +131,10 @@
     <value>Profil szerkesztése Controller *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Hozzon létre egy profilot a Controller számára *szám*</value>
+    <value>Profil létrehozása a(z) *number*. vezérlőhöz</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>A vezérlő *Mac-cím* eltávolításra került, vagy a kapcsolat elveszett</value>
+    <value>A(z) *Mac address*. vezérlőt eltávolították, vagy megszakadt a kapcsolat</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Másolja be, kérjük, indítsa újra a DS4Windows és távolítsa el a beállításokat a Program Directory</value>
@@ -143,7 +143,7 @@
     <value>Kattintson a teljes szín megtekintéséhez</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Figyelmeztetés: Nem lehet kizárólagosan megnyitni a DS4 *Mac címet.</value>
+    <value>Figyelem: A(z) *Mac address* DS4 vezérlőt nem sikerült kizárólagos módban megnyitni.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>nap</value>
@@ -164,10 +164,10 @@
     <value>Elszigetelt</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Letöltés *szám *%</value>
+    <value>Letöltés: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Letöltés verzió *szám* most?</value>
+    <value>Letölti most a(z) *number* verziót?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>lefelé</value>
@@ -186,7 +186,7 @@
     <value>Visszaesés</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Vissza a * gombra</value>
+    <value>Visszatérés ehhez: *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5. egér gomb lefelé</value>
@@ -267,13 +267,13 @@
     <value>A nyelvi csomag megváltoztatása a DS4Windows alkalmazás újraindítása után lép hatályba.</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>A vezérlő *szám* késleltetése most 10 ms alatt van</value>
+    <value>A(z) *number*. vezérlő késleltetése ismét 10 ms alatt van</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>A {0} vezérlő 10 ms feletti késleltetése ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Indítsa el a programot *</value>
+    <value>*program* indítása</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Szintén elhomályosítja a fényt az üres időzítéssel, ha a DS4 teljesen feltöltve van</value>
@@ -282,7 +282,7 @@
     <value>Töltés...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Töltse fel *profil *</value>
+    <value>A(z) *profile* profil betöltése</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>makró</value>
@@ -324,7 +324,7 @@
     <value>A telepítő megnyitása</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Nyissa meg a Beállítások &gt; Vezérlők lehetőséget, majd válassza az Install / Repair VIIPER lehetőséget.</value>
+    <value>Nyissa meg a(z) Beállítások &gt; Összetevők lapot, és válassza a „A VIIPER telepítése / javítása” lehetőséget.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Egyéb helyfájlok törlésre kerülnek</value>
@@ -339,7 +339,7 @@
     <value>Új profil</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Profil neve* nem állítható vissza.</value>
+    <value>A(z) *Profile name* profil nem állítható vissza.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profil Mappát áthelyeztek programmappába</value>
@@ -372,7 +372,7 @@
     <value>Ellenőrzőket keresünk...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Válasszon egy műveletet * akció *</value>
+    <value>Művelet kiválasztása ehhez: *action*</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Válassza ki a macro</value>
@@ -528,7 +528,7 @@
     <value>Kérjük, adjon meg érvényes nevet</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Várakozás *szám * ms</value>
+    <value>Várakozás *number* ms-ig</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Megtartja</value>
@@ -567,7 +567,7 @@
     <value>A Square Stick szögek körvonala</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>A .xml fájl sérült. kezdve a semmiből.</value>
+    <value>Az Actions.xml fájl sérült volt. A műveletek listája újra létrejön.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Az OSC Server engedélyezése. Hallgassa meg a portot az összes címre.</value>

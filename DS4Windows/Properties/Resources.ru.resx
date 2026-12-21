@@ -143,7 +143,7 @@
     <value>Нажмите для копирования полного цвета</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Внимание: Не удалось открыть DS4 *Mac adress* в приоритетном режиме</value>
+    <value>Предупреждение: не удалось открыть DS4 *Mac address* в монопольном режиме.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>день</value>
@@ -333,7 +333,7 @@
     <value>Открытие установщика</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Откройте «Настройки» &gt; «Контроллеры» и выберите «Инсталлировать/Ремонтировать VIIPER».</value>
+    <value>Откройте «Настройки &gt; Компоненты» и выберите «Установка / восстановление VIIPER».</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>, старые настройки из другой папки будут удалены</value>
@@ -534,7 +534,7 @@
     <value>Пожалуйста, введите допустимое имя</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Задержка *number**мс*</value>
+    <value>Подождать *number* мс</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Удержание</value>

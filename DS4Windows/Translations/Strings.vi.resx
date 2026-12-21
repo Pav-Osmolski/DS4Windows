@@ -382,7 +382,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Calibration thế giới thực</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Bộ điều khiển ảo không thể khởi động (sai lầm {0}). Mở Cài đặt &gt; Bộ điều khiển và chọn Install / Repair VIIPER.</value>
+    <value>Không thể khởi động tay cầm ảo (lỗi {0}). Mở Cài đặt &gt; Thành phần và chọn “Cài đặt / sửa chữa VIIPER”. Xem nhật ký để biết chi tiết.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Kiểm tra dữ liệu không thành công cho thiết bị không dây. thiết bị đóng</value>
@@ -833,7 +833,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Yêu cầu các phiên bản VIIPER và USB/IP được hỗ trợ.Mở Cài đặt &gt; Bộ điều khiển và chọn Cài đặt / Sửa chữa VIIPER.</value>
+    <value>Cần có phiên bản VIIPER và USB/IP được hỗ trợ. Mở Cài đặt &gt; Thành phần và chọn “Cài đặt / sửa chữa VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Chuột tuyệt đối</value>

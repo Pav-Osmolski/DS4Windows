@@ -474,7 +474,7 @@
     <value>实际移动距离</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>虚拟控制器无法启动(错误 {0})。打开设置 &gt; 控制器,然后选择安装 / 修复 VIIPER。</value>
+    <value>无法启动虚拟控制器（错误 {0}）。打开“设置 &gt; 组件”，然后选择“安装 / 修复 VIIPER”。请查看日志了解详情。</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>无线手柄数据完整性检查失败。正在关闭手柄。</value>
@@ -1307,7 +1307,7 @@
     <value>垂直倍率</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>需要支持的 VIIPER 和 USB/IP 版本。打开设置 &gt; 控制器,然后选择安装 / 修复 VIIPER。</value>
+    <value>需要使用支持的 VIIPER 和 USB/IP 版本。打开“设置 &gt; 组件”，然后选择“安装 / 修复 VIIPER”。</value>
   </data>
   <data name="Welcome.BluetoothSettings" xml:space="preserve">
     <value>Bluetooth 设置</value>

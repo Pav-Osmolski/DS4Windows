@@ -385,7 +385,7 @@ Przykład: 1_DS4Windows</value>
     <value>Kalibracja w świecie rzeczywistym</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Wirtualny sterownik nie mógł się uruchomić (błąd {0}). Otwórz Ustawienia &gt; Sterowniki i wybierz pozycję Zainstaluj / Napraw VIIPER.</value>
+    <value>Nie udało się uruchomić wirtualnego kontrolera (błąd {0}). Otwórz Ustawienia &gt; Składniki i wybierz „Instalacja / naprawa VIIPER”. Szczegóły znajdziesz w dzienniku.</value>
   </data>
   <data name="AddWindowTitleRule" xml:space="preserve">
     <value>Dodaj regułę tytułu okna</value>
@@ -832,7 +832,7 @@ Przykład: 1_DS4Windows</value>
     <value>dotykowy</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Wymaga obsługiwanej wersji VIIPER i USB/IP. Otwórz Ustawienia &gt; Sterowniki i wybierz pozycję Instaluj / Napraw VIIPER.</value>
+    <value>Wymagane są obsługiwane wersje VIIPER i USB/IP. Otwórz Ustawienia &gt; Składniki i wybierz „Instalacja / naprawa VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolutna mysz</value>

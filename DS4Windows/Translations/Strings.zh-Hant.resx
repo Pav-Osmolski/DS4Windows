@@ -390,7 +390,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>現實世界的校準</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>虛擬控制器無法啟動(錯誤 {0})。開啟設定 &gt; 控制器,然後選擇安裝 / 修復 VIIPER。</value>
+    <value>無法啟動虛擬控制器（錯誤 {0}）。開啟「設置 &gt; 元件」，然後選取「安裝 / 修復 VIIPER」。請查看記錄以瞭解詳情。</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>無線設備的數據完整性檢查失敗。 關閉設備。</value>
@@ -837,7 +837,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>觸控</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>需要支援的 VIIPER 和 USB/IP 版本。開啟設定 &gt; 控制器,然後選擇安裝 / 修復 VIIPER。</value>
+    <value>需要使用支援的 VIIPER 和 USB/IP 版本。開啟「設置 &gt; 元件」，然後選取「安裝 / 修復 VIIPER」。</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>絕對的老鼠</value>
@@ -7169,7 +7169,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="DriverSetupConnectHeading" xml:space="preserve"><value>連接控制器</value></data>
   <data name="DriverSetupUsbHelp" xml:space="preserve"><value>使用 USB 連接時，請使用支援資料傳輸的連接線。如果控制器未顯示，請在裝置選項中確認已啟用該控制器類型。</value></data>
   <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>使用藍牙時，請先讓控制器進入配對模式，再開啟 Windows 藍牙設定。部分 Nintendo 控制器需透過 DS4Windows 配對。請參閱入門指南，查看適用於您控制器型號的步驟。</value></data>
-  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>開啟「設定 → 元件」，查看還原 USB/IP 的下一個步驟。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>開啟「設置 → 元件」，查看還原 USB/IP 的下一個步驟。</value></data>
   <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>安裝 HidHide</value></data>
   <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>安裝 FakerInput</value></data>
   <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>已安裝</value></data>
