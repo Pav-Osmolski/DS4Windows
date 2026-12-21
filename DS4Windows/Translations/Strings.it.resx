@@ -604,10 +604,13 @@ Le modifiche a questa opzione hanno effetto al momento della connessione del gam
     <value>Supporto per controller Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>copia</value>
+    <value>Compatibilità con DS4 di terze parti</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Prova questa opzione se la vibrazione o la barra luminosa di un DS4 di terze parti non funziona. Lasciala disattivata sui controller Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Cambiare alcune bandiere usate per un controller DS4 non Sony. potrebbe risolvere il rumble e il supporto della lightbar per alcuni cloni DS4 di terze parti</value>
+    <value>Copycat cambia il modo in cui questo controller riceve gli effetti tramite USB e Bluetooth. Disattiva l’audio Bluetooth e i comandi di lampeggio della barra luminosa.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Scuro</value>

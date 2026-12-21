@@ -630,10 +630,13 @@
     <value>תמיכה ב-Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>עותק</value>
+    <value>תאימות לבקרי DS4 של יצרנים אחרים</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>כדאי לנסות אם הרטט או פס התאורה לא פועלים בבקר DS4 של יצרן אחר. בבקרי Sony יש להשאיר את האפשרות כבויה.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>לשנות כמה דגלים המשמשים עבור מנהל DS4 שאינו של Sony. ייתכן שתוקן תמיכה ב- rumble ו- lightbar עבור כמה קליונים DS4 של צד שלישי</value>
+    <value>מצב Copycat משנה את אופן קבלת האפקטים בבקר זה דרך USB ו־Bluetooth. הוא משבית שמע דרך Bluetooth ופקודות הבהוב של פס התאורה.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>אפל</value>

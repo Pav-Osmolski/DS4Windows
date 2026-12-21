@@ -627,10 +627,13 @@
     <value>Podpora Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>kopírovat</value>
+    <value>Kompatibilita s DS4 jiných výrobců</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Vyzkoušejte, pokud u DS4 jiného výrobce nefungují vibrace nebo světelná lišta. U ovladačů Sony ponechte vypnuté.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Změňte některé vlajky používané pro ovladač DS4 jiný než Sony. Může to opravit podporu rumble a lightbar pro některé třetí strany DS4 klony</value>
+    <value>Režim Copycat mění způsob příjmu efektů přes USB a Bluetooth u tohoto ovladače. Vypne zvuk přes Bluetooth a příkazy k blikání světelné lišty.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Temná</value>

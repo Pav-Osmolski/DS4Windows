@@ -179,10 +179,11 @@
                                 <TextBlock DockPanel.Dock="Left" Text="&#xE721;" Style="{StaticResource DeviceOptionsGlyph}" Margin="0,0,8,0" />
                                 <TextBlock Text="{lex:Loc DetectedControllers}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0" />
                             </DockPanel>
+                            <!-- Four 49-unit rows (31 artwork + 12 padding + 2 border + 4 margin) and the list inset. -->
                             <ListBox x:Name="controllerListBox" SelectedIndex="{Binding ControllerSelectedIndex}"
                                      AutomationProperties.Name="{lex:Loc DetectedControllers}"
                                      Visibility="{Binding HasItems, RelativeSource={RelativeSource Self}, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                     Background="Transparent" BorderThickness="0" Padding="0" MaxHeight="186" HorizontalContentAlignment="Stretch"
+                                     Background="Transparent" BorderThickness="0" Padding="0" MaxHeight="198" HorizontalContentAlignment="Stretch"
                                      ItemContainerStyle="{StaticResource DetectedDeviceRow}"
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
                                 <ListBox.Resources>
@@ -284,8 +285,18 @@
 
                                 <TabItem x:Name="ds4OptsTabItem" Header="DS4" Visibility="Collapsed">
                                     <StackPanel Visibility="{Binding Visible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,8,0,0">
-                                        <CheckBox Content="{lex:Loc Copycat}" IsChecked="{Binding Options.IsCopyCat, FallbackValue=False}"
-                                                  ToolTip="{lex:Loc CopycatTip}" Style="{StaticResource DeviceOptionsToggle}" />
+                                        <CheckBox x:Name="ds4CompatibilityToggle" Content="{lex:Loc Copycat}"
+                                                  IsChecked="{Binding Options.IsCopyCat, Mode=TwoWay, FallbackValue=False}"
+                                                  AutomationProperties.HelpText="{lex:Loc CopycatTip}"
+                                                  Style="{StaticResource DeviceOptionsToggle}">
+                                            <CheckBox.ToolTip>
+                                                <ToolTip MaxWidth="320">
+                                                    <TextBlock Text="{lex:Loc CopycatTip}" TextWrapping="Wrap" />
+                                                </ToolTip>
+                                            </CheckBox.ToolTip>
+                                        </CheckBox>
+                                        <TextBlock Text="{lex:Loc CopycatHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}"
+                                                   Margin="7,0,7,2" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </TabItem>
 

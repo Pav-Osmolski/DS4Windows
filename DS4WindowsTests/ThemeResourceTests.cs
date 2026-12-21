@@ -481,10 +481,12 @@ namespace DS4WindowsTests
 
         private sealed class DeviceOptionsTestController : DS4Windows.DS4Device
         {
-            internal DeviceOptionsTestController()
-                : base("DualSense", DS4Windows.InputDevices.InputDeviceType.DualSense, DS4Windows.ConnectionType.USB)
+            internal DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType type = DS4Windows.InputDevices.InputDeviceType.DualSense)
+                : base(type.ToString(), type, DS4Windows.ConnectionType.USB)
             {
-                optionsStore = new DS4Windows.DualSenseControllerOptions(DeviceType);
+                optionsStore = type == DS4Windows.InputDevices.InputDeviceType.DS4
+                    ? new DS4Windows.DS4ControllerOptions(type)
+                    : new DS4Windows.DualSenseControllerOptions(type);
             }
         }
 
@@ -665,11 +667,29 @@ namespace DS4WindowsTests
                         Assert.AreEqual(2, details.SelectedIndex, "Selecting the controller again must restore its options.");
                         controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
 
-                        controllerList.ItemsSource = Enumerable.Repeat(detectedController, 8).ToArray();
+                        var pads = Enumerable.Range(0, 8).Select(_ =>
+                            new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
+                        service.DS4Controllers = pads;
+                        devices.RefreshDetectedControllers();
                         ThemeConsistencyValidation.Layout((FrameworkElement)devices.Content, devices.Width,
                             devices.Height - SystemParameters.WindowCaptionHeight - 2 * SystemParameters.ResizeFrameHorizontalBorderHeight);
                         var controllerScroll = ThemeConsistencyValidation.Visuals(controllerList).OfType<ScrollViewer>().First();
                         Assert.IsGreaterThan(0d, controllerScroll.ScrollableHeight, "Long controller lists must scroll.");
+                        var fourth = (ListBoxItem)controllerList.ItemContainerGenerator.ContainerFromIndex(3);
+                        var bottom = fourth.TranslatePoint(new Point(0, fourth.ActualHeight + fourth.Margin.Bottom), controllerScroll).Y;
+                        Assert.AreEqual(bottom, controllerScroll.ViewportHeight, 0.1, "Four complete rows must fit before scrolling.");
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 0);
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                        var compatibility = (CheckBox)devices.FindName("ds4CompatibilityToggle");
+                        Assert.AreEqual(DS4WinWPF.Translations.Strings.Copycat, compatibility.Content);
+                        Assert.AreEqual(DS4WinWPF.Translations.Strings.CopycatTip, System.Windows.Automation.AutomationProperties.GetHelpText(compatibility));
+                        Assert.IsFalse(compatibility.IsChecked == true);
+                        compatibility.SetCurrentValue(CheckBox.IsCheckedProperty, true);
+                        Assert.IsTrue(((DS4Windows.DS4ControllerOptions)pads[0].optionsStore).IsCopyCat);
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, 7);
+                        ThemeConsistencyValidation.Layout(dialogContent, devices.Width, contentHeight);
+                        Assert.AreEqual(false, compatibility.IsChecked, "Compatibility belongs to the selected controller.");
+                        controllerList.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
                         controllerList.ItemsSource = Array.Empty<object>();
                         Assert.AreEqual(Visibility.Visible, emptyGuidance.Visibility);
                         Assert.AreEqual(Visibility.Collapsed, selectGuidance.Visibility);

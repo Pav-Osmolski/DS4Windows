@@ -636,10 +636,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>支援Switch Pro控制器</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>複製</value>
+    <value>第三方 DS4 相容模式</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>如果第三方 DS4 的震動或光條無法正常運作，請試用此選項。Sony 控制器請保持關閉。</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>更改一些用於非索尼 DS4 控制器的旗幟,它可能會修復對某些第三方 DS4 克隆的 ⁇ 聲和燈欄的支援</value>
+    <value>Copycat 會變更此控制器透過 USB 和藍牙接收效果的方式，並停用藍牙音訊和光條閃爍指令。</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>黑暗</value>

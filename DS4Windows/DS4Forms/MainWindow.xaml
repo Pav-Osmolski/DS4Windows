@@ -1033,7 +1033,7 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:MultiplayerTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:MultiplayerHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
-                                        <CheckBox x:Name="multiplayerCk" Content="{lex:Loc Strings:RouteBySlot}" IsChecked="{Binding MultiplayerEnabled}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox x:Name="multiplayerCk" Content="{lex:Loc Strings:RouteBySlot}" IsChecked="{Binding MultiplayerEnabled}" Margin="0" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <WrapPanel IsEnabled="{Binding IsChecked, ElementName=multiplayerCk}">
                                             <StackPanel Margin="0,10,16,0" Width="240">
                                                 <TextBlock Text="{lex:Loc Strings:FirstFourSlots}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />

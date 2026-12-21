@@ -337,10 +337,15 @@
                     <StackPanel Margin="3,0,0,0">
                         <TextBlock Text="{Binding}" TextWrapping="Wrap" FontWeight="SemiBold"
                                    Foreground="{DynamicResource ForegroundColor}" />
-                        <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=CheckBox}, Path=ToolTip}"
+                        <TextBlock x:Name="Description" Text="{Binding RelativeSource={RelativeSource AncestorType=CheckBox}, Path=ToolTip}"
                                    Margin="0,4,0,0" TextWrapping="Wrap" FontSize="11"
                                    Foreground="{DynamicResource MutedForegroundColor}" />
                     </StackPanel>
+                    <DataTemplate.Triggers>
+                        <Trigger SourceName="Description" Property="Text" Value="">
+                            <Setter TargetName="Description" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -599,6 +604,9 @@
                         <ContentPresenter />
                     </Border>
                     <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" Value="Visible">
+                            <Setter Property="Margin" Value="0,2,7,2" />
+                        </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ControllerSelectorCard" Property="Background"
                                     Value="{DynamicResource RaisedBackgroundColor}" />
@@ -697,8 +705,7 @@
                                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                                      ScrollViewer.VerticalScrollBarVisibility="Auto">
                                                 <ListBox.Resources>
-                                                    <!-- Reuse the compact picker viewport: reserve space
-                                                         only for a visible scrollbar, not an editor gutter. -->
+                                                    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">12</sys:Double>
                                                     <Style TargetType="ScrollViewer" BasedOn="{StaticResource BridgeDropDownScrollViewerStyle}" />
                                                 </ListBox.Resources>
                                                 <ListBox.ItemTemplate>

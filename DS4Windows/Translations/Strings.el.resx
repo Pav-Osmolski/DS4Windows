@@ -641,10 +641,13 @@ Example: whyme_DS4Windows</value>
     <value>Υποστήριξη Χειριστηρίου Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Αντίγραφα</value>
+    <value>Συμβατότητα με DS4 τρίτων</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Δοκιμάστε το αν η δόνηση ή η φωτεινή μπάρα δεν λειτουργεί σε DS4 τρίτου κατασκευαστή. Αφήστε το ανενεργό για χειριστήρια Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Αλλάξτε μερικές επισημάνσεις που χρησιμοποιούνται για χειριστήρια DS4 που δεν είναι της Sony. Μπορεί να επιδιορθώσει την υποστήριξη δόνησης και lightbar για μερικούς κλώνους DS4 τρίτων</value>
+    <value>Η λειτουργία Copycat αλλάζει τον τρόπο λήψης εφέ μέσω USB και Bluetooth σε αυτό το χειριστήριο. Απενεργοποιεί τον ήχο μέσω Bluetooth και τις εντολές αναβοσβησίματος της φωτεινής μπάρας.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Σκοτεινό</value>

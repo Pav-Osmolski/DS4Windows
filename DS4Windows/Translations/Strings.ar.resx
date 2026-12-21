@@ -635,10 +635,13 @@
     <value>دعم Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>نسخة</value>
+    <value>التوافق مع وحدات DS4 من جهات أخرى</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>جرّب هذا الخيار إذا تعطل الاهتزاز أو شريط الإضاءة في وحدة DS4 من جهة أخرى. اتركه معطلاً لوحدات Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>تغيير بعض العلامات التي تستخدم لـ DS4 غير سوني. قد يتم تحسين دعم الرماد واللون الضوئي لبعض زوايا DS4 من جهة ثانية</value>
+    <value>يغيّر وضع Copycat طريقة تلقّي وحدة التحكم هذه للمؤثرات عبر USB وBluetooth. ويعطّل الصوت عبر Bluetooth وأوامر وميض شريط الإضاءة.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>الظلام</value>

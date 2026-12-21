@@ -630,10 +630,13 @@ Exempel: whyme_DS4Windows</value>
     <value>Stöd för Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopiera</value>
+    <value>Kompatibilitet med DS4 från andra tillverkare</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Prova om vibrationerna eller ljusrampen inte fungerar på en DS4 från en annan tillverkare. Låt vara avstängt för Sony-kontroller.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Ändra några flaggor som används för en icke-Sony DS4-kontroller. Det kan fixa rumble och lightbar-stöd för vissa tredjeparts DS4-kloner</value>
+    <value>Copycat ändrar hur den här kontrollen tar emot effekter via USB och Bluetooth. Bluetooth-ljud och blinkkommandon för ljusrampen inaktiveras.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Mörk</value>

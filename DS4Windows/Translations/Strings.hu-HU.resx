@@ -628,10 +628,13 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Switch Pro Controller támogatás</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopírozás</value>
+    <value>Kompatibilitás más gyártók DS4 vezérlőivel</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Próbáld ki, ha más gyártó DS4 vezérlőjén nem működik a rezgés vagy a fénysáv. Sony vezérlőn hagyd kikapcsolva.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Változtassa meg a nem Sony DS4 vezérlőhöz használt néhány zászlót. Megjavíthatja a harmadik fél DS4 klónjaira vonatkozó rumble és lightbar-támogatást</value>
+    <value>A Copycat mód megváltoztatja, hogyan fogadja ez a vezérlő az effekteket USB-n és Bluetooth-on. Letiltja a Bluetooth-hangot és a fénysáv villogtatási parancsait.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Sötét</value>

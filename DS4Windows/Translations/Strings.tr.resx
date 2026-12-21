@@ -642,10 +642,13 @@ Devre Dışı:
     <value>Switch Pro Denetleyici Desteği</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Taklitçi</value>
+    <value>Üçüncü taraf DS4 uyumluluğu</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Üçüncü taraf DS4’te titreşim veya ışık çubuğu çalışmıyorsa deneyin. Sony kontrolcülerde kapalı bırakın.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Sony olmayan bir DS4 denetleyicisi için kullanılan bazı bayrakları değiştirin. Bu, bazı üçüncü taraf DS4 kopyaları için titreşim ve ışık çubuğu desteğini düzeltebilir.</value>
+    <value>Copycat, bu kontrolcünün USB ve Bluetooth üzerinden efektleri alma biçimini değiştirir. Bluetooth sesini ve ışık çubuğu yanıp sönme komutlarını devre dışı bırakır.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Karanlık</value>

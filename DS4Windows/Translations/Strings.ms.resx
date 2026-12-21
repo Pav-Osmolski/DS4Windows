@@ -642,10 +642,13 @@ Dilumpuhkan:
     <value>Sokongan Alat Kawalan SwitchPro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Peniru</value>
+    <value>Keserasian DS4 pihak ketiga</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Cuba jika getaran atau bar cahaya pada DS4 pihak ketiga tidak berfungsi. Biarkan dimatikan untuk alat kawalan Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Tukar beberapa 'flags' yang digunakan untuk alat kawalan DS4 bukan Sony. Ia mungkin membetulkan derum dan sokongan bar ringan untuk beberapa klon DS4 pihak ketiga</value>
+    <value>Copycat mengubah cara alat kawalan ini menerima kesan melalui USB dan Bluetooth. Mod ini menyahaktifkan audio Bluetooth dan arahan kelipan bar cahaya.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Gelap</value>

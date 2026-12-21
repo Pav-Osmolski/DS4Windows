@@ -747,11 +747,14 @@
     <comment />
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>模仿（Copycat）</value>
+    <value>第三方 DS4 兼容模式</value>
     <comment />
   </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>如果第三方 DS4 的振动或灯条无法正常工作，请尝试此选项。索尼手柄请保持关闭。</value>
+  </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>更改一些标志以适配第三方 DS4 手柄。可能修复对第三方 DS4 手柄的震动和灯光支持</value>
+    <value>Copycat 会更改此手柄通过 USB 和蓝牙接收效果的方式，并禁用蓝牙音频和灯条闪烁指令。</value>
     <comment />
   </data>
   <data name="Dark" xml:space="preserve">

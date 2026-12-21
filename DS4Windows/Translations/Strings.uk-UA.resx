@@ -627,10 +627,13 @@
     <value>Підтримка контролера Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Копіювати</value>
+    <value>Сумісність із DS4 інших виробників</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Спробуйте, якщо на DS4 іншого виробника не працює вібрація або світлова панель. Для контролерів Sony залиште вимкненим.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Змінити деякі прапори, які використовуються для контролера DS4, який не є контролером Sony. Це може виправити підтримку шуму та світлодіодних панелей для деяких клонів DS4 третіх осіб</value>
+    <value>Режим Copycat змінює спосіб отримання ефектів цим контролером через USB і Bluetooth. Він вимикає звук через Bluetooth і команди блимання світлової панелі.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Темні</value>

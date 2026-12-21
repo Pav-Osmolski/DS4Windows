@@ -1097,10 +1097,13 @@ Uitgeschakeld:
     <value>Switch Pro controller ondersteuning</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopieer</value>
+    <value>Compatibiliteit met DS4 van andere fabrikanten</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Probeer dit als de trilling of lichtbalk van een DS4 van een andere fabrikant niet werkt. Laat dit uit voor Sony-controllers.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Verander enkele waarden die gebruikt worden voor een non-Sony DS4-controller. Dit kan vibratie en lightbar ondersteuning herstellen voor bepaalde onofficiële DS4-controllers.</value>
+    <value>Copycat verandert hoe deze controller effecten via USB en Bluetooth ontvangt. Bluetooth-audio en knipperopdrachten voor de lichtbalk worden uitgeschakeld.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Donker</value>

@@ -620,10 +620,13 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Hỗ trợ tay cầm Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>sao chép</value>
+    <value>Tương thích với DS4 bên thứ ba</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Hãy thử nếu tính năng rung hoặc thanh đèn trên DS4 bên thứ ba không hoạt động. Giữ tùy chọn này ở trạng thái tắt với tay cầm Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Thay đổi một số cờ được sử dụng cho bộ điều khiển DS4 không phải của Sony. Nó có thể khắc phục hỗ trợ rumble và lightbar cho một số bản sao DS4 của bên thứ ba</value>
+    <value>Copycat thay đổi cách tay cầm này nhận hiệu ứng qua USB và Bluetooth. Chế độ này tắt âm thanh Bluetooth và lệnh nháy thanh đèn.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tối</value>

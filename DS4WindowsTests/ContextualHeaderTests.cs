@@ -179,7 +179,14 @@ public class ContextualHeaderTests
                 var scroller = ThemeConsistencyValidation.Visuals(list).OfType<ScrollViewer>().First();
                 Assert.IsTrue(scroller.ScrollableHeight > 0, "Additional controllers must retain a scrollable viewport.");
                 Assert.AreEqual(Visibility.Visible, scroller.ComputedVerticalScrollBarVisibility);
-                Assert.IsNotNull(list.ItemContainerGenerator.ContainerFromIndex(7));
+                var last = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(7);
+                Assert.IsNotNull(last);
+                var bar = (System.Windows.Controls.Primitives.ScrollBar)scroller.Template.FindName("PART_VerticalScrollBar", scroller);
+                var lastCard = (Border)last.Template.FindName("ControllerSelectorCard", last);
+                var frame = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(list));
+                double gap = bar.TranslatePoint(new Point(), frame).X - lastCard.TranslatePoint(new Point(lastCard.ActualWidth, 0), frame).X;
+                Assert.AreEqual(lastCard.TranslatePoint(new Point(), frame).X, gap, 0.1, $"{theme}: gap before the scrollbar.");
+                Assert.AreEqual(12d, bar.ActualWidth, 0.1, $"{theme}: compact sidebar scrollbar.");
             }
         });
     }

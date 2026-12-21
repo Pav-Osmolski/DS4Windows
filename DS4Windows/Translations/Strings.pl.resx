@@ -631,10 +631,13 @@ Przykład: 1_DS4Windows</value>
     <value>Wsparcie dla Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopiuj</value>
+    <value>Zgodność z DS4 innych producentów</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Wypróbuj tę opcję, jeśli w DS4 innego producenta nie działają wibracje lub pasek świetlny. W kontrolerach Sony pozostaw ją wyłączoną.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Zmień niektóre flagi używane dla sterownika DS4, który nie jest kontrolerem firmy Sony. Może to naprawić obsługę rumble i lightbar dla niektórych klonów DS4 innych firm</value>
+    <value>Tryb Copycat zmienia sposób odbierania efektów przez ten kontroler przez USB i Bluetooth. Wyłącza dźwięk przez Bluetooth i polecenia migania paska świetlnego.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>ciemności</value>

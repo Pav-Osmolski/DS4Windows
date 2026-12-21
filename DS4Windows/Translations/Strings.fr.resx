@@ -642,10 +642,13 @@ Désactivé:
     <value>Support manette Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>copie</value>
+    <value>Compatibilité avec les DS4 tiers</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Essayez cette option si les vibrations ou la barre lumineuse d’une DS4 tierce ne fonctionnent pas. Laissez-la désactivée pour les manettes Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Modifie certains flags utilisés par les manettes DS4 non officielles. Cela pourrait corriger la prise en charge des vibrations et de la barre lumineuse pour certaines "fausses" DS4.</value>
+    <value>Copycat modifie la façon dont cette manette reçoit les effets via USB et Bluetooth. Ce mode désactive l’audio Bluetooth et les commandes de clignotement de la barre lumineuse.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Sombre</value>
