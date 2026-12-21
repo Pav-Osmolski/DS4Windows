@@ -105,7 +105,7 @@ public sealed class BatteryAlertRepeatTests
         var previous = Global.BatteryAlerts;
         using var device = new Device();
         var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService)); hub.DS4Controllers = new DS4Device[8]; hub.DS4Controllers[0] = device;
-        var clock = new Clock(); var service = new BatteryAlertService(hub, clock);
+        var clock = new ManualPollClock(); var service = new BatteryAlertService(hub, clock);
         var playbackGate = (SemaphoreSlim)typeof(BatteryAlertService).GetField("playbackGate", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(service);
         bool gateHeld = false;
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(16));
@@ -115,36 +115,46 @@ public sealed class BatteryAlertRepeatTests
             Global.BatteryAlerts = Settings(30, endQueuedCycle ? 0 : 2);
             Global.BatteryAlerts.Low.Mode = BatteryAlertMode.Off; Global.BatteryAlerts.Low.Vibrate = true;
             Global.BatteryAlerts.Low.Pulses = 1; Global.BatteryAlerts.Low.Duration = 50;
+            Global.BatteryAlerts.Check = new BatteryAlertRule
+                { Mode = BatteryAlertMode.Off, Vibrate = true, Strength = 100, Pulses = 1, Duration = 50 };
             await service.PreviewAsync(0, BatteryAlertKind.Low);
             Assert.AreEqual(1, device.Pulses);
-            service.Start(); await Wait(() => device.Pulses == 2);
-            clock.Seconds = 32; await Wait(() => device.Pulses == 3);
-            if (!endQueuedCycle)
+            service.Start();
+            await clock.AdvanceAsync();
+            await clock.AdvanceAsync();
+            await Wait(() => device.Pulses == 2);
+            await clock.AdvanceAsync(TimeSpan.FromSeconds(30));
+            await Wait(() => device.Pulses == 3);
+            if (endQueuedCycle)
             {
-                clock.Seconds = 400; await Task.Delay(1300, timeout.Token);
-                Assert.AreEqual(3, device.Pulses, "Two automatic warnings plus one independent preview.");
-                return;
+                await playbackGate.WaitAsync(timeout.Token);
+                gateHeld = true;
+                await clock.AdvanceAsync(TimeSpan.FromSeconds(30));
+                await clock.WaitForPollAsync(); // Repeat queued behind playback.
+                device.ChargingNow = true;
+                await clock.AdvanceAsync();
+                await clock.WaitForPollAsync(); // End that episode while the repeat is queued.
+                device.ChargingNow = false;
+                playbackGate.Release();
+                gateHeld = false;
             }
-            await playbackGate.WaitAsync(timeout.Token); gateHeld = true;
-            clock.Seconds = 62; await Task.Delay(1300, timeout.Token); // The next repeat is now queued behind playback.
-            device.ChargingNow = true;
-            await Task.Delay(1300, timeout.Token); // Let the monitor end this low episode.
-            device.ChargingNow = false;
-            playbackGate.Release(); gateHeld = false;
-            clock.Seconds = 400; await Task.Delay(1300, timeout.Token);
-            Assert.AreEqual(3, device.Pulses, "Queued and future reminders from the ended episode must not play.");
+
+            // Reach three stable readings again, beyond the five-minute cooldown.
+            await clock.AdvanceAsync(TimeSpan.FromSeconds(400));
+            await clock.AdvanceAsync();
+            await clock.AdvanceAsync();
+            await clock.WaitForPollAsync();
+            // The manual check follows any automatic warnings in the same FIFO.
+            service.RequestCheck(0);
+            await device.CheckPlayed.Task.WaitAsync(timeout.Token);
+            Assert.AreEqual(3, device.Pulses, "Only the preview and two automatic warnings should play.");
         }
         finally { service.Stop(); if (gateHeld) playbackGate.Release(); Global.BatteryAlerts = previous; }
     }
 
-    private sealed class Clock : TimeProvider
-    {
-        internal long Seconds;
-        public override long TimestampFrequency => 1;
-        public override long GetTimestamp() => Interlocked.Read(ref Seconds);
-    }
     private sealed class Device : DS4Device, IDisposable
     {
+        internal readonly TaskCompletionSource CheckPlayed = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private int pulses;
         internal int Pulses => Volatile.Read(ref pulses);
         internal bool ChargingNow { set => charging = value; }
@@ -154,7 +164,11 @@ public sealed class BatteryAlertRepeatTests
         internal override IDisposable TryBeginBatteryAlertRumble(byte strength)
         {
             var lease = base.TryBeginBatteryAlertRumble(strength);
-            if (lease != null) Interlocked.Increment(ref pulses);
+            if (lease != null)
+            {
+                if (strength == byte.MaxValue) CheckPlayed.TrySetResult();
+                else Interlocked.Increment(ref pulses);
+            }
             return lease;
         }
         public void Dispose() => ReadWaitEv.Dispose();

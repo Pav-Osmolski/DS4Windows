@@ -106,27 +106,37 @@ public sealed class BatteryControllerCompatibilityTests
         var hub = Hub(devices);
         var previous = Global.BatteryAlerts;
         using var reconnected = new ReportedDevice(InputDeviceType.JoyConL, ConnectionType.BT, "joy-l");
+        var clock = new ManualPollClock();
+        var service = new BatteryAlertService(hub, clock);
         try
         {
             var settings = new BatteryAlertSettings { LowEnabled = true };
             settings.Low.Mode = BatteryAlertMode.Off; settings.Low.Vibrate = true;
             settings.Low.Duration = 50; settings.Low.Pulses = 1;
+            settings.Check = new BatteryAlertRule
+                { Mode = BatteryAlertMode.Off, Vibrate = true, Strength = 100, Pulses = 1, Duration = 50 };
             Global.BatteryAlerts = settings;
-            hub.BatteryAlerts.Start();
+            service.Start();
+            await clock.AdvanceAsync();
+            await clock.AdvanceAsync();
             using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             while (devices.Take(6).Any(d => d.Pulses == 0)) await Task.Delay(20, deadline.Token);
             Assert.IsTrue(devices.Take(6).All(d => d.Pulses == 1));
             Assert.AreEqual(0, devices[6].Pulses); Assert.AreEqual(0, devices[7].Pulses);
-            hub.BatteryAlerts.Stop();
+            service.Stop();
             reconnected.Reading(25); hub.DS4Controllers[2] = reconnected;
-            hub.BatteryAlerts.Start();
-            await Task.Delay(3400);
+            service.Start();
+            await clock.AdvanceAsync();
+            await clock.AdvanceAsync();
+            await clock.WaitForPollAsync();
+            service.RequestCheck(2);
+            await reconnected.CheckPlayed.Task.WaitAsync(deadline.Token);
             Assert.AreEqual(0, reconnected.Pulses, "A replacement device object with the same physical identity must retain its low-alert latch.");
             Assert.IsTrue(devices.Take(6).All(d => d.Pulses == 1));
         }
         finally
         {
-            hub.BatteryAlerts.Stop();
+            service.Stop();
             Global.BatteryAlerts = previous;
             foreach (var device in devices) device.Dispose();
         }
@@ -144,6 +154,7 @@ public sealed class BatteryControllerCompatibilityTests
     {
         private readonly string identity;
         private bool full;
+        internal readonly TaskCompletionSource CheckPlayed = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private int pulses;
         internal int Pulses => Volatile.Read(ref pulses);
         internal ReportedDevice(InputDeviceType type, ConnectionType connection, string identity) : base("Synthetic battery report", type, connection)
@@ -155,7 +166,11 @@ public sealed class BatteryControllerCompatibilityTests
         internal override IDisposable TryBeginBatteryAlertRumble(byte strength)
         {
             var lease = base.TryBeginBatteryAlertRumble(strength);
-            if (lease != null) Interlocked.Increment(ref pulses);
+            if (lease != null)
+            {
+                if (strength == byte.MaxValue) CheckPlayed.TrySetResult();
+                else Interlocked.Increment(ref pulses);
+            }
             return lease;
         }
         public void Dispose() => ReadWaitEv.Dispose();

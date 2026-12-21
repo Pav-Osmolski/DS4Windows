@@ -185,13 +185,14 @@ namespace DS4Windows
             switch2PreparationProgress ?? controllerDiscoveryProgress;
 
         internal async Task<GyroCalibrationResult> RestartGyroCalibrationAsync(int slot, DS4Device device,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken, TimeProvider clock = null)
         {
             if (!running || device == null || (uint)slot >= DS4Controllers.Length ||
                 !ReferenceEquals(DS4Controllers[slot], device))
                 return GyroCalibrationResult.NoController;
 
-            var timeout = Stopwatch.StartNew();
+            clock ??= TimeProvider.System;
+            long started = clock.GetTimestamp();
             var timeLimit = TimeSpan.FromSeconds(15);
             var attempts = new ConcurrentDictionary<DS4Device, TaskCompletionSource<(ulong Primary, ulong Secondary)>>();
             if (device is InputDevices.JoyConDevice { ProfileConnection: { } connection })
@@ -216,9 +217,9 @@ namespace DS4Windows
                 if (attempts.All(attempt => attempt.Value.Task.IsCompletedSuccessfully &&
                     HasCommittedCalibration(attempt.Key, attempt.Value.Task.Result)))
                     return GyroCalibrationResult.Completed;
-                if (timeout.Elapsed >= timeLimit)
+                if (clock.GetElapsedTime(started) >= timeLimit)
                     return GyroCalibrationResult.TimedOut;
-                await Task.Delay(100, cancellationToken).ConfigureAwait(false);
+                await Task.Delay(TimeSpan.FromMilliseconds(100), clock, cancellationToken).ConfigureAwait(false);
             }
 
             void QueueForSlot(int index, DS4Device target) =>
@@ -236,7 +237,7 @@ namespace DS4Windows
 
             void Restart(DS4Device target)
             {
-                if (cancellationToken.IsCancellationRequested || timeout.Elapsed >= timeLimit) return;
+                if (cancellationToken.IsCancellationRequested || clock.GetElapsedTime(started) >= timeLimit) return;
                 var baseline = target.GyroCalibrationRevisions;
                 target.ResetContinuousGyroCalibration();
                 attempts[target].TrySetResult(baseline);
