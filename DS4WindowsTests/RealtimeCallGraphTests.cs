@@ -19,10 +19,10 @@ namespace DS4WindowsTests
             AssertDoesNotContain(report, "File.Exists(");
             AssertDoesNotContain(report, "InvokeBatteryChanged(");
             StringAssert.Contains(report, "ReportDiagnosticsWorker.Source diagnosticsSource");
-            Assert.IsTrue(report.IndexOf("ConvertandSendReport(cState, ind)", StringComparison.Ordinal) <
-                report.LastIndexOf("PublishReportDiagnostics(diagnosticsSource", StringComparison.Ordinal));
-            Assert.IsTrue(report.IndexOf("Mapping.Commit(ind)", StringComparison.Ordinal) <
-                report.LastIndexOf("PublishReportDiagnostics(diagnosticsSource", StringComparison.Ordinal));
+            Assert.IsTrue(report.RequiredIndexOf("ConvertandSendReport(cState, ind)") <
+                report.RequiredLastIndexOf("PublishReportDiagnostics(diagnosticsSource"));
+            Assert.IsTrue(report.RequiredIndexOf("Mapping.Commit(ind)") <
+                report.RequiredLastIndexOf("PublishReportDiagnostics(diagnosticsSource"));
             // This guards direct report diagnostics, not every legacy mapping
             // action or physical-device event reached through other callees.
         }
@@ -57,25 +57,17 @@ namespace DS4WindowsTests
             AssertDoesNotContain(readLoop, "hDevice.ReadFile(");
             AssertDoesNotContain(readLoop, "QueuePhysicalOutputUpdate();");
             StringAssert.Contains(readLoop, "RequestPhysicalRemoval(");
-            Assert.IsTrue(readLoop.LastIndexOf("inputReader.ReadNext(",
-                    System.StringComparison.Ordinal) <
-                readLoop.LastIndexOf("Report?.Invoke",
-                    System.StringComparison.Ordinal),
+            Assert.IsTrue(readLoop.RequiredLastIndexOf("inputReader.ReadNext(") <
+                readLoop.RequiredLastIndexOf("Report?.Invoke"),
                 "The alternate HID read must be armed before mapping and publication.");
-            Assert.IsTrue(readLoop.LastIndexOf("Report?.Invoke",
-                    System.StringComparison.Ordinal) <
-                readLoop.LastIndexOf("QueuePhysicalOutputKeepaliveIfDue()",
-                    System.StringComparison.Ordinal),
+            Assert.IsTrue(readLoop.RequiredLastIndexOf("Report?.Invoke") <
+                readLoop.RequiredLastIndexOf("QueuePhysicalOutputKeepaliveIfDue()"),
                 "Virtual mapping/publication must precede physical output maintenance signaling.");
-            Assert.IsTrue(readLoop.LastIndexOf("Report?.Invoke",
-                    System.StringComparison.Ordinal) <
-                readLoop.LastIndexOf("DrainQueuedInputEvents();",
-                    System.StringComparison.Ordinal),
+            Assert.IsTrue(readLoop.RequiredLastIndexOf("Report?.Invoke") <
+                readLoop.RequiredLastIndexOf("DrainQueuedInputEvents();"),
                 "Status and configuration callbacks must be admitted only after virtual publication.");
-            Assert.IsTrue(readLoop.LastIndexOf("Report?.Invoke",
-                    System.StringComparison.Ordinal) <
-                readLoop.LastIndexOf("RequestPhysicalIdleDisconnect();",
-                    System.StringComparison.Ordinal),
+            Assert.IsTrue(readLoop.RequiredLastIndexOf("Report?.Invoke") <
+                readLoop.RequiredLastIndexOf("RequestPhysicalIdleDisconnect();"),
                 "Idle disconnect must be handed to lifecycle only after virtual publication.");
         }
 
@@ -369,16 +361,8 @@ namespace DS4WindowsTests
             string sendOutput = Extract(deviceSource,
                 "private bool sendOutputReport(",
                 "// Perform outReportBuffer copy on a separate thread");
-            StringAssert.Contains(inputLoop,
-                "if (sendOutputReport(syncWriteReport, forceWrite))");
-            Assert.IsTrue(inputLoop.IndexOf(
-                    "if (sendOutputReport(syncWriteReport, forceWrite))",
-                    System.StringComparison.Ordinal) <
-                inputLoop.IndexOf("forceWrite = false;",
-                    inputLoop.IndexOf(
-                        "if (sendOutputReport(syncWriteReport, forceWrite))",
-                        System.StringComparison.Ordinal),
-                    System.StringComparison.Ordinal),
+            int send = inputLoop.RequiredIndexOf("if (sendOutputReport(syncWriteReport, forceWrite))");
+            Assert.IsTrue(send < inputLoop.RequiredIndexOf("forceWrite = false;", send),
                 "A nonblocking mode-transition deferral must retain forced physical output.");
             StringAssert.Contains(sendOutput,
                 "bluetoothAudioState.TryAcquireRead(");
@@ -391,14 +375,8 @@ namespace DS4WindowsTests
                 "if (!outputWritten && !audioEffectDeferred)");
             StringAssert.Contains(sendOutput,
                 "return !audioEffectDeferred && (!profileStopRequired || profileStopAccepted);");
-            Assert.IsTrue(sendOutput.IndexOf(
-                    "if (outputWritten)",
-                    System.StringComparison.Ordinal) <
-                sendOutput.IndexOf(
-                    "outReportBuffer.CopyTo(outputReport, 0);",
-                    sendOutput.IndexOf("if (outputWritten)",
-                        System.StringComparison.Ordinal),
-                    System.StringComparison.Ordinal),
+            int admitted = sendOutput.RequiredIndexOf("if (outputWritten)");
+            Assert.IsTrue(admitted < sendOutput.RequiredIndexOf("outReportBuffer.CopyTo(outputReport, 0);", admitted),
                 "The last-sent effect state must advance only after mailbox admission.");
 
             string ownerSource = File.ReadAllText(FindRepositoryFile(
@@ -769,24 +747,16 @@ namespace DS4WindowsTests
                 "A retained live PID must validate and commit its new " +
                 "target/stream lease before the redundant foreground " +
                 "Process handle is disposed.");
-            Assert.IsTrue(capture.IndexOf(
-                    "GetNativeGameOwnerProcessLiveness(observedOwner)",
-                    System.StringComparison.Ordinal) <
-                capture.LastIndexOf("lock (nativeGameOutputTraceLock)",
-                    System.StringComparison.Ordinal));
-            Assert.IsTrue(capture.IndexOf("candidate.Dispose();",
-                    System.StringComparison.Ordinal) <
-                capture.IndexOf("lock (nativeGameOutputTraceLock)",
-                    System.StringComparison.Ordinal) ||
-                capture.LastIndexOf("candidate.Dispose();",
-                    System.StringComparison.Ordinal) >
-                capture.LastIndexOf("lock (nativeGameOutputTraceLock)",
-                    System.StringComparison.Ordinal));
-            Assert.IsTrue(capture.IndexOf(
-                    "bool targetBindingMatches =",
-                    System.StringComparison.Ordinal) <
-                capture.LastIndexOf("lock (nativeGameOutputTraceLock)",
-                    System.StringComparison.Ordinal),
+            Assert.IsTrue(capture.RequiredIndexOf(
+                    "GetNativeGameOwnerProcessLiveness(observedOwner)") <
+                capture.RequiredLastIndexOf("lock (nativeGameOutputTraceLock)"));
+            Assert.IsTrue(capture.RequiredIndexOf("candidate.Dispose();") <
+                capture.RequiredIndexOf("lock (nativeGameOutputTraceLock)") ||
+                capture.RequiredLastIndexOf("candidate.Dispose();") >
+                capture.RequiredLastIndexOf("lock (nativeGameOutputTraceLock)"));
+            Assert.IsTrue(capture.RequiredIndexOf(
+                    "bool targetBindingMatches =") <
+                capture.RequiredLastIndexOf("lock (nativeGameOutputTraceLock)"),
                 "Root-hub target resolution must occur before the capture " +
                 "commit acquires the trace snapshot lock.");
             string binding = Extract(source,
@@ -904,10 +874,8 @@ namespace DS4WindowsTests
                 "physicalLifecycleExternalRequestVersion");
             StringAssert.Contains(start,
                 "DrainPhysicalLifecycleSignal();");
-            Assert.IsTrue(start.IndexOf("StopPhysicalWorkersCore();",
-                    System.StringComparison.Ordinal) <
-                start.IndexOf("new Thread(",
-                    System.StringComparison.Ordinal));
+            Assert.IsTrue(start.RequiredIndexOf("StopPhysicalWorkersCore();") <
+                start.RequiredIndexOf("new Thread("));
             StringAssert.Contains(request,
                 "physicalWorkerStartCompleted.WaitOne(10);");
             AssertDoesNotContain(request, "lock (");

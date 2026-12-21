@@ -102,8 +102,8 @@ public sealed class ReleaseSigningPolicyTests
         Assert.IsFalse(upload.Contains("/releases/tags/", StringComparison.Ordinal));
         StringAssert.Contains(upload, "Refusing to overwrite existing release asset:");
         StringAssert.Contains(upload, "Hash -cne $expected[$name]");
-        Assert.IsTrue(upload.IndexOf("Hash -cne $expected[$name]", StringComparison.Ordinal) <
-            upload.IndexOf("gh release upload", StringComparison.Ordinal));
+        Assert.IsTrue(upload.RequiredIndexOf("Hash -cne $expected[$name]") <
+            upload.RequiredIndexOf("gh release upload"));
         StringAssert.Contains(upload, "gh release upload $env:RELEASE_TAG @assets");
         Assert.IsFalse(source.Contains("--clobber", StringComparison.Ordinal));
     }

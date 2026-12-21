@@ -298,13 +298,13 @@ public sealed class Switch2ProfileIdentityTests
         StringAssert.Contains(bluetooth, "TryBindProfileIdentity(left.PeerId, right.PeerId)");
         string usb = Source("DS4Control/Switch2/Switch2ProUsbProductionCoordinator.cs");
         StringAssert.Contains(usb, "identityDeriver.TryDerive(registration.ContainerIdentity");
-        Assert.IsTrue(usb.IndexOf("TryBindProfileIdentity(") < usb.IndexOf("registrations.TryAttachOwnedUsb("));
+        Assert.IsTrue(usb.RequiredIndexOf("TryBindProfileIdentity(") < usb.RequiredIndexOf("registrations.TryAttachOwnedUsb("));
         string service = Source("DS4Control/ControlService.cs");
         Assert.AreEqual(2, service.Split("device.ProfileLinkId is string profileId").Length - 1);
         Assert.IsFalse(service.Contains("containsLinkedProfile(device.getMacAddress())"));
-        int retainedLink = service.IndexOf("IsRetainedProfileLinked(device, ProfilePath[slot])");
-        Assert.IsTrue(retainedLink > service.IndexOf("bool keepsOutput ="));
-        Assert.IsTrue(retainedLink < service.IndexOf("if (!useAutoProfile)", retainedLink));
+        int retainedLink = service.RequiredIndexOf("IsRetainedProfileLinked(device, ProfilePath[slot])");
+        Assert.IsTrue(retainedLink > service.RequiredIndexOf("bool keepsOutput ="));
+        Assert.IsTrue(retainedLink < service.RequiredIndexOf("if (!useAutoProfile)", retainedLink));
         StringAssert.Contains(service.Substring(service.LastIndexOf("if (keepsOutput)", retainedLink),
             retainedLink - service.LastIndexOf("if (keepsOutput)", retainedLink)),
             "Global.linkedProfileCheck[slot] =");
