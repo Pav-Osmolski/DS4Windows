@@ -15,14 +15,14 @@ public class SpecialActionsLayoutTests
     [DataRow("DefaultTheme", 480d)]
     [DataRow("DarkTheme", 980d)]
     [DataRow("DefaultTheme", 980d)]
-    public void LongActionsWrapAndEnabledCheckboxRemainsEditable(string theme, double width)
+    public void LongActionsKeepUniformRowsWithFullTooltipsAndEditableCheckbox(string theme, double width)
     {
         HeadlessWpfDispatcher.Invoke(() =>
         {
             Grid root = ProfileAdvancedLayoutTests.Load(theme, "Special Actions");
             var table = (DataGrid)root.FindName("specialActionsLV");
             var item = new ActionRow();
-            table.ItemsSource = new[] { item };
+            table.ItemsSource = new[] { item, new ActionRow { ActionName = "Mute", Controls = "PS", TypeName = "Macro" } };
             table.SelectedIndex = 0;
             root.Measure(new Size(width, 620));
             root.Arrange(new Rect(0, 0, width, 620));
@@ -33,14 +33,23 @@ public class SpecialActionsLayoutTests
             CollectionAssert.AreEqual(new[] { "ActionName", "Controls", "TypeName" }, table.Columns.OfType<DataGridTextColumn>().Select(c => c.SortMemberPath).ToArray());
             Assert.IsFalse(table.CanUserAddRows);
             Assert.AreSame(item, table.SelectedItem);
-            var enabled = Visuals(table).OfType<CheckBox>().Single();
+            var rows = Visuals(table).OfType<DataGridRow>().ToArray();
+            Assert.AreEqual(2, rows.Length);
+            Assert.IsFalse(table.CanUserResizeRows);
+            Assert.IsTrue(table.Columns.Sum(c => c.ActualWidth) <= width, "All three text columns must fit.");
+            Assert.IsTrue(rows[0].ActualHeight >= 34);
+            Assert.AreEqual(rows[0].ActualHeight, rows[1].ActualHeight);
+            var enabled = Visuals(table).OfType<CheckBox>().Single(c => c.DataContext == item);
             enabled.IsChecked = true;
             enabled.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
             Assert.IsTrue(item.Active, "The readonly table must retain its editable per-profile activation checkbox.");
             foreach (string text in new[] { item.ActionName, item.Controls, item.TypeName })
             {
                 var cell = Visuals(table).OfType<TextBlock>().Single(t => t.Text == text);
-                Assert.AreEqual(TextWrapping.Wrap, cell.TextWrapping);
+                Assert.AreEqual(TextWrapping.NoWrap, cell.TextWrapping);
+                Assert.AreEqual(TextTrimming.CharacterEllipsis, cell.TextTrimming);
+                Assert.AreEqual(text, cell.ToolTip);
+                Assert.IsTrue(cell.ActualHeight < rows[0].ActualHeight);
                 Assert.IsTrue(cell.ActualHeight > 0);
                 Assert.IsTrue(cell.ActualWidth <= table.ActualWidth);
             }
@@ -65,9 +74,9 @@ public class SpecialActionsLayoutTests
     public class ActionRow
     {
         public bool Active { get; set; }
-        public string ActionName => "Switch to the desktop navigation profile while holding the controller shortcut";
-        public string Controls => "PS, Options, Left shoulder, Right shoulder";
-        public string TypeName => "Load Profile";
+        public string ActionName { get; init; } = "Switch to the desktop navigation profile while holding the controller shortcut";
+        public string Controls { get; init; } = "PS, Options, Left shoulder, Right shoulder";
+        public string TypeName { get; init; } = "Load profile Desktop navigation with custom keyboard shortcuts";
     }
 
     private static IEnumerable<DependencyObject> Visuals(DependencyObject parent)

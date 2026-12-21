@@ -209,7 +209,9 @@ public class ContextualHeaderTests
                 page.Children.Add(toolbar); page.Children.Add(nextSection); host.Children.Add(page);
                 NaturalLayout(host, width);
                 var buttons = ThemeConsistencyValidation.Visuals(toolbar).OfType<Button>().ToArray();
-                Assert.AreEqual(8, buttons.Length);
+                Assert.AreEqual(9, buttons.Length);
+                var migrate = buttons.Single(button => button.Name == "migrateProfiles");
+                Assert.AreEqual("Migrate", ((StackPanel)migrate.Content).Children.OfType<TextBlock>().Last().Text);
                 foreach (var button in buttons)
                 {
                     Assert.IsFalse(string.IsNullOrWhiteSpace(button.ToolTip?.ToString()), button.Name);
@@ -228,6 +230,22 @@ public class ContextualHeaderTests
                 Assert.AreEqual(top, gap, 0.1, "Space above and below visible actions must be equal.");
                 if (width == 650) Assert.IsTrue(buttons.Select(b => b.TranslatePoint(new Point(), host).Y).Distinct().Count() > 1);
                 Save(host, $"profile-actions-{theme}-{width}", 1);
+
+                if (width == 1400)
+                {
+                    // Use measured widths so the two wrap points follow the font and theme.
+                    foreach (int firstOnNextRow in new[] { 8, 7 })
+                    {
+                        double available = buttons.Take(firstOnNextRow).Sum(b => b.DesiredSize.Width);
+                        NaturalLayout(host, available + page.Margin.Left + page.Margin.Right + 2);
+                        var first = buttons[firstOnNextRow].TranslatePoint(new Point(), host);
+                        Assert.IsTrue(first.Y > buttons[firstOnNextRow - 1].TranslatePoint(new Point(), host).Y);
+                        Assert.AreEqual(nextSection.TranslatePoint(new Point(), host).X, first.X, 0.1,
+                            "Wrapped actions must align with the section below.");
+                        Assert.AreEqual(first.Y, migrate.TranslatePoint(new Point(), host).Y, 0.1);
+                        Save(host, $"profile-actions-{theme}-wrap-{firstOnNextRow}", 1);
+                    }
+                }
             }
         });
     }

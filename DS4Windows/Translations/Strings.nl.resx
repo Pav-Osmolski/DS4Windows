@@ -7245,4 +7245,25 @@ De backup: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Kopiëren mislukt. Probeer het opnieuw.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Gebruikt door</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Wisselen met veeggebaar</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle acties zijn al geïnstalleerd. Er is niets gewijzigd.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} nieuwe acties importeren? Profielen met deze actienamen kunnen de acties meteen uitvoeren, ook macro’s en programma’s. Importeer alleen vertrouwde bestanden.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Bestaande acties behouden hun toewijzingen. Controleer de kopieën met een nieuwe naam en selecteer ze handmatig.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migreren</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migreren vanuit DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Kies de oude gegevensmap met Profiles en Actions.xml. Conflicterende profielen krijgen een nieuwe naam.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profielkoppelingen voor controllers</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Controllerinstellingen</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Venster en meldingen</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Voorbeeld</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Kies een andere gegevensmap.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Overgeslagen</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Behouden</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Ontbrekende acties</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Controleren</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programma niet beschikbaar</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Controleer de bestanden en vernieuw het voorbeeld.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Niets om te importeren</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importeer alleen vertrouwde bestanden. Profielen kunnen direct macro’s en programma’s uitvoeren.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
 </root>

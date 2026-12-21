@@ -7213,4 +7213,25 @@ A háttérben: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Sikertelen másolás. Próbálja újra.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Használja</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Váltás csúsztatással</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Már minden művelet telepítve van. Nem történt változás.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importál {0} új műveletet? Az ezeket a neveket tartalmazó profilok azonnal futtathatják a műveleteket, beleértve a makrókat és a programokat is. Csak megbízható fájlokat importáljon.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>A meglévő műveletek hozzárendelései megmaradnak. Ellenőrizze és válassza ki kézzel az átnevezett másolatokat.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Átvitel</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Átvitel a DS4Windowsból</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Válassza ki a Profiles mappát és az Actions.xml fájlt tartalmazó régi adatmappát. Az ütköző profilok új nevet kapnak.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profilok hozzárendelése a vezérlőkhöz</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Vezérlőbeállítások</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ablak és értesítések</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Előnézet</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Válasszon másik adatmappát.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Kihagyva</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Megtartva</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Hozzáadás</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Hiányzó műveletek</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>A program nem érhető el</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Ellenőrizze a fájlokat, majd frissítse az előnézetet.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nincs mit importálni</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Csak megbízható fájlokat importáljon. A profilok azonnal futtathatnak makrókat és programokat.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Az átvitel befejeződött. Biztonsági mentések mappája</value></data>
 </root>

@@ -7239,4 +7239,25 @@ backup için: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Kopyalanamadı. Yeniden deneyin.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Kullanan</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Kaydırarak geçiş</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tüm eylemler zaten yüklü. Değişiklik yapılmadı.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} yeni eylem içe aktarılsın mı? Bu adları içeren profiller, makrolar ve programlar dahil olmak üzere eylemleri hemen çalıştırabilir. Yalnızca güvendiğiniz dosyaları içe aktarın.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Mevcut eylemlerin atamaları korunur. Yeniden adlandırılan kopyaları inceleyip elle seçin.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Aktar</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>DS4Windows’tan aktar</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Profiles ve Actions.xml içeren eski veri klasörünü seçin. Çakışan profillere yeni adlar verilir.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Denetleyici profil bağlantıları</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Denetleyici ayarları</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Pencere ve bildirim ayarları</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Önizleme</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Başka bir veri klasörü seçin.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Atlandı</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Korundu</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Ekle</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Eksik eylemler</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>İncele</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program kullanılamıyor</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Dosyaları kontrol edin ve yeniden önizleyin.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>İçe aktarılacak öğe yok</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Yalnızca güvenilir dosyaları içe aktarın. Profiller makroları ve programları hemen çalıştırabilir.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Aktarım tamamlandı. Yedekleme klasörü</value></data>
 </root>

@@ -97,7 +97,12 @@ DualSense when the game supports that controller's features. Choose
 DirectInput or WinMM joystick input. Restart the game
 after changing output type if it does not detect the new virtual controller.
 
-You can rename, duplicate, import and export profiles from the Profiles page.
+Use **Import** for individual profile XML files. To bring over Special Actions,
+Auto Profiles and controller links too, choose **Migrate** and select a backup
+of the old data folder. **Preview** shows what will change before you import.
+[Moving from another fork](getting-started.md#moving-from-another-fork)
+
+You can also rename, duplicate and export profiles from the Profiles page.
 **Rename** and **Duplicate** use the same inline panel below the toolbar. Opening
 one replaces the other; selecting a different profile closes the pending panel.
 Rename prefills the existing name, while Duplicate starts with an empty name.
@@ -285,9 +290,10 @@ tasks. Use [Nintendo Options](nintendo-options.md) and
 
 Special Actions uses an **Enabled** checkbox for each action. Check it to use
 that action in this profile. Select a row before choosing **Edit Action** or
-**Remove Action**; **New Action** creates a shortcut and **Export actions** saves
-an export. Long names and triggers wrap, and narrow windows allow horizontal
-scrolling. Trigger Lab protection notices remain visible above the list.
+**Remove Action**. Use **New Action** to create a shortcut, **Export actions**
+to save definitions and **Import actions** to bring them back. Each row stays
+the same height. Hover over shortened text to read it in full.
+[Restore profile assignments](profile-editor.md#moving-special-actions-from-ryochan7)
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
 

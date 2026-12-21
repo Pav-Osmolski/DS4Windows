@@ -7216,4 +7216,25 @@ Backup : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>コピーできませんでした。再試行してください。</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>使用先</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>スワイプ切り替え</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>すべてのアクションが登録済みです。変更はありません。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>新しいアクションを {0} 件インポートしますか？これらの名前を含むプロファイルでは、マクロやプログラムもすぐに実行できます。信頼できるファイルのみインポートしてください。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>既存のアクションの割り当ては維持されます。名前が変更されたコピーは内容を確認し、手動で選択してください。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>移行</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>DS4Windows から移行</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Profiles と Actions.xml がある以前のデータフォルダーを選択してください。名前が重複するプロファイルは改名されます。</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>コントローラーとプロファイルの関連付け</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>コントローラー設定</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>ウィンドウと通知の設定</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>プレビュー</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>別のデータフォルダーを選択してください。</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>スキップ</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>保持</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>追加</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>不足しているアクション</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>確認</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>プログラムが見つかりません</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>ファイルを確認し、もう一度プレビューしてください。</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>インポートする項目はありません</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>信頼できるファイルのみインポートしてください。プロファイルはマクロやプログラムをすぐに実行できます。</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>移行が完了しました。バックアップフォルダー</value></data>
 </root>

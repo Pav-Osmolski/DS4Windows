@@ -7216,4 +7216,25 @@ i backup: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Nie udało się skopiować. Spróbuj ponownie.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Używane przez</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Zmiana gestem</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Wszystkie akcje są już zainstalowane. Nie wprowadzono zmian.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Zaimportować nowe akcje ({0})? Profile zawierające te nazwy mogą od razu uruchamiać akcje, w tym makra i programy. Importuj tylko zaufane pliki.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Istniejące akcje zachowują swoje przypisania. Sprawdź kopie ze zmienionymi nazwami i wybierz je ręcznie.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Przenieś</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Przenieś z DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Wybierz stary folder danych zawierający folder Profiles i plik Actions.xml. Profile o takich samych nazwach otrzymają nowe nazwy.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Powiązania profili z kontrolerami</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ustawienia kontrolerów</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ustawienia okna i powiadomień</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Podgląd</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Wybierz inny folder danych.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Pominięto</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Zachowano</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Brakujące akcje</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Sprawdź</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program niedostępny</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Sprawdź pliki i ponownie wyświetl podgląd.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Brak danych do zaimportowania</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importuj tylko zaufane pliki. Profile mogą od razu uruchamiać makra i programy.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Przenoszenie zakończone. Folder kopii zapasowej</value></data>
 </root>

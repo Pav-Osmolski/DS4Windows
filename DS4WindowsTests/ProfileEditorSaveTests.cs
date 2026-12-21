@@ -425,13 +425,59 @@ public sealed class ProfileEditorSaveTests
         }
     }
 
-    private List<string> ReloadActions(string profileName)
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void LegacyAssignmentsSurviveBothImportOrdersAndEditorSaves(bool profilesFirst)
+    {
+        string zoom = profilesFirst ? "Zoom" : "Zoom/Out";
+        string xml = $"""
+            <Actions>
+              <Action Name="{zoom}"><Trigger>PS/Cross</Trigger><Type>Macro</Type><Details>65/65</Details></Action>
+              <Action Name="Mute"><Trigger>PS</Trigger><Type>Key</Type><Details>173</Details></Action>
+              <Action Name="Unused"><Trigger>Triangle</Trigger><Type>Key</Type><Details>66</Details></Action>
+            </Actions>
+            """;
+        using var source = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml));
+        var existing = new[] { new SpecialAction("Disconnect Controller", "PS/Options", "DisconnectBT", "0") };
+        var plan = SpecialActionImport.Prepare(source, existing);
+        string path = Path.Combine(directory, "Actions.xml");
+        SpecialActionImport.SaveMerged(path, existing, plan.Additions);
+        using var file = File.OpenRead(path);
+        var merged = SpecialActionImport.Read(file);
+        WriteProfile("Desktop", $"<DS4Windows><ProfileActions>Mute/Disconnect Controller/{zoom}</ProfileActions></DS4Windows>");
+        Global.ProfileActions[0] = ReloadActions("Desktop", profilesFirst ? existing : merged);
+        var editor = CreateEditor(new ProfileEntity { Name = "Desktop" });
+        var vm = (SpecialActionsListViewModel)typeof(ProfileEditor)
+            .GetField("specialActionsVM", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(editor);
+        vm.LoadActions(profilesFirst ? existing : merged);
+        vm.ActionCol.Single(a => a.ActionName == "Disconnect Controller").Active = false;
+        if (profilesFirst)
+        {
+            Assert.IsTrue(editor.SaveProfileChanges("Desktop"));
+            Global.ProfileActions[0] = ReloadActions("Desktop", existing);
+            vm.LoadActions(existing);
+            vm.ExportEnabledActions(); // The import button captures any pending checkbox changes.
+            vm.LoadActions(merged);
+        }
+
+        CollectionAssert.AreEquivalent(new[] { "Mute", zoom },
+            vm.ActionCol.Where(a => a.Active).Select(a => a.ActionName).ToArray());
+        Assert.IsTrue(editor.SaveProfileChanges("Desktop"));
+        CollectionAssert.AreEqual(new[] { "Mute", zoom }, ReloadActions("Desktop", merged));
+        vm.ActionCol.Single(a => a.ActionName == zoom).Active = false;
+        Assert.IsTrue(editor.SaveProfileChanges("Desktop"));
+        CollectionAssert.AreEqual(new[] { "Mute" }, ReloadActions("Desktop", merged));
+    }
+
+    private List<string> ReloadActions(string profileName, IEnumerable<SpecialAction> definitions = null)
     {
         using var reader = File.OpenText(ProfilePath(profileName));
         var dto = (ProfileDTO)ProfileDTO.Serializer.Deserialize(reader);
         dto.DeviceIndex = 0;
         var store = new BackingStore();
         store.profileActions[0].Clear();
+        if (definitions != null) store.actions.AddRange(definitions);
         dto.MapTo(store);
         return store.profileActions[0];
     }

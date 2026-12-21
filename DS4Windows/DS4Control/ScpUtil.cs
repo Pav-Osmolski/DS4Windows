@@ -3503,6 +3503,15 @@ namespace DS4Windows
             return loaded;
         }
 
+        // The import only appends validated definitions. Keep the current action
+        // objects and their running state instead of clearing them for a reload.
+        internal static void AppendImportedActions(IEnumerable<SpecialAction> additions)
+        {
+            m_Config.actions.AddRange(additions);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
+            for (int i = 0; i < TEST_PROFILE_ITEM_COUNT; i++) CacheExtraProfileInfo(i);
+        }
+
         public static List<SpecialAction> GetActions() => m_Config.actions;
 
         public static int GetActionIndexOf(string name)

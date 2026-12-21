@@ -58,7 +58,7 @@ Check the backend version and source commit under **Settings → Components**. U
 
 **Portable** users can extract the complete x64 ZIP to a writable local folder outside Program Files and open `DS4Windows.exe`. Keep the bundled folders together and use the matching USB/IP driver. [Portable setup](docs/getting-started.md#portable-zip)
 
-**Moving from another DS4Windows fork?** Back up your settings and profiles, then use the migration steps to retire the previous copy and its startup entries. Setup can identify competing startups and help resolve incompatible USB/IP installs. Routine updates within this fork can be applied in place. [Migration guide](docs/getting-started.md#moving-from-another-fork)
+**Moving from Ryochan7 or another DS4Windows fork?** Back up your old data folder, then use **Profiles > Migrate** to preview profiles, Special Actions, Auto Profiles and controller links before importing. [How to try this fork with separate settings](docs/getting-started.md#moving-from-another-fork)
 
 ## Get help and contribute
 

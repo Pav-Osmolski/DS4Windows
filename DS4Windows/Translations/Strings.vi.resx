@@ -7217,4 +7217,25 @@ Backup : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Không thể sao chép. Hãy thử lại.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Được dùng bởi</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Đổi bằng vuốt</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tất cả thao tác đã được cài đặt. Không có thay đổi nào.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Nhập {0} thao tác mới? Các hồ sơ liệt kê những tên này có thể chạy ngay các thao tác đó, bao gồm cả macro và chương trình. Chỉ nhập tệp bạn tin cậy.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Các thao tác hiện có vẫn giữ nguyên liên kết. Hãy xem lại và chọn thủ công các bản sao đã đổi tên.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Di chuyển</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Chuyển từ DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Chọn thư mục dữ liệu cũ chứa Profiles và Actions.xml. Các hồ sơ trùng tên sẽ được đổi tên.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Liên kết hồ sơ với tay cầm</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Cài đặt tay cầm</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Cài đặt cửa sổ và thông báo</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Xem trước</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Chọn thư mục dữ liệu khác.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Đã bỏ qua</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Đã giữ lại</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Thêm</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Thao tác còn thiếu</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Xem lại</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Chương trình không khả dụng</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Kiểm tra tệp và xem trước lại.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Không có gì để nhập</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Chỉ nhập tệp đáng tin cậy. Hồ sơ có thể chạy macro và chương trình ngay lập tức.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Đã chuyển xong. Thư mục sao lưu</value></data>
 </root>

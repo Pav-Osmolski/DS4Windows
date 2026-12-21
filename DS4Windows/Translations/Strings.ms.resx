@@ -7239,4 +7239,25 @@ Sokongan : </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>Gagal menyalin. Cuba lagi.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Digunakan oleh</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Tukar profil dengan leretan</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Semua tindakan sudah dipasang. Tiada perubahan dibuat.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Import {0} tindakan baharu? Profil yang menyenaraikan nama ini boleh menjalankan tindakan tersebut serta-merta, termasuk makro dan program. Import fail yang dipercayai sahaja.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Tindakan sedia ada mengekalkan penetapannya. Semak dan pilih salinan yang dinamakan semula secara manual.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrasi</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrasi daripada DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Pilih folder data lama yang mengandungi Profiles dan Actions.xml. Profil yang bercanggah akan diberi nama baharu.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Pautan profil pengawal</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Tetapan pengawal</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Tetapan tetingkap dan pemberitahuan</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Pratonton</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Pilih folder data lain.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Dilangkau</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Dikekalkan</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Tambah</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Tindakan yang tiada</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Semak</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program tidak tersedia</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Semak fail dan pratonton semula.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Tiada apa untuk diimport</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Import fail yang dipercayai sahaja. Profil boleh terus menjalankan makro dan program.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder sandaran</value></data>
 </root>

@@ -7215,4 +7215,25 @@
   <data name="ProfileCopyError" xml:space="preserve"><value>ההעתקה נכשלה. נסו שוב.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>בשימוש על ידי</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>החלפה בהחלקה</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>כל הפעולות כבר מותקנות. לא בוצעו שינויים.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>לייבא {0} פעולות חדשות? פרופילים שמכילים את השמות האלה יכולים להפעיל אותן מיד, כולל פקודות מאקרו ותוכניות. יש לייבא רק קבצים מהימנים.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>השיוכים של הפעולות הקיימות נשמרים. יש לבדוק ולבחור ידנית את העותקים ששמם שונה.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>העברה</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>העברה מ־DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>בחרו את תיקיית הנתונים הישנה המכילה את Profiles ואת Actions.xml. פרופילים עם שמות מתנגשים יקבלו שם חדש.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>שיוך פרופילים לבקרים</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>הגדרות בקרים</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>הגדרות חלון והתראות</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>תצוגה מקדימה</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>בחרו תיקיית נתונים אחרת.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>דילוג</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>נשמר</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>הוספה</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>פעולות חסרות</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>בדיקה</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>התוכנית אינה זמינה</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>בדקו את הקבצים והציגו שוב תצוגה מקדימה.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>אין מה לייבא</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>יש לייבא רק קבצים מהימנים. פרופילים יכולים להריץ מיד פקודות מאקרו ותוכניות.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>ההעברה הושלמה. תיקיית הגיבוי</value></data>
 </root>

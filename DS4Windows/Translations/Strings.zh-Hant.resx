@@ -7222,4 +7222,25 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ProfileCopyError" xml:space="preserve"><value>無法複製。請再試一次。</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>滑動切換</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有動作都已安裝。未進行任何變更。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要匯入 {0} 個新動作嗎？列有這些動作名稱的設定檔可以立即執行這些動作，包括巨集和程式。請只匯入信任的檔案。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>現有動作的指派保持不變。請檢查並手動選取已重新命名的副本。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>移轉</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>從 DS4Windows 移轉</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>選擇包含 Profiles 和 Actions.xml 的舊資料夾。名稱衝突的設定檔將重新命名。</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>控制器與設定檔的關聯</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>控制器設定</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>視窗和通知設定</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>預覽</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>請選擇其他資料夾。</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>已略過</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>已保留</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>新增</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>缺少的動作</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>檢查</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>程式無法使用</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>請檢查檔案並重新預覽。</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>沒有可匯入的項目</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>請只匯入可信任的檔案。設定檔可能會立即執行巨集和程式。</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>移轉完成。備份資料夾</value></data>
 </root>

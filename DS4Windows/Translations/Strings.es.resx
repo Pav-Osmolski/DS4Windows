@@ -7215,4 +7215,25 @@ El backup: </value>
   <data name="ProfileCopyError" xml:space="preserve"><value>No se pudo copiar. Inténtalo de nuevo.</value></data>
   <data name="ProfileUsedBy" xml:space="preserve"><value>Usado por</value></data>
   <data name="ProfileSwipe" xml:space="preserve"><value>Cambio por deslizamiento</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Todas las acciones ya están instaladas. No se ha cambiado nada.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>¿Importar {0} acciones nuevas? Los perfiles que incluyan estos nombres podrán ejecutarlas de inmediato, incluidas las macros y los programas. Importa solo archivos de confianza.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Las acciones existentes conservan sus asignaciones. Revisa y selecciona manualmente las copias con nombres nuevos.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrar</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrar desde DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Elige la carpeta de datos anterior con Profiles y Actions.xml. Se cambiará el nombre de los perfiles en conflicto.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Perfiles vinculados a mandos</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ajustes de los mandos</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ventana y notificaciones</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Elige otra carpeta de datos.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Omitido</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Conservado</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Añadir</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Acciones que faltan</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Revisar</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programa no disponible</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Comprueba los archivos y vuelve a generar la vista previa.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nada que importar</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importa solo archivos de confianza. Los perfiles pueden ejecutar macros y programas de inmediato.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migración completada. Carpeta de copias de seguridad</value></data>
 </root>

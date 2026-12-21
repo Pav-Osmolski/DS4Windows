@@ -228,7 +228,9 @@ In **Profiles → Settings & profiles**, check whether the current folder is wri
 
 ### Special Actions will not stay enabled, or multiple tap macros fire
 
-Save the action, enable its checkbox in each intended profile, then save the profile. Re-enable any selections an older build failed to save. If a multimedia key still fails after the selection survives reopening, include the affected profile and `Actions.xml`.
+When moving from Ryochan7, use **Profiles > Migrate** with a copy of the old data folder. If you already copied the profiles, open **Missing actions > Details** on the Profiles page and import the old `Actions.xml`. Recover lost assignments from the original profile XML. [Moving Special Actions from Ryochan7](profile-editor.md#moving-special-actions-from-ryochan7)
+
+For new actions, enable the checkbox in each intended profile, then save the profile. If a multimedia key still fails after the selection survives reopening, include the affected profile and `Actions.xml`.
 
 For single, double, triple and hold gestures on the same shortcut, use one **Multi-action button** with the gestures enabled individually. Separate actions on the same buttons need matching hold and tap timings to share recognition. When triple tap is enabled, DS4Windows waits through the tap interval before firing a double tap. [Special Actions](profile-editor.md#special-actions)
 
