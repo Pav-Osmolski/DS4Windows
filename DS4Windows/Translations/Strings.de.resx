@@ -7265,4 +7265,9 @@ Das Backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Gerät in Windows-Sound prüfen.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Audiogerät aktiviert. Audio wird erneut gestartet.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Aktivierung fehlgeschlagen. Windows-Sound prüfen.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Passe an, wie der Stick auf Bewegungen von der Mitte zum Rand reagiert.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Wähle eine Aktion und lege fest, wie weit du den Stick dafür bewegen musst.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Korrigiere Stick-Drift, indem du die Mitte manuell oder automatisch einstellst.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Passe Zeigergeschwindigkeit, Tippen und Scrollen auf dem Touchpad an.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Lege fest, ob die Touchpad-Aktion beim Klicken, Berühren oder Anheben des Fingers startet.</value></data>
 </root>

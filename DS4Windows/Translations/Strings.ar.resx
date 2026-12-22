@@ -7271,4 +7271,9 @@ Backup : </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>تحقق من الجهاز في إعدادات صوت Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>تم تمكين الجهاز. تجري إعادة محاولة تشغيل الصوت.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>تعذر تمكين الجهاز. تحقق من صوت Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>اضبط استجابة العصا عند تحريكها من المركز إلى الحافة.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>اختر إجراءً وحدد مسافة تحريك العصا لتفعيله.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>صحّح انحراف العصا بضبط المركز يدويًا أو تلقائيًا.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>اضبط سرعة المؤشر والنقر والتمرير على لوحة اللمس.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>اختر متى يبدأ الإجراء على لوحة اللمس، عند الضغط أو اللمس أو رفع إصبعك.</value></data>
 </root>

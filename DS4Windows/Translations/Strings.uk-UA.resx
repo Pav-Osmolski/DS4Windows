@@ -7263,4 +7263,9 @@
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Перевірте пристрій у налаштуваннях звуку Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Пристрій увімкнено. Повторний запуск звуку.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Не вдалося ввімкнути пристрій. Перевірте звук Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Налаштуйте відгук стіка під час руху від центру до краю.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Виберіть дію та вкажіть, наскільки потрібно відхилити стік для її запуску.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Усуньте дрейф стіка, налаштувавши центр вручну або автоматично.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Налаштуйте швидкість вказівника, дотики й прокручування на сенсорній панелі.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Виберіть, коли запускати дію — під час натискання, дотику до сенсорної панелі чи відриву пальця.</value></data>
 </root>

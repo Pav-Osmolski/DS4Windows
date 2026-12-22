@@ -7434,4 +7434,9 @@
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>请在 Windows 声音设置中检查此设备。</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>设备已启用，正在重试控制器音频。</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>无法启用设备。请检查 Windows 声音设置。</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>调整摇杆从中心推向边缘时的响应。</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>选择要触发的操作，并设置触发所需的摇杆偏移量。</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>手动或自动调整中心位置，纠正摇杆漂移。</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>调整触摸板的指针速度、轻触和滚动设置。</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>选择在按下触摸板、触碰触摸板或抬起手指时触发操作。</value></data>
 </root>

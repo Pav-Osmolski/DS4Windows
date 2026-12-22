@@ -7266,4 +7266,9 @@ O backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Verifique o dispositivo nas definições de som do Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Dispositivo ativado. A tentar novamente.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Falha na ativação. Verifique o som do Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Ajuste a resposta do manípulo ao movê-lo do centro até à extremidade.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Escolha uma ação e defina quanto deve mover o manípulo para a ativar.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrija o desvio do manípulo ajustando o centro manual ou automaticamente.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Ajuste a velocidade do ponteiro, os toques e o deslocamento no painel tátil.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Escolha se a ação é ativada ao clicar, tocar no painel tátil ou levantar o dedo.</value></data>
 </root>

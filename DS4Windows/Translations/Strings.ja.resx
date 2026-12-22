@@ -7267,4 +7267,9 @@ Backup : </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Windows のサウンド設定でデバイスを確認してください。</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>デバイスを有効にしました。音声を再試行します。</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>有効にできません。Windows のサウンド設定を確認してください。</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>スティックを中心から端まで倒したときの反応を調整します。</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>アクションと、発動に必要なスティックの傾きを設定します。</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>中心位置を手動または自動で調整して、スティックのドリフトを補正します。</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>タッチパッドのポインター速度、タップ、スクロールを調整します。</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>タッチパッドのクリック時、指で触れたとき、指を離したときのどのタイミングでアクションを開始するかを選択します。</value></data>
 </root>

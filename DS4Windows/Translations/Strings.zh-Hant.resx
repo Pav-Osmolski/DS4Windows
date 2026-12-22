@@ -7273,4 +7273,9 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>請在 Windows 音效設定中檢查此裝置。</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>已啟用裝置，正在重試控制器音訊。</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>無法啟用裝置。請檢查 Windows 音效設定。</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>調整搖桿從中心推向邊緣時的反應。</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>選擇要觸發的動作，並設定觸發所需的搖桿偏移量。</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>手動或自動調整中心位置，修正搖桿飄移。</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>調整觸控板的指標速度、輕點和捲動設定。</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>選擇在按下觸控板、觸碰觸控板或抬起手指時觸發動作。</value></data>
 </root>

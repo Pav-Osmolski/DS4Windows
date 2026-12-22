@@ -7290,4 +7290,9 @@ Le backup : </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Vérifiez ce périphérique dans les paramètres audio Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Périphérique activé. Nouvelle tentative audio.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Échec de l’activation. Vérifiez le son Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Réglez la réponse du stick lorsque vous le déplacez du centre vers le bord.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Choisissez une action et la distance à parcourir avec le stick pour la déclencher.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrigez la dérive du stick en ajustant le centre manuellement ou automatiquement.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Réglez la vitesse du pointeur, les appuis brefs et le défilement sur le pavé tactile.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Choisissez si l’action se déclenche lorsque vous cliquez, touchez le pavé tactile ou levez le doigt.</value></data>
 </root>

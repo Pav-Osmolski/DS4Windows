@@ -7264,4 +7264,9 @@ Il backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Verifica il dispositivo nelle impostazioni audio di Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Dispositivo attivato. Nuovo tentativo audio.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Attivazione non riuscita. Controlla l’audio di Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Regola la risposta della levetta quando la sposti dal centro verso il bordo.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Scegli un’azione e quanto spostare la levetta per attivarla.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Correggi la deriva della levetta regolando il centro manualmente o automaticamente.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Regola la velocità del puntatore, i tocchi e lo scorrimento sul touchpad.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Scegli se attivare l’azione quando fai clic, tocchi il touchpad o sollevi il dito.</value></data>
 </root>

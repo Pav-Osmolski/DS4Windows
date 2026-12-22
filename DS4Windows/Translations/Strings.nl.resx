@@ -7295,4 +7295,9 @@ De backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Controleer het apparaat bij Geluid in Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Apparaat ingeschakeld. Audio wordt opnieuw geprobeerd.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Inschakelen mislukt. Controleer het geluid in Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Pas aan hoe de stick reageert als je hem vanuit het midden naar de rand beweegt.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Kies een actie en stel in hoe ver je de stick moet bewegen om deze te activeren.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrigeer stickdrift door het middelpunt handmatig of automatisch aan te passen.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Pas de aanwijzersnelheid, tikken en scrollen op het touchpad aan.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Kies of de actie begint wanneer je klikt, het touchpad aanraakt of je vinger optilt.</value></data>
 </root>
