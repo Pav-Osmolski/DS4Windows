@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.117](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.117) - 2026-12-22
+
+- **Recover Audio Haptics after a Windows playback reset.** DS4Windows retries the matching wired DualSense or DualSense Edge. **System audio** follows the default output, including software mixers. **Game Audio** waits for the assigned virtual device. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for the follow-up log with Boom Audio.
+- **Keep the controller microphone available across profile switches.** With forwarding enabled in both profiles, switching between keyboard/mouse and Xbox or Switch emulation can keep the same recording device. Turning forwarding off stops microphone audio even if a recording app keeps the device open. Thanks to [u/WingQWERTY](https://www.reddit.com/user/WingQWERTY/) for tracking down the switch that triggered the dropout.
+- Correct reversed horizontal gyro aiming on physical DualShock 3 controllers in calibrated DsHidMini SXS mode (3.15 and later). If you inverted horizontal aiming as a workaround, try removing that inversion. Thanks to [@eVenent](https://github.com/eVenent) for comparing input modes in [#234](https://github.com/Pav-Osmolski/DS4Windows/issues/234).
+- Show one floating banner at a time. Warnings help you check a failed virtual controller, review HidHide protection, recover hidden controllers, correct an Auto Profiles rule or work around the four-controller XInput limit. Completed driver setup and repair messages disappear after five seconds.
+- Announce an automatic profile switch or return to the default profile only after it succeeds. Add explanations for stick response curves, outer-stick actions, stick calibration, touchpad movement and button activation in all supported languages.
+
+See the [controller audio guide](docs/controller-audio.md), [DualShock 3 motion guide](docs/profile-editor.md#dualshock-3-motion) and [PR #235](https://github.com/Pav-Osmolski/DS4Windows/pull/235). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
+
 ### [5.0.116](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.116) - 2026-12-21
 
 - **Restore controller audio from DS4Windows.** If Windows has disabled a device your active profile needs, choose **Enable audio device** on **Overview**, **Audio Haptics** or **Profile Editor > Advanced > Audio**. A wired DualSense or DualSense Edge needs its physical four-channel playback device for Audio Haptics, even with Xbox emulation. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for sharing the log that helped us track this down.

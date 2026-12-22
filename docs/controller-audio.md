@@ -182,6 +182,12 @@ audio device open, but DS4Windows stops sending microphone audio. Switching
 to a different composite PlayStation output can still change the recording
 device selected in your voice app.
 
+To test a profile switch, open **Windows Settings > System > Sound > Input**,
+select **DS4Windows Controller N Microphone** for your controller and start a
+microphone test. Speak before and after switching profiles. If the signal
+drops, check which recording device Windows selected and whether the active
+profile still has forwarding enabled.
+
 In Overview, **Forward controller microphone to Windows** controls the
 DS4Windows recording endpoint. Select the physical DualSense under **Input**
 in Windows Sound settings to use its USB microphone directly. Overview can
