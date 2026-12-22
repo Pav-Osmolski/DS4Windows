@@ -570,6 +570,12 @@ namespace DS4Windows.InputDevices
             }
         }
 
+        internal void SetDerivedAudioMode(AudioHapticsMode? mode)
+        {
+            if (physicalOutputStateMailbox.SetDerivedAudioMode(mode))
+                QueuePhysicalOutputUpdate();
+        }
+
         public bool UseRumble
         {
             get => physicalOutputStateMailbox.ReadLatest().UseRumble;
@@ -2267,6 +2273,8 @@ namespace DS4Windows.InputDevices
             bluetoothAudioPacer = pacer;
             if (pacer != null)
             {
+                if (physicalOutputStateMailbox.ReadLatest().EffectiveAudioMode is { } mode)
+                    pacer.SetDerivedAudioMode(mode);
                 pacer.NativeCommandCapacityAvailable += OnNativeCommandCapacityAvailable;
             }
         }
@@ -4155,6 +4163,12 @@ namespace DS4Windows.InputDevices
                          snapshot.DsxOverlay.Right.HasValue && !ReferenceEquals(activePhysicalOutputState.DsxOverlay.Owner, snapshot.DsxOverlay.Owner))) ||
                     activePhysicalOutputState.RightTriggerLabActive != snapshot.RightTriggerLabActive)
                     preparedLocalRightTriggerGeneration++;
+                if (conType == ConnectionType.BT &&
+                    activePhysicalOutputState.EffectiveAudioMode != snapshot.EffectiveAudioMode)
+                {
+                    lock (bluetoothAudioPacerLock)
+                        bluetoothAudioPacer?.SetDerivedAudioMode(snapshot.EffectiveAudioMode);
+                }
                 activePhysicalOutputState = snapshot;
 
                 // These are compositor copies. Only this physical owner
@@ -5961,7 +5975,8 @@ namespace DS4Windows.InputDevices
                 outputReport[0] = OUTPUT_REPORT_ID_USB; // Report ID
                 byte lightMotor = currentHap.rumbleState.RumbleMotorStrengthRightLightFast;
                 byte heavyMotor = currentHap.rumbleState.RumbleMotorStrengthLeftHeavySlow;
-                bool driveRumble = outputState.UseRumble && (lightMotor != 0 || heavyMotor != 0);
+                bool driveRumble = outputState.UseRumble && outputState.EffectiveAudioMode != AudioHapticsMode.Replace &&
+                    (lightMotor != 0 || heavyMotor != 0);
 
                 // 0x01 enables compatible rumble. 0x02 disables audio haptics.
                 // Release both when local rumble goes idle, including explicit
@@ -8354,6 +8369,7 @@ namespace DS4Windows.InputDevices
                 preparedTriggerLabValidity: preparedTriggerLabValidity);
             // Preview is a local motor owner on either transport. Never alter
             // the native underlay: ending the preview restores its motor mode.
+            DualSensePhysicalOutputSnapshot.ApplyAudioHaptics(destination, 1, outputState.EffectiveAudioMode);
             ApplyActiveRumblePreviewToV5AudioSnapshot(destination, 1, outputState);
         }
 

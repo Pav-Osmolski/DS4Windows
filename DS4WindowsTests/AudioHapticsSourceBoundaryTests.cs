@@ -423,7 +423,7 @@ public sealed class AudioHapticsSourceBoundaryTests
         internal byte[] Pcm => pcm;
 
         internal Fixture(bool automatic = false, DS4Device device = null,
-            Func<long> captureTimestamp = null)
+            Func<long> captureTimestamp = null, OutContType output = OutContType.ViiperDualSense)
         {
             this.captureTimestamp = captureTimestamp ?? Stopwatch.GetTimestamp;
             Settings = new AudioHapticsProfileSettings
@@ -436,7 +436,7 @@ public sealed class AudioHapticsSourceBoundaryTests
             Capture = new ProcessLoopbackWaveCapture(Environment.ProcessId);
             typeof(ProcessLoopbackWaveCapture).GetField("currentSessionGeneration", Flags).SetValue(Capture, 1L);
             Runtime = new AudioHapticsService.SlotRuntime(0, device, Settings,
-                OutContType.ViiperDualSense, "", -1);
+                output, "", -1);
             publishNintendo = RuntimeType.GetMethod("TryPublishNintendoFrame", Flags)
                 .CreateDelegate<Func<long, bool, int, long, long, bool>>(Runtime);
             Set("processCapture", Capture);

@@ -276,6 +276,7 @@ namespace DS4Windows
             private long standaloneWriteFailures;
             private long standaloneCarrierDeferrals;
             private bool standaloneHapticsActive;
+            private AudioHapticsMode? publishedAudioMode;
             private bool standaloneMayOwnBluetoothHaptics;
             private int maximumCapturedMagnitude;
             private int started;
@@ -381,11 +382,7 @@ namespace DS4Windows
                     if (Volatile.Read(ref disposed) != 0 || Volatile.Read(ref writerFailed) != 0)
                         return false;
                     long now = Stopwatch.GetTimestamp();
-                    bool liveFrameAvailable = latestFrameAvailable &&
-                        (latestFrameSessionGeneration == 0 ||
-                            latestFrameSessionGeneration == processCapture?.CurrentSessionGeneration) &&
-                        !IsLivePacketExpired(latestFrameTimestamp,
-                            now);
+                    bool liveFrameAvailable = HasLiveFrame(now);
                     AudioHapticsProfileSettings activeSettings =
                         Volatile.Read(ref settings);
                     if (!ApplyLiveFrame(activeSettings.Mode, latestFrame,
@@ -1336,6 +1333,22 @@ namespace DS4Windows
                 }
             }
 
+            // Called with frameLock held. Use the same freshness rule for
+            // standalone playback and game-carried PCM, including app changes.
+            private bool HasLiveFrame(long now) => latestFrameAvailable &&
+                (latestFrameSessionGeneration == 0 ||
+                    latestFrameSessionGeneration == processCapture?.CurrentSessionGeneration) &&
+                !IsLivePacketExpired(latestFrameTimestamp, now);
+
+            // Serialized with stop and writer failure by standaloneOutputLock.
+            // Only transitions request another HID report, never every sample.
+            private void PublishAudioMode(AudioHapticsMode? mode)
+            {
+                if (publishedAudioMode == mode) return;
+                dualSense.SetDerivedAudioMode(mode);
+                publishedAudioMode = mode;
+            }
+
             private void PublishStandaloneSonyFrame(bool publishStandaloneFrame, int frameMagnitude)
             {
                 lock (standaloneOutputLock)
@@ -1344,12 +1357,15 @@ namespace DS4Windows
                     // copied frame cannot reassert output after it.
                     if (Volatile.Read(ref disposed) != 0 || Volatile.Read(ref writerFailed) != 0)
                         return;
-                    if (device.ConnectionType == ConnectionType.BT)
+                    bool bluetooth = device.ConnectionType == ConnectionType.BT;
+                    bool ready = bluetooth ? Volatile.Read(ref bluetoothTransportReady) != 0 :
+                        usbProvider != null && Volatile.Read(ref usbPlaybackFailure) == null;
+                    lock (frameLock)
+                        PublishAudioMode(ready && HasLiveFrame(Stopwatch.GetTimestamp())
+                            ? Volatile.Read(ref settings).Mode : null);
+                    if (bluetooth)
                     {
-                        if (Volatile.Read(ref bluetoothTransportReady) == 0)
-                        {
-                            return;
-                        }
+                        if (!ready) return;
 
                         long carrierTimestamp = Volatile.Read(
                             ref lastGameCarrierTimestamp);
@@ -1638,6 +1654,7 @@ namespace DS4Windows
             {
                 lock (standaloneOutputLock)
                 {
+                    PublishAudioMode(null);
                     WasapiOut old;
                     lock (usbNotificationLock)
                     {
@@ -1866,6 +1883,7 @@ namespace DS4Windows
                                 LogFailure($"Audio Haptics Bluetooth stop was not accepted for controller {slot + 1}.");
                         });
                     }
+                    Cleanup("Audio Haptics motor mode", () => PublishAudioMode(null));
                     // Unlike finite samples, the renderer can retain queued
                     // PCM after its producer exits. Drop those samples and
                     // stop only this runtime's physical USB renderer.
