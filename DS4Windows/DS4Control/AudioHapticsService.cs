@@ -248,9 +248,16 @@ namespace DS4Windows
             private WaveFormat captureFormat;
             private bool captureHasVirtualRearChannels;
             private MMDevice captureEndpoint;
+            private int captureMultimediaVersion;
             private MMDevice usbOutputEndpoint;
             private WasapiOut usbOutput;
             private Exception usbPlaybackFailure;
+            private readonly object usbNotificationLock = new();
+            private long nextUsbRetry;
+            private int usbRetryCount;
+            private long lastUsbReopen;
+            private const int MaxUsbRetries = 5;
+            private const int DeviceInvalidated = unchecked((int)0x88890004); // AUDCLNT_E_DEVICE_INVALIDATED
             private BufferedWaveProvider usbProvider;
             private byte[] usbScratch = Array.Empty<byte>();
             private int captureFramePosition;
@@ -447,6 +454,8 @@ namespace DS4Windows
                 }
                 else
                 {
+                    WindowsPlaybackProtection.EnsureStarted();
+                    captureMultimediaVersion = WindowsPlaybackProtection.MultimediaVersion;
                     endpoint = enumerator.GetDefaultAudioEndpoint(DataFlow.Render,
                         Role.Multimedia);
                 }
@@ -571,6 +580,22 @@ namespace DS4Windows
                 AudioHapticsProfileSettings activeSettings =
                     Volatile.Read(ref settings);
                 if (!activeSettings.Enabled) return;
+                // Switching Windows' default doesn't stop loopback on the previous
+                // endpoint. Only system audio follows it, never app or game audio.
+                if (activeSettings.Source == AudioHapticsSourceKind.SystemAudio && capture != null &&
+                    captureMultimediaVersion != WindowsPlaybackProtection.MultimediaVersion)
+                {
+                    lock (captureLifecycleLock)
+                    {
+                        activeSettings = Volatile.Read(ref settings);
+                        if (activeSettings.Source == AudioHapticsSourceKind.SystemAudio && capture != null &&
+                            captureMultimediaVersion != WindowsPlaybackProtection.MultimediaVersion)
+                        {
+                            Cleanup("previous default audio capture", () => RetireCapture(stopRecording: true));
+                            Volatile.Write(ref nextCaptureRetryTimestamp, 0);
+                        }
+                    }
+                }
                 bool missing = activeSettings.Source ==
                     AudioHapticsSourceKind.AppSession
                         ? processCapture == null : capture == null;
@@ -675,6 +700,12 @@ namespace DS4Windows
                     return;
                 }
 
+                if (Volatile.Read(ref nextUsbRetry) != 0)
+                {
+                    status = new AudioHapticsRuntimeStatus(false, "Reconnecting USB Audio Haptics");
+                    return;
+                }
+
                 AudioHapticsProfileSettings activeSettings =
                     Volatile.Read(ref settings);
                 bool captureReady = activeSettings.Source ==
@@ -684,7 +715,8 @@ namespace DS4Windows
                 if (!captureReady)
                 {
                     status = new AudioHapticsRuntimeStatus(false,
-                        "Waiting for audio source");
+                        activeSettings.Source == AudioHapticsSourceKind.ControllerAudio
+                            ? "Waiting for the emulated controller audio endpoint" : "Waiting for audio source");
                     return;
                 }
 
@@ -1221,7 +1253,6 @@ namespace DS4Windows
                     EnsureNintendoOutput();
                     WaitUntil(clock, nextPacketTicks);
                     if (Volatile.Read(ref disposed) != 0) break;
-                    ThrowIfUsbPlaybackFailed();
                     nextPacketTicks += packetIntervalTicks;
                     packetPhaseRemainder += packetIntervalRemainder;
                     if (packetPhaseRemainder >= TargetSampleRate)
@@ -1236,6 +1267,8 @@ namespace DS4Windows
                             packetIntervalTicks;
                         packetPhaseRemainder = 0;
                     }
+
+                    if (!EnsureUsbPlayback(Environment.TickCount64)) continue;
 
                     bool hasFrame = false;
                     long frameTimestamp = 0;
@@ -1498,19 +1531,27 @@ namespace DS4Windows
                         "No compatible four-channel playback endpoint was found for this physical USB DualSense controller.");
                 }
 
-                usbOutputEndpoint = endpoint;
-                usbProvider = new BufferedWaveProvider(format)
+                lock (standaloneOutputLock)
                 {
-                    BufferDuration = TimeSpan.FromMilliseconds(250),
-                    DiscardOnBufferOverflow = true,
-                    ReadFully = true,
-                };
-                usbOutput = new WasapiOut(endpoint,
-                    AudioClientShareMode.Shared, true,
-                    UsbOutputLatencyMilliseconds);
-                usbOutput.PlaybackStopped += OnUsbPlaybackStopped;
-                usbOutput.Init(usbProvider);
-                usbOutput.Play();
+                    if (Volatile.Read(ref disposed) != 0)
+                    {
+                        endpoint.Dispose();
+                        return;
+                    }
+                    usbOutputEndpoint = endpoint;
+                    usbProvider = new BufferedWaveProvider(format)
+                    {
+                        BufferDuration = TimeSpan.FromMilliseconds(250),
+                        DiscardOnBufferOverflow = true,
+                        ReadFully = true,
+                    };
+                    usbOutput = new WasapiOut(endpoint,
+                        AudioClientShareMode.Shared, true,
+                        UsbOutputLatencyMilliseconds);
+                    usbOutput.PlaybackStopped += OnUsbPlaybackStopped;
+                    usbOutput.Init(usbProvider);
+                    usbOutput.Play();
+                }
                 string sampleEncoding = IsIeeeFloatFormat(format) ? "IEEE float" : "PCM";
                 AppLogger.LogToGui(
                     $"Audio Haptics USB playback for controller {slot + 1}: {endpoint.FriendlyName}, " +
@@ -1535,19 +1576,83 @@ namespace DS4Windows
             {
                 // WasapiOut.Stop joins the playback thread. The callback only
                 // publishes the fault so the writer can retire the output safely.
-                if (Volatile.Read(ref disposed) == 0 && Volatile.Read(ref writerFailed) == 0)
-                    Interlocked.CompareExchange(ref usbPlaybackFailure,
-                        args.Exception ?? new InvalidOperationException("The USB audio stream stopped."), null);
+                lock (usbNotificationLock)
+                {
+                    if (ReferenceEquals(sender, usbOutput) && Volatile.Read(ref disposed) == 0 &&
+                        Volatile.Read(ref writerFailed) == 0)
+                        Interlocked.CompareExchange(ref usbPlaybackFailure,
+                            args.Exception ?? new InvalidOperationException("The USB audio stream stopped."), null);
+                }
             }
 
-            private void ThrowIfUsbPlaybackFailed()
+            // The writer owns retries. A brief invalidation can leave the endpoint
+            // listed as active throughout, so a device-arrival event isn't enough.
+            private bool EnsureUsbPlayback(long now)
             {
                 Exception failure = Volatile.Read(ref usbPlaybackFailure);
-                if (failure == null)
-                    return;
+                if (failure != null)
+                {
+                    Interlocked.Increment(ref standaloneWriteFailures);
+                    if (failure.HResult != DeviceInvalidated)
+                        throw new InvalidOperationException($"USB playback failed: {failure.Message}", failure);
 
-                Interlocked.Increment(ref standaloneWriteFailures);
-                throw new InvalidOperationException($"USB playback failed: {failure.Message}", failure);
+                    ReleaseUsbOutput();
+                    ResetCapturedFrames();
+                    // A driver can accept Play and immediately invalidate the
+                    // replacement asynchronously. Count that against the same cap.
+                    if (now - lastUsbReopen >= 5000) usbRetryCount = 0;
+                    if (usbRetryCount >= MaxUsbRetries)
+                        throw new InvalidOperationException("Windows repeatedly reset USB playback.", failure);
+                    Volatile.Write(ref nextUsbRetry, now + (250 << usbRetryCount));
+                    UpdateRuntimeStatus();
+                    if (usbRetryCount == 0)
+                        AppLogger.LogToGui($"Windows reset USB playback for controller {slot + 1} (0x88890004). Reconnecting Audio Haptics.", false);
+                    return false;
+                }
+
+                if (nextUsbRetry == 0) return true;
+                if (now < nextUsbRetry || Volatile.Read(ref disposed) != 0) return false;
+                usbRetryCount++;
+                lastUsbReopen = now;
+                try
+                {
+                    StartUsbHapticsOutput();
+                }
+                catch (Exception ex) when (ex is InvalidOperationException or COMException)
+                {
+                    ReleaseUsbOutput();
+                    if (usbRetryCount >= MaxUsbRetries)
+                        throw new InvalidOperationException($"USB playback could not reconnect. {ex.Message}", ex);
+                    Volatile.Write(ref nextUsbRetry, now + (250 << usbRetryCount));
+                    return false;
+                }
+
+                if (Volatile.Read(ref disposed) != 0) return false;
+                ResetCapturedFrames();
+                Volatile.Write(ref nextUsbRetry, 0);
+                UpdateRuntimeStatus();
+                return true;
+            }
+
+            private void ReleaseUsbOutput()
+            {
+                lock (standaloneOutputLock)
+                {
+                    WasapiOut old;
+                    lock (usbNotificationLock)
+                    {
+                        old = usbOutput;
+                        usbOutput = null;
+                        Volatile.Write(ref usbPlaybackFailure, null);
+                    }
+                    if (old != null) old.PlaybackStopped -= OnUsbPlaybackStopped;
+                    Cleanup("USB audio queue", () => usbProvider?.ClearBuffer());
+                    Cleanup("USB audio renderer", () => old?.Dispose());
+                    Cleanup("USB audio endpoint", () => usbOutputEndpoint?.Dispose());
+                    usbOutputEndpoint = null;
+                    usbProvider = null;
+                    standaloneHapticsActive = false;
+                }
             }
 
             private bool WriteUsbFrame(byte[] frame)
@@ -1740,16 +1845,7 @@ namespace DS4Windows
                     lock (nintendoAdmissionLock)
                         Interlocked.Exchange(ref nintendoOutput, null)?.Dispose();
                 });
-                lock (standaloneOutputLock)
-                {
-                    if (usbOutput != null)
-                        usbOutput.PlaybackStopped -= OnUsbPlaybackStopped;
-                    Cleanup("USB audio renderer", () => usbOutput?.Dispose());
-                    Cleanup("USB audio endpoint", () => usbOutputEndpoint?.Dispose());
-                    usbOutput = null;
-                    usbOutputEndpoint = null;
-                    usbProvider = null;
-                }
+                ReleaseUsbOutput();
                 Cleanup("capture endpoint", () => captureEndpoint?.Dispose());
                 Cleanup("stop event", stopped.Dispose);
             }

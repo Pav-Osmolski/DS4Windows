@@ -3890,13 +3890,29 @@ namespace DS4Windows
                 return primary;
             }
 
-            OutContType desiredSidecar = primary?.IsRuntimeConnected == true
+            bool keyboardOnly = getDInputOnly(index);
+            bool microphoneEnabled = Global.DualSenseEnableMicrophonePassthrough[index];
+            OutContType desiredSidecar = keyboardOnly || primary?.IsRuntimeConnected == true
                 ? PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
-                    source, primaryType, getDInputOnly(index),
-                    allowUsbMicrophone: Global.DualSenseEnableMicrophonePassthrough[index])
+                    source, primaryType, keyboardOnly, microphoneEnabled)
                 : OutContType.None;
             if (desiredSidecar == OutContType.None)
             {
+                // Keep an open recording handle valid across a mic-off profile.
+                // The microphone worker stops forwarding on the profile flag.
+                // Never create a new interface just to serve silence.
+                if (keyboardOnly && !microphoneEnabled)
+                {
+                    lock (playStationFeatureOutputLock)
+                    {
+                        var current = playStationFeatureOutputDevices[index];
+                        if (current?.IsRuntimeConnected == true && current.IsVirtualMicrophoneInterfaceActive &&
+                            current.OutputType == PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
+                                source, primaryType, true, microphoneEnabled: true) &&
+                            current.CanReuseForPhysicalController(index))
+                            return current;
+                    }
+                }
                 DisconnectPlayStationFeatureOutput(index);
                 return null;
             }
@@ -4270,10 +4286,12 @@ namespace DS4Windows
                     dualSenseAudioPassthrough.Stop(ind);
                 }
 
-                // A supported USB source waits for its VIIPER capture route;
-                // never fall back to a render/cable route during startup.
+                // A supported controller waits for its own VIIPER route. A
+                // Bluetooth pad has no physical Windows mic to auto-detect.
                 if (DualSenseEnableMicrophonePassthrough[ind] &&
                     !ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(dualsense) &&
+                    (!ControllerMicrophoneRoutePolicy.IsEligibleBluetoothSource(dualsense) ||
+                        !string.IsNullOrWhiteSpace(DualSenseMicrophoneCaptureEndpointId[ind])) &&
                     !useViiperControllerMicrophone)
                 {
                     dualSenseMicrophonePassthrough.Start(DualSenseMicrophoneVolume[ind],

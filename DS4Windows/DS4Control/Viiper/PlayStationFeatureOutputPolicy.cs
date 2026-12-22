@@ -30,7 +30,7 @@ namespace DS4Windows
 
         internal static OutContType GetAudioOnlySidecarType(
             DS4Device source, OutContType primaryOutputType,
-            bool dInputOnly, bool allowUsbMicrophone = false)
+            bool dInputOnly, bool microphoneEnabled = false)
         {
             if (source?.HidDevice?.Attributes == null)
             {
@@ -41,18 +41,20 @@ namespace DS4Windows
                 source.ConnectionType,
                 source.HidDevice.Attributes.VendorId,
                 source.HidDevice.Attributes.ProductId,
-                primaryOutputType, dInputOnly, allowUsbMicrophone);
+                primaryOutputType, dInputOnly, microphoneEnabled);
         }
 
         internal static OutContType GetAudioOnlySidecarType(
             InputDeviceType deviceType, ConnectionType connectionType,
             int vendorId, int productId, OutContType primaryOutputType,
-            bool dInputOnly, bool allowUsbMicrophone = false)
+            bool dInputOnly, bool microphoneEnabled = false)
         {
-            if (dInputOnly || (connectionType != ConnectionType.BT &&
-                    !(allowUsbMicrophone && connectionType == ConnectionType.USB)) ||
-                vendorId != DS4Devices.SONY_VID ||
-                !NeedsAudioOnlySidecar(primaryOutputType))
+            // Keyboard/mouse profiles disable gamepad emulation. An explicitly
+            // enabled microphone still needs its HID-free Windows audio device.
+            if (vendorId != DS4Devices.SONY_VID ||
+                (connectionType != ConnectionType.BT &&
+                    !(microphoneEnabled && connectionType == ConnectionType.USB)) ||
+                (dInputOnly ? !microphoneEnabled : !NeedsAudioOnlySidecar(primaryOutputType)))
             {
                 return OutContType.None;
             }

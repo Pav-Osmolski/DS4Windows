@@ -195,6 +195,44 @@ public sealed class AudioHapticsInitializationLifecycleTests
     }
 
     [TestMethod]
+    public void InvalidatedUsbPlaybackDiscardsOldSamplesAndBacksOffWithoutRetiringCapture()
+    {
+        using var f = new Fixture();
+        f.Deliver(f.Capture);
+        var provider = new BufferedWaveProvider(WaveFormat.CreateIeeeFloatWaveFormat(48000, 4));
+        provider.AddSamples(new byte[128], 0, 128);
+        f.Set("usbProvider", provider);
+        var invalidated = new System.Runtime.InteropServices.COMException("reset", unchecked((int)0x88890004));
+        f.Invoke("OnUsbPlaybackStopped", new object(), new StoppedEventArgs(invalidated));
+        Assert.IsNull(f.Get<Exception>("usbPlaybackFailure"), "A retired renderer cannot fault a replacement.");
+        f.Invoke("OnUsbPlaybackStopped", null, new StoppedEventArgs(invalidated));
+        Assert.IsFalse((bool)f.Invoke("EnsureUsbPlayback", 100L));
+        Assert.AreEqual(0, provider.BufferedBytes);
+        Assert.AreEqual(0, f.Get<int>("queuedFrames"));
+        Assert.AreSame(f.Capture, f.Get<object>("captureSource"));
+        Assert.AreEqual(0, f.Get<int>("writerFailed"));
+        StringAssert.Contains(f.Runtime.Status.Message, "Reconnecting");
+        Assert.IsFalse((bool)f.Invoke("EnsureUsbPlayback", 349L));
+        Assert.AreEqual(0, f.Get<int>("usbRetryCount"));
+        f.Runtime.Dispose();
+        Assert.IsFalse((bool)f.Invoke("EnsureUsbPlayback", 351L));
+        Assert.AreEqual(0, f.Get<int>("usbRetryCount"));
+    }
+
+    [TestMethod]
+    public void RepeatedInvalidationOfJustOpenedUsbStreamsCannotRetryForever()
+    {
+        using var f = new Fixture();
+        f.Set("usbRetryCount", 5);
+        f.Set("lastUsbReopen", 1000L);
+        f.Invoke("OnUsbPlaybackStopped", null, new StoppedEventArgs(
+            new System.Runtime.InteropServices.COMException("reset", unchecked((int)0x88890004))));
+        var error = Assert.ThrowsExactly<TargetInvocationException>(() => f.Invoke("EnsureUsbPlayback", 1100L));
+        StringAssert.Contains(error.InnerException.Message, "repeatedly reset USB playback");
+        Assert.AreEqual(0L, f.Get<long>("nextUsbRetry"));
+    }
+
+    [TestMethod]
     public void UsbPlaybackStoppedRejectsNewFramesAndRetiresTheFailedWriter()
     {
         var device = (DualSenseDevice)RuntimeHelpers.GetUninitializedObject(typeof(DualSenseDevice));
@@ -218,7 +256,7 @@ public sealed class AudioHapticsInitializationLifecycleTests
 
         f.Invoke("RunWriter", (Action)(() =>
         {
-            try { f.Invoke("ThrowIfUsbPlaybackFailed"); }
+            try { f.Invoke("EnsureUsbPlayback", 0L); }
             catch (TargetInvocationException error) { throw error.InnerException; }
         }));
         Assert.AreEqual(0, provider.BufferedBytes);

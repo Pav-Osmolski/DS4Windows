@@ -214,6 +214,12 @@ select **System audio · default output** and play audio through your normal
 default speakers or headphones. The wired DualSense should vibrate in response
 to the captured sound. [Audio Haptics setup](controller-audio.md#audio-haptics-from-system-or-app-sound)
 
+If Windows resets USB playback (error `0x88890004`), DS4Windows retries the
+matching controller automatically. Leave its playback device enabled. If
+reconnection fails, check the device in **Overview**, then switch Audio Haptics
+off and back on. A warning about the virtual playback device concerns game audio
+and native haptics. That device is separate from the physical USB controller.
+
 DS4Windows 5.0.99 fixed a case where **Accurate** or **Legacy** emulated
 rumble kept control of the actuators while idle. If a current build is silent,
 repeat the same clip with **Rumble mode** set to **Disabled** in **Profile

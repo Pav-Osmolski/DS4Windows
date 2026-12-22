@@ -201,6 +201,62 @@ public class DualSenseMicrophoneReconnectTests
     }
 
     [TestMethod]
+    [DataRow(0x0CE6, OutContType.ViiperX360)]
+    [DataRow(0x0DF2, OutContType.ViiperX360)]
+    [DataRow(0x0CE6, OutContType.ViiperXboxOne)]
+    [DataRow(0x0DF2, OutContType.ViiperXboxOne)]
+    [DataRow(0x0CE6, OutContType.ViiperSwitch2Pro)]
+    [DataRow(0x0DF2, OutContType.ViiperSwitch2Pro)]
+    public void KeyboardProfileKeepsOpenRecordingHandleAndResumesWithoutNewOpenEvent(
+        int pid, OutContType output)
+    {
+        using var s = new Session(pid, output);
+        var hub = Program.rootHub;
+        bool previous = Global.DinputOnly[0];
+        hub.outputDevices = new OutputDevice[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        var owners = new ViiperOutDevice[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        owners[0] = s.Owner;
+        typeof(ControlService).GetField("playStationFeatureOutputDevices", Private).SetValue(hub, owners);
+        typeof(ControlService).GetField("playStationFeatureOutputLock", Private).SetValue(hub, new object());
+        var ensure = typeof(ControlService).GetMethod("EnsurePlayStationFeatureOutput", Private);
+        s.Set("requestedSonyBluetoothHaptics", true);
+        try
+        {
+            s.Capture(true);
+            s.Tick();
+            s.FeedAndSubmit(false);
+            Global.DinputOnly[0] = true;
+            s.Set("writerStopRequested", true); // No gamepad writer in this fixture.
+            Assert.IsTrue(s.Owner.IsRuntimeConnected && s.Owner.CanReuseForPhysicalController(0));
+            Assert.AreSame(s.Owner, ensure.Invoke(hub, new object[] { 0, s.Source }));
+            Assert.IsNull(hub.outputDevices[0]);
+            Assert.IsTrue(s.Owner.IsAudioOnlySidecar);
+            s.Tick();
+            CollectionAssert.AreEqual(new[] { true }, s.Source.Writes);
+
+            Global.DualSenseEnableMicrophonePassthrough[0] = false;
+            Assert.AreSame(s.Owner, ensure.Invoke(hub, new object[] { 0, s.Source }));
+            s.Tick();
+            Assert.IsNull(s.Get<DS4Device>("microphoneSourceDevice"));
+            CollectionAssert.AreEqual(new[] { true, false }, s.Source.Writes);
+
+            Global.DinputOnly[0] = false;
+            Global.DualSenseEnableMicrophonePassthrough[0] = true;
+            var primary = Assert.IsInstanceOfType<ViiperOutDevice>(new OutputSlotManager().AllocateController(output));
+            typeof(ViiperOutDevice).GetField("connected", Private).SetValue(primary, true);
+            typeof(ViiperOutDevice).GetField("deviceStream", Private).SetValue(primary, s.Get<ViiperDeviceStream>("deviceStream"));
+            hub.outputDevices[0] = primary;
+            Assert.AreSame(s.Owner, ensure.Invoke(hub, new object[] { 0, s.Source }));
+            Assert.AreSame(primary, hub.outputDevices[0]);
+            s.Set("writerStopRequested", false);
+            s.Tick();
+            s.FeedAndSubmit(false);
+            CollectionAssert.AreEqual(new[] { true, false, true }, s.Source.Writes);
+        }
+        finally { Global.DinputOnly[0] = previous; }
+    }
+
+    [TestMethod]
     public void NoCaptureAfterUserTurnsOffForwardingDuringRestart()
     {
         using var s = new Session();

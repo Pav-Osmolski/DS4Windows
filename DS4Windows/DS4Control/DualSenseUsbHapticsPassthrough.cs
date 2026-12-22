@@ -164,7 +164,10 @@ internal sealed class DualSenseUsbHapticsPassthrough
                 port != source.DirectSpeakerUsbipPort)
                 throw new AudioEndpointPendingException("The matching VIIPER four-channel audio endpoint is not ready.");
 
-            using MMDevice physicalEndpoint = FindPhysicalEndpoint(enumerator, Device, EndpointId);
+            // A profile can route audible speaker audio to a desktop mixer.
+            // Actuator channels must still go to this physical controller.
+            using MMDevice physicalEndpoint = FindPhysicalEndpoint(enumerator, Device, EndpointId) ??
+                (string.IsNullOrEmpty(EndpointId) ? null : FindPhysicalEndpoint(enumerator, Device, string.Empty));
             if (physicalEndpoint == null || physicalEndpoint.ID == virtualEndpoint.ID)
                 throw new AudioEndpointPendingException(
                     "The matching physical USB audio endpoint is not ready. Check Advanced > Audio > USB DualSense speaker.");
