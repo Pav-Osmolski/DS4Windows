@@ -155,7 +155,7 @@ $cases = @{
     UsbipRuntime = 'Windows could not load the USB/IP runtime files after installation.'
     UsbipAttached = 'Foreign USBIP port(s) 1'
     UsbipRestart = 'Identified USB/IP leftovers were removed.'
-    UsbipIdentity = 'USBIP files are present, but their installed version cannot be determined.'
+    UsbipIdentity = 'The exact usbip-win2 AppId record has unexpected package identity metadata. No driver transition was started.'
     UsbipCleanup = 'USB/IP components still remain after cleanup.'
     UsbipInstall = 'usbip-win2 setup failed with exit code 1603.'
     UsbipRemove = 'usbip-win2 uninstall failed with exit code 1603.'
@@ -174,6 +174,8 @@ foreach ($case in $cases.GetEnumerator()) {
         throw "Expected a safe heading and action for $($case.Key). Got $message"
     }
 }
+Assert-Summary (Invoke-Summary (Invocation $runId 'Setup could not finish: USBIP files are present, but their installed version cannot be determined.')) `
+    (Invoke-Summary (Invocation $runId "Setup could not finish: $($cases.UsbipIdentity)")) 'Unknown versions also require identity guidance.'
 $steps = [ordered]@{
     ViiperStage = '1 of 4 - Installing VIIPER 0.1.25'
     UsbipStage = '2 of 4 - Checking usbip-win2 0.9.8.1'

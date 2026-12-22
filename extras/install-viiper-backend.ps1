@@ -938,13 +938,18 @@ function Get-UsbipUninstallEntry([Version]$installedVersion) {
     $publisher = $entry.Publisher -as [string]
     $displayName = $entry.DisplayName -as [string]
     $installLocation = $entry.InstallLocation -as [string]
-    $expectedDisplayName = "USBip version $installedVersion"
-    if (-not [string]::Equals($publisher, "usbip-win2",
-            [StringComparison]::OrdinalIgnoreCase) -or
-            -not [string]::Equals($displayName, $expectedDisplayName,
-            [StringComparison]::OrdinalIgnoreCase)) {
+    # Inno Setup registers both "USBip 0.9.8.1" and "USBip version 0.9.8.1".
+    # Match only the complete product name for the detected version.
+    $nameMatches = [string]::Equals($displayName, "USBip $installedVersion",
+        [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals($displayName, "USBip version $installedVersion",
+            [StringComparison]::OrdinalIgnoreCase)
+    $publisherMatches = [string]::Equals($publisher, "usbip-win2",
+        [StringComparison]::OrdinalIgnoreCase)
+    if (-not $publisherMatches -or -not $nameMatches) {
         throw "The exact usbip-win2 AppId record has unexpected package " +
-            "identity metadata. No driver transition was started."
+            "identity metadata. No driver transition was started. " +
+            "Publisher matched: $publisherMatches. Display name matched: $nameMatches."
     }
 
     if ([string]::IsNullOrWhiteSpace($installLocation)) {
