@@ -7295,4 +7295,8 @@ Le backup : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrigez la dérive du stick en ajustant le centre manuellement ou automatiquement.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Réglez la vitesse du pointeur, les appuis brefs et le défilement sur le pavé tactile.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Choisissez si l’action se déclenche lorsque vous cliquez, touchez le pavé tactile ou levez le doigt.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide n’a pas pu libérer toutes les manettes. Certaines sont peut-être encore masquées.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>La manette {0} est connectée, mais le périphérique virtuel {1} est indisponible.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide n’a pas pu masquer la manette {0}. Les jeux risquent de recevoir les commandes en double.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Les profils automatiques n’ont pas pu charger « {0} » pour la manette {1}.</value></data>
 </root>

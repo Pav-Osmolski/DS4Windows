@@ -7295,4 +7295,8 @@ Varmuuskopiointi : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Korjaa sauvan ajelehtiminen säätämällä keskikohtaa käsin tai automaattisesti.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Säädä osoittimen nopeutta, napautuksia ja vieritystä kosketuslevyllä.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Valitse, käynnistyykö toiminto, kun napsautat kosketuslevyä, kosketat sitä tai nostat sormen.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide ei voinut vapauttaa kaikkia ohjaimia. Osa voi olla yhä piilotettu.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Ohjain {0} on yhdistetty, mutta virtuaalinen {1} ei ole käytettävissä.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide ei voinut piilottaa ohjainta {0}. Pelit saattavat rekisteröidä syötteen kahdesti.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automaattiset profiilit eivät voineet ladata profiilia ”{0}” ohjaimelle {1}.</value></data>
 </root>

@@ -7269,4 +7269,8 @@ Il backup: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Correggi la deriva della levetta regolando il centro manualmente o automaticamente.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Regola la velocità del puntatore, i tocchi e lo scorrimento sul touchpad.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Scegli se attivare l’azione quando fai clic, tocchi il touchpad o sollevi il dito.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide non ha potuto rilasciare tutti i controller. Alcuni potrebbero essere ancora nascosti.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Il controller {0} è connesso, ma il dispositivo virtuale {1} non è disponibile.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide non ha potuto nascondere il controller {0}. I giochi potrebbero ricevere input doppi.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>I profili automatici non hanno potuto caricare «{0}» per il controller {1}.</value></data>
 </root>

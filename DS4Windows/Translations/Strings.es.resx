@@ -7271,4 +7271,8 @@ El backup: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrige la desviación del stick ajustando el centro de forma manual o automática.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Ajusta la velocidad del puntero, los toques y el desplazamiento en el panel táctil.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Elige si la acción del panel táctil se activa al hacer clic, tocar o levantar el dedo.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide no pudo liberar todos los mandos. Algunos podrían seguir ocultos.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>El mando {0} está conectado, pero el dispositivo virtual {1} no está disponible.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide no pudo ocultar el mando {0}. Los juegos podrían registrar entradas duplicadas.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Los perfiles automáticos no pudieron cargar «{0}» para el mando {1}.</value></data>
 </root>

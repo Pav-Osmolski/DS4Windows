@@ -7300,4 +7300,8 @@ De backup: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrigeer stickdrift door het middelpunt handmatig of automatisch aan te passen.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Pas de aanwijzersnelheid, tikken en scrollen op het touchpad aan.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Kies of de actie begint wanneer je klikt, het touchpad aanraakt of je vinger optilt.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide kon niet alle controllers vrijgeven. Sommige zijn mogelijk nog verborgen.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} is verbonden, maar het virtuele apparaat {1} is niet beschikbaar.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kon controller {0} niet verbergen. Games kunnen dubbele invoer ontvangen.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatische profielen konden ‘{0}’ niet laden voor controller {1}.</value></data>
 </root>

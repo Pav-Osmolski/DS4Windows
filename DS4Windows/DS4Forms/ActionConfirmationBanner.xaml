@@ -13,7 +13,13 @@
                     Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Dismiss_Click"/>
             <Button x:Name="actionButton" DockPanel.Dock="Right"
                     Style="{DynamicResource BridgeSecondaryButtonStyle}"
-                    Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Action_Click"/>
+                    Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Action_Click" MaxWidth="180">
+                <Button.ContentTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </DataTemplate>
+                </Button.ContentTemplate>
+            </Button>
             <TextBlock x:Name="icon" FontFamily="Segoe MDL2 Assets" FontSize="16"
                        Margin="0,0,10,0" VerticalAlignment="Center"/>
             <TextBlock x:Name="messageText" AutomationProperties.LiveSetting="Polite"

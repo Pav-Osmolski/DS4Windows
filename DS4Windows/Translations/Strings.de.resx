@@ -7270,4 +7270,8 @@ Das Backup: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Korrigiere Stick-Drift, indem du die Mitte manuell oder automatisch einstellst.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Passe Zeigergeschwindigkeit, Tippen und Scrollen auf dem Touchpad an.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Lege fest, ob die Touchpad-Aktion beim Klicken, Berühren oder Anheben des Fingers startet.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide konnte nicht alle Controller freigeben. Einige sind möglicherweise noch ausgeblendet.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} ist verbunden, aber das virtuelle Gerät {1} ist nicht verfügbar.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide konnte Controller {0} nicht ausblenden. Spiele könnten Eingaben doppelt erfassen.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>„{0}“ konnte in den automatischen Profilen für Controller {1} nicht geladen werden.</value></data>
 </root>

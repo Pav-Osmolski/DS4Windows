@@ -7273,4 +7273,8 @@ Backup : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Khắc phục hiện tượng trôi cần bằng cách chỉnh tâm thủ công hoặc tự động.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Điều chỉnh tốc độ con trỏ, thao tác chạm và cuộn trên bàn di cảm ứng.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Chọn kích hoạt hành động khi nhấn, chạm vào bàn di cảm ứng hoặc nhấc ngón tay.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide không thể giải phóng tất cả tay cầm. Một số có thể vẫn bị ẩn.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Tay cầm {0} đã kết nối nhưng thiết bị ảo {1} không khả dụng.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide không thể ẩn tay cầm {0}. Trò chơi có thể nhận đầu vào hai lần.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Hồ sơ tự động không thể tải '{0}' cho tay cầm {1}.</value></data>
 </root>

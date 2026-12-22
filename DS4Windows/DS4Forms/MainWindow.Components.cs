@@ -216,17 +216,22 @@ public partial class MainWindow
                 0 => UiText.Get("USB/IP driver verified. Reopen DS4Windows to start and verify virtual controller output."),
                 _ => throw new IOException(UiText.Format("USB/IP setup returned {0}. Copy the component diagnostics for details.", result)),
             };
-        });
+        }, notifyCompletion: action == "Restore");
     }
 
-    private async Task RunComponentActionAsync(Func<Task<string>> operation)
+    private async Task RunComponentActionAsync(Func<Task<string>> operation, bool notifyCompletion = false)
     {
         if (controllerStartupChecking || componentActionRunning || componentRefreshRunning ||
             !settingsWrapVM.SystemIntegrationEnabled) return;
         componentActionRunning = true;
         settingsComponentsPage.IsEnabled = false;
         ShowComponentResult(UiText.Get("Working…"));
-        try { ShowComponentResult(await operation()); }
+        try
+        {
+            string result = await operation();
+            ShowComponentResult(result);
+            if (notifyCompletion && !string.IsNullOrWhiteSpace(result)) ComponentCompleted(result);
+        }
         catch (Win32Exception error) when (error.NativeErrorCode == 1223)
         {
             ShowComponentResult(UiText.Get("Administrator approval was cancelled."));
@@ -295,7 +300,7 @@ public partial class MainWindow
     private Task InstallComponentDriverAsync(bool hidHide) => RunComponentActionAsync(async () =>
         await WelcomeDialog.InstallOptionalDriverAsync(hidHide, ShowComponentResult)
             ? UiText.Get("Driver setup completed. Restart Windows to finish.")
-            : UiText.Get("Driver setup completed. Stop and start the controller service to use the driver."));
+            : UiText.Get("Driver setup completed. Stop and start the controller service to use the driver."), notifyCompletion: true);
 
     private void OpenViiperComponentLog_Click(object sender, RoutedEventArgs e) =>
         OpenComponentTarget(File.Exists(ViiperDiagnostics.LogPath) ? ViiperDiagnostics.LogPath : Path.GetDirectoryName(ViiperDiagnostics.LogPath));

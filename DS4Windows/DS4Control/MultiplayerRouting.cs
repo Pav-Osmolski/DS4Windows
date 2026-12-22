@@ -34,6 +34,8 @@ internal sealed class XInputCapacityWarning
 {
     private int exceeded;
 
+    internal bool Exceeded => Volatile.Read(ref exceeded) != 0;
+
     internal static bool IsXbox(OutContType type) =>
         type.Normalize() is OutContType.ViiperX360 or OutContType.ViiperXboxOne;
 
@@ -45,6 +47,8 @@ public partial class ControlService
 {
     private volatile MultiplayerRouting routing;
     private readonly XInputCapacityWarning xboxCapacity = new();
+
+    internal bool XboxCapacityExceeded => xboxCapacity.Exceeded;
 
     internal bool HasMultiplayerOverride(int slot) =>
         routing?.Override(slot, Global.getDInputOnly(slot)) is > OutContType.None;

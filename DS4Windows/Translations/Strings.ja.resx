@@ -7272,4 +7272,8 @@ Backup : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>中心位置を手動または自動で調整して、スティックのドリフトを補正します。</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>タッチパッドのポインター速度、タップ、スクロールを調整します。</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>タッチパッドのクリック時、指で触れたとき、指を離したときのどのタイミングでアクションを開始するかを選択します。</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide で一部のコントローラーの非表示を解除できませんでした。まだ非表示の可能性があります。</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>コントローラー {0} は接続されていますが、仮想 {1} は利用できません。</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide でコントローラー {0} を非表示にできませんでした。ゲームで入力が二重に認識される可能性があります。</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自動プロファイルでコントローラー {1} の「{0}」を読み込めませんでした。</value></data>
 </root>

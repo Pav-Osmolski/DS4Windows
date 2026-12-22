@@ -7269,4 +7269,8 @@ A háttérben: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>A középpont kézi vagy automatikus beállításával korrigálhatod a kar sodródását.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Állítsd be a mutató sebességét, a koppintást és a görgetést az érintőpadon.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Válaszd ki, hogy kattintáskor, az érintőpad megérintésekor vagy az ujjad felemelésekor induljon a művelet.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>A HidHide nem tudta az összes kontrollert feloldani. Néhány még rejtett lehet.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>A(z) {0}. kontroller csatlakoztatva van, de a virtuális {1} nem érhető el.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>A HidHide nem tudta elrejteni a(z) {0}. kontrollert. A játékok dupla bemenetet kaphatnak.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Az automatikus profilok nem tudták betölteni a(z) „{0}” profilt a(z) {1}. kontrollerhez.</value></data>
 </root>

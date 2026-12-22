@@ -1535,6 +1535,7 @@ namespace DS4Windows
                         }
 
                         RefreshHidHideAttributes(hidHideDevice);
+                        dev.HidHideSetupFailed = false;
                         connectionEstablished = true;
                         return true;
                     }
@@ -1759,27 +1760,34 @@ namespace DS4Windows
             }
         }
 
+        internal volatile bool HidHideReleaseFailed;
+
         private void ReleaseHidHideManagedDevices()
         {
+            HidHideReleaseFailed = false;
             if (PortableLabContext.IsActive || !Global.hidHideInstalled) return;
+            bool owned = hidHideManagedDevices.HasOwnedIds;
             try
             {
                 lock (hidHideDriverMutationLock)
                 {
                     var plan = hidHideManagedDevices.BeginServiceRelease();
                     using var ownership = HidHideOwnership.Open();
+                    owned |= ownership.CurrentOwnedIds.Any();
                     using var device = new HidHideAPIDevice(exclusive: true);
                     if (!device.IsOpen()) throw new IOException("The HidHide control device could not be opened.");
                     if (plan.SessionIds.Count > 0)
                     {
                         bool released = device.ClearSessionBlacklist();
                         hidHideManagedDevices.CompleteSessionRelease(plan.SessionIds, released);
+                        HidHideReleaseFailed = !released;
                         if (!released) LogDebug("HidHide session cleanup failed; cleanup will be retried.", true);
                     }
                     // Includes write-ahead additions whose IOCTL failed or whose
                     // connection was cancelled before the in-memory registry saw them.
                     ReleasePersistentHidHideRules(device, ownership,
                         plan.PersistentIds.Concat(ownership.CurrentOwnedIds).Distinct(StringComparer.OrdinalIgnoreCase), "service stop");
+                    owned = hidHideManagedDevices.HasOwnedIds;
                     lock (hidHideSessionLock)
                     {
                         if (hidHideActiveStateBeforeManagedSession == false &&
@@ -1799,6 +1807,7 @@ namespace DS4Windows
             }
             catch (Exception ex)
             {
+                HidHideReleaseFailed = owned;
                 LogDebug($"HidHide cleanup could not finish: {ex.Message}. Saved ownership will be retried on the next start.", true);
             }
         }
@@ -1824,7 +1833,8 @@ namespace DS4Windows
                 return;
             }
 
-            if (EnsureHidHideSessionForDevice(device))
+            device.HidHideSetupFailed = !EnsureHidHideSessionForDevice(device);
+            if (!device.HidHideSetupFailed)
             {
                 ChangeExclusiveStatus(device);
                 StartupDiag($"HidHide virtual-output containment ready index={index} type={contType}");
@@ -2684,6 +2694,7 @@ namespace DS4Windows
         {
             // Latch once per service session, including controllers reconnected later.
             gameBarBluetoothInputRecoveryForSession = Global.GameBarBluetoothInputRecovery;
+            HidHideReleaseFailed = false;
             RecoverHidHideOwnedRules();
             hidHideManagedDevices.OpenLifecycle(Global.KeepControllersHiddenOnReconnect);
             reportDiagnosticsWorker.Resume();
@@ -5103,6 +5114,23 @@ namespace DS4Windows
 
         private readonly ControllerVirtualOutputAttempt[] virtualOutputAttempts =
             new ControllerVirtualOutputAttempt[MAX_DS4_CONTROLLER_COUNT];
+
+        internal ControllerRuntimeSignals? OutputProblem(int index, DS4Device device)
+        {
+            var output = outputDevices[index] as ViiperOutDevice;
+            bool hidingFailed = device.HidHideSetupFailed && DS4Devices.isExclusiveMode && !PortableLabContext.IsActive;
+            if (!hidingFailed && Volatile.Read(ref virtualOutputAttempts[index])?.Failed != true &&
+                output?.HasRuntimeFault != true) return null;
+
+            var signals = GetControllerRuntimeSignals(index);
+            return ReferenceEquals(device, DS4Controllers[index]) && NeedsOutputWarning(signals, hidingFailed)
+                ? signals : null;
+        }
+
+        internal static bool NeedsOutputWarning(ControllerRuntimeSignals signals, bool hidingFailed) =>
+            signals.PhysicalPresent && signals.PhysicalSynced && signals.PhysicalAlive &&
+            !signals.PhysicalCleanupQuarantined && signals.ProfileSelected && signals.VirtualRequired &&
+            (signals.VirtualFailed || (hidingFailed && signals.VirtualConnected && signals.VirtualTypeMatches));
 
         public ControllerRuntimeSignals GetControllerRuntimeSignals(int index)
         {

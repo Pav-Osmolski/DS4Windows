@@ -7276,4 +7276,8 @@ Backup : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>صحّح انحراف العصا بضبط المركز يدويًا أو تلقائيًا.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>اضبط سرعة المؤشر والنقر والتمرير على لوحة اللمس.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>اختر متى يبدأ الإجراء على لوحة اللمس، عند الضغط أو اللمس أو رفع إصبعك.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>تعذّر على HidHide إظهار جميع وحدات التحكم. قد يظل بعضها مخفيًا.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>وحدة التحكم {0} متصلة، لكن {1} الافتراضية غير متاحة.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>تعذّر على HidHide إخفاء وحدة التحكم {0}. قد تستقبل الألعاب الإدخال مرتين.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>تعذّر على ملفات التعريف التلقائية تحميل '{0}' لوحدة التحكم {1}.</value></data>
 </root>

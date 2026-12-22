@@ -136,6 +136,7 @@ namespace DS4WinWPF.DS4Forms
         public MainWindow(ArgumentParser parser)
         {
             InitializeComponent();
+            banners = new BannerManager(actionConfirmationBanner);
             if (PortableLabContext.IsActive) Title = global::DS4Windows.UiText.Get("DS4Windows — Portable controller lab");
             profileEditorReturnTabIndex = mainTabCon.Items.IndexOf(profilesTab);
 
@@ -159,7 +160,7 @@ namespace DS4WinWPF.DS4Forms
             overviewStatusRefreshTimer.Tick += (sender, e) =>
             {
                 mainWinVM.RefreshRuntimeState(App.rootHub);
-                RefreshAudioBanner();
+                RefreshBanners();
                 RefreshSwitch2JoyConManualRows();
                 RefreshDSXUdpStatus();
             };
@@ -520,7 +521,7 @@ namespace DS4WinWPF.DS4Forms
             App.rootHub.ServiceStarted += ControlServiceStarted;
             App.rootHub.RunningChanged += ControlServiceChanged;
             App.rootHub.ControllerSupportDetected += ControllerSupport_Detected;
-            controllerSupportBanner.Dismissed += ControllerSupportBanner_Dismissed;
+            banners.Acknowledged += ControllerSupportBanner_Dismissed;
             App.rootHub.PreServiceStop += PrepareForServiceStop;
             App.rootHub.OutputslotMan.SlotAssigned += OutputSlot_RuntimeChanged;
             App.rootHub.OutputslotMan.SlotUnassigned += OutputSlot_RuntimeChanged;
@@ -1352,7 +1353,7 @@ Suspend support not enabled.", true);
                 else
                 {
                     pendingControllerSupport.Clear();
-                    controllerSupportBanner.Dismiss();
+                    ClearControllerSupportNotice();
                 }
                 mainWinVM.RefreshOverviewConnection(service);
 
@@ -1859,6 +1860,7 @@ Suspend support not enabled.", true);
         internal async void RequestGyroCalibration(int slot, DS4Device device)
         {
             gyroCalibrationRequest?.Cancel();
+            banners.Clear(new(BannerTopic.Calibration));
             using var request = new CancellationTokenSource();
             gyroCalibrationRequest = request;
             try
@@ -1868,7 +1870,7 @@ Suspend support not enabled.", true);
                 {
                     ShowActionMessage(global::DS4Windows.UiText.Format(
                         "Gyro calibration started for {0}. Keep the controller still.", device.DisplayName),
-                        ActionConfirmationKind.Status);
+                        ActionConfirmationKind.Status, BannerTopic.Calibration);
                 }
 
                 GyroCalibrationResult result = service == null ? GyroCalibrationResult.NoController
@@ -1884,6 +1886,7 @@ Suspend support not enabled.", true);
                         "Gyro calibration did not complete for {0}. Keep the controller still and try again.", device.DisplayName),
                     _ => global::DS4Windows.UiText.Get("Connect and select a controller before calibrating its gyro."),
                 };
+                banners.Clear(new(BannerTopic.Calibration));
                 ShowActionMessage(message, result == GyroCalibrationResult.Completed
                     ? ActionConfirmationKind.Success : ActionConfirmationKind.Failure);
             }
@@ -1895,11 +1898,11 @@ Suspend support not enabled.", true);
             }
         }
 
-        private void ShowActionMessage(string message, ActionConfirmationKind kind)
+        private void ShowActionMessage(string message, ActionConfirmationKind kind, BannerTopic topic = BannerTopic.Confirmation)
         {
             AppLogger.LogToGui(message, warning: kind == ActionConfirmationKind.Failure,
                 temporary: false, requiresAttention: false);
-            actionConfirmationBanner.Show(message, kind);
+            banners.Notify(topic, new(message, kind));
         }
 
         private void ControllerOverview_DisconnectRequested(object sender, EventArgs e)
@@ -2274,7 +2277,7 @@ Suspend support not enabled.", true);
             KeyboardSpecialActionInput.Stop();
             controllerSupportNoticesClosed = true;
             App.rootHub.ControllerSupportDetected -= ControllerSupport_Detected;
-            controllerSupportBanner.Dismissed -= ControllerSupportBanner_Dismissed;
+            banners.Acknowledged -= ControllerSupportBanner_Dismissed;
             gyroCalibrationRequest?.Cancel();
             // The window is closed: finish only its outstanding presentation
             // preference write, with a bound, before the process can exit.
@@ -3086,9 +3089,10 @@ Suspend support not enabled.", true);
         {
             await RunComponentActionAsync(async () =>
             {
-                await ViiperSetupManager.RepairFromComponentsAsync(this);
-                return null;
-            });
+                string result = null;
+                await ViiperSetupManager.RepairFromComponentsAsync(this, () => result = UiText.Get("VIIPER ready"));
+                return result;
+            }, notifyCompletion: true);
         }
 
         private void ViiperRefreshBtn_Click(object sender, RoutedEventArgs e)
@@ -4227,7 +4231,7 @@ Suspend support not enabled.", true);
                     MessageBox.Show(this, UiText.Get("Controller support settings could not be saved."),
                         UiText.Get("Device Options"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 if (Global.DeviceOptions.IsSupportEnabled(displayedControllerSupport))
-                    controllerSupportBanner.Dismiss();
+                    ClearControllerSupportNotice();
                 RefreshControllerSupportDetection();
             };
             optsWindow.Show();

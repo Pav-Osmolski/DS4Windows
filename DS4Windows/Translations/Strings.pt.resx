@@ -7271,4 +7271,8 @@ O backup: </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrija o desvio do manípulo ajustando o centro manual ou automaticamente.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Ajuste a velocidade do ponteiro, os toques e o deslocamento no painel tátil.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Escolha se a ação é ativada ao clicar, tocar no painel tátil ou levantar o dedo.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>O HidHide não conseguiu libertar todos os comandos. Alguns podem continuar ocultos.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>O comando {0} está ligado, mas o dispositivo virtual {1} está indisponível.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>O HidHide não conseguiu ocultar o comando {0}. Os jogos podem registar entradas duplicadas.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Os perfis automáticos não conseguiram carregar «{0}» para o comando {1}.</value></data>
 </root>

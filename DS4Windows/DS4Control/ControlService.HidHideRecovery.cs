@@ -108,6 +108,10 @@ public partial class ControlService
             if (!TrySetHidHideBlacklist(device, remaining))
                 throw new IOException("HidHide recovery could not be verified. Configuration backup: " + backup);
             ownership.ConfirmAbsent(remaining);
+            if (hidHideManagedDevices.SessionOwnedIds.Count == 0 &&
+                !hidHideManagedDevices.PersistentOwnedIds.Concat(ownership.CurrentOwnedIds)
+                    .Intersect(remaining, StringComparer.OrdinalIgnoreCase).Any())
+                HidHideReleaseFailed = false;
             LogDebug($"Restored {selected.Count} explicitly selected HidHide entries. Configuration backup: {backup}");
             return backup;
         }

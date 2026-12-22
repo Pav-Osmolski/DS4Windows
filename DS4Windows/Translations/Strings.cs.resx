@@ -7268,4 +7268,8 @@ Zálohování : </value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Opravte drift páčky ručním nebo automatickým nastavením středu.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Upravte rychlost ukazatele, klepání a posouvání na touchpadu.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Zvolte, zda se akce touchpadu spustí při stisknutí, dotyku nebo zvednutí prstu.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide nemohl uvolnit všechny ovladače. Některé mohou být stále skryté.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Ovladač {0} je připojen, ale virtuální {1} není k dispozici.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide nemohl skrýt ovladač {0}. Hry mohou přijímat vstup dvakrát.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatické profily nemohly načíst profil „{0}“ pro ovladač {1}.</value></data>
 </root>

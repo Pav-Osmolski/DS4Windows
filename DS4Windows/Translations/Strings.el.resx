@@ -7297,4 +7297,8 @@ Example: whyme_DS4Windows</value>
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Διόρθωσε την απόκλιση του μοχλού ρυθμίζοντας το κέντρο χειροκίνητα ή αυτόματα.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Ρύθμισε την ταχύτητα του δείκτη, τα πατήματα και την κύλιση στην επιφάνεια αφής.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Επίλεξε αν η ενέργεια ξεκινά όταν κάνεις κλικ, αγγίζεις την επιφάνεια αφής ή σηκώνεις το δάχτυλο.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>Το HidHide δεν μπόρεσε να αποδεσμεύσει όλα τα χειριστήρια. Ορισμένα ίσως παραμένουν κρυφά.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Το χειριστήριο {0} είναι συνδεδεμένο, αλλά το εικονικό {1} δεν είναι διαθέσιμο.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>Το HidHide δεν μπόρεσε να κρύψει το χειριστήριο {0}. Τα παιχνίδια μπορεί να λαμβάνουν διπλές εντολές.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Τα αυτόματα προφίλ δεν μπόρεσαν να φορτώσουν το «{0}» για το χειριστήριο {1}.</value></data>
 </root>

@@ -7309,4 +7309,8 @@
   <data name="StickCalibrationDescription" xml:space="preserve"><value>Устраните дрейф стика, настроив центр вручную или автоматически.</value></data>
   <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Настройте скорость указателя, касания и прокрутку на сенсорной панели.</value></data>
   <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Выберите, когда срабатывает действие — при нажатии, касании сенсорной панели или отрыве пальца.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide не удалось освободить все контроллеры. Некоторые могут оставаться скрытыми.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Контроллер {0} подключён, но виртуальное устройство {1} недоступно.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide не удалось скрыть контроллер {0}. Игры могут регистрировать ввод дважды.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Не удалось автоматически загрузить профиль «{0}» для контроллера {1}.</value></data>
 </root>

@@ -10,6 +10,19 @@ selected by your profile. Available settings depend on the controller and connec
 ![Overview dashboard](images/site/overview.webp)
 
 Start here for a summary of your connected controller, active profile and backend status.
+
+The top banner shows one message at a time. If a virtual controller fails,
+open **Components** to check VIIPER and USB/IP. If HidHide cannot hide a
+controller, use **Prevent double input** to review the settings. If a controller
+stays hidden after you stop the service, **Recover hidden controllers** opens
+a review step. Choose only the entries you want to restore.
+
+A failed automatic switch names the profile and controller. Open **Auto Profiles**
+to check the rule. With more than four virtual Xbox controllers, **Output Slots**
+shows which outputs count towards the XInput limit. Dismiss a warning to silence
+it for that incident. Resolved warnings clear automatically. Successful driver
+setup and repair messages disappear after five seconds.
+
 **Sound settings** and **Customize** are in the main window header, including
 when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
 show, hide the input report rate or the titles beside its summary icons, or use
