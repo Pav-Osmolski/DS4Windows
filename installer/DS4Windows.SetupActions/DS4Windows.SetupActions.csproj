@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Management" Version="10.0.12" />
+    <Compile Include="..\InfrastructureFailure.cs" Link="InfrastructureFailure.cs" />
     <Compile Include="..\InstallerStartupTaskPolicy.cs" Link="InstallerStartupTaskPolicy.cs" />
     <Compile Include="..\ManagedViiperPorts.cs" Link="ManagedViiperPorts.cs" />
     <Compile Include="..\StartupSetupState.cs" Link="StartupSetupState.cs" />

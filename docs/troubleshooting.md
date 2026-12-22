@@ -22,7 +22,9 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 
 ## Setup needs attention
 
-In the installer, choose **Open log** or **Copy diagnostics** before retrying. The summary tells you which stage failed. The log has the child-process error that identifies the next step. In `%ProgramData%\DS4Windows\Installer`, see `setup-actions.log` for installer actions and `infrastructure-actions.log` for VIIPER and USB/IP.
+If VIIPER or USB/IP setup fails, read the heading and follow the suggested step. For example, if another controller app is using VIIPER, exit it from the system tray and choose **Retry**. If Setup asks for a Windows restart, restart before running Setup again.
+
+A code such as `0x80070001` alone does not identify the cause. If Setup can only identify the step that failed or the problem persists, choose **Copy diagnostics** or **Open log** before retrying. Review the text for personal details before sharing it with DS4Windows support. In `%ProgramData%\DS4Windows\Installer`, see `setup-actions.log` for installer actions and `infrastructure-actions.log` for VIIPER and USB/IP.
 
 If DS4Windows opens, [Controller/Driver Setup](user-guide.md#controllerdriver-setup) shows the current VIIPER and USB/IP checks separately.
 
