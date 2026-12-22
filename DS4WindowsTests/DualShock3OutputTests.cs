@@ -87,6 +87,61 @@ public sealed class DualShock3OutputTests
     }
 
     [TestMethod]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.2524", 625, 635, -8192, -1440)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.2524", 512, 389, 0, 1440)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.2524", 399, 512, 8192, 0)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.15.0", 399, 389, 8192, 1440)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.28.0.2524", 512, 512, 0, 0)]
+    [DataRow("Nefarius Software Solutions e.U.", "3.14.0", 625, 635, -8192, 1440)]
+    [DataRow("Sony", "3.28.0", 399, 389, 8192, -1440)]
+    public void SxsMotionUsesTheDriverYawConventionBeforeMapping(
+        string provider, string version, int x, int yaw, int expectedX, int expectedYaw)
+    {
+        // DsHidMini 3.28 DsMotionHid_ToDeviceFrame maps (-X, -Z, -Y) and -yaw.
+        // Keep DS4Windows' existing sensitivity of 90 degrees/s per 123 counts.
+        byte[] sxs = [0, 0, 0, 2, 0x8F, 1, 0, 0];
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs, (ushort)x);
+        BinaryPrimitives.WriteUInt16LittleEndian(sxs.AsSpan(6), (ushort)yaw);
+        var sample = DS3MotionSample.ReadSxs(sxs, DS3MotionSample.GetInputFormat(provider, version));
+        var state = new DS4State { DS3Motion = sample };
+        byte[] native = DualShock3OutputReport.Build(state, -1);
+        var sixAxis = new DS4SixAxis();
+        sixAxis.SixAccelMoved += (_, _) => { };
+        sixAxis.HandleDS3Sixaxis(state, 0.01, -1);
+
+        CollectionAssert.AreEqual(native, DualShock3OutputReport.Build(state, -1));
+        Assert.AreEqual(-expectedX, state.Motion.accelXFull);
+        Assert.AreEqual(-expectedYaw, state.Motion.gyroYawFull);
+        foreach (var (type, offset) in new[]
+        {
+            (ViiperVirtualDeviceType.DualShock4, 19),
+            (ViiperVirtualDeviceType.DualSense, 21),
+            (ViiperVirtualDeviceType.DualSenseEdge, 21),
+        })
+        {
+            byte[] packet = ViiperStatePacketBuilder.Build(type, state, -1);
+            Assert.AreEqual((short)expectedYaw, BinaryPrimitives.ReadInt16LittleEndian(packet.AsSpan(offset + 2)));
+            Assert.AreEqual((short)expectedX, BinaryPrimitives.ReadInt16LittleEndian(packet.AsSpan(offset + 6)));
+            Assert.AreEqual((short)8192, BinaryPrimitives.ReadInt16LittleEndian(packet.AsSpan(offset + 8)));
+        }
+    }
+
+    [TestMethod]
+    public void InvalidSxsMotionDoesNotKeepTurningAfterAValidSample()
+    {
+        var sixAxis = new DS4SixAxis();
+        sixAxis.SixAccelMoved += (_, _) => { };
+        var state = new DS4State { DS3Motion = new DS3MotionSample(512, 512, 399, 635, DS3MotionInputFormat.DsHidMiniCalibrated) };
+        sixAxis.HandleDS3Sixaxis(state, 0.01, -1);
+        Assert.AreEqual(1440, state.Motion.gyroYawFull);
+
+        state.DS3Motion = null;
+        sixAxis.HandleDS3Sixaxis(state, 0.01, -1);
+        Assert.AreEqual(0, state.Motion.gyroYawFull);
+        Assert.AreEqual(0, state.Motion.accelYFull);
+    }
+
+    [TestMethod]
     public void TwoButtonChordWinsAndAxisUsesTheCurrentInput()
     {
         var layers = new[]
