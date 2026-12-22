@@ -7290,4 +7290,13 @@ Sokongan : </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Semak peranti dalam tetapan bunyi Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Peranti didayakan. Mencuba semula audio.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Gagal mendayakan peranti. Semak bunyi Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Laraskan tindak balas kayu analog semasa digerakkan dari tengah ke tepi.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Pilih tindakan dan tentukan sejauh mana kayu analog perlu digerakkan untuk mencetuskannya.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Betulkan hanyutan kayu analog dengan melaraskan titik tengah secara manual atau automatik.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Laraskan kelajuan penuding, ketikan dan penatalan pada pad sentuh.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Pilih sama ada tindakan bermula apabila anda mengklik, menyentuh pad sentuh atau mengangkat jari.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide tidak dapat melepaskan semua pengawal. Sesetengahnya mungkin masih tersembunyi.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Pengawal {0} disambungkan, tetapi {1} maya tidak tersedia.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide tidak dapat menyembunyikan pengawal {0}. Permainan mungkin menerima input berganda.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Profil automatik tidak dapat memuatkan '{0}' untuk pengawal {1}.</value></data>
 </root>

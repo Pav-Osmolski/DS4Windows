@@ -486,7 +486,7 @@ namespace DS4Windows
             return GetStatusCore(tryStartServer: true, refreshDependencies: true);
         }
 
-        public static bool EnsureReadyWithPrompt(Window owner, bool forcePrompt = false)
+        public static bool EnsureReadyWithPrompt(Window owner, bool forcePrompt = false, Action onReady = null)
         {
             if (ViiperRecovery.IsRecovering || Installation.UsbipComponentState.IsPaused(Installation.UsbipComponentState.Read()))
                 return false;
@@ -538,7 +538,8 @@ namespace DS4Windows
                     return false;
                 }
 
-                ShowInstallerMessage(owner, "VIIPER is verified and ready. Your files stay in their current location.\n\n" + status.ViiperPath,
+                if (onReady != null) onReady();
+                else ShowInstallerMessage(owner, "VIIPER is verified and ready. Your files stay in their current location.\n\n" + status.ViiperPath,
                     "VIIPER ready", MessageBoxImage.Information);
                 return true;
             }

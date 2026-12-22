@@ -7264,4 +7264,13 @@ A háttérben: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Ellenőrizze az eszközt a Windows hangbeállításaiban.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Eszköz engedélyezve. A hang újraindítása folyamatban.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Sikertelen engedélyezés. Ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Állítsd be, hogyan reagáljon a kar, amikor középről a széle felé mozgatod.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Válassz műveletet, és állítsd be, mennyire kell kitéríteni a kart az indításához.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>A középpont kézi vagy automatikus beállításával korrigálhatod a kar sodródását.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Állítsd be a mutató sebességét, a koppintást és a görgetést az érintőpadon.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Válaszd ki, hogy kattintáskor, az érintőpad megérintésekor vagy az ujjad felemelésekor induljon a művelet.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>A HidHide nem tudta az összes kontrollert feloldani. Néhány még rejtett lehet.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>A(z) {0}. kontroller csatlakoztatva van, de a virtuális {1} nem érhető el.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>A HidHide nem tudta elrejteni a(z) {0}. kontrollert. A játékok dupla bemenetet kaphatnak.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Az automatikus profilok nem tudták betölteni a(z) „{0}” profilt a(z) {1}. kontrollerhez.</value></data>
 </root>

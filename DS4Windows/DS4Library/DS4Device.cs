@@ -509,6 +509,8 @@ namespace DS4Windows
             return exclusiveStatus > ExclusiveStatus.Shared;
         }
 
+        internal volatile bool HidHideSetupFailed;
+
         public ExclusiveStatus CurrentExclusiveStatus
         {
             get => exclusiveStatus;

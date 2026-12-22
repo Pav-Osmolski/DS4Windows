@@ -7266,4 +7266,13 @@ och backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Kontrollera enheten i Windows ljudinställningar.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Enheten aktiverad. Försöker starta ljudet igen.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Det gick inte att aktivera enheten. Kontrollera ljudet i Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Justera hur spaken reagerar när du för den från mitten till kanten.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Välj en åtgärd och ange hur långt du behöver föra spaken för att aktivera den.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Korrigera spakdrift genom att justera mittläget manuellt eller automatiskt.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Justera pekarhastighet, tryckningar och rullning på pekplattan.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Välj om åtgärden ska starta när du klickar, rör vid pekplattan eller lyfter fingret.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide kunde inte frigöra alla handkontroller. Vissa kan fortfarande vara dolda.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Handkontroll {0} är ansluten, men den virtuella enheten {1} är inte tillgänglig.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kunde inte dölja handkontroll {0}. Spel kan registrera inmatningar två gånger.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatiska profiler kunde inte läsa in ”{0}” för handkontroll {1}.</value></data>
 </root>

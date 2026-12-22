@@ -7,6 +7,25 @@ namespace DS4WindowsTests
     public class PlayStationFeatureOutputPolicyTests
     {
         [TestMethod]
+        [DataRow(InputDeviceType.DualSense, 0x0CE6, OutContType.ViiperDualSense)]
+        [DataRow(InputDeviceType.DualSense, 0x0DF2, OutContType.ViiperDualSense)]
+        [DataRow(InputDeviceType.DS4, 0x05C4, OutContType.ViiperDS4)]
+        [DataRow(InputDeviceType.DS4, 0x09CC, OutContType.ViiperDS4)]
+        public void KeyboardOnlyNeedsExplicitMicrophoneAndSupportedSonyInput(
+            InputDeviceType type, int pid, OutContType expected)
+        {
+            foreach (var transport in new[] { ConnectionType.BT, ConnectionType.USB })
+            {
+                OutContType Route(int vid, bool enabled) =>
+                    PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(type, transport, vid, pid,
+                        OutContType.None, dInputOnly: true, microphoneEnabled: enabled);
+                Assert.AreEqual(expected, Route(0x054C, true));
+                Assert.AreEqual(OutContType.None, Route(0x054C, false));
+                Assert.AreEqual(OutContType.None, Route(0x1234, true));
+            }
+        }
+
+        [TestMethod]
         public void AudioAndGamepadRolesAreMutuallyExclusive()
         {
             Assert.ThrowsExactly<System.ArgumentException>(() =>

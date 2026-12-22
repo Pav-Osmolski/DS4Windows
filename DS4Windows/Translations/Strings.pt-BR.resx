@@ -7295,4 +7295,13 @@ Backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Confira o dispositivo nas configurações de som do Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Dispositivo ativado. Tentando novamente.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Falha ao ativar. Confira o som do Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Ajuste a resposta do analógico ao movê-lo do centro até a borda.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Escolha uma ação e defina quanto mover o analógico para ativá-la.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrija o desvio do analógico ajustando o centro manual ou automaticamente.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Ajuste a velocidade do ponteiro, os toques e a rolagem no touchpad.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Escolha se a ação começa ao clicar, tocar no touchpad ou levantar o dedo.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>O HidHide não conseguiu liberar todos os controles. Alguns podem continuar ocultos.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>O controle {0} está conectado, mas o dispositivo virtual {1} está indisponível.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>O HidHide não conseguiu ocultar o controle {0}. Os jogos podem registrar entradas duplicadas.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Os perfis automáticos não conseguiram carregar “{0}” para o controle {1}.</value></data>
 </root>

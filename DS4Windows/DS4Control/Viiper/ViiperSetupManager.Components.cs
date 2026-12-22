@@ -37,11 +37,11 @@ public static partial class ViiperSetupManager
         }
     }
 
-    internal static async Task RepairFromComponentsAsync(Window owner)
+    internal static async Task RepairFromComponentsAsync(Window owner, Action onReady = null)
     {
         if (!PortableBrokerContext.IsActive)
         {
-            EnsureReadyWithPrompt(owner, forcePrompt: true);
+            EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
             return;
         }
 
@@ -55,7 +55,7 @@ public static partial class ViiperSetupManager
         }
         if (HasSafeRuntimePrerequisites(status))
         {
-            EnsureReadyWithPrompt(owner, forcePrompt: true);
+            EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
             return;
         }
 
@@ -87,7 +87,7 @@ public static partial class ViiperSetupManager
 
         status = await Task.Run(GetFreshDependencyStatus);
         if (!HasSafeRuntimePrerequisites(status)) throw new IOException(UiText.Get(status.DisplayText));
-        EnsureReadyWithPrompt(owner, forcePrompt: true);
+        EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
     }
 
     internal static async Task<int> RunUsbipComponentActionAsync(string action)

@@ -7286,4 +7286,13 @@ Untuk backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Periksa perangkat di pengaturan suara Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Perangkat diaktifkan. Mencoba audio kembali.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Gagal mengaktifkan perangkat. Periksa suara Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Atur respons stik saat digerakkan dari tengah ke tepi.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Pilih tindakan dan tentukan seberapa jauh stik harus digerakkan untuk memicunya.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Atasi pergeseran stik dengan mengatur titik tengah secara manual atau otomatis.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Atur kecepatan penunjuk, ketukan, dan pengguliran pada panel sentuh.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Pilih apakah tindakan dimulai saat mengeklik, menyentuh panel sentuh, atau mengangkat jari.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide tidak dapat melepaskan semua kontroler. Beberapa mungkin masih tersembunyi.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Kontroler {0} terhubung, tetapi {1} virtual tidak tersedia.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide tidak dapat menyembunyikan kontroler {0}. Game mungkin menerima input ganda.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Profil otomatis tidak dapat memuat '{0}' untuk kontroler {1}.</value></data>
 </root>

@@ -20,7 +20,13 @@ adaptive effects on its enabled triggers. Audio Haptics offers Mix and Replace.
 Open **Audio Haptics**, enable it for the active profile, and choose the Windows
 output or application that is actually playing sound. **System audio · default
 output** captures sound playing through your normal default speakers or
-headphones.
+headphones. It follows changes to the Windows default, including a switch to or
+from a software mixer. If the mixer is silent in loopback, select the game
+application directly to test its audio.
+
+**Game Audio** listens to the emulated controller. When its assigned device is
+missing, DS4Windows waits for it to return. You can still use **System audio**
+or an application for sound-derived vibration while the virtual device is missing.
 
 For a wired DualSense, leave its physical playback device enabled in Windows
 so DS4Windows can send the generated vibration to the controller's actuators.
@@ -167,6 +173,20 @@ virtual endpoint need not have the same model name. Supported Xbox/Switch output
 profiles can use a separate PlayStation audio companion for microphone forwarding.
 That companion does not change the controller presented to games or start a
 separate USB haptics playback route.
+
+If you switch between an Xbox or Switch profile and a keyboard/mouse-only
+profile, enable **Forward controller microphone to Windows** in both to keep
+the same recording device available. The keyboard/mouse profile creates no
+virtual gamepad. With forwarding off, a recording app can keep an existing
+audio device open, but DS4Windows stops sending microphone audio. Switching
+to a different composite PlayStation output can still change the recording
+device selected in your voice app.
+
+To test a profile switch, open **Windows Settings > System > Sound > Input**,
+select **DS4Windows Controller N Microphone** for your controller and start a
+microphone test. Speak before and after switching profiles. If the signal
+drops, check which recording device Windows selected and whether the active
+profile still has forwarding enabled.
 
 In Overview, **Forward controller microphone to Windows** controls the
 DS4Windows recording endpoint. Select the physical DualSense under **Input**

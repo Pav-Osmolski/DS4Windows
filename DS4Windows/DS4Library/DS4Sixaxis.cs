@@ -425,25 +425,30 @@ namespace DS4Windows
             }
         }
 
-        public unsafe void handleDS3Sixaxis(byte* gyro, byte* accel, DS4State state,
-            double elapsedDelta, int device)
+        internal void HandleDS3Sixaxis(DS4State state, double elapsedDelta, int device)
         {
             unchecked
             {
-                int currentYaw = (short)((ushort)(gyro[1] << 8) | gyro[0]);
+                if (state.DS3Motion is not { } sample)
+                {
+                    // Do not repeat the last turn when the feature report is invalid.
+                    ds3PitchRoll?.Reset();
+                    now.populate(0, 0, 0, 0, 0, 0, elapsedDelta, sPrev);
+                    state.Motion = now;
+                    return;
+                }
+
+                // DsHidMini's calibrated SXS yaw is clockwise-positive. Its DS4W
+                // report uses the opposite sign. X already matches after the
+                // conversion below. Keep the original sample for native DS3 output.
+                int yawDelta = sample.InputFormat == DS3MotionInputFormat.DsHidMiniCalibrated
+                    ? 512 - sample.Yaw : sample.Yaw - 512;
+                int currentYaw = (int)(yawDelta * 90 * SixAxis.GYRO_RES_IN_DEG_SEC / 123.0f);
                 int currentPitch = 0;
                 int currentRoll = 0;
-                int AccelX = (short)((ushort)(accel[1] << 8) | accel[0]);
-                int AccelZ = (short)((ushort)(accel[3] << 8) | accel[2]);
-                int AccelY = (short)((ushort)(accel[5] << 8) | accel[4]);
-
-                // DS3 to DS4
-                currentYaw = (int)((currentYaw - 512) * 90 * SixAxis.GYRO_RES_IN_DEG_SEC / 123.0f);
-                AccelX = (int)((512 - AccelX) * SixAxis.ACC_RES_PER_G / 113.0f);
-                AccelZ = (int)((512 - AccelZ) * SixAxis.ACC_RES_PER_G / 113.0f);
-                AccelY = (int)((512 - AccelY) * SixAxis.ACC_RES_PER_G / 113.0f);
-
-                //Console.WriteLine("AccelZ: {0}", AccelZ);
+                int AccelX = (int)((512 - sample.X) * SixAxis.ACC_RES_PER_G / 113.0f);
+                int AccelZ = (int)((512 - sample.Y) * SixAxis.ACC_RES_PER_G / 113.0f);
+                int AccelY = (int)((512 - sample.Z) * SixAxis.ACC_RES_PER_G / 113.0f);
 
                 if (calibrationDone)
                     applyCalibs(ref currentYaw, ref currentPitch, ref currentRoll, ref AccelX, ref AccelY, ref AccelZ);

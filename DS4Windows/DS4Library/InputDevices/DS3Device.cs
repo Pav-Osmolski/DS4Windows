@@ -113,7 +113,7 @@ namespace DS4Windows.InputDevices
                 Console.WriteLine("Thread already running for DS4: " + Mac);
         }
 
-        private unsafe void ReadInput()
+        private void ReadInput()
         {
             unchecked
             {
@@ -305,22 +305,9 @@ namespace DS4Windows.InputDevices
 
                     int sensorOffset = reportOffset + DS3MotionSample.ReportOffset;
                     cState.DS3Motion = DS3MotionSample.ReadSxs(featureReport.AsSpan(sensorOffset), motionInputFormat);
-                    fixed (byte* pbInput = &featureReport[sensorOffset], pbGyro = gyro, pbAccel = accel)
+                    if (synced)
                     {
-                        for (int i = 0; i < 6; i++)
-                        {
-                            pbAccel[i] = pbInput[i];
-                        }
-
-                        for (int i = 6; i < 8; i++)
-                        {
-                            pbGyro[i - 6] = pbInput[i];
-                        }
-
-                        if (synced)
-                        {
-                            sixAxis.handleDS3Sixaxis(pbGyro, pbAccel, cState, elapsedDeltaTime, deviceSlotNumber);
-                        }
+                        sixAxis.HandleDS3Sixaxis(cState, elapsedDeltaTime, deviceSlotNumber);
                     }
 
                     /* Debug output of incoming HID data:

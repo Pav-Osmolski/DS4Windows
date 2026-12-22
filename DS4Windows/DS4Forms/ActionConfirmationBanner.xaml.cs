@@ -15,15 +15,16 @@ public partial class ActionConfirmationBanner : UserControl
     private DoubleAnimation fade;
     private Action action;
     internal event Action Dismissed;
+    internal Action CloseRequested { get; set; }
 
     public ActionConfirmationBanner()
     {
         InitializeComponent();
-        dismissTimer.Tick += (_, _) => Dismiss();
+        dismissTimer.Tick += (_, _) => RequestClose();
         Unloaded += (_, _) => Dismiss(animate: false);
     }
 
-    internal void Show(string message, ActionConfirmationKind kind, string actionLabel = null, Action action = null)
+    internal void Show(string message, ActionConfirmationKind kind, string actionLabel = null, Action action = null, bool persistent = false)
     {
         dismissTimer.Stop();
         (string glyph, string color) = kind switch
@@ -44,7 +45,7 @@ public partial class ActionConfirmationBanner : UserControl
             Fade(show: true);
         UIElementAutomationPeer.CreatePeerForElement(messageText)?.RaiseAutomationEvent(
             AutomationEvents.LiveRegionChanged);
-        if (kind != ActionConfirmationKind.Status) dismissTimer.Start();
+        if (!persistent && kind != ActionConfirmationKind.Status) dismissTimer.Start();
     }
 
     internal void Dismiss() => Dismiss(animate: true);
@@ -93,12 +94,18 @@ public partial class ActionConfirmationBanner : UserControl
         if (!show) Dismissed?.Invoke();
     }
 
-    private void Dismiss_Click(object sender, RoutedEventArgs e) => Dismiss();
+    private void RequestClose()
+    {
+        if (CloseRequested != null) CloseRequested();
+        else Dismiss();
+    }
+
+    private void Dismiss_Click(object sender, RoutedEventArgs e) => RequestClose();
 
     private void Action_Click(object sender, RoutedEventArgs e)
     {
         Action selected = action;
+        RequestClose();
         selected?.Invoke();
-        Dismiss();
     }
 }

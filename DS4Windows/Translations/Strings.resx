@@ -8988,4 +8988,13 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Check this device in Windows Sound.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Audio device enabled. Retrying controller audio.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Could not enable this device. Check Windows Sound.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Adjust how the stick responds as you move it from the centre to the edge.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Choose an action and how far to move the stick to trigger it.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Correct stick drift by adjusting the centre manually or automatically.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Adjust pointer speed, tapping and scrolling on the touchpad.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Choose whether a touchpad action starts when you click, touch or lift your finger.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide could not release all controllers. Some may still be hidden.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} is connected, but the virtual {1} is unavailable.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide could not hide controller {0}. Games may receive double input.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Auto Profiles could not load '{0}' for controller {1}.</value></data>
 </root>

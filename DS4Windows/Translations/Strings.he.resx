@@ -7266,4 +7266,13 @@
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>יש לבדוק את ההתקן בהגדרות השמע של Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>ההתקן הופעל. מתבצע ניסיון חוזר להשמעת שמע.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>לא ניתן להפעיל את ההתקן. יש לבדוק את השמע ב־Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>התאמת תגובת המוט בזמן הזזתו מהמרכז לקצה.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>בחירת פעולה והמרחק שיש להזיז את המוט כדי להפעיל אותה.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>תיקון סטיית המוט באמצעות כוונון ידני או אוטומטי של המרכז.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>התאמת מהירות הסמן, ההקשות והגלילה במשטח המגע.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>בחירה אם להפעיל את הפעולה בלחיצה על משטח המגע, בנגיעה בו או בהרמת האצבע.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>‏HidHide לא הצליח לשחרר את כל הבקרים. ייתכן שחלקם עדיין מוסתרים.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>בקר {0} מחובר, אך ההתקן הווירטואלי {1} אינו זמין.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>‏HidHide לא הצליח להסתיר את בקר {0}. משחקים עלולים לקבל קלט כפול.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>הפרופילים האוטומטיים לא הצליחו לטעון את '{0}' עבור בקר {1}.</value></data>
 </root>

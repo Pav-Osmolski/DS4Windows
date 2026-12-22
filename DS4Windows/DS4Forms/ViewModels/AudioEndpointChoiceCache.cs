@@ -148,9 +148,10 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
             AudioEndpointSnapshot endpoint = endpoints
                 .Where(item => item.IsControllerAudio)
-                .OrderByDescending(item => preferredUsbipPort >= 0 &&
-                    item.UsbipPort == preferredUsbipPort)
-                .ThenByDescending(item => preferredKind ==
+                .Where(item => preferredUsbipPort < 0 || item.UsbipPort == preferredUsbipPort)
+                .Where(item => item.ControllerKind == ControllerAudioEndpointKind.Any || preferredKind ==
+                    ControllerAudioEndpointKind.Any || item.ControllerKind == preferredKind)
+                .OrderByDescending(item => preferredKind ==
                         ControllerAudioEndpointKind.Any ||
                     item.ControllerKind == preferredKind)
                 .FirstOrDefault();

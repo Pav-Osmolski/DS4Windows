@@ -119,12 +119,12 @@ public partial class MainWindow
             .FirstOrDefault(f => f.CanEnable && ReferenceEquals(f.Route.Source, selected?.Device));
         if (issue == lastAudioNotice) return;
         lastAudioNotice = issue;
-        audioDeviceBanner.Dismiss();
+        banners.Clear(new(BannerTopic.Audio));
         if (issue == null || audioNotices[issue.Route.Slot] == issue) return;
         audioNotices[issue.Route.Slot] = issue;
         var row = new AudioNoticeRow(issue);
-        audioDeviceBanner.Show(row.Title + Environment.NewLine + row.Detail,
-            ActionConfirmationKind.Failure, row.EnableLabel, () => EnableAudioDevice(row));
+        banners.Set(new(BannerTopic.Audio), issue, new(row.Title + Environment.NewLine + row.Detail,
+            ActionConfirmationKind.Failure, row.EnableLabel, () => EnableAudioDevice(row)));
     }
 
     internal async void EnableAudioDevice(AudioNoticeRow row)
@@ -140,7 +140,7 @@ public partial class MainWindow
                 return;
             bool enabled = await App.rootHub.EnableControllerAudio(row.Finding);
             if (!IsLoaded) return;
-            if (lastAudioNotice == row.Finding) audioDeviceBanner.Dismiss();
+            if (lastAudioNotice == row.Finding) banners.Clear(new(BannerTopic.Audio));
             ShowActionMessage(row.Title + Environment.NewLine + (enabled
                 ? UiText.Get("Audio device enabled. Retrying controller audio.")
                 : UiText.Get("Could not enable this device. Check Windows Sound.")),

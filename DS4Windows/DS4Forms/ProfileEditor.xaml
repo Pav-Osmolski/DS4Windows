@@ -764,6 +764,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_B5AECAB799114A27}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickResponseDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -834,6 +835,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_1363173A4962D4A7}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickOuterActionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -858,6 +860,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_9148A0E718153A8E}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickCalibrationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1062,6 +1065,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_B5AECAB799114A27}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickResponseDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1132,6 +1136,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_1363173A4962D4A7}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickOuterActionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1156,6 +1161,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_9148A0E718153A8E}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickCalibrationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1665,6 +1671,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel Grid.IsSharedSizeScope="True">
                                             <TextBlock Text="{lex:Loc Strings:UI_0C03AF01D149F688}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadMouseMovementDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <Grid>
                                                 <Grid.RowDefinitions>
@@ -1764,6 +1771,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_EF8BE469C1C17ACE}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadButtonActivationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <ContentControl x:Name="touchContentControl1" MinWidth="400" HorizontalAlignment="Left"/>
                                         </StackPanel>
@@ -1798,6 +1806,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_EF8BE469C1C17ACE}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadButtonActivationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <ContentControl x:Name="touchContentControl2" MinWidth="400" HorizontalAlignment="Left" Margin="5,8,0,0"/>
                                         </StackPanel>

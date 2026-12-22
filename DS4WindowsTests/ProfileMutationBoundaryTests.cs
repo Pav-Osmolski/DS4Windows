@@ -754,6 +754,43 @@ public class ProfileMutationBoundaryTests
     }
 
     [TestMethod]
+    public void AutoProfileBannerAndTrayFollowSuccessfulPublicationInBothDirections()
+    {
+        using var fixture = new Fixture();
+        var source = fixture.AttachSwitch2();
+        var checker = new DS4WinWPF.AutoProfileChecker(null);
+        int announcements = 0;
+        void Count(object sender, DebugEventArgs args) => announcements++;
+        var saved = Global.autoProfileSwitchNotifyChoice;
+        Global.autoProfileSwitchNotifyChoice = AutoProfileDisplayProfileSwitchChoices.Notification;
+        AppLogger.TrayIconLog += Count;
+        try
+        {
+            Assert.IsFalse(checker.ApplySelection(Slot, source, "Candidate", fixture.Service));
+            Assert.AreEqual("Candidate", checker.Failure(Slot).Name);
+            Assert.AreEqual(0, announcements);
+            fixture.MakeValid();
+            Assert.IsTrue(checker.ApplySelection(Slot, source, "Candidate", fixture.Service));
+            Assert.IsNull(checker.Failure(Slot));
+            Assert.AreEqual(1, announcements);
+            File.Delete(fixture.Path);
+            Assert.IsFalse(checker.ApplySelection(Slot, source, null, fixture.Service));
+            Assert.AreEqual(1, announcements);
+            Assert.IsTrue(Global.useTempProfile[Slot]);
+            fixture.MakeValid();
+            Assert.IsTrue(checker.ApplySelection(Slot, source, null, fixture.Service));
+            Assert.AreEqual(2, announcements);
+            Assert.IsNull(checker.Failure(Slot));
+            Assert.IsFalse(Global.useTempProfile[Slot]);
+        }
+        finally
+        {
+            AppLogger.TrayIconLog -= Count;
+            Global.autoProfileSwitchNotifyChoice = saved;
+        }
+    }
+
+    [TestMethod]
     public void RegisteredSourceNeverFallsBackWhenItsTableIsMissingOrClosed()
     {
         using var fixture = new Fixture();

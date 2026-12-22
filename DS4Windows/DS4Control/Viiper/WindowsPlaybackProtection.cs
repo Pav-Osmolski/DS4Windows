@@ -83,6 +83,8 @@ internal static class WindowsPlaybackProtection
     private static readonly Dictionary<Role, Change> changes = new();
     private static readonly Role[] roles = { Role.Console, Role.Multimedia };
     private static Output output;
+    private static int multimediaVersion;
+    internal static int MultimediaVersion => Volatile.Read(ref multimediaVersion);
     private static long audioDeviceVersion;
     internal static long AudioDeviceVersion => Interlocked.Read(ref audioDeviceVersion);
     internal static void AudioDevicesChanged() => Interlocked.Increment(ref audioDeviceVersion);
@@ -258,6 +260,7 @@ internal static class WindowsPlaybackProtection
         public void OnDefaultDeviceChanged(DataFlow flow, Role role, string id)
         {
             if (flow != DataFlow.Render || role == Role.Communications) return;
+            if (role == Role.Multimedia) Interlocked.Increment(ref multimediaVersion);
             long now = Environment.TickCount64;
             Queue(e => { changes[role] = new(id, now); Reconcile(e); });
         }

@@ -7267,4 +7267,13 @@ i backup: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Sprawdź urządzenie w ustawieniach dźwięku Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Urządzenie włączone. Ponawianie próby odtwarzania.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Nie udało się włączyć urządzenia. Sprawdź ustawienia dźwięku Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Dostosuj reakcję drążka podczas wychylania go od środka do krawędzi.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Wybierz akcję i określ, jak daleko trzeba wychylić drążek, aby ją uruchomić.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Skoryguj dryf drążka, ustawiając jego środek ręcznie lub automatycznie.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Dostosuj szybkość wskaźnika, stuknięcia i przewijanie na panelu dotykowym.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Wybierz, czy akcja ma się rozpocząć po kliknięciu, dotknięciu panelu czy uniesieniu palca.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide nie mógł zwolnić wszystkich kontrolerów. Niektóre mogą być nadal ukryte.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Kontroler {0} jest podłączony, ale wirtualny kontroler {1} jest niedostępny.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide nie mógł ukryć kontrolera {0}. Gry mogą rejestrować każde naciśnięcie dwukrotnie.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Nie udało się automatycznie wczytać profilu „{0}” dla kontrolera {1}.</value></data>
 </root>

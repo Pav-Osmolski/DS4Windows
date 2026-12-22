@@ -7263,4 +7263,13 @@
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Перевірте пристрій у налаштуваннях звуку Windows.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Пристрій увімкнено. Повторний запуск звуку.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Не вдалося ввімкнути пристрій. Перевірте звук Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Налаштуйте відгук стіка під час руху від центру до краю.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Виберіть дію та вкажіть, наскільки потрібно відхилити стік для її запуску.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Усуньте дрейф стіка, налаштувавши центр вручну або автоматично.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Налаштуйте швидкість вказівника, дотики й прокручування на сенсорній панелі.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Виберіть, коли запускати дію — під час натискання, дотику до сенсорної панелі чи відриву пальця.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide не вдалося звільнити всі контролери. Деякі можуть залишатися прихованими.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Контролер {0} підключено, але віртуальний пристрій {1} недоступний.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide не вдалося приховати контролер {0}. Ігри можуть реєструвати введення двічі.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Не вдалося автоматично завантажити профіль «{0}» для контролера {1}.</value></data>
 </root>

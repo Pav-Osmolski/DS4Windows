@@ -7290,4 +7290,13 @@ backup için: </value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Windows ses ayarlarında cihazı kontrol edin.</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Cihaz etkinleştirildi. Ses yeniden deneniyor.</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Etkinleştirilemedi. Windows ses ayarlarını kontrol edin.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Çubuğu merkezden kenara doğru hareket ettirirken vereceği tepkiyi ayarlayın.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Bir eylem seçin ve tetiklemek için çubuğu ne kadar hareket ettirmeniz gerektiğini belirleyin.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Merkezi elle veya otomatik olarak ayarlayarak çubuk kaymasını düzeltin.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Dokunmatik yüzeyde işaretçi hızını, dokunmayı ve kaydırmayı ayarlayın.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Eylemin tıkladığınızda, dokunmatik yüzeye dokunduğunuzda veya parmağınızı kaldırdığınızda başlamasını seçin.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide tüm oyun kumandalarını serbest bırakamadı. Bazıları hâlâ gizli olabilir.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>{0} numaralı kumanda bağlı ancak sanal {1} kullanılamıyor.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide, {0} numaralı kumandayı gizleyemedi. Oyunlar girdileri iki kez algılayabilir.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Otomatik profiller, {1} numaralı kumanda için '{0}' profilini yükleyemedi.</value></data>
 </root>

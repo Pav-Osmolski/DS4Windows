@@ -7273,4 +7273,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>請在 Windows 音效設定中檢查此裝置。</value></data>
   <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>已啟用裝置，正在重試控制器音訊。</value></data>
   <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>無法啟用裝置。請檢查 Windows 音效設定。</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>調整搖桿從中心推向邊緣時的反應。</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>選擇要觸發的動作，並設定觸發所需的搖桿偏移量。</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>手動或自動調整中心位置，修正搖桿飄移。</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>調整觸控板的指標速度、輕點和捲動設定。</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>選擇在按下觸控板、觸碰觸控板或抬起手指時觸發動作。</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide 未能釋放所有控制器。部分控制器可能仍處於隱藏狀態。</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>控制器 {0} 已連線，但虛擬裝置 {1} 無法使用。</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide 無法隱藏控制器 {0}。遊戲可能會收到重複輸入。</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自動設定檔無法為控制器 {1} 載入「{0}」。</value></data>
 </root>

@@ -53,6 +53,19 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void GameAudioLabelWaitsForTheBoundPortInsteadOfShowingAnotherController()
+        {
+            var endpoints = new AudioEndpointSnapshot[]
+            {
+                new("Physical", "usb", true, ControllerAudioEndpointKind.DualSense),
+                new("Player 2", "other", true, ControllerAudioEndpointKind.DualSense, 2),
+                new("Old DS4", "wrong", true, ControllerAudioEndpointKind.DualShock4, 1)
+            };
+            Assert.AreEqual("Game Audio (virtual controller endpoint)",
+                AudioEndpointChoiceCache.BuildAutomaticControllerAudioName(OutContType.ViiperDualSense, 1, endpoints));
+        }
+
+        [TestMethod]
         public void AutomaticGameAudioLabelFallsBackBeforeEndpointExists()
         {
             string label = AudioEndpointChoiceCache

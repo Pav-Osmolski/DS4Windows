@@ -355,6 +355,12 @@ activation settings still apply. Sudden pushes can affect the estimate.
 Both settings are saved per profile. Neither changes measured yaw, raw
 sensor data or motion on other controllers.
 
+In DsHidMini **SXS** mode, DS4Windows accounts for the yaw direction used
+by DsHidMini 3.15 and later. If you previously inverted horizontal aiming
+to compensate, try turning that inversion off. You can check the direction
+by holding the controller flat and turning it left and right. You do not
+need to enable **Estimate pitch and roll** for this test.
+
 With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
 emulated output, DS4Windows also passes the physical motion readings to the
 virtual controller for software that reads them.
