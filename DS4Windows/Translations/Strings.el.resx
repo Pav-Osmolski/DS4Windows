@@ -7018,6 +7018,9 @@ Example: whyme_DS4Windows</value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Πίσω όψη</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Κάντε διπλό κλικ σε μια αντιστοίχιση για να αλλάξετε την ενέργειά της.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Επεξεργασία στη λίστα</value>
   </data>

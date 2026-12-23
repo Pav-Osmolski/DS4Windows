@@ -124,6 +124,7 @@ namespace DS4WinWPF.DS4Forms
         internal ProfileEditor(int device, int controllerContextDevice, Action<string> timingPhase)
         {
             InitializeComponent();
+            mappingTilesButton.IsChecked = Global.ShowMappingTiles;
             timingPhase?.Invoke("editor XAML and deferred templates loaded");
 
             deviceNum = device;
@@ -3216,6 +3217,38 @@ namespace DS4WinWPF.DS4Forms
             mpControl.UpdateMappingName();
             UpdateHighlightLabel(mpControl);
             Global.CacheProfileCustomsFlags(profileSettingsVM.Device);
+        }
+
+        private void ControllerMapHeader_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            // Reserve enough space for the heading and a readable two-line description.
+            const double headingWidth = 160, gap = 12, pickerWidth = 218;
+            bool stacked = e.NewSize.Width < headingWidth + gap + pickerWidth;
+            Grid.SetColumnSpan(controllerMapHeading, stacked ? 2 : 1);
+            controllerMapHeading.Margin = stacked ? new Thickness(0, 0, 0, 8) : new Thickness(0, 0, gap, 0);
+            Grid.SetRow(controllerDiagramSelector, stacked ? 1 : 0);
+            Grid.SetColumn(controllerDiagramSelector, stacked ? 0 : 1);
+            Grid.SetColumnSpan(controllerDiagramSelector, stacked ? 2 : 1);
+            controllerDiagramSelector.Width = Math.Min(pickerWidth, e.NewSize.Width);
+            controllerDiagramSelector.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
+        }
+
+        private void MappingTilesButton_Changed(object sender, RoutedEventArgs e)
+        {
+            bool tiles = mappingTilesButton.IsChecked == true;
+            Global.ShowMappingTiles = tiles;
+            if (tiles)
+                mappingListBox.ItemsPanel = (ItemsPanelTemplate)FindResource("MappingTilesPanel");
+            else
+                mappingListBox.ClearValue(ItemsControl.ItemsPanelProperty);
+
+            // The old panel still owns scrolling until WPF applies the new template.
+            if (mappingListBox.SelectedItem != null)
+                Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+                {
+                    if (mappingListBox.SelectedItem is { } selected)
+                        mappingListBox.ScrollIntoView(selected);
+                });
         }
 
         private void MappingListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)

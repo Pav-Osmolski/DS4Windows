@@ -3458,6 +3458,9 @@ X axis: {0}, Y axis: {1}</value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Rear view</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Double-click a mapping to change its action.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edit in list</value>
   </data>

@@ -7030,6 +7030,9 @@
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Вид сзади</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Дважды щёлкните по назначению, чтобы изменить действие.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Редактировать в списке</value>
   </data>

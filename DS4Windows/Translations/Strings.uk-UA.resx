@@ -6989,6 +6989,9 @@
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Вигляд ззаду</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Двічі клацніть призначення, щоб змінити дію.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Редагувати у списку</value>
   </data>

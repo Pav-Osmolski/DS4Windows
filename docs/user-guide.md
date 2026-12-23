@@ -329,11 +329,13 @@ Sensor bars are read-only; configure behavior on the other editor pages.
 
 ![Profile Editor button mapping and controller layout](images/site/profile-editor-button-mapping.webp)
 
-The controller diagram follows the selected controller layout.
+In [Button Mapping](profile-editor.md#button-mapping), choose **List** (the default)
+or **Tiles** beside **Show live preview**. The number of tile columns adjusts to
+the window width. DS4Windows remembers your view across profiles and restarts.
 
 ![Button remapping dialog](images/site/remapping-dialog.webp)
 
-Select a mapped control to open the remapping dialog and choose its action.
+Select a control on the diagram or double-click a row or tile to choose its action.
 
 Save to keep your edits. Back to Profiles cancels editing. Test one change at a
 time, especially dead zones, gyro sensitivity and trigger effects.

@@ -18,6 +18,9 @@
         <localConvert:InvertBoolToVisibilityConverter x:Key="InvertBoolToVisibilityConverter" />
         <local:ControlIndexCheck x:Key="controlIndexCheck" />
         <local:ResourcePaths x:Key="resourcesPaths" />
+        <ItemsPanelTemplate x:Key="MappingTilesPanel">
+            <local:MappingTilePanel />
+        </ItemsPanelTemplate>
         <!-- RGB sliders share the application slider geometry and interaction states. -->
         <Style x:Key="ProfileRgbSliderStyle" TargetType="Slider" BasedOn="{StaticResource AppSliderStyle}">
             <Setter Property="Tag" Value="RgbChannel" />
@@ -60,13 +63,13 @@
                              TextChanged="ProfileNameTxt_TextChanged" />
                 </Grid>
 
-                <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <WrapPanel x:Name="profileActionBar" Grid.Column="1" Margin="0,0,-8,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Content="{lex:Loc Settings}" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0,3,8,3" Click="MainSettings_Click" />
-                    <Button x:Name="presetBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" Content="{lex:Loc Strings:UI_1DE8CA36A20F0CF0}" Margin="0,3,0,3" Click="PresetBtn_Click" />
-                    <Button x:Name="applyBtn" Content="{lex:Loc Apply}" Margin="8,3,0,3" Click="ApplyBtn_Click" IsEnabled="False" Style="{StaticResource BridgeSecondaryButtonStyle}" />
-                    <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="8,3,0,3" Click="CancelBtn_Click" Style="{StaticResource BridgeSecondaryButtonStyle}" />
-                    <Button x:Name="saveBtn" Content="{lex:Loc SaveProfile}" Margin="8,3,0,3" Click="SaveBtn_Click" Style="{StaticResource BridgePrimaryButtonStyle}" />
-                    <Button x:Name="keepSizeBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="8,3,0,3" Click="KeepSizeBtn_Click" ToolTip="{lex:Loc Strings:UI_6AEC8557B33FBAD5}">
+                    <Button x:Name="presetBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" Content="{lex:Loc Strings:UI_1DE8CA36A20F0CF0}" Margin="0,3,8,3" Click="PresetBtn_Click" />
+                    <Button x:Name="applyBtn" Content="{lex:Loc Apply}" Margin="0,3,8,3" Click="ApplyBtn_Click" IsEnabled="False" Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                    <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="0,3,8,3" Click="CancelBtn_Click" Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                    <Button x:Name="saveBtn" Content="{lex:Loc SaveProfile}" Margin="0,3,8,3" Click="SaveBtn_Click" Style="{StaticResource BridgePrimaryButtonStyle}" />
+                    <Button x:Name="keepSizeBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0,3,8,3" Click="KeepSizeBtn_Click" ToolTip="{lex:Loc Strings:UI_6AEC8557B33FBAD5}">
                         <StackPanel Orientation="Horizontal" Margin="0">
                             <Path x:Name="sizeImage" Data="M 2,6 V 2 H 6 M 12,2 H 16 V 6 M 16,12 V 16 H 12 M 6,16 H 2 V 12" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
                             <TextBlock x:Name="sizeMsg" Text="{lex:Loc Strings:UI_8B01088E42740A48}" Margin="4,0,0,0" VerticalAlignment="Center" />
@@ -99,13 +102,17 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Grid>
+                            <Grid SizeChanged="ControllerMapHeader_SizeChanged">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,12,0">
-                                    <TextBlock Text="{lex:Loc Strings:UI_542E185DA9706FE5}" FontSize="16" FontWeight="SemiBold" />
+                                <StackPanel x:Name="controllerMapHeading" Margin="0,0,12,0">
+                                    <TextBlock Text="{lex:Loc Strings:UI_542E185DA9706FE5}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     <TextBlock Text="{lex:Loc Strings:UI_96EADF35B58DD70E}"
                                                Margin="0,3,0,0" FontSize="11" TextWrapping="Wrap"
                                                Foreground="{DynamicResource MutedForegroundColor}" />
@@ -404,15 +411,31 @@
                                 <WrapPanel>
                                     <StackPanel Margin="0,0,12,7">
                                         <TextBlock Text="{lex:Loc Strings:UI_FAC33439425A9C08}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                        <TextBlock Text="{lex:Loc Strings:UI_E681FDD85EBE9480}"
+                                        <TextBlock Text="{lex:Loc Strings:MappingEditHint}"
                                                    Margin="0,3,0,0" FontSize="11" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource MutedForegroundColor}" />
                                     </StackPanel>
-                                    <Button x:Name="liveInputPreviewButton"
-                                            Content="{lex:Loc Strings:UI_9CD355819151AEAE}" Click="LiveInputPreviewButton_Click"
-                                            FontSize="11" Padding="9,5" Margin="0,0,0,7"
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                                    <WrapPanel>
+                                        <Button x:Name="liveInputPreviewButton"
+                                                Content="{lex:Loc Strings:UI_9CD355819151AEAE}" Click="LiveInputPreviewButton_Click"
+                                                FontSize="11" Padding="9,5" Margin="0,0,8,7"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7" VerticalAlignment="Center">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="RadioButton" BasedOn="{StaticResource BridgeSettingsCategoryStyle}">
+                                                    <Setter Property="Height" Value="{Binding ActualHeight, ElementName=liveInputPreviewButton}" />
+                                                    <Setter Property="FontSize" Value="11" />
+                                                    <Setter Property="Padding" Value="9,5" />
+                                                    <Setter Property="Margin" Value="0" />
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <RadioButton x:Name="mappingListButton" Content="{lex:Loc Strings:UI_6F202F54A7B2D8FE}"
+                                                         IsChecked="True" Margin="0,0,4,0" />
+                                            <RadioButton x:Name="mappingTilesButton" Content="{lex:Loc Strings:UI_4DA22A362D386464}"
+                                                         Checked="MappingTilesButton_Changed" Unchecked="MappingTilesButton_Changed" />
+                                        </StackPanel>
+                                    </WrapPanel>
                                 </WrapPanel>
                             </Border>
 
@@ -425,6 +448,7 @@
                                      VirtualizingPanel.VirtualizationMode="Recycling"
                                      MouseDoubleClick="MappingListBox_MouseDoubleClick">
                                 <ListBox.Resources>
+                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource CompactVerticalScrollBarStyle}" />
                                     <Style TargetType="ScrollViewer" BasedOn="{StaticResource BridgeDropDownScrollViewerStyle}"/>
                                 </ListBox.Resources>
                                 <ListBox.ItemContainerStyle>
@@ -453,6 +477,7 @@
                                                             <Setter TargetName="MappingCard" Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
                                                             <Setter TargetName="MappingCard" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
                                                             <Setter TargetName="MappingCard" Property="BorderThickness" Value="2" />
+                                                            <Setter TargetName="MappingCard" Property="Padding" Value="11,8" />
                                                         </Trigger>
                                                         <Trigger Property="IsEnabled" Value="False">
                                                             <Setter TargetName="MappingCard" Property="Opacity" Value="0.42" />
@@ -471,7 +496,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
-                                                <TextBlock Text="{Binding ControlName}" FontSize="12" FontWeight="SemiBold"
+                                                <TextBlock Text="{Binding ControlName}" ToolTip="{Binding ControlName}" FontSize="12" FontWeight="SemiBold"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Text="{Binding MappingName}" Margin="0,3,0,0" FontSize="11"
                                                            Foreground="{DynamicResource AccentColor}"

@@ -2072,6 +2072,12 @@ namespace DS4Windows
             return m_Config.minToTaskbar;
         }
 
+        internal static bool ShowMappingTiles
+        {
+            get => m_Config.showMappingTiles;
+            set => m_Config.showMappingTiles = value;
+        }
+
         internal static bool ShowAxisReadings
         {
             get => m_Config.showAxisReadings;
@@ -5257,6 +5263,7 @@ namespace DS4Windows
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
+        internal bool showMappingTiles;
         internal bool showAxisReadings;
         internal DS4WinWPF.DS4Control.MacroEditorWindowBounds macroEditorBounds;
         public int formWidth = DEFAULT_FORM_WIDTH;

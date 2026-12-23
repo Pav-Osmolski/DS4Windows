@@ -221,6 +221,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
             set => ShowAxisReadings = XmlDataUtilities.StrToBool(value);
         }
 
+        [XmlIgnore]
+        public bool ShowMappingTiles { get; private set; }
+
+        [XmlElement("ShowMappingTiles")]
+        public string ShowMappingTilesString
+        {
+            get => ShowMappingTiles.ToString();
+            set => ShowMappingTiles = XmlDataUtilities.StrToBool(value);
+        }
+
         [XmlElement("MacroEditorBounds")]
         public MacroEditorWindowBounds MacroEditorBounds { get; set; }
 
@@ -1079,6 +1089,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             MinimizeToTaskbar = source.minToTaskbar;
             ProcessPriority = source.processPriority;
             ShowAxisReadings = source.showAxisReadings;
+            ShowMappingTiles = source.showMappingTiles;
             MacroEditorBounds = source.macroEditorBounds;
             FormWidth = source.formWidth;
             FormHeight = source.formHeight;
@@ -1220,6 +1231,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.minToTaskbar = MinimizeToTaskbar;
             destination.processPriority = ProcessPriority;
             destination.showAxisReadings = ShowAxisReadings;
+            destination.showMappingTiles = ShowMappingTiles;
             destination.macroEditorBounds = MacroEditorBounds?.IsValid == true ? MacroEditorBounds : null;
             destination.formWidth = FormWidth;
             destination.formHeight = FormHeight;

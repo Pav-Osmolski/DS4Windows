@@ -6997,6 +6997,9 @@ Backup : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>منظر خلفي</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>انقر نقرًا مزدوجًا على تعيين لتغيير الإجراء المرتبط به.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>تحرير في القائمة</value>
   </data>

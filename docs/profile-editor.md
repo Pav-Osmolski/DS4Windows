@@ -6,7 +6,7 @@ Create or select a saved profile on **Profiles**, or choose **Edit** for a devic
 on **Controllers**. Settings and preview availability depend on the selected
 physical controller and virtual output.
 
-![Profile Editor showing DualSense button mappings](images/site/profile-editor-button-mapping.webp)
+![DualSense diagram beside Button mappings in List view, with live input below](images/site/profile-editor-button-mapping.webp)
 
 ## Saving and previewing
 
@@ -22,8 +22,15 @@ unsaved Overview changes.
 
 ## Button Mapping
 
-1. Choose the controller diagram layout that matches the labels you want to use.
-2. Select a control on the diagram, or double-click its row in **Button mappings**.
+Under **Button mappings**, use **List** or **Tiles** beside **Show live preview**.
+List is the default. Tiles arranges mappings in equal-width columns, fitting as
+many as the panel allows. If you see one column, widen the window to fit more.
+DS4Windows remembers your view across profiles and restarts. Changing views
+keeps the current selection and leaves your assignments unchanged.
+
+1. Choose the controller layout that matches the labels you want to use.
+   In a narrow window, the selector moves below the **Controller map** description.
+2. Select a control on the diagram or double-click its row or tile in **Button mappings**.
 3. Choose a controller button, keyboard key, mouse action or macro in the
    remapping dialog. Use a shift modifier for a separate action while its
    activation condition is met.
@@ -33,7 +40,7 @@ The macro editor can be resized and remembers its last window size.
 
 The DualSense Edge diagram includes the Fn buttons on the front and both
 paddles in a rear view. For a control marked **Edit in list**, double-click
-its row in **Button mappings**. With **DualSense Edge** selected as the
+its row or tile in **Button mappings**. With **DualSense Edge** selected as the
 virtual controller, the binding dialog also lets you assign inputs from other
 controllers to its virtual Fn buttons and paddles.
 

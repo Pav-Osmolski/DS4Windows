@@ -6992,6 +6992,9 @@ och backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Baksida</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Dubbelklicka på en mappning för att ändra dess åtgärd.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Redigera i listan</value>
   </data>

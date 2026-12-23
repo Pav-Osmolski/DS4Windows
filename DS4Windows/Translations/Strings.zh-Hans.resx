@@ -7160,6 +7160,9 @@
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>背面视图</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>双击映射以更改其操作。</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>在列表中编辑</value>
   </data>

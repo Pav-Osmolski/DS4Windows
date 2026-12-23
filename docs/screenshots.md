@@ -42,9 +42,9 @@ Create and organise profiles, choose a view, or manage their save location. [Pro
 
 ## Profile Editor
 
-Choose a control on the diagram or mapping list, then configure its action. [Profile Editor guide](profile-editor.md).
+Choose **List** or **Tiles** beside **Show live preview**. Double-click a row or tile to change its action. [Button Mapping guide](profile-editor.md#button-mapping).
 
-![Profile Editor Button Mapping page with controller diagram and mapping cards](images/site/profile-editor-button-mapping.webp)
+![DualSense diagram, List and Tiles buttons, mapping rows and live input preview](images/site/profile-editor-button-mapping.webp)
 
 ### Button mapping dialog
 

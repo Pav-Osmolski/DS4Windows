@@ -256,6 +256,7 @@ namespace DS4WindowsTests
                                 Assert.AreEqual(40d, item.ActualHeight, 0.01, "Controller map thumbnails retain their taller rows.");
 
                             ValidateDualShock3Hover(editor, resultsDirectory, renderedFiles);
+                            ValidateMappingViews(editor, resultsDirectory, renderedFiles);
                         }
                         selector.SelectedIndex = 1;
                         StringAssert.Contains(diagram.Source.ToString(), "Controllers/DualShock4/Front.png");
@@ -307,6 +308,108 @@ namespace DS4WindowsTests
                 }
             }
             finally { application.Resources.Remove("NoBGHoverBtn"); }
+        }
+
+        private static void ValidateMappingViews(ProfileEditor editor, string resultsDirectory,
+            System.Collections.Generic.ICollection<string> renderedFiles)
+        {
+            var list = (ListBox)editor.FindName("mappingListBox");
+            var rows = (RadioButton)editor.FindName("mappingListButton");
+            var tiles = (RadioButton)editor.FindName("mappingTilesButton");
+            var preview = (Button)editor.FindName("liveInputPreviewButton");
+            var heading = (StackPanel)editor.FindName("controllerMapHeading");
+            var selector = (ComboBox)editor.FindName("controllerDiagramSelector");
+            var actions = (WrapPanel)editor.FindName("profileActionBar");
+            var previous = DS4Windows.Global.ShowMappingTiles;
+            var original = list.DataContext;
+            try
+            {
+                var mappings = new DS4WinWPF.DS4Forms.ViewModels.MappingListViewModel(
+                    DS4Windows.Global.TEST_PROFILE_INDEX, DS4Windows.OutContType.X360);
+                mappings.UpdateMappings();
+                editor.SelectWorkspaceSection(0);
+                list.DataContext = mappings;
+                Assert.AreEqual(previous, tiles.IsChecked);
+                rows.IsChecked = true;
+                Layout(660);
+                Assert.IsTrue(selector.TranslatePoint(new Point(), heading).Y >= heading.ActualHeight);
+                var buttons = actions.Children.OfType<Button>().Where(b => b.Visibility == Visibility.Visible).ToArray();
+                var first = buttons.First().TranslatePoint(new Point(), actions);
+                var wrapped = buttons.First(b => b.TranslatePoint(new Point(), actions).Y > first.Y + 10);
+                Assert.AreEqual(first.X, wrapped.TranslatePoint(new Point(), actions).X, 0.1);
+                Save("list", 660);
+
+                mappings.SelectedIndex = 1;
+                tiles.IsChecked = true;
+                Assert.IsTrue(DS4Windows.Global.ShowMappingTiles);
+                foreach (int width in new[] { 660, 850, 1030, 1190, 850 })
+                {
+                    Layout(width);
+                    var panel = ThemeConsistencyValidation.Visuals(list).OfType<MappingTilePanel>().Single();
+                    var cards = panel.Children.OfType<ListBoxItem>().ToArray();
+                    int count = cards.TakeWhile(c => c.TranslatePoint(new Point(), panel).Y < 1).Count();
+                    Assert.AreEqual(width switch { 660 => 1, 850 => 2, 1030 => 3, _ => 4 }, count, $"Width {width}");
+                    Assert.AreEqual(cards[0].ActualWidth, cards.Last().ActualWidth, 0.1);
+                    Assert.AreEqual(panel.ActualWidth, cards[count - 1].TranslatePoint(new Point(), panel).X + cards[count - 1].ActualWidth, 0.1);
+                    Assert.AreSame(mappings.Mappings[1], list.SelectedItem);
+                    if (width == 1030)
+                    {
+                        Assert.IsTrue(selector.TranslatePoint(new Point(), heading).X >= heading.ActualWidth);
+                        Save("tiles", width);
+                    }
+                }
+                // Attach to a hidden presentation source for WPF's asynchronous BringIntoView requests.
+                using var source = new System.Windows.Interop.HwndSource(
+                    new System.Windows.Interop.HwndSourceParameters("Mapping view selection")
+                    { Width = 1000, Height = 800, WindowStyle = unchecked((int)0x80000000) });
+                editor.Width = 850;
+                editor.Height = 620;
+                source.RootVisual = new Canvas { Children = { editor } };
+                DisclosureAnimationTests.Pump(50);
+                mappings.SelectedIndex = mappings.Mappings.Count - 1;
+                rows.IsChecked = true;
+                Layout(850);
+                Assert.IsFalse(DS4Windows.Global.ShowMappingTiles);
+                Assert.IsTrue(ThemeConsistencyValidation.Visuals(list).OfType<VirtualizingStackPanel>().Any());
+                AssertSelectionInView();
+                tiles.IsChecked = true;
+                Layout(850);
+                AssertSelectionInView();
+            }
+            finally
+            {
+                list.DataContext = original;
+                DS4Windows.Global.ShowMappingTiles = previous;
+            }
+
+            void AssertSelectionInView()
+            {
+                DisclosureAnimationTests.Pump(50);
+                Assert.AreSame(list.Items[^1], list.SelectedItem);
+                var card = (ListBoxItem)list.ItemContainerGenerator.ContainerFromItem(list.SelectedItem);
+                Assert.IsNotNull(card);
+                double top = card.TranslatePoint(new Point(), list).Y;
+                Assert.IsTrue(top >= 0 && top + card.ActualHeight <= list.ActualHeight,
+                    $"Selected mapping at {top} in a {list.ActualHeight} high viewport.");
+            }
+
+            void Layout(int width)
+            {
+                ThemeConsistencyValidation.Layout(editor, width, 620);
+                Assert.IsTrue(preview.ActualHeight > 0, $"width {width} list {list.ActualWidth} actions {actions.ActualWidth}");
+                Assert.AreEqual(preview.ActualHeight, rows.ActualHeight, 0.1);
+                Assert.AreEqual(preview.ActualHeight, tiles.ActualHeight, 0.1);
+                var bar = ThemeConsistencyValidation.Visuals(list).OfType<System.Windows.Controls.Primitives.ScrollBar>()
+                    .Single(b => b.Orientation == Orientation.Vertical);
+                Assert.AreEqual(16d, bar.ActualWidth, 0.1);
+            }
+
+            void Save(string view, int width)
+            {
+                string path = System.IO.Path.Combine(resultsDirectory, $"button-mapping-{view}.png");
+                ThemeConsistencyValidation.Save(editor, path, width, 620, Brushes.White);
+                renderedFiles.Add(path);
+            }
         }
 
         private static void ValidateAxisReadingsPreference(ProfileEditor editor)
@@ -891,7 +994,7 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main theme coverage, six DirectInput views, and both DualShock 3 hover surfaces.
-            Assert.AreEqual(363, renderedFiles.Count);
+            Assert.AreEqual(365, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

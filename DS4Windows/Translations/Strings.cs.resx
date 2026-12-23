@@ -6989,6 +6989,9 @@ Zálohování : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Pohled zezadu</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Dvojitým kliknutím na přiřazení změníte jeho akci.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Upravit v seznamu</value>
   </data>
