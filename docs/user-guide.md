@@ -111,9 +111,10 @@ DirectInput or WinMM joystick input. Restart the game
 after changing output type if it does not detect the new virtual controller.
 
 Use **Import** for individual profile XML files. To bring over Special Actions,
-Auto Profiles and controller links too, choose **Migrate** and select a backup
-of the old data folder. **Preview** shows what will change before you import.
-[Moving from another fork](getting-started.md#moving-from-another-fork)
+Auto Profiles and controller links too, [migrate a backup of the old data
+folder](profile-editor.md#migrate-a-folder). **Preview** shows what will
+change before you import. If you are [moving from another fork](getting-started.md#moving-from-another-fork),
+keep the two data folders separate.
 
 You can also rename, duplicate and export profiles from the Profiles page.
 **Rename** and **Duplicate** use the same inline panel below the toolbar. Opening
@@ -125,6 +126,12 @@ Rename prefills the existing name, while Duplicate starts with an empty name.
 Select a profile in **Profiles** and choose **Compare**. Pick another saved
 profile or **Factory defaults**. Factory defaults are the settings DS4Windows
 starts with, even if you have edited the profile named `Default`.
+
+![Compare profiles showing a saved DualSense profile beside Factory defaults with Show differences only selected](images/site/profiles-compare-profiles.webp)
+
+Read each row from left to right. In this example, **Automatic BT Poll Rate**
+is off in the saved profile and on in **Factory defaults**. Use the arrows
+between the selectors to swap the two columns.
 
 - **Show differences only** starts on. Turn it off to check matching settings too.
 - Search by setting or value. **Copy differences** copies the changes matching
