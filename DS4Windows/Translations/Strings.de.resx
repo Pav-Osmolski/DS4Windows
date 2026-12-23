@@ -4161,6 +4161,9 @@ Das Backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER Setup braucht Aufmerksamkeit</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Erhöhe die Lautsprecherlautstärke unter Profileditor &gt; Erweitert &gt; Audio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Der Controller-Lautsprecher ist stumpf oder seine Lautstärke ist null. Überprüfen Sie Profile Editor &gt; Erweiterte &gt; Audio und die Controller-Stumpfschaltfläche.</value>
   </data>

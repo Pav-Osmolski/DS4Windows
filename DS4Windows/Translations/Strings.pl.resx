@@ -4163,6 +4163,9 @@ i backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER ustawienie wymaga uwagi</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Zwiększ głośność głośnika w sekcji Edytor profilu &gt; Zaawansowane &gt; Dźwięk.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Głośnik kontrolera jest zamknięty lub jego głośność wynosi zero. Sprawdź Edytor profilu &gt; Zaawansowane &gt; Dźwięk i przycisk Mute controller.</value>
   </data>

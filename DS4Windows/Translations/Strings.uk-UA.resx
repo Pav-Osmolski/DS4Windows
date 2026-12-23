@@ -4159,6 +4159,9 @@
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER налаштування потребує уваги</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Збільште гучність динаміка в розділі Редактор профілю &gt; Додатково &gt; Аудіо.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Перевірте Профільний редактор &gt; Розширений &gt; Аудіо та кнопку «Муть» контролера.</value>
   </data>

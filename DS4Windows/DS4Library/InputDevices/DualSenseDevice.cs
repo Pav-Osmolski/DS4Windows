@@ -614,6 +614,16 @@ namespace DS4Windows.InputDevices
             }
         }
 
+        internal bool IsBuiltInSpeakerSilent
+        {
+            get
+            {
+                var state = physicalOutputStateMailbox.ReadLatest();
+                return !state.EnableSpeakerOutput || state.HeadsetOnlyAudio ||
+                    state.SpeakerVolume == 0 || state.SpeakerMuted;
+            }
+        }
+
         public byte SpeakerVolume
         {
             get => physicalOutputStateMailbox.ReadLatest().SpeakerVolume;

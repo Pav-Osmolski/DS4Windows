@@ -4186,6 +4186,9 @@ Sokongan : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER setup memerlukan perhatian</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Naikkan kelantangan pembesar suara dalam Editor Profil &gt; Lanjutan &gt; Audio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Penyiar kawalan tertutup atau saiznya nol.Periksa Profile Editor &gt; Lanjutan &gt; Audio dan butang pengawal tertutup.</value>
   </data>

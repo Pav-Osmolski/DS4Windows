@@ -4160,6 +4160,9 @@ A háttérben: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER beállítás figyelmet igényel</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Növeld a hangszóró hangerejét a Profilszerkesztő &gt; Speciális &gt; Hang menüben.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Ellenőrizze a Profilszerkesztő &gt; Továbbfejlesztett &gt; Hang és a vezérlő hallgatás gombját.</value>
   </data>

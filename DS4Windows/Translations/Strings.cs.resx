@@ -4159,6 +4159,9 @@ Zálohování : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER nastavení vyžaduje pozornost</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Zvyšte hlasitost reproduktoru v nabídce Editor profilu &gt; Pokročilé &gt; Zvuk.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Řidičový reproduktor je ztuhlý nebo jeho hlasitost je nulová. Zkontrolujte Editor profilu &gt; Pokročilé &gt; Zvuk a tlačítko ovládacího prvku.</value>
   </data>

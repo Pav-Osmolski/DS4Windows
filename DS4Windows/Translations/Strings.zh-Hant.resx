@@ -4168,6 +4168,9 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER設定需要注意</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>請在「設定檔編輯器 &gt; 進階 &gt; 音訊」中調高喇叭音量。</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>控制器揚聲器模糊或音量為零。檢查配置檔案編輯器 &gt; 高階 &gt; 音訊和控制器模糊按鈕。</value>
   </data>

@@ -4162,6 +4162,9 @@ O backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER configuração precisa de atenção</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Aumente o volume do altifalante em Editor de perfil &gt; Avançado &gt; Áudio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>O alto-falante do controlador está apagado ou seu volume é zero. Verifique o Editor de Perfil &gt; Avançado &gt; Áudio e o botão de apagamento do controlador.</value>
   </data>

@@ -4164,6 +4164,9 @@ Backup : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER thiết lập cần chú ý</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Tăng âm lượng loa trong Trình chỉnh sửa hồ sơ &gt; Nâng cao &gt; Âm thanh.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Loa điều khiển bị ồn ào hoặc âm lượng của nó là không. Kiểm tra Profile Editor &gt; Advanced &gt; Audio và nút điều khiển bị ồn ào.</value>
   </data>

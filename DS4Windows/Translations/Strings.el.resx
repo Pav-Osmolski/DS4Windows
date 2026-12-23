@@ -4188,6 +4188,9 @@ Example: whyme_DS4Windows</value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER Η εγκατάσταση χρειάζεται προσοχή</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Αυξήστε την ένταση του ηχείου στην Επεξεργασία προφίλ &gt; Για προχωρημένους &gt; Ήχος.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Το ηχείο του ελεγκτή είναι θολό ή ο όγκος του είναι μηδενικός.Ελέγξτε Επεξεργαστής προφίλ &gt; Προηγμένο &gt; Ήχος και το κουμπί θορύβου του ελεγκτή.</value>
   </data>

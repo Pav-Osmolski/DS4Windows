@@ -4191,6 +4191,9 @@ De backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER instelling vereist aandacht</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Verhoog het luidsprekervolume onder Profieleditor &gt; Geavanceerd &gt; Audio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>De controller luidspreker is verstopt of het volume is nul. Controleer Profile Editor &gt; Geavanceerd &gt; Audio en de controller mute knop.</value>
   </data>

@@ -4167,6 +4167,9 @@ Backup : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER الإعداد يحتاج إلى الاهتمام</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>ارفع مستوى صوت مكبر الصوت في محرر الملف الشخصي &gt; خيارات متقدمة &gt; الصوت.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>يتم التحكم في كاميرا المراقبة أو حجمها بنسبة صفر. تحقق من كتابة الملفات &gt; المتقدمة &gt; الصوت وبدء التحكم في الكاميرا.</value>
   </data>
