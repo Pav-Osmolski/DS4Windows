@@ -5,9 +5,13 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
-- Make **Estimate pitch and roll** work for DualShock 3 controllers in DsHidMini DS4W mode. Both DS4W and SXS now use the same [motion smoothing settings](docs/profile-editor.md#dualshock-3-motion) and preserve measured yaw. Thanks to [@eVenent](https://github.com/eVenent) for comparing the two modes in [#240](https://github.com/Pav-Osmolski/DS4Windows/issues/240).
-
 ## Released
+
+### [5.0.120](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.120) - 2026-12-23
+
+- **Aim up and down with a DualShock 3 in DsHidMini DS4W mode.** Enable **Profile Editor > Gyro > DualShock 3 motion > Estimate pitch and roll**. Both DS4W and SXS use the same [motion smoothing settings](docs/profile-editor.md#dualshock-3-motion) and preserve measured yaw. Thanks to [@eVenent](https://github.com/eVenent) for comparing the two modes in [#240](https://github.com/Pav-Osmolski/DS4Windows/issues/240).
+
+See [PR #242](https://github.com/Pav-Osmolski/DS4Windows/pull/242). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
 
 ### [5.0.119](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.119) - 2026-12-23
 
