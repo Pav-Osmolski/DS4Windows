@@ -103,22 +103,22 @@ Thank you to everyone who shared reports, logs, recordings and test results.
 
 | Contributor | Report or investigation |
 | --- | --- |
-| [u/AEKarim](https://www.reddit.com/user/AEKarim/) | Suggested [an adjustable minimum swipe distance](https://www.reddit.com/r/DS4Windows/comments/1xqe2sp/ds4_touch_pad_swipesensitivity/) to prevent accidental touchpad actions. |
-| [u/Afraid_Moose596](https://www.reddit.com/user/Afraid_Moose596/) | Reported intermittent Forza Motorsport dropouts and shared DS4Windows and VIIPER logs. |
+| [u/AEKarim](https://www.reddit.com/user/AEKarim/) | Suggested [an adjustable minimum swipe distance](https://www.reddit.com/r/DS4Windows/comments/1xqe2sp/ds4_touch_pad_swipesensitivity/) to [prevent accidental touchpad actions (#117)](https://github.com/Pav-Osmolski/DS4Windows/pull/117). |
+| [u/Afraid_Moose596](https://www.reddit.com/user/Afraid_Moose596/) | Reported intermittent Forza Motorsport dropouts and shared logs that helped investigate delayed rumble feedback in [DS4Windows #188](https://github.com/Pav-Osmolski/DS4Windows/pull/188) and [VIIPER #17](https://github.com/Pav-Osmolski/VIIPER/pull/17). |
 | [u/d3boshy](https://www.reddit.com/user/d3boshy/) | Requested [adjustable frequency filters for Audio Haptics (#52)](https://github.com/Pav-Osmolski/DS4Windows/pull/52). |
-| [u/Forward-Hand-7254](https://www.reddit.com/user/Forward-Hand-7254/) | Shared both installer logs to help diagnose a missing USB/IP driver service. |
-| [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) | Helped diagnose disabled audio devices and playback resets with Boom Audio. Compared DualSense and Xbox 360 emulation across games to isolate Audio Haptics dropouts. |
+| [u/Forward-Hand-7254](https://www.reddit.com/user/Forward-Hand-7254/) | Shared both installer logs to help diagnose [a missing USB/IP driver service (#236)](https://github.com/Pav-Osmolski/DS4Windows/pull/236). |
+| [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) | Helped diagnose [disabled controller audio devices (#233)](https://github.com/Pav-Osmolski/DS4Windows/pull/233) and [playback resets with Boom Audio (#235)](https://github.com/Pav-Osmolski/DS4Windows/pull/235). Compared DualSense and Xbox 360 emulation across games to isolate [Audio Haptics dropouts (#236)](https://github.com/Pav-Osmolski/DS4Windows/pull/236). |
 | [u/JoeRLL](https://www.reddit.com/user/JoeRLL/) | Reported that [HidHide could leave controllers hidden after an interrupted session (#125)](https://github.com/Pav-Osmolski/DS4Windows/pull/125). |
-| [u/Keystone777](https://www.reddit.com/user/Keystone777/) | Asked about startup speed and disk usage. |
-| [u/KirkyV](https://www.reddit.com/user/KirkyV/) | Suggested reopening DS4Windows automatically after an update so controller users could finish without a mouse. |
-| [u/MusicInTheAir55](https://www.reddit.com/user/MusicInTheAir55/) | Reported missing Special Action assignments after migrating from Ryochan7. Suggested consistent row heights and ways to sort and filter enabled actions. |
-| [u/pinn73](https://www.reddit.com/user/pinn73/) | Reported problems switching profiles with the DualSense mute button and two-finger swipes. |
-| [u/Royal-Engineering614](https://www.reddit.com/user/Royal-Engineering614/) | Reported silent Bluetooth battery alerts on a DualShock 4 and shared a log. |
-| [u/SekiroDeity](https://www.reddit.com/user/SekiroDeity/) | [Reported the yellow DualSense lightbar at Bluetooth startup and shared a profile-switch workaround](https://www.reddit.com/r/DS4Windows/comments/1yftppk/comment/19tvjelvncshx/). |
-| [u/soxed](https://www.reddit.com/user/soxed/) | Reported that the DualShock 4 lightbar kept flashing after DS4Windows closed. |
-| [u/Tetsujin_MK](https://www.reddit.com/user/Tetsujin_MK/) | [Reported VIIPER's 401 on a standard Windows account](https://www.reddit.com/r/DS4Windows/comments/1y6tabp/comment/19u2otxvij2yo/), shared logs and tested the repair and startup prompts. |
-| [u/Unlucky-Layer5689](https://www.reddit.com/user/Unlucky-Layer5689/) | Tested VIIPER setup and shared diagnostics for backend and USB/IP installation checks. |
-| [u/WingQWERTY](https://www.reddit.com/user/WingQWERTY/) | Confirmed the Bluetooth mute light could stay out of sync with Windows. Traced microphone dropouts to controller reconnections and profile switches. |
+| [u/Keystone777](https://www.reddit.com/user/Keystone777/) | Asked about [startup speed and disk usage (#204)](https://github.com/Pav-Osmolski/DS4Windows/pull/204). |
+| [u/KirkyV](https://www.reddit.com/user/KirkyV/) | Suggested reopening DS4Windows automatically after an update so controller users could finish without a mouse. See [DS4Windows #221](https://github.com/Pav-Osmolski/DS4Windows/pull/221) and [DS4Updater #8](https://github.com/Pav-Osmolski/DS4Updater/pull/8). |
+| [u/MusicInTheAir55](https://www.reddit.com/user/MusicInTheAir55/) | Reported [missing Special Action assignments after migrating from Ryochan7 (#228)](https://github.com/Pav-Osmolski/DS4Windows/pull/228) and suggested consistent row heights. Also suggested [sorting and filtering enabled actions (#230)](https://github.com/Pav-Osmolski/DS4Windows/pull/230). |
+| [u/pinn73](https://www.reddit.com/user/pinn73/) | Reported [profile switching problems with the DualSense mute button and two-finger swipes (#96)](https://github.com/Pav-Osmolski/DS4Windows/pull/96). |
+| [u/Royal-Engineering614](https://www.reddit.com/user/Royal-Engineering614/) | Reported [silent Bluetooth battery alerts (#236)](https://github.com/Pav-Osmolski/DS4Windows/pull/236) on a DualShock 4 and shared a log. |
+| [u/SekiroDeity](https://www.reddit.com/user/SekiroDeity/) | [Reported the yellow DualSense lightbar at Bluetooth startup](https://www.reddit.com/r/DS4Windows/comments/1yftppk/comment/19tvjelvncshx/) and shared a workaround that helped [restore the profile colour after startup (#191)](https://github.com/Pav-Osmolski/DS4Windows/pull/191). |
+| [u/soxed](https://www.reddit.com/user/soxed/) | Reported that [the DualShock 4 lightbar kept flashing after DS4Windows closed (#231)](https://github.com/Pav-Osmolski/DS4Windows/pull/231). |
+| [u/Tetsujin_MK](https://www.reddit.com/user/Tetsujin_MK/) | [Reported VIIPER’s 401 error on a standard Windows account](https://www.reddit.com/r/DS4Windows/comments/1y6tabp/comment/19u2otxvij2yo/), shared logs and tested [the authentication repair and startup prompts (#204)](https://github.com/Pav-Osmolski/DS4Windows/pull/204). |
+| [u/Unlucky-Layer5689](https://www.reddit.com/user/Unlucky-Layer5689/) | Tested VIIPER setup and shared diagnostics for [backend and USB/IP installation checks (#215)](https://github.com/Pav-Osmolski/DS4Windows/pull/215). |
+| [u/WingQWERTY](https://www.reddit.com/user/WingQWERTY/) | Confirmed that [the Bluetooth mute light could fall out of sync with Windows (#224)](https://github.com/Pav-Osmolski/DS4Windows/pull/224). Traced microphone dropouts to [controller reconnections (#230)](https://github.com/Pav-Osmolski/DS4Windows/pull/230) and [profile switches (#235)](https://github.com/Pav-Osmolski/DS4Windows/pull/235). |
 
 These credits acknowledge participation in the reports; they do not imply
 that each person validated every fix or release.
