@@ -137,16 +137,19 @@ Use **Back up all** under **Profiles > Settings & profiles** if you also want
 a complete snapshot of your current settings. The toolbar’s **Migrate** button
 imports from a folder. **Restore backup** takes a ZIP created by **Back up all**.
 
-1. Open **Profiles > Migrate**. Select the old data folder
-   containing `Profiles` and `Actions.xml`. Use a backup if both copies share
-   the same AppData folder.
+![Migrate from DS4Windows with Profiles, Special actions, Auto Profiles and Controller profile links selected](images/site/profiles-migrate.webp)
+
+1. Open **Profiles > Migrate**. Choose **Browse** and select the backup folder
+   that contains `Profiles` and `Actions.xml`. The arrow under **Preview** points
+   to the destination folder where DS4Windows will save the imported data.
 2. Choose what to bring over. Profiles, Special Actions, Auto Profiles and
    controller links are selected by default. Controller settings and window
    and notification settings are optional. The latter includes start minimised,
    minimise to taskbar, minimise on close, profile change notifications and
    latency flashes. Startup tasks, drivers and network settings stay unchanged.
 3. Select **Preview**. Check the names, missing actions, programs and macros.
-   Changing any selection requires a new preview. Only import files you trust.
+   **Import** becomes available when the preview finds items to bring over.
+   If you change the folder or any checkbox, preview again. Only import files you trust.
    An active profile can run matching actions as soon as you confirm.
 4. Select **Import** and confirm. Check the result in **Profile Editor >
    Special Actions**. Reconnect controllers to pick up imported device settings.
@@ -160,10 +163,10 @@ with the originals. Replaced data files are backed up in
 
 For example, if both folders contain different profiles named `Default`, the
 old one becomes `Default (imported 1)` when that name is available. A new game
-rule from the backup will use that copy. Select **Compare** on the Profiles
-page to check the differences. If the preview shows a missing program, check
-its path before using the profile. If a destination changes during review,
-preview again before importing.
+rule from the backup will use that copy. To see what changed,
+[compare the two saved profiles](user-guide.md#compare-saved-profiles).
+If the preview shows a missing program, check its path before using the profile.
+If a destination changes during review, preview again before importing.
 
 #### Import or copy profiles individually
 

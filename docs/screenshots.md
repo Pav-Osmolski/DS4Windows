@@ -40,6 +40,22 @@ Create and organise profiles, choose a view, or manage their save location. [Pro
 
 ![Profiles page with custom icons, view controls and settings storage options](images/site/profiles.webp)
 
+### Migrate from DS4Windows
+
+Open **Profiles > Migrate** to choose which profiles, actions and settings to bring
+over from an old data folder. Choose **Preview** to check what will change before importing.
+[Migration guide](profile-editor.md#migrate-a-folder)
+
+![Migration window with the source folder picker, import options and destination in the preview pane](images/site/profiles-migrate.webp)
+
+### Compare profiles
+
+Select a profile and choose **Compare** to see its settings alongside another
+saved profile or **Factory defaults**. Use **Find duplicates** to check all saved
+profiles for matches. [Comparison guide](user-guide.md#compare-saved-profiles)
+
+![Compare profiles showing differences grouped by section, with search and Copy differences controls](images/site/profiles-compare-profiles.webp)
+
 ## Profile Editor
 
 Choose **List** or **Tiles** beside **Show live preview**. Double-click a row or tile to change its action. [Button Mapping guide](profile-editor.md#button-mapping).
