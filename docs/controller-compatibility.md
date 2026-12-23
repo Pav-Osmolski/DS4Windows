@@ -11,7 +11,7 @@ adaptive triggers to your physical controller.
 
 | Physical input | Connection and setup | Features to explore |
 | --- | --- | --- |
-| DualShock 3 | Requires a compatible driver such as DsHidMini | Button and stick mapping, rumble and motion. DsHidMini SXS mode supports [pressure-sensitive mappings](user-guide.md#dualshock-3-pressure-sensitive-mappings) and [motion passthrough to DualShock 3 output](profile-editor.md#dualshock-3-motion). DS4-compatible mode carries pressure for L2 and R2 only. |
+| DualShock 3 | Requires a compatible driver such as DsHidMini | Button and stick mapping, rumble and motion. DsHidMini SXS and DS4Windows-compatible (DS4W) modes support [estimated pitch and roll](profile-editor.md#dualshock-3-motion) with accelerometer data. Use SXS for [pressure-sensitive mappings](user-guide.md#dualshock-3-pressure-sensitive-mappings) beyond L2 and R2 and for raw motion passthrough to DualShock 3 output. |
 | DualShock 4 | USB or Bluetooth | Touchpad, gyro, lightbar, rumble and supported controller-audio routes |
 | DualSense / DualSense Edge | USB or Bluetooth | Touchpad, gyro, lighting, audio, advanced haptics and adaptive triggers |
 | Switch Pro | USB or Bluetooth | Mapping, motion and Nintendo feedback/settings |
