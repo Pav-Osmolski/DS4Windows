@@ -5,6 +5,8 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- Make **Estimate pitch and roll** work for DualShock 3 controllers in DsHidMini DS4W mode. Both DS4W and SXS now use the same [motion smoothing settings](docs/profile-editor.md#dualshock-3-motion) and preserve measured yaw. Thanks to [@eVenent](https://github.com/eVenent) for comparing the two modes in [#240](https://github.com/Pav-Osmolski/DS4Windows/issues/240).
+
 ## Released
 
 ### [5.0.119](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.119) - 2026-12-23

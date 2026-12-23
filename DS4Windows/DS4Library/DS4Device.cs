@@ -2410,28 +2410,8 @@ namespace DS4Windows
                     }
                     catch (Exception ex) { currerror = $"Touchpad: {ex.Message}"; }
 
-                    // Store Gyro and Accel values
-                    //Array.Copy(inputReport, 13, gyro, 0, 6);
-                    //Array.Copy(inputReport, 19, accel, 0, 6);
-
-                    // Store Gyro and Accel values. Use pointers here as it seems faster than using Array.Copy
-                    fixed (byte* pbInput = &inputReport[13], pbGyro = gyro, pbAccel = accel)
-                    {
-                        for (int i = 0; i < 6; i++)
-                        {
-                            pbGyro[i] = pbInput[i];
-                        }
-
-                        for (int i = 6; i < 12; i++)
-                        {
-                            pbAccel[i - 6] = pbInput[i];
-                        }
-
-                        if (synced)
-                        {
-                            sixAxis.handleSixaxis(pbGyro, pbAccel, cState, elapsedDeltaTime);
-                        }
-                    }
+                    if (synced)
+                        sixAxis.HandleDs4Report(inputReport, cState, elapsedDeltaTime, featureSet, deviceSlotNumber);
 
                     /* Debug output of incoming HID data:
                     if (cState.L2 == 0xff && cState.R2 == 0xff)

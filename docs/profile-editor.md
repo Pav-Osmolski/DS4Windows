@@ -349,10 +349,18 @@ ordinary mouse/stick aiming by themselves.
 
 ### DualShock 3 motion
 
-A DualShock 3 measures yaw directly. To use estimated pitch and roll as well,
-enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
-The accelerometer supplies the tilt estimate. Your chosen gyro mode and
-activation settings still apply. Sudden pushes can affect the estimate.
+A DualShock 3 measures yaw directly. For vertical aiming and roll, enable
+**Gyro > DualShock 3 motion > Estimate pitch and roll** in the active profile.
+This works in DsHidMini **SXS** and **DS4Windows-compatible (DS4W)** modes
+over USB or Bluetooth when the driver supplies accelerometer readings.
+DS4W appears as **DualShock 3 (DS4 Emulation)** in DS4Windows. You can keep
+your current emulated output.
+
+To check vertical aiming, choose **Mouse** as the gyro output, hold any
+assigned activation button and tilt the controller gently up and down.
+The pointer should move while you tilt and settle when you stop.
+Quick pushes can affect the estimate. If the driver supplies no motion
+readings in DS4W mode, try SXS and reconnect the controller.
 
 - **Motion smoothing** averages estimated pitch and roll over 0–250 ms.
   The default is **120 ms**. Increase it for steadier aiming or lower it for
