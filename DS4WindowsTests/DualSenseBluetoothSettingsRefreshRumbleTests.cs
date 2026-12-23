@@ -11,6 +11,78 @@ namespace DS4Windows.Tests;
 [DoNotParallelize]
 public class DualSenseBluetoothSettingsRefreshRumbleTests
 {
+    [TestMethod]
+    [DataRow(0x03, 0, 0, false, false)]
+    [DataRow(0x02, 4, 0, false, false)]
+    [DataRow(0x0E, 0, 0, false, false)]
+    [DataRow(0x02, 4, 43, false, true)]
+    [DataRow(0x03, 0, 88, false, true)]
+    [DataRow(0x03, 0, 88, true, false)]
+    public void DerivedAudioSurvivesBluetoothCommandsAndMediaReplay(int flags, int improved,
+        int strength, bool replace, bool keepRumble)
+    {
+        using var fixture = new Fixture();
+        Ring(fixture).DerivedAudioMode = replace ? AudioHapticsMode.Replace : AudioHapticsMode.Mix;
+        byte[] command = Zero();
+        command[1] = (byte)flags;
+        command[3] = (byte)strength;
+        command[39] = (byte)improved;
+        fixture.ReceiveNativeCommand(command);
+        fixture.StartIdle();
+        WaitNative(fixture);
+        Publish(fixture, Block(37));
+        fixture.QueueSpeakerReports(8);
+        WaitMedia(fixture, 8);
+        fixture.Stop();
+        foreach (byte[] report in fixture.Native.Reports)
+            AssertTuple(report, keepRumble ? command : Zero(), "controller state and media must agree");
+        Assert.IsTrue(Media(fixture).Any(r => r.AsSpan(78, 64).SequenceEqual(Block(37))));
+    }
+
+    [TestMethod]
+    public void DerivedAudioModeCrossesSharedMappingAndReleasesWithoutAnotherGameCommand()
+    {
+        using var fixture = new Fixture();
+        var owner = Ring(fixture);
+        using var view = DualSenseRealtimeHapticsSharedRing.OpenConsumer(
+            owner.MapName, owner.SpaceAvailableName, owner.StopRequestedName, owner.Capacity);
+        byte[] on = Rumble(true, 43, 65);
+        StartOn(fixture, on);
+        owner.DerivedAudioMode = AudioHapticsMode.Replace;
+        Assert.AreEqual(AudioHapticsMode.Replace, view.DerivedAudioMode);
+        fixture.QueueSpeakerReports(8);
+        WaitMedia(fixture, 8);
+        owner.DerivedAudioMode = null;
+        Assert.IsNull(view.DerivedAudioMode);
+        fixture.QueueSpeakerReports(8);
+        WaitMedia(fixture, 16);
+        fixture.Stop();
+        foreach (var report in Media(fixture).Take(8)) AssertTuple(report, Zero(), "Replace");
+        foreach (var report in Media(fixture).Skip(8)) AssertTuple(report, on, "game resumes");
+    }
+
+    [TestMethod]
+    [DataRow(3, 0)]
+    [DataRow(2, 4)]
+    [DataRow(0x0E, 0)]
+    public void DerivedAudioReleasesUsbStopWithoutChangingGameUnderlay(int flags, int improved)
+    {
+        byte[] command = Refresh();
+        command[1] = (byte)flags;
+        command[39] |= (byte)improved;
+        byte[] original = (byte[])command.Clone();
+        byte[] output = new byte[48];
+        var state = DualSensePhysicalOutputSnapshot.Default;
+        DualSenseDevice.PrepareUsbNativeGameReportWithLocalOverridesInto(command, output, state);
+        byte[] expected = (byte[])output.Clone();
+        expected[1] &= 0xFC;
+        expected[39] &= 0xFB;
+        DualSenseDevice.PrepareUsbNativeGameReportWithLocalOverridesInto(command, output,
+            state with { DerivedAudioMode = AudioHapticsMode.Mix });
+        CollectionAssert.AreEqual(expected, output);
+        CollectionAssert.AreEqual(original, command);
+    }
+
     private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     private const string CapturedRefresh = "020C570000000000000000050000000000000000000005000000000000000000000000000000000000000000040000FF";
 

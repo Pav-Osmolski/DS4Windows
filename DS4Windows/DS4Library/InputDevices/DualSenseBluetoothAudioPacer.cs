@@ -172,7 +172,7 @@ namespace DS4Windows.InputDevices
         }
 
         private const string HelperArgument = "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 17;
+        private const int ProtocolVersion = 18;
         private const int PipeConnectTimeoutMilliseconds = 5000;
         private const int HelperReadyTimeoutMilliseconds = 5000;
         private const int HelperStopTimeoutMilliseconds = 3000;
@@ -698,6 +698,9 @@ namespace DS4Windows.InputDevices
         public double HelperMaximumNativeSubmissionMilliseconds =>
             Interlocked.Read(ref helperMaximumNativeSubmissionTicks) * 1000.0 /
             Stopwatch.Frequency;
+        internal void SetDerivedAudioMode(AudioHapticsMode? mode) =>
+            realtimeHaptics.DerivedAudioMode = mode;
+
         public long HelperRealtimeHapticsQueueDepth =>
             Interlocked.Read(ref helperRealtimeHapticsQueueDepth);
         public long HelperRealtimeHapticsQueueHighWater =>
@@ -3189,6 +3192,8 @@ namespace DS4Windows.InputDevices
             internal Action BeforeMediaPhysicalWriteTestHook = null;
             internal Action BeforeNativeCommandCreditProbeTestHook = null;
             private bool HasPendingControllerState => pendingControllerStateAvailable || nativeCommands.Count != 0;
+            private readonly byte[] controllerStateWire = new byte[
+                DualSenseBluetoothPhysicalOutputSequence.ControllerStatePayloadLength];
             private readonly byte[] controllerStatePresentation = new byte[
                 DualSenseBluetoothPhysicalOutputSequence.
                     ControllerStatePayloadLength];
@@ -4177,8 +4182,13 @@ namespace DS4Windows.InputDevices
                                     physicalStateTransitionBackup);
                                 physicalStateTransitionFilter.Filter(
                                     controllerStatePresentation, 0);
+                                // Keep the accepted game tuple available for Mix,
+                                // retry and capture loss. Only mask the wire copy.
+                                controllerStatePresentation.CopyTo(controllerStateWire, 0);
+                                DualSensePhysicalOutputSnapshot.ApplyAudioHaptics(
+                                    controllerStateWire, 0, realtimeHaptics.DerivedAudioMode);
                                 physicalOutputSequence.PrepareControllerState(
-                                    controllerStatePresentation,
+                                    controllerStateWire,
                                     controllerStateTemplateSnapshot,
                                     controllerStateReport);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
@@ -4827,6 +4837,9 @@ namespace DS4Windows.InputDevices
                                     ControllerStateSourceOffset,
                                 physicalStatePayloadBackup, 0,
                                 physicalStatePayloadBackup.Length);
+                            DualSensePhysicalOutputSnapshot.ApplyAudioHaptics(
+                                item.Report, DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
+                                realtimeHaptics.DerivedAudioMode);
                             physicalStateTransitionFilter.Filter(
                                 item.Report,
                                 DualSenseBluetoothPhysicalOutputSequence.

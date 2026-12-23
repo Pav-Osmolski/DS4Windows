@@ -4200,6 +4200,9 @@
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER настройка требует внимания</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Увеличьте громкость динамика в разделе Редактор профиля &gt; Дополнительно &gt; Аудио.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Выключатель контроллера затуманен или его громкость равна нулю. Проверьте Редактор профиля &gt; Расширенное &gt; Аудио и кнопку затуманения контроллера.</value>
   </data>

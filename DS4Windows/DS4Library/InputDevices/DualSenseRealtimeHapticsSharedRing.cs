@@ -15,7 +15,7 @@ namespace DS4Windows.InputDevices
     /// </summary>
     internal sealed class DualSenseRealtimeHapticsSharedRing : IDisposable
     {
-        internal const int Version = 2;
+        internal const int Version = 3;
         internal const int DefaultCapacity = 64;
         internal const int PayloadLength = 64;
         internal const int MaximumLatencyMilliseconds = 250;
@@ -38,7 +38,11 @@ namespace DS4Windows.InputDevices
         private const long RecoveriesOffset = 40;
         private const long RejectedOldInputOffset = 48;
         private const long ProducerWaitMaximumTicksOffset = 56;
-        private const int HeaderLength = 64;
+        // One producer-owned selector alongside the PCM queue. Read at
+        // presentation time, so a queued controller command cannot restore
+        // HID-only mode after Audio Haptics has started.
+        private const long DerivedAudioModeOffset = 64;
+        private const int HeaderLength = 72;
 
         private const int SlotPublishedSequenceOffset = 0;
         private const int SlotEnqueuedQpcOffset = 8;
@@ -130,6 +134,7 @@ namespace DS4Windows.InputDevices
                 view.Write(PayloadLengthOffset, PayloadLength);
                 view.Write(WriteSequenceOffset, 0L);
                 view.Write(ReadSequenceOffset, 0L);
+                DerivedAudioMode = null;
                 view.Flush();
             }
             else
@@ -154,6 +159,22 @@ namespace DS4Windows.InputDevices
                 return (int)Math.Min(capacity, depth);
             }
         }
+        internal AudioHapticsMode? DerivedAudioMode
+        {
+            get => view.ReadByte(DerivedAudioModeOffset) switch
+            {
+                1 => AudioHapticsMode.Mix,
+                2 => AudioHapticsMode.Replace,
+                _ => null,
+            };
+            set => view.Write(DerivedAudioModeOffset, value switch
+            {
+                AudioHapticsMode.Mix => (byte)1,
+                AudioHapticsMode.Replace => (byte)2,
+                _ => (byte)0,
+            });
+        }
+
         internal bool HasPreparedGeneration => prepared;
         // One-based publication identities, not payload/nonzero heuristics.
         // A prepared slot has already passed the accepted-generation check.

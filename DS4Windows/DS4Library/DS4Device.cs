@@ -378,6 +378,10 @@ namespace DS4Windows
         public string LastBluetoothAudioWriteStatus { get; private set; } = "inactive";
         public bool BluetoothSpeakerStreaming =>
             bluetoothAudioState.Current.SpeakerEnabled;
+        // DS4 firmware uses a smaller gain range. Even a nonzero profile
+        // value can round down to silence in the control report.
+        internal bool IsBluetoothSpeakerVolumeZero =>
+            bluetoothAudioState.Current.SpeakerVolume == 0;
         public bool BluetoothMicrophoneStreaming =>
             bluetoothAudioState.Current.MicrophoneEnabled;
 

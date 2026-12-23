@@ -53,6 +53,7 @@ Set-ViiperLoopbackPorts 3241 3242
 
 foreach ($functionName in @(
         "ConvertTo-VersionFromObject",
+        "Get-UsbipUninstallEntry",
         "Set-UsbipReplacementBoundary",
         "Remove-MismatchedUsbipPackage",
         "Resolve-UsbipReplacementBoundary",
@@ -235,6 +236,86 @@ try {
         $process | Add-Member ScriptMethod Refresh { }
         return $process
     }
+
+    # Model the verified UDE / missing filter repair path. Query only fixture
+    # records and never invoke a real uninstaller or read the host registry.
+    & {
+        $version = [Version]'0.9.8.1'
+        $record = [pscustomobject]@{
+            QuietUninstallString = '"' + $uninstaller + '"'
+            DisplayName = "USBip 0.9.8.1"
+            DisplayVersion = "0.9.8.1"
+            Publisher = "usbip-win2"
+            InstallLocation = "$usbipRoot\"
+            PSPath = 'Fixture'
+        }
+        function Get-UsbipUninstallRecords { $records }
+        $records = @($record)
+        foreach ($name in @('USBip version 0.9.8.1', 'USBip 0.9.8.1')) {
+            $record.DisplayName = $name
+            if ((Get-UsbipUninstallEntry $version) -ne $record) {
+                throw "Expected to recognise the exact registration for $name."
+            }
+        }
+        foreach ($case in @(
+            @{ Field = 'DisplayName'; Value = 'USBip 0.9.8.10' },
+            @{ Field = 'DisplayName'; Value = 'USBip 0.9.8.1 other' },
+            @{ Field = 'DisplayName'; Value = 'USBip version 0.9.7.7' },
+            @{ Field = 'Publisher'; Value = 'other' },
+            @{ Field = 'InstallLocation'; Value = $testRoot },
+            @{ Field = 'InstallLocation'; Value = '' }
+        )) {
+            $candidate = $record.PSObject.Copy()
+            $candidate.$($case.Field) = $case.Value
+            $records = @($candidate)
+            $rejected = $false
+            try { [void](Get-UsbipUninstallEntry $version) }
+            catch { $rejected = $_.Exception.Message.StartsWith('The exact usbip-win2 AppId record') }
+            if (-not $rejected) { throw "Accepted unexpected $($case.Field) in USB/IP registration." }
+        }
+        $records = @($record, $record)
+        try {
+            [void](Get-UsbipUninstallEntry $version)
+            throw 'Accepted duplicate USB/IP registrations.'
+        }
+        catch {
+            if (-not $_.Exception.Message.StartsWith('Multiple uninstall records')) { throw }
+        }
+        $records = @($record)
+        if ($null -ne (Get-UsbipUninstallEntry ([Version]'0.9.7.7'))) {
+            throw 'An unrelated installed version matched the USB/IP registration.'
+        }
+        Invoke-Expression (Get-BackendFunctionDefinition 'Get-UsbipDriverIntegrity')
+        function Get-CimInstance($className, $Filter) {
+            if ($Filter -eq "Name='usbip2_ude'") { [pscustomobject]@{ PathName = $udePath } }
+        }
+        function Resolve-SystemDriverPath($path) { $path }
+        $udePath = Join-Path $usbipRoot 'usbip2_ude.sys'
+        [IO.File]::WriteAllBytes($udePath, [byte[]](1))
+        $script:UsbipUdeDriverSha256 = (Get-FileHash -LiteralPath $udePath -Algorithm SHA256).Hash
+        $script:UsbipFilterDriverSha256 = 'unused'
+        $drivers = Get-UsbipDriverIntegrity
+        if ($drivers.Safe -or $drivers.Message -notmatch 'usbip2_ude verified .*usbip2_filter service is missing') {
+            throw 'Expected a verified UDE with a missing filter.'
+        }
+        $sameVersion = Get-UsbipUninstallEntry $version
+        if (Remove-MismatchedUsbipPackage $sameVersion $version $version) {
+            throw 'An unchanged healthy version should not be replaced.'
+        }
+        $removed = Remove-MismatchedUsbipPackage $sameVersion $version $version -ForceUnsafeReplacement
+        if (-not $removed -or -not $script:RebootRecommended -or -not $script:UsbipReplacementPhaseOne) {
+            throw 'A missing filter must go through the normal restart boundary.'
+        }
+        $state = Get-Content -Raw -LiteralPath $script:UsbipReplacementStatePath | ConvertFrom-Json
+        if ($state.RemovedVersion -ne '0.9.8.1' -or $state.RequiredVersion -ne '0.9.8.1') {
+            throw 'Missing filter repair did not persist the correct replacement versions.'
+        }
+        Remove-Item -LiteralPath $script:UsbipReplacementStatePath
+        Write-Output 'USB/IP same-version repair passed identity and missing filter checks.'
+    }
+    $script:UsbipReplacementPhaseOne = $false
+    $script:RebootRecommended = $false
+    $script:UsbipRuntimeReady = $true
 
     $entry = [pscustomobject]@{
         DisplayVersion = "0.9.7.7"

@@ -12,6 +12,13 @@ driver. Follow the restart prompt, then resume setup. Do not start another
 copy of DS4Windows during the upgrade. If Windows requests another restart
 after installing the new driver, complete it before testing controllers.
 
+If Setup reports a missing `usbip2_filter` service, the USB/IP installation
+needs repair even if Windows lists version 0.9.8.1. Setup recognises both
+`USBip 0.9.8.1` and `USBip version 0.9.8.1` for that version. Follow any
+restart prompt and resume setup. If Setup still cannot verify the existing
+package, use **Copy diagnostics** before retrying. Leave the driver files
+and registry entries in place.
+
 The portable package also needs the matching system driver. Its backend setup
 performs the same version and identity checks; copying a new executable over
 an old driver installation is insufficient.

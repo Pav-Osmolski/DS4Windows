@@ -1,4 +1,5 @@
 using Microsoft.Win32;
+using DS4Windows.Installation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,6 +18,7 @@ namespace DS4Windows.SetupActions
 {
     internal static class Program
     {
+        private static InfrastructureFailure failureReason;
         private const string RegistryKeyPath = @"SOFTWARE\DS4Windows";
         private const string InfrastructureVersion =
             "VIIPER-0.1.25+USBIP-0.9.8.1";
@@ -88,14 +90,15 @@ namespace DS4Windows.SetupActions
                 }
                 WriteFallbackLog("=== DS4Windows setup invocation " +
                     CorrelationId + " completed with exit code " +
-                    exitCode + " ===");
+                    exitCode + " ===" + (exitCode == 1 ? " reason=" + failureReason : ""));
                 return exitCode;
             }
             catch (Exception ex)
             {
                 if (conflictRecovery || args.FirstOrDefault() == "restore-conflicts") ShowConflictRestoreResult(ex.Message + "\nThe backup was retained. Check the installer log for details.", true);
                 WriteFallbackLog("=== DS4Windows setup invocation " +
-                    CorrelationId + " failed ===" + Environment.NewLine + ex);
+                    CorrelationId + " failed === reason=" + InfrastructureDiagnostic.FromException(ex) +
+                    Environment.NewLine + ex);
                 return 1;
             }
         }
@@ -182,6 +185,8 @@ namespace DS4Windows.SetupActions
             var result = RunCaptured(SystemTool("WindowsPowerShell", "v1.0",
                     "powershell.exe"), arguments.ToString(),
                 Timeout.InfiniteTimeSpan, out var scriptOutput);
+            // Classify the complete capture before it can fall out of the UI log tail.
+            if (result == 1) failureReason = InfrastructureDiagnostic.FromScript(scriptOutput);
             WriteInfrastructureLog(scriptOutput);
             WriteFallbackLog("Infrastructure setup exited with code " + result +
                 ". Detailed log: " + InfrastructureLogPath);
@@ -189,6 +194,7 @@ namespace DS4Windows.SetupActions
             {
                 WriteFallbackLog("Infrastructure script returned success without " +
                     "atomically committing the verified readiness marker.");
+                failureReason = InfrastructureFailure.Commit;
                 result = 1;
             }
             if (result == 3010)

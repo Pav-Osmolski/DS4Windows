@@ -7,6 +7,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.118](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.118) - 2026-12-23
+
+- **Keep Audio Haptics working when a game stops rumble.** DualSense and DualSense Edge over USB and Bluetooth can return to audio-driven vibration even if the game repeatedly sends zero-strength rumble. Use **Mix** to keep active game rumble or **Replace** to prioritise Audio Haptics. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for comparing emulation modes across several games.
+- **Repair USB/IP when a driver service is missing.** Setup recognises both valid display names for the same usbip-win2 version while still checking the publisher, version and installation path. Follow any restart prompt and run Setup again to finish the repair. Thanks to [u/Forward-Hand-7254](https://www.reddit.com/user/Forward-Hand-7254/) for both installer logs.
+- Explain recognised VIIPER and USB/IP setup failures with recovery steps. If the cause is unclear, Setup reports the last known step and helps you collect diagnostics.
+- **Check Bluetooth speaker volume before playing battery alerts.** DualShock 4, DualSense and DualSense Edge users now get guidance when the speaker is silent. Muting only the microphone leaves speaker alerts available. Thanks to [u/Royal-Engineering614](https://www.reddit.com/user/Royal-Engineering614/) for reporting silent previews and sharing a log.
+
+See the [audio guide](docs/controller-audio.md), [USB/IP repair guide](docs/usbip-upgrade.md), [battery alert settings](docs/user-guide.md#battery-alerts) and [PR #236](https://github.com/Pav-Osmolski/DS4Windows/pull/236). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
+
 ### [5.0.117](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.117) - 2026-12-22
 
 - **Recover Audio Haptics after a Windows playback reset.** DS4Windows retries the matching wired DualSense or DualSense Edge. **System audio** follows the default output, including software mixers. **Game Audio** waits for the assigned virtual device. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for the follow-up log with Boom Audio.

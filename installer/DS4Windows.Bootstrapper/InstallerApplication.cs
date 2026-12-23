@@ -1,4 +1,5 @@
 using System;
+using DS4Windows.Installation;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -394,6 +395,7 @@ namespace DS4Windows.Bootstrapper
                    "Registered: " + registrationType + "\r\n" +
                    "Infrastructure healthy: " + infrastructureHealthy + "\r\n" +
                    "Error: " + (lastError ?? "none") + "\r\n" +
+                "Setup ID: " + SetupId() + "\r\n" +
                    "Bundle log: " + (log ?? "unavailable") + "\r\n" +
                    "Setup helper log: " + helperLog + "\r\n" +
                    "Infrastructure log: " + actionLog + "\r\n\r\n" +
@@ -799,13 +801,9 @@ namespace DS4Windows.Bootstrapper
             applyCompleted = true;
             if (e.Status < 0)
             {
-                var detail = infrastructureFailed ?
-                    InfrastructureFailureSummary() : null;
-                var message = lastError ?? "Setup did not complete.";
-                if (!string.IsNullOrWhiteSpace(detail))
-                {
-                    message += "\r\n\r\n" + detail;
-                }
+                var message = infrastructureFailed && !IsInstallerBusyStatus(e.Status)
+                    ? InfrastructureFailureSummary()
+                    : lastError ?? "Setup did not complete.";
                 ShowFailure(e.Status, message);
                 return;
             }
@@ -928,7 +926,7 @@ namespace DS4Windows.Bootstrapper
                 Close(status);
                 return;
             }
-            Ui(() => window.ShowFailure(lastError));
+            Ui(() => window.ShowFailure(message, status));
         }
 
         private void Ui(Action action)
@@ -961,86 +959,88 @@ namespace DS4Windows.Bootstrapper
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
             "DS4Windows", "Installer", "setup-actions.log");
 
-        private string InfrastructureFailureSummary()
+        private string SetupId()
         {
-            string correlationId = null;
-            try { correlationId = engine.GetVariableString("SetupCorrelationId"); }
-            catch { }
-            return InfrastructureFailureSummary(
-                ReadLogTail(SetupActionsLogPath, 12000), correlationId);
+            try { return engine.GetVariableString("SetupCorrelationId"); }
+            catch { return null; }
         }
 
-        internal static string InfrastructureFailureSummary(string helperTail,
-            string correlationId)
+        private string InfrastructureFailureSummary() =>
+            InfrastructureFailureSummary(ReadLogTail(SetupActionsLogPath, 12000), SetupId());
+
+        internal static string InfrastructureFailureSummary(string helperTail, string correlationId)
         {
-            const string generic = "VIIPER/USB-IP setup failed. Open Log includes the detailed child-process diagnostics.";
-            Guid parsedId;
-            if (!Guid.TryParseExact(correlationId, "N", out parsedId) ||
-                string.IsNullOrWhiteSpace(helperTail)) return generic;
-
-            // Completion uses the same invocation prefix as startup. Selecting
-            // the last generic marker discards the failure immediately before
-            // it. A retry also reuses the bundle correlation ID, so select its
-            // latest actual START, never an earlier attempt's diagnostic.
-            const string invocationMarker = "=== DS4Windows setup invocation ";
-            var startMarker = invocationMarker + parsedId.ToString("N") +
-                " started ===";
-            var start = helperTail.LastIndexOf(startMarker,
-                StringComparison.OrdinalIgnoreCase);
-            if (start < 0) return generic;
-            start += startMarker.Length;
-            var end = helperTail.IndexOf(invocationMarker, start,
-                StringComparison.Ordinal);
-            var invocation = end < 0 ? helperTail.Substring(start) :
-                helperTail.Substring(start, end - start);
-
-            const string failureMarker = "Setup could not finish:";
-            var failureIndex = invocation.LastIndexOf(failureMarker,
-                StringComparison.OrdinalIgnoreCase);
-            string failure = null;
-            if (failureIndex >= 0)
+            var reason = InfrastructureDiagnostic.ReadReason(helperTail, correlationId);
+            const string support = "Choose Copy diagnostics and review the text for personal details before sharing it with DS4Windows support.";
+            const string close = "Exit DS4Windows and other controller apps from the system tray, then choose Retry.";
+            const string fresh = "Download the full Setup installer again from the DS4Windows GitHub releases page and run it.";
+            switch (reason)
             {
-                var lineEnd = invocation.IndexOfAny(new[] { '\r', '\n' },
-                    failureIndex);
-                failure = lineEnd < 0 ? invocation.Substring(failureIndex) :
-                    invocation.Substring(failureIndex, lineEnd - failureIndex);
-            }
-
-            // Only known diagnostics enter the setup page. Arbitrary exception
-            // messages, executable arguments, and user paths stay in the log.
-            if (failure != null)
-            {
-                if (failure.StartsWith(failureMarker +
-                        " Windows application control blocked viiper.exe from starting (Windows error ",
-                        StringComparison.Ordinal))
-                {
+                case InfrastructureFailure.ScriptPolicy:
+                    return "Windows blocked the PowerShell setup script.\r\nOpen log shows the policy error. Ask your administrator to review it before retrying.";
+                case InfrastructureFailure.Policy:
                     return "Windows application control blocked VIIPER from starting.\r\n" +
-                        "Open Log includes the Windows error code and where to find the Code Integrity event.";
-                }
-                if (failure.StartsWith(failureMarker +
-                        " Windows could not verify the digital signature of viiper.exe (Windows error 577).",
-                        StringComparison.Ordinal))
-                {
-                    return "Windows could not verify the digital signature of VIIPER.\r\n" +
-                        "Open Log includes the Windows error code and where to find the Code Integrity event.";
-                }
-                foreach (var taskName in new[] { "RunVIIPER", "RunDS4Windows" })
-                {
-                    if (failure.IndexOf("Refusing to overwrite, disable, or remove foreign root task '" + taskName + "'.",
-                            StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        failure.IndexOf("Startup task '" + taskName + "' became a foreign same-name collision",
-                            StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        string.Equals(failure.TrimEnd(), failureMarker +
-                            " Refusing to suspend an unverified startup task: " + taskName,
-                            StringComparison.OrdinalIgnoreCase))
-                    {
-                        return "Setup could not verify the existing Windows startup task '" +
-                            taskName + "' as belonging to DS4Windows. The task was preserved.\r\n" +
-                            "Open Log includes the diagnostic details.";
-                    }
-                }
+                        "Check the Code Integrity event in Event Viewer or ask your administrator to review it. Open log shows the Windows error code.";
+                case InfrastructureFailure.Signature:
+                    return "Windows could not verify the digital signature of VIIPER.\r\n" + fresh +
+                        " If it still fails, check the Code Integrity event in Event Viewer.";
+                case InfrastructureFailure.ViiperTask:
+                case InfrastructureFailure.ControllerTask:
+                    string task = reason == InfrastructureFailure.ViiperTask ? "RunVIIPER" : "RunDS4Windows";
+                    return "Setup could not verify the existing Windows startup task '" + task + "'. It was left unchanged.\r\n" +
+                        "Check its owner in Task Scheduler. If another app created it, resolve the name conflict with that app before choosing Retry.";
+                case InfrastructureFailure.Account:
+                    return "Setup could not verify the signed-in Windows account.\r\nClose Setup, sign back in to the account that will use DS4Windows and run Setup again.";
+                case InfrastructureFailure.Permission:
+                    return "Windows denied access during setup.\r\nApprove the administrator prompt when you run Setup. If access is still denied, ask your administrator to check the setup log.";
+                case InfrastructureFailure.Package:
+                    return "Required DS4Windows files are missing or failed verification.\r\n" + fresh;
+                case InfrastructureFailure.Busy:
+                    return "Another DS4Windows setup is running.\r\nWait for it to finish, then choose Retry.";
+                case InfrastructureFailure.ViiperRunning:
+                    return "A running controller app or VIIPER process is blocking setup.\r\n" + close +
+                        " If viiper.exe is still running, check which app owns it in Task Manager.";
+                case InfrastructureFailure.Citrix:
+                    return "Setup could not safely resolve a Citrix USB Monitor conflict.\r\nIf you use Citrix USB redirection, check with your administrator before changing it. Open log shows which check failed.";
+                case InfrastructureFailure.UsbipRuntime:
+                    return "Windows could not load the USB/IP runtime files.\r\nInstall or repair the Microsoft Visual C++ x64 Redistributable, then choose Retry.";
+                case InfrastructureFailure.UsbipAttached:
+                    return "USB/IP devices are still connected or their owner could not be verified.\r\nClose the apps using USB/IP and disconnect their imported devices in those apps, then choose Retry.";
+                case InfrastructureFailure.UsbipRestart:
+                    return "USB/IP replacement is waiting for a restart.\r\nRestart Windows, then run DS4Windows Setup again to finish installing USB/IP.";
+                case InfrastructureFailure.UsbipIdentity:
+                    return "Setup could not verify the existing usbip-win2 installation.\r\nCheck usbip-win2 in Windows Settings > Apps > Installed apps. If it cannot be repaired, choose Copy diagnostics before making further changes.";
+                case InfrastructureFailure.UsbipCleanup:
+                    return "Windows still has USB/IP driver components that Setup could not safely remove.\r\nLeave driver files in place. " + support;
+                case InfrastructureFailure.UsbipInstall:
+                    return "The usbip-win2 driver installer failed.\r\nOpen log shows its exit code. Restart Windows and run Setup again. If the error returns, choose Copy diagnostics.";
+                case InfrastructureFailure.UsbipRemove:
+                    return "Setup could not remove the previous usbip-win2 driver.\r\nClose apps using USB/IP and restart Windows before running Setup again. Open log shows the removal details.";
+                case InfrastructureFailure.ViiperKey:
+                    return "Setup could not configure VIIPER for the signed-in account.\r\nSign back in and run Setup again. If it fails, include viiper-setup-host.log with your diagnostics.";
+                case InfrastructureFailure.UsbPort:
+                case InfrastructureFailure.ApiPort:
+                    string port = reason == InfrastructureFailure.UsbPort ? "USB/IP" : "API";
+                    return "Setup could not connect to VIIPER's local " + port + " port.\r\n" + close +
+                        " If it still fails, check the port number in Open log and choose Copy diagnostics.";
+                case InfrastructureFailure.PortOwner:
+                    return "Setup could not verify that VIIPER owns both local ports.\r\n" + close +
+                        " Open log shows the port checks.";
+                case InfrastructureFailure.Ping:
+                    return "VIIPER accepted the connection but did not answer the status check correctly.\r\n" + close;
+                case InfrastructureFailure.Commit:
+                    return "Setup could not confirm that Windows saved the VIIPER and USB/IP installation status.\r\nRun Setup again and choose Repair if offered. If this repeats, choose Copy diagnostics.";
+                case InfrastructureFailure.ViiperStage:
+                    return "Setup stopped while installing VIIPER.\r\n" + support;
+                case InfrastructureFailure.UsbipStage:
+                    return "Setup stopped while checking or installing the USB/IP driver.\r\n" + support;
+                case InfrastructureFailure.LaunchStage:
+                    return "Setup stopped while checking how VIIPER starts.\r\n" + support;
+                case InfrastructureFailure.VerifyStage:
+                    return "Setup could not confirm that VIIPER was ready.\r\n" + support;
+                default:
+                    return "Setup could not determine why VIIPER or USB/IP failed.\r\n" + support;
             }
-            return generic;
         }
 
         private static string ReadLogTail(string path, int maximumBytes)

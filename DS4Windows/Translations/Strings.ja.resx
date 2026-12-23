@@ -4162,6 +4162,9 @@ Backup : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER設定には注意が必要です。</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>プロファイルエディター &gt; 詳細設定 &gt; オーディオでスピーカーの音量を上げてください。</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>コントローラのスピーカーが黙っているか、音量がゼロです。Profile Editor &gt; Advanced &gt; Audio and the controller mute button.</value>
   </data>

@@ -662,6 +662,10 @@ low-battery threshold, and expand **Configure voices, sounds and vibration**.
   **Profile Editor > Advanced > Audio**. For Bluetooth, use native game audio as
   the source. Profile speaker volume, controller mute and Windows endpoint volume
   still apply. This option does not switch on a disabled controller audio route.
+  If a Bluetooth battery alert reports a silent speaker, raise **Speaker volume**
+  in **Profile Editor > Advanced > Audio**. On DualSense and DualSense Edge,
+  also check whether the mute button is set to mute the speaker. Muting only
+  the microphone leaves speaker alerts available.
 - Configure **Low battery**, **Fully charged** and **On-demand battery check**
   independently: speech, a custom sound, sound followed by speech, or no audio.
   Each can also use an adjustable vibration pattern (strength, pulse length and

@@ -5156,6 +5156,10 @@ X axis: {0}, Y axis: {1}</value>
     <value>VIIPER setup needs attention</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Forms/ViiperSetupProgress.xaml.cs</comment>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Increase Speaker volume in Profile Editor &gt; Advanced &gt; Audio.</value>
+    <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Control/BatteryAlerts/BatteryAlertService.cs</comment>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>The controller speaker is muted or its volume is zero. Check Profile Editor &gt; Advanced &gt; Audio and the controller mute button.</value>
     <comment>Interface text. Preserve numbered placeholders and technical names. Used in: DS4Windows/DS4Control/BatteryAlerts/BatteryAlertService.cs</comment>

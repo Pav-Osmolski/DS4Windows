@@ -28,6 +28,13 @@ application directly to test its audio.
 missing, DS4Windows waits for it to return. You can still use **System audio**
 or an application for sound-derived vibration while the virtual device is missing.
 
+On DualSense and DualSense Edge over USB or Bluetooth, **Mix** lets active
+game rumble take priority and returns to audio-driven vibration when the motors
+stop. If a game keeps sending rumble during play, choose **Replace** to give
+Audio Haptics priority while the audio source is live. You can keep your
+preferred emulated controller and its button prompts. To compare with the
+game's own feedback, turn Audio Haptics off.
+
 For a wired DualSense, leave its physical playback device enabled in Windows
 so DS4Windows can send the generated vibration to the controller's actuators.
 Your regular speakers or headphones can stay the default playback device.

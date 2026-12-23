@@ -8539,6 +8539,12 @@
       "DS4Windows/DS4Control/BatteryAlerts/BatteryAlertService.cs"
     ]
   },
+  "UI_C7C2354F61B694E6": {
+    "source": "Increase Speaker volume in Profile Editor > Advanced > Audio.",
+    "files": [
+      "DS4Windows/DS4Control/BatteryAlerts/BatteryAlertService.cs"
+    ]
+  },
   "UI_92C0B64C3A3D57A0": {
     "source": "The controller speaker is muted or its volume is zero. Check Profile Editor > Advanced > Audio and the controller mute button.",
     "files": [

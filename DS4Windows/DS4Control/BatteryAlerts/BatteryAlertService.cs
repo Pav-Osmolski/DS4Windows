@@ -304,10 +304,16 @@ internal sealed class BatteryAlertService
             throw new BatteryAlertUnavailableException(global::DS4Windows.UiText.Get("This controller does not have a supported built-in speaker route. Select a headset or Windows audio device."));
         if (!Global.DualSenseEnableSpeakerOutput[slot] || hub.IsControllerHeadsetOnlyAudio(slot))
             throw new BatteryAlertUnavailableException(global::DS4Windows.UiText.Get("Enable 'Stream audio to controller' in Profile Editor > Advanced > Audio and turn off 'Headset only'."));
+        // Check the physical speaker independently of the emulated controller.
+        // A live VIIPER stream can still feed a muted speaker.
+        if (device is DualSenseDevice sense &&
+            (sense.IsBuiltInSpeakerSilent || Global.DualSenseSpeakerVolume[slot] == 0))
+            throw new BatteryAlertUnavailableException(global::DS4Windows.UiText.Get("The controller speaker is muted or its volume is zero. Check Profile Editor > Advanced > Audio and the controller mute button."));
+        if (device.DeviceType == InputDeviceType.DS4 && device.ConnectionType == ConnectionType.BT &&
+            (device.IsBluetoothSpeakerVolumeZero || Global.DualSenseSpeakerVolume[slot] == 0))
+            throw new BatteryAlertUnavailableException(global::DS4Windows.UiText.Get("Increase Speaker volume in Profile Editor > Advanced > Audio."));
         if (device is DualSenseDevice usb && usb.ConnectionType == ConnectionType.USB)
         {
-            if (!usb.EnableSpeakerOutput || usb.HeadsetOnlyAudio || usb.SpeakerVolume == 0)
-                throw new BatteryAlertUnavailableException(global::DS4Windows.UiText.Get("The controller speaker is muted or its volume is zero. Check Profile Editor > Advanced > Audio and the controller mute button."));
             // USB has a real Windows audio destination. Do not depend on recapturing
             // an announcement from the emulated endpoint just to play it physically.
             using var physicalEnumerator = new MMDeviceEnumerator();

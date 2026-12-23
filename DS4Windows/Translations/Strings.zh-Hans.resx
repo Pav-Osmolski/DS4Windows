@@ -4329,6 +4329,9 @@
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER设置需要注意</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>请在“配置文件编辑器 &gt; 高级 &gt; 音频”中调高扬声器音量。</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>控制器扬声器模糊或音量为零。检查配置文件编辑器 &gt; 高级 &gt; 音频和控制器模糊按钮。</value>
   </data>
