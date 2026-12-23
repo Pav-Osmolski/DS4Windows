@@ -7,6 +7,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.119](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.119) - 2026-12-23
+
+- **Browse button mappings in List or Tiles view.** Choose a view beside **Show live preview** in the Profile Editor. Tiles fit the available width in equal columns. List remains the default. Switching views keeps your selection, and DS4Windows remembers your choice across profiles and restarts.
+- Keep the controller selector clear of the heading in narrow windows, align wrapped Profile Editor buttons and use the compact scrollbar in both mapping views.
+- Refresh 18 [screenshots](docs/screenshots.md) and update the [Button Mapping guide](docs/profile-editor.md#button-mapping).
+
+See [PR #237](https://github.com/Pav-Osmolski/DS4Windows/pull/237). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
+
 ### [5.0.118](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.118) - 2026-12-23
 
 - **Keep Audio Haptics working when a game stops rumble.** DualSense and DualSense Edge over USB and Bluetooth can return to audio-driven vibration even if the game repeatedly sends zero-strength rumble. Use **Mix** to keep active game rumble or **Replace** to prioritise Audio Haptics. Thanks to [u/hecatonchires266](https://www.reddit.com/user/hecatonchires266/) for comparing emulation modes across several games.
