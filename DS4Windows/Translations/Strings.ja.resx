@@ -6993,6 +6993,9 @@ Backup : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>背面</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>割り当てをダブルクリックして動作を変更します。</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>リストで編集</value>
   </data>

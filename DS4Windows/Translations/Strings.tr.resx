@@ -7016,6 +7016,9 @@ backup için: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Arka görünüm</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Eylemi değiştirmek için eşlemeye çift tıklayın.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Listede düzenle</value>
   </data>

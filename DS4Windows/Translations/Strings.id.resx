@@ -7012,6 +7012,9 @@ Untuk backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Tampak belakang</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Klik dua kali pada pemetaan untuk mengubah tindakannya.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edit di daftar</value>
   </data>

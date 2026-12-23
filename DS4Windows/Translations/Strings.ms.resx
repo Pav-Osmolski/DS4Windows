@@ -7016,6 +7016,9 @@ Sokongan : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Pandangan belakang</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Klik dua kali pada pemetaan untuk menukar tindakannya.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edit dalam senarai</value>
   </data>

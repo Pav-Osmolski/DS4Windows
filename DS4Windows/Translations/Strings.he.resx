@@ -6992,6 +6992,9 @@
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>מבט אחורי</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>לחץ פעמיים על מיפוי כדי לשנות את הפעולה שלו.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>עריכה ברשימה</value>
   </data>

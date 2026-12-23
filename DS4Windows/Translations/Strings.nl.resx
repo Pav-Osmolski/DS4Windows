@@ -7021,6 +7021,9 @@ De backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Achteraanzicht</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Dubbelklik op een toewijzing om de actie te wijzigen.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Bewerken in de lijst</value>
   </data>

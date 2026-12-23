@@ -6993,6 +6993,9 @@ i backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Widok z tyłu</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Kliknij dwukrotnie przypisanie, aby zmienić jego działanie.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edytuj na liście</value>
   </data>

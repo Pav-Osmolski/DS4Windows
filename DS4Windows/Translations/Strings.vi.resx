@@ -6994,6 +6994,9 @@ Backup : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Mặt sau</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Nhấp đúp vào một ánh xạ để thay đổi hành động.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Chỉnh sửa trong danh sách</value>
   </data>

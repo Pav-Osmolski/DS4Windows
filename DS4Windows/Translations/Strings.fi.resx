@@ -7016,6 +7016,9 @@ Varmuuskopiointi : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Näkymä takaa</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Muuta määrityksen toimintoa kaksoisnapsauttamalla sitä.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Muokkaa luettelossa</value>
   </data>

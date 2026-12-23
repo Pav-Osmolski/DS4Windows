@@ -7021,6 +7021,9 @@ Backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Vista Traseira</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Clique duas vezes em um mapeamento para alterar sua ação.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Editar na Lista</value>
   </data>

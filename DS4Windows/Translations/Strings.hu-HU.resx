@@ -6990,6 +6990,9 @@ A háttérben: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Hátulnézet</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>A művelet módosításához kattintson duplán a hozzárendelésre.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Szerkesztés a listában</value>
   </data>

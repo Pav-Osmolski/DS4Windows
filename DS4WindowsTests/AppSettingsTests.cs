@@ -338,24 +338,28 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
-        public void AxisReadingsAreOptionalAndRememberBothChoicesAcrossRestarts()
+        public void EditorViewsDefaultToListAndHiddenReadingsAndRememberIndependentChoices()
         {
             var serializer = new XmlSerializer(typeof(AppSettingsDTO));
             using var legacyReader = new StringReader(appSettingsXml);
             var store = new BackingStore();
             ((AppSettingsDTO)serializer.Deserialize(legacyReader)).MapTo(store);
             Assert.IsFalse(store.showAxisReadings);
+            Assert.IsFalse(store.showMappingTiles);
+            foreach (bool tiles in new[] { true, false })
             foreach (bool visible in new[] { true, false })
             {
                 store.showAxisReadings = visible;
+                store.showMappingTiles = tiles;
                 var saved = new AppSettingsDTO();
                 saved.MapFrom(store);
                 using var writer = new StringWriter();
                 serializer.Serialize(writer, saved);
                 using var reader = new StringReader(writer.ToString());
-                store = new BackingStore { showAxisReadings = !visible };
+                store = new BackingStore { showAxisReadings = !visible, showMappingTiles = !tiles };
                 ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(store);
                 Assert.AreEqual(visible, store.showAxisReadings);
+                Assert.AreEqual(tiles, store.showMappingTiles);
             }
         }
 
