@@ -2837,7 +2837,8 @@ namespace DS4Windows.InputDevices
                         long publishStart = trace != null ? Stopwatch.GetTimestamp() : 0;
                         updated = pacer.UpdateRealtimeHapticsTemplate(
                             bluetoothRealtimeHapticsPublicationReport,
-                            PersistentBluetoothHapticsExpiryQpc);
+                            PersistentBluetoothHapticsExpiryQpc,
+                            trace?.ExperimentWindow(DeviceSlotNumber) ?? 0);
                         if (trace != null)
                         {
                             ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);

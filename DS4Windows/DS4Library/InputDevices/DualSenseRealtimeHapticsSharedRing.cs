@@ -15,7 +15,7 @@ namespace DS4Windows.InputDevices
     /// </summary>
     internal sealed class DualSenseRealtimeHapticsSharedRing : IDisposable
     {
-        internal const int Version = 3;
+        internal const int Version = 4;
         internal const int DefaultCapacity = 64;
         internal const int PayloadLength = 64;
         internal const int MaximumLatencyMilliseconds = 250;
@@ -42,7 +42,8 @@ namespace DS4Windows.InputDevices
         // presentation time, so a queued controller command cannot restore
         // HID-only mode after Audio Haptics has started.
         private const long DerivedAudioModeOffset = 64;
-        private const int HeaderLength = 72;
+        private const long ExperimentWindowOffset = 72;
+        private const int HeaderLength = 80;
 
         private const int SlotPublishedSequenceOffset = 0;
         private const int SlotEnqueuedQpcOffset = 8;
@@ -175,6 +176,14 @@ namespace DS4Windows.InputDevices
             });
         }
 
+        // Opt in only for the physical writer receiving this capture's
+        // native PCM. Ending or expiring the window immediately restores FIFO.
+        internal bool IsExperimentActive(long window) =>
+            window != 0 && view.ReadInt64(ExperimentWindowOffset) == window && DerivedAudioMode == null;
+
+        private bool previousSilent;
+        internal int BypassedSilence { get; private set; }
+        internal long PreparedAt => prepared ? preparedEnqueuedQpc : 0;
         internal bool HasPreparedGeneration => prepared;
         // One-based publication identities, not payload/nonzero heuristics.
         // A prepared slot has already passed the accepted-generation check.
@@ -220,7 +229,7 @@ namespace DS4Windows.InputDevices
         }
 
         internal bool Publish(byte[] source, int offset, int generation,
-            long expiryQpc, long enqueuedAtQpc)
+            long expiryQpc, long enqueuedAtQpc, long experimentWindow = 0)
         {
             if (source == null || offset < 0 ||
                 offset + PayloadLength > source.Length)
@@ -256,6 +265,7 @@ namespace DS4Windows.InputDevices
                         int slotIndex = (int)(writeSequence & (capacity - 1));
                         long slotOffset = HeaderLength +
                             (long)slotIndex * SlotStride;
+                        view.Write(ExperimentWindowOffset, experimentWindow);
                         view.Write(slotOffset + SlotEnqueuedQpcOffset,
                             enqueuedAtQpc);
                         view.Write(slotOffset + SlotExpiryQpcOffset,
@@ -288,7 +298,7 @@ namespace DS4Windows.InputDevices
             return false;
         }
 
-        internal bool PrepareForPresentation(byte[] report, long nowQpc)
+        internal bool PrepareForPresentation(byte[] report, long nowQpc, bool fastRear = false)
         {
             if (report == null ||
                 DualSenseBluetoothAudioPacer.RealtimeHapticsDataOffset +
@@ -301,7 +311,8 @@ namespace DS4Windows.InputDevices
 
             lock (consumerLock)
             {
-                if (TryPrepareLocked(nowQpc, out bool empty))
+                BypassedSilence = 0;
+                if (TryPrepareLocked(nowQpc, out bool empty, fastRear))
                 {
                     ApplyPrepared(report);
                     return true;
@@ -328,7 +339,7 @@ namespace DS4Windows.InputDevices
             }
         }
 
-        private bool TryPrepareLocked(long nowQpc, out bool empty)
+        private bool TryPrepareLocked(long nowQpc, out bool empty, bool fastRear = false)
         {
             empty = false;
             if (prepared)
@@ -412,6 +423,22 @@ namespace DS4Windows.InputDevices
                 recovering = false;
                 view.ReadArray(slotOffset + SlotPayloadOffset,
                     preparedPayload, 0, PayloadLength);
+                // Only compress repeated, completely silent rear samples.
+                // Keep the first authored stop, the last available block, every
+                // non-zero sample and any block already bound for a HID retry.
+                // Never skip forward into a different lifecycle generation.
+                if (fastRear && previousSilent && depth > 1 && BypassedSilence < 8 &&
+                    !preparedPayload.AsSpan().ContainsAnyExcept((byte)0))
+                {
+                    long next = HeaderLength + ((readSequence + 1) & (capacity - 1)) * SlotStride;
+                    if (view.ReadInt64(next + SlotPublishedSequenceOffset) == readSequence + 2 &&
+                        view.ReadInt32(next + SlotGenerationOffset) == acceptedGeneration)
+                    {
+                        AdvanceRead(readSequence);
+                        BypassedSilence++;
+                        continue;
+                    }
+                }
                 preparedSequence = readSequence;
                 preparedEnqueuedQpc = queuedAt;
                 preparedExpiryQpc = expiry;
@@ -460,6 +487,7 @@ namespace DS4Windows.InputDevices
                 }
 
                 AdvanceRead(preparedSequence);
+                previousSilent = !preparedPayload.AsSpan().ContainsAnyExcept((byte)0);
                 committedSequence = preparedSequence + 1;
                 committedEnqueuedQpc = preparedEnqueuedQpc;
                 Array.Clear(preparedPayload, 0, preparedPayload.Length);
@@ -474,6 +502,7 @@ namespace DS4Windows.InputDevices
             lock (consumerLock)
             {
                 acceptedGeneration = generation;
+                previousSilent = false;
                 prepared = false;
                 preparedEnqueuedQpc = 0;
                 preparedExpiryQpc = 0;

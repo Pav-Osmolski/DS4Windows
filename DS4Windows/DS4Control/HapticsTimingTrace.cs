@@ -3,6 +3,8 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Text;
 using System.Threading;
 using NAudio.Wave;
 
@@ -33,7 +35,7 @@ internal sealed class HapticsTimingTrace
         UsbHidMotorWrite, BluetoothRearPublished, UsbLoopbackOnset, UsbRenderOnset,
         ControllerMotion, BluetoothControllerBuffer, BluetoothPresented, BluetoothBackpressure,
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
-        ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten,
+        ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten, RearQueue, ProbeFailure,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -56,12 +58,17 @@ internal sealed class HapticsTimingTrace
         }
     }
 
-    internal static HapticsTimingTrace Start()
+    private int experimentalSlot = -1;
+    internal long ExperimentWindow(int slot) => slot == experimentalSlot && slot >= 0 ? startedAt : 0;
+    internal bool ExperimentEnabled => experimentalSlot >= 0;
+
+    internal static HapticsTimingTrace Start(int experimentalSlot = -1)
     {
         var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp());
         if (Interlocked.CompareExchange(ref current, trace, null) != null)
             throw new InvalidOperationException("Save the previous capture first.");
         trace.bridgeCursor = HapticsTimingBridge.Begin(trace.startedAt, trace.expiresAt);
+        if (trace.bridgeCursor >= 0) trace.experimentalSlot = experimentalSlot;
         return trace;
     }
 
@@ -150,6 +157,7 @@ internal sealed class HapticsTimingTrace
         WaveFormat format, int bufferedFrames, long frameOffset = 0)
     {
         if (format.Channels != 4 || format.BlockAlign <= 0) return;
+        format = DualSenseUsbHapticsPlayback.Standard(format);
         int length = block.Length / format.BlockAlign;
         int sampleSize = format.BitsPerSample / 8;
         int first = -1;
@@ -226,6 +234,8 @@ internal sealed class HapticsTimingTrace
         file.WriteLine("# SystemPressure: A=RAM used %, B=available MiB, C=commit used MiB, D=commit limit MiB. SystemCpu: A=CPU busy, B=DPC, C=interrupt percent x100, D=pages read/sec.");
         file.WriteLine("# GameCpu/BrokerCpu: A=cores busy x100, B=working set MiB, C=private MiB, D=threads, sequence=PID. GamePages: A=process page faults total, B/C=read/write MiB.");
         file.WriteLine("# ProbeSource: A=burst index, B=sample rate, C=frames, sequence=sample offset. VirtualEndpoint: A/B=rear peaks, C=frames, D=first active sample frame.");
+        file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
+        file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
         file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");
         file.WriteLine("ms,stage,controller,a,b,c,d,sequence,related_ms,pid,tid");
         foreach (Row row in combined)
@@ -234,6 +244,72 @@ internal sealed class HapticsTimingTrace
             file.WriteLine(FormattableString.Invariant(
                 $"{Ms(row.Timestamp):F3},{row.Stage},{row.Controller},{row.A},{row.B},{row.C},{row.D},{row.Sequence},{related},{row.Pid},{row.Thread}"));
         }
+    }
+
+    // Offline only. Compare sustained high-frequency acceleration with the
+    // quiet interval before each burst, not a button press or HID completion.
+    internal string ProbeSummary()
+    {
+        var probes = rows.Take(count).Where(r => r.Stage == Stage.ProbeSource).ToArray();
+        if (probes.Length == 0) return "";
+        var summary = new StringBuilder("Motion estimates are relative to the first active virtual endpoint callback. Movement can contaminate them.\n");
+        var events = rows.Take(count).Where(r => r.Stage is Stage.ControllerMotion or Stage.VirtualEndpoint)
+            .OrderBy(r => r.Timestamp).ToArray();
+        foreach (var probe in probes)
+        {
+            summary.Append($"Pulse {probe.A}: ");
+            var onset = events.FirstOrDefault(r => r.Stage == Stage.VirtualEndpoint &&
+                r.Controller == probe.Controller && r.Timestamp >= probe.Timestamp &&
+                r.Timestamp - probe.Timestamp < Stopwatch.Frequency / 2 && r.D >= 0 &&
+                Math.Max(r.A, r.B) >= 10);
+            if (onset.Timestamp == 0)
+            {
+                summary.AppendLine("no matching rear audio");
+                continue;
+            }
+
+            const int width = 24;
+            var levels = new List<double>[30]; // ten baseline windows, twenty response windows
+            for (int i = 0; i < levels.Length; i++) levels[i] = new();
+            Row older = default, last = default;
+            foreach (var row in events)
+            {
+                if (row.Stage != Stage.ControllerMotion || row.Controller != probe.Controller) continue;
+                int index = 10 + (int)Math.Floor((Ms(last.Timestamp) - Ms(onset.Timestamp)) / width);
+                if (index >= levels.Length) break;
+                if (index >= 0 && older.Timestamp != 0 &&
+                    row.Timestamp - last.Timestamp < Stopwatch.Frequency / 80 &&
+                    last.Timestamp - older.Timestamp < Stopwatch.Frequency / 80)
+                {
+                    double x = row.A - 2.0 * last.A + older.A;
+                    double y = row.B - 2.0 * last.B + older.B;
+                    double z = row.C - 2.0 * last.C + older.C;
+                    levels[index].Add(Math.Sqrt(x * x + y * y + z * z));
+                }
+                older = last;
+                last = row;
+            }
+            // Median filters a single knock. Require consecutive active
+            // windows rather than treating a solitary spike as a vibration.
+            double[] energy = levels.Select(v => v.Count < 4 ? -1 : v.Order().ElementAt(v.Count / 2)).ToArray();
+            var baseline = energy.Take(10).Where(x => x >= 0).Order().ToArray();
+            if (baseline.Length < 6)
+            {
+                summary.AppendLine("insufficient baseline motion samples");
+                continue;
+            }
+            double threshold = Math.Max(150, 4 * baseline[baseline.Length / 2]);
+            int match = -1;
+            for (int i = 10; i + 1 < energy.Length; i++)
+            {
+                if (energy[i] <= threshold || energy[i + 1] <= threshold) continue;
+                match = i;
+                break;
+            }
+            summary.AppendLine(match < 0 ? "no sustained motion detected" :
+                $"estimated motion onset window {(match - 10) * width}-{(match - 9) * width} ms");
+        }
+        return summary.ToString();
     }
 
     private double Ms(long timestamp) => (timestamp - startedAt) * 1000.0 / Stopwatch.Frequency;

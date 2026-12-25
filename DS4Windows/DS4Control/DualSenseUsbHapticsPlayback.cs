@@ -47,7 +47,7 @@ internal sealed class DualSenseUsbHapticsPlayback
     internal static WaveFormat Standard(WaveFormat format) =>
         format is WaveFormatExtensible extensible ? extensible.AsStandardWaveFormat() : format;
 
-    private static void Validate(WaveFormat format)
+    internal static void Validate(WaveFormat format)
     {
         if (format.Channels != 4 || format.SampleRate < 8000 || format.SampleRate > 192000 ||
             !((format.Encoding == WaveFormatEncoding.IeeeFloat && format.BitsPerSample == 32) ||
@@ -127,7 +127,9 @@ internal sealed class DualSenseUsbHapticsPlayback
         return float.IsFinite(value) ? Math.Clamp(value, -1, 1) : 0;
     }
 
-    private void Store(int offset, float value)
+    private void Store(int offset, float value) => StoreSample(output, offset, value, target);
+
+    internal static void StoreSample(byte[] output, int offset, float value, WaveFormat target)
     {
         value = float.IsFinite(value) ? Math.Clamp(value, -1, 1) : 0;
         if (target.Encoding == WaveFormatEncoding.IeeeFloat)

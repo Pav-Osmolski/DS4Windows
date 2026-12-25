@@ -1371,7 +1371,7 @@ namespace DS4Windows.InputDevices
         /// but the haptics edge no longer waits behind the host reservoir.
         /// </summary>
         public bool UpdateRealtimeHapticsTemplate(
-            byte[] latestCombinedReport, long hapticsExpiryQpc)
+            byte[] latestCombinedReport, long hapticsExpiryQpc, long experimentWindow = 0)
         {
             if (latestCombinedReport == null ||
                 latestCombinedReport.Length != ReportLength || !IsRunning)
@@ -1402,7 +1402,7 @@ namespace DS4Windows.InputDevices
             // touching that independent scheduling plane.
             return realtimeHaptics.Publish(latestCombinedReport,
                 RealtimeHapticsDataOffset, generation, hapticsExpiryQpc,
-                Stopwatch.GetTimestamp());
+                Stopwatch.GetTimestamp(), experimentWindow);
         }
 
         private bool UpdateTemplateCore(byte[] latestCombinedReport,
@@ -4807,8 +4807,17 @@ namespace DS4Windows.InputDevices
                                 // interval after template/state composition.
                                 // A rejected HID write retains this report. The rear
                                 // block can be rebased if its age budget expires.
+                                long window = HapticsTimingBridge.ActiveAt(presentedAt);
+                                bool fastRear = realtimeHaptics.IsExperimentActive(window);
+                                int rearDepth = window == 0 ? 0 : realtimeHaptics.Count;
                                 bool realRearBlock = realtimeHaptics.PrepareForPresentation(
-                                    item.Report, presentedAt);
+                                    item.Report, presentedAt, fastRear);
+                                if (window != 0)
+                                    HapticsTimingBridge.Record(window, presentedAt,
+                                        HapticsTimingTrace.Stage.RearQueue, realtimeHaptics.PreparedSequence,
+                                        rearDepth, realtimeHaptics.BypassedSilence,
+                                        realRearBlock ? 1 : 0, fastRear ? 1 : 0,
+                                        realtimeHaptics.PreparedAt);
                                 pcmTakesOverSettingsRumble = realRearBlock &&
                                     settingsRumbleMayYieldToPcm &&
                                     realtimeHaptics.PreparedSequence > settingsRumbleMediaWatermark;
@@ -5488,6 +5497,13 @@ namespace DS4Windows.InputDevices
 
             private long UpdateRearHapticsDeferral(long nowQpc)
             {
+                // In the experiment a missing rear block must never stall the
+                // front speaker clock. Bind at final presentation, after HID credit.
+                if (realtimeHaptics.IsExperimentActive(HapticsTimingBridge.ActiveAt(nowQpc)))
+                {
+                    rearHapticsUnderrunGate.Reset();
+                    return rearHapticsDeferralDeadlineQpc = 0;
+                }
                 bool ready = realtimeHaptics.TryPrepareCurrentGeneration(nowQpc,
                     out bool empty, out long committedSequence, out long committedEnqueuedQpc);
                 rearHapticsDeferralDeadlineQpc = rearHapticsUnderrunGate.Update(

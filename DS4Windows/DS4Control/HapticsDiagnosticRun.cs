@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using DS4Windows.InputDevices;
@@ -20,10 +21,15 @@ internal sealed class HapticsDiagnosticRun
     private readonly string connection;
     private readonly int initialBattery;
     private string endpointStatus = "Virtual audio endpoint unavailable.";
-    internal HapticsTimingTrace Trace { get; } = HapticsTimingTrace.Start();
+    internal HapticsTimingTrace Trace { get; }
+    private enum ProbeStep { None, Locate, Format, Initialize, Prime, Start, Stream, Drain, Stop, Finished }
+    private ProbeStep probeStep;
+    private string probeStatus = "Game capture";
+    private string probeFormat = "Unavailable";
 
-    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort)
+    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment)
     {
+        Trace = HapticsTimingTrace.Start(experiment ? slot : -1);
         this.slot = slot;
         this.virtualPort = virtualPort;
         model = device.HapticsDiagnosticIdentity;
@@ -86,31 +92,92 @@ internal sealed class HapticsDiagnosticRun
         { endpointStatus = $"Virtual endpoint capture unavailable ({error.GetType().Name})."; }
     }
 
-    internal Task PlayProbeAsync() => Task.Run(async () =>
+    // Render the actual endpoint mix format. WasapiOut can ask Windows to
+    // resample/remap the plain four-channel float provider before playback.
+    // Never fall back to system speakers or change a Windows audio setting.
+    internal Task<string> PlayProbeAsync() => Task.Run(() =>
     {
+        try
+        {
+            PlayProbe();
+            probeStep = ProbeStep.Finished;
+            probeStatus = "Playback completed";
+            return null;
+        }
+        catch (Exception error)
+        {
+            probeStatus = Failure(probeStep.ToString(), error);
+            Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ProbeFailure,
+                slot, (int)probeStep, error.HResult);
+            return probeStatus;
+        }
+    });
+
+    // Avoid putting exception text containing paths or endpoint IDs in exports.
+    internal static string Failure(string step, Exception error) =>
+        $"{step} failed ({error.GetType().Name}, 0x{error.HResult:X8})";
+
+    private void PlayProbe()
+    {
+        probeStep = ProbeStep.Locate;
         using var enumerator = new MMDeviceEnumerator();
         using var endpoint = DualSenseUsbHapticsPassthrough.FindVirtualEndpoint(enumerator, virtualPort);
-        if (endpoint == null) throw new InvalidOperationException("The virtual DualSense playback endpoint is unavailable.");
+        if (endpoint == null) throw new InvalidOperationException("No matching virtual audio device.");
+        probeStep = ProbeStep.Format;
         using var client = endpoint.AudioClient;
-        var format = client.MixFormat;
-        using var output = new WasapiOut(endpoint, AudioClientShareMode.Shared, true, 20);
-        var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        output.PlaybackStopped += (_, args) =>
+        var mix = client.MixFormat;
+        var format = DualSenseUsbHapticsPlayback.Standard(mix);
+        probeFormat = $"{format.Channels} channels, {format.SampleRate} Hz, {format.Encoding} {format.BitsPerSample} bit";
+        DualSenseUsbHapticsPlayback.Validate(format);
+        if (mix.BlockAlign != format.BlockAlign) throw new NotSupportedException();
+        probeStep = ProbeStep.Initialize;
+        client.Initialize(AudioClientShareMode.Shared, AudioClientStreamFlags.None,
+            TimeSpan.FromMilliseconds(40).Ticks, 0, mix, Guid.Empty);
+        using var render = client.AudioRenderClient;
+        int capacity = client.BufferSize;
+        var source = new PulseSource(format, Trace, slot);
+        var samples = new float[capacity * 4];
+        var bytes = new byte[capacity * format.BlockAlign];
+        int remaining = 8 * format.SampleRate;
+        void Fill(int requested)
         {
-            if (args.Exception is { } error) finished.TrySetException(error);
-            else finished.TrySetResult();
-        };
-        output.Init(new PulseSource(format, Trace, slot));
-        output.Play();
-        try { await finished.Task.WaitAsync(TimeSpan.FromSeconds(15), cancellation.Token).ConfigureAwait(false); }
-        finally { output.Stop(); }
-    });
+            int frames = source.Render(samples, bytes, format, Math.Min(requested, remaining));
+            if (frames <= 0) throw new InvalidOperationException("Empty output buffer.");
+            IntPtr dest = render.GetBuffer(frames);
+            try { Marshal.Copy(bytes, 0, dest, frames * format.BlockAlign); }
+            catch { render.ReleaseBuffer(0, AudioClientBufferFlags.Silent); throw; }
+            render.ReleaseBuffer(frames, AudioClientBufferFlags.None);
+            remaining -= frames;
+        }
+
+        probeStep = ProbeStep.Prime;
+        Fill(capacity);
+        probeStep = ProbeStep.Start;
+        client.Start();
+        try
+        {
+            var elapsed = Stopwatch.StartNew();
+            while (true)
+            {
+                probeStep = remaining == 0 ? ProbeStep.Drain : ProbeStep.Stream;
+                cancellation.Token.ThrowIfCancellationRequested();
+                if (elapsed.Elapsed > TimeSpan.FromSeconds(15)) throw new TimeoutException();
+                int pending = client.CurrentPadding;
+                if (remaining == 0 && pending == 0) break;
+                if (remaining > 0 && pending < capacity) Fill(capacity - pending);
+                Thread.Sleep(2);
+            }
+            probeStep = ProbeStep.Stop;
+        }
+        finally { client.Stop(); }
+    }
 
     internal async Task SaveAsync(string path)
     {
         Trace.Stop(Stopwatch.GetTimestamp());
         cancellation.Cancel();
-        await observations.ConfigureAwait(false);
+        try { await observations.ConfigureAwait(false); }
+        catch (Exception error) { endpointStatus += " " + Failure("Observation", error); }
         await Task.Run(() =>
         {
             File.WriteAllText(Path.ChangeExtension(path, ".txt"),
@@ -118,6 +185,9 @@ internal sealed class HapticsDiagnosticRun
                 $"Windows {Environment.OSVersion.Version}; logical processors {Environment.ProcessorCount}\n" +
                 $"Physical controller {model}; transport {connection}; controller slot {slot + 1}; initial battery {initialBattery}%\n" +
                 $"Virtual endpoint: {endpointStatus}\n" +
+                $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
+                $"Probe: {probeStatus}. Format: {probeFormat}.\n" +
+                Trace.ProbeSummary() +
                 $"Bundled VIIPER {ViiperSetupManager.SupportedViiperReleaseTag}\n" +
                 $"Bluetooth adapters (model | driver | date):\n{HapticsSystemTelemetry.DescribeBluetoothDrivers()}\n" +
                 "Game process sampling covers the foreground Phantom Blade Zero and Returnal processes. Negative metrics are unavailable.\n" +
@@ -168,6 +238,15 @@ internal sealed class HapticsDiagnosticRun
                 throw new InvalidOperationException("The virtual DualSense endpoint must expose four channels.");
             this.trace = trace;
             this.slot = slot;
+        }
+
+        internal int Render(float[] samples, byte[] bytes, WaveFormat format, int frames)
+        {
+            int count = Read(samples, 0, frames * 4);
+            int stride = format.BitsPerSample / 8;
+            for (int i = 0; i < count; i++)
+                DualSenseUsbHapticsPlayback.StoreSample(bytes, i * stride, samples[i], format);
+            return count / 4;
         }
 
         public override int Read(float[] buffer, int offset, int count)

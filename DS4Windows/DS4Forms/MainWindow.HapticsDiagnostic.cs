@@ -44,9 +44,13 @@ public partial class MainWindow
         }
         diagnosticFolder ??= Path.Combine(App.LogDirectory, $"Haptics-164-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
         Directory.CreateDirectory(diagnosticFolder);
+        bool experiment = hapticsFastMenuItem.IsChecked && device.getConnectionType() == ConnectionType.BT;
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment);
+        string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
         diagnosticRunPath = Path.Combine(diagnosticFolder,
-            $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}.csv");
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort);
+            $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
+        hapticsFastMenuItem.IsEnabled = false;
+        hapticsExportMenuItem.IsEnabled = false;
         hapticsTraceMenuItem.Header = "Save haptics capture";
         hapticsPulseMenuItem.IsEnabled = false;
         hapticsWindowsMenuItem.IsEnabled = false;
@@ -116,7 +120,8 @@ public partial class MainWindow
         {
             if (!StartHapticsDiagnostic(false)) return;
             var started = diagnosticRun;
-            logActionStatus.Text = "Capturing for up to 60 seconds. Return to the game, then save the capture here.";
+            logActionStatus.Text = (started.Trace.ExperimentEnabled ? "Experimental Bluetooth" : "Standard") +
+                " capture for up to 60 seconds. Return to the game, then save the capture here.";
             await Task.Delay(TimeSpan.FromSeconds(HapticsTimingTrace.DurationSeconds));
             if (ReferenceEquals(diagnosticRun, started))
                 logActionStatus.Text = "Capture ended. Choose Save haptics capture.";
@@ -134,17 +139,19 @@ public partial class MainWindow
             hapticsTraceMenuItem.IsEnabled = false;
             logActionStatus.Text = "Playing three short pulses through the virtual DualSense. Leave the controller on the table.";
             await Task.Delay(1200);
-            await started.PlayProbeAsync();
-            await SaveHapticsDiagnosticAsync();
+            string failure = await started.PlayProbeAsync();
+            await SaveHapticsDiagnosticAsync(failure);
         }
         catch (Exception error)
         {
             hapticsTraceMenuItem.IsEnabled = true;
-            logActionStatus.Text = $"Pulse playback could not finish. You can save the capture. {error.Message}";
+            if (diagnosticRun != null)
+                await SaveHapticsDiagnosticAsync(HapticsDiagnosticRun.Failure("Probe", error));
+            else logActionStatus.Text = $"Cannot start pulse capture. {error.Message}";
         }
     }
 
-    private async Task SaveHapticsDiagnosticAsync()
+    private async Task SaveHapticsDiagnosticAsync(string failure = null)
     {
         hapticsTraceMenuItem.IsEnabled = false;
         try
@@ -154,10 +161,13 @@ public partial class MainWindow
             string windowsStatus = await windowsSave;
             diagnosticRun = null;
             hapticsTraceMenuItem.Header = "Start haptics capture";
+            hapticsFastMenuItem.IsEnabled = true;
             hapticsPulseMenuItem.IsEnabled = true;
             hapticsWindowsMenuItem.IsEnabled = true;
             hapticsExportMenuItem.IsEnabled = true;
-            logActionStatus.Text = "Capture saved. When all comparisons are done, choose Export diagnostic ZIP. " + windowsStatus;
+            logActionStatus.Text = failure == null
+                ? "Capture saved. When all comparisons are done, choose Export diagnostic ZIP. " + windowsStatus
+                : $"Pulse playback could not finish. {failure}. Diagnostic data saved. Choose Export diagnostic ZIP.";
         }
         catch (Exception error) { logActionStatus.Text = $"Could not save capture. Retry Save haptics capture. {error.Message}"; }
         finally { hapticsTraceMenuItem.IsEnabled = true; }
