@@ -124,6 +124,80 @@ public class HapticsExperimentTests
     }
 
     [TestMethod]
+    public void PlayoutIsLocalToOneWriterAndOneCapture()
+    {
+        using var sender = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var receiver = DualSenseRealtimeHapticsSharedRing.OpenConsumer(sender.MapName,
+            sender.SpaceAvailableName, sender.StopRequestedName, sender.Capacity);
+        using var other = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        const long window = 1234567890;
+        CollectionAssert.AreEqual(new byte[] {128, 96, 80, 64, 48, 32, 128}, HapticsPlayout.Sweep(true));
+        CollectionAssert.AreEqual(new byte[] {128}, HapticsPlayout.Sweep(false));
+        foreach (byte depth in HapticsPlayout.Sweep(true))
+        {
+            sender.SelectPlayout(window, depth);
+            Assert.AreEqual(depth, receiver.PlayoutDepth(window));
+            Assert.AreEqual((byte)128, receiver.PlayoutDepth(0));
+            Assert.AreEqual((byte)128, receiver.PlayoutDepth(window + 1));
+            Assert.AreEqual((byte)128, other.PlayoutDepth(window));
+            Assert.IsFalse(receiver.IsExperimentActive(window));
+        }
+        sender.SelectPlayout(window, 31);
+        Assert.AreEqual((byte)128, receiver.PlayoutDepth(window));
+    }
+
+    [TestMethod]
+    [DataRow(false, false, "1/1 measured")]
+    [DataRow(true, false, "0/1 measured")]
+    [DataRow(false, true, "0/1 measured")]
+    public void MotionEstimatorHandlesClockWrapBatchingAndRejectsGaps(bool gap, bool moving, string expected)
+    {
+        long At(int ms) => Stopwatch.Frequency * ms / 1000;
+        var trace = new HapticsTimingTrace(0, 500);
+        trace.Record(At(950), HapticsTimingTrace.Stage.ProbeSource, 0, 1);
+        trace.Record(At(1000), HapticsTimingTrace.Stage.VirtualEndpoint, 0, 123, 123);
+        trace.Record(At(1004), HapticsTimingTrace.Stage.UsbRenderPull, 0, 123, 123);
+        for (int ms = 600; ms < 1500; ms += 4)
+        {
+            if (gap && ms >= 1070 && ms < 1160) continue;
+            int signal = moving || ms >= 1096 ? (ms % 8 == 0 ? 700 : -700) : 0;
+            trace.Record(At((ms + 15) / 16 * 16), HapticsTimingTrace.Stage.ControllerMotion, 0,
+                signal, sequence: unchecked((uint)((ms - 1048) * 3000)));
+        }
+        trace.Stop(At(1510));
+        var measured = trace.Analyze("example", false, 128, default, false);
+        StringAssert.Contains(measured.Summary, expected);
+        if (!gap && !moving) StringAssert.Contains(measured.Summary, "92.0 ms");
+    }
+
+    [TestMethod]
+    public void ComparisonRejectsWrongWireDepthAndPreservesFailureReport()
+    {
+        var trace = new HapticsTimingTrace(0, 10);
+        trace.Record(1, HapticsTimingTrace.Stage.MediaHeader, 0, 0x36, 128, 254, 255);
+        trace.Record(2, HapticsTimingTrace.Stage.MediaHeader, 0, 0x36, 128, 254, 0);
+        trace.Stop(3);
+        var result = trace.Analyze("run-test", true, 64, default, false);
+        Assert.IsTrue(result.StopSweep);
+        StringAssert.Contains(result.Csv, "unverified depth");
+        var error = trace.Analyze("run-bad", true, 128, new(0,0,1,1), false);
+        Assert.IsTrue(error.StopSweep);
+        StringAssert.Contains(error.Details, "Counter breaks: 0");
+        string folder = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            HapticsPlayout.WriteReport(folder, new[] { result });
+            HapticsPlayout.WriteReport(folder, new[] { result, error });
+            using var zip = System.IO.Compression.ZipFile.OpenRead(HapticsDiagnosticRun.Export(folder));
+            using var file = new StreamReader(zip.GetEntry("comparison.csv").Open());
+            var lines = file.ReadToEnd().TrimEnd().Split('\n');
+            Assert.AreEqual(3, lines.Length);
+            Assert.IsTrue(lines.All(l => l.Split(',').Length == lines[0].Split(',').Length));
+        }
+        finally { File.Delete(folder + ".zip"); Directory.Delete(folder, true); }
+    }
+
+    [TestMethod]
     [DataRow(true, true, "96-120 ms")]
     [DataRow(false, true, "no sustained motion")]
     [DataRow(true, false, "no matching rear audio")]
@@ -133,6 +207,7 @@ public class HapticsExperimentTests
         var trace = new HapticsTimingTrace(0, 500);
         trace.Record(At(950), HapticsTimingTrace.Stage.ProbeSource, 0, 1);
         if (sound) trace.Record(At(1000), HapticsTimingTrace.Stage.VirtualEndpoint, 0, 123, 123);
+        trace.Record(At(1004), HapticsTimingTrace.Stage.UsbRenderPull, 0, 123, 123);
         for (int ms = 600; ms < 1500; ms += 4)
         {
             int signal = motion && ms >= 1096 ? (ms % 8 == 0 ? 500 : -500) : 0;

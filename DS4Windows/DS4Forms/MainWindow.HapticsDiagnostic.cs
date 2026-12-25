@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Windows.Controls;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -17,7 +19,21 @@ public partial class MainWindow
     private HapticsWindowsTrace windowsHapticsTrace;
     private Task<string> windowsTraceSave;
 
-    private bool StartHapticsDiagnostic(bool pulse)
+    private readonly List<HapticsResult> diagnosticResults = new();
+    private byte selectedDepth = HapticsPlayout.Default;
+    private bool benchmarking;
+    private bool stopBenchmark;
+
+    private void HapticsDepth_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem selected || !byte.TryParse(selected.Tag as string, out byte depth) ||
+            !HapticsPlayout.Valid(depth)) return;
+        selectedDepth = depth;
+        foreach (MenuItem item in hapticsDepthMenuItem.Items)
+            item.IsChecked = item == selected;
+    }
+
+    private bool StartHapticsDiagnostic(bool pulse, byte? benchmarkDepth = null)
     {
         var hub = App.rootHub;
         if (hub?.running != true)
@@ -44,11 +60,16 @@ public partial class MainWindow
         }
         diagnosticFolder ??= Path.Combine(App.LogDirectory, $"Haptics-164-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
         Directory.CreateDirectory(diagnosticFolder);
-        bool experiment = hapticsFastMenuItem.IsChecked && device.getConnectionType() == ConnectionType.BT;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment);
+        bool bt = device.getConnectionType() == ConnectionType.BT;
+        bool experiment = !benchmarking && hapticsFastMenuItem.IsChecked && bt;
+        byte depth = bt ? benchmarkDepth ?? selectedDepth : HapticsPlayout.Default;
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, depth);
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
+        if (bt) mode += $"-depth{depth}";
         diagnosticRunPath = Path.Combine(diagnosticFolder,
             $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
+        hapticsDepthMenuItem.IsEnabled = false;
+        hapticsBenchMenuItem.IsEnabled = benchmarking;
         hapticsFastMenuItem.IsEnabled = false;
         hapticsExportMenuItem.IsEnabled = false;
         hapticsTraceMenuItem.Header = "Save haptics capture";
@@ -129,6 +150,76 @@ public partial class MainWindow
         catch (Exception error) { logActionStatus.Text = $"Could not start capture. {error.Message}"; }
     }
 
+    private async void HapticsBench_Click(object sender, RoutedEventArgs e)
+    {
+        if (benchmarking)
+        {
+            stopBenchmark = true;
+            logActionStatus.Text = "Stopping after this pulse set.";
+            return;
+        }
+        await BenchmarkAsync();
+    }
+
+    private async Task BenchmarkAsync()
+    {
+        if (diagnosticRun != null || benchmarking) return;
+        var devices = App.rootHub?.DS4Controllers.OfType<DualSenseDevice>().ToArray();
+        if (devices?.Length != 1)
+        {
+            logActionStatus.Text = "Connect one DualSense or DualSense Edge.";
+            return;
+        }
+        var device = devices[0];
+        var transport = device.getConnectionType();
+        bool bt = transport == ConnectionType.BT;
+        var sweep = HapticsPlayout.Sweep(bt);
+        benchmarking = true;
+        stopBenchmark = false;
+        hapticsBenchMenuItem.Header = "Stop after current pulse set";
+        try
+        {
+            for (int index = 0; index < sweep.Length; index++)
+            {
+                if (stopBenchmark || !App.rootHub.DS4Controllers.Contains(device) ||
+                    transport != device.getConnectionType())
+                {
+                    logActionStatus.Text = "Benchmark interrupted. Completed captures are available to export.";
+                    return;
+                }
+                if (!StartHapticsDiagnostic(true, sweep[index])) return;
+                var run = diagnosticRun;
+                hapticsTraceMenuItem.IsEnabled = false;
+                string label = bt ? $"Bluetooth depth {sweep[index]}" : "USB baseline";
+                logActionStatus.Text = $"{label} ({index+1}/{sweep.Length}). Leave the controller on the table.";
+                await Task.Delay(1200);
+                if (!App.rootHub.DS4Controllers.Contains(device) || transport != device.getConnectionType())
+                    throw new InvalidOperationException("Controller disconnected.");
+                string failure = await run.PlayProbeAsync();
+                await SaveHapticsDiagnosticAsync(failure);
+                if (diagnosticRun != null || failure != null) return;
+                if (run.Result.StopSweep || stopBenchmark || !App.rootHub.DS4Controllers.Contains(device))
+                {
+                    logActionStatus.Text = $"Benchmark stopped at {label}. {run.Result.Summary}. Export diagnostic ZIP for details.";
+                    return;
+                }
+            }
+            logActionStatus.Text = "Benchmark complete. Choose Export diagnostic ZIP and open comparison.csv.";
+        }
+        catch (Exception error)
+        {
+            if (diagnosticRun != null) await SaveHapticsDiagnosticAsync(HapticsDiagnosticRun.Failure("Benchmark", error));
+            else logActionStatus.Text = $"Benchmark stopped. {error.Message}";
+        }
+        finally
+        {
+            benchmarking = false;
+            hapticsBenchMenuItem.Header = "Benchmark grip latency";
+            hapticsBenchMenuItem.IsEnabled = diagnosticRun == null;
+            hapticsTraceMenuItem.IsEnabled = true;
+        }
+    }
+
     private async void HapticsPulseBtn_Click(object sender, RoutedEventArgs e)
     {
         if (diagnosticRun != null) return;
@@ -158,15 +249,20 @@ public partial class MainWindow
         {
             var windowsSave = StopWindowsHapticsTraceAsync();
             await diagnosticRun.SaveAsync(diagnosticRunPath);
+            var result = diagnosticRun.Result;
+            diagnosticResults.Add(result);
             string windowsStatus = await windowsSave;
             diagnosticRun = null;
             hapticsTraceMenuItem.Header = "Start haptics capture";
+            hapticsDepthMenuItem.IsEnabled = true;
+            hapticsBenchMenuItem.IsEnabled = true;
             hapticsFastMenuItem.IsEnabled = true;
             hapticsPulseMenuItem.IsEnabled = true;
             hapticsWindowsMenuItem.IsEnabled = true;
             hapticsExportMenuItem.IsEnabled = true;
+            HapticsPlayout.WriteReport(diagnosticFolder, diagnosticResults);
             logActionStatus.Text = failure == null
-                ? "Capture saved. When all comparisons are done, choose Export diagnostic ZIP. " + windowsStatus
+                ? $"Capture saved. {result.Summary}. Choose Export diagnostic ZIP. " + windowsStatus
                 : $"Pulse playback could not finish. {failure}. Diagnostic data saved. Choose Export diagnostic ZIP.";
         }
         catch (Exception error) { logActionStatus.Text = $"Could not save capture. Retry Save haptics capture. {error.Message}"; }

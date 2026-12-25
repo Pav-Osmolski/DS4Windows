@@ -27,14 +27,28 @@ internal sealed class HapticsDiagnosticRun
     private string probeStatus = "Game capture";
     private string probeFormat = "Unavailable";
 
-    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment)
+    private readonly DualSenseDevice controller;
+    private readonly bool bluetooth;
+    private readonly byte requestedDepth;
+    private readonly HapticsCounters before;
+    internal HapticsResult Result { get; private set; }
+
+    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment,
+        byte depth = HapticsPlayout.Default)
     {
-        Trace = HapticsTimingTrace.Start(experiment ? slot : -1);
+        if (!HapticsPlayout.Valid(depth)) throw new ArgumentOutOfRangeException(nameof(depth));
+        controller = device;
+        bluetooth = device.getConnectionType() == ConnectionType.BT;
+        requestedDepth = bluetooth ? depth : HapticsPlayout.Default;
+        before = HapticsCounters.Read(device, bluetooth);
         this.slot = slot;
         this.virtualPort = virtualPort;
         model = device.HapticsDiagnosticIdentity;
         connection = device.getConnectionType().ToString();
         initialBattery = device.Battery;
+        Trace = HapticsTimingTrace.Start(experiment && bluetooth ? slot : -1);
+        if (bluetooth && requestedDepth != HapticsPlayout.Default)
+            device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
             initialBattery, virtualPort >= 0 ? 1 : 0);
         observations = Task.WhenAll(Task.Run(ObserveSystemAsync), Task.Run(ObserveEndpointAsync));
@@ -180,6 +194,10 @@ internal sealed class HapticsDiagnosticRun
         catch (Exception error) { endpointStatus += " " + Failure("Observation", error); }
         await Task.Run(() =>
         {
+            Trace.Save(path);
+            Result = Trace.Analyze(Path.GetFileNameWithoutExtension(path), bluetooth, requestedDepth,
+                HapticsCounters.Read(controller, bluetooth).Since(before),
+                probeStep is not (ProbeStep.None or ProbeStep.Finished));
             File.WriteAllText(Path.ChangeExtension(path, ".txt"),
                 $"DS4Windows {typeof(HapticsDiagnosticRun).Assembly.GetName().Version}; preview issue #164\n" +
                 $"Windows {Environment.OSVersion.Version}; logical processors {Environment.ProcessorCount}\n" +
@@ -187,13 +205,12 @@ internal sealed class HapticsDiagnosticRun
                 $"Virtual endpoint: {endpointStatus}\n" +
                 $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
                 $"Probe: {probeStatus}. Format: {probeFormat}.\n" +
-                Trace.ProbeSummary() +
+                Result.Details +
                 $"Bundled VIIPER {ViiperSetupManager.SupportedViiperReleaseTag}\n" +
                 $"Bluetooth adapters (model | driver | date):\n{HapticsSystemTelemetry.DescribeBluetoothDrivers()}\n" +
                 "Game process sampling covers the foreground Phantom Blade Zero and Returnal processes. Negative metrics are unavailable.\n" +
                 "HID completion is the observed Windows completion, not physical vibration or a radio acknowledgment.\n" +
                 "Numeric signal levels, motion and timing only. The optional external phone recording is separate.\n");
-            Trace.Save(path);
         }).ConfigureAwait(false);
     }
 
@@ -205,6 +222,8 @@ internal sealed class HapticsDiagnosticRun
         {
             using (var zip = ZipFile.Open(staging, ZipArchiveMode.Create))
             {
+                string report = Path.Combine(directory, "comparison.csv");
+                if (File.Exists(report)) zip.CreateEntryFromFile(report, "comparison.csv");
                 foreach (string file in Directory.EnumerateFiles(directory, "run-*"))
                 {
                     if (Path.GetExtension(file) is ".csv" or ".txt")

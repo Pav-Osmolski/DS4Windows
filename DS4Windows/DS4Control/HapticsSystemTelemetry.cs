@@ -66,6 +66,7 @@ internal sealed class HapticsSystemTelemetry : IDisposable
     }
 
     internal static bool IsKnownGame(string name) =>
+        name.Equals("PBZ", StringComparison.OrdinalIgnoreCase) ||
         name.Contains("ProjectPBZ", StringComparison.OrdinalIgnoreCase) ||
         name.Contains("PhantomBladeZero", StringComparison.OrdinalIgnoreCase) ||
         name.StartsWith("Returnal", StringComparison.OrdinalIgnoreCase);

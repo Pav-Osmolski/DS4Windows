@@ -690,6 +690,17 @@ namespace DS4Windows.InputDevices
                         HapticsTimingTrace.Stage.HidSubmit, slot.TraceOperation, report[0],
                         report.Length > 1 ? report[1] >> 4 : -1, submitted ? 1 : 0, pending ? 1 : 0,
                         related: nativeSubmissionReturned);
+                if (slot.TraceWindow != 0 && submitted && report.Length > 10 &&
+                    report[0] is 0x36 or 0x32)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.MediaHeader, slot.TraceOperation,
+                        report[0], report[9], report[4], report[10],
+                        related: 0);
+                if (slot.TraceWindow != 0 && submitted && report.Length >= 142 &&
+                    report[0] == 0x36 && (report[76] & 0x3f) == 0x12 && report[77] == 64)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.GripOutput, slot.TraceOperation,
+                        HapticsTimingTrace.RearBytePeak(report.AsSpan(78, 64)));
                 if (!submitted)
                 {
                     SetEvent(slot.EventHandle);

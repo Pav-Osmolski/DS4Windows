@@ -1505,6 +1505,17 @@
                                             <MenuItem x:Name="hapticsFastMenuItem" Header="Experimental low-latency Bluetooth haptics"
                                                       IsCheckable="True" IsChecked="False"
                                                       ToolTip="During captures only. Bypass repeated silence before native grip effects without changing speaker audio. Leave Audio Haptics off for this comparison." />
+                                            <MenuItem x:Name="hapticsDepthMenuItem" Header="Bluetooth playback depth"
+                                                ToolTip="Only while capturing. Changes the requested controller buffer. Smaller values may cause audio dropouts.">
+                                                <MenuItem Header="128 (default)" Tag="128" IsCheckable="True" IsChecked="True" Click="HapticsDepth_Click" />
+                                                <MenuItem Header="96" Tag="96" IsCheckable="True" IsChecked="False" Click="HapticsDepth_Click" />
+                                                <MenuItem Header="80" Tag="80" IsCheckable="True" IsChecked="False" Click="HapticsDepth_Click" />
+                                                <MenuItem Header="64" Tag="64" IsCheckable="True" IsChecked="False" Click="HapticsDepth_Click" />
+                                                <MenuItem Header="48" Tag="48" IsCheckable="True" IsChecked="False" Click="HapticsDepth_Click" />
+                                                <MenuItem Header="32" Tag="32" IsCheckable="True" IsChecked="False" Click="HapticsDepth_Click" />
+                                            </MenuItem>
+                                            <MenuItem x:Name="hapticsBenchMenuItem" Header="Benchmark grip latency" Click="HapticsBench_Click"
+                                                ToolTip="Leave one controller on a table. Runs three pulses per depth, repeats the baseline and saves comparison.csv. USB uses a single baseline." />
                                             <MenuItem x:Name="hapticsPulseMenuItem" Header="Capture timed vibration pulses" Click="HapticsPulseBtn_Click" />
                                             <MenuItem x:Name="hapticsExportMenuItem" Header="Export diagnostic ZIP" Click="HapticsExportBtn_Click" IsEnabled="False" />
                                             <MenuItem Header="{lex:Loc Strings:UI_0F1E5C07276841E3}" Click="ViiperDebugHelpBtn_Click" />

@@ -15,7 +15,7 @@ namespace DS4Windows.InputDevices
     /// </summary>
     internal sealed class DualSenseRealtimeHapticsSharedRing : IDisposable
     {
-        internal const int Version = 4;
+        internal const int Version = 5;
         internal const int DefaultCapacity = 64;
         internal const int PayloadLength = 64;
         internal const int MaximumLatencyMilliseconds = 250;
@@ -43,7 +43,8 @@ namespace DS4Windows.InputDevices
         // HID-only mode after Audio Haptics has started.
         private const long DerivedAudioModeOffset = 64;
         private const long ExperimentWindowOffset = 72;
-        private const int HeaderLength = 80;
+        private const long PlayoutWindowOffset = 80;
+        private const int HeaderLength = 88;
 
         private const int SlotPublishedSequenceOffset = 0;
         private const int SlotEnqueuedQpcOffset = 8;
@@ -160,6 +161,20 @@ namespace DS4Windows.InputDevices
                 return (int)Math.Min(capacity, depth);
             }
         }
+        // One atomic, writer-local capture token. Outside the matching trace
+        // (including timeout, crash or reconnect) use the normal wire format.
+        internal void SelectPlayout(long window, byte depth) =>
+            view.Write(PlayoutWindowOffset, unchecked((window << 8) | depth));
+
+        internal byte PlayoutDepth(long window)
+        {
+            if (window <= 0) return HapticsPlayout.Default;
+            long selection = view.ReadInt64(PlayoutWindowOffset);
+            byte depth = (byte)selection;
+            return (selection >> 8) == window && HapticsPlayout.Valid(depth)
+                ? depth : HapticsPlayout.Default;
+        }
+
         internal AudioHapticsMode? DerivedAudioMode
         {
             get => view.ReadByte(DerivedAudioModeOffset) switch

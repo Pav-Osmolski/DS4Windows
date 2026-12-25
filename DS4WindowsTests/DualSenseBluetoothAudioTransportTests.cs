@@ -532,6 +532,47 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow(128)]
+        [DataRow(96)]
+        [DataRow(80)]
+        [DataRow(64)]
+        [DataRow(48)]
+        [DataRow(32)]
+        [DataRow(0)]
+        [DataRow(255)]
+        public void PlayoutBenchmarkTouchesOnlyDepthAndCrc(int requested)
+        {
+            foreach (bool mic in new[] { false, true })
+            {
+                var original = new DualSenseBluetoothPhysicalOutputSequence();
+                var candidate = new DualSenseBluetoothPhysicalOutputSequence();
+                byte[] normal = CreateSpeakerReport(0x11, 0x21, 0x31, 1);
+                normal[4] = mic ? (byte)0xff : (byte)0xfe;
+                byte[] changed = (byte[])normal.Clone();
+                int expected = requested is 0 or 255 ? 128 : requested;
+                void Check(byte[] baseline, byte[] variant)
+                {
+                    Assert.AreEqual((byte)expected, variant[9]);
+                    Assert.AreEqual(DualSenseBluetoothAudioReportPatcher.ComputeSonyCrc(variant, variant.Length - 4),
+                        BinaryPrimitives.ReadUInt32LittleEndian(variant.AsSpan(variant.Length - 4)));
+                    var copy = variant[..^4];
+                    copy[9] = baseline[9];
+                    CollectionAssert.AreEqual(baseline[..^4], copy);
+                }
+                original.PrepareNativeAudio(normal);
+                candidate.PrepareNativeAudio(changed, (byte)requested);
+                Check(normal, changed);
+                var a = new byte[DualSenseBluetoothPhysicalOutputSequence.MicrophoneStatusReportLength];
+                var b = new byte[a.Length];
+                original.PrepareMicrophoneStatus(mic, normal, a);
+                candidate.PrepareMicrophoneStatus(mic, changed, b, (byte)requested);
+                Check(a, b);
+                candidate.PrepareNativeAudio(changed);
+                Assert.AreEqual((byte)128, changed[9]);
+            }
+        }
+
+        [TestMethod]
         public void NativeAudioPreparationNormalizesEveryMediaLaneDepth()
         {
             var sequence = new DualSenseBluetoothPhysicalOutputSequence();

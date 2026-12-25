@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using DS4Windows.InputDevices;
+
+namespace DS4Windows;
+
+internal static class HapticsPlayout
+{
+    internal const byte Default = 128;
+    internal static bool Valid(byte depth) => depth is Default or 96 or 80 or 64 or 48 or 32;
+    // Repeat the baseline last to expose warmup, drift or a latched setting.
+    internal static byte[] Sweep(bool bluetooth) =>
+        bluetooth ? [Default, 96, 80, 64, 48, 32, Default] : [Default];
+
+    internal static void WriteReport(string folder, IEnumerable<HapticsResult> runs)
+    {
+        var text = new StringBuilder("Capture,Transport,Requested depth,Observed depth,Pulses,Valid,Median ms,Worst ms,Spread ms,Median output ms,Median after output ms,Max media gap ms,Media gaps over 20 ms,Counter breaks,Write failures,Backpressure,Rejected grip blocks,Silent bypasses,Input rejects,Speaker drops,Microphone frames,Microphone drops,Trace losses,Assessment\n");
+        foreach (var r in runs) text.AppendLine(r.Csv);
+        string destination = Path.Combine(folder, "comparison.csv");
+        File.WriteAllText(destination + ".tmp", text.ToString(), Encoding.UTF8);
+        File.Move(destination + ".tmp", destination, true);
+    }
+}
+
+internal readonly record struct HapticsCounters(long Rejected, long Speaker, long Mic, long MicDrops)
+{
+    internal static HapticsCounters Read(DualSenseDevice device, bool bt) => bt
+        ? new(device.BluetoothRejectedInputFrames, device.BluetoothSpeakerFramesDropped,
+            device.BluetoothMicrophoneFramesReceived, device.BluetoothMicrophoneFrameDrops)
+        : new(device.UsbRejectedInputFrames, 0, 0, 0);
+
+    internal HapticsCounters Since(HapticsCounters start) => new(Rejected - start.Rejected,
+        Speaker - start.Speaker, Mic - start.Mic, MicDrops - start.MicDrops);
+}
+
+internal sealed record HapticsResult(string Csv, string Details, string Summary, bool StopSweep);
+
+internal sealed partial class HapticsTimingTrace
+{
+    private List<Row> sealedEvents;
+    private long lostEvents;
+
+    private static double Delta(long a, long b) => (a - b) * 1000.0 / Stopwatch.Frequency;
+    private static string Number(double value) => double.IsFinite(value)
+        ? value.ToString("0.0", CultureInfo.InvariantCulture) : "";
+    private static double Median(IEnumerable<double> samples)
+    {
+        double[] a = samples.Order().ToArray();
+        return a.Length == 0 ? double.NaN : (a[(a.Length - 1) / 2] + a[a.Length / 2]) / 2;
+    }
+
+    // Align each local sensor window against the earliest available host
+    // arrivals. The clock has 3 ticks/us and wraps at 32 bits. It provides
+    // sample spacing, not an absolute radio delay measurement.
+    private static (double Time, string Reason) Onset(Row[] motion, Row audio)
+    {
+        if (audio.Timestamp == 0) return (double.NaN, "no matching rear audio");
+        var data = motion.Where(x => x.Controller == audio.Controller &&
+            Delta(x.Timestamp, audio.Timestamp) is >= -500 and < 600).ToArray();
+        if (data.Length < 24) return (double.NaN, "insufficient motion samples");
+        double[] times = data.Select(r => Delta(r.Timestamp, audio.Timestamp)).ToArray();
+        if (data.Any(r => r.Sequence != 0))
+        {
+            double[] clock = data.Select(r => unchecked((uint)(r.Sequence - data[0].Sequence)) / 3000d).ToArray();
+            if (clock[^1] < 200 || clock[^1] > 1200 || clock.Zip(clock.Skip(1)).Any(p => p.Second < p.First))
+                return (double.NaN, "controller clock discontinuity");
+            double offset = times.Zip(clock, (t, c) => t - c).Order().ElementAt(clock.Length / 100);
+            for (int j = 0; j < times.Length; j++) times[j] = offset + clock[j];
+        }
+        var energy = new List<(double Time, double Level)>();
+        for (int j = 1; j < data.Length - 1; j++)
+        {
+            if (times[j] - times[j - 1] is <= 0 or > 12 || times[j + 1] - times[j] is <= 0 or > 12) continue;
+            var (p, q, r) = (data[j - 1], data[j], data[j + 1]);
+            double x = p.A - 2.0 * q.A + r.A, y = p.B - 2.0 * q.B + r.B, z = p.C - 2.0 * q.C + r.C;
+            energy.Add((times[j], Math.Sqrt(x * x + y * y + z * z)));
+        }
+        var baseline = energy.Where(e => e.Time is >= -240 and < 0).ToArray();
+        if (baseline.Length < 16 || baseline[^1].Time - baseline[0].Time < 150)
+            return (double.NaN, "insufficient baseline motion samples");
+        double noise = Median(baseline.Select(e => e.Level));
+        if (noise > 250) return (double.NaN, "controller moving before pulse");
+        double threshold = Math.Max(500, noise * 5);
+        // Four hits out of five exclude a single knock (three second
+        // differences). Do not turn an input drought into a delayed onset.
+        double previous = baseline[^1].Time;
+        for (int j = 0; j + 4 < energy.Count; j++)
+        {
+            var start = energy[j];
+            if (start.Time < 0) continue;
+            if (start.Time > 480) break;
+            if (start.Time - previous > 32) return (double.NaN, "motion sampling gap");
+            previous = start.Time;
+            if (start.Level <= threshold) continue;
+            int hits = 1;
+            for (int k = j + 1; k <= j + 4 && energy[k].Time - energy[k - 1].Time <= 12; k++)
+                if (energy[k].Level > threshold) hits++;
+            if (hits >= 4) return (start.Time, null);
+        }
+        return (double.NaN, "no sustained motion detected");
+    }
+
+    internal string ProbeSummary() => Analyze("test", false, 128, default, false).Details;
+
+    internal HapticsResult Analyze(string name, bool bt, byte depth, HapticsCounters counters, bool failed)
+    {
+        var events = sealedEvents ?? rows.Take(count).OrderBy(r => r.Timestamp).ToList();
+        Row[] Get(Stage stage) => events.Where(r => r.Stage == stage).ToArray();
+        var headers = Get(Stage.MediaHeader);
+        var probes = Get(Stage.ProbeSource);
+        var audio = Get(Stage.VirtualEndpoint);
+        var motion = Get(Stage.ControllerMotion);
+        var output = Get(bt ? Stage.GripOutput : Stage.UsbRenderPull);
+        var details = new StringBuilder();
+        var times = new List<double>();
+        var handoffs = new List<double>();
+        var residuals = new List<double>();
+        var media = headers.Where(h => h.A == 0x36).ToArray();
+        string observed = !bt ? "" : media.Length == 0 ? "none" : string.Join("/", headers.Select(h => h.B).Distinct());
+        bool mismatch = bt && (media.Length == 0 || headers.Any(h => h.B != depth));
+        if (probes.Length > 0)
+            details.AppendLine("Estimates from the first active virtual audio callback to sustained acceleration. Keep the controller still.");
+        foreach (Row probe in probes)
+        {
+            Row active = audio.FirstOrDefault(r => r.Controller == probe.Controller &&
+                Delta(r.Timestamp, probe.Timestamp) is >= 0 and < 500 && r.D >= 0 && Math.Max(r.A, r.B) >= 10);
+            var (time, reason) = Onset(motion, active);
+            Row first = output.FirstOrDefault(r => (bt || r.Controller == probe.Controller) &&
+                Delta(r.Timestamp, probe.Timestamp) is >= 0 and < 500 && (bt ? r.A > 3 : Math.Max(r.A, r.B) >= 10));
+            double handoff = Delta(first.Timestamp, active.Timestamp);
+            if (reason == null && (first.Timestamp == 0 || handoff < -25 || handoff > time + 5))
+                reason = "unmatched output";
+            if (reason == null && (failed || lostEvents != 0 || mismatch)) reason = "incomplete or mismatched capture";
+            details.Append($"Pulse {probe.A}: ");
+            if (reason != null) { details.AppendLine(reason); continue; }
+            times.Add(time);
+            handoffs.Add(handoff);
+            residuals.Add(time - handoff);
+            int window = (int)(time / 24) * 24;
+            details.AppendLine($"estimated onset {Number(time)} ms ({window}-{window + 24} ms), output {Number(handoff)} ms, remaining {Number(time - handoff)} ms");
+        }
+
+        int gaps = 0, breaks = 0;
+        double maxGap = 0;
+        for (int i = 1; i < headers.Length; i++)
+        {
+            double gap = Delta(headers[i].Timestamp, headers[i-1].Timestamp);
+            if (gap > 20.5) gaps++;
+            maxGap = Math.Max(maxGap, gap);
+            if (((headers[i-1].D + 1) & 255) != headers[i].D) breaks++;
+        }
+        int errors = events.Count(r => (r.Stage == Stage.HidSubmit && r.C == 0) ||
+            (r.Stage == Stage.HidComplete && r.A != 1));
+        int pressure = Get(Stage.BluetoothBackpressure).Length;
+        int rejects = Get(Stage.BluetoothRearPublished).Count(x => x.D == 0);
+        int bypassed = Get(Stage.RearQueue).Sum(x => x.B);
+        bool stop = failed || mismatch || errors > 0 || lostEvents > 0 || counters.MicDrops != 0 ||
+            counters.Speaker != 0 || rejects != 0;
+        string assessment = failed ? "playback failed" : mismatch ? "unverified depth" :
+            lostEvents != 0 ? "trace loss" : stop ? "transport error" :
+            probes.Length == 0 ? "manual capture" : times.Count != 3 ? "incomplete pulses" :
+            gaps + breaks + pressure > 0 || counters.Rejected != 0 ? "review timing" : "measured";
+        double worst = times.Count == 0 ? double.NaN : times.Max();
+        string median = Number(Median(times));
+        string csv = string.Join(",", name, bt ? "Bluetooth" : "USB", bt ? depth.ToString() : "",
+            observed, probes.Length, times.Count, median, Number(worst), Number(worst - times.DefaultIfEmpty().Min()),
+            Number(Median(handoffs)), Number(Median(residuals)), bt ? Number(maxGap) : "", gaps, breaks,
+            errors, pressure, rejects, bypassed, counters.Rejected, counters.Speaker, counters.Mic, counters.MicDrops, lostEvents, assessment);
+        details.AppendLine($"Transport checks: {assessment}. HID failures {errors}, rejected grip blocks {rejects}, dropped trace rows {lostEvents}.");
+        if (bt)
+        {
+            details.AppendLine($"Requested byte 9: {depth}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
+            details.AppendLine($"Speaker drops: {counters.Speaker}. Microphone frames: {counters.Mic}. Microphone drops: {counters.MicDrops}.");
+        }
+        details.AppendLine("Transport counters cannot prove radio delivery or audible quality. Check speaker, microphone, triggers, rumble and LEDs separately.");
+        string summary = probes.Length == 0 ? assessment :
+            $"{times.Count}/{probes.Length} measured" + (median == "" ? "" : $", median {median} ms") + $" ({assessment})";
+        return new(csv, details.ToString(), summary, stop);
+    }
+}

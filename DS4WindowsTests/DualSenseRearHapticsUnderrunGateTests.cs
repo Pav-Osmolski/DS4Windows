@@ -231,7 +231,7 @@ public class DualSenseRearHapticsUnderrunGateTests
     {
         using var ring = new RingFixture();
         using var map = MemoryMappedFile.OpenExisting(ring.Producer.MapName, MemoryMappedFileRights.Read);
-        const int header = 80; // v4 adds the per-writer capture window after the Audio Haptics selector.
+        const int header = 88; // v5 adds the per-writer playout selection.
         using var view = map.CreateViewAccessor(0, header + 4 * 96, MemoryMappedFileAccess.Read);
         using var receiverReady = new ManualResetEventSlim(false);
         byte[] payload = Enumerable.Range(0, 64).Select(index => (byte)(index * 3)).ToArray();
@@ -252,7 +252,7 @@ public class DualSenseRearHapticsUnderrunGateTests
         Assert.IsTrue(receiverReady.Wait(2000));
         Assert.IsTrue(ring.Producer.Publish(payload, 0, 1, long.MaxValue, 12345, experimentWindow: 12000));
         Assert.IsTrue(receiver.Wait(2000));
-        Assert.AreEqual(4, view.ReadInt32(4));
+        Assert.AreEqual(5, view.ReadInt32(4));
         Assert.AreEqual(12000L, view.ReadInt64(72));
         Assert.AreEqual(1L, write);
         Assert.AreEqual(1L, published);

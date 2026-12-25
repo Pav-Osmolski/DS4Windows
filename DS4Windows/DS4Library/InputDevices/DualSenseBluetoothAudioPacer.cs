@@ -698,6 +698,9 @@ namespace DS4Windows.InputDevices
         public double HelperMaximumNativeSubmissionMilliseconds =>
             Interlocked.Read(ref helperMaximumNativeSubmissionTicks) * 1000.0 /
             Stopwatch.Frequency;
+        internal void SelectDiagnosticPlayout(long window, byte depth) =>
+            realtimeHaptics.SelectPlayout(window, depth);
+
         internal void SetDerivedAudioMode(AudioHapticsMode? mode) =>
             realtimeHaptics.DerivedAudioMode = mode;
 
@@ -4316,7 +4319,8 @@ namespace DS4Windows.InputDevices
                                 physicalOutputSequence.PrepareMicrophoneStatus(
                                     claimedStatus != 0,
                                     microphoneTemplateSnapshot,
-                                    microphoneStatusReport);
+                                    microphoneStatusReport,
+                                    realtimeHaptics.PlayoutDepth(HapticsTimingBridge.ActiveAt(Stopwatch.GetTimestamp())));
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     microphoneStatusReport,
                                     out transportFault);
@@ -4891,7 +4895,8 @@ namespace DS4Windows.InputDevices
                                     else
                                     {
                                         physicalOutputSequence.
-                                            PrepareNativeAudio(item.Report);
+                                            PrepareNativeAudio(item.Report,
+                                                realtimeHaptics.PlayoutDepth(HapticsTimingBridge.ActiveAt(presentedAt)));
                                     }
                                 }
                                 // V5 serializes 0x32 through the same
@@ -7481,7 +7486,7 @@ namespace DS4Windows.InputDevices
         internal const int ControllerStateReportLength = 78;
         internal const int ControllerStatePayloadLength = 47;
         internal const int ControllerStateSourceOffset = 13;
-        private const byte NativeAudioBufferLength = 0x80;
+        private const byte NativeAudioBufferLength = HapticsPlayout.Default;
         private bool initialized;
         private bool mediaPacketSequenceInitialized;
         private byte nextReportSequence;
@@ -7535,7 +7540,15 @@ namespace DS4Windows.InputDevices
             WriteSonyCrc(report);
         }
 
-        internal void PrepareNativeAudio(byte[] report)
+        // Vary byte 9 only, before the CRC. Never resize, retime or
+        // rewrite the speaker and haptic payloads for this comparison.
+        private static void ApplyPlayoutHeader(byte[] report, byte depth)
+        {
+            report.AsSpan(5, 4).Fill(NativeAudioBufferLength);
+            report[9] = HapticsPlayout.Valid(depth) ? depth : NativeAudioBufferLength;
+        }
+
+        internal void PrepareNativeAudio(byte[] report, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(report, nameof(report));
             if (!DualSenseBluetoothAudioPacer.IsSpeakerAudioReport(report))
@@ -7545,14 +7558,11 @@ namespace DS4Windows.InputDevices
                     nameof(report));
             }
 
-            for (int index = 5; index <= 9; index++)
-            {
-                report[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(report, depth);
             PrepareSingleAudio(report);
         }
 
-        internal void PrepareFullDuplexAudio(byte[] report)
+        internal void PrepareFullDuplexAudio(byte[] report, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(report, nameof(report));
             if (!DualSenseBluetoothAudioPacer.
@@ -7566,10 +7576,7 @@ namespace DS4Windows.InputDevices
             // the native transport's clean Windows duplex stream keeps all five native
             // 0x36 media-lane depths at 0x80 for both FE speaker-only and FF
             // microphone-enabled playback.
-            for (int index = 5; index <= 9; index++)
-            {
-                report[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(report, depth);
 
             PrepareSingleAudio(report);
         }
@@ -7608,7 +7615,7 @@ namespace DS4Windows.InputDevices
         }
 
         internal void PrepareMicrophoneStatus(bool enabled,
-            byte[] initializationReport, byte[] destination)
+            byte[] initializationReport, byte[] destination, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(initializationReport,
                 nameof(initializationReport));
@@ -7630,10 +7637,7 @@ namespace DS4Windows.InputDevices
             destination[2] = 0x91;
             destination[3] = 0x07;
             destination[4] = enabled ? (byte)0xFF : (byte)0xFE;
-            for (int index = 5; index <= 9; index++)
-            {
-                destination[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(destination, depth);
             destination[10] = preparedMediaPacketSequence;
             WriteSonyCrc(destination);
         }

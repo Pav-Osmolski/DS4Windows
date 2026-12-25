@@ -2271,6 +2271,19 @@ namespace DS4Windows.InputDevices
             bluetoothAudioRecoveryWorkerIdle.WaitOne();
         }
 
+        private long diagnosticPlayoutWindow;
+        private byte diagnosticPlayoutDepth = HapticsPlayout.Default;
+
+        internal void SelectDiagnosticPlayout(long window, byte depth)
+        {
+            lock (bluetoothAudioPacerLock)
+            {
+                diagnosticPlayoutWindow = window;
+                diagnosticPlayoutDepth = depth;
+                bluetoothAudioPacer?.SelectDiagnosticPlayout(window, depth);
+            }
+        }
+
         private void SetBluetoothAudioPacerUnderLock(DualSenseBluetoothAudioPacer pacer)
         {
             if (!Monitor.IsEntered(bluetoothAudioPacerLock))
@@ -2287,6 +2300,7 @@ namespace DS4Windows.InputDevices
             {
                 if (physicalOutputStateMailbox.ReadLatest().EffectiveAudioMode is { } mode)
                     pacer.SetDerivedAudioMode(mode);
+                pacer.SelectDiagnosticPlayout(diagnosticPlayoutWindow, diagnosticPlayoutDepth);
                 pacer.NativeCommandCapacityAvailable += OnNativeCommandCapacityAvailable;
             }
         }
