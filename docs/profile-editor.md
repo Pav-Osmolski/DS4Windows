@@ -241,8 +241,8 @@ available with all the usual readings together.
 
 ### Custom stick curves
 
-In **Left stick** or **Right stick → Response curve and shaping**, choose
-**Custom** to edit the curve. A straight diagonal such as `0, 0, 1, 1` has
+Under **Axis Config**, select **Left stick** or **Right stick**. In
+**Response curve and shaping**, set **Output Curve** to **Custom**. A straight diagonal such as `0, 0, 1, 1` has
 the same effect as **Linear**. Both keep the result of earlier adjustments,
 including dead zones. For the exact **Enhanced Precision** response, select
 that preset. The curve editor's cubic example only approximates its three
@@ -435,7 +435,7 @@ you use it.
 | Category | Purpose |
 | --- | --- |
 | Output | Virtual controller type, disabling virtual output, DS4 trigger output and optional Game Bar compatibility |
-| Feedback | Game-to-controller feedback, rumble strength/auto-stop, motor tests, impulse-trigger translation and DualSense conversion |
+| Feedback | Game-to-controller feedback, rumble strength/auto-stop, [rumble response](#rumble-response), motor tests, impulse-trigger translation and DualSense conversion |
 | Audio | Controller speaker/headset routing, microphone processing and mute-button behaviour |
 | Input | Mouse mapping sensitivity/acceleration, touchpad toggle, debouncing, absolute mouse options and live readout selection |
 | Connection | Idle Bluetooth disconnect, DS4 Bluetooth polling preference and launching a program with the profile |
@@ -457,7 +457,8 @@ and **40 ms** fade-out, then adjust one setting at a time and save the profile.
 - **Weak effect boost** lifts quiet effects while keeping silence and full
   strength unchanged. The existing strength and motor swap still apply.
 - **Minimum pulse** counts from the beginning of a hit. A longer effect
-  already meets the minimum.
+  already meets the minimum. For example, with an 80 ms minimum and a 40 ms
+  fade, a 20 ms hit lasts 120 ms in total. A 200 ms hit lasts 240 ms.
 - **Fade-out** gradually reduces each motor after the game stops it and the
   minimum has elapsed. Both timing controls range from 0 to 250 ms.
 

@@ -5,16 +5,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
-- Straight custom stick curves now match Linear on both sticks. High precision
-  is optional for other custom curves. Thanks to [Pejochan](https://github.com/Pejochan)
-  for the side-by-side comparisons in [#246](https://github.com/Pav-Osmolski/DS4Windows/issues/246).
-- Added per-profile weak rumble boost, minimum pulse duration, fade-out and a
-  test pulse in Advanced → Feedback. Thanks to [God-damnit-all](https://github.com/God-damnit-all)
-  for the suggestion in [#244](https://github.com/Pav-Osmolski/DS4Windows/issues/244).
-- Centred the Button mappings heading and description alongside the live preview
-  and view buttons, including when the controls wrap.
-
 ## Released
+
+### [5.0.121](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.121) - 2026-12-25
+
+- **Make short hits easier to feel.** Open **Profile Editor → Advanced → Feedback → [Rumble response](docs/profile-editor.md#rumble-response)** to boost weak effects, set a minimum pulse duration and adjust fade-out. Try **Test a weak hit** before saving. All three settings default to zero. Thanks to [@God-damnit-all](https://github.com/God-damnit-all) for suggesting this in [#244](https://github.com/Pav-Osmolski/DS4Windows/issues/244).
+- **Straight custom curves now match Linear on both sticks.** [High precision for custom curves](docs/profile-editor.md#custom-stick-curves) is optional for other curves. The curve editor now identifies the Enhanced Precision example as an approximation. Thanks to [@Pejochan](https://github.com/Pejochan) for the side-by-side comparisons in [#246](https://github.com/Pav-Osmolski/DS4Windows/issues/246).
+- Centred the Button mappings heading and description alongside the live preview and view buttons. Restored the degree symbols in stick and touchpad settings and the arrow in the touchpad output hint.
+
+See [PR #247](https://github.com/Pav-Osmolski/DS4Windows/pull/247). This release bundles [VIIPER (DS4Windows fork) 0.1.25](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.25). Use the backend included with DS4Windows.
 
 ### [5.0.120](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.120) - 2026-12-23
 
