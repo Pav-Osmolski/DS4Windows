@@ -61,7 +61,7 @@ namespace DS4Windows
     public enum DS4Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, L1, L2, L3, R1, R2, R3, Square, Triangle, Circle, Cross, DpadUp, DpadRight, DpadDown, DpadLeft, PS, TouchLeft, TouchUpper, TouchMulti, TouchRight, Share, Options, Mute, FnL, FnR, BLP, BRP, GyroXPos, GyroXNeg, GyroZPos, GyroZNeg, SwipeLeft, SwipeRight, SwipeUp, SwipeDown, L2FullPull, R2FullPull, GyroSwipeLeft, GyroSwipeRight, GyroSwipeUp, GyroSwipeDown, Capture, SideL, SideR, LSOuter, RSOuter, TouchStarted, TouchEnded, Switch2C, Switch2JoyConLeftPaddle1, Switch2JoyConLeftPaddle2, Switch2JoyConRightPaddle1, Switch2JoyConRightPaddle2, Switch2JoyConLeftIrSensor, Switch2JoyConRightIrSensor, Switch2JoyConLeftSL, Switch2JoyConLeftSR, Switch2JoyConRightSL, Switch2JoyConRightSR };
     // Append new output actions after Unbound. Existing profile XML normally
     // uses names, but byte values also escape through mapping aliases.
-    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR };
+    public enum X360Controls : byte { None, LXNeg, LXPos, LYNeg, LYPos, RXNeg, RXPos, RYNeg, RYPos, LB, LT, LS, RB, RT, RS, X, Y, B, A, DpadUp, DpadRight, DpadDown, DpadLeft, Guide, Back, Start, TouchpadClick, LeftMouse, RightMouse, MiddleMouse, FourthMouse, FifthMouse, WUP, WDOWN, MouseUp, MouseDown, MouseLeft, MouseRight, AbsMouseUp, AbsMouseDown, AbsMouseLeft, AbsMouseRight, Unbound, WLEFT, WRIGHT, FlickStickCalibrate360LS, FlickStickCalibrate360RS, DualSenseEdgeFnL, DualSenseEdgeFnR, DualSenseEdgePaddleL, DualSenseEdgePaddleR, TouchpadClickLeft, TouchpadClickRight };
 
     public enum SASteeringWheelEmulationAxisType : byte { None = 0, LX, LY, RX, RY, L2R2, VJoy1X, VJoy1Y, VJoy1Z, VJoy2X, VJoy2Y, VJoy2Z };
     public enum OutContType : uint
@@ -94,6 +94,9 @@ namespace DS4Windows
                 _ => type,
             };
         }
+
+        internal static bool SupportsTouchpadSideClicks(this OutContType type) =>
+            type.Normalize() is OutContType.ViiperDS4 or OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge;
 
         public static string ToDisplayName(this OutContType type)
         {
@@ -1032,7 +1035,8 @@ namespace DS4Windows
 
         public static string getX360ControlString(X360Controls key, OutContType conType)
         {
-            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR)
+            if (key is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR ||
+                key is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
                 return getX360ControlString(key);
 
             conType = conType.Normalize();
@@ -1838,6 +1842,45 @@ namespace DS4Windows
             return UseExclusiveMode;
         }
 
+        public static bool MultiplayerEnabled
+        {
+            get => m_Config.multiplayerEnabled;
+            set => m_Config.multiplayerEnabled = value;
+        }
+
+        public static OutContType MultiplayerFirst
+        {
+            get => m_Config.multiplayerFirst;
+            set => m_Config.multiplayerFirst = value;
+        }
+
+        public static OutContType MultiplayerSecond
+        {
+            get => m_Config.multiplayerSecond;
+            set => m_Config.multiplayerSecond = value;
+        }
+
+        public static bool ExtraMotionServer
+        {
+            get => m_Config.extraMotionServer;
+            set => m_Config.extraMotionServer = value;
+        }
+
+        public static int ExtraMotionPort
+        {
+            get => m_Config.extraMotionPort;
+            set => m_Config.extraMotionPort = value;
+        }
+
+        internal static OutContType RuntimeOutput(int slot) =>
+            Program.rootHub?.ResolveOutput(slot, OutContType[slot]) ?? OutContType[slot].Normalize();
+
+        public static bool SkipDelayedControllerMedia
+        {
+            get => m_Config.skipDelayedControllerMedia;
+            set => m_Config.skipDelayedControllerMedia = value;
+        }
+
         public static bool GameBarBluetoothInputRecovery
         {
             get => m_Config.gameBarBluetoothInputRecovery;
@@ -1865,6 +1908,12 @@ namespace DS4Windows
         {
             set { m_Config.CheckWhen = value; }
             get { return m_Config.CheckWhen; }
+        }
+
+        public static bool ReopenAfterUpdate
+        {
+            get => m_Config.reopenAfterUpdate;
+            set => m_Config.reopenAfterUpdate = value;
         }
 
         public static string LastVersionChecked
@@ -2021,6 +2070,18 @@ namespace DS4Windows
         public static bool GetMinToTaskbar()
         {
             return m_Config.minToTaskbar;
+        }
+
+        internal static bool ShowMappingTiles
+        {
+            get => m_Config.showMappingTiles;
+            set => m_Config.showMappingTiles = value;
+        }
+
+        internal static bool ShowAxisReadings
+        {
+            get => m_Config.showAxisReadings;
+            set => m_Config.showAxisReadings = value;
         }
 
         internal static DS4WinWPF.DS4Control.MacroEditorWindowBounds MacroEditorBounds
@@ -2557,6 +2618,8 @@ namespace DS4Windows
         }
 
         public static bool[] UseDs3PitchRollSim => m_Config.useDs3PitchRollSim;
+        internal static int[] Ds3MotionSmoothingMs => m_Config.ds3MotionSmoothingMs;
+        internal static bool[] Ds3AdaptiveSmoothing => m_Config.ds3AdaptiveSmoothing;
 
         // controller/profile specfic values
         public static ButtonMouseInfo[] ButtonMouseInfos => m_Config.buttonMouseInfos;
@@ -3449,6 +3512,7 @@ namespace DS4Windows
             string details, bool edit, double delayTime = 0.0, string extras = "")
         {
             m_Config.SaveActionNew(name, controls, mode, details, edit, delayTime, extras);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             //m_Config.SaveAction(name, controls, mode, details, edit, extras);
             //m_Config.SaveActions();
             Mapping.actionDone.Clear();
@@ -3458,6 +3522,7 @@ namespace DS4Windows
         public static void SaveActions()
         {
             m_Config.SaveActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
@@ -3465,11 +3530,26 @@ namespace DS4Windows
         public static void RemoveAction(string name)
         {
             m_Config.RemoveAction(name);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
             Mapping.actionDone.Clear();
             Mapping.actionDone.Add(new Mapping.ActionState());
         }
 
-        public static bool LoadActions() => m_Config.LoadActions();
+        public static bool LoadActions()
+        {
+            bool loaded = m_Config.LoadActions();
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
+            return loaded;
+        }
+
+        // The import only appends validated definitions. Keep the current action
+        // objects and their running state instead of clearing them for a reload.
+        internal static void AppendImportedActions(IEnumerable<SpecialAction> additions)
+        {
+            m_Config.actions.AddRange(additions);
+            KeyboardSpecialActionInput.Configure(m_Config.actions);
+            for (int i = 0; i < TEST_PROFILE_ITEM_COUNT; i++) CacheExtraProfileInfo(i);
+        }
 
         public static List<SpecialAction> GetActions() => m_Config.actions;
 
@@ -3729,7 +3809,7 @@ namespace DS4Windows
                     if (loaded)
                     {
                         tempprofilename[device] = temporaryName ?? string.Empty;
-                        ProfileSwipePolicy.PublishTemporarySelection(device, false);
+                        ProfileSwipePolicy.PublishTemporarySelection(device, false, temporaryName);
                         useTempProfile[device] = temporaryName != null;
                         tempprofileDistance[device] = temporaryName?.Contains("distance",
                             StringComparison.OrdinalIgnoreCase) == true;
@@ -4218,21 +4298,17 @@ namespace DS4Windows
                 return (bool)_newerVersionAvailable;
             }
 
-            var request = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI);
-            request.Wait();
-            if (!request.Result.IsSuccessStatusCode)
-            {
-                return false;
-            }
-
-            var task = request.Result.Content.ReadFromJsonAsync<GithubRelease[]>();
-            task.Wait();
+            using var response = App.requestClient.GetAsync(GITHUB_RELEASES_API_URI).GetAwaiter().GetResult();
+            response.EnsureSuccessStatusCode();
+            var releases = response.Content.ReadFromJsonAsync<GithubRelease[]>().GetAwaiter().GetResult();
+            if (releases == null)
+                throw new System.Text.Json.JsonException("GitHub returned no release list.");
 
             string installedReleaseTag = ReadInstalledReleaseTag();
             bool currentBuildIsPrerelease = ReleaseChannelPolicy.IsPrereleaseInstall(
                 Global.exeDisplayVersion, installedReleaseTag);
             GithubRelease selectedRelease = ReleaseChannelPolicy.SelectPreferredRelease(
-                task.Result, currentBuildIsPrerelease);
+                releases, currentBuildIsPrerelease);
 
             bool updateAvailable = ReleaseChannelPolicy.ShouldUpdate(
                 selectedRelease,
@@ -5178,9 +5254,17 @@ namespace DS4Windows
         public Boolean useExclusiveMode = false; // Re-enable Ex Mode
         public bool reclaimSteamInput = false;
         public bool keepControllersHiddenOnReconnect = true;
+        public bool multiplayerEnabled = false;
+        public OutContType multiplayerFirst = OutContType.None;
+        public OutContType multiplayerSecond = OutContType.None;
+        public bool extraMotionServer = false;
+        public int extraMotionPort = 26761;
+        public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
         public const int DEFAULT_FORM_WIDTH = 782;
+        internal bool showMappingTiles;
+        internal bool showAxisReadings;
         internal DS4WinWPF.DS4Control.MacroEditorWindowBounds macroEditorBounds;
         public int formWidth = DEFAULT_FORM_WIDTH;
 
@@ -5196,6 +5280,7 @@ namespace DS4Windows
 
         public const int DEFAULT_CHECK_WHEN = 24;
         public int CheckWhen = DEFAULT_CHECK_WHEN;
+        public bool reopenAfterUpdate;
 
         public const int DEFAULT_NOTIFICATIONS = 2;
         public int notifications = DEFAULT_NOTIFICATIONS;
@@ -5319,6 +5404,10 @@ namespace DS4Windows
         };
 
         public readonly bool[] useDs3PitchRollSim = new bool[Global.TEST_PROFILE_ITEM_COUNT];
+        internal readonly int[] ds3MotionSmoothingMs =
+            Enumerable.Repeat(DS3PitchRollEstimator.DefaultSmoothingMs, Global.TEST_PROFILE_ITEM_COUNT).ToArray();
+        internal readonly bool[] ds3AdaptiveSmoothing =
+            Enumerable.Repeat(true, Global.TEST_PROFILE_ITEM_COUNT).ToArray();
 
         public ControlServiceDeviceOptions deviceOptions =
             new ControlServiceDeviceOptions();
@@ -5925,6 +6014,12 @@ namespace DS4Windows
                 XmlNode xmlLedAsBatteryIndicator = m_Xdoc.CreateNode(XmlNodeType.Element, "ledAsBatteryIndicator", null); xmlLedAsBatteryIndicator.InnerText = lightInfo.ledAsBattery.ToString(); rootElement.AppendChild(xmlLedAsBatteryIndicator);
                 XmlNode xmlLowBatteryFlash = m_Xdoc.CreateNode(XmlNodeType.Element, "FlashType", null); xmlLowBatteryFlash.InnerText = lightInfo.flashType.ToString(); rootElement.AppendChild(xmlLowBatteryFlash);
                 XmlNode xmlFlashBatterAt = m_Xdoc.CreateNode(XmlNodeType.Element, "flashBatteryAt", null); xmlFlashBatterAt.InnerText = lightInfo.flashAt.ToString(); rootElement.AppendChild(xmlFlashBatterAt);
+                if (!lightInfo.BatteryAlertEnabled && lightInfo.FlashThreshold > 0)
+                {
+                    XmlNode savedThreshold = m_Xdoc.CreateNode(XmlNodeType.Element, "SavedFlashThreshold", null);
+                    savedThreshold.InnerText = lightInfo.FlashThreshold.ToString();
+                    rootElement.AppendChild(savedThreshold);
+                }
                 XmlNode xmlTouchSensitivity = m_Xdoc.CreateNode(XmlNodeType.Element, "touchSensitivity", null); xmlTouchSensitivity.InnerText = touchSensitivity[device].ToString(); rootElement.AppendChild(xmlTouchSensitivity);
                 XmlNode xmlLowColor = m_Xdoc.CreateNode(XmlNodeType.Element, "LowColor", null);
                 xmlLowColor.InnerText = lightInfo.m_LowLed.red.ToString() + "," + lightInfo.m_LowLed.green.ToString() + "," + lightInfo.m_LowLed.blue.ToString();
@@ -5944,6 +6039,16 @@ namespace DS4Windows
                 XmlNode xmlRightTriggerMiddle = m_Xdoc.CreateNode(XmlNodeType.Element, "RightTriggerMiddle", null); xmlRightTriggerMiddle.InnerText = r2ModInfo[device].deadZone.ToString(); rootElement.AppendChild(xmlRightTriggerMiddle);
                 XmlNode xmlTouchpadInvert = m_Xdoc.CreateNode(XmlNodeType.Element, "TouchpadInvert", null); xmlTouchpadInvert.InnerText = touchpadInvert[device].ToString(); rootElement.AppendChild(xmlTouchpadInvert);
                 XmlNode xmlTouchClickPasthru = m_Xdoc.CreateNode(XmlNodeType.Element, "TouchpadClickPassthru", null); xmlTouchClickPasthru.InnerText = touchClickPassthru[device].ToString(); rootElement.AppendChild(xmlTouchClickPasthru);
+
+                foreach (var (name, value) in new[] {
+                    ("UseDs3PitchRollSim", XmlConvert.ToString(useDs3PitchRollSim[device])),
+                    ("Ds3MotionSmoothingMs", ds3MotionSmoothingMs[device].ToString(CultureInfo.InvariantCulture)),
+                    ("Ds3AdaptiveSmoothing", XmlConvert.ToString(ds3AdaptiveSmoothing[device])) })
+                {
+                    var setting = m_Xdoc.CreateElement(name);
+                    setting.InnerText = value;
+                    rootElement.AppendChild(setting);
+                }
 
                 XmlNode xmlDS3PressureStart = m_Xdoc.CreateNode(XmlNodeType.Element, "DS3PressureStartPercent", null);
                 xmlDS3PressureStart.InnerText = ds3PressureSettings[device].StartPercent.ToString(CultureInfo.InvariantCulture); rootElement.AppendChild(xmlDS3PressureStart);
@@ -6680,6 +6785,8 @@ namespace DS4Windows
                 case "Left Trigger": return X360Controls.LT;
                 case "Right Trigger": return X360Controls.RT;
                 case "Touchpad Click": return X360Controls.TouchpadClick;
+                case "Left Touchpad Click": return X360Controls.TouchpadClickLeft;
+                case "Right Touchpad Click": return X360Controls.TouchpadClickRight;
                 case "Function Left": return X360Controls.DualSenseEdgeFnL;
                 case "Function Right": return X360Controls.DualSenseEdgeFnR;
                 case "Bottom Left Paddle": return X360Controls.DualSenseEdgePaddleL;
@@ -6743,6 +6850,8 @@ namespace DS4Windows
                 case X360Controls.LT: return "Left Trigger";
                 case X360Controls.RT: return "Right Trigger";
                 case X360Controls.TouchpadClick: return "Touchpad Click";
+                case X360Controls.TouchpadClickLeft: return "Left Touchpad Click";
+                case X360Controls.TouchpadClickRight: return "Right Touchpad Click";
                 case X360Controls.DualSenseEdgeFnL: return "Function Left";
                 case X360Controls.DualSenseEdgeFnR: return "Function Right";
                 case X360Controls.DualSenseEdgePaddleL: return "Bottom Left Paddle";
@@ -7160,6 +7269,9 @@ namespace DS4Windows
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/flashBatteryAt"); Int32.TryParse(Item.InnerText, out lightInfo.flashAt); }
                 catch { missingSetting = true; }
 
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/SavedFlashThreshold")?.InnerText, out int savedFlashThreshold);
+                lightInfo.savedFlashThreshold = Math.Clamp(savedFlashThreshold, 0, 100);
+
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/touchSensitivity"); Byte.TryParse(Item.InnerText, out touchSensitivity[device]); }
                 catch { missingSetting = true; }
 
@@ -7251,6 +7363,12 @@ namespace DS4Windows
                 catch { missingSetting = true; }
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/RightTriggerMiddle"); byte.TryParse(Item.InnerText, out r2ModInfo[device].deadZone); }
                 catch { missingSetting = true; }
+
+                useDs3PitchRollSim[device] = bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/UseDs3PitchRollSim")?.InnerText, out bool estimate) && estimate;
+                ds3MotionSmoothingMs[device] = int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/Ds3MotionSmoothingMs")?.InnerText,
+                    NumberStyles.Integer, CultureInfo.InvariantCulture, out int ds3Ms)
+                    ? Math.Clamp(ds3Ms, 0, DS3PitchRollEstimator.MaxSmoothingMs) : DS3PitchRollEstimator.DefaultSmoothingMs;
+                ds3AdaptiveSmoothing[device] = !bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/Ds3AdaptiveSmoothing")?.InnerText, out bool adaptDs3) || adaptDs3;
 
                 int ds3Start = 0, ds3Full = 100;
                 ds3PressureSettings[device].OutputRules = DualShock3PressureXml.Read(
@@ -9804,6 +9922,12 @@ namespace DS4Windows
                     catch { missingSetting = true; }
                     preferWindowsKeyboardMouse = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/PreferWindowsKeyboardMouse")?.InnerText, out bool windowsInput) && windowsInput;
                     viiperDebugLogging = Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ViiperDebugLogging")?.InnerText, out bool viiperDebug) && viiperDebug;
+                    multiplayerEnabled = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerEnabled")?.InnerText, out bool routeBySlot) && routeBySlot;
+                    multiplayerFirst = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerFirst")?.InnerText);
+                    multiplayerSecond = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerSecond")?.InnerText);
+                    extraMotionServer = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionServer")?.InnerText, out bool extra) && extra;
+                    extraMotionPort = int.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionPort")?.InnerText, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
+                    skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
                     showViiperTrayIcon = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/ShowViiperTrayIcon")?.InnerText, out bool visibleTray) || visibleTray;
@@ -9837,6 +9961,7 @@ namespace DS4Windows
 
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/LastChecked"); DateTime.TryParse(Item.InnerText, out lastChecked); }
                     catch { missingSetting = true; }
+                    bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ReopenAfterUpdate")?.InnerText, out reopenAfterUpdate);
                     try { Item = m_Xdoc.SelectSingleNode("/Profile/CheckWhen"); Int32.TryParse(Item.InnerText, out CheckWhen); }
                     catch { missingSetting = true; }
                     try
@@ -10224,7 +10349,25 @@ namespace DS4Windows
 
             // Ex Mode (+1 line)
             XmlNode xmlUseExclNode = m_Xdoc.CreateNode(XmlNodeType.Element, "useExclusiveMode", null); xmlUseExclNode.InnerText = useExclusiveMode.ToString(); rootElement.AppendChild(xmlUseExclNode);
+            var xmlMultiplayerEnabled = m_Xdoc.CreateElement("MultiplayerEnabled");
+            xmlMultiplayerEnabled.InnerText = multiplayerEnabled.ToString();
+            rootElement.AppendChild(xmlMultiplayerEnabled);
+            var xmlMultiplayerFirst = m_Xdoc.CreateElement("MultiplayerFirst");
+            xmlMultiplayerFirst.InnerText = multiplayerFirst.ToString();
+            rootElement.AppendChild(xmlMultiplayerFirst);
+            var xmlMultiplayerSecond = m_Xdoc.CreateElement("MultiplayerSecond");
+            xmlMultiplayerSecond.InnerText = multiplayerSecond.ToString();
+            rootElement.AppendChild(xmlMultiplayerSecond);
+            var xmlExtraMotionServer = m_Xdoc.CreateElement("ExtraMotionServer");
+            xmlExtraMotionServer.InnerText = extraMotionServer.ToString();
+            rootElement.AppendChild(xmlExtraMotionServer);
+            var xmlExtraMotionPort = m_Xdoc.CreateElement("ExtraMotionPort");
+            xmlExtraMotionPort.InnerText = extraMotionPort.ToString();
+            rootElement.AppendChild(xmlExtraMotionPort);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
+            XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
+            xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
+            rootElement.AppendChild(xmlSkipDelayedMedia);
             XmlNode xmlKeepHidden = m_Xdoc.CreateNode(XmlNodeType.Element, "KeepControllersHiddenOnReconnect", null); xmlKeepHidden.InnerText = keepControllersHiddenOnReconnect.ToString(); rootElement.AppendChild(xmlKeepHidden);
             XmlNode xmlReclaimSteamInput = m_Xdoc.CreateNode(XmlNodeType.Element, "ReclaimSteamInput", null); xmlReclaimSteamInput.InnerText = reclaimSteamInput.ToString(); rootElement.AppendChild(xmlReclaimSteamInput);
             XmlNode xmlStartMinimized = m_Xdoc.CreateNode(XmlNodeType.Element, "startMinimized", null); xmlStartMinimized.InnerText = startMinimized.ToString(); rootElement.AppendChild(xmlStartMinimized);
@@ -10252,6 +10395,9 @@ namespace DS4Windows
 
             XmlNode xmlLastChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastChecked", null); xmlLastChecked.InnerText = lastChecked.ToString(); rootElement.AppendChild(xmlLastChecked);
             XmlNode xmlCheckWhen = m_Xdoc.CreateNode(XmlNodeType.Element, "CheckWhen", null); xmlCheckWhen.InnerText = CheckWhen.ToString(); rootElement.AppendChild(xmlCheckWhen);
+            XmlNode xmlReopenAfterUpdate = m_Xdoc.CreateElement("ReopenAfterUpdate");
+            xmlReopenAfterUpdate.InnerText = reopenAfterUpdate.ToString();
+            rootElement.AppendChild(xmlReopenAfterUpdate);
             if (!string.IsNullOrEmpty(lastVersionChecked))
             {
                 XmlNode xmlLastVersionChecked = m_Xdoc.CreateNode(XmlNodeType.Element, "LastVersionChecked", null); xmlLastVersionChecked.InnerText = lastVersionChecked.ToString(); rootElement.AppendChild(xmlLastVersionChecked);
@@ -11484,7 +11630,18 @@ namespace DS4Windows
         internal readonly IReadOnlyDictionary<DS4Controls, int>[] buttonDebounceOverrides =
             new IReadOnlyDictionary<DS4Controls, int>[Global.TEST_PROFILE_ITEM_COUNT];
 
-        private void ResetProfile(int device)
+        // Use the same initial settings as SaveAsNewProfile, without resetting
+        // filters or pending output on a connected controller.
+        internal static BackingStore CreateComparisonStore()
+        {
+            var store = CreateProfileValidationStore();
+            store.InitializeProfile(0, resetLiveMapping: false);
+            return store;
+        }
+
+        private void ResetProfile(int device) => InitializeProfile(device, resetLiveMapping: true);
+
+        private void InitializeProfile(int device, bool resetLiveMapping)
         {
             genericJoystickSettings[device] = new GenericJoystickProfileSettings();
             debouncingMs[device] = 0;
@@ -11493,6 +11650,8 @@ namespace DS4Windows
             buttonAbsMouseInfos[device].Reset();
             gyroControlsInf[device].Reset();
             useDs3PitchRollSim[device] = false;
+            ds3MotionSmoothingMs[device] = DS3PitchRollEstimator.DefaultSmoothingMs;
+            ds3AdaptiveSmoothing[device] = true;
 
             enableTouchToggle[device] = DEFAULT_TOUCH_TOGGLE;
             idleDisconnectTimeout[device] = 0;
@@ -11530,9 +11689,12 @@ namespace DS4Windows
             switch2AutoDisconnectTimeoutSeconds[device] = 0;
             switch2ModeShiftSettings[device] =
                 Switch2ModeShiftSettings.Default;
-            Mapping.ResetSwitch2ModeShiftState(device);
-            Mapping.ResetStickFilters(device);
-            Mapping.RequestPostMapStickReset(device);
+            if (resetLiveMapping)
+            {
+                Mapping.ResetSwitch2ModeShiftState(device);
+                Mapping.ResetStickFilters(device);
+                Mapping.RequestPostMapStickReset(device);
+            }
             touchSensitivity[device] = DEFAULT_TOUCHPAD_SENS;
             touchpadSwipeDistance[device] = DefaultTouchpadSwipeDistance;
 
@@ -11601,6 +11763,7 @@ namespace DS4Windows
             lightInfo.m_ChargingLed = new DS4Color(Color.Black);
             lightInfo.m_FlashLed = new DS4Color(Color.Black);
             lightInfo.flashAt = 0;
+            lightInfo.savedFlashThreshold = 0;
             lightInfo.flashType = 0;
             lightInfo.chargingType = 0;
             lightInfo.rainbow = 0;
@@ -12231,6 +12394,7 @@ namespace DS4Windows
 
             if (device < ControlService.CURRENT_DS4_CONTROLLER_LIMIT)
             {
+                var desired = control.ResolveOutput(device, outputDevType[device]);
                 bool oldUseDInputOnly = Global.useDInputOnly[device];
                 DS4Device tempDevice = control.DS4Controllers[device];
                 bool exists = tempBool = (tempDevice != null);
@@ -12250,8 +12414,8 @@ namespace DS4Windows
                     }
                 }
                 else if (!dinputOnly[device] &&
-                    (oldContType != outputDevType[device] ||
-                     outputDevType[device] == OutContType.ViiperGenericJoystick &&
+                    (oldContType != desired ||
+                     desired == OutContType.ViiperGenericJoystick &&
                      control.outputDevices[device] is ViiperOutDevice joystick && !joystick.CanReuseForPhysicalController(device)))
                 {
                     xinputPlug = true;
@@ -12275,7 +12439,7 @@ namespace DS4Windows
 
             DS4Device tempDev = control.DS4Controllers[device];
             OutContType oldContType = Global.activeOutDevType[device];
-            OutContType requestedContType = outputDevType[device].Normalize();
+            OutContType requestedContType = control.ResolveOutput(device, outputDevType[device]);
             if (tempDev != null && tempDev.isSynced())
             {
                 Action transition = () =>
@@ -12325,11 +12489,11 @@ namespace DS4Windows
                         // profile loader returns. A newer quick-setting change
                         // may already have superseded it; never let an old
                         // callback unplug or recreate the newly requested pad.
-                        if (outputDevType[device].Normalize() !=
+                        if (control.ResolveOutput(device, outputDevType[device]) !=
                             requestedContType)
                         {
                             ControlService.StartupDiag(
-                                $"Profile output transition skipped stale index={device} requested={requestedContType} current={outputDevType[device].Normalize()}");
+                                $"Profile output transition skipped stale index={device} requested={requestedContType} current={control.ResolveOutput(device, outputDevType[device])}");
                             return;
                         }
 
@@ -12369,11 +12533,11 @@ namespace DS4Windows
                                             $"Profile output transition plug skipped stale revision index={device} revision={transitionRevision}");
                                         return;
                                     }
-                                    if (outputDevType[device].Normalize() !=
+                                    if (control.ResolveOutput(device, outputDevType[device]) !=
                                         requestedContType)
                                     {
                                         ControlService.StartupDiag(
-                                            $"Profile output transition plug skipped stale index={device} requested={requestedContType} current={outputDevType[device].Normalize()}");
+                                            $"Profile output transition plug skipped stale index={device} requested={requestedContType} current={control.ResolveOutput(device, outputDevType[device])}");
                                         return;
                                     }
                                     ControlService.StartupDiag($"Profile output transition plugin begin index={device} type={requestedContType}");
@@ -12435,6 +12599,10 @@ namespace DS4Windows
         internal MultiActionConfiguration MultiActionOptions;
         public List<DS4Controls> uTrigger = new List<DS4Controls>();
         public string ucontrols;
+        internal IReadOnlyList<int> KeyboardTriggerKeys { get; private set; } = Array.Empty<int>();
+        internal IReadOnlyList<int> KeyboardUnloadKeys { get; private set; } = Array.Empty<int>();
+        internal bool HasTrigger => trigger.Count > 0 || KeyboardTriggerKeys.Count > 0;
+        internal bool HasUnloadTrigger => uTrigger.Count > 0 || KeyboardUnloadKeys.Count > 0;
         public double delayTime = 0;
         public string extra;
         public bool pressRelease = false;
@@ -12457,9 +12625,7 @@ namespace DS4Windows
             this.typeID = ActionTypeId.None;
             this.controls = controls;
             delayTime = delay;
-            string[] ctrls = controls.Split('/');
-            foreach (string s in ctrls)
-                trigger.Add(getDS4ControlsByName(s));
+            KeyboardTriggerKeys = ReadTrigger(controls, trigger);
 
             if (type == "Key")
             {
@@ -12481,13 +12647,8 @@ namespace DS4Windows
                         keyType |= DS4KeyType.Toggle;
                     }
 
-                    if (!string.IsNullOrEmpty(exts[1]))
-                    {
-                        this.ucontrols = exts[1];
-                        string[] uctrls = exts[1].Split('/');
-                        foreach (string s in uctrls)
-                            uTrigger.Add(getDS4ControlsByName(s));
-                    }
+                    if (exts.Length > 1 && !string.IsNullOrEmpty(exts[1]))
+                        ReadUnloadTrigger(exts[1]);
                 }
 
                 if (details.Contains("Scan Code"))
@@ -12592,15 +12753,26 @@ namespace DS4Windows
                 this.details = details;
 
             if (type != "Key" && !string.IsNullOrEmpty(extras))
+                ReadUnloadTrigger(extras, allowAutomatic: true);
+        }
+
+        private void ReadUnloadTrigger(string tokens, bool allowAutomatic = false)
+        {
+            ucontrols = tokens;
+            KeyboardUnloadKeys = ReadTrigger(tokens, uTrigger, allowAutomatic);
+        }
+
+        private IReadOnlyList<int> ReadTrigger(string tokens, List<DS4Controls> controllerKeys, bool allowAutomatic = false)
+        {
+            List<int> keyboardKeys = null;
+            foreach (string token in tokens.Split('/'))
             {
-                this.ucontrols = extras;
-                string[] uctrls = extras.Split('/');
-                foreach (string s in uctrls)
-                {
-                    if (s == "AutomaticUntrigger") this.automaticUntrigger = true;
-                    else uTrigger.Add(getDS4ControlsByName(s));
-                }
+                if (allowAutomatic && token == "AutomaticUntrigger") automaticUntrigger = true;
+                else if (KeyboardSpecialActionKeys.TryGetVirtualKey(token, out int key))
+                    (keyboardKeys ??= new List<int>()).Add(key);
+                else controllerKeys.Add(getDS4ControlsByName(token));
             }
+            return keyboardKeys is null ? Array.Empty<int>() : keyboardKeys;
         }
 
         private DS4Controls getDS4ControlsByName(string key)

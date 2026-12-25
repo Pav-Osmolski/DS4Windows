@@ -83,6 +83,11 @@ internal static class WindowsPlaybackProtection
     private static readonly Dictionary<Role, Change> changes = new();
     private static readonly Role[] roles = { Role.Console, Role.Multimedia };
     private static Output output;
+    private static int multimediaVersion;
+    internal static int MultimediaVersion => Volatile.Read(ref multimediaVersion);
+    private static long audioDeviceVersion;
+    internal static long AudioDeviceVersion => Interlocked.Read(ref audioDeviceVersion);
+    internal static void AudioDevicesChanged() => Interlocked.Increment(ref audioDeviceVersion);
     private static int started;
     private static int stopped;
     internal static Output CurrentOutput => Volatile.Read(ref output);
@@ -255,12 +260,14 @@ internal static class WindowsPlaybackProtection
         public void OnDefaultDeviceChanged(DataFlow flow, Role role, string id)
         {
             if (flow != DataFlow.Render || role == Role.Communications) return;
+            if (role == Role.Multimedia) Interlocked.Increment(ref multimediaVersion);
             long now = Environment.TickCount64;
             Queue(e => { changes[role] = new(id, now); Reconcile(e); });
         }
-        public void OnDeviceAdded(string id) => Arrived(id);
+        public void OnDeviceAdded(string id) { AudioDevicesChanged(); Arrived(id); }
         public void OnDeviceStateChanged(string id, DeviceState state)
         {
+            AudioDevicesChanged();
             if (state == DeviceState.Active) Arrived(id);
             else Queue(Reconcile);
         }
@@ -269,7 +276,11 @@ internal static class WindowsPlaybackProtection
             long now = Environment.TickCount64;
             Queue(e => { arrivals[id] = now; Reconcile(e); });
         }
-        public void OnDeviceRemoved(string id) => Queue(e => { arrivals.Remove(id); Reconcile(e); });
+        public void OnDeviceRemoved(string id)
+        {
+            AudioDevicesChanged();
+            Queue(e => { arrivals.Remove(id); Reconcile(e); });
+        }
         public void OnPropertyValueChanged(string id, PropertyKey key) => Queue(PublishOutput);
     }
 }

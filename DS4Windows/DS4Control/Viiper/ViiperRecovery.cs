@@ -76,9 +76,11 @@ internal static class ViiperRecovery
                         {
                             ViiperManagedRepair.RepairAsync(payload?.Path ?? destination, CancellationToken.None,
                                 capturedProcesses: capturedProcesses).GetAwaiter().GetResult();
+                            string launchBlockMessage = null;
                             if (!PortableBrokerMaintenance.MatchesRelease(destination) ||
-                                !ViiperSetupManager.TryStartRepairedServer(destination))
-                                throw new IOException("VIIPER could not restart. Your DS4Windows window and settings remain available.");
+                                !ViiperSetupManager.TryStartRepairedServer(destination, out launchBlockMessage))
+                                throw new IOException(launchBlockMessage ??
+                                    "VIIPER could not restart. Your DS4Windows window and settings remain available.");
                         }
                         WaitUntilReady(portableRoot != null);
                     };

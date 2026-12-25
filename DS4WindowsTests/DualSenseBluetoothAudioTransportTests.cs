@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using IdleHelper = DS4Windows.Tests.DualSenseBluetoothNativeIdleRetryTests.Fixture;
 
 namespace DS4WindowsTests
 {
@@ -1613,6 +1614,87 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void StartupBluetoothControlReportDoesNotClaimAnUnconfiguredLightbarColour()
+        {
+            byte[] report = BuildCombinedControlReport(0, 0, false);
+            Assert.AreEqual(0, report[14] & 0x04,
+                "The first Bluetooth packet must not write a colour before the profile is loaded.");
+            AssertRangeIsZero(report, 57, 3, "The startup report must have no fixed RGB colour.");
+        }
+
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void BluetoothStartupRefreshReappliesUnchangedColourOnceInNormalMode(bool profileOwnsLightbar)
+        {
+            DualSenseDevice device = CreateBluetoothDevice();
+            SetFieldValue(OutputReportField, device, new byte[78]);
+            using var pacer = new QueueOnlyPacerFixture();
+            SetFieldValue(BluetoothAudioPacerField, device, pacer.Owner);
+            try
+            {
+                device.LightBarColor = new DS4Color(12, 34, 56);
+                device.SetProfileLightbarOwnership(profileOwnsLightbar);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                var filter = new DualSenseNativeStateTransitionFilter();
+                var template = GetQueuedCommands(pacer.Owner).Single(command =>
+                    command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateTemplate);
+                filter.Filter((byte[])template.Payload.Buffer.Clone(), sizeof(long) + 13);
+                int refreshCount = 0;
+                device.BluetoothCombinedControlEnqueuedTestHook = () =>
+                {
+                    refreshCount++;
+                    var command = GetQueuedCommands(pacer.Owner).Last();
+                    Assert.AreEqual(DualSenseBluetoothAudioPacer.MessageKind.QueueReport, command.Kind);
+                    Assert.AreEqual(QueuedReportPayloadOffset +
+                        DualSenseBluetoothAudioPacer.ReportLength + 1, command.PayloadLength);
+                    bool refreshLightbar = command.Payload.Buffer[command.PayloadLength - 1] == 1;
+                    Assert.IsTrue(refreshLightbar, "The physical writer must re-arm unchanged LED state.");
+
+                    byte[] report = GetQueuedReport(command);
+                    byte[] duplicate = (byte[])report.Clone();
+                    filter.Filter(duplicate, 13);
+                    Assert.AreEqual(0, duplicate[14] & 0x04,
+                        "The original colour was already latched by the writer.");
+                    filter.Filter(report, 13, refreshLightbar);
+                    Assert.AreEqual((byte)0x36, report[0]);
+                    Assert.AreEqual(0x04, report[14] & 0x04);
+                    Assert.AreEqual(0x02, report[51] & 0x02);
+                    Assert.AreEqual((byte)0x02, report[54],
+                        "Release the startup animation and reapply RGB.");
+                    CollectionAssert.AreEqual(new byte[] { 12, 34, 56 }, CopyRange(report, 57, 3));
+
+                    byte[] ack = new byte[sizeof(byte) + 19 * sizeof(long)];
+                    BinaryPrimitives.WriteInt64LittleEndian(ack, command.ReportId);
+                    ack[sizeof(long)] = (byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented;
+                    typeof(DualSenseBluetoothAudioPacer).GetMethod("ProcessAcknowledgement",
+                        BindingFlags.Instance | BindingFlags.NonPublic).Invoke(pacer.Owner, new object[] { ack });
+                };
+
+                bool awaitingReady = true;
+                device.ObserveBluetoothStartupLightbar(10_199_999, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.IsTrue(awaitingReady);
+                Assert.AreEqual(0, refreshCount);
+
+                device.ObserveBluetoothStartupLightbar(10_200_000, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.IsFalse(awaitingReady);
+                int expectedCount = profileOwnsLightbar ? 1 : 0;
+                Assert.AreEqual(expectedCount, refreshCount);
+
+                device.ObserveBluetoothStartupLightbar(10_210_000, ref awaitingReady);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.AreEqual(expectedCount, refreshCount);
+            }
+            finally
+            {
+                device.BluetoothCombinedControlEnqueuedTestHook = null;
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+            }
+        }
+
+        [TestMethod]
         public void AudioOnlyCombinedCarrierPreservesProfileLightbarAndHaptics()
         {
             DualSenseDevice device = CreateBluetoothDevice();
@@ -2202,7 +2284,8 @@ namespace DS4WindowsTests
             byte[] pendingExact = GetFieldValue<byte[]>(
                 PendingNativeGameExactStateField, device);
             Assert.AreEqual((byte)0xF2, pendingExact[13]);
-            Assert.AreEqual((byte)0xF7, pendingExact[14]);
+            Assert.AreEqual((byte)0xF3, pendingExact[14],
+                "A native rumble command must preserve the unconfigured lightbar.");
 
             // The exact command/cache retains game mode even for zero motors.
             // This full template also selects improved rumble (flag2/04),
@@ -2752,6 +2835,223 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        public void SpeakerClockMuteTransitionRearmsIdleLedWithoutDuplicatingIt()
+        {
+            using var parent = new QueueOnlyPacerFixture();
+            byte[] on = new byte[DualSenseBluetoothAudioPacer.ReportLength];
+            on[14] = 1;
+            on[21] = 1;
+            byte[] off = (byte[])on.Clone();
+            off[21] = 0;
+            Assert.IsTrue(parent.Owner.UpdateControllerState(on));
+            Assert.IsTrue(parent.Owner.UpdateTemplate(on));
+            Assert.IsTrue(parent.Owner.UpdateControllerState(on));
+            Assert.AreEqual(1, CountLedWrites());
+            Assert.IsTrue(parent.Owner.UpdateTemplate(off));
+            Assert.IsTrue(parent.Owner.UpdateControllerState(on));
+            Assert.AreEqual(2, CountLedWrites());
+
+            int CountLedWrites() => GetQueuedCommands(parent.Owner).Count(command =>
+                command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState);
+        }
+
+        [TestMethod]
+        [DataRow(0x0CE6, false)]
+        [DataRow(0x0DF2, false)]
+        [DataRow(0x0CE6, true)]
+        [DataRow(0x0DF2, true)]
+        public void ProfileMuteLedTogglesReachIdleBluetoothWriter(int productId, bool lightOnly)
+        {
+            var device = CreateBluetoothDevice();
+            var companion = PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
+                InputDeviceType.DualSense, ConnectionType.BT, 0x054C, productId,
+                OutContType.ViiperX360, dInputOnly: false);
+            Assert.AreEqual(OutContType.ViiperDualSense, companion);
+            device.EnableSpeakerOutput = ControlService.RequiresDualSenseBluetoothMediaCarrier(
+                ConnectionType.BT, false, false, companion, audioOnlySidecar: true);
+            Assert.IsFalse(device.EnableSpeakerOutput);
+            SetFieldValue(OutputReportField, device, new byte[78]);
+            using var parent = new QueueOnlyPacerFixture();
+            using var helper = new IdleHelper();
+            SetFieldValue(BluetoothAudioPacerField, device, parent.Owner);
+            try
+            {
+                // Warm up initial motor state. Its first report can incidentally carry the LED.
+                device.SetProfileMuteButtonState(true, false, !lightOnly, false, false, false, 80);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                int initialCount = GetQueuedCommands(parent.Owner).Count(c =>
+                    c.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState);
+                helper.StartIdle();
+                int writes = 0;
+                foreach (bool muted in new[] { true, false, true })
+                {
+                    device.SetProfileMuteButtonState(true, muted, !lightOnly, !lightOnly && muted, false, false, 80);
+                    PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                    var commands = GetQueuedCommands(parent.Owner);
+                    Assert.IsFalse(commands.Any(c => c.Kind == DualSenseBluetoothAudioPacer.MessageKind.QueueReport));
+                    var updates = commands.Where(c =>
+                        c.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState)
+                        .Skip(initialCount).Where(c => (c.Payload.Buffer[1] & 1) != 0).ToArray();
+                    Assert.HasCount(++writes, updates, "An idle template alone cannot deliver a mute light change.");
+                    helper.ReceiveLocalOutput(commands.Last(c =>
+                        c.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateTemplate), updates.Last());
+                    Assert.IsTrue(SpinWait.SpinUntil(() => helper.Native.Reports.Count == writes, 2000));
+                    byte[] report = helper.Native.Reports.Last();
+                    Assert.AreEqual((byte)0x31, report[0]);
+                    Assert.AreEqual(0, report[3] & 0x0F);
+                    Assert.AreEqual(1, report[4] & 0x11);
+                    Assert.AreEqual(muted ? 1 : 0, (int)report[11]);
+                }
+            }
+            finally
+            {
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+                device.ReadWaitEv.Dispose();
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        [DataRow(OutContType.ViiperX360)]
+        [DataRow(OutContType.ViiperXboxOne)]
+        [DataRow(OutContType.ViiperDS4)]
+        [DataRow(OutContType.ViiperDS3)]
+        [DataRow(OutContType.ViiperSwitch2Pro)]
+        [DataRow(OutContType.ViiperGameCube)]
+        [DataRow(OutContType.ViiperGenericJoystick)]
+        [DataRow(OutContType.None)]
+        public void ProfileAndCustomLightbarReachIdleBluetoothHidWriter(OutContType primaryOutput)
+        {
+            DualSenseDevice device = CreateBluetoothDevice();
+            OutContType companion = PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
+                InputDeviceType.DualSense, ConnectionType.BT, 0x054C, 0x0CE6,
+                primaryOutput, dInputOnly: primaryOutput == OutContType.None);
+            OutContType featureOutput = PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(primaryOutput)
+                ? primaryOutput : companion;
+            device.EnableSpeakerOutput = ControlService.RequiresDualSenseBluetoothMediaCarrier(
+                ConnectionType.BT, speakerEnabled: false, audioHapticsEnabled: false,
+                featureOutput, audioOnlySidecar: companion != OutContType.None);
+            Assert.IsFalse(device.EnableSpeakerOutput, "This row must exercise the audio-idle route.");
+            SetFieldValue(OutputReportField, device, new byte[78]);
+            using var parent = new QueueOnlyPacerFixture();
+            using var helper = new IdleHelper();
+            SetFieldValue(BluetoothAudioPacerField, device, parent.Owner);
+
+            int slot = DS4LightBar.forcelight.Length - 1;
+            var lighting = Global.getLightbarSettingsInfo(slot);
+            var settings = lighting.ds4winSettings;
+            var previousMode = lighting.mode;
+            var previousCustom = settings.m_CustomLed;
+            bool previousUseCustom = settings.useCustomLed;
+            bool previousForce = DS4LightBar.forcelight[slot];
+            bool previousDefault = DS4LightBar.defaultLight;
+            try
+            {
+                lighting.mode = LightbarMode.DS4Win;
+                DS4LightBar.forcelight[slot] = false;
+                DS4LightBar.defaultLight = false;
+                helper.StartIdle();
+                int expectedWrites = 0;
+                foreach (bool customColor in new[] { false, true })
+                {
+                    settings.useCustomLed = customColor;
+                    byte[] rgb = customColor ? new byte[] { 0, 0, 255 } : new byte[] { 255, 0, 0 };
+                    if (customColor)
+                    {
+                        device.ProfileLightbarPreviewArgb = 0;
+                        settings.m_CustomLed = new DS4Color(rgb[0], rgb[1], rgb[2]);
+                    }
+                    else
+                    {
+                        device.ProfileLightbarPreviewArgb = unchecked((int)0xFF000000) |
+                            rgb[0] << 16 | rgb[1] << 8 | rgb[2];
+                    }
+
+                    DS4LightBar.updateLightBar(device, slot);
+                    PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                    var commands = GetQueuedCommands(parent.Owner);
+                    Assert.IsFalse(commands.Any(command =>
+                        command.Kind == DualSenseBluetoothAudioPacer.MessageKind.QueueReport),
+                        "Changing RGB must not start or queue an audio frame.");
+                    var lightbarCommands = commands.Where(command =>
+                        command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState &&
+                        (command.Payload.Buffer[1] & 0x04) != 0).ToArray();
+                    Assert.HasCount(expectedWrites + 1, lightbarCommands,
+                        "A new RGB value needs a physical state command even with no audio carrier.");
+                    CollectionAssert.AreEqual(rgb, lightbarCommands.Last().Payload.Buffer.AsSpan(44, 3).ToArray());
+                    helper.ReceiveLocalOutput(
+                        commands.Last(command => command.Kind ==
+                            DualSenseBluetoothAudioPacer.MessageKind.UpdateTemplate),
+                        lightbarCommands.Last());
+                    expectedWrites++;
+                    Assert.IsTrue(SpinWait.SpinUntil(() => helper.Native.Reports.Count == expectedWrites, 2000));
+                    byte[] report = helper.Native.Reports.Last();
+                    Assert.AreEqual((byte)0x31, report[0]);
+                    Assert.AreEqual(0x04, report[4] & 0x1C, "RGB must not claim the player LEDs.");
+                    Assert.AreEqual(0, report[3] & 0x0F, "RGB must not issue a motor or trigger command.");
+                    CollectionAssert.AreEqual(rgb, report.AsSpan(47, 3).ToArray());
+                }
+
+                device.SpeakerVolume = 97;
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                Assert.AreEqual(2, GetQueuedCommands(parent.Owner).Count(command =>
+                    command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState &&
+                    (command.Payload.Buffer[1] & 0x04) != 0), "Unchanged RGB must not queue a duplicate state.");
+            }
+            finally
+            {
+                lighting.mode = previousMode;
+                settings.m_CustomLed = previousCustom;
+                settings.useCustomLed = previousUseCustom;
+                DS4LightBar.forcelight[slot] = previousForce;
+                DS4LightBar.defaultLight = previousDefault;
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+                device.ReadWaitEv.Dispose();
+            }
+        }
+
+        [TestMethod]
+        [DataRow(OutContType.ViiperDualSense)]
+        [DataRow(OutContType.ViiperDualSenseEdge)]
+        public void NativePlayStationOutputKeepsLightbarAndMuteLedOnTheActiveBluetoothMediaRoute(OutContType primaryOutput)
+        {
+            DualSenseDevice device = CreateBluetoothDevice();
+            device.EnableSpeakerOutput = ControlService.RequiresDualSenseBluetoothMediaCarrier(
+                ConnectionType.BT, speakerEnabled: false, audioHapticsEnabled: false, primaryOutput);
+            Assert.IsTrue(device.EnableSpeakerOutput);
+            SetFieldValue(OutputReportField, device, new byte[78]);
+            SetFieldValue(SpeakerClockActiveClaimField, device, 1L);
+            SetFieldValue(SpeakerClockLeaseExpiryField, device, long.MaxValue);
+            using var parent = new QueueOnlyPacerFixture();
+            using var helper = new IdleHelper();
+            SetFieldValue(BluetoothAudioPacerField, device, parent.Owner);
+            try
+            {
+                device.SetProfileLightbarOwnership(true);
+                device.SetProfileMuteButtonState(true, true, true, true, false, false, 80);
+                device.LightBarColor = new DS4Color(3, 19, 97);
+                PrepareAndFlushPhysicalOutputMethod.Invoke(device, new object[] { 0L });
+                var commands = GetQueuedCommands(parent.Owner);
+                Assert.IsFalse(commands.Any(command =>
+                    command.Kind == DualSenseBluetoothAudioPacer.MessageKind.UpdateControllerState &&
+                    (command.Payload.Buffer[1] & 0x04) != 0),
+                    "An active audio carrier already presents changes to the lightbar.");
+                helper.QueueSpeakerReports(8);
+                helper.ReceiveOutputTemplate(commands.Last(command => command.Kind ==
+                    DualSenseBluetoothAudioPacer.MessageKind.UpdateTemplate));
+                helper.StartIdle();
+                Assert.IsTrue(SpinWait.SpinUntil(() => helper.Native.Reports.Any(report =>
+                    report[0] == 0x36 && (report[14] & 0x05) == 0x05 && report[21] == 1 &&
+                    report[57] == 3 && report[58] == 19 && report[59] == 97), 2000));
+            }
+            finally
+            {
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+                device.ReadWaitEv.Dispose();
+            }
+        }
+
+        [TestMethod]
         [DataRow(false)]
         [DataRow(true)]
         public void ExplicitLocalTriggerAfterNativeOutputReachesPacerWithoutReplayingOtherGameFields(bool speakerClock)
@@ -2854,7 +3154,7 @@ namespace DS4WindowsTests
                     Assert.IsTrue(pacer.Owner.UpdateControllerState(filler));
                 }
                 MethodInfo publish = typeof(DualSenseDevice).GetMethod(
-                    "TryPublishPreparedLocalTriggerState", BindingFlags.Instance | BindingFlags.NonPublic);
+                    "TryPublishPreparedLocalControlState", BindingFlags.Instance | BindingFlags.NonPublic);
                 Assert.IsFalse((bool)publish.Invoke(device, null));
                 var ring = (DualSenseBluetoothAudioPacerRing<DualSenseBluetoothAudioPacer.OutboundCommand>)
                     PacerOutboundCommandsField.GetValue(pacer.Owner);
@@ -3075,7 +3375,7 @@ namespace DS4WindowsTests
             Assert.AreEqual((byte)63, report[12]);
             CollectionAssert.AreEqual(BuildExpectedDefaultState(),
                 CopyRange(report, 13, 63),
-                "Packet 0x10 did not contain the known-good vDS default state.");
+                "Packet 0x10 did not contain the expected local Bluetooth startup state.");
 
             Assert.AreEqual((byte)0x92, report[76]);
             Assert.AreEqual((byte)64, report[77]);
@@ -3154,12 +3454,12 @@ namespace DS4WindowsTests
             byte[] state = new byte[63];
             byte[] knownState =
             {
-                0xFD, 0xF7, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
+                0xFD, 0xF3, 0x00, 0x00, 0x64, 0x64, 0xFF, 0x09,
                 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                 0x00, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x07, 0x00,
-                0x00, 0x02, 0x01, 0x00, 0xFF, 0xD7, 0x00,
+                0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00,
             };
             Array.Copy(knownState, state, knownState.Length);
             return state;

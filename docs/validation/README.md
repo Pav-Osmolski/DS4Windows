@@ -1,13 +1,52 @@
 # Validation archive
 
-[Documentation index](../README.md). These records preserve dated test results,
-investigations and remaining acceptance limits. They do not establish the status
-of a newer release. Release history is in [CHANGELOG.md](../../CHANGELOG.md).
+[Documentation index](../README.md) · [Technical reference](../reference.md)
 
-- [Profile Editor field alignment](profile-editor-field-alignment.md)
-- [.NET 10 migration - 19 October 2026](2026-10-19-net10-migration.md)
-- [Stick-based gyro activation](stick-based-gyro-activation.md)
+Use these test guides and dated records to trace a reproduction or verify
+what was tested on a particular build. See [Getting started](../getting-started.md)
+and [Troubleshooting](../troubleshooting.md) for current instructions, and the
+[changelog](../../CHANGELOG.md) for release history.
+
+## Focused test guides and follow-ups
+
+- [Battery alert controller compatibility validation](battery-alert-controller-compatibility.md)
+- [Controller info preview validation](controller-info-preview.md)
+- [DualSense Bluetooth haptics backlog: test guide](dualsense-bluetooth-haptics-backlog-test.md)
+- [DualSense Edge fidelity audit](dualsense-edge-fidelity-audit.md)
 - [DualSense indicator LEDs and Passthru](dualsense-indicator-leds.md)
+- [DualSense native-command pressure test](dualsense-native-command-pressure-test.md)
+- [Edge, updater and portable startup follow-up — 2026-09-23](edge-updater-portable-followup-20260923.md)
+- [Update sources for this fork](fork-update-sources.md)
+- [DS4 gyro calibration regression checks](issue154-ds4-gyro-calibration.md)
+- [Issue 95: simulated second-controller checks](issue95-second-controller-simulation.md)
+- [Log navigation stall — 2026-09-22](log-navigation-20260922.md)
+- [Multi Action controls and editor follow-up](multi-action-controls-and-editor.md)
+- [Mute-button profile switching: swipe continuity and notifications](mute-profile-swipes-and-notifications.md)
+- [Profile Editor field alignment](profile-editor-field-alignment.md)
+- [Profile Editor loading optimisation](profile-editor-loading.md)
+- [RC4.6.6 startup, dependencies and Edge delivery](rc466-delivery-ledger-20260923.md)
+- [Special actions and feedback diagnostics](special-actions-and-feedback-diagnostics.md)
+- [Stick-based gyro activation](stick-based-gyro-activation.md)
+- [USB/IP driver verification timeout: issues #118 and #126](usbip-driver-verification-timeout.md)
+- [VIIPER recovery contract](viiper-recovery-20260923.md)
+- [Virtual controller audio names](virtual-audio-endpoint-names.md)
+- [Windows playback protection](windows-playback-protection.md)
+
+## October 2026
+
+- [DS3 disconnect cleanup and reconnection](2026-10-14-ds3-disconnect-reconnect.md)
+- [DualSense profile lightbar ownership](2026-10-14-dualsense-profile-lightbar.md)
+- [5.0.22 investigation: shutdown, repair diagnostics and editor layout](2026-10-14-shutdown-repair-and-editor-layout.md)
+- [DualSense native feedback and Log tools - 18 October 2026](2026-10-18-native-feedback-and-logs.md)
+- [Switch 2 profile activation — 18 October 2026](2026-10-18-switch2-profile-activation.md)
+- [.NET 10 migration - 19 October 2026](2026-10-19-net10-migration.md)
+- [Headset routing and virtual battery preview](2026-10-23-headset-routing-virtual-battery.md)
+- [Issue 66 connection reliability candidate](2026-10-23-issue66-connection-candidate.md)
+- [Themes and language audit — 23 October 2026](2026-10-23-themes-localization.md)
+- [Controller factory-information audit — 24 October 2026](2026-10-24-controller-factory-info.md)
+- [Feedback allocation measurement investigation — 25 October 2026](2026-10-25-feedback-allocation-measurement.md)
+
+## September 2026
 
 - [Joy-Con 2 artwork and thumbnail bounds — 2026-09-06](2026-09-06-joycon-artwork.md)
 - [Joy-Con 2 Bluetooth mouse and motion startup — 2026-09-06](2026-09-06-joycon-bluetooth-sensors.md)
@@ -85,10 +124,8 @@ of a newer release. Release history is in [CHANGELOG.md](../../CHANGELOG.md).
 - [DualSense Bluetooth lightbar restore ordering, 2026-09-22](2026-09-22-dualsense-lightbar-exit-fifo.md)
 - [DualSense Bluetooth settings-refresh rumble continuity](2026-09-22-dualsense-settings-rumble.md)
 - [Unattended setup prompt and mutex correction](2026-09-22-installer-unattended-mutex.md)
-- [DualSense Edge fidelity audit](dualsense-edge-fidelity-audit.md)
-- [Edge, updater and portable startup follow-up — 2026-09-23](edge-updater-portable-followup-20260923.md)
-- [Update sources for this fork](fork-update-sources.md)
-- [Log navigation stall — 2026-09-22](log-navigation-20260922.md)
-- [RC4.6.6 startup, dependencies and Edge delivery](rc466-delivery-ledger-20260923.md)
-- [USB/IP driver verification timeout: issues #118 and #126](usbip-driver-verification-timeout.md)
-- [VIIPER recovery contract](viiper-recovery-20260923.md)
+
+## Supporting files
+
+- [Switch 2 USB audio levels](2026-09-06-switch2-usb-audio-levels.json)
+- [Compiled updater handoff test script](Test-CompiledUpdaterHandoff.ps1)

@@ -285,6 +285,29 @@ public sealed class UdpMotionObservationWorkerTests
         Assert.IsFalse(source.TryPublish(State(2), true, 80, false, fixture.Session, Raw));
     }
 
+    [TestMethod]
+    public void Switch2RegistrationsKeepAllEightSourcesIndependentAcrossLocalPadIds()
+    {
+        using var first = new Fixture();
+        using var second = new Fixture();
+        var observer = new Switch2UdpMotionObserver(first.Worker,
+            slot => slot < 4 ? first.Session : second.Session, _ => Raw);
+        for (int i = 0; i < 8; i++)
+        {
+            var source = first.Register((ulong)i + 1, i);
+            observer.Observe(source, State((uint)i + 1), true);
+        }
+
+        Assert.AreEqual(8, first.Worker.DrainOnce());
+        Assert.AreEqual(8, first.Observed.Select(o => o.Metadata.PadMacAddress).Distinct().Count());
+        foreach (var report in first.Observed)
+        {
+            int slot = (int)report.State.PacketCounter - 1;
+            Assert.AreSame(slot < 4 ? first.Session : second.Session, report.Session);
+            Assert.AreEqual((byte)(slot % 4), report.Metadata.PadId);
+        }
+    }
+
     private static void Publish(UdpMotionObservationWorker.Source source, DS4State state,
         UdpServerSession session, UdpMotionObservationPolicy policy) =>
         Assert.IsTrue(source.TryPublish(state, true, 80, false, session, policy));
@@ -321,16 +344,16 @@ public sealed class UdpMotionObservationWorkerTests
             Observed.Enqueue(new Observation(session, meta, snapshot.State));
         }
 
-        internal UdpMotionObservationWorker.Source Register(ulong generation = 1)
+        internal UdpMotionObservationWorker.Source Register(ulong generation = 1, int slot = 0)
         {
             Assert.IsTrue(Switch2RuntimeInputDevice.TryCreatePro(generation, generation + 100,
                 Switch2Transport.Usb, out var device, out _));
             var owner = new TestOwner(device, generation);
             Assert.IsTrue(InputControllerRegistration.TryCreate(device, generation,
                 InputControllerOwnershipKind.Switch2Runtime, false, false, owner, out var registration, out _));
-            var table = new InputControllerRegistrationTable(1);
+            var table = new InputControllerRegistrationTable(8);
             Assert.IsTrue(table.TryOpen(generation, out _));
-            Assert.IsTrue(table.TryReserveAndBind(registration, out var token, out _, out _));
+            Assert.IsTrue(table.TryReserveAndBindExactSlot(slot, registration, out var token, out _, out _));
             var source = Worker.Register(token);
             Assert.IsNotNull(source);
             return source;

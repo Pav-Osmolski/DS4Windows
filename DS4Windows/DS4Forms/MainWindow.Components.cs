@@ -66,6 +66,8 @@ public partial class MainWindow
         catch (Exception error)
         {
             componentControllerSummary.Text = componentReadiness.Text = UiText.Get("Status unavailable");
+            componentViiperStatus.Text = componentReadiness.Text;
+            componentViiperStatus.ToolTip = null;
             usbipAction = null;
             componentUsbipButton.IsEnabled = false;
             ShowComponentResult(error.Message);
@@ -84,9 +86,7 @@ public partial class MainWindow
         bool canRemove = status.UsbipInstalled && status.UsbipExecutableSafe && status.UsbipDriverFilesSafe;
         usbipAction = canRemove ? "Remove" : null;
         string usbipButtonText = "Remove USB/IP…";
-        string usbipText = status.UsbipVersion == null ? UiText.Get("Not detected")
-            : UiText.Format("{0} · {1}", status.UsbipVersion,
-                UiText.Get(status.UsbipRuntimeReady ? "Driver ready" : "Driver needs attention"));
+        string usbipText = status.UsbipDriverStatusText;
         if (status.UsbipPaused)
         {
             readiness = bootPending ? "Restart required" : "Output unavailable";
@@ -114,17 +114,17 @@ public partial class MainWindow
         componentUsbipButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled;
         viiperSetupBtn.IsEnabled = !status.UsbipPaused && settingsWrapVM.SystemIntegrationEnabled;
 
-        string version = null;
-        if (status.ViiperInstalled)
-        {
-            try { version = FileVersionInfo.GetVersionInfo(status.ViiperPath).ProductVersion; }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-        }
-        bool portable = PortableBrokerContext.IsActive;
-        componentViiperStatus.Text = UiText.Format("{0} · {1} · {2}", version ?? UiText.Get("Version unavailable"),
+        string labHash = status.AlternateViiperSha256;
+        string build = labHash == null ? ViiperStartupDiagnostics.BuildVersionAndCommit : labHash[..12];
+        string buildStatus = status.ViiperPackageCurrent
+            ? UiText.Get("Verified build") : UiText.Get("Expected build");
+        bool portable = PortableBrokerContext.IsActive || labHash != null;
+        componentViiperStatus.Text = UiText.Format("{0} {1} · {2} · {3}", buildStatus, build,
             UiText.Get(status.ServerRunning ? "Running" : status.ViiperProcessRunning ? "Running · connection unavailable" : "Stopped"),
             UiText.Get(portable ? "Portable copy" : "Managed backend"));
+        componentViiperStatus.ToolTip = labHash == null
+            ? $"{buildStatus} {ViiperStartupDiagnostics.BuildProvenance}"
+            : $"Portable lab executable SHA-256 {labHash}";
 
         componentViiperLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && ViiperSetupManager.CanStartFromComponents(status);
         componentViiperLogo.ToolTip = UiText.Get(status.ViiperProcessRunning ? "VIIPER is already running."
@@ -141,13 +141,12 @@ public partial class MainWindow
                 }))
             : UiText.Get("Not installed · Helps prevent double input");
         bool hasClient = !string.IsNullOrEmpty(Util.GetHidHideClientPath());
-        componentHidHideButton.Content = UiText.Get(Global.hidHideInstalled ? "Open HidHide…" : "Install HidHide…");
-        componentHidHideButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && (!Global.hidHideInstalled || hasClient);
+        componentHidHideInstallButton.Visibility = Global.hidHideInstalled ? Visibility.Collapsed : Visibility.Visible;
+        componentHidHideInstallButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled;
         componentHidHideLogo.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled && hasClient;
         string hidHideOpenHelp = UiText.Get(!Global.hidHideInstalled ? "Install HidHide to open its configuration client."
             : !hasClient ? "The HidHide configuration client could not be found." : "Open HidHide");
         componentHidHideLogo.ToolTip = hidHideOpenHelp;
-        componentHidHideButton.ToolTip = Global.hidHideInstalled ? hidHideOpenHelp : null;
         recoverHiddenControllersButton.IsEnabled = settingsWrapVM.SystemIntegrationEnabled && Global.hidHideInstalled;
 
         string activeHandler = App.rootHub.running ? Global.outputKBMHandler?.GetFullDisplayName() : null;
@@ -217,16 +216,22 @@ public partial class MainWindow
                 0 => UiText.Get("USB/IP driver verified. Reopen DS4Windows to start and verify virtual controller output."),
                 _ => throw new IOException(UiText.Format("USB/IP setup returned {0}. Copy the component diagnostics for details.", result)),
             };
-        });
+        }, notifyCompletion: action == "Restore");
     }
 
-    private async Task RunComponentActionAsync(Func<Task<string>> operation)
+    private async Task RunComponentActionAsync(Func<Task<string>> operation, bool notifyCompletion = false)
     {
-        if (componentActionRunning || componentRefreshRunning || !settingsWrapVM.SystemIntegrationEnabled) return;
+        if (controllerStartupChecking || componentActionRunning || componentRefreshRunning ||
+            !settingsWrapVM.SystemIntegrationEnabled) return;
         componentActionRunning = true;
         settingsComponentsPage.IsEnabled = false;
         ShowComponentResult(UiText.Get("Working…"));
-        try { ShowComponentResult(await operation()); }
+        try
+        {
+            string result = await operation();
+            ShowComponentResult(result);
+            if (notifyCompletion && !string.IsNullOrWhiteSpace(result)) ComponentCompleted(result);
+        }
         catch (Win32Exception error) when (error.NativeErrorCode == 1223)
         {
             ShowComponentResult(UiText.Get("Administrator approval was cancelled."));
@@ -247,7 +252,7 @@ public partial class MainWindow
     private void ShowComponentResult(string message)
     {
         componentOperationStatus.Text = message;
-        componentOperationStatus.Visibility = Visibility.Visible;
+        componentOperationStatus.Visibility = string.IsNullOrEmpty(message) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async void ComponentViiperStart_Click(object sender, RoutedEventArgs e)
@@ -259,11 +264,8 @@ public partial class MainWindow
         });
     }
 
-    private async void ComponentHidHide_Click(object sender, RoutedEventArgs e)
-    {
-        if (Global.hidHideInstalled) HidHideBtn_Click(sender, e);
-        else await InstallComponentDriverAsync(hidHide: true);
-    }
+    private async void ComponentHidHideInstall_Click(object sender, RoutedEventArgs e) =>
+        await InstallComponentDriverAsync(hidHide: true);
 
     private async void RecoverHiddenControllers_Click(object sender, RoutedEventArgs e)
     {
@@ -298,7 +300,7 @@ public partial class MainWindow
     private Task InstallComponentDriverAsync(bool hidHide) => RunComponentActionAsync(async () =>
         await WelcomeDialog.InstallOptionalDriverAsync(hidHide, ShowComponentResult)
             ? UiText.Get("Driver setup completed. Restart Windows to finish.")
-            : UiText.Get("Driver setup completed. Stop and start the controller service to use the driver."));
+            : UiText.Get("Driver setup completed. Stop and start the controller service to use the driver."), notifyCompletion: true);
 
     private void OpenViiperComponentLog_Click(object sender, RoutedEventArgs e) =>
         OpenComponentTarget(File.Exists(ViiperDiagnostics.LogPath) ? ViiperDiagnostics.LogPath : Path.GetDirectoryName(ViiperDiagnostics.LogPath));

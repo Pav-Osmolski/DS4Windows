@@ -15,7 +15,9 @@ or mapper is introduced. In particular, target encoding and virtual-input
 publication precede observation capture.
 
 `UdpMotionObservationWorker` provides one fixed three-buffer mailbox per
-registration in the four DSU-supported slots. One admitted producer owns the
+registration across all eight input slots. Slots 4–7 (zero-based) use the optional
+second server with local pad IDs 0–3. The full input slot selects the mailbox,
+filter history, yaw policy and server session. One admitted producer owns the
 write buffer, one worker owns the read buffer, and an atomic exchange transfers
 the pending buffer. The producer does not run filters, enumerate clients,
 format packets, or call networking. It does not wait for worker capacity.

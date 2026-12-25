@@ -52,6 +52,22 @@ public sealed class ManagedUpdaterBootstrapTests
     }
 
     [TestMethod]
+    [DataRow(true, 13, true)]
+    [DataRow(false, 13, false)]
+    [DataRow(true, 12, false)]
+    public void ReopenOptionIsOnlySentToACompatibleUpdater(bool enabled, int build, bool includesFlag)
+    {
+        var ticket = Ticket();
+        ticket = ticket with
+        {
+            ReopenAfterUpdate = enabled,
+            Image = ticket.Image with { Version = new Version(2, 0, build, 0) },
+        };
+        var start = ManagedUpdaterBootstrap.CreateStartInfo(ticket, "5.0.107", "DS4Windows.exe", path => path);
+        Assert.AreEqual(includesFlag, start.ArgumentList.Contains("--reopen-after-update"));
+    }
+
+    [TestMethod]
     public void InstalledHandoffRequiresNewUpdaterAndUnchangedRegistration()
     {
         var ticket = Ticket();

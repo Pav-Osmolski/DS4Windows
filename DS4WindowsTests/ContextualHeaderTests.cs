@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using DS4Windows;
 using DS4WinWPF.DS4Forms;
 using DS4WinWPF.DS4Forms.Themes;
+using DS4WinWPF.DS4Forms.ViewModels;
 
 namespace DS4WindowsTests;
 
@@ -63,6 +64,38 @@ public class ContextualHeaderTests
         });
     }
 
+    internal void ValidateControllerCardHeight()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var source = LocalizedSource.Load(Path.Combine(SourceDirectory(), "MainWindow.xaml"));
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var markup = new XElement(source.Descendants().Single(n =>
+                (string)n.Attribute(x + "Name") == "controllerCardInfoButton").Parent!);
+            foreach (var click in markup.DescendantsAndSelf().Attributes("Click").ToArray()) click.Remove();
+            markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+            var card = (StackPanel)XamlReader.Parse(LocalizedSource.Markup(markup));
+            card.DataContext = new { BatteryState = "100%+" };
+            var overview = new ControllerOverviewControl
+            {
+                Height = 600,
+                DataContext = ControllerOverviewAudioTests.JoystickOverviewModel(),
+            };
+            var host = new StackPanel();
+            host.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(AppThemeChoice.Dark, highContrast: false));
+            host.Resources.MergedDictionaries.Add(ShellStyles());
+            host.Children.Add(card);
+            host.Children.Add(overview);
+            ThemeConsistencyValidation.Layout(host, 1100, 760);
+            var overviewInfo = (Button)overview.FindName("overviewControllerInfoButton");
+            var cardInfo = (Button)card.FindName("controllerCardInfoButton");
+            var battery = (Border)card.FindName("controllerCardBattery");
+            Assert.AreEqual(30d, overviewInfo.ActualHeight, .1);
+            Assert.AreEqual(overviewInfo.ActualHeight, cardInfo.ActualHeight, .1);
+            Assert.AreEqual(cardInfo.ActualHeight, battery.ActualHeight, .1);
+        });
+    }
+
     [TestMethod]
     public void ShellSwitchesSectionAndEditorHeadersAndKeepsSidebarInsetsEqual()
     {
@@ -74,8 +107,14 @@ public class ContextualHeaderTests
                 shell.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(theme, highContrast: false));
                 shell.Resources.MergedDictionaries.Add(ShellStyles());
                 shell.Style = (Style)shell.FindResource("BridgeMainTabControlStyle");
+                var actions = new OverviewHeaderActionsControl();
+                shell.Tag = actions;
+                var sound = (Button)actions.FindName("windowsSoundSettingsButton");
+                var customize = (System.Windows.Controls.Primitives.ToggleButton)actions.FindName("customizeOverviewButton");
+                var controllerOptions = (StackPanel)actions.FindName("controllerCustomizationOptions");
+                var footerOptions = (CheckBox)actions.FindName("showQuickActions");
                 var device = new { ControllerDisplayName = "DualSense", SelectedProfile = "Windows Control", BatteryState = "100%" };
-                object State(bool editor) => new ShellState { ControllerCol = new object[] { device }, SelectedController = device,
+                ShellState State(bool editor) => new() { ControllerCol = new object[] { device }, SelectedController = device,
                     ProfileEditorMode = editor, ProfileEditorSectionTitle = "Button mapping",
                     ProfileEditorSectionDescription = "Assign controller buttons and shortcuts." };
                 shell.DataContext = State(false);
@@ -86,19 +125,19 @@ public class ContextualHeaderTests
                 shell.SelectedIndex = 0;
                 ThemeConsistencyValidation.Layout(shell, 1180, 680);
                 var ordinary = (PageHeaderControl)shell.Template.FindName("sectionHeader", shell);
-                var editorHeader = (PageHeaderControl)shell.Template.FindName("editorSectionHeader", shell);
                 var contentHost = (ContentPresenter)shell.Template.FindName("PART_SelectedContentHost", shell);
                 Assert.AreEqual(new Thickness(28, 22, 28, 0), contentHost.Margin);
                 Assert.AreEqual("Overview", ordinary.Title);
                 Assert.AreEqual("Your controller, profile and output.", ordinary.Description);
                 Assert.AreEqual(Visibility.Visible, ordinary.Visibility);
-                Assert.AreEqual(Visibility.Collapsed, editorHeader.Visibility);
+                AssertActions(ordinary, actions, sound, customize);
                 shell.SelectedIndex = 1;
                 ThemeConsistencyValidation.Layout(shell, 1180, 680);
                 Assert.AreEqual("Profiles", ordinary.Title);
                 Assert.AreEqual(new Thickness(28, 22, 28, 22), contentHost.Margin);
                 Assert.AreEqual("Create and organise controller profiles.", ordinary.Description);
                 AssertCentred(ordinary);
+                AssertActions(ordinary, actions, sound, customize);
                 var list = (ListBox)shell.Template.FindName("SidebarControllerList", shell);
                 var item = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(0);
                 Assert.IsNotNull(item);
@@ -108,12 +147,24 @@ public class ContextualHeaderTests
                 Assert.AreEqual(left, right, 0.1, $"{theme}: sidebar controller card must have equal visible left/right insets.");
                 shell.DataContext = State(true);
                 ThemeConsistencyValidation.Layout(shell, 1180, 680);
-                Assert.AreEqual(Visibility.Collapsed, ordinary.Visibility);
-                Assert.AreEqual(Visibility.Visible, editorHeader.Visibility);
-                Assert.AreEqual("Button mapping", editorHeader.Title);
-                AssertCentred(editorHeader);
+                Assert.AreEqual("Button mapping", ordinary.Title);
+                AssertCentred(ordinary);
+                AssertActions(ordinary, actions, sound, customize);
+                Assert.AreEqual(Visibility.Visible, controllerOptions.Visibility);
+                var stopped = State(false);
+                stopped.OverviewConnection = new OverviewConnectionStatus("Stopped", "", false, IsStopped: true);
+                shell.DataContext = stopped;
+                ThemeConsistencyValidation.Layout(shell, 940, 620);
+                AssertActions(ordinary, actions, sound, customize);
+                Assert.AreEqual(Visibility.Collapsed, controllerOptions.Visibility);
+                Assert.AreEqual(Visibility.Visible, footerOptions.Visibility);
+                Assert.AreSame(controllerOptions.Parent, footerOptions.Parent);
+                shell.DataContext = new ShellState();
+                ThemeConsistencyValidation.Layout(shell, 940, 620);
+                Assert.AreEqual(Visibility.Collapsed, controllerOptions.Visibility);
                 shell.DataContext = State(false);
                 ThemeConsistencyValidation.Layout(shell, 1180, 680);
+                Assert.AreEqual(Visibility.Visible, controllerOptions.Visibility);
                 DisclosureAnimationTests.Pump(250);
                 shell.UpdateLayout();
                 Save(shell, $"shell-contextual-{theme}", 1);
@@ -128,7 +179,81 @@ public class ContextualHeaderTests
                 var scroller = ThemeConsistencyValidation.Visuals(list).OfType<ScrollViewer>().First();
                 Assert.IsTrue(scroller.ScrollableHeight > 0, "Additional controllers must retain a scrollable viewport.");
                 Assert.AreEqual(Visibility.Visible, scroller.ComputedVerticalScrollBarVisibility);
-                Assert.IsNotNull(list.ItemContainerGenerator.ContainerFromIndex(7));
+                var last = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(7);
+                Assert.IsNotNull(last);
+                var bar = (System.Windows.Controls.Primitives.ScrollBar)scroller.Template.FindName("PART_VerticalScrollBar", scroller);
+                var lastCard = (Border)last.Template.FindName("ControllerSelectorCard", last);
+                var frame = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(list));
+                double gap = bar.TranslatePoint(new Point(), frame).X - lastCard.TranslatePoint(new Point(lastCard.ActualWidth, 0), frame).X;
+                Assert.AreEqual(lastCard.TranslatePoint(new Point(), frame).X, gap, 0.1, $"{theme}: gap before the scrollbar.");
+                Assert.AreEqual(16d, bar.ActualWidth, 0.1, $"{theme}: sidebar scrollbar hit area.");
+                var track = (System.Windows.Controls.Primitives.Track)bar.Template.FindName("PART_Track", bar);
+                var grip = (Border)track.Thumb.Template.FindName("Grip", track.Thumb);
+                Assert.AreEqual(bar.ActualWidth, track.Thumb.ActualWidth, .1, $"{theme}: full-width drag target.");
+                Assert.AreEqual(8d, grip.ActualWidth, .1, $"{theme}: visible thumb.");
+                Assert.IsGreaterThan(0d, grip.ActualHeight);
+                foreach (string arrow in new[] { "PART_LineUpButton", "PART_LineDownButton" })
+                {
+                    var button = (System.Windows.Controls.Primitives.RepeatButton)bar.Template.FindName(arrow, bar);
+                    Assert.IsTrue(button.ActualHeight >= 24);
+                    var glyph = ThemeConsistencyValidation.Visuals(button).OfType<System.Windows.Shapes.Path>().Single();
+                    Assert.IsTrue(glyph.ActualWidth >= 10 && glyph.ActualHeight >= 6);
+                }
+
+                // With just two tabs even a small window has room for four cards.
+                ThemeConsistencyValidation.Layout(shell, 1180, 540);
+                Assert.AreEqual(4d, scroller.ViewportHeight);
+                shell.Items.Insert(1, new TabItem { Header = "Controllers" });
+                shell.Items.Insert(2, new TabItem { Header = "Audio Haptics" });
+                shell.Items.Insert(3, new TabItem { Header = "Trigger Lab", Tag = "TriggerPair" });
+                foreach (string title in new[] { "Auto Profiles", "Output Slots", "Settings", "Log" })
+                    shell.Items.Add(new TabItem { Header = title });
+                shell.SelectedIndex = 7;
+                var settings = (TabItem)shell.SelectedItem;
+                var navigation = (ScrollViewer)shell.Template.FindName("SidebarNavigation", shell);
+                foreach (var (height, count) in new[] { (540, 1), (610, 1), (652, 2), (710, 3), (800, 4), (1024, 4), (550, 1) })
+                {
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    scroller.ScrollToEnd();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual((double)count, scroller.ViewportHeight, $"{theme}: whole rows at {height}.");
+                    var highlight = (Border)settings.Template.FindName("NavItem", settings);
+                    double rightEdge = highlight.TranslatePoint(new Point(highlight.ActualWidth, 0), navigation).X;
+                    if (height is 540 or 550)
+                    {
+                        Assert.AreEqual(Visibility.Visible, navigation.ComputedVerticalScrollBarVisibility);
+                        var navBar = (System.Windows.Controls.Primitives.ScrollBar)navigation.Template.FindName("PART_VerticalScrollBar", navigation);
+                        Assert.AreEqual(16d, navBar.ActualWidth, .1);
+                        Assert.AreEqual(8d, navBar.TranslatePoint(new Point(), navigation).X - rightEdge, .1,
+                            $"{theme}: selected Settings must stay clear of the compact scrollbar.");
+                        navigation.ScrollToEnd();
+                        ThemeConsistencyValidation.Layout(shell, 1180, height);
+                        Assert.IsGreaterThan(0d, navigation.VerticalOffset);
+                    }
+                    else
+                    {
+                        Assert.AreEqual(Visibility.Collapsed, navigation.ComputedVerticalScrollBarVisibility, $"{theme}: all tabs should fit at {height}.");
+                        Assert.AreEqual(navigation.ActualWidth, rightEdge, .1);
+                        Assert.AreEqual(0d, navigation.VerticalOffset);
+                    }
+                    if (height is 540 or 652 && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
+                    {
+                        var sidebar = (SidebarPanel)VisualTreeHelper.GetParent(frame);
+                        var surface = (Border)VisualTreeHelper.GetParent(sidebar);
+                        string path = Path.Combine(TestContext.TestResultsDirectory, $"sidebar-{theme}-{height}.png");
+                        ThemeConsistencyValidation.Save(sidebar, path, (int)surface.ActualWidth, height, surface.Background);
+                        TestContext.AddResultFile(path);
+                    }
+                    Assert.AreEqual(8d - count, scroller.VerticalOffset, $"{theme}: scroll to last controller.");
+                    var top = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(8 - count);
+                    double firstY = top.TranslatePoint(new Point(), scroller).Y;
+                    double lastY = last.TranslatePoint(new Point(0, last.ActualHeight), scroller).Y;
+                    Assert.AreEqual(top.Margin.Top, firstY, 0.1, $"{theme}: complete first card.");
+                    Assert.AreEqual(last.Margin.Bottom, scroller.ActualHeight - lastY, 0.1, $"{theme}: complete last card.");
+                    scroller.LineUp();
+                    ThemeConsistencyValidation.Layout(shell, 1180, height);
+                    Assert.AreEqual(7d - count, scroller.VerticalOffset, $"{theme}: one card per arrow step.");
+                }
             }
         });
     }
@@ -158,7 +283,14 @@ public class ContextualHeaderTests
                 page.Children.Add(toolbar); page.Children.Add(nextSection); host.Children.Add(page);
                 NaturalLayout(host, width);
                 var buttons = ThemeConsistencyValidation.Visuals(toolbar).OfType<Button>().ToArray();
-                Assert.AreEqual(7, buttons.Length);
+                Assert.AreEqual(9, buttons.Length);
+                var migrate = buttons.Single(button => button.Name == "migrateProfiles");
+                Assert.AreEqual("Migrate", ((StackPanel)migrate.Content).Children.OfType<TextBlock>().Last().Text);
+                foreach (var button in buttons)
+                {
+                    Assert.IsFalse(string.IsNullOrWhiteSpace(button.ToolTip?.ToString()), button.Name);
+                    Assert.IsTrue(ToolTipService.GetShowOnDisabled(button), button.Name);
+                }
                 foreach (var button in buttons) Assert.AreEqual(buttons[0].ActualHeight, button.ActualHeight, 0.1);
                 Assert.AreEqual(new Thickness(0), toolbar.BorderThickness);
                 Assert.AreEqual(new Thickness(0), toolbar.Padding);
@@ -172,6 +304,22 @@ public class ContextualHeaderTests
                 Assert.AreEqual(top, gap, 0.1, "Space above and below visible actions must be equal.");
                 if (width == 650) Assert.IsTrue(buttons.Select(b => b.TranslatePoint(new Point(), host).Y).Distinct().Count() > 1);
                 Save(host, $"profile-actions-{theme}-{width}", 1);
+
+                if (width == 1400)
+                {
+                    // Use measured widths so the two wrap points follow the font and theme.
+                    foreach (int firstOnNextRow in new[] { 8, 7 })
+                    {
+                        double available = buttons.Take(firstOnNextRow).Sum(b => b.DesiredSize.Width);
+                        NaturalLayout(host, available + page.Margin.Left + page.Margin.Right + 2);
+                        var first = buttons[firstOnNextRow].TranslatePoint(new Point(), host);
+                        Assert.IsTrue(first.Y > buttons[firstOnNextRow - 1].TranslatePoint(new Point(), host).Y);
+                        Assert.AreEqual(nextSection.TranslatePoint(new Point(), host).X, first.X, 0.1,
+                            "Wrapped actions must align with the section below.");
+                        Assert.AreEqual(first.Y, migrate.TranslatePoint(new Point(), host).Y, 0.1);
+                        Save(host, $"profile-actions-{theme}-wrap-{firstOnNextRow}", 1);
+                    }
+                }
             }
         });
     }
@@ -184,6 +332,7 @@ public class ContextualHeaderTests
         public object[] ControllerCol { get; set; }
         public object SelectedController { get; set; }
         public bool HasSelectedController => SelectedController != null;
+        public OverviewConnectionStatus OverviewConnection { get; set; } = new("", "", false);
         public bool ProfileEditorMode { get; set; }
         public string ProfileEditorSectionTitle { get; set; }
         public string ProfileEditorSectionDescription { get; set; }
@@ -201,6 +350,23 @@ public class ContextualHeaderTests
         var group = (StackPanel)header.FindName("headingGroup");
         double centre = group.TranslatePoint(new Point(0, group.ActualHeight / 2), header).Y;
         Assert.AreEqual((header.ActualHeight - 1) / 2, centre, 0.6, "Centre the complete title/description group above the divider.");
+    }
+
+    private static void AssertActions(PageHeaderControl header, OverviewHeaderActionsControl actions,
+        Button sound, System.Windows.Controls.Primitives.ToggleButton customize)
+    {
+        Assert.AreSame(actions, header.Actions);
+        Assert.AreEqual("Customize Overview", ((TextBlock)actions.FindName("overviewCustomizationTitle")).Text);
+        Assert.AreSame(customize,
+            ((System.Windows.Controls.Primitives.Popup)actions.FindName("overviewCustomization")).PlacementTarget);
+        Assert.AreEqual(Visibility.Visible, sound.Visibility);
+        Assert.AreEqual(Visibility.Visible, customize.Visibility);
+        Assert.IsTrue(sound.ActualWidth > 0 && customize.ActualWidth > 0);
+        var soundCenter = sound.TranslatePoint(new Point(0, sound.ActualHeight / 2), header);
+        var customizeRight = customize.TranslatePoint(new Point(customize.ActualWidth, customize.ActualHeight / 2), header);
+        Assert.AreEqual((header.ActualHeight - 1) / 2, soundCenter.Y, .6);
+        Assert.AreEqual(soundCenter.Y, customizeRight.Y, .6);
+        Assert.AreEqual(32, (header.ActualWidth - customizeRight.X) * VisualTreeHelper.GetDpi(header).DpiScaleX, .6);
     }
 
     private void Save(FrameworkElement element, string name, int scale)

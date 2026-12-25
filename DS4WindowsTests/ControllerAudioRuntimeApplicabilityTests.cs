@@ -200,6 +200,92 @@ public sealed class ControllerAudioRuntimeApplicabilityTests
             signals => Assert.AreEqual(ControllerRuntimeLaneState.Starting, signals.Speaker));
     }
 
+    public static IEnumerable<object[]> BluetoothSpeakerCases =>
+        from pid in new[] { 0x05C4, 0x09CC, 0x0CE6, 0x0DF2 }
+        from output in Enum.GetValues<OutContType>()
+        select new object[] { pid, output };
+
+    [TestMethod]
+    [DynamicData(nameof(BluetoothSpeakerCases))]
+    [DoNotParallelize]
+    public async Task BatteryPreviewChecksPhysicalBluetoothSpeaker(int pid, OutContType output)
+    {
+        using var profile = new ProfileScope();
+        bool ds4 = pid is 0x05C4 or 0x09CC;
+        DS4Device device = ds4
+            ? new TestPhysicalDevice(InputDeviceType.DS4, ConnectionType.BT, 0x054C, pid)
+            : new TestDualSense(ConnectionType.BT, pid);
+        device.Synced = true;
+        var hub = Service(device, installAudioServices: false);
+        var manager = new OutputSlotManager();
+        Global.DinputOnly[0] = output == OutContType.None;
+        if (!Global.DinputOnly[0]) hub.outputDevices[0] = manager.AllocateController(output);
+        var sidecar = PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(device, output, Global.DinputOnly[0]);
+        if (sidecar != OutContType.None)
+        {
+            var companions = (ViiperOutDevice[])typeof(ControlService)
+                .GetField("playStationFeatureOutputDevices", PrivateInstance).GetValue(hub);
+            companions[0] = new ViiperOutDevice(sidecar, PlayStationFeatureOutputPolicy.GetViiperType(sidecar), audioOnlySidecar: true);
+        }
+        var alerts = new BatteryAlertService(hub);
+        string status = null;
+        alerts.StatusChanged += message => status = message;
+        var previous = Global.BatteryAlerts;
+        byte previousVolume = Global.DualSenseSpeakerVolume[0];
+        try
+        {
+            var settings = new BatteryAlertSettings { Endpoint = "controller", Volume = 100 };
+            settings.Low.Mode = BatteryAlertMode.Sound;
+            settings.Full.Mode = BatteryAlertMode.Both;
+            Global.BatteryAlerts = settings;
+            Global.DualSenseSpeakerVolume[0] = 180;
+            string muted = ds4 ? "Increase Speaker volume in Profile Editor > Advanced > Audio."
+                : "The controller speaker is muted or its volume is zero. Check Profile Editor > Advanced > Audio and the controller mute button.";
+            // The virtual devices are deliberately offline. An audible speaker
+            // must reach the ordinary route check without attempting audio I/O.
+            const string offline = "This controller has no active native audio route.";
+            if (device is DualSenseDevice sense)
+            {
+                sense.SetProfileAudioAndMuteButtonState(true, 180, 100, false, true, true, false, false, true, true);
+                await Check(muted);
+                sense.SetProfileAudioAndMuteButtonState(true, 0, 100, false, false, false, false, false, false, false);
+                await Check(muted);
+                sense.SetProfileAudioAndMuteButtonState(true, 180, 100, false, true, true, true, true, false, false);
+            }
+            else
+            {
+                Assert.IsTrue(device.SetDualShock4BluetoothSpeakerStreaming(true, 0, false));
+                await Check(muted);
+                Assert.IsTrue(device.SetDualShock4BluetoothSpeakerStreaming(true, 1, false));
+                await Check(muted); // Gain rounds down to zero in the DS4 report.
+                Assert.IsTrue(device.SetDualShock4BluetoothSpeakerStreaming(true, 2, false));
+            }
+            await Check(offline);
+            Global.DualSenseSpeakerVolume[0] = 0;
+            await Check(muted);
+            await Check(muted, BatteryAlertKind.Low);
+            await Check(muted, BatteryAlertKind.Full);
+            Global.DualSenseEnableSpeakerOutput[0] = false;
+            await Check("Enable 'Stream audio to controller' in Profile Editor > Advanced > Audio and turn off 'Headset only'.");
+            Global.DualSenseEnableSpeakerOutput[0] = true;
+            Global.DualSenseSpeakerVolume[0] = 180;
+            await Check(offline);
+
+            async Task Check(string expected, BatteryAlertKind kind = BatteryAlertKind.Check)
+            {
+                status = null;
+                await alerts.PreviewAsync(0, kind);
+                Assert.AreEqual("Battery alert: " + UiText.Get(expected), status);
+            }
+        }
+        finally
+        {
+            alerts.Stop();
+            Global.BatteryAlerts = previous;
+            Global.DualSenseSpeakerVolume[0] = previousVolume;
+        }
+    }
+
     private static ControlService Service(DS4Device device,
         bool installAudioServices)
     {
@@ -251,9 +337,12 @@ public sealed class ControllerAudioRuntimeApplicabilityTests
 
     private sealed class TestDualSense : DualSenseDevice
     {
-        internal TestDualSense(ConnectionType connection)
-            : base(Hid(0x054C, 0x0CE6), "DualSense audio applicability test")
+        internal TestDualSense(ConnectionType connection, int pid = 0x0CE6)
+            : base(Hid(0x054C, pid), "DualSense audio applicability test")
         {
+            if (pid == 0x0DF2)
+                typeof(DualSenseDevice).GetField("subType", PrivateInstance)
+                    .SetValue(this, DeviceSubType.DSEdge);
             deviceType = InputDeviceType.DualSense;
             conType = connection;
         }

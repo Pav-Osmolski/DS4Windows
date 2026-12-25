@@ -7,7 +7,7 @@ public sealed class DS3PressureTests
 {
     internal static readonly DS4Controls[] Controls = { DS4Controls.DpadUp, DS4Controls.DpadRight, DS4Controls.DpadDown, DS4Controls.DpadLeft, DS4Controls.L1, DS4Controls.R1, DS4Controls.Triangle, DS4Controls.Circle, DS4Controls.Cross, DS4Controls.Square };
     internal static readonly int[] Offsets = { 14, 15, 16, 17, 20, 21, 22, 23, 24, 25 };
-    public static IEnumerable<object[]> Buttons() => Controls.Select((control, index) => new object[] { control, index });
+    public static IEnumerable<object[]> Buttons() => Controls.Select((control, index) => new object[] { control, Offsets[index] });
     internal static byte[] Report(byte pressure, int offset = 1)
     {
         var report = new byte[49 + offset];
@@ -19,17 +19,20 @@ public sealed class DS3PressureTests
     }
 
     [TestMethod, DynamicData(nameof(Buttons))]
-    public void EveryPressureLevelReachesTriggersAndBothStickDirections(DS4Controls control, int index)
+    public void EveryPressureLevelReachesTriggersAndBothStickDirections(DS4Controls control, int pressureOffset)
     {
         foreach (int offset in new[] { 0, 1 })
         {
             var state = new DS4State(); var fields = new DS4StateFieldMapping();
+            var report = Report(0, offset);
+            var exposed = new DS4StateExposed(state);
             for (int value = 0; value <= 255; value++)
             {
-                Assert.IsTrue(DS3InputReportParser.TryReadControls(Report((byte)value, offset), offset, state));
+                // Leave every other pressure byte at zero so swapped mappings fail.
+                report[pressureOffset + offset] = (byte)value;
+                Assert.IsTrue(DS3InputReportParser.TryReadControls(report, offset, state));
                 Assert.IsTrue(state.DS3Pressure.TryGetValue(control, out byte actual));
                 Assert.AreEqual((byte)value, actual);
-                var exposed = new DS4StateExposed(state);
                 fields.PopulateFieldMapping(state, exposed, null);
                 Assert.AreEqual((byte)value, Mapping.GetByteMapping(0, control, state, exposed, null, fields));
                 foreach (bool positive in new[] { false, true })
@@ -82,8 +85,10 @@ public sealed class DS3PressureTests
         snapshot.Capture(new DS4State()); Assert.IsFalse(snapshot.State.DS3Pressure.IsAvailable);
     }
 
-    [TestMethod, DynamicData(nameof(Buttons))]
-    public void OtherControllersRetainDigitalFullScaleMapping(DS4Controls control, int index)
+    public static IEnumerable<object[]> DigitalButtons() => Controls.Select(control => new object[] { control });
+
+    [TestMethod, DynamicData(nameof(DigitalButtons))]
+    public void OtherControllersRetainDigitalFullScaleMapping(DS4Controls control)
     {
         var fields = new DS4StateFieldMapping();
         foreach (bool pressed in new[] { false, true })

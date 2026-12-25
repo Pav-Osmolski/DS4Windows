@@ -1,21 +1,21 @@
 {
   "SchemaVersion": 1,
-  "SourceCommit": "f9af6cfcfe455397b4a71553b392b8aeb1f8f853",
-  "Version": "v0.1.22",
-  "ProductVersion": "0.1.22",
-  "FileVersion": "0.1.22.0",
-  "BuildDate": "2026-12-03T19:19:03Z",
-  "GitHubRunId": "47183070053",
+  "SourceCommit": "4cc612c4920968e0b4f723650fcf13cdaa37f33c",
+  "Version": "v0.1.25",
+  "ProductVersion": "0.1.25",
+  "FileVersion": "0.1.25.0",
+  "BuildDate": "2026-12-19T15:17:08Z",
+  "GitHubRunId": "50503501438",
   "GitHubRunAttempt": "1",
   "Binary": {
     "Name": "viiper.exe",
-    "Size": 9664000,
-    "Sha256": "97807294664145748A3A6E9377381035CD049B16A4932D4A7889A27CE1ABCFC1"
+    "Size": 9677312,
+    "Sha256": "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1"
   },
   "LicenseFiles": [
     {
       "Name": "licenses.txt",
-      "Sha256": "8D01304F7E268FE481EA7452EA8462AB7D60C4C1D16B7C6590E8C4C606EF48B5"
+      "Sha256": "B7912B034B38A55F44A10F80F44CFAA427AAE3113C7081F516E82769A8FBC5B3"
     },
     {
       "Name": "LICENSE.txt",
@@ -39,7 +39,7 @@
     "Path": "github.com/Alia5/VIIPER/cmd/viiper",
     "Main": {
       "Path": "github.com/Alia5/VIIPER",
-      "Version": "v0.1.22"
+      "Version": "v0.1.25"
     },
     "Deps": [
       {
@@ -127,11 +127,11 @@
       },
       {
         "Key": "vcs.revision",
-        "Value": "f9af6cfcfe455397b4a71553b392b8aeb1f8f853"
+        "Value": "4cc612c4920968e0b4f723650fcf13cdaa37f33c"
       },
       {
         "Key": "vcs.time",
-        "Value": "2026-12-03T19:15:51Z"
+        "Value": "2026-12-19T15:13:39Z"
       },
       {
         "Key": "vcs.modified",
@@ -142,11 +142,11 @@
   "HelpOnlyOutput": [
     "Usage: VIIPER <command> [flags]",
     "",
-    "Virtual Input over IP EmulatoR",
+    "VIIPER (DS4Windows fork) Virtual Input over IP EmulatoR",
     "",
-    "    Version: v0.1.22 (f9af6cf)",
-    "             2026-12-03T19:19:03Z",
-    "    Source:  https://github.com/hbashton/VIIPER",
+    "    Version: v0.1.25 (4cc612c)",
+    "             2026-12-19T15:17:08Z",
+    "    Source:  https://github.com/Pav-Osmolski/VIIPER",
     "    License: GPLv3",
     "",
     "Flags:",

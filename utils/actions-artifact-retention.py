@@ -33,7 +33,8 @@ def plan(artifacts, runs, branches, releases, now, superseded_now=False):
     runs = {r['id']: r for r in runs}
     package_runs = defaultdict(set)
     for a in artifacts:
-        r = runs.get(a.get('workflow_run', {}).get('id'))
+        # GitHub can return an explicit null for artifacts without a linked run.
+        r = runs.get((a.get('workflow_run') or {}).get('id'))
         if r and r['status'] == 'completed' and r['conclusion'] == 'success' and kind(a['name']) in {'package', 'candidate'}:
             package_runs[r['head_branch']].add(r['id'])
     protected = {}
@@ -45,7 +46,9 @@ def plan(artifacts, runs, branches, releases, now, superseded_now=False):
     draft_targets = {r['target_commitish'] for r in releases if r['draft']}
     result = []
     for a in artifacts:
-        r = runs.get(a.get('workflow_run', {}).get('id')); category = kind(a['name'])
+        run_id = (a.get('workflow_run') or {}).get('id')
+        r = runs.get(run_id)
+        category = kind(a['name'])
         reason = None
         if a.get('expired'): reason = 'already expired'
         elif not r: reason = 'run metadata unavailable'
@@ -60,7 +63,7 @@ def plan(artifacts, runs, branches, releases, now, superseded_now=False):
             days = 14 if r['conclusion'] != 'success' else 1 if category == 'pages' else 7
             immediate = superseded_now and category == 'package' and r['conclusion'] == 'success'
             if not immediate and age < timedelta(days=days): reason = f'within {days}-day retention'
-        result.append({'id': a['id'], 'name': a['name'], 'bytes': a['size_in_bytes'], 'run': a.get('workflow_run', {}).get('id'),
+        result.append({'id': a['id'], 'name': a['name'], 'bytes': a['size_in_bytes'], 'run': run_id,
                        'branch': r['head_branch'] if r else None, 'expiresAt': a.get('expires_at'), 'delete': reason is None, 'reason': reason or 'superseded disposable artifact'})
     return result
 

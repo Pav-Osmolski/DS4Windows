@@ -222,6 +222,12 @@ namespace DS4Windows.Bootstrapper
             ProgressPercent.Text = percent + "%";
         }
 
+        internal void FinishUpdateWithoutPrompt()
+        {
+            applying = false;
+            application.CloseWithCurrentResult();
+        }
+
         internal void ShowComplete(LaunchAction action, bool startupWarning = false)
         {
             HidePages();
@@ -251,11 +257,16 @@ namespace DS4Windows.Bootstrapper
             applying = false;
         }
 
-        internal void ShowFailure(string message)
+        internal void ShowFailure(string message, int status)
         {
             HidePages();
             FailurePage.Visibility = Visibility.Visible;
-            FailureMessage.Text = message;
+            int split = message.IndexOf("\r\n", StringComparison.Ordinal);
+            bool separateHeading = split > 0 && split <= 110;
+            FailureHeading.Text = separateHeading ? message.Substring(0, split) : "Setup needs attention";
+            FailureMessage.Text = separateHeading ? message.Substring(split).TrimStart() : message;
+            FailureCode.Text = "Error 0x" + status.ToString("X8");
+            DiagnosticsStatus.Text = string.Empty;
             applying = false;
         }
 
@@ -339,10 +350,14 @@ namespace DS4Windows.Bootstrapper
         private void OpenLog_Click(object sender, RoutedEventArgs e) => application.OpenLog();
         private void CopyDiagnostics_Click(object sender, RoutedEventArgs e)
         {
-            try { Clipboard.SetText(application.Diagnostics()); }
+            try
+            {
+                Clipboard.SetText(application.Diagnostics());
+                DiagnosticsStatus.Text = "Diagnostics copied. Review the text for personal details before sharing.";
+            }
             catch
             {
-                FailureMessage.Text += "\r\n\r\nWindows could not access the clipboard. Use Open log instead.";
+                DiagnosticsStatus.Text = "Windows could not access the clipboard. Use Open log instead.";
             }
         }
         private void RestartLater_Click(object sender, RoutedEventArgs e) => application.Close(3010);

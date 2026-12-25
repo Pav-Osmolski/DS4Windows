@@ -59,6 +59,7 @@ public partial class JoyConDevice
         return LegacyJoyConIdlePolicy.ShouldDisconnect(Global.Switch2AutoDisconnectMode[slot],
             Volatile.Read(ref Global.Switch2AutoDisconnectTimeoutSeconds[slot]), group.Owner.Device.IdleTimeout,
             conType == ConnectionType.BT, Volatile.Read(ref connection.FirstReportTimestampQpc),
-            Volatile.Read(ref group.LastActivityTimestampQpc), now, Stopwatch.Frequency, charging);
+            Volatile.Read(ref group.LastActivityTimestampQpc), now, Stopwatch.Frequency, charging,
+            Global.DeviceOptions.BluetoothIdleShutdown);
     }
 }

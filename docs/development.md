@@ -5,7 +5,7 @@
 ## Build on Windows
 
 Use Windows x64, Git and the **exact SDK declared in `global.json`** (currently
-10.0.404). Automatic roll-forward and prerelease selection are disabled. Install
+10.0.405). Automatic roll-forward and prerelease selection are disabled. Install
 that SDK before running the commands below; a different .NET 10 SDK is not an
 interchangeable build input. Python 3.10 or newer is used by packaging scripts.
 The current VIIPER distribution targets Windows x64 even though legacy x86
@@ -45,18 +45,18 @@ supported matching package for hardware testing.
 
 ## .NET 10 compatibility
 
+**Users have confirmed that DS4Windows runs on 64-bit Windows 10 Home and Pro
+22H2 (build 19045).** See the [Windows 10 Pro report](https://github.com/Pav-Osmolski/DS4Windows/issues/138)
+for one example.
+
 The application, tests, installer hosts and diagnostic tools target .NET 10.
 Published x64 packages include the runtime; users do not need to install a
 separate .NET Desktop Runtime. Startup logs and **Log > Copy Text** identify
 the runtime actually in use.
 
-The application's Windows API target remains `windows10.0.19041.0`. This is a
-compile-time API baseline, not a statement that Microsoft supports every Windows
-10 edition. Check Microsoft's [supported Windows versions](https://learn.microsoft.com/en-us/dotnet/core/install/windows#supported-versions)
-and [.NET 10 OS matrix](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md).
-Windows 10 Home/Pro 22H2 are outside that matrix; selected Enterprise/LTSC
-versions remain listed. Testing a build successfully on an edition does not
-extend Microsoft's support lifecycle.
+These reports describe DS4Windows compatibility. Windows 10 Home and Pro 22H2
+are outside Microsoft's [.NET 10 support matrix](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md).
+The app's compile-time Windows API target remains `windows10.0.19041.0`.
 
 See the [migration validation record](validation/2026-10-19-net10-migration.md)
 for automated evidence, compatibility changes and the Windows 10/11 hardware
@@ -157,3 +157,20 @@ older evidence to make a newer result look like it was tested historically.
 Keep README concise, user instructions in `docs`, and release history in
 CHANGELOG.md. Update links after moves and remove redundant pointer files.
 Preserve substantive historical records, third-party notices and contributor attribution.
+
+The documentation site stages the repository Markdown and builds with the pinned
+packages in [website/requirements.txt](../website/requirements.txt). To run the
+same build and link checks as the Pages workflow, use Python 3.12 from the
+repository root.
+
+```powershell
+python -m venv .pages/venv
+.\.pages\venv\Scripts\python.exe -m pip install -r website/requirements.txt
+.\.pages\venv\Scripts\python.exe website/prepare.py
+.\.pages\venv\Scripts\zensical.exe build --clean
+.\.pages\venv\Scripts\python.exe website/check.py
+```
+
+Edit the source pages in `docs/`. The generated site is written to
+`.pages/site/`. When adding a technical record, link it from the
+[protocol index](protocols/README.md) or [validation archive](validation/README.md).

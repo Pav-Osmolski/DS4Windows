@@ -4,8 +4,7 @@ Copyright (C) 2023 Travis Nickles
 Copyright (C) 2026 hbashton
 
 Shared profile equations moved from Mapping.cs. GNU GPL version 3 or later;
-see the project license. The legacy operation order and write-site truncation
-remain authoritative for byte-based controllers.
+see the project license.
 */
 using System;
 
@@ -23,15 +22,23 @@ internal static class DS4StickProfileTransform
         if (mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Radial)
         {
             int lsDeadzone = mod.deadZone;
-            int lsAntiDead = mod.antiDeadZone;
+            double antiDeadzone = AntiDeadzoneFraction(mod.antiDeadZone);
+            bool hasAntiDeadzone = antiDeadzone > 0;
             int lsMaxZone = mod.maxZone;
             double lsMaxOutput = mod.maxOutput;
             double lsVerticalScale = mod.verticalScale;
-            bool interpret = lsAntiDead > 0 || lsMaxZone != 100 || lsMaxOutput != 100.0 || mod.maxOutputForce || lsVerticalScale != StickDeadZoneInfo.DEFAULT_VERTICAL_SCALE;
+            bool interpret = hasAntiDeadzone || lsMaxZone != 100 || lsMaxOutput != 100.0 || mod.maxOutputForce || lsVerticalScale != StickDeadZoneInfo.DEFAULT_VERTICAL_SCALE;
 
             if (lsDeadzone > 0 || interpret)
             {
-                double lsSquared = Math.Pow(x.ProfileCoordinate - 128f, 2) + Math.Pow(y.ProfileCoordinate - 128f, 2);
+                double dx = x.ProfileCoordinate - 128;
+                double dy = y.ProfileCoordinate - 128;
+                if (hasAntiDeadzone)
+                {
+                    dx = EqualizeNegativeTravel(dx);
+                    dy = EqualizeNegativeTravel(dy);
+                }
+                double lsSquared = Math.Pow(dx, 2) + Math.Pow(dy, 2);
                 double lsDeadzoneSquared = Math.Pow(lsDeadzone, 2);
                 if (lsDeadzone > 0 && lsSquared <= lsDeadzoneSquared)
                 {
@@ -40,7 +47,7 @@ internal static class DS4StickProfileTransform
                 }
                 else if ((lsDeadzone > 0 && lsSquared > lsDeadzoneSquared) || interpret)
                 {
-                    double r = Math.Atan2(-(y.ProfileCoordinate - 128.0), (x.ProfileCoordinate - 128.0));
+                    double r = Math.Atan2(-dy, dx);
                     double maxXValue = x.ProfileCoordinate >= 128.0 ? 127.0 : -128;
                     double maxYValue = y.ProfileCoordinate >= 128.0 ? 127.0 : -128;
                     double ratio = lsMaxZone / 100.0;
@@ -96,16 +103,13 @@ internal static class DS4StickProfileTransform
                         tempOutputY = Math.Min(Math.Max(tempOutputY, 0.0), maxOutYRatio);
                     }
 
-                    double tempLsXAntiDeadPercent = 0.0, tempLsYAntiDeadPercent = 0.0;
-                    if (lsAntiDead > 0)
-                    {
-                        tempLsXAntiDeadPercent = (lsAntiDead * 0.01) * Math.Abs(Math.Cos(r));
-                        tempLsYAntiDeadPercent = (lsAntiDead * 0.01) * Math.Abs(Math.Sin(r));
-                    }
+                    double tempLsXAntiDeadPercent = hasAntiDeadzone ? antiDeadzone * Math.Abs(Math.Cos(r)) : 0;
+                    double tempLsYAntiDeadPercent = hasAntiDeadzone ? antiDeadzone * Math.Abs(Math.Sin(r)) : 0;
 
                     if (tempOutputX > 0.0)
                     {
-                        Store(ref x, ((((1.0 - tempLsXAntiDeadPercent) * tempOutputX + tempLsXAntiDeadPercent)) * maxXValue + 128.0), preciseX);
+                        Store(ref x, ((1.0 - tempLsXAntiDeadPercent) * tempOutputX + tempLsXAntiDeadPercent) * maxXValue + 128.0,
+                            preciseX, round: hasAntiDeadzone);
                     }
                     else
                     {
@@ -114,7 +118,8 @@ internal static class DS4StickProfileTransform
 
                     if (tempOutputY > 0.0)
                     {
-                        Store(ref y, ((((1.0 - tempLsYAntiDeadPercent) * tempOutputY + tempLsYAntiDeadPercent)) * maxYValue + 128.0), preciseY);
+                        Store(ref y, ((1.0 - tempLsYAntiDeadPercent) * tempOutputY + tempLsYAntiDeadPercent) * maxYValue + 128.0,
+                            preciseY, round: hasAntiDeadzone);
                     }
                     else
                     {
@@ -188,15 +193,12 @@ internal static class DS4StickProfileTransform
                         tempOutput = Math.Min(Math.Max(tempOutput, 0.0), maxOutRatio);
                     }
 
-                    double tempAntiDeadPercent = 0.0;
-                    if (xAxisDeadInfo.antiDeadZone > 0)
-                    {
-                        tempAntiDeadPercent = xAxisDeadInfo.antiDeadZone * 0.01;
-                    }
+                    double tempAntiDeadPercent = AntiDeadzoneFraction(xAxisDeadInfo.antiDeadZone);
 
                     if (tempOutput > 0.0)
                     {
-                        Store(ref x, ((((1.0 - tempAntiDeadPercent) * tempOutput + tempAntiDeadPercent)) * maxAxisValue + 128.0), preciseX);
+                        Store(ref x, ((1.0 - tempAntiDeadPercent) * tempOutput + tempAntiDeadPercent) * maxAxisValue + 128.0,
+                            preciseX, round: tempAntiDeadPercent > 0);
                     }
                     else
                     {
@@ -234,15 +236,12 @@ internal static class DS4StickProfileTransform
                         tempOutput = Math.Min(Math.Max(tempOutput, 0.0), maxOutRatio);
                     }
 
-                    double tempAntiDeadPercent = 0.0;
-                    if (yAxisDeadInfo.antiDeadZone > 0)
-                    {
-                        tempAntiDeadPercent = yAxisDeadInfo.antiDeadZone * 0.01;
-                    }
+                    double tempAntiDeadPercent = AntiDeadzoneFraction(yAxisDeadInfo.antiDeadZone);
 
                     if (tempOutput > 0.0)
                     {
-                        Store(ref y, ((((1.0 - tempAntiDeadPercent) * tempOutput + tempAntiDeadPercent)) * maxAxisValue + 128.0), preciseY);
+                        Store(ref y, ((1.0 - tempAntiDeadPercent) * tempOutput + tempAntiDeadPercent) * maxAxisValue + 128.0,
+                            preciseY, round: tempAntiDeadPercent > 0);
                     }
                     else
                     {
@@ -256,147 +255,105 @@ internal static class DS4StickProfileTransform
     internal static void ApplyOutputCurve(StickDeadZoneInfo mod, int mode, BezierCurve curve,
         ref DS4MappedStickAxis x, ref DS4MappedStickAxis y)
     {
+        if (mode is < 1 or > 6 || (x.ProfileCoordinate == 128 && y.ProfileCoordinate == 128))
+            return;
+
         bool radial = mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Radial;
+        bool axial = mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Axial;
+        if (mode == 6 && !radial && !axial)
+            return;
+
         bool coupledPrecision = x.IsHighResolution || y.IsHighResolution;
         bool preciseX = radial ? coupledPrecision : x.IsHighResolution;
         bool preciseY = radial ? coupledPrecision : y.IsHighResolution;
-        if (mode > 0 && (x.ProfileCoordinate != 128 || y.ProfileCoordinate != 128))
+        double antiDeadzoneX = AntiDeadzoneFraction(radial ? mod.antiDeadZone : mod.xAxisDeadInfo.antiDeadZone);
+        double antiDeadzoneY = radial ? antiDeadzoneX : AntiDeadzoneFraction(mod.yAxisDeadInfo.antiDeadZone);
+        double dx = x.ProfileCoordinate - 128;
+        double dy = y.ProfileCoordinate - 128;
+        double capX = 0, capY = 0;
+        if (radial)
         {
-            double tempRatioX = 0.0, tempRatioY = 0.0;
-            double capX = 0.0, capY = 0.0;
-            if (mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Radial)
-            {
-                double r = Math.Atan2(-(y.ProfileCoordinate - 128.0), (x.ProfileCoordinate - 128.0));
-                double maxOutXRatio = Math.Abs(Math.Cos(r));
-                double maxOutYRatio = Math.Abs(Math.Sin(r));
-                double sideX = x.ProfileCoordinate - 128; double sideY = y.ProfileCoordinate - 128.0;
-                capX = x.ProfileCoordinate >= 128 ? maxOutXRatio * 127.0 : maxOutXRatio * 128.0;
-                capY = y.ProfileCoordinate >= 128 ? maxOutYRatio * 127.0 : maxOutYRatio * 128.0;
-                double absSideX = Math.Abs(sideX); double absSideY = Math.Abs(sideY);
-                if (absSideX > capX) capX = absSideX;
-                if (absSideY > capY) capY = absSideY;
-                tempRatioX = capX > 0 ? (x.ProfileCoordinate - 128.0) / capX : 0;
-                tempRatioY = capY > 0 ? (y.ProfileCoordinate - 128.0) / capY : 0;
-            }
-            else if (mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Axial)
-            {
-                capX = x.ProfileCoordinate >= 128 ? 127.0 : 128.0;
-                capY = y.ProfileCoordinate >= 128 ? 127.0 : 128.0;
-                tempRatioX = (x.ProfileCoordinate - 128.0) / capX;
-                tempRatioY = (y.ProfileCoordinate - 128.0) / capY;
-            }
-
-            double signX = tempRatioX >= 0.0 ? 1.0 : -1.0;
-            double signY = tempRatioY >= 0.0 ? 1.0 : -1.0;
-
-            if (mode == 1)
-            {
-                double absX = Math.Abs(tempRatioX);
-                double absY = Math.Abs(tempRatioY);
-                double outputX = 0.0;
-                double outputY = 0.0;
-
-                if (absX <= 0.4)
-                {
-                    outputX = 0.8 * absX;
-                }
-                else if (absX <= 0.75)
-                {
-                    outputX = absX - 0.08;
-                }
-                else if (absX > 0.75)
-                {
-                    outputX = (absX * 1.32) - 0.32;
-                }
-
-                if (absY <= 0.4)
-                {
-                    outputY = 0.8 * absY;
-                }
-                else if (absY <= 0.75)
-                {
-                    outputY = absY - 0.08;
-                }
-                else if (absY > 0.75)
-                {
-                    outputY = (absY * 1.32) - 0.32;
-                }
-
-                Store(ref x, (outputX * signX * capX + 128.0), preciseX);
-                Store(ref y, (outputY * signY * capY + 128.0), preciseY);
-            }
-            else if (mode == 2)
-            {
-                double outputX = tempRatioX * tempRatioX;
-                double outputY = tempRatioY * tempRatioY;
-                Store(ref x, (outputX * signX * capX + 128.0), preciseX);
-                Store(ref y, (outputY * signY * capY + 128.0), preciseY);
-            }
-            else if (mode == 3)
-            {
-                double outputX = tempRatioX * tempRatioX * tempRatioX;
-                double outputY = tempRatioY * tempRatioY * tempRatioY;
-                Store(ref x, (outputX * capX + 128.0), preciseX);
-                Store(ref y, (outputY * capY + 128.0), preciseY);
-            }
-            else if (mode == 4)
-            {
-                double absX = Math.Abs(tempRatioX);
-                double absY = Math.Abs(tempRatioY);
-                double outputX = absX * (absX - 2.0);
-                double outputY = absY * (absY - 2.0);
-                Store(ref x, (-1.0 * outputX * signX * capX + 128.0), preciseX);
-                Store(ref y, (-1.0 * outputY * signY * capY + 128.0), preciseY);
-            }
-            else if (mode == 5)
-            {
-                double innerX = Math.Abs(tempRatioX) - 1.0;
-                double innerY = Math.Abs(tempRatioY) - 1.0;
-                double outputX = innerX * innerX * innerX + 1.0;
-                double outputY = innerY * innerY * innerY + 1.0;
-                Store(ref x, (1.0 * outputX * signX * capX + 128.0), preciseX);
-                Store(ref y, (1.0 * outputY * signY * capY + 128.0), preciseY);
-            }
-            else if (mode == 6 &&
-                (radial || mod.deadzoneType == StickDeadZoneInfo.DeadZoneType.Axial))
-            {
-                // One immutable curve generation for both coupled axes.
-                BezierCurve.NormalizedEvaluator evaluator = curve.CaptureEvaluator();
-                ApplyCustomCurveAxis(ref x, tempRatioX, capX, radial, preciseX, curve, evaluator);
-                ApplyCustomCurveAxis(ref y, tempRatioY, capY, radial, preciseY, curve, evaluator);
-            }
+            double angle = antiDeadzoneX > 0
+                ? Math.Atan2(-EqualizeNegativeTravel(dy), EqualizeNegativeTravel(dx))
+                : Math.Atan2(-dy, dx);
+            capX = Math.Max(Math.Abs(dx), Math.Abs(Math.Cos(angle)) * (dx >= 0 ? 127 : 128));
+            capY = Math.Max(Math.Abs(dy), Math.Abs(Math.Sin(angle)) * (dy >= 0 ? 127 : 128));
         }
+        else if (axial)
+        {
+            capX = dx >= 0 ? 127 : 128;
+            capY = dy >= 0 ? 127 : 128;
+        }
+
+        // Take one immutable custom curve snapshot for both stick axes.
+        BezierCurve.NormalizedEvaluator evaluator = mode == 6 ? curve.CaptureEvaluator() : null;
+        ApplyCurveAxis(ref x, capX > 0 ? dx / capX : 0, capX, antiDeadzoneX, mode, radial, preciseX, curve, evaluator);
+        ApplyCurveAxis(ref y, capY > 0 ? dy / capY : 0, capY, antiDeadzoneY, mode, radial, preciseY, curve, evaluator);
     }
 
-    private static void ApplyCustomCurveAxis(ref DS4MappedStickAxis axis,
-        double ratio, double cap, bool radial, bool precise, BezierCurve curve,
-        BezierCurve.NormalizedEvaluator evaluator)
+    private static void ApplyCurveAxis(ref DS4MappedStickAxis axis, double ratio, double cap, double antiDeadzone,
+        int mode, bool radial, bool precise, BezierCurve curve, BezierCurve.NormalizedEvaluator evaluator)
     {
-        if (precise)
+        if (mode == 6 && !precise && antiDeadzone == 0)
         {
-            double magnitude = Math.Abs(ratio);
-            if (!evaluator.TryEvaluateNormalized(magnitude, out double curved))
-                curved = magnitude; // Invalid definition retains the linear input.
-            double signed = ratio < 0.0 ? -curved : curved;
-            Store(ref axis, signed * cap + 128.0, true);
+            if (radial)
+            {
+                // Keep the original byte LUT path for legacy axes without an anti-deadzone.
+                double maximum = axis.LegacyValue >= 128 ? 127.0 : 128.0;
+                byte vectorByte = (byte)(ratio * maximum + 128.0);
+                byte curvedByte = curve.arrayBezierLUT[vectorByte];
+                Store(ref axis, (curvedByte - 128.0) / maximum * cap + 128.0, false);
+            }
+            else
+            {
+                axis = DS4MappedStickAxis.FromLegacy(curve.arrayBezierLUT[axis.LegacyValue]);
+            }
+            return;
         }
-        else if (radial)
+
+        if (ratio == 0)
         {
-            // The old vector-to-byte, byte LUT and final byte writes are all
-            // intentional for legacy carriers. Do not use them for precise input.
-            double maximum = axis.LegacyValue >= 128 ? 127.0 : 128.0;
-            byte vectorByte = (byte)(ratio * maximum + 128.0);
-            byte curvedByte = curve.arrayBezierLUT[vectorByte];
-            double curvedRatio = (curvedByte - 128.0) / maximum;
-            Store(ref axis, curvedRatio * cap + 128.0, false);
+            Store(ref axis, 128, precise);
+            return;
         }
-        else
-        {
-            axis = DS4MappedStickAxis.FromLegacy(curve.arrayBezierLUT[axis.LegacyValue]);
-        }
+
+        // The deadzone stage already added the anti-deadzone. Evaluate only
+        // the travel from that minimum to full output, then restore the minimum.
+        double remaining = 1.0 - antiDeadzone;
+        double input = Math.Abs(ratio);
+        if (antiDeadzone > 0)
+            input = remaining == 0 ? 0 : Math.Clamp((input - antiDeadzone) / remaining, 0, 1);
+        double curved = input;
+        if (mode < 6)
+            curved = EvaluateBuiltInCurve(mode, input);
+        else if (evaluator.TryEvaluateNormalized(input, out double output))
+            curved = output;
+        double signed = Math.CopySign(antiDeadzone + remaining * curved, ratio);
+        Store(ref axis, 128 + signed * cap, precise, round: antiDeadzone > 0);
     }
 
-    private static void Store(ref DS4MappedStickAxis axis, double coordinate, bool precise)
+    private static double EvaluateBuiltInCurve(int mode, double input)
+    {
+        double inner = input - 1.0;
+        return mode switch
+        {
+            1 => input <= 0.4 ? 0.8 * input : input <= 0.75 ? input - 0.08 : input * 1.32 - 0.32,
+            2 => input * input,
+            3 => input * input * input,
+            4 => -input * (input - 2.0),
+            5 => inner * inner * inner + 1.0,
+            _ => input,
+        };
+    }
+
+    private static double AntiDeadzoneFraction(int percent) => Math.Clamp(percent, 0, 100) * 0.01;
+
+    // Express each half of the physical byte range in the same units when
+    // calculating the direction and radius of a radial anti-deadzone.
+    private static double EqualizeNegativeTravel(double offset) =>
+        offset < 0 ? offset * (127.0 / 128.0) : offset;
+
+    private static void Store(ref DS4MappedStickAxis axis, double coordinate, bool precise, bool round = false)
     {
         if (precise)
             // Saturate finite transform roundoff/overshoot at the profile
@@ -404,6 +361,9 @@ internal static class DS4StickProfileTransform
             DS4MappedStickAxis.TryFromProfileCoordinate(
                 double.IsFinite(coordinate) ? Math.Clamp(coordinate, 0.0, 255.0) : coordinate,
                 out axis);
+        else if (round)
+            axis = DS4MappedStickAxis.FromLegacy((byte)Math.Clamp(
+                128 + Math.Round(coordinate - 128, MidpointRounding.AwayFromZero), 0, 255));
         else
             axis = DS4MappedStickAxis.FromLegacy((byte)coordinate);
     }

@@ -29,7 +29,8 @@ public partial class XInputDiagnosticsWindow : Window
         await viewModel.PollAsync();
     }
 
-    private async void Poll_Tick(object sender, EventArgs e) => await viewModel.PollAsync();
+    private async void Poll_Tick(object sender, EventArgs e) =>
+        await (rawTab.IsSelected ? viewModel.PollRawAsync() : viewModel.PollAsync());
     private void Closed_Window(object sender, EventArgs e)
     {
         timer.Stop();

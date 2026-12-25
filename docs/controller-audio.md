@@ -11,19 +11,45 @@
 | Trigger Lab | Supplies your persistent adaptive-trigger effects | Trigger Lab page or editor tab |
 | DSX game mods | Receives supported mod trigger/light commands on this PC; no audio/PCM haptics | Settings → Integrations |
 
-Controller **speaker audio** is another path: it plays sound through a speaker or
-headset. It is not the same signal as advanced haptics. Start by testing one
-source, then combine them deliberately. Trigger Lab overrides incoming adaptive
-effects only on its enabled triggers; Audio Haptics offers Mix and Replace.
+Controller **speaker audio** plays audible sound through the controller speaker
+or a headset. Test each source on its own first. Trigger Lab overrides incoming
+adaptive effects on its enabled triggers. Audio Haptics offers Mix and Replace.
+
+## Audio Haptics from system or app sound
+
+Open **Audio Haptics**, enable it for the active profile, and choose the Windows
+output or application that is actually playing sound. **System audio · default
+output** captures sound playing through your normal default speakers or
+headphones. It follows changes to the Windows default, including a switch to or
+from a software mixer. If the mixer is silent in loopback, select the game
+application directly to test its audio.
+
+**Game Audio** listens to the emulated controller. When its assigned device is
+missing, DS4Windows waits for it to return. You can still use **System audio**
+or an application for sound-derived vibration while the virtual device is missing.
+
+On DualSense and DualSense Edge over USB or Bluetooth, **Mix** lets active
+game rumble take priority and returns to audio-driven vibration when the motors
+stop. If a game keeps sending rumble during play, choose **Replace** to give
+Audio Haptics priority while the audio source is live. You can keep your
+preferred emulated controller and its button prompts. To compare with the
+game's own feedback, turn Audio Haptics off.
+
+For a wired DualSense, leave its physical playback device enabled in Windows
+so DS4Windows can send the generated vibration to the controller's actuators.
+Your regular speakers or headphones can stay the default playback device.
+See the [Audio Haptics controls](user-guide.md#audio-haptics) and
+[wired DualSense troubleshooting](troubleshooting.md#audio-haptics-are-silent-on-a-wired-dualsense).
 
 ## Native DualSense feedback
 
 1. Confirm the game supports DualSense features and ordinary controller input works.
 2. In **Profile Editor → Advanced → Output**, choose a compatible DualSense output.
 3. In **Advanced → Feedback**, keep game feedback to the physical controller enabled.
-4. In **Advanced → Audio**, enable the required controller audio/speaker support.
-   Select the VIIPER virtual `Wireless Controller` render endpoint for game audio;
-   choose that endpoint in the game too when it offers a controller-audio choice.
+4. In Windows Sound settings, leave the matching **DS4Windows Controller N Audio**
+   playback device enabled. Choose that device in the game if it offers a
+   controller-audio selector. For audible controller sound, use **Game Audio**
+   as the source under **Advanced → Audio** and enable **Stream audio to controller**.
 5. Save and restart the game if the output changed. Disable overlapping Steam
    Input remapping for the game. Turn off Trigger Lab on triggers whose native
    effects you want to test, and disable Audio Haptics while checking native haptics.
@@ -35,18 +61,14 @@ rumble test. See [compatibility](controller-compatibility.md).
 
 ### USB native haptics
 
-**Keep the virtual playback device enabled on both USB and Bluetooth.**
-`DS4Windows Controller N Audio` carries game-authored haptics as well as controller
-audio. Your normal headphones/speakers can remain the Windows default output;
-the controller microphone recording device is not required for haptics.
+On USB, DS4Windows sends the two game-authored waveform channels from the
+virtual DualSense/Edge playback device to the matching physical controller.
+Keep both Windows playback devices enabled, unmuted and configured for
+four-channel audio. Your usual headphones or speakers can stay the Windows
+default. The game can send waveform haptics with **Stream audio to controller**
+off. Profile speaker volume affects audible playback.
 See [disabled-playback troubleshooting](troubleshooting.md#dualsense-haptics-stop-after-disabling-a-windows-audio-device).
 
-From 5.0.30, DS4Windows uses a separate USB route for the
-native waveform channels of the matching virtual DualSense/Edge Windows audio
-endpoint. It renders only the two actuator channels to the matching physical
-controller; audible speaker streaming and Audio Haptics remain independent.
-Both Windows audio endpoints must be enabled, unmuted and expose four-channel
-audio. Profile speaker volume/mute does not scale these waveform channels.
 Editor motor previews can also override native USB motor mode,
 then restore the game's cached mode when the preview stops. Follow the [USB acceptance checks](validation/dualsense-bluetooth-haptics-backlog-test.md#quick-usb-acceptance-for-the-added-corrections).
 
@@ -110,6 +132,31 @@ microphone route; a USB controller's physical microphone remains available for
 direct recording. A virtual endpoint being listed does not mean microphone
 forwarding is enabled. Reopen an application's device list if it caches names.
 
+## Recover a disabled controller audio device
+
+With the controller connected and the profile active, look for a notice on
+**Overview**, **Audio Haptics** or **Profile Editor → Advanced → Audio**. The
+notice names the controller slot and Windows device. The selected controller
+also gets a temporary banner. Dismissing it leaves the inline controls available.
+
+- Choose **Enable audio device** to enable just that playback device. Your
+  headphones or speakers can remain the default. A wired DualSense or Edge
+  needs its physical four-channel device for Audio Haptics even with Xbox
+  emulation. Native game haptics can also require the virtual playback device.
+- **Enable microphone** requires separate confirmation. Only enable recording
+  if you want microphone forwarding. A wired setup can need both the physical
+  input and the virtual microphone.
+- If a device is missing, disconnected, ambiguous or has an incompatible format,
+  follow the notice. DS4Windows offers direct enabling only for an identified,
+  disabled device. **Open Windows Sound settings** opens Playback or Recording.
+  Right-click the list, choose **Show Disabled Devices**, then enable the named
+  device. Use this route if Windows refuses the in-app request.
+
+DS4Windows checks again and retries the active audio route when the device
+becomes usable. Reopen the game's audio device list or restart the game if it
+cached the previous list. Enabling a Windows device persists after DS4Windows
+closes. You can disable it again in Windows Sound.
+
 ## Microphone
 
 Enable controller microphone input where available, then select the appropriate
@@ -134,6 +181,20 @@ profiles can use a separate PlayStation audio companion for microphone forwardin
 That companion does not change the controller presented to games or start a
 separate USB haptics playback route.
 
+If you switch between an Xbox or Switch profile and a keyboard/mouse-only
+profile, enable **Forward controller microphone to Windows** in both to keep
+the same recording device available. The keyboard/mouse profile creates no
+virtual gamepad. With forwarding off, a recording app can keep an existing
+audio device open, but DS4Windows stops sending microphone audio. Switching
+to a different composite PlayStation output can still change the recording
+device selected in your voice app.
+
+To test a profile switch, open **Windows Settings > System > Sound > Input**,
+select **DS4Windows Controller N Microphone** for your controller and start a
+microphone test. Speak before and after switching profiles. If the signal
+drops, check which recording device Windows selected and whether the active
+profile still has forwarding enabled.
+
 In Overview, **Forward controller microphone to Windows** controls the
 DS4Windows recording endpoint. Select the physical DualSense under **Input**
 in Windows Sound settings to use its USB microphone directly. Overview can
@@ -157,10 +218,17 @@ native USB headset path remains separate, as described below.
 
 ## DualSense mute button
 
-**Mute Button Mutes Input/Output** is the master control for the profile's
-mute-button routing behaviour. The speaker and microphone mute options depend
-on that master toggle. **Enable mute button light** controls the LED; the LED
-setting alone does not configure Windows microphone routing.
+In **Profile Editor > Advanced > Audio**, turn on **Mute Button Mutes
+Input/Output** and **Mute controller microphone with mute button**, then save
+the active profile. The speaker mute option also depends on the master toggle.
+On DualSense and DualSense Edge, the light follows the selected mute targets
+over USB and Bluetooth, even when no audio is playing. With the master toggle
+off, **Enable mute button light** lets the button toggle the light alone.
+
+Check which microphone your game uses, then test that same input in Windows
+Sound settings with the button muted and unmuted. If the input meter still
+moves while muted, include the input device name and whether the controller is
+connected by USB or Bluetooth when reporting the issue.
 
 If **Mute button switches profiles** is enabled, choose the mute-on and mute-off
 profiles. Ensure those profiles use the intended output/audio settings before

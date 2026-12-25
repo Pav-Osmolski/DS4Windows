@@ -150,6 +150,23 @@ public class PortableBrokerIntegrationTests
     }
 
     [TestMethod]
+    public void PrerequisitePromptPrecedesTheWindowAndItsResultGatesControllerStartup()
+    {
+        string app = Read("App.xaml.cs");
+        Before(app, "controllerPrerequisitesReady = DS4Windows.ViiperSetupManager.EnsureReadyWithPrompt(null);",
+            "window.Show();");
+        Before(app, "window.Show();", "window.LateChecks(parser, controllerPrerequisitesReady);");
+
+        string startup = Section(Read("DS4Forms", "MainWindow.xaml.cs"),
+            "public void LateChecks(", "private void DisplayUpdaterWindow(");
+        Before(startup, "prerequisitesReady && !parser.Stop", "service.Start();");
+        Before(startup, "await Dispatcher.Yield(DispatcherPriority.Background);", "service.Start();");
+        Before(startup, "if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;", "service.Start();");
+        Assert.IsFalse(startup.Contains("Task.Delay(", StringComparison.Ordinal));
+        Assert.IsFalse(startup.Contains("EnsureReadyWithPrompt(", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
     public void RuntimeStatusKeepsSessionPathAndAuthenticationWithoutTaskOrServerFallback()
     {
         string status = Section(Read("DS4Control", "Viiper", "ViiperSetupManager.cs"),
@@ -225,7 +242,11 @@ public class PortableBrokerIntegrationTests
         StringAssert.Contains(prompt, "!PortableLabContext.IsActive && runtimePrerequisitesReady &&");
         StringAssert.Contains(prompt, "runtimePrerequisitesReady && !managedInstallationMissing) return false;");
         StringAssert.Contains(prompt, "return status.Ready;");
-        Assert.IsFalse(prompt.Contains("LaunchInstaller(", StringComparison.Ordinal));
+        string pendingRepair = Section(prompt, "if (forcePrompt && status.Ready)",
+            "ShowInstallerMessage(owner,");
+        StringAssert.Contains(pendingRepair, "!PortableLabContext.IsActive && !PortableBrokerContext.IsActive");
+        StringAssert.Contains(pendingRepair, "ManagedViiperKey.IsInstalledExecutable");
+        Before(pendingRepair, "ReadRegistrationState().Pending", "LaunchInstaller(status, owner)");
         Assert.IsFalse(prompt.Contains("new DS4WinWPF.DS4Forms.ViiperSetupPrompt",
             StringComparison.Ordinal));
         string launch = Section(source, "public static bool LaunchInstaller(",
@@ -247,7 +268,7 @@ public class PortableBrokerIntegrationTests
         string lookup = Section(source, "private static byte[] CopyDerivedDeploymentKey()",
             "private static void ReadExactly(");
         StringAssert.Contains(lookup,
-            "if (PortableLabContext.IsActive || PortableBrokerContext.IsActive)");
+            "if (PortableLabContext.IsActive || PortableBrokerContext.IsActive || ManagedViiperKey.IsManagedPath(path))");
         Before(lookup, "PortableLabContext.ValidateNoReparsePoints(path);",
             "FileInfo info = new(path);");
     }

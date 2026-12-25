@@ -22,6 +22,14 @@ using DS4Windows.Switch2;
 
 namespace DS4Windows
 {
+    [Flags]
+    internal enum TouchpadClickSides : byte
+    {
+        None = 0,
+        Left = 1,
+        Right = 2,
+    }
+
     public class DS4State
     {
         public uint PacketCounter;
@@ -32,6 +40,7 @@ namespace DS4Windows
         public bool Share, Options, PS, Mute, Touch1, Touch2, TouchButton, TouchRight,
             TouchLeft, Touch1Finger, Touch2Fingers, OutputTouchButton,
             Capture, SideL, SideR, FnL, FnR, BLP, BRP;
+        internal TouchpadClickSides OutputTouchpadClickSides;
         public byte Touch1Identifier, Touch2Identifier;
         // Mapping-owned coordinates. Byte access remains source-compatible for
         // existing readers/writers; assigning a byte explicitly replaces any
@@ -44,6 +53,7 @@ namespace DS4Windows
         public byte L2, R2;
         public byte L2Raw, R2Raw;
         public DS3ButtonPressure DS3Pressure;
+        internal DS3MotionSample? DS3Motion;
         internal DS3ButtonPressure DS3MappedPressure;
         internal DualShock3PressureSource DS3PressureSource;
         public byte FrameCounter; // 0, 1, 2...62, 63, 0....
@@ -170,6 +180,7 @@ namespace DS4Windows
             Touch2Identifier = state.Touch2Identifier;
             TouchButton = state.TouchButton;
             OutputTouchButton = state.OutputTouchButton;
+            OutputTouchpadClickSides = state.OutputTouchpadClickSides;
             TouchPacketCounter = state.TouchPacketCounter;
             Touch1Finger = state.Touch1Finger;
             Touch2Fingers = state.Touch2Fingers;
@@ -191,6 +202,7 @@ namespace DS4Windows
             totalMicroSec = state.totalMicroSec;
             ds4Timestamp = state.ds4Timestamp;
             DS3Pressure = state.DS3Pressure;
+            DS3Motion = state.DS3Motion;
             DualSenseRawInputStatus = state.DualSenseRawInputStatus;
             Switch2RawInputStatus = state.Switch2RawInputStatus;
             Switch2JoyConRawInputStatus = state.Switch2JoyConRawInputStatus;
@@ -250,6 +262,7 @@ namespace DS4Windows
             state.TouchRight = TouchRight;
             state.TouchButton = TouchButton;
             state.OutputTouchButton = OutputTouchButton;
+            state.OutputTouchpadClickSides = OutputTouchpadClickSides;
             state.TouchPacketCounter = TouchPacketCounter;
             state.Touch1Finger = Touch1Finger;
             state.Touch2Fingers = Touch2Fingers;
@@ -271,6 +284,7 @@ namespace DS4Windows
             state.totalMicroSec = totalMicroSec;
             state.ds4Timestamp = ds4Timestamp;
             state.DS3Pressure = DS3Pressure;
+            state.DS3Motion = DS3Motion;
             state.DualSenseRawInputStatus = DualSenseRawInputStatus;
             state.Switch2RawInputStatus = Switch2RawInputStatus;
             state.Switch2JoyConRawInputStatus = Switch2JoyConRawInputStatus;
@@ -300,6 +314,7 @@ namespace DS4Windows
             state.FrameCounter = FrameCounter;
             state.TouchPacketCounter = TouchPacketCounter;
             state.DS3Pressure = DS3Pressure;
+            state.DS3Motion = DS3Motion;
             state.DualSenseRawInputStatus = DualSenseRawInputStatus;
             state.Switch2RawInputStatus = Switch2RawInputStatus;
             state.Switch2JoyConRawInputStatus = Switch2JoyConRawInputStatus;

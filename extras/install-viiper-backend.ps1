@@ -16,7 +16,7 @@ param(
     [switch]$SetupMutexAlreadyHeld,
     [switch]$InstallerMode,
     [string]$CorrelationId,
-    [ValidateSet("Remove", "Verify", "Restore")]
+    [ValidateSet("Remove", "Verify", "Restore", "DisableCitrix", "InstallPortableUsbip")]
     [string]$UsbipComponentAction
 )
 
@@ -89,8 +89,17 @@ $script:SetupMutex = $null
 $script:SetupMutexOwned = $false
 $script:SetupTransactionStarted = $false
 $script:RequiredUsbipVersion = [Version]"0.9.8.1"
-$script:ViiperServerArguments =
+$script:ViiperDefaultServerArguments =
     "server --usb.retained-import-authority-id=4923336367393615921"
+$script:ViiperManagedKeyArgument = ""
+function Set-ViiperLoopbackPorts([int]$usbPort, [int]$apiPort) {
+    $script:ViiperUsbPort = $usbPort
+    $script:ViiperApiPort = $apiPort
+    $script:ViiperLegacyServerArguments =
+        "$script:ViiperDefaultServerArguments --usb.addr=127.0.0.1:$usbPort --api.addr=127.0.0.1:$apiPort"
+    $script:ViiperServerArguments = $script:ViiperLegacyServerArguments + $script:ViiperManagedKeyArgument
+}
+Set-ViiperLoopbackPorts 3241 3242
 # RC4.5 / RC4.5.1-4 shipped this exact VIIPER executable. Their in-app
 # startup writer could retarget RunVIIPER to a portable copy without the
 # ownership marker. Keep this historical recovery pin independent of the
@@ -108,7 +117,7 @@ $script:UsbipUdeDriverSha256 =
 $script:UsbipFilterDriverSha256 =
     "b93a5fc3c23d56f9b49634742374e32f269e53f764caa2d5fcb43e3259f7eced"
 $script:BundledViiperPath = Join-Path $script:PackageExtrasRoot `
-    "VIIPER-0.1.22-x64.exe"
+    "VIIPER-0.1.25-x64.exe"
 $script:BundledViiperSha256Path = $script:BundledViiperPath + ".sha256"
 $script:BundledUsbipInstallerPath = Join-Path $script:PackageExtrasRoot `
     "USBip-0.9.8.1-x64.exe"
@@ -144,6 +153,13 @@ $script:TargetUserName = $TargetUserName
 $script:TargetRunKeyPath = "Registry::HKEY_USERS\$TargetUserSid\Software\Microsoft\Windows\CurrentVersion\Run"
 $script:ManagedRoot = Join-Path $programFilesRoot "DS4Windows"
 $script:InstallDir = Join-Path $script:ManagedRoot "VIIPER"
+function Update-ViiperManagedKeyArguments {
+    $managedKeyPath = Join-Path $script:InstallDir "ds4windows-managed.key"
+    if (Test-Path -LiteralPath $managedKeyPath -PathType Leaf) {
+        $script:ViiperManagedKeyArgument = ' --key-file "' + $managedKeyPath + '"'
+        Set-ViiperLoopbackPorts $script:ViiperUsbPort $script:ViiperApiPort
+    }
+}
 $script:Ds4WindowsInstallDir = $script:ManagedRoot
 $script:InstallerLogRoot = Join-Path $env:ProgramData "DS4Windows\Installer"
 # Keep diagnostics outside the transaction target so failures that occur
@@ -155,7 +171,7 @@ $script:UsbipReplacementStatePath = Join-Path $script:InstallDir `
 $script:UsbipUninstallKeyName = `
     "{199505b0-b93d-4521-a8c7-897818e0205a}_is1"
 $script:InfrastructureRegistryPath = "HKLM:\SOFTWARE\DS4Windows"
-$script:InfrastructureVersion = "VIIPER-0.1.22+USBIP-0.9.8.1"
+$script:InfrastructureVersion = "VIIPER-0.1.25+USBIP-0.9.8.1"
 $script:System32 = [Environment]::SystemDirectory
 $script:PnPUtilPath = Join-Path $script:System32 "pnputil.exe"
 $script:TaskKillPath = Join-Path $script:System32 "taskkill.exe"
@@ -363,38 +379,49 @@ function Get-CitrixUsbMonitorState {
         return $null
     }
 
-    $imagePath = if ($service.PathName) {
+    $imagePath = if ($service -and $service.PathName) {
         [string]$service.PathName
     }
-    elseif ($registry.ImagePath) {
+    elseif ($registry -and $registry.ImagePath) {
         [string]$registry.ImagePath
     }
     else { "" }
-    if ($imagePath -and
-            $imagePath.IndexOf("ctxusbmon.sys",
-                [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-        throw "The ctxusbm service exists but does not point to the known " +
-            "Citrix ctxusbmon.sys driver. Refusing to change it."
+    $fileName = ($imagePath.Trim().Trim('"') -split '[/\\]')[-1]
+    if ($fileName -notin @("ctxusbm.sys", "ctxusbmon.sys")) {
+        throw "The ctxusbm service does not point to a known Citrix USB " +
+            "Monitor driver (ctxusbm.sys or ctxusbmon.sys). Refusing to change it."
+    }
+
+    $state = if ($service) { [string]$service.State } else { "" }
+    if (-not $state -and $registry) {
+        # WMI can omit disabled drivers. Query the registered service
+        # directly, and keep an unverified state blocked if that fails too.
+        try {
+            $controller = [System.ServiceProcess.ServiceController]::new("ctxusbm")
+            try { $state = [string]$controller.Status }
+            finally { $controller.Dispose() }
+        }
+        catch { }
     }
 
     [pscustomobject]@{
-        State = [string]$service.State
-        Start = if ($null -ne $registry.Start) {
+        State = $state
+        Start = if ($registry -and $null -ne $registry.Start) {
             [int]$registry.Start
         } else { $null }
         ImagePath = $imagePath
     }
 }
 
-function Disable-ConflictingCitrixUsbMonitor {
+function Disable-ConflictingCitrixUsbMonitor([string]$bootSession) {
     $state = Get-CitrixUsbMonitorState
     if (-not $state) { return $false }
-    if ($state.State -ne "Running" -and $state.Start -eq 4) {
+    if ($state.State -eq "Stopped" -and $state.Start -eq 4) {
         return $false
     }
 
     Write-SetupLog (
-        "Citrix USB Monitor (ctxusbmon.sys) is enabled. A verified " +
+        "Citrix USB Monitor is enabled or still loaded. A verified " +
         "IRQL_NOT_LESS_OR_EQUAL crash occurs when it races USB/IP virtual " +
         "controller enumeration. VIIPER will not start while it is loaded."
     ) Red
@@ -418,6 +445,9 @@ function Disable-ConflictingCitrixUsbMonitor {
         }
     }
 
+    if ($bootSession) {
+        Set-PortableDriverRepairBoot "CitrixUsbMonitorRepairBoot" $bootSession
+    }
     Set-ItemProperty -LiteralPath `
         "HKLM:\SYSTEM\CurrentControlSet\Services\ctxusbm" `
         -Name Start -Type DWord -Value 4
@@ -908,13 +938,18 @@ function Get-UsbipUninstallEntry([Version]$installedVersion) {
     $publisher = $entry.Publisher -as [string]
     $displayName = $entry.DisplayName -as [string]
     $installLocation = $entry.InstallLocation -as [string]
-    $expectedDisplayName = "USBip version $installedVersion"
-    if (-not [string]::Equals($publisher, "usbip-win2",
-            [StringComparison]::OrdinalIgnoreCase) -or
-            -not [string]::Equals($displayName, $expectedDisplayName,
-            [StringComparison]::OrdinalIgnoreCase)) {
+    # Inno Setup registers both "USBip 0.9.8.1" and "USBip version 0.9.8.1".
+    # Match only the complete product name for the detected version.
+    $nameMatches = [string]::Equals($displayName, "USBip $installedVersion",
+        [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals($displayName, "USBip version $installedVersion",
+            [StringComparison]::OrdinalIgnoreCase)
+    $publisherMatches = [string]::Equals($publisher, "usbip-win2",
+        [StringComparison]::OrdinalIgnoreCase)
+    if (-not $publisherMatches -or -not $nameMatches) {
         throw "The exact usbip-win2 AppId record has unexpected package " +
-            "identity metadata. No driver transition was started."
+            "identity metadata. No driver transition was started. " +
+            "Publisher matched: $publisherMatches. Display name matched: $nameMatches."
     }
 
     if ([string]::IsNullOrWhiteSpace($installLocation)) {
@@ -966,7 +1001,7 @@ function Get-UsbipPortBlocks([string]$portText) {
     return $blocks
 }
 
-function Test-Ds4WindowsOwnedUsbipPort([string]$block) {
+function Test-Ds4WindowsOwnedUsbipPort([string]$block, [int]$managedUsbPort = 3241) {
     $location = [regex]::Match(
         $block, '(?im)^\s*->\s+(?<uri>usbip://\S+)\s*$')
     if (-not $location.Success) { return $false }
@@ -985,7 +1020,7 @@ function Test-Ds4WindowsOwnedUsbipPort([string]$block) {
             $hostAddress.Equals([Net.IPAddress]::IPv6Loopback)
     }
     $remoteBusId = $uri.AbsolutePath.Trim('/')
-    if ($uri.Scheme -ine "usbip" -or $uri.Port -ne 3241 -or
+    if ($uri.Scheme -ine "usbip" -or $uri.Port -notin @(3241, $managedUsbPort) -or
             -not $isLocalHost -or
             $remoteBusId -notmatch '^\d+-\d+$') {
         return $false
@@ -996,7 +1031,7 @@ function Test-Ds4WindowsOwnedUsbipPort([string]$block) {
     if (-not $serialLine.Success) {
         # The published 0.9.8.1 serial override is broken. The
         # exact localhost VIIPER endpoint and bus/device tuple are its identity.
-        return $true
+        return $uri.Port -eq 3241
     }
 
     $serial = [regex]::Match(
@@ -1005,7 +1040,8 @@ function Test-Ds4WindowsOwnedUsbipPort([string]$block) {
     if (-not $serial.Success) { return $false }
 
     $serialValue = $serial.Groups['serial'].Value.Trim()
-    return [string]::IsNullOrEmpty($serialValue) -or
+    # A reassigned alternate port alone is insufficient to prove ownership.
+    return ($uri.Port -eq 3241 -and [string]::IsNullOrEmpty($serialValue)) -or
         $serialValue -cmatch '^DS4W[0-9A-Fa-f]{11}$'
 }
 
@@ -1039,10 +1075,10 @@ function Get-UsbipImportedPortBlocks([string]$usbipPath) {
 function Disconnect-UsbipImports([string]$usbipPath) {
     $blocks = @(Get-UsbipImportedPortBlocks $usbipPath)
     $owned = @($blocks | Where-Object {
-        Test-Ds4WindowsOwnedUsbipPort $_.Text
+        Test-Ds4WindowsOwnedUsbipPort $_.Text $script:ViiperUsbPort
     })
     $foreign = @($blocks | Where-Object {
-        -not (Test-Ds4WindowsOwnedUsbipPort $_.Text)
+        -not (Test-Ds4WindowsOwnedUsbipPort $_.Text $script:ViiperUsbPort)
     })
     if ($foreign.Count -gt 0) {
         $ports = ($foreign | ForEach-Object { $_.Port }) -join ", "
@@ -1077,10 +1113,10 @@ function Disconnect-UsbipImports([string]$usbipPath) {
     for ($attempt = 1; $attempt -le 10; $attempt++) {
         $remaining = @(Get-UsbipImportedPortBlocks $usbipPath)
         $remainingOwned = @($remaining | Where-Object {
-            Test-Ds4WindowsOwnedUsbipPort $_.Text
+            Test-Ds4WindowsOwnedUsbipPort $_.Text $script:ViiperUsbPort
         })
         $remainingForeign = @($remaining | Where-Object {
-            -not (Test-Ds4WindowsOwnedUsbipPort $_.Text)
+            -not (Test-Ds4WindowsOwnedUsbipPort $_.Text $script:ViiperUsbPort)
         })
         if ($remainingForeign.Count -gt 0) {
             $ports = ($remainingForeign | ForEach-Object { $_.Port }) -join ", "
@@ -1272,15 +1308,63 @@ function Test-PinnedUsbipComponent {
         (Test-UsbipRuntime $script:CanonicalUsbipPath)
 }
 
+function Set-PortableDriverRepairBoot([string]$name, [string]$boot) {
+    if (-not (Test-Path -LiteralPath $script:InfrastructureRegistryPath)) {
+        New-Item -Path $script:InfrastructureRegistryPath | Out-Null
+    }
+    Set-ItemProperty -LiteralPath $script:InfrastructureRegistryPath -Name $name -Value $boot
+}
+
+function Install-VerifiedUsbipComponent {
+    $installer = Start-Process -FilePath $script:BundledUsbipInstallerPath `
+        -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
+        -PassThru -Wait -WindowStyle Hidden
+    if ($installer.ExitCode -eq 3010) { return 3010 }
+    if ($installer.ExitCode -ne 0) { throw "USB/IP setup failed with exit code $($installer.ExitCode)." }
+    if (-not (Test-PinnedUsbipComponent)) { return 3010 }
+    return 0
+}
+
 function Invoke-UsbipComponentAction([string]$action) {
     $state = Get-UsbipComponentState
     $boot = Get-WindowsBootSessionId
+    $repair = Get-ItemProperty -LiteralPath $script:InfrastructureRegistryPath -ErrorAction SilentlyContinue
+    if ($action -ne "Verify" -and $repair.CitrixUsbMonitorRepairBoot -eq $boot) {
+        Write-SetupLog "Restart Windows before continuing USB/IP setup. Citrix USB redirection was disabled in this boot." Yellow
+        return 3010
+    }
+    if ($action -eq "DisableCitrix") {
+        if (Disable-ConflictingCitrixUsbMonitor $boot) { return 3010 }
+        return 0
+    }
     $citrix = Get-CitrixUsbMonitorState
-    if ($action -ne "Verify" -and $citrix -and ($citrix.State -eq "Running" -or $citrix.Start -ne 4)) {
+    if ($action -ne "Verify" -and $citrix -and ($citrix.State -ne "Stopped" -or $citrix.Start -ne 4)) {
         throw "Resolve the Citrix USB Monitor conflict before changing USB/IP."
     }
     if ($state -eq "Removing:$boot" -or $state -eq "Restoring:$boot") {
         return 3010
+    }
+    if ($action -eq "InstallPortableUsbip") {
+        if ($state) { throw "Restore USB/IP from Settings > Components before repairing VIIPER." }
+        if ($repair.PortableUsbipInstallBoot -eq $boot) { return 3010 }
+        if (Test-PinnedUsbipComponent) { return 0 }
+
+        # Portable setup fills in a missing driver only. Replacing an
+        # existing installation uses the separate managed repair workflow.
+        if ((Test-Path -LiteralPath $script:CanonicalUsbipPath) -or
+                (Get-UsbipDriverIntegrity).InstalledServiceCount -ne 0 -or
+                @(Get-UsbipUninstallRecords).Count -gt 0 -or
+                (Test-Path -LiteralPath $script:UsbipReplacementStatePath)) {
+            throw "An existing USB/IP installation needs repair. Use DS4Windows Setup to repair that driver, then reopen the portable copy."
+        }
+        Assert-UsbipPostRebootState
+        Assert-FileSha256 $script:BundledUsbipInstallerPath $script:UsbipInstallerSha256
+        $result = Install-VerifiedUsbipComponent
+        if ($result -eq 3010) {
+            Set-PortableDriverRepairBoot "PortableUsbipInstallBoot" $boot
+            Write-SetupLog "USB/IP installation requires a Windows restart before portable VIIPER can start." Yellow
+        }
+        return $result
     }
     if ($action -eq "Remove") {
         $retryRemoval = $state -like "Removing:*"
@@ -1325,12 +1409,8 @@ function Invoke-UsbipComponentAction([string]$action) {
         Assert-UsbipPostRebootState
         Assert-FileSha256 $script:BundledUsbipInstallerPath $script:UsbipInstallerSha256
         Set-UsbipComponentState ("Restoring:" + $boot)
-        $installer = Start-Process -FilePath $script:BundledUsbipInstallerPath `
-            -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010" `
-            -PassThru -Wait -WindowStyle Hidden
-        if ($installer.ExitCode -eq 3010) { return 3010 }
-        if ($installer.ExitCode -ne 0) { throw "USB/IP setup failed with exit code $($installer.ExitCode)." }
-        if (-not (Test-PinnedUsbipComponent)) { return 3010 }
+        $result = Install-VerifiedUsbipComponent
+        if ($result -ne 0) { return $result }
     }
     Set-UsbipComponentState $null
     return 0
@@ -1460,6 +1540,11 @@ function Test-UsbipRuntime([string]$usbipPath) {
             $ErrorActionPreference = $previousErrorActionPreference
         }
         $probeExitCode = $LASTEXITCODE
+        if ($probeExitCode -eq -1073741515) { # STATUS_DLL_NOT_FOUND (0xC0000135)
+            $script:UsbipRuntimeProbeState = "missing-runtime-dll"
+            Write-SetupLog "Windows could not load a DLL required by usbip.exe (0xC0000135)." Yellow
+            return $false
+        }
         $probeText = ($probeOutput | ForEach-Object { [string]$_ }) -join [Environment]::NewLine
         $abiMismatch = $probeText -match (
             "(?i)ABI\s+mismatch|unexpected\s+size|" +
@@ -2115,45 +2200,197 @@ function Stop-ViiperProcesses([string]$operation, [switch]$ManagedOnly) {
     return $false
 }
 
-function Test-ViiperApi([int]$timeoutMilliseconds = 1000) {
-    $client = $null
+function Import-ViiperLoopbackPorts {
+    $machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
+        [Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry64)
     try {
-        $client = [Net.Sockets.TcpClient]::new()
+        $key = $machine.OpenSubKey("SOFTWARE\DS4Windows")
+        if (-not $key) { return }
+        try {
+            $value = $key.GetValue("ViiperLoopbackPorts", $null,
+                [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+            if ($value -is [string] -and $value -cmatch '^([0-9]{4,5}):([0-9]{4,5})$') {
+                $usbPort = [int]$Matches[1]
+                $apiPort = [int]$Matches[2]
+                if ($usbPort -ge 1024 -and $usbPort -le 65535 -and
+                    $apiPort -ge 1024 -and $apiPort -le 65535 -and $usbPort -ne $apiPort) {
+                    Set-ViiperLoopbackPorts $usbPort $apiPort
+                }
+            }
+        }
+        finally { $key.Dispose() }
+    }
+    finally { $machine.Dispose() }
+}
+
+function Open-ViiperLoopbackProbe([int]$port) {
+    $socket = [Net.Sockets.Socket]::new([Net.Sockets.AddressFamily]::InterNetwork,
+        [Net.Sockets.SocketType]::Stream, [Net.Sockets.ProtocolType]::Tcp)
+    try {
+        $socket.ExclusiveAddressUse = $true
+        $socket.Bind([Net.IPEndPoint]::new([Net.IPAddress]::Loopback, $port))
+        $socket.Listen(1)
+        return $socket
+    }
+    catch {
+        $socket.Dispose()
+        throw
+    }
+}
+
+function Select-ViiperLoopbackPorts([int]$usbPort, [int]$apiPort,
+        [switch]$ResolvingFallback) {
+    $usb = $null
+    $api = $null
+    try {
+        $usb = Open-ViiperLoopbackProbe $usbPort
+        $api = Open-ViiperLoopbackProbe $apiPort
+        return [int[]]@($usb.LocalEndPoint.Port, $api.LocalEndPoint.Port)
+    }
+    catch [Net.Sockets.SocketException] {
+        $errorCode = $_.Exception.SocketErrorCode
+        if ($errorCode -notin @([Net.Sockets.SocketError]::AccessDenied,
+                [Net.Sockets.SocketError]::AddressAlreadyInUse) -or
+                ($usbPort -eq 0 -and $apiPort -eq 0)) { throw }
+
+        $blockedPort = if ($null -eq $usb) { $usbPort } else { $apiPort }
+        $reason = if ($errorCode -eq [Net.Sockets.SocketError]::AccessDenied) {
+            "Windows denied the bind (WSAEACCES/10013). A Windows excluded TCP port range can cause this even when no process is listening."
+        } else {
+            "Another listener owns the port (WSAEADDRINUSE/10048)."
+        }
+        Write-SetupLog "VIIPER could not bind 127.0.0.1:${blockedPort}. $reason Selecting alternate loopback ports." Yellow
+    }
+    finally {
+        if ($api) { $api.Dispose() }
+        if ($usb) { $usb.Dispose() }
+    }
+    # Prefer stable service ports below the usual Windows dynamic range for
+    # subsequent logons. If those are blocked too, let the socket stack choose.
+    if (-not $ResolvingFallback -and ($usbPort -ne 13241 -or $apiPort -ne 13242)) {
+        return Select-ViiperLoopbackPorts 13241 13242 -ResolvingFallback
+    }
+    return Select-ViiperLoopbackPorts 0 0 -ResolvingFallback
+}
+
+function Configure-ViiperLoopbackPorts {
+    $ports = @(Select-ViiperLoopbackPorts $script:ViiperUsbPort $script:ViiperApiPort)
+    if ($ports[0] -eq $script:ViiperUsbPort -and $ports[1] -eq $script:ViiperApiPort) { return }
+
+    $machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
+        [Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry64)
+    try {
+        $key = $machine.CreateSubKey("SOFTWARE\DS4Windows", $true)
+        try {
+            $key.SetValue("ViiperLoopbackPorts", "$($ports[0]):$($ports[1])",
+                [Microsoft.Win32.RegistryValueKind]::String)
+            $key.Flush()
+        }
+        finally { $key.Dispose() }
+    }
+    finally { $machine.Dispose() }
+
+    Set-ViiperLoopbackPorts $ports[0] $ports[1]
+    Write-SetupLog "VIIPER will use loopback USB/IP port $($ports[0]) and API port $($ports[1])." Green
+}
+
+function Connect-ViiperReadinessEndpoint([int]$port, [int]$timeoutMilliseconds = 1000) {
+    $client = [Net.Sockets.TcpClient]::new([Net.Sockets.AddressFamily]::InterNetwork)
+    try {
         $client.NoDelay = $true
         $client.SendTimeout = $timeoutMilliseconds
-        $client.ReceiveTimeout = $timeoutMilliseconds
-        $connect = $client.BeginConnect("127.0.0.1", 3242, $null, $null)
-        if (-not $connect.AsyncWaitHandle.WaitOne($timeoutMilliseconds)) {
-            return $false
+        if (-not $client.ConnectAsync([Net.IPAddress]::Loopback, $port).Wait($timeoutMilliseconds)) {
+            throw [TimeoutException]::new("Loopback connection timed out.")
         }
-        $client.EndConnect($connect)
+        return $client
+    }
+    catch {
+        $client.Dispose()
+        throw
+    }
+}
+
+function Test-ViiperApi([Net.Sockets.TcpClient]$client, [int]$timeoutMilliseconds = 1000) {
+    try {
         $stream = $client.GetStream()
         $bytes = [Text.Encoding]::UTF8.GetBytes("ping`0")
         $stream.Write($bytes, 0, $bytes.Length)
-        $buffer = New-Object byte[] 512
+        $buffer = [byte[]]::new(512)
         $total = 0
         $deadline = [Diagnostics.Stopwatch]::StartNew()
+        $responseComplete = $false
         while ($total -lt $buffer.Length -and
                 $deadline.ElapsedMilliseconds -lt $timeoutMilliseconds) {
             $stream.ReadTimeout = [Math]::Max(1,
                 $timeoutMilliseconds - [int]$deadline.ElapsedMilliseconds)
             $read = $stream.Read($buffer, $total, $buffer.Length - $total)
-            if ($read -le 0) { break }
+            $lineEnd = [Array]::IndexOf($buffer, [byte]10, $total, $read)
             $total += $read
-            $response = [Text.Encoding]::UTF8.GetString($buffer, 0, $total)
-            if ($response.IndexOf("VIIPER",
-                    [StringComparison]::OrdinalIgnoreCase) -ge 0) {
-                return $true
+            if ($lineEnd -ge 0 -or $read -eq 0) {
+                if ($lineEnd -ge 0) { $total = $lineEnd }
+                $responseComplete = $true
+                break
             }
         }
-        return $false
+        if (-not $responseComplete -or $total -eq 0) { return $false }
+        $response = [Text.Encoding]::UTF8.GetString($buffer, 0, $total) |
+            ConvertFrom-Json -ErrorAction Stop
+        return ($response.server -ceq "VIIPER" -and $response.version -is [string] -and
+            -not [string]::IsNullOrWhiteSpace($response.version))
     }
     catch { return $false }
-    finally { if ($client) { $client.Dispose() } }
+}
+
+function Test-ManagedViiperReady([string]$viiperPath) {
+    $usb = $null
+    $api = $null
+    try {
+        $script:ViiperReadinessFailure = "Could not connect to loopback USB/IP port $script:ViiperUsbPort."
+        $usb = Connect-ViiperReadinessEndpoint $script:ViiperUsbPort
+        $script:ViiperReadinessFailure = "Could not connect to loopback API port $script:ViiperApiPort."
+        $api = Connect-ViiperReadinessEndpoint $script:ViiperApiPort
+
+        # Keep both connections open until Windows reports the server-side
+        # owners. Listener snapshots can omit an endpoint that accepts clients.
+        $usbClientPort = $usb.Client.LocalEndPoint.Port
+        $apiClientPort = $api.Client.LocalEndPoint.Port
+        $script:ViiperReadinessFailure = "Both loopback ports accepted connections, but Windows did not report their owners."
+        $filter = @{
+            LocalAddress = "127.0.0.1"
+            LocalPort = @($script:ViiperUsbPort, $script:ViiperApiPort)
+            RemoteAddress = "127.0.0.1"
+            RemotePort = @($usbClientPort, $apiClientPort)
+            ErrorAction = "Stop"
+        }
+        $connections = @(Get-NetTCPConnection @filter)
+        $usbPeers = @($connections | Where-Object {
+            $_.LocalPort -eq $script:ViiperUsbPort -and $_.RemotePort -eq $usbClientPort
+        })
+        $apiPeers = @($connections | Where-Object {
+            $_.LocalPort -eq $script:ViiperApiPort -and $_.RemotePort -eq $apiClientPort
+        })
+        if ($usbPeers.Count -ne 1 -or $apiPeers.Count -ne 1 -or
+                $usbPeers[0].OwningProcess -le 0 -or $apiPeers[0].OwningProcess -le 0) { return $false }
+        $script:ViiperReadinessFailure = "The loopback USB/IP and API connections were not both owned by the installed VIIPER."
+        if ($usbPeers[0].OwningProcess -ne $apiPeers[0].OwningProcess) { return $false }
+        $owner = Get-Process -Id $usbPeers[0].OwningProcess -ErrorAction Stop
+        if (-not [string]::Equals($owner.Path, $viiperPath,
+                [StringComparison]::OrdinalIgnoreCase)) { return $false }
+
+        $script:ViiperReadinessFailure = "The installed VIIPER accepted the API connection but did not return a valid ping response."
+        if (-not (Test-ViiperApi $api)) { return $false }
+        $script:ViiperReadinessFailure = $null
+        return $true
+    }
+    catch { return $false }
+    finally {
+        if ($api) { $api.Dispose() }
+        if ($usb) { $usb.Dispose() }
+    }
 }
 
 function Start-AndVerifyViiper([string]$taskName, [string]$viiperPath) {
-    if (Test-ViiperApi) { return $true }
+    if (Test-ManagedViiperReady $viiperPath) { return $true }
     try {
         $task = Get-RootScheduledTask $taskName
         if (-not (Test-ManagedStartupTaskMarker $task) -or
@@ -2173,13 +2410,27 @@ function Start-AndVerifyViiper([string]$taskName, [string]$viiperPath) {
     }
     for ($attempt = 0; $attempt -lt 10; $attempt++) {
         Start-Sleep -Milliseconds 500
-        if (Test-ViiperApi) { return $true }
+        if (Test-ManagedViiperReady $viiperPath) { return $true }
     }
     return $false
 }
 
+function Get-ViiperApplicationControlFailure([System.Exception]$exception) {
+    for ($cause = $exception; $null -ne $cause; $cause = $cause.InnerException) {
+        if ($cause -isnot [System.ComponentModel.Win32Exception]) { continue }
+        $code = $cause.NativeErrorCode
+        if ($code -eq 577) {
+            return "Windows could not verify the digital signature of viiper.exe (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+        if ($code -in @(1260, 4551, 4556, 4557, 4558, 4559)) {
+            return "Windows application control blocked viiper.exe from starting (Windows error $code). Check Event Viewer > Microsoft > Windows > CodeIntegrity > Operational for details."
+        }
+    }
+    return $null
+}
+
 function Start-AndVerifyViiperDirectly([string]$viiperPath) {
-    if (Test-ViiperApi) { return $true }
+    if (Test-ManagedViiperReady $viiperPath) { return $true }
     try {
         Start-Process -FilePath $viiperPath `
             -ArgumentList $script:ViiperServerArguments `
@@ -2187,6 +2438,8 @@ function Start-AndVerifyViiperDirectly([string]$viiperPath) {
             -WindowStyle Hidden -ErrorAction Stop | Out-Null
     }
     catch {
+        $applicationControlFailure = Get-ViiperApplicationControlFailure $_.Exception
+        if ($applicationControlFailure) { throw $applicationControlFailure }
         Write-SetupLog (
             "Could not start VIIPER for this session: " +
             $_.Exception.Message
@@ -2195,7 +2448,7 @@ function Start-AndVerifyViiperDirectly([string]$viiperPath) {
     }
     for ($attempt = 0; $attempt -lt 10; $attempt++) {
         Start-Sleep -Milliseconds 500
-        if (Test-ViiperApi) { return $true }
+        if (Test-ManagedViiperReady $viiperPath) { return $true }
     }
     return $false
 }
@@ -2409,11 +2662,12 @@ function Test-LegacyManagedStartupTask($registered, [string]$taskName) {
             "DS4Windows.exe"
         }
         $expectedArguments = if ($isViiper) {
-            # Pre-authority releases used exactly "server". Recognize that
-            # historical action only after the same canonical-path/product
+            # Older releases used "server" or the authority argument without
+            # explicit addresses. Keep the same canonical-path/product
             # checks below; registration still requests the current contract.
-            if ([string]::Equals([string]$action.Arguments, "server",
-                    [StringComparison]::Ordinal)) { "server" }
+            if ($action.Arguments -cin @("server", $script:ViiperDefaultServerArguments, $script:ViiperLegacyServerArguments)) {
+                [string]$action.Arguments
+            }
             else { $script:ViiperServerArguments }
         } else { "-m" }
         $expectedProduct = if ($isViiper) { "VIIPER" } else { "DS4Windows" }
@@ -3412,6 +3666,8 @@ try {
         ) Green
     }
 
+    Import-ViiperLoopbackPorts
+    Update-ViiperManagedKeyArguments
     if ($UsbipComponentAction) {
         $script:ExitCode = Invoke-UsbipComponentAction $UsbipComponentAction
         Write-SetupLog "USB/IP component action $UsbipComponentAction finished (exit=$script:ExitCode)." Cyan
@@ -3495,7 +3751,7 @@ try {
     }
     Resolve-UsbipReplacementBoundary
 
-    Write-Step "Step 1 of 4 - Installing VIIPER 0.1.22"
+    Write-Step "Step 1 of 4 - Installing VIIPER 0.1.25"
     Remove-ForeignViiperInstallations
     $viiperPath = Join-Path $script:InstallDir "viiper.exe"
     $candidatePath = Join-Path $script:TempDir "viiper.exe"
@@ -3507,7 +3763,7 @@ try {
     $bundledViiperSha256 = Read-PackagedSha256 `
         $script:BundledViiperSha256Path `
         (Split-Path -Leaf $script:BundledViiperPath)
-    Write-SetupLog "Using packaged VIIPER 0.1.22 x64 binary." Green
+    Write-SetupLog "Using packaged VIIPER 0.1.25 x64 binary." Green
     Assert-ViiperFileSha256 $script:BundledViiperPath $bundledViiperSha256
     Copy-Item -LiteralPath $script:BundledViiperPath `
         -Destination $candidatePath -Force
@@ -3608,6 +3864,19 @@ try {
             "DS4Windows"
     }
 
+    if ($script:AlternateAdministrator -and -not $script:KeepDs4WindowsPortable) {
+        # The installed app helper grants read access only to the verified
+        # interactive SID. The key is never passed through PowerShell or UAC.
+        $keySetup = Start-Process -FilePath $script:Ds4WindowsRestartPath `
+            -ArgumentList @("--provision-installed-viiper-key", $script:TargetUserSid) `
+            -WindowStyle Hidden -PassThru -Wait -ErrorAction Stop
+        if ($keySetup.ExitCode -ne 0) {
+            throw "The managed VIIPER key could not be provisioned for the signed-in Windows account. See viiper-setup-host.log."
+        }
+        Write-SetupLog "Provisioned installed VIIPER authentication for the signed-in Windows account." Green
+    }
+    Update-ViiperManagedKeyArguments
+
     # Record requested startup before suspending it. New tasks are registered
     # only after the kernel-driver checks pass; repair must never expose an
     # enabled task while those checks are still pending.
@@ -3662,6 +3931,9 @@ try {
             "usbip-win2 is ready: $usbipVersion with exact signed driver " +
             "files at $script:CanonicalUsbipPath"
         ) Green
+    }
+    elseif ($usbipPackageReady -and $script:UsbipRuntimeProbeState -eq 'missing-runtime-dll') {
+        throw "USB/IP is installed, but Windows could not load its runtime files. Install or repair the Microsoft Visual C++ x64 Redistributable, then run DS4Windows Setup Repair. See https://aka.ms/vs/17/release/vc_redist.x64.exe"
     }
     elseif ($usbipPackageReady -and $script:UsbipRuntimeProbeState -eq 'duplicate-controllers') {
         Write-SetupLog "USB/IP has duplicate present host-controller interfaces; beginning verified replacement rather than requesting another unchanged reboot." Yellow
@@ -3770,7 +4042,7 @@ try {
 
             Write-SetupLog "Windows may briefly restart USB hub devices." Yellow
             $installer = Start-Process -FilePath $usbipInstaller `
-                -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010" `
+                -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=vcredist /RESTARTEXITCODE=3010" `
                 -PassThru -Wait
             if ($installer.ExitCode -notin @(0, 3010)) {
                 throw "usbip-win2 setup failed with exit code $($installer.ExitCode)."
@@ -3808,6 +4080,9 @@ try {
             elseif (-not $script:RebootRecommended) {
                 $script:UsbipRuntimeReady = Test-UsbipRuntime `
                     $script:CanonicalUsbipPath
+                if ($script:UsbipRuntimeProbeState -eq 'missing-runtime-dll') {
+                    throw "Windows could not load the USB/IP runtime files after installation. Install or repair the Microsoft Visual C++ x64 Redistributable, then run DS4Windows Setup Repair. See https://aka.ms/vs/17/release/vc_redist.x64.exe"
+                }
                 if (-not $script:UsbipRuntimeReady) {
                     $script:RebootRecommended = $true
                     Write-SetupLog (
@@ -3844,6 +4119,7 @@ try {
             throw "VIIPER registration could not proceed because a VIIPER process could not be closed automatically. Please close viiper.exe manually, then run Install / Repair again."
         }
 
+        Configure-ViiperLoopbackPorts
         Configure-StartupTasksForSetup $viiperPath $script:Ds4WindowsRestartPath
         Confirm-StartupTasksForSetup $viiperPath $script:Ds4WindowsRestartPath
     }
@@ -3876,7 +4152,7 @@ try {
     }
     if ($script:UsbipRuntimeReady -and -not $script:RebootRecommended -and
             $viiperStarted) {
-        Write-SetupLog "VIIPER API is ready." Green
+        Write-SetupLog "Verified the installed VIIPER owns both loopback connections and answered the API ping." Green
         $backupPath = "$viiperPath.previous"
         if (Test-Path -LiteralPath $backupPath) {
             Remove-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue
@@ -3890,7 +4166,7 @@ try {
         ) Yellow
     }
     else {
-        throw "VIIPER installed, but its local API did not start. See $script:LogPath"
+        throw "VIIPER installed, but Setup could not verify it is ready. $script:ViiperReadinessFailure See $script:LogPath"
     }
 
     Write-Host ""

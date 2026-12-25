@@ -4,6 +4,11 @@ Classify the reported problem and its established outcome. Preserve original
 reports and investigation comments; add a short clarification when later
 evidence changes the interpretation.
 
+Use titles that identify the visible symptom or requested change. Include
+the affected controller, connection, or feature when it narrows the report.
+Start feature-request titles with `[Feature Request]`. Leave reporter-redacted
+entries as written.
+
 | Label | Meaning |
 | --- | --- |
 | `bug` | A reported or established failure of expected application behaviour. An open investigation need not have a confirmed root cause. |
@@ -12,6 +17,8 @@ evidence changes the interpretation.
 | `installation` | Installation, migration, upgrades, repairs or prerequisite cleanup. |
 | `question` | Questions, troubleshooting and configuration support. |
 | `accessibility` | Accessibility barriers being tracked deliberately; ordinary UI reports can use `usability`. |
+| `needs information` | Specific logs, steps or test results are needed to continue the investigation. |
+| `unable to reproduce` | Maintainer testing has yet to reproduce the reported behaviour. Keep the original conditions and requested follow-up visible. |
 | `stale` | Awaiting the requested evidence after troubleshooting guidance. Does not mean fixed. |
 | `duplicate` | The same underlying report already tracked elsewhere, with an explicit canonical issue link. Similar symptoms alone are insufficient. |
 
@@ -26,10 +33,10 @@ Keep the closing reason and final comment accurate:
 - Record follow-up functionality and its separate release when an issue spans
   more than one version. Link the relevant PRs and upstream reports explicitly.
 
-Use cross-reference comments for related topics. GitHub's **Relationships**
-controls represent blocking dependencies; use them only when one issue really
-depends on another. Preserve established dependencies as historical context,
-including after closure, but do not invent them to populate an empty panel.
+Use a short **Historical cross-reference** comment when a related report helps
+explain a symptom, follow-up fix, or release boundary. Link to the finding or
+confirmed retest and describe what it established. Use GitHub's
+**Relationships** controls for actual blocking dependencies.
 
 Keep issues with different established causes separate. For example, migrated
 slot settings, a missing active profile and an authenticated API connection

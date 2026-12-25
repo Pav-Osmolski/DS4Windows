@@ -21,6 +21,8 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Navigation;
 using DS4WinWPF.DS4Forms.ViewModels;
 using DS4Windows;
@@ -36,26 +38,57 @@ namespace DS4WinWPF.DS4Forms
         private readonly ControlService service;
         private readonly ControlServiceDeviceOptions deviceOptions;
         private readonly ControllerListViewModel controllerList;
+        private readonly bool firstLaunch;
         private bool closed;
 
         public ControllerRegisterOptionsWindow(ControlServiceDeviceOptions deviceOptions, ControlService service,
-            SettingsViewModel settings = null, ControllerListViewModel controllerList = null)
+            SettingsViewModel settings = null, ControllerListViewModel controllerList = null, bool firstLaunch = false)
         {
             this.service = service;
             this.deviceOptions = deviceOptions;
             this.controllerList = controllerList;
+            this.firstLaunch = firstLaunch;
             InitializeComponent();
 
             deviceOptsVM = new ControllerRegDeviceOptsViewModel(deviceOptions, service);
 
             devOptionsDockPanel.DataContext = deviceOptsVM;
+            if (firstLaunch)
+            {
+                Width = 540;
+                MinWidth = 410;
+                Title = DS4WinWPF.Translations.Strings.FirstLaunch_WinTitle;
+                deviceOptionsHeading.Text = UiText.Get("Choose your controllers");
+                deviceOptionsDescription.Text = UiText.Get("You can change these choices later in Device Options.");
+                deviceOptionsSecondary.Visibility = Visibility.Collapsed;
+                Grid.SetColumnSpan(controllerSupportCard, 2);
+                autoEnableControllerSupportCheckBox.IsChecked = deviceOptions.AutomaticallyEnableControllerSupport;
+                autoEnableControllerSupportCheckBox.Click += (_, _) =>
+                    deviceOptions.AutomaticallyEnableControllerSupport = autoEnableControllerSupportCheckBox.IsChecked == true;
+                closeBtn.Content = UiText.Get("Continue");
+                closeBtn.SetResourceReference(StyleProperty, "BridgePrimaryButtonStyle");
+                closeBtn.IsDefault = true;
+                return;
+            }
+
+            autoEnableControllerSupportCheckBox.DataContext = settings;
             viiperDebugLoggingCheckBox.DataContext = settings;
+            controllerTimingCaptureCheckBox.IsChecked = ViiperLatencyHistogram.Enabled;
             deviceOptsVM.ControllerSelectedIndexChanged += ChangeActiveDeviceTab;
             if (controllerList != null)
                 controllerList.ControllerCol.CollectionChanged += DetectedControllers_CollectionChanged;
             service.RunningChanged += ControllerService_RunningChanged;
             deviceOptions.SupportChanged += ControllerSupportChanged;
             RefreshDetectedControllers();
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            Window target = Owner ?? this;
+            var screen = System.Windows.Forms.Screen.FromHandle(new WindowInteropHelper(target).Handle);
+            double height = screen.WorkingArea.Height / System.Windows.Media.VisualTreeHelper.GetDpi(target).DpiScaleY;
+            MaxHeight = Math.Max(MinHeight, height - 40);
         }
 
         private void DetectedControllers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) =>
@@ -88,6 +121,30 @@ namespace DS4WinWPF.DS4Forms
                 controllerListBox.ItemsSource = deviceOptsVM.CurrentInputDevices;
                 controllerListBox.SelectedItem = selected;
             }
+        }
+
+        private void DeviceOptionsBody_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (firstLaunch) return;
+            bool compact = e.NewSize.Width < 620;
+            int row = compact ? 1 : 0;
+            if (Grid.GetRow(deviceOptionsSecondary) == row)
+                return;
+
+            int columnSpan = compact ? 2 : 1;
+            Grid.SetColumnSpan(controllerSupportCard, columnSpan);
+            Grid.SetColumn(deviceOptionsSecondary, compact ? 0 : 1);
+            Grid.SetRow(deviceOptionsSecondary, row);
+            Grid.SetColumnSpan(deviceOptionsSecondary, columnSpan);
+            deviceOptionsSecondary.Margin = compact ? new Thickness(0, 14, 0, 0) : new Thickness(14, 0, 0, 0);
+        }
+
+        private void DetectedDeviceRow_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is not ListBoxItem { IsSelected: true } row) return;
+            row.Focus();
+            controllerListBox.SetCurrentValue(ListBox.SelectedIndexProperty, -1);
+            e.Handled = true;
         }
 
         private void ChangeActiveDeviceTab(object sender, EventArgs e)
@@ -124,11 +181,14 @@ namespace DS4WinWPF.DS4Forms
         private void Window_Closed(object sender, EventArgs e)
         {
             closed = true;
-            service.RunningChanged -= ControllerService_RunningChanged;
-            deviceOptions.SupportChanged -= ControllerSupportChanged;
-            if (controllerList != null)
-                controllerList.ControllerCol.CollectionChanged -= DetectedControllers_CollectionChanged;
-            deviceOptsVM.SaveControllerConfigs();
+            if (!firstLaunch)
+            {
+                service.RunningChanged -= ControllerService_RunningChanged;
+                deviceOptions.SupportChanged -= ControllerSupportChanged;
+                if (controllerList != null)
+                    controllerList.ControllerCol.CollectionChanged -= DetectedControllers_CollectionChanged;
+                deviceOptsVM.SaveControllerConfigs();
+            }
 
             devOptionsDockPanel.DataContext = null;
         }

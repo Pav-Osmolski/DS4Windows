@@ -99,6 +99,66 @@ namespace DS4WinWPF.DS4Control.DTOXml
         [XmlIgnore]
         public bool UseExclusiveMode { get; private set; }
 
+        [XmlIgnore]
+        public bool MultiplayerEnabled { get; private set; } = false;
+
+        [XmlElement("MultiplayerEnabled")]
+        public string MultiplayerEnabledString
+        {
+            get => MultiplayerEnabled.ToString();
+            set => MultiplayerEnabled = bool.TryParse(value, out bool enabled) && enabled;
+        }
+
+        [XmlIgnore]
+        public OutContType MultiplayerFirst { get; private set; } = OutContType.None;
+
+        [XmlElement("MultiplayerFirst")]
+        public string MultiplayerFirstString
+        {
+            get => MultiplayerFirst.ToString();
+            set => MultiplayerFirst = MultiplayerRouting.Parse(value);
+        }
+
+        [XmlIgnore]
+        public OutContType MultiplayerSecond { get; private set; } = OutContType.None;
+
+        [XmlElement("MultiplayerSecond")]
+        public string MultiplayerSecondString
+        {
+            get => MultiplayerSecond.ToString();
+            set => MultiplayerSecond = MultiplayerRouting.Parse(value);
+        }
+
+        [XmlIgnore]
+        public bool ExtraMotionServer { get; private set; } = false;
+
+        [XmlElement("ExtraMotionServer")]
+        public string ExtraMotionServerString
+        {
+            get => ExtraMotionServer.ToString();
+            set => ExtraMotionServer = bool.TryParse(value, out bool extra) && extra;
+        }
+
+        [XmlIgnore]
+        public int ExtraMotionPort { get; private set; } = 26761;
+
+        [XmlElement("ExtraMotionPort")]
+        public string ExtraMotionPortString
+        {
+            get => ExtraMotionPort.ToString();
+            set => ExtraMotionPort = int.TryParse(value, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
+        }
+
+        [XmlElement("SkipDelayedControllerMedia")]
+        public string SkipDelayedControllerMediaString
+        {
+            get => SkipDelayedControllerMedia.ToString();
+            set => SkipDelayedControllerMedia = !bool.TryParse(value, out bool enabled) || enabled;
+        }
+
+        [XmlIgnore]
+        public bool SkipDelayedControllerMedia { get; private set; } = true;
+
         [XmlElement("GameBarBluetoothInputRecovery")]
         public string GameBarBluetoothInputRecoveryString
         {
@@ -149,6 +209,26 @@ namespace DS4WinWPF.DS4Control.DTOXml
         {
             get => MinimizeToTaskbar.ToString();
             set => MinimizeToTaskbar = XmlDataUtilities.StrToBool(value);
+        }
+
+        [XmlIgnore]
+        public bool ShowAxisReadings { get; private set; }
+
+        [XmlElement("ShowAxisReadings")]
+        public string ShowAxisReadingsString
+        {
+            get => ShowAxisReadings.ToString();
+            set => ShowAxisReadings = XmlDataUtilities.StrToBool(value);
+        }
+
+        [XmlIgnore]
+        public bool ShowMappingTiles { get; private set; }
+
+        [XmlElement("ShowMappingTiles")]
+        public string ShowMappingTilesString
+        {
+            get => ShowMappingTiles.ToString();
+            set => ShowMappingTiles = XmlDataUtilities.StrToBool(value);
         }
 
         [XmlElement("MacroEditorBounds")]
@@ -295,6 +375,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
         {
             get; set;
         } = BackingStore.DEFAULT_CHECK_WHEN;
+
+        [XmlElement("ReopenAfterUpdate")]
+        public string ReopenAfterUpdateString
+        {
+            get => ReopenAfterUpdate.ToString();
+            set => ReopenAfterUpdate = bool.TryParse(value, out bool enabled) && enabled;
+        }
+
+        [XmlIgnore]
+        public bool ReopenAfterUpdate { get; private set; }
 
         public string LastVersionChecked
         {
@@ -986,12 +1076,20 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapFrom(BackingStore source)
         {
             UseExclusiveMode = source.useExclusiveMode;
+            MultiplayerEnabled = source.multiplayerEnabled;
+            MultiplayerFirst = source.multiplayerFirst;
+            MultiplayerSecond = source.multiplayerSecond;
+            ExtraMotionServer = source.extraMotionServer;
+            ExtraMotionPort = source.extraMotionPort;
+            SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
             KeepControllersHiddenOnReconnect = source.keepControllersHiddenOnReconnect;
             StartMinimized = source.startMinimized;
             MinimizeToTaskbar = source.minToTaskbar;
             ProcessPriority = source.processPriority;
+            ShowAxisReadings = source.showAxisReadings;
+            ShowMappingTiles = source.showMappingTiles;
             MacroEditorBounds = source.macroEditorBounds;
             FormWidth = source.formWidth;
             FormHeight = source.formHeight;
@@ -1007,6 +1105,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             Controller8CurrentProfile = source.UsedSavedProfileString(7);
             LastChecked = source.lastChecked;
             CheckWhen = source.CheckWhen;
+            ReopenAfterUpdate = source.reopenAfterUpdate;
             LastVersionChecked = source.lastVersionChecked;
             Notifications = source.notifications;
             ProfileChangedNotification = source.profileChangedNotification;
@@ -1069,6 +1168,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             DeviceOptions = new InputDeviceOptions()
             {
                 AutomaticallyEnableControllerSupport = source.deviceOptions.AutomaticallyEnableControllerSupport,
+                BluetoothIdleShutdown = source.deviceOptions.BluetoothIdleShutdown,
                 ManuallyDisabledSupport = source.deviceOptions.ManuallyDisabledSupport,
                 DS4SupportSettings = new DS4SupportSettingsGroup()
                 {
@@ -1118,12 +1218,20 @@ namespace DS4WinWPF.DS4Control.DTOXml
         public void MapTo(BackingStore destination)
         {
             destination.useExclusiveMode = UseExclusiveMode;
+            destination.multiplayerEnabled = MultiplayerEnabled;
+            destination.multiplayerFirst = MultiplayerFirst;
+            destination.multiplayerSecond = MultiplayerSecond;
+            destination.extraMotionServer = ExtraMotionServer;
+            destination.extraMotionPort = ExtraMotionPort;
+            destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;
             destination.keepControllersHiddenOnReconnect = KeepControllersHiddenOnReconnect;
             destination.startMinimized = StartMinimized;
             destination.minToTaskbar = MinimizeToTaskbar;
             destination.processPriority = ProcessPriority;
+            destination.showAxisReadings = ShowAxisReadings;
+            destination.showMappingTiles = ShowMappingTiles;
             destination.macroEditorBounds = MacroEditorBounds?.IsValid == true ? MacroEditorBounds : null;
             destination.formWidth = FormWidth;
             destination.formHeight = FormHeight;
@@ -1139,6 +1247,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.profilePath[7] = destination.olderProfilePath[7] = !string.IsNullOrEmpty(Controller8CurrentProfile) ? Controller8CurrentProfile : string.Empty;
             destination.lastChecked = LastChecked;
             destination.CheckWhen = CheckWhen;
+            destination.reopenAfterUpdate = ReopenAfterUpdate;
             destination.lastVersionChecked = LastVersionChecked;
             destination.notifications = Notifications;
             destination.profileChangedNotification = ProfileChangedNotification;
@@ -1218,6 +1327,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
             destination.deviceOptions.DS4DeviceOpts.Enabled = DeviceOptions.DS4SupportSettings.Enabled;
             destination.deviceOptions.AutomaticallyEnableControllerSupport = DeviceOptions.AutomaticallyEnableControllerSupport;
+            destination.deviceOptions.BluetoothIdleShutdown = DeviceOptions.BluetoothIdleShutdown;
             destination.deviceOptions.ManuallyDisabledSupport = DeviceOptions.ManuallyDisabledSupport < 0
                 ? (int)DeviceOptions.GetLegacyExplicitOptOuts()
                 : DeviceOptions.ManuallyDisabledSupport;
@@ -1280,6 +1390,23 @@ namespace DS4WinWPF.DS4Control.DTOXml
     public class InputDeviceOptions
     {
         public bool AutomaticallyEnableControllerSupport { get; set; }
+
+        internal BluetoothIdleShutdownPreference BluetoothIdleShutdown { get; set; } = new();
+
+        public bool UseGlobalBluetoothIdleShutdown
+        {
+            get => BluetoothIdleShutdown.UseGlobal;
+            set => BluetoothIdleShutdown = BluetoothIdleShutdown with { UseGlobal = value };
+        }
+
+        public int GlobalBluetoothIdleShutdownMinutes
+        {
+            get => BluetoothIdleShutdown.Minutes;
+            set => BluetoothIdleShutdown = BluetoothIdleShutdown with
+            {
+                Minutes = Math.Clamp(value, 0, BluetoothIdleShutdownPreference.MaximumMinutes)
+            };
+        }
         public int ManuallyDisabledSupport { get; set; } = -1;
 
         // Older settings stored only the effective checkbox values. The

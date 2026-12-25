@@ -18,6 +18,9 @@
         <localConvert:InvertBoolToVisibilityConverter x:Key="InvertBoolToVisibilityConverter" />
         <local:ControlIndexCheck x:Key="controlIndexCheck" />
         <local:ResourcePaths x:Key="resourcesPaths" />
+        <ItemsPanelTemplate x:Key="MappingTilesPanel">
+            <local:MappingTilePanel />
+        </ItemsPanelTemplate>
         <!-- RGB sliders share the application slider geometry and interaction states. -->
         <Style x:Key="ProfileRgbSliderStyle" TargetType="Slider" BasedOn="{StaticResource AppSliderStyle}">
             <Setter Property="Tag" Value="RgbChannel" />
@@ -60,13 +63,13 @@
                              TextChanged="ProfileNameTxt_TextChanged" />
                 </Grid>
 
-                <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <WrapPanel x:Name="profileActionBar" Grid.Column="1" Margin="0,0,-8,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Content="{lex:Loc Settings}" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0,3,8,3" Click="MainSettings_Click" />
-                    <Button x:Name="presetBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" Content="{lex:Loc Strings:UI_1DE8CA36A20F0CF0}" Margin="0,3,0,3" Click="PresetBtn_Click" />
-                    <Button x:Name="applyBtn" Content="{lex:Loc Apply}" Margin="8,3,0,3" Click="ApplyBtn_Click" IsEnabled="False" Style="{StaticResource BridgeSecondaryButtonStyle}" />
-                    <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="8,3,0,3" Click="CancelBtn_Click" Style="{StaticResource BridgeSecondaryButtonStyle}" />
-                    <Button x:Name="saveBtn" Content="{lex:Loc SaveProfile}" Margin="8,3,0,3" Click="SaveBtn_Click" Style="{StaticResource BridgePrimaryButtonStyle}" />
-                    <Button x:Name="keepSizeBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="8,3,0,3" Click="KeepSizeBtn_Click" ToolTip="{lex:Loc Strings:UI_6AEC8557B33FBAD5}">
+                    <Button x:Name="presetBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" Content="{lex:Loc Strings:UI_1DE8CA36A20F0CF0}" Margin="0,3,8,3" Click="PresetBtn_Click" />
+                    <Button x:Name="applyBtn" Content="{lex:Loc Apply}" Margin="0,3,8,3" Click="ApplyBtn_Click" IsEnabled="False" Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                    <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Margin="0,3,8,3" Click="CancelBtn_Click" Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                    <Button x:Name="saveBtn" Content="{lex:Loc SaveProfile}" Margin="0,3,8,3" Click="SaveBtn_Click" Style="{StaticResource BridgePrimaryButtonStyle}" />
+                    <Button x:Name="keepSizeBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0,3,8,3" Click="KeepSizeBtn_Click" ToolTip="{lex:Loc Strings:UI_6AEC8557B33FBAD5}">
                         <StackPanel Orientation="Horizontal" Margin="0">
                             <Path x:Name="sizeImage" Data="M 2,6 V 2 H 6 M 12,2 H 16 V 6 M 16,12 V 16 H 12 M 6,16 H 2 V 12" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
                             <TextBlock x:Name="sizeMsg" Text="{lex:Loc Strings:UI_8B01088E42740A48}" Margin="4,0,0,0" VerticalAlignment="Center" />
@@ -99,13 +102,17 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Grid>
+                            <Grid SizeChanged="ControllerMapHeader_SizeChanged">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,12,0">
-                                    <TextBlock Text="{lex:Loc Strings:UI_542E185DA9706FE5}" FontSize="16" FontWeight="SemiBold" />
+                                <StackPanel x:Name="controllerMapHeading" Margin="0,0,12,0">
+                                    <TextBlock Text="{lex:Loc Strings:UI_542E185DA9706FE5}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     <TextBlock Text="{lex:Loc Strings:UI_96EADF35B58DD70E}"
                                                Margin="0,3,0,0" FontSize="11" TextWrapping="Wrap"
                                                Foreground="{DynamicResource MutedForegroundColor}" />
@@ -404,15 +411,31 @@
                                 <WrapPanel>
                                     <StackPanel Margin="0,0,12,7">
                                         <TextBlock Text="{lex:Loc Strings:UI_FAC33439425A9C08}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                        <TextBlock Text="{lex:Loc Strings:UI_E681FDD85EBE9480}"
+                                        <TextBlock Text="{lex:Loc Strings:MappingEditHint}"
                                                    Margin="0,3,0,0" FontSize="11" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource MutedForegroundColor}" />
                                     </StackPanel>
-                                    <Button x:Name="liveInputPreviewButton"
-                                            Content="{lex:Loc Strings:UI_9CD355819151AEAE}" Click="LiveInputPreviewButton_Click"
-                                            FontSize="11" Padding="9,5" Margin="0,0,0,7"
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                                    <WrapPanel>
+                                        <Button x:Name="liveInputPreviewButton"
+                                                Content="{lex:Loc Strings:UI_9CD355819151AEAE}" Click="LiveInputPreviewButton_Click"
+                                                FontSize="11" Padding="9,5" Margin="0,0,8,7"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7" VerticalAlignment="Center">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="RadioButton" BasedOn="{StaticResource BridgeSettingsCategoryStyle}">
+                                                    <Setter Property="Height" Value="{Binding ActualHeight, ElementName=liveInputPreviewButton}" />
+                                                    <Setter Property="FontSize" Value="11" />
+                                                    <Setter Property="Padding" Value="9,5" />
+                                                    <Setter Property="Margin" Value="0" />
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <RadioButton x:Name="mappingListButton" Content="{lex:Loc Strings:UI_6F202F54A7B2D8FE}"
+                                                         IsChecked="True" Margin="0,0,4,0" />
+                                            <RadioButton x:Name="mappingTilesButton" Content="{lex:Loc Strings:UI_4DA22A362D386464}"
+                                                         Checked="MappingTilesButton_Changed" Unchecked="MappingTilesButton_Changed" />
+                                        </StackPanel>
+                                    </WrapPanel>
                                 </WrapPanel>
                             </Border>
 
@@ -425,6 +448,7 @@
                                      VirtualizingPanel.VirtualizationMode="Recycling"
                                      MouseDoubleClick="MappingListBox_MouseDoubleClick">
                                 <ListBox.Resources>
+                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource CompactVerticalScrollBarStyle}" />
                                     <Style TargetType="ScrollViewer" BasedOn="{StaticResource BridgeDropDownScrollViewerStyle}"/>
                                 </ListBox.Resources>
                                 <ListBox.ItemContainerStyle>
@@ -453,6 +477,7 @@
                                                             <Setter TargetName="MappingCard" Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
                                                             <Setter TargetName="MappingCard" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
                                                             <Setter TargetName="MappingCard" Property="BorderThickness" Value="2" />
+                                                            <Setter TargetName="MappingCard" Property="Padding" Value="11,8" />
                                                         </Trigger>
                                                         <Trigger Property="IsEnabled" Value="False">
                                                             <Setter TargetName="MappingCard" Property="Opacity" Value="0.42" />
@@ -471,7 +496,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
-                                                <TextBlock Text="{Binding ControlName}" FontSize="12" FontWeight="SemiBold"
+                                                <TextBlock Text="{Binding ControlName}" ToolTip="{Binding ControlName}" FontSize="12" FontWeight="SemiBold"
                                                            TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Text="{Binding MappingName}" Margin="0,3,0,0" FontSize="11"
                                                            Foreground="{DynamicResource AccentColor}"
@@ -520,7 +545,27 @@
                                     <Button Content="{lex:Loc MoveUp}" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding CanMoveUp}" Margin="0,0,8,8" Click="MoveActionUp_Click"/>
                                     <Button Content="{lex:Loc MoveDown}" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding CanMoveDown}" Margin="0,0,8,8" Click="MoveActionDown_Click"/>
                                 </WrapPanel>
-                                <TextBlock Text="{lex:Loc Strings:UI_E681FDD85EBE9480}" Foreground="{DynamicResource MutedForegroundColor}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <CheckBox x:Name="showEnabledActionsOnly" Content="{lex:Loc ShowEnabledOnly}"
+                                              IsChecked="{Binding ShowEnabledOnly, Mode=TwoWay}"
+                                              VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="0,0,18,0" />
+                                    <TextBlock Foreground="{DynamicResource MutedForegroundColor}" VerticalAlignment="Center" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{lex:Loc Strings:UI_E681FDD85EBE9480}" />
+                                                <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsChecked, ElementName=showEnabledActionsOnly}" Value="True" />
+                                                            <Condition Binding="{Binding HasItems, ElementName=specialActionsLV}" Value="False" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Text" Value="{lex:Loc NoEnabledActions}" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
 
@@ -547,11 +592,13 @@
                             </Grid>
                         </Border>
 
-                        <DataGrid x:Name="specialActionsLV" ItemsSource="{Binding ActionCol}"
+                        <DataGrid x:Name="specialActionsLV" ItemsSource="{Binding ActionView}"
+                                  IsSynchronizedWithCurrentItem="False"
                                   SelectedItem="{Binding CurrentSpecialActionItem,Mode=OneWayToSource}"
                                   Margin="0,12,0,0" AutoGenerateColumns="False" IsReadOnly="True"
                                   CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="True"
                                   Sorting="SpecialActions_Sorting" MouseDoubleClick="SpecialActions_DoubleClick"
+                                  CanUserResizeRows="False" RowHeight="38"
                                   CanUserReorderColumns="False" SelectionMode="Single" SelectionUnit="FullRow"
                                   HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                                   HorizontalGridLinesBrush="{DynamicResource BorderColor}"
@@ -581,26 +628,27 @@
                                     <Setter Property="FontWeight" Value="SemiBold" />
                                 </Style>
                                 <Style x:Key="ActionTextStyle" TargetType="TextBlock">
-                                    <Setter Property="TextWrapping" Value="Wrap" />
-                                    <Setter Property="Margin" Value="12,10" />
+                                    <Setter Property="TextWrapping" Value="NoWrap" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="Margin" Value="12,4" />
                                     <Setter Property="VerticalAlignment" Value="Center" />
                                     <Setter Property="ToolTip" Value="{Binding Text,RelativeSource={RelativeSource Self}}" />
                                 </Style>
                             </DataGrid.Resources>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="{lex:Loc Strings:UI_92C1CDFDF4CB9CF6}" Width="Auto" MinWidth="80" CanUserSort="False">
+                                <DataGridTemplateColumn Header="{lex:Loc Strings:UI_92C1CDFDF4CB9CF6}" Width="Auto" MinWidth="80" CanUserSort="True" SortMemberPath="Active">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <!-- Update before Click exports the list, rather than waiting for a DataGrid row commit. -->
                                             <CheckBox IsChecked="{Binding Active,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Click="SpecialActionCheckBox_Click"
-                                                      HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,10"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,4"
                                                       ToolTip="{lex:Loc Strings:UI_420ECD7EBD107A42}" />
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="{lex:Loc Name}" Binding="{Binding ActionName}" SortMemberPath="ActionName" Width="2*" MinWidth="160" ElementStyle="{StaticResource ActionTextStyle}" />
-                                <DataGridTextColumn Header="{lex:Loc Trigger}" Binding="{Binding Controls}" SortMemberPath="Controls" Width="2*" MinWidth="160" ElementStyle="{StaticResource ActionTextStyle}" />
-                                <DataGridTextColumn Header="{lex:Loc Action}" Binding="{Binding TypeName}" SortMemberPath="TypeName" Width="*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Name}" Binding="{Binding ActionName}" SortMemberPath="ActionName" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Trigger}" Binding="{Binding Controls}" SortMemberPath="Controls" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
+                                <DataGridTextColumn Header="{lex:Loc Action}" Binding="{Binding TypeName}" SortMemberPath="TypeName" Width="2*" MinWidth="120" ElementStyle="{StaticResource ActionTextStyle}" />
                             </DataGrid.Columns>
                         </DataGrid>
                     </DockPanel>
@@ -636,11 +684,11 @@
                         <RadioButton Content="{lex:Loc Strings:UI_674E595229EA2709}" GroupName="ProfileAxisCategory" IsChecked="True" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis0Nav"/>
                         <RadioButton Content="{lex:Loc Strings:UI_20FCDBFB7BC65BDC}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis1Nav"/>
                         <RadioButton Content="{lex:Loc Strings:UI_E62F2148A64D96BB}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis2Nav"/>
-                        <RadioButton Content="{lex:Loc Strings:UI_EDF61AF9E1947310}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis3Nav"/>
+                        <RadioButton Content="{lex:Loc Strings:UI_958CAB00DD11AF81}" GroupName="ProfileAxisCategory" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis3Nav"/>
                         <RadioButton Content="{lex:Loc Strings:DS3PressureButtonsTitle}" GroupName="ProfileAxisCategory" IsChecked="False"
                                      Style="{DynamicResource BridgeSettingsCategoryStyle}" x:Name="profileAxis4Nav"/>
                         <CheckBox x:Name="axisReadingsToggle" Content="{lex:Loc Strings:UI_F329ED2091EA8DAE}"
-                                  Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Margin="12,0,0,6" VerticalAlignment="Center"
                                   Checked="AxisReadingsToggle_Changed" Unchecked="AxisReadingsToggle_Changed"
                                   Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                     </WrapPanel>
@@ -741,6 +789,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_B5AECAB799114A27}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickResponseDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -811,6 +860,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_1363173A4962D4A7}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickOuterActionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -835,6 +885,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_9148A0E718153A8E}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickCalibrationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1039,6 +1090,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_B5AECAB799114A27}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickResponseDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1109,6 +1161,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_1363173A4962D4A7}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickOuterActionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1133,6 +1186,7 @@
                                             <Border Style="{DynamicResource BridgeCardStyle}">
                                                 <StackPanel>
                                                     <TextBlock Text="{lex:Loc Strings:UI_9148A0E718153A8E}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                                    <TextBlock Text="{lex:Loc Strings:StickCalibrationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
@@ -1514,12 +1568,16 @@
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_C01932122161F43A}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                             <TextBlock Text="{lex:Loc Strings:UI_2FE9FD087181A439}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+                                            <CheckBox x:Name="lightbarBatteryAlertEnabled" Margin="0,0,0,10"
+                                                      Content="{lex:Loc Strings:EnableLightbarBatteryAlert}"
+                                                      IsChecked="{Binding LightbarBatteryAlertEnabled, Mode=TwoWay}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center"
+                                                        IsEnabled="{Binding IsChecked, ElementName=lightbarBatteryAlertEnabled}">
                                                 <ComboBox x:Name="flashTypeCombo" Margin="0,0,8,0" SelectedIndex="{Binding FlashTypeIndex,FallbackValue=0}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_CFE6FCB880DCAC80}"/>
                                                                 <ComboBoxItem Content="{lex:Loc Strings:UI_8652A56735CD92D4}"/>
                                                 </ComboBox>
-                                                <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding FlashAt,FallbackValue=0}" MinWidth="80" Minimum="-10" Maximum="100" Increment="10" MinHeight="34" VerticalAlignment="Center"/>
+                                                <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding FlashAt,FallbackValue=0}" MinWidth="80" Minimum="0" Maximum="100" Increment="10" MinHeight="34" VerticalAlignment="Center"/>
                                                 <Label Content="%" Padding="0" VerticalAlignment="Center" Margin="12,0,12,0" VerticalContentAlignment="Center"/>
                                                 <Button x:Name="flashColorBtn" Width="{DynamicResource AppDropDownHeight}" Height="{DynamicResource AppDropDownHeight}" Background="{Binding FlashColor,FallbackValue=Blue}" ToolTip="{lex:Loc Resources:FlashAtTip}" Click="FlashColorBtn_Click"/>
                                             </StackPanel>
@@ -1638,6 +1696,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel Grid.IsSharedSizeScope="True">
                                             <TextBlock Text="{lex:Loc Strings:UI_0C03AF01D149F688}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadMouseMovementDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <Grid>
                                                 <Grid.RowDefinitions>
@@ -1737,6 +1796,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_EF8BE469C1C17ACE}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadButtonActivationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <ContentControl x:Name="touchContentControl1" MinWidth="400" HorizontalAlignment="Left"/>
                                         </StackPanel>
@@ -1771,6 +1831,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_EF8BE469C1C17ACE}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:TouchpadButtonActivationDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
 
                                             <ContentControl x:Name="touchContentControl2" MinWidth="400" HorizontalAlignment="Left" Margin="5,8,0,0"/>
                                         </StackPanel>
@@ -2078,6 +2139,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2172,7 +2234,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn4" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2288,7 +2350,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn1" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2363,7 +2425,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn2" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2375,17 +2437,18 @@
                                 <StackPanel x:Name="passthruPanel">
                                     <Border Visibility="{Binding ShowDualSenseGyroDeadband, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
+                                            <TextBlock Text="{lex:Loc Strings:GyroDualSensePassthroughTitle}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc DualSenseGyroDeadbandHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <WrapPanel>
                                                 <Label Target="{Binding ElementName=dualSenseGyroDeadbandInput}" Content="{lex:Loc DualSenseGyroDeadband}" VerticalAlignment="Center" Padding="0"/>
                                                 <xctk:IntegerUpDown x:Name="dualSenseGyroDeadbandInput" Value="{Binding DualSenseGyroDeadband}" Minimum="0" Maximum="256" DefaultValue="32" MinWidth="80" MinHeight="34" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             </WrapPanel>
-                                            <TextBlock Text="{lex:Loc DualSenseGyroDeadbandHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,8,0,0"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_252526ECD4314302}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-
+                                            <TextBlock Text="{lex:Loc Strings:UI_135ACDD534C97481}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroCalBtn3" Content="{lex:Loc Strings:UI_6F4255D4666918CE}" MinWidth="100" Click="GyroCalibration_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                             </StackPanel>
@@ -2397,8 +2460,23 @@
                         <Border Style="{DynamicResource BridgeCardStyle}">
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_C3F69237BF80E047}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                    <CheckBox Content="{lex:Loc UseDs3PitchRollSim}" IsChecked="{Binding UseDs3PitchRollSim}" ToolTip="{lex:Loc Strings:UI_B019C0B703C7AF13}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                <TextBlock Text="{lex:Loc Strings:Ds3MotionDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                                <CheckBox x:Name="ds3EstimateMotion" Content="{lex:Loc UseDs3PitchRollSim}" IsChecked="{Binding UseDs3PitchRollSim}"
+                                          ToolTip="{lex:Loc Strings:UI_B019C0B703C7AF13}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                <StackPanel Margin="0,16,0,0" IsEnabled="{Binding IsChecked, ElementName=ds3EstimateMotion, FallbackValue=False}">
+                                    <Label Content="{lex:Loc Strings:Ds3MotionSmoothing}" Target="{Binding ElementName=ds3SmoothingSlider}" Padding="0" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{lex:Loc Strings:Ds3MotionSmoothingHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,4,0,8"/>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <Button x:Name="ds3ResetSmoothing" DockPanel.Dock="Right" Content="{lex:Loc Strings:UI_DAEE7606B339F3C3}" Click="ResetDs3Smoothing_Click"
+                                                Style="{DynamicResource BridgeSecondaryButtonStyle}" MinHeight="34" Padding="12,7"/>
+                                        <TextBlock DockPanel.Dock="Right" Width="66" TextAlignment="Center" VerticalAlignment="Center"
+                                                   Text="{Binding Value, ElementName=ds3SmoothingSlider, StringFormat='{}{0:0} ms'}"/>
+                                        <Slider x:Name="ds3SmoothingSlider" Minimum="0" Maximum="250" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="{lex:Loc Strings:Ds3MotionSmoothing}" VerticalAlignment="Center"
+                                                Value="{Binding Ds3MotionSmoothingMs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DockPanel>
+                                    <CheckBox x:Name="ds3AdaptiveSmoothing" Content="{lex:Loc Strings:Ds3AdaptiveSmoothing}" IsChecked="{Binding Ds3AdaptiveSmoothing}"
+                                              IsEnabled="{Binding CanAdaptDs3Smoothing}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -3331,6 +3409,41 @@
                         <DataTemplate x:Key="ProfileAdvancedCheckContentTemplate">
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" />
                         </DataTemplate>
+                        <localConvert:ControllerVolumePercentConverter x:Key="ControllerVolumePercentConverter" />
+                        <Style x:Key="ProfileAdvancedFieldLabel" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+                            <Setter Property="Margin" Value="0,0,12,0" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                        <Style x:Key="ProfileAudioFormContent" TargetType="ContentControl">
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ContentControl">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition MaxWidth="722" />
+                                            </Grid.ColumnDefinitions>
+                                            <ContentPresenter />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                        <Style x:Key="ProfileAudioLevelValue" TargetType="TextBlock">
+                            <Setter Property="Margin" Value="12,0,0,0" />
+                            <Setter Property="MinWidth" Value="38" />
+                            <Setter Property="TextAlignment" Value="Right" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                        </Style>
+                        <Style x:Key="ProfileAudioComboBox" TargetType="ComboBox" BasedOn="{StaticResource BridgeProfileComboBoxStyle}">
+                            <Setter Property="Width" Value="Auto" />
+                        </Style>
+                        <DataTemplate x:Key="ProfileAudioEndpointChoice">
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                        </DataTemplate>
                     </Grid.Resources>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -3549,138 +3662,246 @@
                             </StackPanel>
                         </ScrollViewer>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedAudioNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,8">
-                                <TextBlock Text="{lex:Loc Strings:UI_7B24B62212D01FED}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                            <Grid Margin="0,0,12,8">
                                 <StackPanel Visibility="{Binding ShowPlayStationControllerSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <Border Style="{DynamicResource BridgeCardStyle}" Visibility="{Binding ShowControllerAudioSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding ControllerAudioHeader}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding ControllerAudioDescription}" Margin="2,0,2,7" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}"/>
-                                                <Grid>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                    </Grid.RowDefinitions>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto"/>
-                                                        <ColumnDefinition MaxWidth="360"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <StackPanel Grid.Row="0" Grid.ColumnSpan="2">
-                                                        <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_E0CE522B70470B1D}" IsChecked="{Binding DualSenseEnableSpeakerOutput}" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_C9D4739D7E6FA770}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                        <TextBlock Text="{lex:Loc Strings:UI_BDBDB91EB847C4AF}" Margin="20,6,3,4" />
-                                                        <ComboBox SelectedIndex="{Binding ControllerAudioRoute}" IsEnabled="{Binding DualSenseEnableSpeakerOutput}" Margin="20,2,3,6">
+                                    <local:AudioDeviceNotice x:Name="advancedAudioNotice" />
+                                    <StackPanel Visibility="{Binding ShowControllerAudioSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding ControllerAudioHeader}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{Binding ControllerAudioDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+
+                                        <Border Style="{DynamicResource BridgeCardStyle}">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc ProfileAudioPlaybackHeading}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
+                                                    <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_E0CE522B70470B1D}"
+                                                              IsChecked="{Binding DualSenseEnableSpeakerOutput}" ToolTip="{lex:Loc Strings:UI_C9D4739D7E6FA770}"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,12" />
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock x:Name="profileAdvancedAudioSourceLabel" Text="{lex:Loc Strings:UI_F6479EB15E423313}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedAudioSource" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioSourceLabel}"
+                                                                  ItemsSource="{Binding AudioCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioCaptureEndpointId}"
+                                                                  ToolTip="{lex:Loc Strings:UI_BB981AE8E80B4D68}" />
+
+                                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioSourceHelp}"
+                                                                   Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,6,0,12" />
+                                                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_DEC3720DC04F679D}"
+                                                                   Visibility="{Binding AudioHapticsSpeakerOverrideActive, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                   Foreground="{DynamicResource WarningColor}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                                                        <TextBlock x:Name="profileAdvancedAudioOutputLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_BDBDB91EB847C4AF}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedAudioOutput" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedAudioOutputLabel}"
+                                                                  IsEnabled="{Binding DualSenseEnableSpeakerOutput}" SelectedIndex="{Binding ControllerAudioRoute}"
+                                                                  ToolTip="{lex:Loc OverviewAudioOutputHelp}" ToolTipService.ShowOnDisabled="True">
                                                             <ComboBoxItem Content="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" />
                                                             <ComboBoxItem Content="{lex:Loc Strings:UI_6E3B4116187DF042}" />
                                                             <ComboBoxItem Content="{lex:Loc Strings:UI_F9F5196A5ACCAE02}" />
                                                         </ComboBox>
-                                                        <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_0DE86CB44FD804BC}" IsChecked="{Binding DualSenseMuteButtonMutesSpeaker}" Margin="20,2,3,7" ToolTip="{lex:Loc Strings:UI_FA71BED7F456D597}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                    </StackPanel>
-                                                    <Label Content="{lex:Loc Strings:UI_45DA990590EF970E}" Grid.Row="1" Grid.Column="0" ToolTip="{lex:Loc Strings:UI_BB981AE8E80B4D68}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <ComboBox ItemsSource="{Binding AudioCaptureEndpointChoices}" DisplayMemberPath="Name" SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioCaptureEndpointId}" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Border Grid.Row="2" Grid.ColumnSpan="2" Margin="3,2,3,7" Padding="9,6" Background="#26FFB020" BorderBrush="#80FFB020" BorderThickness="1" CornerRadius="3" Visibility="{Binding AudioHapticsSpeakerOverrideActive, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                        <TextBlock Text="{lex:Loc Strings:UI_DEC3720DC04F679D}" TextWrapping="Wrap" FontSize="11" Foreground="#FFFFC45C"/>
-                                                    </Border>
-                                                    <Grid Grid.Row="3" Grid.ColumnSpan="2" MinHeight="30" Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="Auto"/>
-                                                            <ColumnDefinition Width="*" MaxWidth="360"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <Label Content="{lex:Loc Strings:UI_B381B24374D3C6E3}" Grid.Column="0" ToolTip="{lex:Loc Strings:UI_01A1FEB4E1805756}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                        <ComboBox ItemsSource="{Binding AudioSpeakerEndpointChoices}" DisplayMemberPath="Name" SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioSpeakerEndpointId}" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+
+                                                        <TextBlock x:Name="profileAdvancedUsbSpeakerLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_B381B24374D3C6E3}" Style="{StaticResource ProfileAdvancedFieldLabel}"
+                                                                   Visibility="{Binding Visibility, ElementName=profileAdvancedUsbSpeaker}" Margin="0,8,12,0" />
+                                                        <ComboBox x:Name="profileAdvancedUsbSpeaker" Grid.Row="4" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedUsbSpeakerLabel}"
+                                                                  Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                  ItemsSource="{Binding AudioSpeakerEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                  SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseAudioSpeakerEndpointId}"
+                                                                  ToolTip="{lex:Loc Strings:UI_01A1FEB4E1805756}" />
                                                     </Grid>
-                                                    <Label Content="{lex:Loc Strings:UI_01728AFF1E065AA3}" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <xctk:IntegerUpDown Value="{Binding DualSenseSpeakerVolume}" Minimum="0" Maximum="255" Grid.Row="4" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc Strings:UI_48B917BFFD863E5D}" Grid.Row="5" Grid.Column="0" ToolTip="{lex:Loc Strings:UI_9C2DE6A226B796CD}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <ComboBox SelectedIndex="{Binding DualSenseSpeakerCompressionIndex}" Grid.Row="5" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}"/>
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}"/>
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}"/>
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_27538F5839C88400}" IsEnabled="{Binding NvidiaNoiseSuppressionAvailable}" ToolTip="{Binding NvidiaNoiseSuppressionAvailability}"/>
-                                                    </ComboBox>
-                                                    <Label Content="{lex:Loc Strings:UI_4F2F20566434A683}" Grid.Row="6" Grid.Column="0" ToolTip="{lex:Loc Strings:UI_5649CE20644B30B0}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <xctk:IntegerUpDown Value="{Binding DualSenseSpeakerBassBoost}" Minimum="0" Maximum="6" Grid.Row="6" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Margin="{StaticResource spaceMargin}">
-                                                        <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{Binding ControllerMicrophoneToggleLabel}" IsChecked="{Binding DualSenseEnableMicrophonePassthrough}" IsEnabled="{Binding CanChangeControllerMicrophoneInput}" ToolTip="{Binding ControllerMicrophoneDescription}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                        <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_C2F31591B1E0EC4E}" IsChecked="{Binding DualSenseMuteButtonMutesMicrophone}" Margin="20,4,0,0" ToolTip="{lex:Loc Strings:UI_47215A346BBC2679}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                        <TextBlock Text="{Binding ControllerMicrophoneAvailabilityText}" Visibility="{Binding ShowControllerMicrophoneAvailabilityMessage, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20,4,0,3" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}"/>
-                                                    </StackPanel>
-                                                    <Label Content="{lex:Loc Strings:UI_8C0089D1B3514E41}" Grid.Row="8" Grid.Column="0" IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}" ToolTip="{lex:Loc Strings:UI_0BF370DAEE7C4319}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <xctk:IntegerUpDown Value="{Binding DualSenseMicrophoneVolume}" Minimum="0" Maximum="255" Grid.Row="8" Grid.Column="1" IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc Strings:UI_CB6319A79C7FC6D2}" Grid.Row="9" Grid.Column="0" IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}" ToolTip="{lex:Loc Strings:UI_EC7D998467B9324A}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                    <ComboBox SelectedIndex="{Binding DualSenseMicrophoneNoiseSuppressionIndex}" Grid.Row="9" Grid.Column="1" IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}"/>
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}"/>
-                                                                    <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}"/>
-                                                    </ComboBox>
-                                                </Grid>
-                                                <Expander Header="{lex:Loc Strings:UI_DE7200BCE35D33FE}" Margin="2,8,2,0">
-                                                    <StackPanel Margin="8,6,2,2">
-                                                        <Grid MinHeight="30">
+                                                </StackPanel>
+                                            </ContentControl>
+                                        </Border>
+                                        <Border Style="{DynamicResource BridgeCardStyle}">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc OverviewLevelsProcessing}" Style="{DynamicResource BridgeSectionTitleStyle}" Margin="0,0,0,12" />
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Text="{lex:Loc Strings:UI_45EB3D17B6D39E4B}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <DockPanel Grid.Column="1">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedSpeakerLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedSpeakerLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.Name="{lex:Loc Strings:UI_01728AFF1E065AA3}"
+                                                                    Value="{Binding DualSenseSpeakerVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock Grid.Row="1" Text="{lex:Loc Strings:UI_7C5DE709279C5A31}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,6,12,0" />
+                                                        <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,6,0,0">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedHeadsetLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedHeadsetLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.Name="{lex:Loc Strings:UI_B36E8FF5068F32F3}"
+                                                                    ToolTip="{lex:Loc Strings:UI_E7BD57C25CDBF2B2}"
+                                                                    Value="{Binding DualSenseHeadphoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{lex:Loc ProfileAudioBluetoothProcessing}"
+                                                                   FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,16,0,8" />
+                                                        <TextBlock x:Name="profileAdvancedDynamicRangeLabel" Grid.Row="3" Text="{lex:Loc Strings:UI_9A6FCFDB967D821E}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <ComboBox x:Name="profileAdvancedDynamicRange" Grid.Row="3" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedDynamicRangeLabel}"
+                                                                  SelectedIndex="{Binding DualSenseSpeakerCompressionIndex}" ToolTip="{lex:Loc Strings:UI_9C2DE6A226B796CD}">
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
+                                                        </ComboBox>
+                                                        <TextBlock x:Name="profileAdvancedBassLabel" Grid.Row="4" Text="{lex:Loc Strings:UI_C3AE5DDC0B7905CE}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                        <DockPanel Grid.Row="4" Grid.Column="1" Margin="0,8,0,0">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedBassLevel, StringFormat={}{0:0} dB}" />
+                                                            <Slider x:Name="profileAdvancedBassLevel" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
+                                                                    AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedBassLabel}"
+                                                                    Value="{Binding DualSenseSpeakerBassBoost, Mode=TwoWay}" ToolTip="{lex:Loc Strings:UI_5649CE20644B30B0}" />
+                                                        </DockPanel>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </ContentControl>
+                                        </Border>
+                                        <Border Style="{DynamicResource BridgeCardStyle}">
+                                            <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{lex:Loc Strings:UI_186352A881D0550E}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                                    <TextBlock Text="{Binding ControllerMicrophoneDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8" />
+                                                    <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{Binding ControllerMicrophoneToggleLabel}"
+                                                              IsChecked="{Binding DualSenseEnableMicrophonePassthrough}" IsEnabled="{Binding CanChangeControllerMicrophoneInput}"
+                                                              ToolTip="{Binding ControllerMicrophoneDescription}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,8" />
+                                                    <TextBlock Text="{Binding ControllerMicrophoneAvailabilityText}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
+                                                               Visibility="{Binding ShowControllerMicrophoneAvailabilityMessage, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                    <TextBlock Text="{lex:Loc OverviewDirectUsbMicrophoneHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,8"
+                                                               Visibility="{Binding ShowUsbDualSenseSpeakerSelector, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                    <Grid IsEnabled="{Binding ControllerMicrophoneLevelControlsEnabled}">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock x:Name="profileAdvancedMicLevelLabel" Text="{lex:Loc Strings:UI_351D1A37BDA3896C}" Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                        <DockPanel Grid.Column="1">
+                                                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ProfileAudioLevelValue}"
+                                                                       Text="{Binding Value, ElementName=profileAdvancedMicLevel, StringFormat={}{0:0}%}" />
+                                                            <Slider x:Name="profileAdvancedMicLevel" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                                    AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicLevelLabel}"
+                                                                    ToolTip="{lex:Loc Strings:UI_0BF370DAEE7C4319}"
+                                                                    Value="{Binding DualSenseMicrophoneVolume, Converter={StaticResource ControllerVolumePercentConverter}, Mode=TwoWay}" />
+                                                        </DockPanel>
+                                                        <TextBlock x:Name="profileAdvancedNoiseSuppressionLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_A5C124C188C58D67}"
+                                                                   Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                        <ComboBox x:Name="profileAdvancedNoiseSuppression" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                  AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedNoiseSuppressionLabel}"
+                                                                  SelectedIndex="{Binding DualSenseMicrophoneNoiseSuppressionIndex}" ToolTip="{lex:Loc Strings:UI_EC7D998467B9324A}">
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_CA7981B46ECF2C17}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_5386EA5DB81C8579}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_30A04FDCB6BB10B0}" />
+                                                            <ComboBoxItem Content="{lex:Loc Strings:UI_27538F5839C88400}" IsEnabled="{Binding NvidiaNoiseSuppressionAvailable}" ToolTip="{Binding NvidiaNoiseSuppressionAvailability}" ToolTipService.ShowOnDisabled="True" />
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Expander Header="{lex:Loc ProfileAudioLegacyMicRouting}" Margin="0,14,0,0"
+                                                              Visibility="{Binding ShowLegacyMicrophoneRouting, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                        <Grid Margin="0,8,0,0">
                                                             <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto"/>
-                                                                <ColumnDefinition Width="*" MaxWidth="360"/>
+                                                                <ColumnDefinition Width="2*" />
+                                                                <ColumnDefinition Width="3*" />
                                                             </Grid.ColumnDefinitions>
-                                                            <Label Content="{lex:Loc Strings:UI_B36E8FF5068F32F3}" Grid.Column="0" ToolTip="{lex:Loc Strings:UI_E7BD57C25CDBF2B2}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                            <xctk:IntegerUpDown Value="{Binding DualSenseHeadphoneVolume}" Minimum="0" Maximum="255" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                        </Grid>
-                                                        <Grid Margin="0,6,0,0" Visibility="{Binding ShowLegacyMicrophoneRouting, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                             <Grid.RowDefinitions>
-                                                                <RowDefinition Height="Auto"/>
-                                                                <RowDefinition Height="Auto"/>
-                                                                <RowDefinition Height="Auto"/>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
                                                             </Grid.RowDefinitions>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto"/>
-                                                                <ColumnDefinition Width="*" MaxWidth="360"/>
-                                                            </Grid.ColumnDefinitions>
-                                                            <TextBlock Grid.ColumnSpan="2" Margin="3,0,3,5" Text="{lex:Loc Strings:UI_0B5009C06465DCDB}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}"/>
-                                                            <Label Content="{lex:Loc Strings:UI_7B8EC8DF0E787E64}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                            <ComboBox ItemsSource="{Binding MicrophoneCaptureEndpointChoices}" DisplayMemberPath="Name" SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneCaptureEndpointId}" Grid.Row="1" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                            <Label Content="{lex:Loc Strings:UI_785E4DC5D8FE8B7A}" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                            <ComboBox ItemsSource="{Binding MicrophoneOutputEndpointChoices}" DisplayMemberPath="Name" SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneOutputEndpointId}" Grid.Row="2" Grid.Column="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.ColumnSpan="2" Text="{lex:Loc Strings:UI_0B5009C06465DCDB}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                                            <TextBlock x:Name="profileAdvancedMicCaptureLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_7B8EC8DF0E787E64}"
+                                                                       Style="{StaticResource ProfileAdvancedFieldLabel}" />
+                                                            <ComboBox x:Name="profileAdvancedMicCapture" Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                                      AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicCaptureLabel}"
+                                                                      ItemsSource="{Binding MicrophoneCaptureEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                      SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneCaptureEndpointId}" />
+                                                            <TextBlock x:Name="profileAdvancedMicOutputLabel" Grid.Row="2" Text="{lex:Loc Strings:UI_785E4DC5D8FE8B7A}"
+                                                                       Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,8,12,0" />
+                                                            <ComboBox x:Name="profileAdvancedMicOutput" Grid.Row="2" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                                      AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMicOutputLabel}"
+                                                                      ItemsSource="{Binding MicrophoneOutputEndpointChoices}" ItemTemplate="{StaticResource ProfileAudioEndpointChoice}"
+                                                                      SelectedValuePath="EndpointId" SelectedValue="{Binding DualSenseMicrophoneOutputEndpointId}" />
                                                         </Grid>
-                                                    </StackPanel>
-                                                </Expander>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
+                                                    </Expander>
+                                                </StackPanel>
+                                            </ContentControl>
+                                        </Border>
+                                    </StackPanel>
                                     <Border Style="{DynamicResource BridgeCardStyle}" Visibility="{Binding ShowDualSenseHardwareControls, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                        <StackPanel>
-                                            <TextBlock Text="{lex:Loc Strings:UI_74F5D9FEF03C46E4}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
-                                            <TextBlock Text="{lex:Loc Strings:UI_3A23D3BE01A5B051}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
-                                            <Grid>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                </Grid.RowDefinitions>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition MaxWidth="360"/>
-                                                </Grid.ColumnDefinitions>
-                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" x:Name="MuteInputOutputCheck" Content="{lex:Loc Strings:UI_8AA028B98F90F12A}" IsChecked="{Binding DualSenseMuteButtonMutesInputOutput}" Grid.Row="0" Grid.ColumnSpan="2" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_FDAFB2D51C45E396}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_1E8B74C06C2EFB60}" IsChecked="{Binding DualSenseMuteButtonLightEnabled}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}" Grid.Row="1" Grid.ColumnSpan="2" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_89E783FD05BABE8E}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_236098A9D870AF3C}" IsChecked="{Binding DualSenseMuteButtonSwitchesProfiles}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}" Grid.Row="2" Grid.ColumnSpan="2" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_D461B696BC32CF0D}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
-                                                <Label Content="{lex:Loc Strings:UI_FFAEA57E6A9F7613}" Grid.Row="3" Grid.Column="0" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}" ToolTip="{lex:Loc Strings:UI_758EF57F0DC88956}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                <ComboBox ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOnProfileName}" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}" Grid.Row="3" Grid.Column="1" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_B5FD28888658B2BF}" MinHeight="34" VerticalAlignment="Center"/>
-                                                <Label Content="{lex:Loc Strings:UI_CBE990A11CBE1330}" Grid.Row="4" Grid.Column="0" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}" ToolTip="{lex:Loc Strings:UI_954D69D173B0F665}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,8"/>
-                                                <ComboBox ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOffProfileName}" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}" Grid.Row="4" Grid.Column="1" Margin="{StaticResource spaceMargin}" ToolTip="{lex:Loc Strings:UI_4267BCCEDC6710CE}" MinHeight="34" VerticalAlignment="Center"/>
-                                            </Grid>
-                                        </StackPanel>
+                                        <ContentControl Style="{StaticResource ProfileAudioFormContent}">
+                                            <StackPanel>
+                                                <TextBlock Text="{lex:Loc Strings:UI_74F5D9FEF03C46E4}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                                <TextBlock Text="{lex:Loc Strings:UI_3A23D3BE01A5B051}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                                <CheckBox x:Name="MuteInputOutputCheck" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_8AA028B98F90F12A}"
+                                                          IsChecked="{Binding DualSenseMuteButtonMutesInputOutput}" ToolTip="{lex:Loc ProfileAudioMuteTargetsHelp}"
+                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                <StackPanel Margin="20,6,0,12" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck}">
+                                                    <CheckBox x:Name="profileAdvancedMuteSpeaker" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_0DE86CB44FD804BC}"
+                                                              IsChecked="{Binding DualSenseMuteButtonMutesSpeaker}" ToolTip="{lex:Loc Strings:UI_FA71BED7F456D597}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
+                                                    <CheckBox x:Name="profileAdvancedMuteMic" ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_C2F31591B1E0EC4E}"
+                                                              IsChecked="{Binding DualSenseMuteButtonMutesMicrophone}" ToolTip="{lex:Loc Strings:UI_47215A346BBC2679}" ToolTipService.ShowOnDisabled="True"
+                                                              Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                </StackPanel>
+                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_1E8B74C06C2EFB60}"
+                                                          IsChecked="{Binding DualSenseMuteButtonLightEnabled}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
+                                                          ToolTip="{lex:Loc Strings:UI_89E783FD05BABE8E}" ToolTipService.ShowOnDisabled="True"
+                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,6" />
+                                                <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc Strings:UI_236098A9D870AF3C}"
+                                                          IsChecked="{Binding DualSenseMuteButtonSwitchesProfiles}" IsEnabled="{Binding IsChecked, ElementName=MuteInputOutputCheck, Converter={StaticResource InverseBoolConverter}}"
+                                                          ToolTip="{lex:Loc Strings:UI_D461B696BC32CF0D}" ToolTipService.ShowOnDisabled="True"
+                                                          Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
+                                                <Grid Margin="0,8,0,0" IsEnabled="{Binding DualSenseMuteButtonSwitchesProfiles}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="2*" />
+                                                        <ColumnDefinition Width="3*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock x:Name="profileAdvancedMuteOnProfileLabel" Text="{lex:Loc Strings:UI_FFAEA57E6A9F7613}"
+                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_758EF57F0DC88956}" />
+                                                    <ComboBox Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}"
+                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOnProfileLabel}"
+                                                              ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOnProfileName}" ToolTip="{lex:Loc Strings:UI_B5FD28888658B2BF}" />
+                                                    <TextBlock x:Name="profileAdvancedMuteOffProfileLabel" Grid.Row="1" Text="{lex:Loc Strings:UI_CBE990A11CBE1330}"
+                                                               Style="{StaticResource ProfileAdvancedFieldLabel}" ToolTip="{lex:Loc Strings:UI_954D69D173B0F665}" Margin="0,8,12,0" />
+                                                    <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource ProfileAudioComboBox}" Margin="0,8,0,0"
+                                                              AutomationProperties.LabeledBy="{Binding ElementName=profileAdvancedMuteOffProfileLabel}"
+                                                              ItemsSource="{Binding OptionalProfileChoices}" SelectedItem="{Binding DualSenseMuteOffProfileName}" ToolTip="{lex:Loc Strings:UI_4267BCCEDC6710CE}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </ContentControl>
                                     </Border>
                                 </StackPanel>
-                            </StackPanel>
+                            </Grid>
                         </ScrollViewer>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedInputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel Margin="0,0,12,8">
@@ -3690,22 +3911,38 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_ABCA16F53995E088}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                         <TextBlock Text="{lex:Loc Strings:UI_C667CACA80656B3A}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                         <StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                                <Label Content="{lex:Loc MouseSensitivity}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"/>
-                                                <xctk:IntegerUpDown d:IsHidden="True" MinWidth="50" Value="{Binding ButtonMouseSensitivity,FallbackValue=25}" Minimum="0" Maximum="255" Increment="1" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding OutputMouseSpeed,Mode=OneWay,StringFormat='\{0} pps'}" MinWidth="50" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                                <Label Content="{lex:Loc MouseVerticalScale}" ContentStringFormat="{}{0}:" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"/>
-                                                <xctk:IntegerUpDown d:IsHidden="True" MinWidth="50" Value="{Binding ButtonMouseVerticalScale,FallbackValue='100'}" Minimum="0" Maximum="500" Increment="10" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center"/>
-                                                <Label Content="%" VerticalContentAlignment="Center" Margin="3,0,10,0" VerticalAlignment="Center" Padding="0"/>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                                <Label Content="{lex:Loc MouseOffset}" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"/>
-                                                <xctk:DoubleUpDown d:IsHidden="True" MinWidth="50" FormatString="F3" DefaultValue="0" Minimum="0" Maximum="100" Value="{Binding ButtonMouseOffset,FallbackValue=0,UpdateSourceTrigger=LostFocus}" MinHeight="34" VerticalAlignment="Center"/>
-                                                <Label Content="%" VerticalAlignment="Center" Padding="0" Margin="3,0,10,0" VerticalContentAlignment="Center"/>
-                                                <TextBlock Text="{Binding MouseOffsetSpeed,Mode=OneWay,StringFormat='\{0:0.00} pps'}" MinWidth="50" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                            </StackPanel>
+                                            <Grid x:Name="mouseInputFields">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" MaxWidth="180" />
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Text="{lex:Loc MouseSensitivity}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,0,12,8" />
+                                                <xctk:IntegerUpDown x:Name="mouseSensitivityInput" Grid.Column="1" Margin="0,0,0,8"
+                                                                    AutomationProperties.Name="{lex:Loc MouseSensitivity}"
+                                                                    Value="{Binding ButtonMouseSensitivity,FallbackValue=25}" Minimum="0" Maximum="255" Increment="1" MinHeight="34" />
+                                                <TextBlock x:Name="mouseSensitivitySpeed" Grid.Column="2" Grid.ColumnSpan="2" Margin="3,0,0,8" VerticalAlignment="Center"
+                                                           Text="{Binding OutputMouseSpeed,Mode=OneWay,StringFormat='\{0} pps'}" />
+                                                <TextBlock Grid.Row="1" Text="{lex:Loc MouseVerticalScale}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,0,12,8" />
+                                                <xctk:IntegerUpDown x:Name="mouseVerticalScaleInput" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
+                                                                    AutomationProperties.Name="{lex:Loc MouseVerticalScale}"
+                                                                    Value="{Binding ButtonMouseVerticalScale,FallbackValue=100}" Minimum="0" Maximum="500" Increment="10" MinHeight="34" />
+                                                <TextBlock Grid.Row="1" Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="3,0,0,8" />
+                                                <TextBlock Grid.Row="2" Text="{lex:Loc MouseOffset}" Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,0,12,8" />
+                                                <xctk:DoubleUpDown x:Name="mouseOffsetInput" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"
+                                                                   AutomationProperties.Name="{lex:Loc MouseOffset}"
+                                                                   FormatString="F3" DefaultValue="0" Minimum="0" Maximum="100" MinHeight="34"
+                                                                   Value="{Binding ButtonMouseOffset,FallbackValue=0,UpdateSourceTrigger=LostFocus}" />
+                                                <TextBlock Grid.Row="2" Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="3,0,0,8" />
+                                                <TextBlock Grid.Row="2" Grid.Column="3" Margin="8,0,0,8" VerticalAlignment="Center"
+                                                           Text="{Binding MouseOffsetSpeed,Mode=OneWay,StringFormat='\{0:0.00} pps'}" />
+                                            </Grid>
                                             <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc MouseAcceleration}" IsChecked="{Binding MouseAcceleration}" Margin="0,6,0,0" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                             <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc EnableTouchpadToggle}" IsChecked="{Binding EnableTouchpadToggle}" Margin="0,6,0,0" ToolTip="{lex:Loc Resources:EnableTouchToggle}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                         </StackPanel>
@@ -3720,7 +3957,7 @@
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"/>
-                                                        <ColumnDefinition Width="180"/>
+                                                        <ColumnDefinition Width="90"/>
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
                                                     <Grid.RowDefinitions>
@@ -3785,6 +4022,9 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_BB890992799C1E85}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                         <TextBlock Text="{lex:Loc Strings:UI_22819DF3AE2C1F9F}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleProfileOverrideTip}"
+                                                   Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap"
+                                                   Visibility="{Binding UsesGlobalBluetoothIdleShutdown, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                             <CheckBox ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}" Content="{lex:Loc IdleDisconnect}" VerticalAlignment="Center" IsChecked="{Binding IdleDisconnectExists}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,0" VerticalContentAlignment="Center"/>
                                             <xctk:IntegerUpDown x:Name="idleDisconnectUD" d:IsHidden="True" Value="{Binding IdleDisconnect,FallbackValue=5}" IsEnabled="{Binding IdleDisconnectExists}" MinWidth="50" Minimum="0" Maximum="60" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center"/>

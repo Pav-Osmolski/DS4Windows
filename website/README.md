@@ -7,7 +7,7 @@ account service, analytics SDK or server application is required.
 ## Sources
 
 - `docs/` remains the canonical documentation, usable directly on GitHub.
-- `website/index.md` and `website/overrides/home.html` define the homepage.
+- `website/home.yml` and `website/overrides/home.html` define the homepage.
 - `website/assets/site.css` styles the site and responsive homepage.
 - `zensical.toml` defines navigation, themes and the public project URL.
 - Fresh app captures live in `docs/images/site/`; artwork provenance and the
@@ -19,7 +19,7 @@ and reads the release version from the application project. It does not edit
 the canonical documentation. The generated site is in `.pages/site/`.
 Historical validation and protocol records remain accessible by links, but are
 excluded from built-in search and marked `noindex` so current setup guidance is
-easier to find. No canonical source metadata is rewritten.
+easier to find. Homepage settings and search exclusions are applied to the staged site.
 
 Files in `website/static/` are copied unchanged to the project site root.
 Keep Google Search Console verification files there permanently so future

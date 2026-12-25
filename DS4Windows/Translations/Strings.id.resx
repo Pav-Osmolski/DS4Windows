@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Pembaruan Sekarang</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Buka kembali DS4Windows secara otomatis setelah pembaruan</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Membuka kembali DS4Windows setelah pembaruan dari dalam aplikasi berhasil dan Windows tidak perlu dimulai ulang.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Periksa pembaruan saat DS4Windows mulai</value>
   </data>
@@ -376,7 +382,7 @@ Perubahan pada opsi ini berlaku saat kontroler terhubung</value>
     <value>Pengkalibrasi Langsung</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Virtual controller tidak bisa dimulai (error {0}). buka Settings &gt; Controllers dan pilih Install / Repair VIIPER.</value>
+    <value>Kontroler virtual tidak dapat dimulai (kesalahan {0}). Buka Pengaturan &gt; Komponen dan pilih “Instalasi / perbaikan VIIPER”. Lihat log untuk detailnya.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Pengecekan informasi pada intergritas data gagal untuk perangkat nirkabel, Menutup perangkat.</value>
@@ -436,9 +442,7 @@ Perubahan pada opsi ini berlaku saat kontroler terhubung</value>
     <value>Dalam beberapa situasi, mungkin berguna untuk membatasi nilai maksimum yang dihasilkan oleh output analog stick. Output Maksimum memungkinkan pengendalian nilai output akhir dari analog stick.</value>
   </data>
   <data name="AntiDeadzoneTooltip" xml:space="preserve">
-    <value>Anti-deadzone bertindak sebagai offset untuk digunakan dengan aksis dalam menunjukkan nilai output minimum yang dihasilkan setelah aksis meninggalkan deadzone yang ditetapkan. Hal ini terutama dimaksudkan untuk membantu pemetaan sumbu ke nilai deadzone yang ditetapkan yang digunakan untuk aksis dalam permainan. Sebagai contoh, deadzone yang ditetapkan untuk XInput LS dalam permainan video adalah sekitar 8000 (25%). Tanpa anti-deadzone yang ditetapkan, sebuah aksis harus bergerak melewati deadzone yang ditetapkan di DS4Windows bersama dengan deadzone aksis yang ditetapkan dalam permainan.
-
-</value>
+    <value>Anti-deadzone bertindak sebagai offset untuk digunakan dengan aksis dalam menunjukkan nilai output minimum yang dihasilkan setelah aksis meninggalkan deadzone yang ditetapkan. Hal ini terutama dimaksudkan untuk membantu pemetaan sumbu ke nilai deadzone yang ditetapkan yang digunakan untuk aksis dalam permainan. Sebagai contoh, deadzone yang ditetapkan untuk XInput LS dalam permainan video adalah sekitar 8000 (25%). Tanpa anti-deadzone yang ditetapkan, sebuah aksis harus bergerak melewati deadzone yang ditetapkan di DS4Windows bersama dengan deadzone aksis yang ditetapkan dalam permainan.</value>
   </data>
   <data name="StickInputCurveTooltip" xml:space="preserve">
     <value>PENGATURAN LAMA DAN USANG. Upaya untuk menerapkan kurva berdasarkan input koordinat langsung sebelum ada informasi zona mati yang diterapkan. Tidak stabil.</value>
@@ -634,10 +638,13 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Dukungan Kontroler Switch Pro</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopi</value>
+    <value>Kompatibilitas DS4 pihak ketiga</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Coba jika getaran atau bilah lampu pada DS4 pihak ketiga tidak berfungsi. Biarkan nonaktif untuk kontroler Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Mengubah beberapa flag yang digunakan untuk kontroler DS4 non-Sony. Ini mungkin memperbaiki getar dan lampu indikator untuk beberapa klon DS4 buatan pihak ketiga</value>
+    <value>Copycat mengubah cara kontroler ini menerima efek melalui USB dan Bluetooth. Mode ini menonaktifkan audio Bluetooth dan perintah untuk mengedipkan bilah lampu.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Gelap</value>
@@ -847,7 +854,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Touchpad yang</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Memerlukan versi VIIPER dan USB/IP yang didukung. buka Pengaturan &gt; Kontroler dan pilih Install / Repair VIIPER.</value>
+    <value>Diperlukan versi VIIPER dan USB/IP yang didukung. Buka Pengaturan &gt; Komponen dan pilih “Instalasi / perbaikan VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Tikus yang mutlak</value>
@@ -4175,6 +4182,9 @@ Untuk backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER pengaturan membutuhkan perhatian</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Naikkan volume speaker di Editor Profil &gt; Lanjutan &gt; Audio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Controller speaker tidak berfungsi atau volumenya nol. periksa Profile Editor &gt; Advanced &gt; Audio dan tombol controller mute.</value>
   </data>
@@ -6776,6 +6786,12 @@ Untuk backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Pilih warna</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Perubahan langsung dipratinjau.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Masukan dan keluaran X/Y langsung.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Lewati audio dan haptik pengontrol yang tertunda</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Lewati audio speaker dan haptik bentuk gelombang yang tertunda setelah gangguan. Nonaktifkan opsi ini untuk mengembalikan perilaku pemutaran sebelumnya. Hentikan lalu mulai kembali layanan pengontrol untuk menerapkan perubahan.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Pertahankan input pengontrol Bluetooth di Game Bar</value>
   </data>
@@ -6811,6 +6827,11 @@ Untuk backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Gunakan input Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Kelola driver bersama…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Salin diagnostik komponen</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Penerusan gerakan DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Penghalusan gerakan</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Nilai tinggi menstabilkan bidikan. Nilai rendah mempercepat respons. Atur ke 0 untuk menonaktifkan penghalusan.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kurangi penghalusan saat bergerak cepat</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Gunakan akselerometer DualShock 3 untuk membidik dengan mulus dengan memiringkan kontroler ke atas, ke bawah, atau ke samping.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Zona mati giroskop</value>
   </data>
@@ -6991,6 +7012,9 @@ Untuk backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Tampak belakang</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Klik dua kali pada pemetaan untuk mengubah tindakannya.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edit di daftar</value>
   </data>
@@ -7049,4 +7073,232 @@ Untuk backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Tutup</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualShock 3 fisik dengan driver yang kompatibel seperti DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualShock 4 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol DualSense dan DualSense Edge melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang pengontrol GameCube Nintendo Switch 2 melalui USB atau Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Mendeteksi dan memetakan ulang Joy-Con Nintendo Switch asli, secara terpisah atau berpasangan.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Menyalakan lampu tombol Home saat pengontrol ini tersambung lagi.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Merekam jeda antar laporan input dan waktu output emulasi. Ringkasannya dapat disalin dari halaman Log.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Sesuaikan Ikhtisar</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Pembaruan firmware…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Periksa pembaruan firmware di perangkat yang terhubung ke pengontrol fisik.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Alat atau petunjuk pembaruan firmware tidak dapat dibuka.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Header pengontrol</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Tampilkan pemilih profil aktif</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kartu</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Tombol bagian bawah</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Buka haptik audio</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Buka pembacaan pengontrol</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensitas</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Zona maksimum stik giroskop</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivasi: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profil otomatis: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profil sementara: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Buka profil aktif di editor untuk mengubah pengaturan ini.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Pematian otomatis Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Ikuti profil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Atur satu batas waktu tidak aktif untuk pengontrol Bluetooth yang didukung di semua profil. Gunakan 0 menit untuk menonaktifkan pematian otomatis dalam mode Global.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Batas waktu tidak aktif (menit)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Pengaturan pematian otomatis Bluetooth global diutamakan.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Mode haptik audio</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Nonaktif saat {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Masukan langsung tidak tersedia</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Mode pematian</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Pengaturan pematian otomatis Bluetooth tidak dapat disimpan.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Sensitivitas mouse</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Klik sisi kiri panel sentuh</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Klik sisi kanan panel sentuh</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Cara DS4Windows menggunakan gerakan pengontrol.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER dan USB/IP menyediakan pengontrol virtual yang dideteksi game. Windows meminta persetujuan administrator saat memasang atau memperbaikinya.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Hubungkan pengontrol</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Untuk USB, gunakan kabel data. Jika pengontrol tidak muncul, pastikan jenisnya diaktifkan di Opsi Perangkat.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Untuk Bluetooth, aktifkan mode penyandingan pada pengontrol, lalu buka pengaturan Bluetooth Windows. Beberapa pengontrol Nintendo disandingkan melalui DS4Windows. Lihat panduan Memulai untuk langkah sesuai model Anda.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Buka Pengaturan → Komponen untuk melihat langkah pemulihan USB/IP berikutnya.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Pasang HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Pasang FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status tidak tersedia</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Persetujuan administrator dibatalkan.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Driver telah dipasang. Mulai ulang Windows untuk menyelesaikan penyiapan.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Driver telah dipasang. Hentikan dan mulai kembali layanan pengontrol untuk menggunakannya.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Penyiapan driver tidak tersedia di lab portabel.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Keluaran pengontrol virtual dijeda sesuai pilihan pengguna</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER siap</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER dan usbip-win2 perlu disiapkan</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Perutean pemutaran</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Pilih Audio Game untuk suara yang dikirim ke pengontrol virtual, atau pilih keluaran audio Windows untuk mengalirkan semua suara yang diputar di perangkat tersebut.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Pemrosesan audio speaker Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Perutean mikrofon lama</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>LED bisu menyala selama target audio yang dipilih dibisukan.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Tidak terdeteksi</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Pengontrol ini tidak memiliki opsi khusus perangkat.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Tata letak kartu</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolom</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolom</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Susun ulang kartu</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Kolom kiri</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Kolom kanan</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kunci posisi kartu</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Seret untuk memindahkan kartu</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kotak menunjukkan masukan percepatan dan lingkaran menunjukkan keluaran X/Z. Giroskop dan Y hanya menampilkan masukan.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kotak berwarna menunjukkan input dan kotak abu-abu menunjukkan output profil. Merah menandai zona mati dan pergeseran.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Masukan X/Z dan keluaran profil</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Hubungkan DualShock 3 dalam mode SXS untuk melihat tekanan tombol.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Bandingkan</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Bandingkan profil</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Buat profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Edit profil yang dipilih</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Salin profil yang dipilih</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Ubah nama profil yang dipilih</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Hapus profil yang dipilih</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Setelan pabrik</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Tampilkan perbedaan saja</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Cari duplikat</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Salin perbedaan</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Tukar profil</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Perbedaan</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Setelan identik</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Tidak ada duplikat</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Tidak dapat membandingkan</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Disalin</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Gagal menyalin. Coba lagi.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Digunakan oleh</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Ganti profil dengan usapan</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Semua tindakan sudah terpasang. Tidak ada perubahan.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Impor {0} tindakan baru? Profil yang mencantumkan nama tersebut dapat langsung menjalankannya, termasuk makro dan program. Hanya impor berkas yang Anda percaya.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Penetapan tindakan yang ada dipertahankan. Periksa dan pilih salinan yang berganti nama secara manual.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrasi</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrasi dari DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Pilih folder data lama berisi Profiles dan Actions.xml. Profil yang bentrok akan diberi nama baru.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Tautan profil pengontrol</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Pengaturan pengontrol</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Pengaturan jendela dan notifikasi</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Pratinjau</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Pilih folder data lain.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Dilewati</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Dipertahankan</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Tambah</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Tindakan yang hilang</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Tinjau</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program tidak tersedia</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Periksa berkas dan buat pratinjau lagi.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Tidak ada yang dapat diimpor</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Hanya impor berkas tepercaya. Profil dapat langsung menjalankan makro dan program.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrasi selesai. Folder cadangan</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Tampilkan yang aktif saja</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Tidak ada tindakan yang diaktifkan untuk profil ini.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktifkan peringatan baterai</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Multipemain lokal</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Pilih keluaran sesuai slot masukan</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Hentikan dan mulai DS4Windows untuk menerapkan. Profil tersimpan dan keluaran yang dinonaktifkan tidak berubah.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Slot masukan 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Slot masukan 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Gunakan pengaturan profil</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Penguji kontroler</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Perangkat Windows sesuai urutan deteksi. A = sumbu, POV = sakelar arah.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Tidak ada perangkat kompatibel yang terdeteksi.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput mendukung empat kontroler. Untuk pemain tambahan, coba DualShock 4 atau Generic Joystick jika didukung gim.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Mikrofon USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio kontroler USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Aktifkan mikrofon</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Aktifkan perangkat audio</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Perekaman dinonaktifkan. Aktifkan untuk meneruskan mikrofon kontroler.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Pemutaran dinonaktifkan. Haptik memerlukannya meski memakai headphone.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Aktifkan pemutaran untuk audio kontroler.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptik perlu empat kanal. Periksa format audio Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Perangkat terputus. Sambungkan kembali.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Perangkat tidak ditemukan. Sambungkan ulang kontroler dan periksa suara Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Beberapa perangkat cocok. Periksa suara Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Periksa perangkat di pengaturan suara Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Perangkat diaktifkan. Mencoba audio kembali.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Gagal mengaktifkan perangkat. Periksa suara Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Atur respons stik saat digerakkan dari tengah ke tepi.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Pilih tindakan dan tentukan seberapa jauh stik harus digerakkan untuk memicunya.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Atasi pergeseran stik dengan mengatur titik tengah secara manual atau otomatis.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Atur kecepatan penunjuk, ketukan, dan pengguliran pada panel sentuh.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Pilih apakah tindakan dimulai saat mengeklik, menyentuh panel sentuh, atau mengangkat jari.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide tidak dapat melepaskan semua kontroler. Beberapa mungkin masih tersembunyi.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Kontroler {0} terhubung, tetapi {1} virtual tidak tersedia.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide tidak dapat menyembunyikan kontroler {0}. Game mungkin menerima input ganda.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Profil otomatis tidak dapat memuat '{0}' untuk kontroler {1}.</value></data>
 </root>

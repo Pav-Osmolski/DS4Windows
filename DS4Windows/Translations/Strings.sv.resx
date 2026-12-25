@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sök efter uppdateringar nu</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Öppna DS4Windows automatiskt igen efter en uppdatering</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Öppnar DS4Windows igen efter en lyckad uppdatering inifrån appen om Windows inte behöver startas om.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Sök efter uppdateringar när DS4Windows startar</value>
   </data>
@@ -378,7 +384,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Riktiga världen Kalibrering</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Den virtuella styrenheten kunde inte starta (fel {0}). Öppna Inställningar &gt; Styrenheter och välj Installera / Reparera VIIPER.</value>
+    <value>Det gick inte att starta den virtuella handkontrollen (fel {0}). Öppna Inställningar &gt; Komponenter och välj ”Installera / reparera VIIPER”. Se loggen för mer information.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Dataintegritetskontroller misslyckades för trådlös enhet. Stängningsanordning.</value>
@@ -624,10 +630,13 @@ Exempel: whyme_DS4Windows</value>
     <value>Stöd för Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopiera</value>
+    <value>Kompatibilitet med DS4 från andra tillverkare</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Prova om vibrationerna eller ljusrampen inte fungerar på en DS4 från en annan tillverkare. Låt vara avstängt för Sony-kontroller.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Ändra några flaggor som används för en icke-Sony DS4-kontroller. Det kan fixa rumble och lightbar-stöd för vissa tredjeparts DS4-kloner</value>
+    <value>Copycat ändrar hur den här kontrollen tar emot effekter via USB och Bluetooth. Bluetooth-ljud och blinkkommandon för ljusrampen inaktiveras.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Mörk</value>
@@ -825,7 +834,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Kräver stödda VIIPER- och USB/IP-versioner. Öppna Inställningar &gt; Styrenheter och välj Installera / Reparera VIIPER.</value>
+    <value>Du behöver versioner av VIIPER och USB/IP som stöds. Öppna Inställningar &gt; Komponenter och välj ”Installera / reparera VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolut mus</value>
@@ -4153,6 +4162,9 @@ och backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER installation behöver uppmärksamhet</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Höj högtalarvolymen under Profilredigerare &gt; Avancerat &gt; Ljud.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Kontrollerhögtalaren är stum eller volymen är noll. Kontrollera Profile Editor &gt; Avancerat &gt; Ljud och kontrollerns stumhetsknapp.</value>
   </data>
@@ -6754,6 +6766,12 @@ och backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Välj färg</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Ändringar förhandsvisas direkt.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>X/Y-inmatning och -utmatning i realtid.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Hoppa över fördröjt ljud och haptik från handkontrollen</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Hoppar över fördröjt högtalarljud och vågformsbaserad haptik efter ett avbrott. Stäng av alternativet för att återgå till det tidigare uppspelningssättet. Stoppa och starta om handkontrolltjänsten för att tillämpa ändringen.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Behåll Bluetooth-handkontrollens inmatning i Game Bar</value>
   </data>
@@ -6789,6 +6807,11 @@ och backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Använd Windows-inmatning</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hantera delade drivrutiner…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiera komponentdiagnostik</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Direktöverföring för DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Rörelseutjämning</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Högre värden ger stadigare sikte. Lägre värden ger snabbare respons. Ställ in 0 för att stänga av utjämningen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minska utjämningen vid snabba rörelser</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Använd accelerometern i DualShock 3 för att sikta mjukt genom att luta handkontrollen uppåt, nedåt eller åt sidan.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskopets dödzon</value>
   </data>
@@ -6969,6 +6992,9 @@ och backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Baksida</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Dubbelklicka på en mappning för att ändra dess åtgärd.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Redigera i listan</value>
   </data>
@@ -7027,4 +7053,232 @@ och backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Stäng</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Identifierar fysiska DualShock 3-handkontroller med en kompatibel drivrutin som DsHidMini och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Identifierar DualShock 4-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Identifierar DualSense- och DualSense Edge-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Identifierar Nintendo Switch 2 GameCube-handkontroller via USB eller Bluetooth och gör det möjligt att mappa om knapparna.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Identifierar ursprungliga Nintendo Switch Joy-Con och gör det möjligt att mappa om knapparna var för sig eller i par.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Tänder Home-knappen nästa gång den här handkontrollen ansluts.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registrerar intervallen mellan inmatningsrapporter och tidpunkterna för den emulerade utmatningen. En sammanfattning kan kopieras från loggsidan.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Anpassa översikten</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmwareuppdateringar…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Sök efter firmwareuppdateringar på enheten som den fysiska handkontrollen är ansluten till.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Det gick inte att öppna verktyget eller instruktionerna för firmwareuppdatering.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Handkontrollens sidhuvud</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Visa väljaren för aktiv profil</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kort</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Knappar i sidfoten</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Öppna ljudhaptik</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Öppna kontrollavläsningar</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensitet</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maxzon för gyrostyrd spak</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivering: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatisk profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tillfällig profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Öppna den aktiva profilen i redigeraren för att ändra dessa inställningar.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatisk avstängning av Bluetooth-handkontroller</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Följ profil</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globalt</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Ange en gemensam inaktivitetstid för Bluetooth-handkontroller som stöds, i alla profiler. Använd 0 minuter för att stänga av funktionen i globalt läge.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Inaktivitetstid (minuter)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Den globala inställningen för automatisk avstängning av Bluetooth-handkontroller har företräde.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Läge för ljudhaptik</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Av under {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Liveavläsning är inte tillgänglig</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Avstängningsläge</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Det gick inte att spara inställningen för automatisk avstängning av Bluetooth-handkontroller.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Muskänslighet</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Klick på styrplattans vänstra sida</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Klick på styrplattans högra sida</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hur DS4Windows använder handkontrollens rörelser.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER och USB/IP tillhandahåller den virtuella handkontroll som spelen ser. Windows ber om administratörsgodkännande vid installation eller reparation.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Anslut en handkontroll</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Använd en datakabel för USB. Kontrollera att typen är aktiverad i Enhetsalternativ om handkontrollen inte visas.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Sätt handkontrollen i parkopplingsläge för Bluetooth och öppna Windows Bluetooth-inställningar. Vissa Nintendo-handkontroller parkopplas via DS4Windows. Se guiden Kom igång för stegen för din modell.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Öppna Inställningar → Komponenter för att se nästa steg för att återställa USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Installera HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Installera FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Installerad</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status är inte tillgänglig</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Administratörsgodkännandet avbröts.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Drivrutinen har installerats. Starta om Windows för att slutföra installationen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Drivrutinen har installerats. Stoppa och starta om handkontrolltjänsten för att använda den.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Installation av drivrutiner är inte tillgänglig i det portabla labbet.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuell handkontrollsutdata har pausats på begäran</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER är redo</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER och usbip-win2 måste konfigureras</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Uppspelningsdirigering</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Välj Spelljud för ljud som skickas till den virtuella handkontrollen, eller välj en ljudutgång i Windows för att strömma allt som spelas upp på den enheten.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Ljudbearbetning för Bluetooth-högtalare</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Äldre mikrofondirigering</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Lysdioden för ljud av lyser medan de valda ljudkanalerna är avstängda.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Hittades inte</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Pausad</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Den här handkontrollen har inga enhetsspecifika alternativ.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kortlayout</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolumn</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolumner</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Ordna om kort</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Vänster kolumn</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Höger kolumn</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lås kortens placering</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Dra för att flytta kortet</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kvadrater visar uppmätt acceleration och ringar visar utdata för X/Z. Gyrot och Y visar bara indata.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Den färgade rutan visar indata och den grå visar profilens utdata. Rött markerar dödzoner och drift.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-indata och profilens utdata</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Anslut en DualShock 3 i SXS-läge för att se knapptryckets styrka.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Jämför</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Jämför profiler</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Skapa en profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Redigera vald profil</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopiera vald profil</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Byt namn på vald profil</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Ta bort vald profil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabriksinställningar</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Visa bara skillnader</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Hitta dubbletter</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopiera skillnader</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Byt plats på profiler</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Skillnader</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identiska inställningar</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Inga dubbletter hittades</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Kunde inte jämföra</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopierat</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kunde inte kopiera. Försök igen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Används av</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Byt med svep</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alla åtgärder är redan installerade. Inga ändringar gjordes.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importera {0} nya åtgärder? Profiler som listar dessa namn kan köra åtgärderna direkt, inklusive makron och program. Importera bara filer du litar på.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Befintliga åtgärder behåller sina tilldelningar. Granska och välj kopiorna med nya namn manuellt.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migrera</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migrera från DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Välj den gamla datamappen med Profiles och Actions.xml. Profiler med samma namn får nya namn.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profilkopplingar för handkontroller</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Inställningar för handkontroller</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Fönster och aviseringar</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Förhandsgranska</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Välj en annan datamapp.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Överhoppad</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Behållen</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Åtgärder som saknas</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Granska</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programmet är inte tillgängligt</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Kontrollera filerna och förhandsgranska igen.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Inget att importera</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importera bara betrodda filer. Profiler kan köra makron och program direkt.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migrering klar. Mapp för säkerhetskopior</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Visa endast aktiverade</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Inga åtgärder är aktiverade för den här profilen.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Aktivera batterivarning</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokalt flerspelarläge</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Välj utgångar efter ingångsplats</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Stoppa och starta DS4Windows för att tillämpa. Sparade profiler och inaktiverade utgångar ändras inte.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Ingångsplatser 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Ingångsplatser 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Använd profilinställning</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Test av handkontroller</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-enheter i upptäcktsordning. A = axel, POV = riktningsknapp.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Inga kompatibla enheter hittades.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput stöder fyra handkontroller. Prova DualShock 4 eller Generic Joystick för fler spelare om spelet stöder det.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-mikrofon</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB-kontrollens ljud</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Aktivera mikrofon</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Aktivera ljudenhet</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Inspelning är avstängd. Aktivera för att vidarebefordra kontrollens mikrofon.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Uppspelning är avstängd. Haptik kräver den även med hörlurar.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Aktivera uppspelning för kontrollens ljud.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptik kräver fyra kanaler. Kontrollera ljudformatet i Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Enheten är frånkopplad. Anslut den igen.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Enheten saknas. Anslut kontrollen igen och kontrollera ljudet i Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Flera enheter matchar. Kontrollera ljudet i Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Kontrollera enheten i Windows ljudinställningar.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Enheten aktiverad. Försöker starta ljudet igen.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Det gick inte att aktivera enheten. Kontrollera ljudet i Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Justera hur spaken reagerar när du för den från mitten till kanten.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Välj en åtgärd och ange hur långt du behöver föra spaken för att aktivera den.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Korrigera spakdrift genom att justera mittläget manuellt eller automatiskt.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Justera pekarhastighet, tryckningar och rullning på pekplattan.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Välj om åtgärden ska starta när du klickar, rör vid pekplattan eller lyfter fingret.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide kunde inte frigöra alla handkontroller. Vissa kan fortfarande vara dolda.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Handkontroll {0} är ansluten, men den virtuella enheten {1} är inte tillgänglig.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kunde inte dölja handkontroll {0}. Spel kan registrera inmatningar två gånger.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatiska profiler kunde inte läsa in ”{0}” för handkontroll {1}.</value></data>
 </root>

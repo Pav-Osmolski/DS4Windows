@@ -68,6 +68,16 @@ public sealed class AudioHapticsFilterLayoutTests
         HeadlessWpfDispatcher.Invoke(thread);         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
     }
 
+    internal static XElement ShellMarkup(string theme, [CallerFilePath] string source = "")
+    {
+        string forms = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(source)!, "..", "DS4Windows", "DS4Forms"));
+        XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        XElement bridge = LocalizedSource.Load(Path.Combine(forms, "Themes", "BridgeShellStyles.xaml")).Root!;
+        bridge.AddFirst(new XElement(wpf + "ResourceDictionary.MergedDictionaries",
+            new XElement(wpf + "ResourceDictionary", new XAttribute("Source", $"/DS4Windows;component/DS4Forms/Themes/{theme}.xaml"))));
+        return bridge;
+    }
+
     private static UserControl Load(string theme, [CallerFilePath] string source = "")
     {
         string forms = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(source)!, "..", "DS4Windows", "DS4Forms"));
@@ -77,14 +87,14 @@ public sealed class AudioHapticsFilterLayoutTests
         markup.Attribute(x + "Class")!.Remove();
         foreach (var attribute in markup.DescendantsAndSelf().Attributes().ToArray())
             if (attribute.Name.LocalName is "Click" or "SelectionChanged" or "ValueChanged") attribute.Remove();
-        XElement bridge = LocalizedSource.Load(Path.Combine(forms, "Themes", "BridgeShellStyles.xaml")).Root!;
-        bridge.AddFirst(new XElement(wpf + "ResourceDictionary.MergedDictionaries",
-            new XElement(wpf + "ResourceDictionary", new XAttribute("Source", $"/DS4Windows;component/DS4Forms/Themes/{theme}.xaml"))));
+        XElement bridge = ShellMarkup(theme);
         XElement resources = markup.Element(wpf + "UserControl.Resources")!;
         var existing = resources.Elements().ToArray();
         resources.RemoveNodes();
         resources.Add(new XElement(wpf + "ResourceDictionary",
             new XElement(wpf + "ResourceDictionary.MergedDictionaries", bridge), existing));
-        return (UserControl)XamlReader.Parse(LocalizedSource.Markup(markup));
+        // Loose XAML has no local assembly context for the recovery control.
+        return (UserControl)XamlReader.Parse(LocalizedSource.Markup(markup).Replace(
+            "clr-namespace:DS4WinWPF.DS4Forms\"", "clr-namespace:DS4WinWPF.DS4Forms;assembly=DS4Windows\""));
     }
 }

@@ -433,6 +433,9 @@ namespace DS4Windows
         private SbcDecoder microphoneSbcDecoder;
         private DS4Device microphoneSourceDevice;
         private long microphoneSourceGeneration;
+        private long attachedMicrophoneGeneration;
+        private readonly DualSenseMicrophoneRecovery microphoneRecovery = new();
+        private readonly long[] preparedMicrophoneSourceGenerations = new long[MaxPreparedMicrophoneFrames];
         private DS4Device legacyDualSenseRumbleDevice;
         private byte legacyDualSenseLightFast;
         private byte legacyDualSenseHeavySlow;
@@ -578,8 +581,9 @@ namespace DS4Windows
         private readonly struct PendingMicrophoneFrame
         {
             public PendingMicrophoneFrame(MicrophoneCodec codec, byte[] data,
-                int length, ushort sequence = 0, bool hasSequence = false)
+                int length, ushort sequence, bool hasSequence, long sourceGeneration)
             {
+                SourceGeneration = sourceGeneration;
                 Codec = codec;
                 Data = data;
                 Length = length;
@@ -587,6 +591,7 @@ namespace DS4Windows
                 HasSequence = hasSequence;
             }
 
+            public long SourceGeneration { get; }
             public MicrophoneCodec Codec { get; }
             public byte[] Data { get; }
             public int Length { get; }
@@ -655,7 +660,9 @@ namespace DS4Windows
                 GetFeedbackSpeakerMaximumAgeMilliseconds(viiperType),
                 IsDualSenseVirtualType(viiperType) ?
                     FeedbackOrderedControlMaximumAgeMilliseconds : 0);
-            client = new ViiperClient(ViiperSetupManager.ApiHost, PortableBrokerPorts.Current.Api);
+            client = new ViiperClient(ViiperSetupManager.ApiHost, PortableBrokerPorts.Current.Api,
+                supportsDelayedMediaPolicy: IsDualSenseVirtualType(viiperType) ||
+                    viiperType == ViiperVirtualDeviceType.DualShock4);
             if (viiperType == ViiperVirtualDeviceType.Xbox360)
             {
                 string configuredAge = Environment.GetEnvironmentVariable(
@@ -803,7 +810,8 @@ namespace DS4Windows
                     pendingMicrophoneCodecs[slot],
                     microphoneCompressedWorkBuffer, length,
                     pendingMicrophoneSequences[slot],
-                    pendingMicrophoneHasSequences[slot]);
+                    pendingMicrophoneHasSequences[slot],
+                    pendingMicrophoneSourceGenerations[slot]);
                 pendingMicrophoneLengths[slot] = 0;
                 pendingMicrophoneHasSequences[slot] = false;
                 pendingMicrophoneSourceGenerations[slot] = 0;
@@ -1199,6 +1207,10 @@ namespace DS4Windows
             ViiperPrerequisiteStatus status = ViiperSetupManager.GetStatus(tryStartServer: true);
             if (!status.Ready)
             {
+                if (status.ServerLaunchBlockMessage != null &&
+                    status.ServerLaunchBlockMessage == status.DisplayText)
+                    throw new IOException(status.ServerLaunchBlockMessage);
+
                 throw new IOException(
                     status.UsbipPaused
                         ? $"{status.DisplayText}. Manage USB/IP in Settings > Components."
@@ -1275,6 +1287,7 @@ namespace DS4Windows
             Interlocked.Exchange(ref submittedPacketCount, 0);
             Interlocked.Exchange(ref writtenPacketCount, 0);
             ResetMicrophoneLiveness();
+            microphoneRecovery.Reset();
             ResetTriggerLabRumbleState();
             Interlocked.Exchange(ref lastMicrophoneArmTimestamp, 0);
             Interlocked.Exchange(ref microphoneArmAttempts, 0);
@@ -2588,6 +2601,7 @@ namespace DS4Windows
             }
 
             microphoneInterfaceThread = null;
+            microphoneRecovery.Reset();
             StopUsbMicrophoneBridge();
             Volatile.Write(ref virtualMicrophoneInterfaceActive, 0);
             Volatile.Write(ref virtualMicrophoneInterfaceStateKnown, 0);
@@ -2741,9 +2755,8 @@ namespace DS4Windows
                     ref microphoneWorkerGeneration) &&
                 !microphoneInterfaceStopSignal.WaitOne(0))
             {
-                // State events wake immediately. The bounded timeout exists
-                // only to advance a previously failed physical disable retry;
-                // it performs no VIIPER API/status request.
+                // Events wake immediately. The timeout also drives physical
+                // retries and recovery without polling the VIIPER API.
                 microphoneInterfaceStateSignal.WaitOne(
                     MicrophoneDisableRetryMilliseconds);
                 if (!connected || microphoneInterfaceStopSignal.WaitOne(0) ||
@@ -2805,8 +2818,12 @@ namespace DS4Windows
                 unchecked((long)remoteGeneration));
             Volatile.Write(ref virtualMicrophoneInterfaceRemoteGenerationKnown,
                 1);
-            Volatile.Write(ref virtualMicrophoneInterfaceActive,
-                active ? 1 : 0);
+            // The wake-up is coalesced. Retire the old capture immediately so
+            // an open following a close cannot hide the boundary from the
+            // monitor or replay its queued audio. No HID I/O on this reader.
+            if (Interlocked.Exchange(ref virtualMicrophoneInterfaceActive,
+                    active ? 1 : 0) == 1 && !active)
+                Interlocked.Increment(ref microphoneSourceGeneration);
             Volatile.Write(ref virtualMicrophoneInterfaceStateKnown, 1);
             microphoneInterfaceStateSignal.Set();
         }
@@ -4214,7 +4231,8 @@ namespace DS4Windows
                                 ref feedbackSpeakerNoSubscriberDeferrals);
                         }
 
-                        feedbackSpeakerSignal.WaitOne(25);
+                        // A new subscriber, queued audio or disconnect wakes this worker.
+                        feedbackSpeakerSignal.WaitOne();
                         continue;
                     }
 
@@ -4222,7 +4240,7 @@ namespace DS4Windows
                         out int length, out long streamItemGeneration,
                         out byte speakerKind, out int targetDeviceIndex))
                     {
-                        feedbackSpeakerSignal.WaitOne(100);
+                        feedbackSpeakerSignal.WaitOne();
                         continue;
                     }
 
@@ -4786,9 +4804,14 @@ namespace DS4Windows
                                     viiperType == ViiperVirtualDeviceType.GenericJoystick ? GenericJoystickFrame.Size :
                                     ViiperStatePacketBuilder.GetDualSenseInputPacketSize(includeRawInputStatus));
                                 if (IsDualSenseType() && HapticsTimingTrace.Active is { } hapticsTrace)
-                                    hapticsTrace.ObserveCross(true, Volatile.Read(ref lastInputDeviceIndex),
-                                        (inputClaim.State.Buttons & 0x20) != 0, Stopwatch.GetTimestamp(),
-                                        sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp);
+                                {
+                                    int traceSlot = Volatile.Read(ref lastInputDeviceIndex);
+                                    long written = Stopwatch.GetTimestamp();
+                                    hapticsTrace.ObserveButton(true, traceSlot, (inputClaim.State.Buttons & 0x20) != 0,
+                                        written, sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp);
+                                    hapticsTrace.ObserveButton(true, traceSlot, (inputClaim.State.Buttons & 0x40) != 0,
+                                        written, sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp, circle: true);
+                                }
                             }
                             else if (xbox360Claim)
                             {
@@ -5058,6 +5081,7 @@ namespace DS4Windows
             int payloadLength;
             long queuedAt;
             long usbRouteGeneration;
+            long sourceGeneration;
             lock (preparedMicrophoneQueueLock)
             {
                 if (preparedMicrophoneCount == 0)
@@ -5069,6 +5093,7 @@ namespace DS4Windows
                 payloadLength = preparedMicrophoneLengths[slot];
                 queuedAt = preparedMicrophoneTimestamps[slot];
                 usbRouteGeneration = preparedMicrophoneUsbRouteGenerations[slot];
+                sourceGeneration = preparedMicrophoneSourceGenerations[slot];
                 Buffer.BlockCopy(preparedMicrophoneFrames[slot], 0,
                     microphoneTransportPayload, 0, payloadLength);
                 preparedMicrophoneLengths[slot] = 0;
@@ -5080,8 +5105,11 @@ namespace DS4Windows
 
             while (IsStateWriterCurrent(writerGeneration))
             {
-                // Recheck after dequeue and after transport recovery: an old
-                // USB capture lease cannot reach a successor or a disabled mic.
+                // Recheck after dequeue and after transport recovery. A retired
+                // capture must never feed a successor, including in the same slot.
+                if (usbRouteGeneration < 0 && (!IsVirtualMicrophoneInterfaceActive ||
+                    sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)))
+                    return true;
                 if (usbRouteGeneration >= 0 &&
                     (usbRouteGeneration != UsbMicrophoneRouteGeneration ||
                      Volatile.Read(ref usbMicrophoneBridge)?.CanSubmit != true)) return true;
@@ -5584,17 +5612,17 @@ namespace DS4Windows
             switch (frame.Codec)
             {
                 case MicrophoneCodec.Opus:
-                    WriteMicrophoneOpusFrame(frame.Data, frame.Length);
+                    WriteMicrophoneOpusFrame(frame.Data, frame.Length, frame.SourceGeneration);
                     break;
                 case MicrophoneCodec.Sbc:
                     WriteMicrophoneSbcFrame(frame.Sequence,
-                        frame.HasSequence, frame.Data, frame.Length);
+                        frame.HasSequence, frame.Data, frame.Length, frame.SourceGeneration);
                     break;
             }
         }
 
         private void WriteMicrophoneOpusFrame(byte[] opusFrame,
-            int opusFrameLength)
+            int opusFrameLength, long sourceGeneration)
         {
             if (!activeStreamSupportsMicrophone ||
                 !activeStreamUsesFramedProtocol ||
@@ -5607,6 +5635,7 @@ namespace DS4Windows
 
             lock (microphoneProcessingLock)
             {
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
                 bool muted = Volatile.Read(ref microphoneMuted) == 1;
                 IOpusDecoder decoder = microphoneDecoder;
                 if (decoder == null)
@@ -5636,7 +5665,7 @@ namespace DS4Windows
         }
 
         private void WriteMicrophoneSbcFrame(ushort sequence,
-            bool hasSequence, byte[] sbcFrame, int sbcFrameLength)
+            bool hasSequence, byte[] sbcFrame, int sbcFrameLength, long sourceGeneration)
         {
             if (!activeStreamSupportsMicrophone ||
                 !activeStreamUsesFramedProtocol ||
@@ -5648,6 +5677,7 @@ namespace DS4Windows
 
             lock (microphoneProcessingLock)
             {
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
                 // A prior stream write can fail after a complete 10 ms packet
                 // has been assembled. Flush it before examining the retried
                 // compressed frame; the sequence guard below then prevents a
@@ -5986,6 +6016,7 @@ namespace DS4Windows
                 preparedMicrophoneLengths[tail] = payload.Length;
                 preparedMicrophoneTimestamps[tail] = queuedAt;
                 preparedMicrophoneUsbRouteGenerations[tail] = usbRouteGeneration;
+                preparedMicrophoneSourceGenerations[tail] = Interlocked.Read(ref attachedMicrophoneGeneration);
                 preparedMicrophoneCount++;
             }
 
@@ -6373,19 +6404,24 @@ namespace DS4Windows
                 activeStreamSupportsDirectSpeaker ?
                     MultimediaThreadRegistration.EnterProAudio() :
                     MultimediaThreadRegistration.EnterGames();
+            XboxOneFeedbackTiming xboxTiming = null;
             using XboxOneFeedbackDeliveryDispatcher xboxOneFeedbackDispatcher =
                 viiperType == ViiperVirtualDeviceType.XboxOne ?
                     new XboxOneFeedbackDeliveryDispatcher(
                         (payload, length) =>
                             DeliverXboxOneFeedback(stream,
-                                readStreamGeneration, payload, length),
+                                readStreamGeneration, payload, length, out xboxTiming),
                         stream.AcknowledgeXboxOneFeedback,
                         stream.CloseTransport,
                         $"VIIPER {viiperType} physical feedback delivery",
                         (payload, length, correlation, delivered, acknowledged) =>
+                        {
+                            xboxTiming?.RecordAcknowledgement(correlation, delivered, acknowledged);
+                            xboxTiming = null;
                             OnXboxOneFeedbackDispatchCompleted(stream,
                                 readStreamGeneration, payload, length,
-                                correlation, delivered, acknowledged),
+                                correlation, delivered, acknowledged);
+                        },
                         feedbackControlSignal, ProcessXboxFeedbackPolicyRefresh) :
                     null;
             int bufferLength = IsDualSenseType() ? Math.Max(feedbackLength, DualSenseCombinedExtendedFeedbackLength) : feedbackLength;
@@ -6673,8 +6709,10 @@ namespace DS4Windows
         }
 
         private bool DeliverXboxOneFeedback(ViiperDeviceStream stream,
-            long readStreamGeneration, byte[] feedback, int feedbackLength)
+            long readStreamGeneration, byte[] feedback, int feedbackLength,
+            out XboxOneFeedbackTiming timing)
         {
+            timing = XboxOneFeedbackTiming.Start(feedback.AsSpan(0, feedbackLength));
             if (!TryBeginFeedbackReaderCallback(stream, readStreamGeneration))
             {
                 return false;
@@ -6682,6 +6720,7 @@ namespace DS4Windows
 
             try
             {
+                XboxOneFeedbackTiming.Dispatching = timing;
                 bool accepted = TryApplyXboxOneFeedback(feedback, feedbackLength);
                 if (!accepted)
                 {
@@ -6710,6 +6749,7 @@ namespace DS4Windows
             }
             finally
             {
+                XboxOneFeedbackTiming.Dispatching = null;
                 EndFeedbackCallback();
             }
         }
@@ -7128,8 +7168,8 @@ namespace DS4Windows
                             break;
                         }
 
-                        byte lightFast = feedback[1];
-                        byte heavySlow = feedback[0];
+                        byte lightFast = feedback[0];
+                        byte heavySlow = feedback[1];
                         if (device is not DualSenseDevice)
                         {
                             int hapticsReportOffset =
@@ -7145,8 +7185,8 @@ namespace DS4Windows
                             ShouldApplyLegacyDualSenseRumble(device, lightFast,
                                 heavySlow))
                         {
-                            Program.rootHub.SetDevRumble(device, lightFast,
-                                heavySlow, deviceIndex);
+                            Program.rootHub.SetDevRumble(device, heavySlow,
+                                lightFast, deviceIndex);
                         }
                         if (ShouldApplyGameLightbar(deviceIndex))
                         {
@@ -7785,8 +7825,8 @@ namespace DS4Windows
                     {
                         return false;
                     }
-                    lightFast = feedback[1];
-                    heavySlow = feedback[0];
+                    lightFast = feedback[0];
+                    heavySlow = feedback[1];
                     int hapticsReportOffset = feedbackLength >=
                             DualSenseCombinedExtendedFeedbackLength &&
                         feedback[DualSenseCombinedBluetoothReportOffset] ==
@@ -7917,22 +7957,25 @@ namespace DS4Windows
             // resurrected when output is re-enabled. Stop must remain Stop.
             bool outputEnabled = Volatile.Read(
                 ref Global.EnableOutputDataToDS4[deviceIndex]);
-            if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
-                    outputEnabled, out ControllerFeedbackFrame effectiveFrame))
-            {
-                return false;
-            }
-            Span<byte> effectiveFeedback = stackalloc byte[
-                ControllerFeedbackFrame.SerializedLength];
-            if (!effectiveFrame.TryWriteTo(effectiveFeedback))
-            {
-                return false;
-            }
-
             Switch2VirtualFeedbackSession switch2Session =
                 Volatile.Read(ref switch2FeedbackSession);
             if (switch2Session != null)
             {
+                bool expiredApply = false;
+                if (canonicalFrame.Command == ControllerFeedbackCommand.Apply &&
+                    ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now) &&
+                    TryNeutralizeExpiredXboxOneApply(canonicalFrame, now, out var neutral))
+                {
+                    canonicalFrame = neutral;
+                    expiredApply = true;
+                }
+                if (!TryApplyXboxOneFeedbackOutputPolicy(canonicalFrame,
+                        outputEnabled, out var effectiveFrame))
+                    return false;
+                Span<byte> effectiveFeedback = stackalloc byte[ControllerFeedbackFrame.SerializedLength];
+                if (!effectiveFrame.TryWriteTo(effectiveFeedback))
+                    return false;
+
                 bool mapImpulseTriggers = outputEnabled && deviceIndex <
                         Global.Switch2MapXboxImpulseTriggersToHdRumble.Length &&
                     Volatile.Read(ref Global.
@@ -7957,7 +8000,7 @@ namespace DS4Windows
                     GetSwitch2XboxBodyRumbleMode(deviceIndex);
                 int xboxBodyFrequencyLevel =
                     GetSwitch2XboxBodyRumbleFrequency(deviceIndex);
-                int rumbleDelayMilliseconds = outputEnabled ?
+                int rumbleDelayMilliseconds = outputEnabled && !expiredApply ?
                     GetSwitch2RumbleDelayMilliseconds(deviceIndex) : 0;
                 long feedbackProfileRevision =
                     GetSwitch2FeedbackProfileRevision(deviceIndex);
@@ -7986,7 +8029,7 @@ namespace DS4Windows
             XboxOnePhysicalFeedbackSession physicalSession =
                 Volatile.Read(ref xboxOnePhysicalFeedbackSession);
             if (physicalSession == null || !physicalSession.Targets(device) ||
-                !physicalSession.TryPublish(effectiveFeedback))
+                !physicalSession.TryPublishBrokerFrame(canonicalFrame, outputEnabled))
             {
                 return false;
             }
@@ -8069,6 +8112,26 @@ namespace DS4Windows
                 }
             }
             return true;
+        }
+
+        // The incoming Apply has reached no physical owner yet. Consume its
+        // original binding and sequence with a new zero-output command. The
+        // owner must accept that Neutral before the broker gets a positive ACK.
+        internal static bool TryNeutralizeExpiredXboxOneApply(
+            in ControllerFeedbackFrame frame, ulong now,
+            out ControllerFeedbackFrame neutral)
+        {
+            neutral = default;
+            return frame.Command == ControllerFeedbackCommand.Apply &&
+                now >= frame.TimestampMicroseconds &&
+                !frame.IsFreshAt(now) &&
+                frame.HasValidInvariants() &&
+                frame.Source == ControllerFeedbackSource.XboxOneVirtualDevice &&
+                ControllerFeedbackFrame.TryCreate(frame.Source,
+                    ControllerFeedbackCommand.Neutral, frame.Actuators,
+                    0, 0, 0, 0, frame.Sequence, frame.DeviceGeneration,
+                    frame.TransportGeneration, frame.OwnershipEpoch,
+                    now, frame.TimeToLiveMicroseconds, out neutral);
         }
 
         /// <summary>
@@ -8308,6 +8371,7 @@ namespace DS4Windows
             if (!profileEnabled || Program.rootHub == null ||
                 deviceIndex >= Program.rootHub.DS4Controllers.Length)
             {
+                microphoneRecovery.Reset();
                 StopUsbMicrophoneBridge();
                 DetachBluetoothMicrophoneSource();
                 return;
@@ -8316,6 +8380,7 @@ namespace DS4Windows
             DS4Device source = Program.rootHub.DS4Controllers[deviceIndex];
             if (activeStreamSupportsMicrophone && ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(source))
             {
+                microphoneRecovery.Reset();
                 if (microphoneSourceDevice != null) DetachBluetoothMicrophoneSource();
                 UsbControllerMicrophoneBridge bridge = Volatile.Read(ref usbMicrophoneBridge);
                 if (bridge == null || !bridge.Matches(source, deviceIndex))
@@ -8341,8 +8406,9 @@ namespace DS4Windows
                     activeStreamSupportsMicrophone);
             bool requested = routeEligible &&
                 Volatile.Read(ref virtualMicrophoneInterfaceActive) == 1;
-            if (!requested)
+            if (!requested || source.IsRemoved || source.IsDisconnecting)
             {
+                microphoneRecovery.Reset();
                 if (profileEnabled &&
                     ControllerMicrophoneRoutePolicy
                         .SupportsVirtualMicrophoneOutput(outputType) &&
@@ -8376,6 +8442,13 @@ namespace DS4Windows
             }
             if (sourceAlreadyAttached)
             {
+                if (Interlocked.Read(ref attachedMicrophoneGeneration) !=
+                    Interlocked.Read(ref microphoneSourceGeneration))
+                {
+                    microphoneRecovery.Reset();
+                    DetachBluetoothMicrophoneSource();
+                    return;
+                }
                 MaintainBluetoothMicrophoneStreaming(source,
                     workerGeneration);
                 return;
@@ -8383,7 +8456,10 @@ namespace DS4Windows
 
             DetachBluetoothMicrophoneSource();
             if (!connected || workerGeneration != Interlocked.Read(
-                    ref microphoneWorkerGeneration))
+                    ref microphoneWorkerGeneration) ||
+                !IsVirtualMicrophoneInterfaceActive ||
+                !Global.DualSenseEnableMicrophonePassthrough[deviceIndex] ||
+                !ReferenceEquals(ResolveMicrophoneSource(deviceIndex), source))
             {
                 return;
             }
@@ -8402,7 +8478,8 @@ namespace DS4Windows
                 }
 
                 microphoneSourceDevice = source;
-                Interlocked.Increment(ref microphoneSourceGeneration);
+                Interlocked.Exchange(ref attachedMicrophoneGeneration,
+                    Interlocked.Increment(ref microphoneSourceGeneration));
                 if (source is DualSenseDevice attachedDualSense)
                 {
                     attachedDualSense.BluetoothMicrophoneOpusFrameReceived +=
@@ -8454,6 +8531,21 @@ namespace DS4Windows
                     hasArmedSource: lastArm != 0);
             LogMicrophoneHealthIfNeeded(source, now, healthStage,
                 lastCompressedRx, lastProcessed, lastSubmitted);
+            // Repeating "enable" cannot recover a controller waiting for a
+            // falling edge. Use the normal detach path once per receive outage.
+            // The next monitor pass rechecks the user setting, Windows demand
+            // and exact controller before enabling again.
+            if (source is DualSenseDevice dualSense &&
+                microphoneRecovery.ShouldRestart(dualSense, now, oneSecond,
+                    lastCompressedRx, Volatile.Read(ref microphoneMuted) != 0) &&
+                healthStage == MicrophonePipelineHealthStage.PhysicalReceiveStalled &&
+                lastCompressedRx == Interlocked.Read(ref lastMicrophoneCompressedRxTimestamp))
+            {
+                if (Global.VerboseStartupLogging)
+                    AppLogger.LogToGui($"VIIPER {viiperType} restarting Bluetooth microphone capture after missing input packets.", false);
+                DetachBluetoothMicrophoneSource();
+                return;
+            }
             if (healthStage == MicrophonePipelineHealthStage.Healthy)
             {
                 return;
@@ -8480,6 +8572,9 @@ namespace DS4Windows
                     workerGeneration == Interlocked.Read(
                         ref microphoneWorkerGeneration) &&
                     ReferenceEquals(microphoneSourceDevice, source) &&
+                    IsVirtualMicrophoneInterfaceActive &&
+                    Interlocked.Read(ref attachedMicrophoneGeneration) ==
+                        Interlocked.Read(ref microphoneSourceGeneration) &&
                     !source.IsRemoved && !source.IsDisconnecting;
             }
 
@@ -8905,6 +9000,13 @@ namespace DS4Windows
             }
             lock (microphoneProcessingLock)
             {
+                if (source != null)
+                {
+                    // Forget PCM already decoded for the retired capture.
+                    // An in-flight writer checks its generation separately.
+                    lock (preparedMicrophoneQueueLock)
+                        preparedMicrophoneHead = preparedMicrophoneCount = 0;
+                }
                 resetProcessor |= microphoneDecoder != null ||
                     microphoneSbcDecoder != null ||
                     dualShock4DecodedPcmFifoCount > 0 ||
@@ -9044,7 +9146,9 @@ namespace DS4Windows
                 }
                 while (sourceEpoch != Interlocked.Read(
                     ref microphoneControlEpoch));
-                bool desiredState = connected &&
+                bool desiredState = connected && IsVirtualMicrophoneInterfaceActive &&
+                    Interlocked.Read(ref attachedMicrophoneGeneration) ==
+                        Interlocked.Read(ref microphoneSourceGeneration) &&
                     ReferenceEquals(currentSource, source) &&
                     !source.IsRemoved && !source.IsDisconnecting;
                 if (desiredState == requestedState)
@@ -9080,18 +9184,16 @@ namespace DS4Windows
             long sourceGeneration;
             lock (microphoneSourceLock)
             {
-                if (!connected || !ReferenceEquals(source, microphoneSourceDevice))
-                {
+                sourceGeneration = Interlocked.Read(ref attachedMicrophoneGeneration);
+                if (!connected || !ReferenceEquals(source, microphoneSourceDevice) ||
+                    sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration))
                     return;
-                }
-                sourceGeneration = Interlocked.Read(
-                    ref microphoneSourceGeneration);
+                Interlocked.Exchange(ref lastMicrophoneCompressedRxTimestamp,
+                    Stopwatch.GetTimestamp());
             }
 
             Interlocked.Increment(ref microphoneCompressedFramesReceived);
             Interlocked.Increment(ref microphoneOpusFramesReceived);
-            Interlocked.Exchange(ref lastMicrophoneCompressedRxTimestamp,
-                Stopwatch.GetTimestamp());
             TryEnqueuePendingMicrophoneFrame(MicrophoneCodec.Opus,
                 opusFrame, DualSenseMicrophoneOpusFrameLength,
                 sourceGeneration: sourceGeneration);
@@ -9114,8 +9216,8 @@ namespace DS4Windows
                 {
                     return;
                 }
-                sourceGeneration = Interlocked.Read(
-                    ref microphoneSourceGeneration);
+                sourceGeneration = Interlocked.Read(ref attachedMicrophoneGeneration);
+                if (sourceGeneration != Interlocked.Read(ref microphoneSourceGeneration)) return;
             }
 
             Interlocked.Increment(ref microphoneCompressedFramesReceived);
@@ -10599,6 +10701,45 @@ namespace DS4Windows
         }
     }
 
+    // Owned by the microphone monitor. Measure packet arrival, never audio
+    // amplitude: silence, suppression and a user mute are not transport faults.
+    internal sealed class DualSenseMicrophoneRecovery
+    {
+        private DualSenseDevice source;
+        private long lastActivity;
+        private bool restarted;
+
+        internal void Reset()
+        {
+            source = null;
+            restarted = false;
+        }
+
+        internal bool ShouldRestart(DualSenseDevice current, long now,
+            long timeout, long receivedAt, bool muted)
+        {
+            if (!ReferenceEquals(source, current) || muted)
+            {
+                source = current;
+                lastActivity = now;
+                restarted = false;
+                return false;
+            }
+
+            if (receivedAt > lastActivity)
+            {
+                lastActivity = receivedAt;
+                restarted = false;
+            }
+
+            if (restarted || now - lastActivity < timeout)
+                return false;
+
+            restarted = true;
+            return true;
+        }
+    }
+
     internal enum MicrophonePipelineHealthStage
     {
         None,
@@ -10934,6 +11075,7 @@ namespace DS4Windows
         private const int ApiReceiveTimeoutMs = 5000;
         private const int RuntimeStatusReceiveTimeoutMs = 1000;
         private const int StreamReceiveTimeoutMs = 0;
+        private const string PreserveQueuedMediaOption = " preserve-queued-media";
 
         private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
         {
@@ -10943,19 +11085,21 @@ namespace DS4Windows
         private readonly string host;
         private readonly int port;
         private readonly Func<Stream, Stream> authenticate;
+        private readonly bool supportsDelayedMediaPolicy;
 
-        public ViiperClient(string host, int port)
-            : this(host, port, ViiperAuthentication.Authenticate)
+        public ViiperClient(string host, int port, bool supportsDelayedMediaPolicy = false)
+            : this(host, port, ViiperAuthentication.Authenticate, supportsDelayedMediaPolicy)
         {
         }
 
         internal ViiperClient(string host, int port,
-            Func<Stream, Stream> authenticate)
+            Func<Stream, Stream> authenticate, bool supportsDelayedMediaPolicy = false)
         {
             this.host = host;
             this.port = port;
             this.authenticate = authenticate ??
                 throw new ArgumentNullException(nameof(authenticate));
+            this.supportsDelayedMediaPolicy = supportsDelayedMediaPolicy;
         }
 
         public ViiperDeviceStream CreateDeviceAndOpenStream(ViiperVirtualDeviceType deviceType)
@@ -11377,6 +11521,9 @@ namespace DS4Windows
                 stream = authenticate(tcp.GetStream());
                 string command = registration == null ? $"bus/{busId}/{devId}" :
                     registration.StreamPath + " " + registration.SerializeRemovalRequest();
+                if (registration == null && supportsDelayedMediaPolicy &&
+                    !Global.SkipDelayedControllerMedia)
+                    command += PreserveQueuedMediaOption;
                 byte[] request = Encoding.UTF8.GetBytes(command + "\0");
                 stream.Write(request, 0, request.Length);
                 deviceLifetime ??= new ViiperVirtualDeviceLifetime(busId,
@@ -13635,10 +13782,30 @@ namespace DS4Windows
             packet[6] = BuildDPadBits(state);
             packet[7] = l2;
             packet[8] = r2;
-            WriteTouch(packet, 9, state.TrackPadTouch0, 1920, 942);
-            WriteTouch(packet, 14, state.TrackPadTouch1, 1920, 942);
+            var (firstTouch, secondTouch) = GetOutputTouchContacts(state, verticalCenter: 471);
+            WriteTouch(packet, 9, firstTouch, 1920, 942);
+            WriteTouch(packet, 14, secondTouch, 1920, 942);
             WriteSonyMotion(packet, 19, state, 0, 0);
             return packet;
+        }
+
+        private static (DS4State.TrackPadTouch First, DS4State.TrackPadTouch Second) GetOutputTouchContacts(
+            DS4State state, short verticalCenter)
+        {
+            TouchpadClickSides sides = state.OutputTouchpadClickSides;
+            if (sides == TouchpadClickSides.None)
+                return (state.TrackPadTouch0, state.TrackPadTouch1);
+
+            // Mapped clicks supply their own positions while held. Keep each
+            // side's identity stable as it moves between the two contact slots.
+            var left = new DS4State.TrackPadTouch { IsActive = true, X = 480, Y = verticalCenter, RawTrackingNum = 126 };
+            var right = new DS4State.TrackPadTouch { IsActive = true, X = 1440, Y = verticalCenter, RawTrackingNum = 127 };
+            return sides switch
+            {
+                TouchpadClickSides.Left => (left, default),
+                TouchpadClickSides.Right => (right, default),
+                _ => (left, right),
+            };
         }
 
         private static byte[] BuildDualSense(DS4State state, int device, ViiperVirtualDeviceType type)
@@ -13679,7 +13846,9 @@ namespace DS4Windows
                 r2 = 1;
             }
 
-            uint buttons = BuildDualSenseButtons(state) &
+            bool hasSonyTouchpad = type is ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge;
+            bool hasMappedClick = hasSonyTouchpad && state.OutputTouchpadClickSides != TouchpadClickSides.None;
+            uint buttons = BuildDualSenseButtons(state, hasMappedClick) &
                 ~(ViiperMappedInputState.L2ButtonMask |
                     ViiperMappedInputState.R2ButtonMask);
             if (l2 != 0)
@@ -13691,6 +13860,10 @@ namespace DS4Windows
                 buttons |= ViiperMappedInputState.R2ButtonMask;
             }
 
+            var (firstTouch, secondTouch) = hasMappedClick
+                ? GetOutputTouchContacts(state, verticalCenter: 540)
+                : (state.TrackPadTouch0, state.TrackPadTouch1);
+
             ViiperMappedInputState mapped = new()
             {
                 LX = lx,
@@ -13701,8 +13874,8 @@ namespace DS4Windows
                 DPad = BuildDPadBits(state),
                 L2 = l2,
                 R2 = r2,
-                Touch0 = BuildMappedTouch(state.TrackPadTouch0, 1920, 1080),
-                Touch1 = BuildMappedTouch(state.TrackPadTouch1, 1920, 1080),
+                Touch0 = BuildMappedTouch(firstTouch, 1920, 1080),
+                Touch1 = BuildMappedTouch(secondTouch, 1920, 1080),
                 RawInputStatus = state.DualSenseRawInputStatus,
             };
 
@@ -13898,11 +14071,12 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x8000;
             if (state.PS) buttons |= 0x0001;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x0002;
+            if (state.OutputTouchButton || state.OutputTouchpadClickSides != TouchpadClickSides.None)
+                buttons |= 0x0002;
             return buttons;
         }
 
-        private static uint BuildDualSenseButtons(DS4State state)
+        private static uint BuildDualSenseButtons(DS4State state, bool hasMappedClick)
         {
             uint buttons = 0;
             if (state.Square) buttons |= 0x00000010;
@@ -13919,7 +14093,7 @@ namespace DS4Windows
             if (state.R3) buttons |= 0x00008000;
             if (state.PS) buttons |= 0x00010000;
             // The mapper owns click passthrough; TouchButton is the physical observation.
-            if (state.OutputTouchButton) buttons |= 0x00020000;
+            if (state.OutputTouchButton || hasMappedClick) buttons |= 0x00020000;
             if (state.Mute) buttons |= 0x00040000;
             if (state.FnL) buttons |= 0x00100000;
             if (state.FnR) buttons |= 0x00200000;

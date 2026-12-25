@@ -2939,14 +2939,16 @@ namespace DS4Windows
         }
 
         internal static void MapCustom(int device, DS4State cState, DS4State mappedState, DS4StateExposed exposed,
-            Mouse touch, ControlService service, DS4State physicalActionState, MouseStickIntent intent) =>
-            MapCustom(device, cState, mappedState, exposed, touch, service, Stopwatch.GetTimestamp(), physicalActionState, intent);
+            Mouse touch, ControlService service, DS4State physicalActionState, MouseStickIntent intent,
+            OscTouchpadClicks inputTouchpadClicks = OscTouchpadClicks.None) =>
+            MapCustom(device, cState, mappedState, exposed, touch, service, Stopwatch.GetTimestamp(),
+                physicalActionState, intent, inputTouchpadClicks);
 
         // Deterministic clock seam for the same production mapper; tests never
         // need to sleep or inject input into Windows to verify a camera turn.
         internal static void MapCustom(int device, DS4State cState, DS4State MappedState, DS4StateExposed eState,
             Mouse tp, ControlService ctrl, long calibrationTimestamp, DS4State physicalActionState = null,
-            MouseStickIntent? mouseIntent = null)
+            MouseStickIntent? mouseIntent = null, OscTouchpadClicks inputTouchpadClicks = OscTouchpadClicks.None)
         {
             /* TODO: This method is slow sauce. Find ways to speed up action execution */
             double tempMouseDeltaX = 0.0;
@@ -2956,6 +2958,7 @@ namespace DS4Windows
             absMouseOut.Dirty = false;
             int mouseDeltaX = 0;
             int mouseDeltaY = 0;
+            MappedState.OutputTouchpadClickSides = TouchpadClickSides.None;
             flickCalibrationTurns[device].BeginFrame();
             switch2MappedStickMouseFrames[device] = default;
 
@@ -2972,7 +2975,12 @@ namespace DS4Windows
                     Switch2JoyConLeftIrMouseActivationThreshold[device],
                 rightIrThreshold: Global.
                     Switch2JoyConRightIrMouseActivationThreshold[device]);
-            bool mapsDualShock3Pressure = Global.OutContType[device].Normalize() == OutContType.ViiperDS3;
+            if (inputTouchpadClicks != OscTouchpadClicks.None)
+            {
+                fieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
+                outputfieldMapping.ApplyTouchpadClicks(inputTouchpadClicks);
+            }
+            bool mapsDualShock3Pressure = Global.RuntimeOutput(device) == OutContType.ViiperDS3;
             outputfieldMapping.MappedDS3Pressure = default;
             if (mapsDualShock3Pressure)
             {
@@ -4253,7 +4261,8 @@ namespace DS4Windows
             X360Controls output = (X360Controls)action.actionBtn;
             return output >= X360Controls.LXNeg &&
                     output <= X360Controls.Start ||
-                output == X360Controls.TouchpadClick ||
+                output is X360Controls.TouchpadClick or X360Controls.TouchpadClickLeft or
+                    X360Controls.TouchpadClickRight ||
                 output is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR ||
                 output >= X360Controls.LeftMouse &&
                     output <= X360Controls.FifthMouse;
@@ -4613,7 +4622,7 @@ namespace DS4Windows
                         _ => DS4Controls.None
                     };
                     if (xboxControl is >= X360Controls.DualSenseEdgeFnL and <= X360Controls.DualSenseEdgePaddleR &&
-                        Global.OutContType[device] != OutContType.ViiperDualSenseEdge)
+                        Global.RuntimeOutput(device) != OutContType.ViiperDualSenseEdge)
                         return;
 
                     if (mappedControl != DS4Controls.None)
@@ -4631,6 +4640,19 @@ namespace DS4Windows
                             switch2DirectionTapEligible);
                         if (value)
                             outputfieldMapping.outputTouchButton = value;
+                    }
+                    else if (xboxControl is X360Controls.TouchpadClickLeft or X360Controls.TouchpadClickRight)
+                    {
+                        if (!Global.RuntimeOutput(device).SupportsTouchpadSideClicks())
+                            return;
+
+                        if (GetBoolMappingForMappedAction(device, dcs.control, cState, eState,
+                            tp, fieldMapping, switch2DirectionTapEligible))
+                        {
+                            MappedState.OutputTouchpadClickSides |= xboxControl == X360Controls.TouchpadClickLeft
+                                ? TouchpadClickSides.Left
+                                : TouchpadClickSides.Right;
+                        }
                     }
                     else if ((xboxControl >= X360Controls.LeftMouse &&
                                   xboxControl <= X360Controls.WDOWN) ||
@@ -5043,32 +5065,35 @@ namespace DS4Windows
                     string actionname = profileActions[actionIndex];
                     SpecialAction action = GetProfileAction(device, actionname);
                     int index = GetProfileActionIndexOf(device, actionname);
-                    if (action == null || (action.typeID == SpecialAction.ActionTypeId.MultiAction) != (actionPhase == 0))
+                    if (action == null || (uint)index >= (uint)totalActionCount ||
+                        (action.typeID == SpecialAction.ActionTypeId.MultiAction) != (actionPhase == 0))
                         continue;
 
-                    if (actionDoneCount < index + 1)
+                    // A migrated profile may enable only the last action in a large file.
+                    // Its state must exist on the first press, even with gaps in the list.
+                    while (actionDoneCount <= index)
                     {
                         actionDone.Add(new ActionState());
                         actionDoneCount++;
                     }
-                    else if (actionDoneCount > totalActionCount)
+                    if (actionDoneCount > totalActionCount)
                     {
                         actionDone.RemoveAt(actionDoneCount - 1);
                         actionDoneCount--;
                     }
 
-                    if (action == null)
-                    {
+                    if (action.KeyboardTriggerKeys.Count != 0 && action.trigger.Count == 0 &&
+                        !IsFirstConnectedController(device, ctrl))
                         continue;
-                    }
 
+                    bool keyboardHeld = KeyboardSpecialActionInput.IsHeld(action.KeyboardTriggerKeys);
                     if (action.typeID == SpecialAction.ActionTypeId.MultiAction && index >= 0)
                     {
                         var state = actionDone[index];
                         var gestureState = GetMultiActionGesture(state, device);
                         var options = action.MultiActionOptions ??= new MultiActionConfiguration(action.details, action.controls);
                         if (!options.HasEnabledMacro) { gestureState.Reset(); continue; }
-                        bool active = action.trigger.Count > 0;
+                        bool active = action.HasTrigger && keyboardHeld;
                         foreach (DS4Controls trigger in action.trigger)
                             active &= getBoolSpecialActionMapping(device, trigger, cState, eState, tp, fieldMapping);
                         if (active)
@@ -5088,7 +5113,7 @@ namespace DS4Windows
                             (GetDS4CSetting(device, action.trigger[0])?.IsDefault ?? false);
                     if (!(action.typeID == SpecialAction.ActionTypeId.None || index < 0))
                     {
-                        bool triggeractivated = true;
+                        bool triggeractivated = keyboardHeld;
                         if (action.typeID == SpecialAction.ActionTypeId.Profile && action.automaticUntrigger &&
                             action.delayTime <= 0.0)
                         {
@@ -5098,7 +5123,7 @@ namespace DS4Windows
                         else if (action.delayTime > 0.0)
                         {
                             triggeractivated = false;
-                            bool subtriggeractivated = true;
+                            bool subtriggeractivated = keyboardHeld;
                             //foreach (DS4Controls dc in action.trigger)
                             for (int i = 0, arlen = action.trigger.Count; i < arlen; i++)
                             {
@@ -5124,7 +5149,7 @@ namespace DS4Windows
                         else if (triggerToBeTapped && oldnowKeyAct[device] == DateTime.MinValue)
                         {
                             triggeractivated = false;
-                            bool subtriggeractivated = true;
+                            bool subtriggeractivated = keyboardHeld;
                             //foreach (DS4Controls dc in action.trigger)
                             for (int i = 0, arlen = action.trigger.Count; i < arlen; i++)
                             {
@@ -5143,7 +5168,7 @@ namespace DS4Windows
                         else if (triggerToBeTapped && oldnowKeyAct[device] != DateTime.MinValue)
                         {
                             triggeractivated = false;
-                            bool subtriggeractivated = true;
+                            bool subtriggeractivated = keyboardHeld;
                             //foreach (DS4Controls dc in action.trigger)
                             for (int i = 0, arlen = action.trigger.Count; i < arlen; i++)
                             {
@@ -5182,9 +5207,9 @@ namespace DS4Windows
                                 triggeractivated = !triggeractivated;
                         }
 
-                        bool utriggeractivated = true;
-                        int uTriggerCount = action.uTrigger.Count;
-                        if (action.typeID == SpecialAction.ActionTypeId.Key && uTriggerCount > 0)
+                        bool utriggeractivated = KeyboardSpecialActionInput.IsHeld(action.KeyboardUnloadKeys);
+                        bool hasUnloadTrigger = action.HasUnloadTrigger;
+                        if (action.typeID == SpecialAction.ActionTypeId.Key && hasUnloadTrigger)
                         {
                             //foreach (DS4Controls dc in action.uTrigger)
                             for (int i = 0, arlen = action.uTrigger.Count; i < arlen; i++)
@@ -5281,7 +5306,7 @@ namespace DS4Windows
                                     AutomaticProfileSwitchIntent automaticIntent = action.automaticUntrigger ?
                                         BeginAutomaticProfileSwitch(device, action) : null;
                                     // If Loadprofile special action doesn't have untrigger keys or automatic untrigger option is not set then don't set untrigger status. This way the new loaded profile allows yet another loadProfile action key event.
-                                    if (action.uTrigger.Count > 0 || action.automaticUntrigger)
+                                    if (action.HasUnloadTrigger || action.automaticUntrigger)
                                     {
                                         untriggeraction[device] = action;
                                         untriggerindex[device] = index;
@@ -5324,7 +5349,7 @@ namespace DS4Windows
                                     if (Global.ProfileChangedNotification) AppLogger.LogToTray(prolog);
                                     long activationRevision = RequestProfileSwitch(device, action.details, true, true, ctrl, loaded =>
                                     {
-                                        if (loaded && action.uTrigger.Count == 0 && !action.automaticUntrigger)
+                                        if (loaded && !action.HasUnloadTrigger && !action.automaticUntrigger)
                                         {
                                             // If the new profile has any actions with the same action key (controls) than this action
                                             // then set status of those actions to wait for the release of the existing action key.
@@ -5400,13 +5425,13 @@ namespace DS4Windows
                             {
                                 actionFound = true;
 
-                                if (uTriggerCount == 0 || (uTriggerCount > 0 && untriggerindex[device] == -1 && !actionDone[index].dev[device]))
+                                if (!hasUnloadTrigger || (hasUnloadTrigger && untriggerindex[device] == -1 && !actionDone[index].dev[device]))
                                 {
                                     actionDone[index].dev[device] = true;
                                     untriggerindex[device] = index;
                                     ushort key;
                                     ushort.TryParse(action.details, out key);
-                                    if (uTriggerCount == 0)
+                                    if (!hasUnloadTrigger)
                                     {
                                         SyntheticState.KeyPresses kp;
                                         if (!deviceState[device].keyPresses.TryGetValue(key, out kp))
@@ -5565,7 +5590,7 @@ namespace DS4Windows
 
                         if (!actionFound)
                         {
-                            if (uTriggerCount > 0 && utriggeractivated && action.typeID == SpecialAction.ActionTypeId.Key)
+                            if (hasUnloadTrigger && utriggeractivated && action.typeID == SpecialAction.ActionTypeId.Key)
                             {
                                 actionFound = true;
 
@@ -5581,7 +5606,7 @@ namespace DS4Windows
                                         outputKBMHandler.PerformKeyRelease(key);
                                 }
                             }
-                            else if (action.typeID == SpecialAction.ActionTypeId.XboxGameDVR || action.typeID == SpecialAction.ActionTypeId.MultiAction)
+                            else if (action.typeID == SpecialAction.ActionTypeId.XboxGameDVR && action.trigger.Count > 0)
                             {
                                 actionFound = true;
 
@@ -5755,7 +5780,7 @@ namespace DS4Windows
                 if (!action.automaticUntrigger)
                 {
                     // Untrigger keys defined and auto-untrigger (=unload) profile option is NOT set. Unload a temporary profile only when specified untrigger keys have been triggered.
-                    utriggeractivated = true;
+                    utriggeractivated = KeyboardSpecialActionInput.IsHeld(action.KeyboardUnloadKeys);
 
                     //foreach (DS4Controls dc in action.uTrigger)
                     for (int i = 0, uTrigLen = action.uTrigger.Count; i < uTrigLen; i++)
@@ -5785,11 +5810,9 @@ namespace DS4Windows
                             return;
                         if (useTempProfile[device])
                         {
-                            //foreach (DS4Controls dc in action.uTrigger)
-                            for (int i = 0, arlen = action.uTrigger.Count; i < arlen; i++)
+                            actionDone[index].dev[device] = true;
+                            foreach (DS4Controls dc in action.uTrigger)
                             {
-                                DS4Controls dc = action.uTrigger[i];
-                                actionDone[index].dev[device] = true;
                                 DS4ControlSettings dcs = GetDS4CSetting(device, dc);
                                 if (dcs.actionType != DS4ControlSettings.ActionType.Default)
                                 {
@@ -7227,14 +7250,23 @@ namespace DS4Windows
             return result;
         }
 
+        private static bool IsFirstConnectedController(int device, ControlService service)
+        {
+            for (int slot = 0; slot < device; slot++)
+                if (Volatile.Read(ref service.DS4Controllers[slot]) != null)
+                    return false;
+            return true;
+        }
+
         private static bool IsHeldProfileChord(SpecialAction action, int device,
             DS4State physical, DS4State mapped, DS4StateExposed exposed, Mouse touchpad,
             DS4StateFieldMapping fields)
         {
+            if (!KeyboardSpecialActionInput.IsHeld(action.KeyboardTriggerKeys)) return false;
             foreach (DS4Controls control in action.trigger)
                 if (!IsHeldProfileControl(control, device, physical, mapped, exposed, touchpad, fields))
                     return false;
-            return action.trigger.Count > 0;
+            return action.HasTrigger;
         }
 
         // The destination profile can change trigger curves while the physical
@@ -7960,16 +7992,15 @@ namespace DS4Windows
                 double sxAntiDead = getSXAntiDeadzone(device);
 
                 int outputAxisMax, outputAxisMin, outputAxisZero;
-                if ( Global.OutContType[device].Normalize() == OutContType.ViiperDS4 ||
-                    Global.OutContType[device] == OutContType.ViiperDualSense ||
-                    Global.OutContType[device] == OutContType.ViiperDualSenseEdge )
+                var runtimeType = Global.RuntimeOutput(device);
+                if (runtimeType is OutContType.ViiperDS4 or OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge)
                 {
                     // DS4 analog stick axis supports only 0...255 output value range (not the best one for steering wheel usage)
                     outputAxisMax = 255;
                     outputAxisMin = 0;
                     outputAxisZero = 128;
                 }
-                else if (Global.OutContType[device] is OutContType.ViiperSwitch2Pro or OutContType.ViiperGameCube)
+                else if (runtimeType is OutContType.ViiperSwitch2Pro or OutContType.ViiperGameCube)
                 {
                     outputAxisMax = 4095;
                     outputAxisMin = 0;

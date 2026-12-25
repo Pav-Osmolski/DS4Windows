@@ -6,11 +6,11 @@ namespace DS4Windows.Switch2;
 internal sealed class Switch2UdpMotionObserver
 {
     private readonly UdpMotionObservationWorker worker;
-    private readonly Func<UdpServerSession> session;
+    private readonly Func<int, UdpServerSession> session;
     private readonly Func<int, UdpMotionObservationPolicy> policy;
 
     internal Switch2UdpMotionObserver(UdpMotionObservationWorker worker,
-        Func<UdpServerSession> session, Func<int, UdpMotionObservationPolicy> policy = null)
+        Func<int, UdpServerSession> session, Func<int, UdpMotionObservationPolicy> policy = null)
     {
         this.worker = worker ?? throw new ArgumentNullException(nameof(worker));
         this.session = session ?? throw new ArgumentNullException(nameof(session));
@@ -26,6 +26,6 @@ internal sealed class Switch2UdpMotionObserver
         if (source == null) return;
         DS4Device device = source.Token.Registration.Device;
         source.TryPublish(state, hasMotion, device.getBattery(), device.isCharging(),
-            session(), policy(source.Token.Slot));
+            session(source.Token.Slot), policy(source.Token.Slot));
     }
 }

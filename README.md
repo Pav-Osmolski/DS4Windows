@@ -21,7 +21,7 @@ Controller remapping, advanced feedback, and per-game profiles for Windows.
 
 ## Why this fork exists
 
-I’m building this fork as the actively maintained successor to earlier DS4Windows versions. The work focuses on fixing long-standing controller, profile and connection bugs and adding features users have asked for. DS4Windows, its VIIPER backend and DS4Updater are maintained together so setup, controller emulation and updates work as a matched package.
+I’m building this fork as the actively maintained successor to earlier DS4Windows versions. The work focuses on fixing long-standing controller, profile and connection bugs and adding features users have asked for. DS4Windows, [VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) and DS4Updater are maintained together so setup, controller emulation and updates work as a matched package. The backend builds on [hbashton/VIIPER](https://github.com/hbashton/VIIPER) and [Alia5's original VIIPER project](https://github.com/Alia5/VIIPER).
 
 ### Major improvements
 
@@ -32,13 +32,14 @@ I’m building this fork as the actively maintained successor to earlier DS4Wind
 - **More reliable reconnects and shutdown.** Bluetooth and DualShock 3 reconnects recover more reliably after a disconnect. Failed virtual-controller removals can be retried, replacement bindings are protected, and shutdown can continue if one device fails to clean up.
 - **More predictable feedback and passthrough.** Native DualSense haptics and adaptive triggers can run alongside profile lightbar settings and configurable player and mute indicators. Fixes cover touchpad-click remapping and passthrough, partial DualShock 4 feedback packets, and virtual keyboard and mouse state. [Controller audio and feedback](docs/controller-audio.md)
 - **Safer VIIPER and USB/IP setup.** Setup verifies the bundled backend and driver, detects competing startup entries, and can repair known USB/IP leftovers. The app checks backend readiness before presenting virtual controllers and lets you hide the VIIPER tray icon. [Setup and migration](docs/getting-started.md)
-- **Diagnostics you can act on.** See driver versions, backend readiness and whether the app is installed or portable. Copy diagnostic details, test four XInput slots, and capture controller timing or measure Profile Editor loading when investigating a problem. [Log and diagnostics](docs/user-guide.md#log-and-diagnostics)
+- **Diagnostics you can act on.** See driver versions, backend readiness and whether the app is installed or portable. Copy diagnostic details, test XInput and Windows HID devices, and capture controller timing or measure Profile Editor loading when investigating a problem. [Log and diagnostics](docs/user-guide.md#log-and-diagnostics)
 - **Coordinated updates and documented releases.** DS4Updater supports both installed and portable copies. Releases include matching source archives, checksums, build records and dependency notices, with illustrated guides and automated installer and upgrade checks. [Release history](CHANGELOG.md)
 
 The project builds on [hbashton's DS4Windows](https://github.com/hbashton/DS4Windows) and the wider DS4Windows community. See the [changelog](CHANGELOG.md) for fixes, new features and contributor credits.
 
 ## What you can do
 
+- **Play locally with up to eight controllers.** Choose separate outputs for inputs 1–4 and 5–8 without editing profiles. XInput accepts four controllers, so extra players need a game that also reads other devices. [Set up local multiplayer](docs/user-guide.md#local-multiplayer-with-up-to-eight-controllers)
 - **Choose the output your game expects.** Use Xbox 360, Xbox One / Series, DualShock 3, DualShock 4, DualSense / Edge, Switch 2 Pro, or GameCube Controller output. **Generic Joystick** supports games that accept DirectInput or WinMM and gives you six axes, sixteen assignable buttons and a POV hat. [Choose an output](docs/controller-compatibility.md#choose-the-controller-the-game-should-see)
 - **Build profiles around how you play.** Remap buttons, sticks, gyro and touchpad to controller, keyboard or mouse inputs. Configure macros, Special Actions and stick response, then use Auto Profiles to switch by game or window title. [Profile Editor guide](docs/profile-editor.md)
 - **Tune controller feedback.** Preview lightbar changes and adaptive-trigger effects, configure Audio Haptics, and forward supported native DualSense feedback. Support depends on the controller, connection and game. [Controller audio and feedback](docs/controller-audio.md)
@@ -52,17 +53,19 @@ Physical inputs include DualShock 3 and 4, DualSense and DualSense Edge, Switch 
 2. Connect your controller, choose a profile, and select the emulated controller your game supports. Xbox 360 is a useful first choice for XInput games. [Getting started](docs/getting-started.md)
 3. For a DirectInput or WinMM game, choose **Generic Joystick** and set the axis layout and trigger mode in the Profile Editor before binding controls in the game. [Generic Joystick guide](docs/directinput-preview-guide.md)
 
-**Requirements** are Windows 10 or 11 x64 and the [Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). The .NET runtime is bundled.
+**Requirements.** Windows 11 x64 is recommended. Users have confirmed that the app also runs on Windows 10 Home and Pro 22H2 (build 19045). The app requires the [Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) and bundles .NET. [Windows and .NET compatibility](docs/development.md#net-10-compatibility)
+
+Check the backend version and source commit under **Settings → Components**. Use **Settings → Updates & tools → Controller/Driver Setup** for setup checks and logs. [Controller and driver setup](docs/user-guide.md#controllerdriver-setup)
 
 **Portable** users can extract the complete x64 ZIP to a writable local folder outside Program Files and open `DS4Windows.exe`. Keep the bundled folders together and use the matching USB/IP driver. [Portable setup](docs/getting-started.md#portable-zip)
 
-**Moving from another DS4Windows fork?** Back up your settings and profiles, then use the migration steps to retire the previous copy and its startup entries. Setup can identify competing startups and help resolve incompatible USB/IP installs. Routine updates within this fork can be applied in place. [Migration guide](docs/getting-started.md#moving-from-another-fork)
+**Moving from Ryochan7 or another DS4Windows fork?** Back up your old data folder, then use **Profiles > Migrate** to preview profiles, Special Actions, Auto Profiles and controller links before importing. [How to try this fork with separate settings](docs/getting-started.md#moving-from-another-fork)
 
 ## Get help and contribute
 
 - [Troubleshooting](docs/troubleshooting.md) and [illustrated documentation](docs/README.md)
 - [Report a bug](https://github.com/Pav-Osmolski/DS4Windows/issues) or [ask a question](https://github.com/Pav-Osmolski/DS4Windows/discussions)
-- [Contribute](contributing.md) · [Contributors](contributors.md) · [VIIPER backend](https://github.com/Pav-Osmolski/VIIPER) · [DS4Updater](https://github.com/Pav-Osmolski/DS4Updater)
+- [Contribute](contributing.md) · [Contributors](contributors.md) · [VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) · [DS4Updater](https://github.com/Pav-Osmolski/DS4Updater)
 
 ## Credits and licensing
 

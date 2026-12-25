@@ -231,7 +231,8 @@ public class DualSenseRearHapticsUnderrunGateTests
     {
         using var ring = new RingFixture();
         using var map = MemoryMappedFile.OpenExisting(ring.Producer.MapName, MemoryMappedFileRights.Read);
-        using var view = map.CreateViewAccessor(0, 64 + 4 * 96, MemoryMappedFileAccess.Read);
+        const int header = 72; // v3 adds the Audio Haptics selector before the first slot.
+        using var view = map.CreateViewAccessor(0, header + 4 * 96, MemoryMappedFileAccess.Read);
         using var receiverReady = new ManualResetEventSlim(false);
         byte[] payload = Enumerable.Range(0, 64).Select(index => (byte)(index * 3)).ToArray();
         byte[] observed = new byte[64];
@@ -243,15 +244,15 @@ public class DualSenseRearHapticsUnderrunGateTests
             Assert.IsTrue(ring.Consumer.DataAvailableSignal.WaitOne(2000));
             Thread.MemoryBarrier();
             write = view.ReadInt64(16);
-            published = view.ReadInt64(64);
-            timestamp = view.ReadInt64(72);
-            generation = view.ReadInt32(88);
-            view.ReadArray(96, observed, 0, 64);
+            published = view.ReadInt64(header);
+            timestamp = view.ReadInt64(header + 8);
+            generation = view.ReadInt32(header + 24);
+            view.ReadArray(header + 32, observed, 0, 64);
         });
         Assert.IsTrue(receiverReady.Wait(2000));
         Assert.IsTrue(ring.Producer.Publish(payload, 0, 1, long.MaxValue, 12345));
         Assert.IsTrue(receiver.Wait(2000));
-        Assert.AreEqual(2, view.ReadInt32(4));
+        Assert.AreEqual(3, view.ReadInt32(4));
         Assert.AreEqual(1L, write);
         Assert.AreEqual(1L, published);
         Assert.AreEqual(12345L, timestamp);

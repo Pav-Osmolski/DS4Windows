@@ -144,7 +144,16 @@ namespace DS4Windows
             return true;
         }
 
-        internal bool TryPublish(ReadOnlySpan<byte> wire)
+        internal bool TryPublish(ReadOnlySpan<byte> wire) =>
+            ControllerFeedbackFrame.TryReadFrom(wire, out var frame) &&
+            TryPublishFrame(frame, brokerOutputEnabled: null);
+
+        internal bool TryPublishBrokerFrame(
+            in ControllerFeedbackFrame frame, bool outputEnabled) =>
+            TryPublishFrame(frame, outputEnabled);
+
+        private bool TryPublishFrame(ControllerFeedbackFrame frame,
+            bool? brokerOutputEnabled)
         {
             lock (gate)
             {
@@ -157,8 +166,16 @@ namespace DS4Windows
                     FailNoLock();
                     return false;
                 }
-                if (!TryDecodeBoundFrame(wire, now, out var frame) ||
-                    !ingress.TryPublish(wire))
+                if (brokerOutputEnabled.HasValue)
+                {
+                    if (ViiperOutDevice.TryNeutralizeExpiredXboxOneApply(frame, now, out var neutral))
+                        frame = neutral;
+                    if (!ViiperOutDevice.TryApplyXboxOneFeedbackOutputPolicy(
+                            frame, brokerOutputEnabled.Value, out var effective))
+                        return false;
+                    frame = effective;
+                }
+                if (!frame.IsFreshAt(now) || !ingress.TryPublish(frame))
                 {
                     return false;
                 }

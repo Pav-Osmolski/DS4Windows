@@ -1,5 +1,4 @@
 using DS4WinWPF.DS4Control.DTOXml;
-using System.Xml.Serialization;
 using DS4Windows;
 
 namespace DS4WindowsTests
@@ -159,8 +158,7 @@ namespace DS4WindowsTests
             Assert.AreEqual(bool.TrueString,
                 roundTrip.GameBarControllerCompatibilityString);
 
-            var serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             using var writer = new StringWriter();
             serializer.Serialize(writer, roundTrip);
             StringAssert.Contains(writer.ToString(),
@@ -176,8 +174,7 @@ namespace DS4WindowsTests
                   <GameBarProfileName>Legacy Game Bar</GameBarProfileName>
                 </DS4Windows>
                 """;
-            var serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             ProfileDTO dto;
             using (var reader = new StringReader(xml))
             {

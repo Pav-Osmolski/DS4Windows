@@ -6,7 +6,7 @@ Create or select a saved profile on **Profiles**, or choose **Edit** for a devic
 on **Controllers**. Settings and preview availability depend on the selected
 physical controller and virtual output.
 
-![Profile Editor showing DualSense button mappings](images/site/profile-editor-button-mapping.webp)
+![DualSense diagram beside Button mappings in List view, with live input below](images/site/profile-editor-button-mapping.webp)
 
 ## Saving and previewing
 
@@ -22,16 +22,25 @@ unsaved Overview changes.
 
 ## Button Mapping
 
-1. Choose the controller diagram layout that matches the labels you want to use.
-2. Select a control on the diagram, or double-click its row in **Button mappings**.
+Under **Button mappings**, use **List** or **Tiles** beside **Show live preview**.
+List is the default. Tiles arranges mappings in equal-width columns, fitting as
+many as the panel allows. If you see one column, widen the window to fit more.
+DS4Windows remembers your view across profiles and restarts. Changing views
+keeps the current selection and leaves your assignments unchanged.
+
+1. Choose the controller layout that matches the labels you want to use.
+   In a narrow window, the selector moves below the **Controller map** description.
+2. Select a control on the diagram or double-click its row or tile in **Button mappings**.
 3. Choose a controller button, keyboard key, mouse action or macro in the
    remapping dialog. Use a shift modifier for a separate action while its
    activation condition is met.
 4. Save, then test the result in the target game or application.
 
+The macro editor can be resized and remembers its last window size.
+
 The DualSense Edge diagram includes the Fn buttons on the front and both
 paddles in a rear view. For a control marked **Edit in list**, double-click
-its row in **Button mappings**. With **DualSense Edge** selected as the
+its row or tile in **Button mappings**. With **DualSense Edge** selected as the
 virtual controller, the binding dialog also lets you assign inputs from other
 controllers to its virtual Fn buttons and paddles.
 
@@ -46,28 +55,41 @@ in **Advanced → Output**. For conflicting mouse mappings, use the
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
 
-Special Actions trigger behaviour from a button combination: macros, program
-launches, profile shifts and Bluetooth disconnects are examples.
+Special Actions can run macros, launch programs, switch profiles or disconnect
+Bluetooth controllers. Trigger them with controller buttons, keyboard keys,
+or a combination of both.
 
 Choose **New Action**, give it a descriptive name, select its trigger combination
 and configure the action. Then check its **Enabled** box for this profile.
-Select a row to **Edit Action** or **Remove Action**; use **Export actions** to
-share or back up an export. Save the profile after changing its enabled actions.
+Select a row to **Edit Action** or **Remove Action**. Use **Export actions** to
+back up definitions and **Import actions** to load them. Save the profile after
+changing its enabled actions.
 
-Double-click an action row to edit it. Use **Move Up / Move Down** to arrange
-selected rows, or click **Name**, **Trigger** or **Action** headings to sort;
-click again to reverse the direction. The app remembers this display order for
-the installation. Enabled actions and their execution order remain separate
-from list organisation. Checkboxes still enable/disable actions rather than
-opening the editor ([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
+Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
+including letters, modifiers, F1 to F24, numpad and media keys.
+Keyboard-only triggers apply to the first connected controller. Combine a key
+with a controller button to target the controller that presses the button. The
+keys still reach other apps. Trigger sections start collapsed and
+remember which ones you open.
+
+Select **Show enabled only** to see the actions enabled for the current profile.
+Unticking an action removes it from the filtered list. Clear the filter to show
+all actions again, including any you want to re-enable.
+
+Click **Enabled** once to put enabled actions first, twice to put disabled
+actions first and a third time to restore your saved order. This sort is
+temporary because each profile can enable different actions. Clear the
+**Enabled** sort to use **Move Up** and **Move Down**. With the filter on,
+these buttons skip hidden actions.
+
+Hover over a shortened name, trigger or action to see the full text.
+Double-click a row to edit it. Click **Name**, **Trigger** or **Action** to
+sort and click again to reverse the direction. DS4Windows remembers these
+sorts and manual moves across profiles. Sorting and filtering leave action
+assignments and execution priority unchanged
+([request #105](https://github.com/Pav-Osmolski/DS4Windows/issues/105)).
 
 ![Edit Action with trigger buttons, action settings and Save and Cancel controls](images/site/profile-editor-special-actions-edit-action.webp)
-
-**Import actions** reads an exported `Actions.xml` file without replacing your
-existing actions. Duplicate names receive an imported suffix; a copy of the
-previous action file is kept beside `Actions.xml` as a `.before-import-….bak`
-file. Imported actions are disabled until you enable them for a profile. Review
-program-launch and macro actions before enabling them.
 
 For a **Multi-action button**, record any combination of single-tap, hold,
 double-tap and optional triple-tap macros. **Hold for** sets the hold duration
@@ -101,6 +123,72 @@ game button does not disconnect the controller accidentally. Test combinations
 for conflicts with your game. Read any Trigger Lab protection notice before
 combining actions that also control triggers.
 
+### Moving Special Actions from Ryochan7
+
+Keep a copy of your old data folder and close the old DS4Windows first.
+`Actions.xml` defines the actions. Each file in `Profiles` lists the actions
+enabled for that profile. If an earlier save removed those names, you need
+the original profile to recover its selections.
+
+#### Migrate a folder
+
+If you are switching from Ryochan7, [set up separate data folders first](getting-started.md#moving-from-another-fork).
+Use **Back up all** under **Profiles > Settings & profiles** if you also want
+a complete snapshot of your current settings. The toolbar’s **Migrate** button
+imports from a folder. **Restore backup** takes a ZIP created by **Back up all**.
+
+![Migrate from DS4Windows with Profiles, Special actions, Auto Profiles and Controller profile links selected](images/site/profiles-migrate.webp)
+
+1. Open **Profiles > Migrate**. Choose **Browse** and select the backup folder
+   that contains `Profiles` and `Actions.xml`. The arrow under **Preview** points
+   to the destination folder where DS4Windows will save the imported data.
+2. Choose what to bring over. Profiles, Special Actions, Auto Profiles and
+   controller links are selected by default. Controller settings and window
+   and notification settings are optional. The latter includes start minimised,
+   minimise to taskbar, minimise on close, profile change notifications and
+   latency flashes. Startup tasks, drivers and network settings stay unchanged.
+3. Select **Preview**. Check the names, missing actions, programs and macros.
+   **Import** becomes available when the preview finds items to bring over.
+   If you change the folder or any checkbox, preview again. Only import files you trust.
+   An active profile can run matching actions as soon as you confirm.
+4. Select **Import** and confirm. Check the result in **Profile Editor >
+   Special Actions**. Reconnect controllers to pick up imported device settings.
+
+The assistant leaves the source untouched. It keeps existing rules, links and
+device entries when they conflict. It reuses identical profiles and actions.
+Different items with the same name get a suffix such as `(imported 1)`.
+Incoming references follow the renamed copies. Existing assignments stay
+with the originals. Replaced data files are backed up in
+`Backups/Migration-…` in the current data folder.
+
+For example, if both folders contain different profiles named `Default`, the
+old one becomes `Default (imported 1)` when that name is available. A new game
+rule from the backup will use that copy. To see what changed,
+[compare the two saved profiles](user-guide.md#compare-saved-profiles).
+If the preview shows a missing program, check its path before using the profile.
+If a destination changes during review, preview again before importing.
+
+#### Import or copy profiles individually
+
+Use **Profiles > Import** or copy the old XML files into the current
+`Profiles` folder. Avoid overwriting existing files in Explorer. DS4Windows
+cannot recover a file that Windows has already replaced. The list refreshes
+automatically after you finish editing. Reselect an active profile to load
+external changes. Before rewriting a recognised legacy profile, DS4Windows
+keeps its original bytes under `Backups/Legacy Profiles`. Several forks use
+the same XML format, so a version number alone cannot prove which one wrote it.
+
+If **Missing actions** appears, select **Details** to see the affected profiles,
+then **Import actions** to choose your old `Actions.xml`. You can also use
+**Profile Editor > Special Actions > Import actions**. Exact names reconnect
+automatically, even if you saved the profile before importing its actions.
+For names containing `/`, use the folder assistant or import actions first.
+Older profiles also used that character to separate names.
+
+When importing actions on their own, review any renamed copies and tick the
+ones you want. This path backs up the previous `Actions.xml` beside it as a
+`.before-import-….bak` file.
+
 ## Controller Readings
 
 ![Controller Readings with live status and stick plots](images/site/profile-editor-controller-readings.webp)
@@ -108,10 +196,15 @@ combining actions that also control triggers.
 Use the live cards to check battery, observed physical report interval, sticks,
 triggers, motion sensors and the first touchpad contact.
 
-- **Input** is the physical reading; **Output** is the profile-mapped value.
-- Blue plot markers represent input, gray markers output, and red areas show
-  dead zones or drift.
-- Sensor bars are read-only. Change response settings in Axis Config or Gyro.
+- **Input** shows the physical reading. **Output** shows how the profile
+  processes that axis before button remapping. Overview and Button Mapping
+  show physical input only.
+- On stick and motion plots, the coloured square shows input and the grey
+  square shows output. When both match, a grey edge surrounds the input.
+  Red areas mark dead zones or drift.
+- Each trigger has separate input and output bars on the same 0–255 scale.
+- The motion plot and acceleration bars compare X and Z. Y acceleration
+  and the three gyro rates show sensor input only.
 - The observed report interval is not end-to-end game latency.
 
 For stick drift, first leave the stick untouched and inspect Input, then compare
@@ -122,14 +215,17 @@ Output after changing its dead zone. Choose the readout controller under
 
 ![Axis Config with left-stick response settings](images/site/profile-editor-axis-config.webp)
 
-Choose **Left stick**, **Right stick**, **Triggers** or **Motion axes**. Begin with
-the normal output mode before tuning response.
+Choose **Left stick**, **Right stick**, **Triggers** or **Motion-axis response**.
+Begin with the normal output mode before tuning response.
 
 Enable **Show controller readings** to compare live Input/Output while adjusting
-axes. In wide windows the readings sit to the left of the controls; in narrow
-windows they stack below them. Both regions scroll independently. Turning it off
+axes. DS4Windows remembers this choice across profiles and restarts.
+The dock follows the selected tab. **Pressure-sensitive buttons** shows
+how the configured pressure range scales DualShock 3 inputs for analogue
+assignments. The readings sit to the left of the controls in wide windows
+and stack below them in narrow windows. Both regions scroll independently. Turning it off
 restores the full settings width. The separate Controller Readings page remains
-available; the dock uses the same live view and calibration markers.
+available with all the usual readings together.
 
 | Setting group | What to adjust |
 | --- | --- |
@@ -146,6 +242,10 @@ available; the dock uses the same live view and calibration markers.
 Change one setting at a time and compare Controller Readings. A large dead zone
 can hide drift but also remove useful small movements. Trigger and motion-axis
 pages have their own response controls; changing a stick does not tune them.
+Automatic recalibration measures the connected controller associated with the
+editor. Release the stick before saving the measured offset, then save the
+profile to keep it.
+
 Follow [Flick stick calibration](flick-stick-calibration.md) for the in-game
 360° test instead of guessing a calibration value.
 
@@ -157,8 +257,19 @@ Choose **Output Mode** first. In normal mode, use **Profile colors** to adjust
 RGB and optionally **Color by Battery %**. Editing the normal RGB sliders
 updates the color swatch and previews a solid color on the connected controller
 when its active lightbar mode is Normal. Leaving the page, applying, saving or
-canceling ends the preview. **Battery alert** selects a threshold, flash/pulse
-pattern and alert color. **Charging** controls behaviour while charging.
+canceling ends the preview.
+
+Under **Battery alert**, clear **Enable battery alert** to keep a steady color
+at low battery. Your threshold, flash or pulse pattern and alert color are
+saved for next time. A threshold of **0%** still triggers an enabled alert
+when the controller reports an empty battery. Missing or invalid readings
+and charging do not trigger this alert.
+
+If a DualShock 4 is flashing, DS4Windows asks it to stop flashing when you
+stop the service or exit from the tray. Leave the controller connected until
+then so it can receive the final command.
+
+**Charging** controls behaviour while charging.
 **Rainbow and brightness** controls the cycle and maximum light level, including
 the always-rainbow option.
 
@@ -238,10 +349,39 @@ ordinary mouse/stick aiming by themselves.
 
 ### DualShock 3 motion
 
-A DualShock 3 measures yaw directly. To use estimated pitch and roll as well,
-enable **Gyro > DualShock 3 motion > Estimate pitch and roll** in its profile.
-Your selected gyro mode and activation settings still apply. Quick hand
-movements can affect the estimate because it uses the accelerometer.
+A DualShock 3 measures yaw directly. For vertical aiming and roll, enable
+**Gyro > DualShock 3 motion > Estimate pitch and roll** in the active profile.
+This works in DsHidMini **SXS** and **DS4Windows-compatible (DS4W)** modes
+over USB or Bluetooth when the driver supplies accelerometer readings.
+DS4W appears as **DualShock 3 (DS4 Emulation)** in DS4Windows. You can keep
+your current emulated output.
+
+To check vertical aiming, choose **Mouse** as the gyro output, hold any
+assigned activation button and tilt the controller gently up and down.
+The pointer should move while you tilt and settle when you stop.
+Quick pushes can affect the estimate. If the driver supplies no motion
+readings in DS4W mode, try SXS and reconnect the controller.
+
+- **Motion smoothing** averages estimated pitch and roll over 0–250 ms.
+  The default is **120 ms**. Increase it for steadier aiming or lower it for
+  quicker corrections. **Reset** restores 120 ms. Set it to 0 to bypass
+  this extra smoothing.
+- **Reduce smoothing during fast movements** is on by default. Quick
+  turns use a shorter 16 ms window. The option becomes available
+  above 16 ms. Turn it off to use the same window at every speed.
+
+Both settings are saved per profile. Neither changes measured yaw, raw
+sensor data or motion on other controllers.
+
+In DsHidMini **SXS** mode, DS4Windows accounts for the yaw direction used
+by DsHidMini 3.15 and later. If you previously inverted horizontal aiming
+to compensate, try turning that inversion off. You can check the direction
+by holding the controller flat and turning it left and right. You do not
+need to enable **Estimate pitch and roll** for this test.
+
+With a physical DualShock 3 in DsHidMini **SXS** mode and **DualShock 3**
+emulated output, DS4Windows also passes the physical motion readings to the
+virtual controller for software that reads them.
 
 ### Stick-based gyro activation
 
@@ -289,6 +429,10 @@ you use it.
 Choose **Generic Joystick** under **Emulated controller** to configure axis
 layout, trigger behaviour and numbered button assignments. See the
 [Generic Joystick setup guide](directinput-preview-guide.md).
+
+Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
+to preview the motors at the profile's current rumble strength. Changes to the
+strength apply while a test is running.
 
 ### DualShock 3 output pressure
 

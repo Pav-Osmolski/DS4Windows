@@ -14,11 +14,8 @@ Final prompt:
 `blue-tile.webp` is a small web export of the supplied Blue Tile sidebar icon;
 the application's original PNG is unchanged.
 
-Screenshots in `docs/images/site/` are actual application captures, not generated
-UI illustrations. Pav-Osmolski supplied the complete replacement set of 26 WebP
-captures on 28 October 2026. They are copied unchanged from the maintainer's
-`Updates/Assets/Screenshots/WEBP/` collection and cover the main pages, individual
-Profile Editor sections, Controller info, Hotkeys & About and the expanded footer.
-These replace the older 19–20 October captures, including the PR #56 test-build
-images. The [gallery](../../docs/screenshots.md) uses every supplied capture;
-relevant guides also embed the images beside their instructions.
+The maintainer supplies the application captures in `docs/images/site/` as WebP
+files from `Updates/Assets/Screenshots/WEBP/`. The
+[gallery](../../docs/screenshots.md) includes the main pages, Profile Editor
+sections and dialogs. Guides also place the relevant captures beside their
+instructions.

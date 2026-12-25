@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即檢查更新</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>更新後自動重新開啟 DS4Windows</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>在應用程式內成功更新後，如果不需要重新啟動 Windows，將重新開啟 DS4Windows。</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>在 DS4Windows 啟動時檢視更新</value>
   </data>
@@ -384,7 +390,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>現實世界的校準</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>虛擬控制器無法啟動(錯誤 {0})。開啟設定 &gt; 控制器,然後選擇安裝 / 修復 VIIPER。</value>
+    <value>無法啟動虛擬控制器（錯誤 {0}）。開啟「設置 &gt; 元件」，然後選取「安裝 / 修復 VIIPER」。請查看記錄以瞭解詳情。</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>無線設備的數據完整性檢查失敗。 關閉設備。</value>
@@ -630,10 +636,13 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>支援Switch Pro控制器</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>複製</value>
+    <value>第三方 DS4 相容模式</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>如果第三方 DS4 的震動或光條無法正常運作，請試用此選項。Sony 控制器請保持關閉。</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>更改一些用於非索尼 DS4 控制器的旗幟,它可能會修復對某些第三方 DS4 克隆的 ⁇ 聲和燈欄的支援</value>
+    <value>Copycat 會變更此控制器透過 USB 和藍牙接收效果的方式，並停用藍牙音訊和光條閃爍指令。</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>黑暗</value>
@@ -831,7 +840,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>觸控</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>需要支援的 VIIPER 和 USB/IP 版本。開啟設定 &gt; 控制器,然後選擇安裝 / 修復 VIIPER。</value>
+    <value>需要使用支援的 VIIPER 和 USB/IP 版本。開啟「設置 &gt; 元件」，然後選取「安裝 / 修復 VIIPER」。</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>絕對的老鼠</value>
@@ -4159,6 +4168,9 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER設定需要注意</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>請在「設定檔編輯器 &gt; 進階 &gt; 音訊」中調高喇叭音量。</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>控制器揚聲器模糊或音量為零。檢查配置檔案編輯器 &gt; 高階 &gt; 音訊和控制器模糊按鈕。</value>
   </data>
@@ -6761,6 +6773,12 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>選擇顏色</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>變更會立即預覽。</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>即時 X/Y 輸入與輸出。</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>略過延遲的控制器音訊與觸覺回饋</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>發生停頓後，略過已延遲的揚聲器音訊與波形觸覺回饋。關閉此選項可恢復先前的播放方式。請先按一下「停止」，再按一下「開始」，以套用變更。</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>維持藍牙控制器在 Game Bar 中的輸入</value>
   </data>
@@ -6796,6 +6814,11 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>使用 Windows 輸入</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>管理共用驅動程式…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>複製元件診斷資訊</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense 直通</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>動作平滑</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>數值越高，瞄準越穩。數值越低，反應越快。設為 0 可關閉平滑。</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>快速移動時減少平滑</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>使用 DualShock 3 的加速度計，向上、向下或向兩側傾斜控制器即可平穩瞄準。</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>陀螺儀死區</value>
   </data>
@@ -6976,6 +6999,9 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>背面檢視</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>按兩下對應項目以變更其動作。</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>在清單中編輯</value>
   </data>
@@ -7034,4 +7060,232 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>關閉</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>偵測使用 DsHidMini 等相容驅動程式的實體 DualShock 3 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 DualShock 4 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 DualSense 和 DualSense Edge 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>偵測透過 USB 或 Bluetooth 連線的 Nintendo Switch 2 GameCube 控制器，並允許重新對應按鍵。</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>偵測初代 Nintendo Switch 的 Joy-Con，並允許個別或成對重新對應按鍵。</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>此控制器下次連線時點亮 HOME 鍵。</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>記錄輸入報告之間的間隔和模擬輸出的時序。可從記錄頁面複製摘要。</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>自訂概覽</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>韌體更新…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>請在實體控制器所連線的裝置上檢查韌體更新。</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>無法開啟韌體更新工具或說明。</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>控制器頁首</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>顯示目前設定檔選擇器</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>頁尾按鈕</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>開啟音訊觸覺回饋</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>開啟控制器讀數</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>強度</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>陀螺儀搖桿最大區</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>啟用方式：{0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>自動設定檔：{0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>暫時設定檔：{0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>在編輯器中開啟目前的設定檔以變更這些設定。</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>藍牙控制器自動關閉</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>跟隨設定檔</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>全域</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>為所有設定檔中支援的藍牙控制器設定統一的閒置逾時。全域模式下設為 0 分鐘可停用自動關閉。</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>閒置逾時（分鐘）</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>全域藍牙控制器自動關閉設定優先。</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>音訊觸覺回饋模式</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>在 {0} 時關閉</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>即時輸入無法使用</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>關閉模式</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>無法儲存藍牙控制器自動關閉設定。</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>滑鼠敏感性</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>按下觸控板左側</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>按下觸控板右側</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>設定 DS4Windows 如何使用控制器的動作輸入。</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER 和 USB/IP 為遊戲提供可辨識的虛擬控制器。安裝或修復時，Windows 會要求系統管理員核准。</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>連接控制器</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>使用 USB 連接時，請使用支援資料傳輸的連接線。如果控制器未顯示，請在裝置選項中確認已啟用該控制器類型。</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>使用藍牙時，請先讓控制器進入配對模式，再開啟 Windows 藍牙設定。部分 Nintendo 控制器需透過 DS4Windows 配對。請參閱入門指南，查看適用於您控制器型號的步驟。</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>開啟「設置 → 元件」，查看還原 USB/IP 的下一個步驟。</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>安裝 HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>安裝 FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>已安裝</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>無法取得狀態</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>已取消系統管理員核准。</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>驅動程式已安裝。請重新啟動 Windows 以完成設定。</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>驅動程式已安裝。請停止並重新啟動控制器服務以使用該驅動程式。</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>可攜式實驗室中無法安裝驅動程式。</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>虛擬控制器輸出已依使用者選擇暫停</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER 已就緒</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>需要設定 VIIPER 和 usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>播放路由</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>選擇「遊戲音訊」以播放傳送到虛擬控制器的聲音，或選擇 Windows 音訊輸出以串流該裝置播放的所有聲音。</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>藍牙喇叭音訊處理</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>舊版麥克風路由</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>選取的音訊目標靜音時，靜音指示燈會亮起。</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>未偵測到</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>已暫停</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>此控制器沒有專屬選項。</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>卡片版面配置</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>自適應</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 欄</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 欄</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>重新排列卡片</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>左欄</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>右欄</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>鎖定卡片位置</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>拖曳以移動卡片</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>方塊表示加速度輸入，圓環表示 X/Z 輸出。陀螺儀和 Y 軸僅顯示輸入。</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>彩色方塊表示輸入，灰色方塊表示設定檔的輸出。紅色表示死區和漂移。</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z 輸入和設定檔輸出</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>以 SXS 模式連接 DualShock 3 即可查看按鍵壓力。</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>比較</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>比較設定檔</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>建立設定檔</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>編輯所選設定檔</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>複製所選設定檔</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>重新命名所選設定檔</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>刪除所選設定檔</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>原廠預設值</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>僅顯示差異</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>尋找重複項目</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>複製差異</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>交換設定檔</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>差異</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>設定相同</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>找不到重複項目</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>無法比較</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>已複製</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>無法複製。請再試一次。</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>使用位置</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>滑動切換</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>所有動作都已安裝。未進行任何變更。</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>要匯入 {0} 個新動作嗎？列有這些動作名稱的設定檔可以立即執行這些動作，包括巨集和程式。請只匯入信任的檔案。</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>現有動作的指派保持不變。請檢查並手動選取已重新命名的副本。</value></data>
+  <data name="Migrate" xml:space="preserve"><value>移轉</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>從 DS4Windows 移轉</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>選擇包含 Profiles 和 Actions.xml 的舊資料夾。名稱衝突的設定檔將重新命名。</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>控制器與設定檔的關聯</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>控制器設定</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>視窗和通知設定</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>預覽</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>請選擇其他資料夾。</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>已略過</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>已保留</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>新增</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>缺少的動作</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>檢查</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>程式無法使用</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>請檢查檔案並重新預覽。</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>沒有可匯入的項目</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>請只匯入可信任的檔案。設定檔可能會立即執行巨集和程式。</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>移轉完成。備份資料夾</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>僅顯示已啟用的動作</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>此設定檔未啟用任何動作。</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>啟用電量提醒</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>本機多人遊戲</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>依輸入插槽選擇輸出</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>停止並啟動 DS4Windows 以套用變更。已儲存的設定檔與已停用的輸出維持不變。</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>輸入插槽 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>輸入插槽 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>使用設定檔設定</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>控制器測試</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>依偵測順序顯示 Windows 裝置。A = 軸，POV = 方向帽。</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>未偵測到相容裝置。</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput 最多支援四個控制器。若有更多玩家且遊戲支援，請嘗試 DualShock 4 或 Generic Joystick。</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB 麥克風</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB 控制器音訊</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>啟用麥克風</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>啟用音訊裝置</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>錄音裝置已停用。請啟用以轉送控制器麥克風的聲音。</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>播放裝置已停用。即使使用耳機，觸覺回饋仍需要此裝置。</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>請啟用播放裝置以使用控制器音訊。</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>觸覺回饋需要四聲道。請檢查 Windows 播放格式。</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>裝置已中斷連線，請重新連接。</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>找不到裝置。請重新連接控制器並檢查 Windows 音效設定。</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>有多個相符裝置。請檢查 Windows 音效設定。</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>請在 Windows 音效設定中檢查此裝置。</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>已啟用裝置，正在重試控制器音訊。</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>無法啟用裝置。請檢查 Windows 音效設定。</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>調整搖桿從中心推向邊緣時的反應。</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>選擇要觸發的動作，並設定觸發所需的搖桿偏移量。</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>手動或自動調整中心位置，修正搖桿飄移。</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>調整觸控板的指標速度、輕點和捲動設定。</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>選擇在按下觸控板、觸碰觸控板或抬起手指時觸發動作。</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide 未能釋放所有控制器。部分控制器可能仍處於隱藏狀態。</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>控制器 {0} 已連線，但虛擬裝置 {1} 無法使用。</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide 無法隱藏控制器 {0}。遊戲可能會收到重複輸入。</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自動設定檔無法為控制器 {1} 載入「{0}」。</value></data>
 </root>

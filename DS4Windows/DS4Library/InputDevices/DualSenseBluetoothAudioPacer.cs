@@ -172,7 +172,7 @@ namespace DS4Windows.InputDevices
         }
 
         private const string HelperArgument = "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 17;
+        private const int ProtocolVersion = 18;
         private const int PipeConnectTimeoutMilliseconds = 5000;
         private const int HelperReadyTimeoutMilliseconds = 5000;
         private const int HelperStopTimeoutMilliseconds = 3000;
@@ -196,6 +196,8 @@ namespace DS4Windows.InputDevices
             OutboundCommandCapacity + 8;
         private const int MaximumOutboundCommandPayloadLength =
             GameStateAndTemplatePayloadLength;
+        private const int QueuedReportPayloadLength =
+            sizeof(long) + sizeof(int) + sizeof(long) + ReportLength;
         private const int ControlTemplateQueueWaitMilliseconds = 250;
         private const int ControlReportCompletionCapacity = 8;
         private const int InitialEpoch = 1;
@@ -696,6 +698,9 @@ namespace DS4Windows.InputDevices
         public double HelperMaximumNativeSubmissionMilliseconds =>
             Interlocked.Read(ref helperMaximumNativeSubmissionTicks) * 1000.0 /
             Stopwatch.Frequency;
+        internal void SetDerivedAudioMode(AudioHapticsMode? mode) =>
+            realtimeHaptics.DerivedAudioMode = mode;
+
         public long HelperRealtimeHapticsQueueDepth =>
             Interlocked.Read(ref helperRealtimeHapticsQueueDepth);
         public long HelperRealtimeHapticsQueueHighWater =>
@@ -1119,7 +1124,7 @@ namespace DS4Windows.InputDevices
         /// </summary>
         internal bool TryQueueControlReport(byte[] report,
             long hapticsExpiryQpc,
-            out ControlReportCompletionToken token)
+            out ControlReportCompletionToken token, bool refreshLightbar = false)
         {
             token = default;
             if (IsSpeakerAudioReport(report))
@@ -1128,7 +1133,7 @@ namespace DS4Windows.InputDevices
             }
 
             return TryQueueReportCore(report, hapticsExpiryQpc,
-                requiresCompletion: true, out _, out token);
+                requiresCompletion: true, out _, out token, refreshLightbar);
         }
 
         /// <summary>
@@ -1147,7 +1152,8 @@ namespace DS4Windows.InputDevices
 
         private bool TryQueueReportCore(byte[] report, long hapticsExpiryQpc,
             bool requiresCompletion, out long reportId,
-            out ControlReportCompletionToken completionToken)
+            out ControlReportCompletionToken completionToken,
+            bool refreshLightbar = false)
         {
             reportId = 0;
             completionToken = default;
@@ -1180,8 +1186,7 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
 
-                const int payloadLength = sizeof(long) + sizeof(int) +
-                    sizeof(long) + ReportLength;
+                int payloadLength = QueuedReportPayloadLength + (refreshLightbar ? 1 : 0);
                 if (!TryCreateOutboundCommandLocked(MessageKind.QueueReport,
                     payloadLength, out OutboundCommand command, reportId))
                 {
@@ -1196,6 +1201,8 @@ namespace DS4Windows.InputDevices
 
                 BuildQueuePayloadInto(reportId, currentEpoch,
                     hapticsExpiryQpc, report, command.Payload.Buffer);
+                if (refreshLightbar)
+                    command.Payload.Buffer[QueuedReportPayloadLength] = 1;
                 outstandingReports.Add(reportId, 0);
                 if (!outboundCommands.TryEnqueue(command))
                 {
@@ -1210,10 +1217,10 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
                 // Admission, not a caller's attempted write, invalidates the
-                // old local-trigger proof. Use the queue-owned copy: a reset
+                // old local state proof. Use the queue-owned copy: a reset
                 // can restore native state before an identical local effect
                 // is requested again, and that request must reach the helper.
-                InvalidateLocalTriggerProofLocked(command.Payload.Buffer.AsSpan(
+                InvalidateLocalStateProofLocked(command.Payload.Buffer.AsSpan(
                     sizeof(long) + sizeof(int) + sizeof(long) +
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStatePayloadLength));
@@ -1441,6 +1448,10 @@ namespace DS4Windows.InputDevices
                         ReleaseRemovedOutboundCommandsLocked(removedCount);
                         Buffer.BlockCopy(command.Payload.Buffer, sizeof(long),
                             latestTemplate, 0, ReportLength);
+                        // A media interval may have changed the LED since the last
+                        // idle write. Do not suppress the next idle transition.
+                        InvalidateMuteLedProofLocked(latestTemplate.AsSpan(
+                            DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset));
                         latestTemplateHapticsExpiryQpc = hapticsExpiryQpc;
                         outboundAvailable.Set();
                         return true;
@@ -1684,13 +1695,24 @@ namespace DS4Windows.InputDevices
             return true;
         }
 
-        private void InvalidateLocalTriggerProofLocked(ReadOnlySpan<byte> admittedState)
+        private void InvalidateMuteLedProofLocked(ReadOnlySpan<byte> state)
         {
-            // A validity-masked delta on the opposite trigger (or a steady
-            // light/audio report) cannot replace the cached local command.
-            // Do not filter, merge, or deduplicate the admitted native delta.
-            if (latestControllerStateAvailable &&
-                (admittedState[0] & latestControllerState[0] & 0x0C) != 0)
+            if (latestControllerStateAvailable && (state[1] & latestControllerState[1] & 0x01) != 0 &&
+                state[8] != latestControllerState[8])
+                latestControllerStateAvailable = false;
+        }
+
+        private void InvalidateLocalStateProofLocked(ReadOnlySpan<byte> admittedState)
+        {
+            InvalidateMuteLedProofLocked(admittedState);
+            if (!latestControllerStateAvailable) return;
+
+            bool replacesTrigger = (admittedState[0] & latestControllerState[0] & 0x0C) != 0;
+            bool replacesLightbar = (latestControllerState[1] & 0x04) != 0 &&
+                ((admittedState[1] & 0x08) != 0 ||
+                 (admittedState[1] & 0x04) != 0 &&
+                 !admittedState.Slice(44, 3).SequenceEqual(latestControllerState.AsSpan(44, 3)));
+            if (replacesTrigger || replacesLightbar)
                 latestControllerStateAvailable = false;
         }
 
@@ -1857,7 +1879,7 @@ namespace DS4Windows.InputDevices
                     return false;
                 }
 
-                InvalidateLocalTriggerProofLocked(command.Payload.Buffer.AsSpan(0, stateLength));
+                InvalidateLocalStateProofLocked(command.Payload.Buffer.AsSpan(0, stateLength));
 
                 Buffer.BlockCopy(quiescentTemplate,
                     DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
@@ -3046,14 +3068,17 @@ namespace DS4Windows.InputDevices
                 public long Id;
                 public int Epoch;
                 public long HapticsExpiryQpc;
+                public bool RefreshLightbar;
                 public readonly byte[] Report = new byte[ReportLength];
 
                 public void Reset(long id, int epoch,
-                    long hapticsExpiryQpc, byte[] source, int sourceOffset)
+                    long hapticsExpiryQpc, byte[] source, int sourceOffset,
+                    bool refreshLightbar)
                 {
                     Id = id;
                     Epoch = epoch;
                     HapticsExpiryQpc = hapticsExpiryQpc;
+                    RefreshLightbar = refreshLightbar;
                     Buffer.BlockCopy(source, sourceOffset, Report, 0,
                         ReportLength);
                 }
@@ -3168,6 +3193,8 @@ namespace DS4Windows.InputDevices
             internal Action BeforeMediaPhysicalWriteTestHook = null;
             internal Action BeforeNativeCommandCreditProbeTestHook = null;
             private bool HasPendingControllerState => pendingControllerStateAvailable || nativeCommands.Count != 0;
+            private readonly byte[] controllerStateWire = new byte[
+                DualSenseBluetoothPhysicalOutputSequence.ControllerStatePayloadLength];
             private readonly byte[] controllerStatePresentation = new byte[
                 DualSenseBluetoothPhysicalOutputSequence.
                     ControllerStatePayloadLength];
@@ -3492,9 +3519,9 @@ namespace DS4Windows.InputDevices
 
             private void ReceiveQueuedReport(byte[] payload, int payloadLength)
             {
-                int expectedLength = sizeof(long) + sizeof(int) + sizeof(long) +
-                    ReportLength;
-                if (payloadLength != expectedLength)
+                bool refreshLightbar = payloadLength == QueuedReportPayloadLength + 1 &&
+                    payload[QueuedReportPayloadLength] == 1;
+                if (payloadLength != QueuedReportPayloadLength && !refreshLightbar)
                 {
                     throw new InvalidDataException(
                         "Invalid queued DualSense report payload length.");
@@ -3524,7 +3551,7 @@ namespace DS4Windows.InputDevices
                     }
 
                     report.Reset(id, epoch, hapticsExpiryQpc, payload,
-                        sizeof(long) + sizeof(int) + sizeof(long));
+                        sizeof(long) + sizeof(int) + sizeof(long), refreshLightbar);
                     // Every queued speaker report already contains the current
                     // control/haptics snapshot. Make it the presentation
                     // template atomically with queue admission so the parent
@@ -4156,8 +4183,13 @@ namespace DS4Windows.InputDevices
                                     physicalStateTransitionBackup);
                                 physicalStateTransitionFilter.Filter(
                                     controllerStatePresentation, 0);
+                                // Keep the accepted game tuple available for Mix,
+                                // retry and capture loss. Only mask the wire copy.
+                                controllerStatePresentation.CopyTo(controllerStateWire, 0);
+                                DualSensePhysicalOutputSnapshot.ApplyAudioHaptics(
+                                    controllerStateWire, 0, realtimeHaptics.DerivedAudioMode);
                                 physicalOutputSequence.PrepareControllerState(
-                                    controllerStatePresentation,
+                                    controllerStateWire,
                                     controllerStateTemplateSnapshot,
                                     controllerStateReport);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
@@ -4806,10 +4838,14 @@ namespace DS4Windows.InputDevices
                                     ControllerStateSourceOffset,
                                 physicalStatePayloadBackup, 0,
                                 physicalStatePayloadBackup.Length);
+                            DualSensePhysicalOutputSnapshot.ApplyAudioHaptics(
+                                item.Report, DualSenseBluetoothPhysicalOutputSequence.ControllerStateSourceOffset,
+                                realtimeHaptics.DerivedAudioMode);
                             physicalStateTransitionFilter.Filter(
                                 item.Report,
                                 DualSenseBluetoothPhysicalOutputSequence.
-                                    ControllerStateSourceOffset);
+                                    ControllerStateSourceOffset,
+                                refreshLightbar: item.RefreshLightbar);
 
                             bool transportFault;
                             bool accepted;

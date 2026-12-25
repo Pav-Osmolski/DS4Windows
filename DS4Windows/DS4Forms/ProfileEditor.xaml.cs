@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -125,6 +124,7 @@ namespace DS4WinWPF.DS4Forms
         internal ProfileEditor(int device, int controllerContextDevice, Action<string> timingPhase)
         {
             InitializeComponent();
+            mappingTilesButton.IsChecked = Global.ShowMappingTiles;
             timingPhase?.Invoke("editor XAML and deferred templates loaded");
 
             deviceNum = device;
@@ -1351,6 +1351,7 @@ namespace DS4WinWPF.DS4Forms
             Closed += ProfileEditor_Closed;
             profileSettingsVM.JoyConPresentationChanged += JoyConPresentationChanged;
             profileSettingsVM.MainColorEdited += PreviewMainLightbarColor;
+            profileSettingsVM.RumbleBoostChanged += RefreshRumblePreview;
 
             profileSettingsVM.LSDeadZoneChanged += UpdateReadingsLsDeadZone;
             profileSettingsVM.RSDeadZoneChanged += UpdateReadingsRsDeadZone;
@@ -1368,6 +1369,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void UnregisterEvents()
         {
+            profileSettingsVM.RumbleBoostChanged -= RefreshRumblePreview;
             if (gyroOutModeCombo != null) gyroOutModeCombo.SelectionChanged -= GyroOutModeCombo_SelectionChanged;
             if (outConTypeCombo != null) outConTypeCombo.SelectionChanged -= OutConTypeCombo_SelectionChanged;
             mappingListBox.SelectionChanged -= MappingListBox_SelectionChanged;
@@ -2111,7 +2113,8 @@ namespace DS4WinWPF.DS4Forms
             else
             {
                 currentProfile = null;
-                PresetOptionWindow presetWin = new PresetOptionWindow();
+                var presetWin = new PresetOptionWindow();
+                if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
                 presetWin.SetupData(deviceNum);
                 presetWin.ShowDialog();
                 if (presetWin.Result == MessageBoxResult.Cancel)
@@ -2597,6 +2600,17 @@ namespace DS4WinWPF.DS4Forms
                 profileSettingsVM.HeavyRumbleActive, strength);
         }
 
+        private void RefreshRumblePreview(object sender, EventArgs e)
+        {
+            if (!profileSettingsVM.LightRumbleActive &&
+                !profileSettingsVM.HeavyRumbleActive) return;
+
+            DS4Device device = ResolveControllerContext(profileSettingsVM.Device,
+                triggerPreviewDeviceIndex);
+            if (device != null)
+                PublishRumblePreview(device, ResolvePreviewRumbleBoost(device));
+        }
+
         private int ResolvePreviewRumbleBoost(DS4Device device)
         {
             return device is DualSenseDevice &&
@@ -2923,9 +2937,9 @@ namespace DS4WinWPF.DS4Forms
 
         internal void RefreshSpecialActionView()
         {
-            // The collection owns the persisted display order. A second sort
-            // hides moves and makes displayed and collection indexes disagree.
-            CollectionViewSource.GetDefaultView(specialActionsVM.ActionCol).SortDescriptions.Clear();
+            specialActionsVM.ShowEnabledOnly = false;
+            specialActionsVM.SetEnabledSort(null);
+            foreach (var column in specialActionsLV.Columns) column.SortDirection = null;
         }
 
         private void MoveActionUp_Click(object sender, RoutedEventArgs e) => MoveAction(-1);
@@ -2943,10 +2957,26 @@ namespace DS4WinWPF.DS4Forms
         {
             e.Handled = true;
             var selected = specialActionsVM.CurrentSpecialActionItem;
-            bool descending = e.Column.SortDirection == ListSortDirection.Ascending;
+            var previous = e.Column.SortDirection;
             foreach (var column in specialActionsLV.Columns) column.SortDirection = null;
-            specialActionsVM.SortActions(e.Column.SortMemberPath, descending);
-            e.Column.SortDirection = descending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            if (e.Column.SortMemberPath == nameof(SpecialActionItem.Active))
+            {
+                ListSortDirection? direction = previous switch
+                {
+                    null => ListSortDirection.Descending,
+                    ListSortDirection.Descending => ListSortDirection.Ascending,
+                    _ => null
+                };
+                specialActionsVM.SetEnabledSort(direction);
+                e.Column.SortDirection = direction;
+            }
+            else
+            {
+                specialActionsVM.SetEnabledSort(null);
+                bool descending = previous == ListSortDirection.Ascending;
+                specialActionsVM.SortActions(e.Column.SortMemberPath, descending);
+                e.Column.SortDirection = descending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            }
             specialActionsLV.SelectedItem = selected;
         }
 
@@ -3189,6 +3219,38 @@ namespace DS4WinWPF.DS4Forms
             Global.CacheProfileCustomsFlags(profileSettingsVM.Device);
         }
 
+        private void ControllerMapHeader_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            // Reserve enough space for the heading and a readable two-line description.
+            const double headingWidth = 160, gap = 12, pickerWidth = 218;
+            bool stacked = e.NewSize.Width < headingWidth + gap + pickerWidth;
+            Grid.SetColumnSpan(controllerMapHeading, stacked ? 2 : 1);
+            controllerMapHeading.Margin = stacked ? new Thickness(0, 0, 0, 8) : new Thickness(0, 0, gap, 0);
+            Grid.SetRow(controllerDiagramSelector, stacked ? 1 : 0);
+            Grid.SetColumn(controllerDiagramSelector, stacked ? 0 : 1);
+            Grid.SetColumnSpan(controllerDiagramSelector, stacked ? 2 : 1);
+            controllerDiagramSelector.Width = Math.Min(pickerWidth, e.NewSize.Width);
+            controllerDiagramSelector.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
+        }
+
+        private void MappingTilesButton_Changed(object sender, RoutedEventArgs e)
+        {
+            bool tiles = mappingTilesButton.IsChecked == true;
+            Global.ShowMappingTiles = tiles;
+            if (tiles)
+                mappingListBox.ItemsPanel = (ItemsPanelTemplate)FindResource("MappingTilesPanel");
+            else
+                mappingListBox.ClearValue(ItemsControl.ItemsPanelProperty);
+
+            // The old panel still owns scrolling until WPF applies the new template.
+            if (mappingListBox.SelectedItem != null)
+                Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+                {
+                    if (mappingListBox.SelectedItem is { } selected)
+                        mappingListBox.ScrollIntoView(selected);
+                });
+        }
+
         private void MappingListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton != MouseButton.Left)
@@ -3224,7 +3286,10 @@ namespace DS4WinWPF.DS4Forms
         }
 
         private void AxisReadingsToggle_Changed(object sender, RoutedEventArgs e)
-            => RefreshControllerReadingsPresentation();
+        {
+            Global.ShowAxisReadings = axisReadingsToggle.IsChecked == true;
+            RefreshControllerReadingsPresentation();
+        }
 
         private void AxisContentArea_SizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -3351,7 +3416,8 @@ namespace DS4WinWPF.DS4Forms
         {
             sidebarTabControl.SelectedIndex = 0;
 
-            PresetOptionWindow presetWin = new PresetOptionWindow();
+            var presetWin = new PresetOptionWindow();
+            if (Window.GetWindow(this) is { IsLoaded: true } owner) presetWin.Owner = owner;
             presetWin.SetupData(deviceNum);
             presetWin.ToPresetsScreen();
             presetWin.DelayPresetApply = true;
@@ -3383,6 +3449,11 @@ namespace DS4WinWPF.DS4Forms
         private void ApplyBtn_Click(object sender, RoutedEventArgs e)
         {
             ApplyProfileStep();
+        }
+
+        private void ResetDs3Smoothing_Click(object sender, RoutedEventArgs e)
+        {
+            profileSettingsVM.Ds3MotionSmoothingMs = DS3PitchRollEstimator.DefaultSmoothingMs;
         }
 
         private void GyroCalibration_Click(object sender, RoutedEventArgs e)
@@ -3577,11 +3648,9 @@ namespace DS4WinWPF.DS4Forms
 
         private void CalibrateStick_OnClick(object sender, RoutedEventArgs e)
         {
-            if (deviceNum == 8)
+            if (mappingReadingsSource == null)
             {
-                MessageBox.Show(global::DS4Windows.UiText.Get("Stick recalibration is only available if the profile editor is opened ") +
-                                global::DS4Windows.UiText.Get("with the Edit button next to the controller you want to recalibrate in the main ") +
-                                "window.",
+                MessageBox.Show(global::DS4Windows.UiText.Get("Connect a controller, then reopen this editor."),
                     "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -3595,7 +3664,7 @@ namespace DS4WinWPF.DS4Forms
                 _ => throw new IndexOutOfRangeException(global::DS4Windows.UiText.Get("Wrong stick index. Must be 0 for left or 1 for right."))
             };
 
-            StickCalibrationWindow window = new(stick, deviceNum, profileSettingsVM)
+            StickCalibrationWindow window = new(stick, mappingReadingsDevice, mappingReadingsSource, profileSettingsVM)
             {
                 Owner = Application.Current.MainWindow,
             };
@@ -3619,21 +3688,42 @@ namespace DS4WinWPF.DS4Forms
 
         private void ImportSpecialActions_OnClick(object sender, RoutedEventArgs e)
         {
+            ImportActions(specialActionsVM);
+        }
+
+        internal static void ImportActions(SpecialActionsListViewModel viewModel = null)
+        {
             var dialog = new OpenFileDialog { Filter = global::DS4Windows.UiText.FileFilter("DS4Windows Special Actions (*.xml)|*.xml"), Multiselect = false };
             if (dialog.ShowDialog() != true) return;
             try
             {
-                using var input = File.OpenRead(dialog.FileName);
-                var imported = SpecialActionImport.Read(input, Global.GetActions().Select(a => a.name));
-                if (MessageBox.Show(global::DS4Windows.UiText.Format("Import {0} actions? Existing actions are kept. Duplicate names receive an imported suffix. Imported actions remain disabled until you enable them for a profile.", imported.Count),
-                    "DS4Windows", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
-                specialActionsVM.ExportEnabledActions();
-                SpecialActionImport.SaveMerged(System.IO.Path.Combine(Global.appdatapath, "Actions.xml"), Global.GetActions(), imported);
-                Global.LoadActions();
-                for (int i = 0; i < Global.TEST_PROFILE_ITEM_COUNT; i++) Global.CacheExtraProfileInfo(i);
-                specialActionsVM.LoadActions(false);
+                SpecialActionImport.Plan plan;
+                using (var input = File.OpenRead(dialog.FileName))
+                    plan = SpecialActionImport.Prepare(input, Global.GetActions(),
+                        Global.ProfileActions.SelectMany(names => names));
+                if (plan.Additions.Count == 0)
+                {
+                    MessageBox.Show(UiText.Get("All actions are already installed. No changes were made."),
+                        "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                string message = UiText.Format("Import {0} new actions? Profiles that list these names can run them immediately, including macros and programs. Only import files you trust.", plan.Additions.Count);
+                if (plan.Renamed.Count > 0)
+                {
+                    message += "\n\n" + UiText.Get("Existing actions keep their assignments. Review and select renamed copies manually.") +
+                        "\n" + string.Join("\n", plan.Renamed.Take(6));
+                    if (plan.Renamed.Count > 6) message += "\n…";
+                }
+                if (MessageBox.Show(message, "DS4Windows", MessageBoxButton.OKCancel,
+                    MessageBoxImage.Warning, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
+
+                SpecialActionImport.SaveMerged(System.IO.Path.Combine(Global.appdatapath, "Actions.xml"), Global.GetActions(), plan.Additions);
+                viewModel?.ExportEnabledActions();
+                Global.AppendImportedActions(plan.Additions);
+                viewModel?.LoadActions(false);
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Xml.XmlException || ex is ArgumentException || ex is FormatException || ex is IndexOutOfRangeException)
+            catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Xml.XmlException || ex is ArgumentException || ex is FormatException || ex is IndexOutOfRangeException)
             {
                 MessageBox.Show(global::DS4Windows.UiText.Get("Actions could not be imported. Existing actions were kept.") + "\n" + ex.Message,
                     "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Warning);

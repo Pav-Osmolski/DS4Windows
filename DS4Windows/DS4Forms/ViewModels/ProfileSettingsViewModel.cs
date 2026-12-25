@@ -62,7 +62,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public IReadOnlyList<FlickCalibrationTriggerChoice> FlickCalibrationTriggerChoices =>
             flickCalibrationTriggerChoices;
 
-        private List<string> gyroTriggerItems = new List<string>()
+        private static readonly List<string> gyroTriggerItems = new()
         {
             "Cross", "Circle", "Square", "Triangle",
             "L1", "L2", "R1", "R2",
@@ -494,10 +494,16 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => Global.LightbarSettingsInfo[device].ds4winSettings.flashType = (byte)value;
         }
 
+        public bool LightbarBatteryAlertEnabled
+        {
+            get => Global.LightbarSettingsInfo[device].ds4winSettings.BatteryAlertEnabled;
+            set => Global.LightbarSettingsInfo[device].ds4winSettings.BatteryAlertEnabled = value;
+        }
+
         public int FlashAt
         {
-            get => Global.LightbarSettingsInfo[device].ds4winSettings.flashAt; //Global.FlashAt[device];
-            set => Global.LightbarSettingsInfo[device].ds4winSettings.flashAt = value;
+            get => Global.LightbarSettingsInfo[device].ds4winSettings.FlashThreshold;
+            set => Global.LightbarSettingsInfo[device].ds4winSettings.FlashThreshold = value;
         }
 
         public string FlashColor
@@ -670,6 +676,29 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public event EventHandler DebouncingMsChanged;
 
+        public int Ds3MotionSmoothingMs
+        {
+            get => Global.Ds3MotionSmoothingMs[device];
+            set
+            {
+                int clamped = Math.Clamp(value, 0, DS3PitchRollEstimator.MaxSmoothingMs);
+                if (clamped == Ds3MotionSmoothingMs) return;
+                Global.Ds3MotionSmoothingMs[device] = clamped;
+                Ds3MotionSmoothingMsChanged?.Invoke(this, EventArgs.Empty);
+                CanAdaptDs3SmoothingChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public event EventHandler Ds3MotionSmoothingMsChanged;
+        public bool CanAdaptDs3Smoothing => Ds3MotionSmoothingMs > DS3PitchRollEstimator.FastWindowMs;
+        public event EventHandler CanAdaptDs3SmoothingChanged;
+
+        public bool Ds3AdaptiveSmoothing
+        {
+            get => Global.Ds3AdaptiveSmoothing[device];
+            set => Global.Ds3AdaptiveSmoothing[device] = value;
+        }
+
         public bool UseDs3PitchRollSim
         {
             get => Global.UseDs3PitchRollSim[device];
@@ -679,8 +708,15 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public int RumbleBoost
         {
             get => Global.RumbleBoost[device];
-            set => Global.RumbleBoost[device] = (byte)value;
+            set
+            {
+                if (Global.RumbleBoost[device] == value) return;
+                Global.RumbleBoost[device] = (byte)value;
+                RumbleBoostChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
+
+        public event EventHandler RumbleBoostChanged;
 
         public int RumbleAutostopTime
         {
@@ -1162,6 +1198,8 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler OutputDS4TriggerModeChanged;
+
+        public bool UsesGlobalBluetoothIdleShutdown => Global.DeviceOptions.BluetoothIdleShutdown.UseGlobal;
 
         public bool IdleDisconnectExists
         {
@@ -4492,7 +4530,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         {
             if (editorRetired || discoveryStarted) return;
             discoveryStarted = true;
-            _ = ObserveDiscoveryAsync(RefreshAudioEndpointChoicesAsync);
+            _ = ObserveDiscoveryAsync(() => RefreshAudioEndpointChoicesAsync(false));
             _ = ObserveDiscoveryAsync(() => RefreshUsbPollingAsync(discoveryControllerPath,
                 discoveryVendorId, discoveryProductId));
         }
@@ -4507,10 +4545,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
-        private async System.Threading.Tasks.Task RefreshAudioEndpointChoicesAsync()
+        internal void RefreshEditorAudioDevices() => _ = ObserveDiscoveryAsync(() => RefreshAudioEndpointChoicesAsync(true));
+
+        private async System.Threading.Tasks.Task RefreshAudioEndpointChoicesAsync(bool force)
         {
             if (editorRetired) return;
-            await AudioEndpointChoiceCache.RefreshAsync().ConfigureAwait(false);
+            await AudioEndpointChoiceCache.RefreshAsync(force).ConfigureAwait(false);
 
             System.Windows.Threading.Dispatcher dispatcher =
                 Application.Current?.Dispatcher;
@@ -4555,6 +4595,13 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public event EventHandler MicrophoneCaptureEndpointChoicesChanged;
         public event EventHandler MicrophoneOutputEndpointChoicesChanged;
+
+        internal static string DescribeGyroTrigger(int token) =>
+            token == -1 ? global::DS4Windows.UiText.Get("Always On") :
+            (uint)token < gyroTriggerItems.Count &&
+                token != Switch2GyroTriggerTuningTable.AlwaysOnTriggerIndex
+                ? global::DS4Windows.UiText.Get(gyroTriggerItems[token])
+                : global::DS4Windows.UiText.Get("Unsupported trigger");
 
         public void CreateGyroTriggerMenuItems(ContextMenu menu, RoutedEventHandler itemClickHandler)
         {

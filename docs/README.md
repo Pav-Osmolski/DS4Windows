@@ -1,8 +1,9 @@
 # DS4Windows documentation
 
 Guides for the current Windows x64 app. Start with setup, then choose a feature
-or app page below. Screenshots illustrate the interface; their selected options
-are examples, not recommended settings for every controller.
+or app page below. Screenshots use example settings. DS4Windows packages include
+[VIIPER (DS4Windows fork)](https://github.com/Pav-Osmolski/VIIPER) for virtual
+controller output.
 
 ## Start here
 
@@ -10,14 +11,15 @@ are examples, not recommended settings for every controller.
 | --- | --- |
 | Install, connect or update | [Getting started](getting-started.md), including portable setup and profile backups |
 | Choose a physical controller and virtual output | [Compatibility and feature limits](controller-compatibility.md) |
+| Play with five to eight controllers | [Local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers) and [motion for the second group](user-guide.md#motion-for-input-slots-5-to-8) |
 | Fix detection, double input, missing feedback or updates | [Troubleshooting](troubleshooting.md) |
-| Collect information for an issue | [Log and diagnostics](user-guide.md#log-and-diagnostics), including the [XInput controller test](user-guide.md#xinput-controller-test) |
-| Upgrade the bundled backend | [USB/IP upgrade](usbip-upgrade.md): matching USB/IP driver and restart requirements |
+| Collect information for an issue | [Log and diagnostics](user-guide.md#log-and-diagnostics), including the [Controller tester](user-guide.md#controller-tester) |
+| Check driver installation or backend readiness | [Controller/Driver Setup](user-guide.md#controllerdriver-setup) and [USB/IP upgrade](usbip-upgrade.md) |
 
 ## Explore the app
 
-See the [fresh screenshot gallery](screenshots.md) for Profile Editor, Audio
-Haptics, Trigger Lab, Appearance and the Log page.
+See the [screenshot gallery](screenshots.md) for Profile Editor, Audio Haptics,
+Trigger Lab, Settings and the Log page.
 
 ![DS4Windows overview](images/site/overview.webp)
 
@@ -34,6 +36,7 @@ and [Log](user-guide.md#log-and-diagnostics).
 | --- | --- |
 | [Generic Joystick](directinput-preview-guide.md) | DirectInput and WinMM output, axis layouts, trigger modes and game bindings |
 | [Profile Editor](profile-editor.md) | Saving, button mapping, special actions, live readings, axis response, lightbar, touchpad, gyro and Advanced categories |
+| [Controller info](controller-info.md) | Physical and emulated details, reported firmware and links to manufacturer update tools |
 | [Controller audio and game feedback](controller-audio.md) | Native haptics, speakers, headsets, microphones, mute controls and feedback priorities |
 | [Audio Haptics](user-guide.md#audio-haptics) | System/app capture, automatic game following, Mix/Replace and response tuning |
 | [Trigger Lab](user-guide.md#trigger-lab) | Linked/split effects, presets, previews, full-pull actions and returning control to games |
@@ -47,23 +50,18 @@ and [Log](user-guide.md#log-and-diagnostics).
 
 ## Contribute and maintain
 
-Implementation contracts and dated validation records are intended for
-contributors. Use the feature guides above for everyday setup.
-
 - [Contributing](../contributing.md): reporting bugs, proposing changes and documentation rules.
-- [Development](development.md): pinned SDK, build, both test suites, packaging and code layout.
-- [Dependency maintenance](dependency-maintenance.md): Dependabot coverage, lock-file review and manually maintained components.
-- [Branch audit and cleanup record](../BRANCH-AUDIT.md): dated findings across the three forks and recorded cleanup decisions; recheck live branch tips before further cleanup.
-- [Roadmap](roadmap.md): priorities and proposals, rather than a completed-task list.
-- [Build and test audit](build-test-audit.md): measured pipeline costs, improvements and remaining tradeoffs.
-- [Release process](release-process.md): numeric versions, draft builds and Latest publication.
-- [Installer](../installer/README.md) and [installer validation](INSTALLER_VALIDATION_STRATEGY.md).
-- [Translations](dev/translations.md) and [profile schema reference](dev/profile-schema-reference.md).
-- [Technical reference](reference.md), including [Bluetooth audio/haptics](dualsense-bluetooth-audio-haptics.md) and [protocol contracts](protocols/README.md).
-- [Validation archive](validation/README.md): dated tests and investigations.
+- [Development](development.md): build, test, package and preview the documentation site.
+- [Issue triage](issue-triage.md): title conventions, labels and cross-references.
+- [Release process](release-process.md): numeric versions, candidate builds and publication.
+- [Roadmap](roadmap.md): maintenance priorities and proposals.
+
+## Technical records
+
+- [Technical reference](reference.md): implementation guides, installer and maintenance references, and historical design records.
+- [Runtime and protocol contracts](protocols/README.md): controller input, virtual outputs, transport and feedback.
+- [Validation archive](validation/README.md): test guides, dated results and investigations.
 
 Release history belongs in [CHANGELOG.md](../CHANGELOG.md). Keep one canonical
 page per topic, and link directly to it. A dated investigation describes its
 recorded source and hardware; it does not establish the status of a newer build.
-
-- [Controller info](controller-info.md): physical and emulated identity, battery/status and available firmware details.

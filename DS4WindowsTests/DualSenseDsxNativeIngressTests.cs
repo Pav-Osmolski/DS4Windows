@@ -41,6 +41,130 @@ public class DualSenseDsxNativeIngressTests
         finally { device.ReadWaitEv.Dispose(); }
     }
 
+    public static IEnumerable<object[]> SonyOutputs()
+    {
+        foreach (int product in new[] { 0x0CE6, 0x0DF2 })
+        foreach (ConnectionType connection in new[] { ConnectionType.USB, ConnectionType.BT })
+        foreach (var output in Enum.GetValues<OutContType>().Select(t => t.Normalize()).Distinct())
+            yield return new object[] { product, connection, output };
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(SonyOutputs))]
+    public void DerivedAudioFollowsLiveCaptureAcrossOutputs(int product, ConnectionType connection, OutContType output)
+    {
+        var device = CreateDevice(connection, (ushort)product);
+        using var wait = device.ReadWaitEv;
+        using var capture = new DS4Windows.Tests.AudioHapticsSourceBoundaryTests.Fixture(device: device, output: output);
+        var mailbox = Mailbox(device);
+        capture.Set("bluetoothTransportReady", 1);
+        if (connection == ConnectionType.USB)
+            capture.Set("usbProvider", new NAudio.Wave.BufferedWaveProvider(
+                NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(48000, 4)));
+
+        // Run the actual capture and writer gates without opening a physical device.
+        void Tick() => capture.Invoke("PublishStandaloneSonyFrame", false, 0);
+        Tick();
+        Assert.IsNull(mailbox.ReadLatest().DerivedAudioMode);
+        capture.Deliver(capture.Capture);
+        Tick();
+        Assert.AreEqual(AudioHapticsMode.Mix, mailbox.ReadLatest().DerivedAudioMode);
+        capture.Settings.Mode = AudioHapticsMode.Replace;
+        capture.Deliver(capture.Capture);
+        Tick();
+        Assert.AreEqual(AudioHapticsMode.Replace, mailbox.ReadLatest().DerivedAudioMode);
+
+        if (connection == ConnectionType.USB)
+        {
+            var report = Get<byte[]>(device, typeof(DS4Device), "outputReport");
+            device.setRumble(70, 120);
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0, report[1] & 3);
+            Assert.AreEqual(0, report[3] | report[4]);
+            if (output is OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge)
+            {
+                byte[] game = RawNative(0x21, 17);
+                game[1] |= 3;
+                game[3] = 70;
+                byte[] sent = null;
+                device.PhysicalRawOutputWriteTestHook = bytes => { sent = (byte[])bytes.Clone(); return true; };
+                Assert.IsTrue(device.WriteRawOutputReportFromGame(game, 0, game.Length));
+                Assert.AreEqual(DualSenseDevice.PhysicalOutputCommandProcessResult.Published, device.ProcessNextPhysicalOutputCommand());
+                Assert.AreEqual(0, sent[1] & 3);
+                Assert.AreEqual(0, sent[3] | sent[4]);
+                Invoke(device, "PrepareOutReport");
+                Assert.AreEqual(0, report[1] & 3);
+            }
+        }
+        capture.Set("latestFrameTimestamp", 1L);
+        Tick();
+        Assert.IsNull(mailbox.ReadLatest().DerivedAudioMode);
+        if (connection == ConnectionType.USB)
+        {
+            Invoke(device, "PrepareOutReport");
+            var report = Get<byte[]>(device, typeof(DS4Device), "outputReport");
+            Assert.AreEqual(3, report[1] & 3);
+            Assert.AreEqual((byte)70, report[3]);
+        }
+        capture.Deliver(capture.Capture);
+        Tick();
+        Assert.AreEqual(AudioHapticsMode.Replace, mailbox.ReadLatest().DerivedAudioMode);
+        capture.Runtime.Dispose();
+        Assert.IsNull(mailbox.ReadLatest().DerivedAudioMode);
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void WiredLocalRumbleReturnsToAudioHapticsWhenIdle(bool accurate)
+    {
+        var device = CreateDevice(ConnectionType.USB);
+        try
+        {
+            device.UseRumble = true;
+            device.UseAccurateRumble = accurate;
+            var report = Get<byte[]>(device, typeof(DS4Device), "outputReport");
+
+            void AssertAudioHapticsMode()
+            {
+                Invoke(device, "PrepareOutReport");
+                Assert.AreEqual(0, report[1] & 0x03, "USB audio haptics need both rumble mode bits cleared.");
+                Assert.AreEqual(0, report[39] & 0x04, "Improved rumble must also be released.");
+                Assert.AreEqual((byte)0, report[3]);
+                Assert.AreEqual((byte)0, report[4]);
+            }
+
+            AssertAudioHapticsMode();
+            device.setRumble(70, 120);
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03);
+            Assert.AreEqual(accurate ? 0x04 : 0, report[39] & 0x04);
+            Assert.AreEqual((byte)70, report[3]);
+            Assert.AreEqual((byte)120, report[4]);
+
+            device.setRumble(0, 0);
+            AssertAudioHapticsMode();
+
+            device.SetRumblePreview(true, 85, false, 0);
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03);
+            Assert.AreEqual((byte)85, report[3]);
+            device.ClearRumblePreview();
+            AssertAudioHapticsMode();
+
+            var native = RawNative(0x21, 17);
+            native[1] |= 0x03;
+            native[3] = 91;
+            device.PhysicalRawOutputWriteTestHook = _ => true;
+            Assert.IsTrue(device.WriteRawOutputReportFromGame(native, 0, native.Length));
+            Assert.AreEqual(DualSenseDevice.PhysicalOutputCommandProcessResult.Published, device.ProcessNextPhysicalOutputCommand());
+            Invoke(device, "PrepareOutReport");
+            Assert.AreEqual(0x03, report[1] & 0x03, "Idle local rumble must respect the game's native mode.");
+            Assert.AreEqual((byte)91, report[3]);
+        }
+        finally { device.ReadWaitEv.Dispose(); }
+    }
+
     [TestMethod]
     public void UsbPassthruRestoresLatestIndicatorsAfterOffWithoutAnotherApplicationPacket()
     {
@@ -498,11 +622,11 @@ public class DualSenseDsxNativeIngressTests
         Assert.AreEqual(mod, paused.ForLocalTriggerReport().LeftTrigger);
     }
 
-    private static DualSenseDevice CreateDevice(ConnectionType connection)
+    private static DualSenseDevice CreateDevice(ConnectionType connection, ushort product = 0x0CE6)
     {
         var hid = (HidDevice)RuntimeHelpers.GetUninitializedObject(typeof(HidDevice));
         Set(hid, typeof(HidDevice), "_deviceAttributes", new HidDeviceAttributes(
-            new NativeMethods.HIDD_ATTRIBUTES { VendorID = 0x054C, ProductID = 0x0CE6 }));
+            new NativeMethods.HIDD_ATTRIBUTES { VendorID = 0x054C, ProductID = product }));
         var device = new DualSenseDevice(hid, "DSX native underlay regression");
         Set(device, typeof(DS4Device), "conType", connection);
         Set(device, typeof(DS4Device), "outputReport", new byte[connection == ConnectionType.USB ? 64 : 78]);

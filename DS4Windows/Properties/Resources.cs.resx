@@ -74,10 +74,10 @@
     <value>Vždy v módě Rainbow</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Přidělení kontroloru *číslo*</value>
+    <value>Přiřadit ovladači *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Počet baterií: * číslo* %</value>
+    <value>Baterie: *number* %</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Nejlépe se používá s pravou stranou jako funkce myši</value>
@@ -101,7 +101,7 @@
     <value>Nabíjení</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Nabíjení: * číslo* %</value>
+    <value>Nabíjení: *number* %</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Zkontrolujte baterii</value>
@@ -128,13 +128,13 @@
     <value>Propojení...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Edit Profile for Controller *číslo*</value>
+    <value>Upravit profil ovladače *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Vytvořte profil pro ovladače *číslo*</value>
+    <value>Vytvořit profil pro ovladač *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Ovládací prvek *Adresa Mac* byla odstraněna nebo ztraceno připojení</value>
+    <value>Ovladač *Mac address* byl odpojen nebo ztratil spojení</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Kompletní kopírování, prosím restartujte DS4Windows a odstraňte nastavení z adresáře programů</value>
@@ -143,7 +143,7 @@
     <value>Klikněte pro kopírování celé barvy</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Upozornění: Nelze otevřít DS4 *Mac adresu* výhradně.</value>
+    <value>Varování: Zařízení DS4 *Mac address* se nepodařilo otevřít ve výhradním režimu.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>den</value>
@@ -164,10 +164,10 @@
     <value>Odpojený</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Stáhnout *číslo *%</value>
+    <value>Stahování: *number* %</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
-    <value>Download verze *číslo* nyní?</value>
+    <value>Stáhnout verzi *number* nyní?</value>
   </data>
   <data name="DownText" xml:space="preserve">
     <value>dolů</value>
@@ -186,7 +186,7 @@
     <value>Pád zpět</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Zpět na tlačítko *</value>
+    <value>Přejít zpět na *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>5. myš tlačítko dolů</value>
@@ -267,13 +267,13 @@
     <value>Změna jazykového balíčku nabude účinku po restartování aplikace DS4Windows.</value>
   </data>
   <data name="LatencyNotOverTen" xml:space="preserve">
-    <value>latence ovládacího prvku *číslo* je nyní pod 10 ms</value>
+    <value>Latence ovladače *number* je opět pod 10 ms</value>
   </data>
   <data name="LatencyOverTen" xml:space="preserve">
     <value>latence ovládacího prvku {0} přes 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Zahájení programu *</value>
+    <value>Spustit *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Také ztmavnou světlo, pokud je DS4 plně nabitý</value>
@@ -282,7 +282,7 @@
     <value>Nabíjení...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Load * profil *</value>
+    <value>Načíst profil *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>Makro</value>
@@ -324,7 +324,7 @@
     <value>Otevření instalátoru</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Otevřete Nastavení &gt; Ovladače a vyberte možnost Instalace / Oprava VIIPER.</value>
+    <value>Otevřete Nastavení &gt; Součásti a vyberte „Instalace / oprava VIIPER“.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Ostatní lokální soubory budou odstraněny.</value>
@@ -339,7 +339,7 @@
     <value>Nový profil</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Název profilu* nelze obnovit.</value>
+    <value>Profil *Profile name* nelze obnovit.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profilové složky Přemístěno do programového složky</value>
@@ -372,7 +372,7 @@
     <value>Hledání kontrolorů...</value>
   </data>
   <data name="SelectActionTitle" xml:space="preserve">
-    <value>Vyberte akci pro *akce*</value>
+    <value>Vyberte akci pro *action*</value>
   </data>
   <data name="SelectMacro" xml:space="preserve">
     <value>Vyberte si makro</value>
@@ -528,7 +528,7 @@
     <value>Zadejte prosím platné jméno</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Čekání *číslo *ms</value>
+    <value>Počkat *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Bude zůstat</value>

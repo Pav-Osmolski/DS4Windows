@@ -11,6 +11,26 @@ namespace DS4WindowsTests;
 public sealed class ToolTipThemeTests
 {
     [TestMethod]
+    public void TrayHoverHasOneLabelIndependentOfTheShellTooltipText()
+    {
+        OnSta(() =>
+        {
+            using var icon = new H.NotifyIcon.TaskbarIcon();
+            DS4WinWPF.DS4Forms.MainWindow.ConfigureTrayTooltip(icon);
+
+            var tooltip = (ToolTip)icon.TrayToolTip;
+            Assert.AreSame(tooltip, icon.TrayToolTipResolved);
+            Assert.AreEqual("DS4Windows", icon.ToolTipText);
+            Assert.IsFalse(tooltip.HasDropShadow);
+            Assert.IsFalse(tooltip.IsHitTestVisible);
+
+            icon.ToolTipText = string.Empty;
+            Assert.AreSame(tooltip, icon.TrayToolTipResolved);
+            Assert.AreEqual("DS4Windows", tooltip.Content);
+        });
+    }
+
+    [TestMethod]
     [DataRow("DarkTheme")]
     [DataRow("DefaultTheme")]
     public void ThemeAliasRendersContrastingTextInsideTheThemedSurface(string themeName)

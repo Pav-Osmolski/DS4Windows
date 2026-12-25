@@ -11,9 +11,31 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+from language_tokens import boundaries, filenames_intact, slots
+
 ROOT = Path(__file__).resolve().parent.parent
 CULTURES = "ar cs de el es fi fr he hu-HU id it ja ms nl pl pt pt-BR ru sv tr uk-UA vi zh-Hans zh-Hant".split()
-FORMAT = re.compile(r"(?<!\{)\{\d+(?:\s*,\s*-?\d+)?(?::[^{}]*)?\}(?!\})")
+# Labels used by MainWindow.xaml for the repair path.
+SETTINGS = "Settings"
+COMPONENTS = "UI_A150CE2216025931"
+REPAIR = "UI_FB55C412158E8F13"
+
+
+def repair_errors(family, values, labels):
+    keys = (("ViGEmPluginFailure", "ViGEm117MinNeeded", "DriverSetupPausedHelp")
+            if family == "Strings" else ("OpenScpDriver",))
+    settings, components, repair = (labels.get(key, "").casefold() for key in (SETTINGS, COMPONENTS, REPAIR))
+    # Match an actual two-step path, including right-to-left navigation.
+    path = re.compile(re.escape(settings) + r"\s*[>→←]\s*" + re.escape(components))
+    errors = []
+    for key in keys:
+        text = values.get(key, "").casefold()
+        needs_button = key != "DriverSetupPausedHelp"
+        if (not settings or not components or not path.search(text)
+                or (needs_button and (not repair or repair not in text))):
+            errors.append(key)
+    return errors
+
 
 def read(path):
     values = {}
@@ -30,28 +52,54 @@ def validate():
     report, failures = [], []
     neutral_strings = None
     bases = {}
+    labels = {}
     for family, folder in (("Strings", "Translations"), ("Resources", "Properties")):
         directory = ROOT / "DS4Windows" / folder
         base = read(directory / (family + ".resx"))
         bases[family] = base
-        if family == "Strings": neutral_strings = base
+        if family == "Strings":
+            neutral_strings = base
+        for key in repair_errors(family, base, neutral_strings):
+            failures.append(f"{family}:English: incorrect repair path: {key}")
         for culture in CULTURES:
             matches = [p for p in directory.glob(family + ".*.resx") if p.name[len(family) + 1:-5].lower() == culture.lower()]
             if len(matches) != 1:
                 failures.append(f"{family}:{culture}: expected one language pack, got {len(matches)}")
                 continue
             values = read(matches[0])
+            if family == "Strings":
+                labels[culture] = values
+            paths = repair_errors(family, values, labels.get(culture, {}))
             missing = sorted(set(base) - set(values))
             empty = sorted(key for key in base if not values.get(key, "").strip())
-            slots = sorted(key for key in base if sorted(FORMAT.findall(base[key])) != sorted(FORMAT.findall(values.get(key, ""))))
+            placeholders = sorted(key for key in base if slots(base[key]) != slots(values.get(key, "")))
+            files = sorted(key for key in base if not filenames_intact(base[key], values.get(key, "")))
+            edges = sorted(key for key in base if boundaries(base[key]) != boundaries(values.get(key, "")))
             tokens = sorted(key for key, value in values.items() if re.search(r"<\s*x\s*\d+\s*>", value, re.I))
             # Legacy identities remain for binary/API compatibility, but their
             # guidance must describe the current backend in every language.
             repair_keys = ["ViGEmPluginFailure", "ViGEm117MinNeeded", "Welcome.Step1Text"] if family == "Strings" else ["OpenScpDriver", "Step1"]
             obsolete = [key for key in repair_keys if "VIIPER" not in values.get(key, "") or re.search(r"ViGEm|ScpDriver", values.get(key, ""), re.I)]
-            for label, keys in (("missing", missing), ("empty", empty), ("format mismatch", slots), ("unresolved translation token", tokens), ("obsolete repair advice", obsolete)):
-                if keys: failures.append(f"{family}:{culture}: {label}: {', '.join(keys)}")
-            report.append({"family": family, "culture": culture, "required": len(base), "translated_entries": len(set(base) & set(values)), "missing": missing, "empty": empty, "placeholder_errors": slots})
+            checks = (
+                ("missing", missing),
+                ("empty", empty),
+                ("placeholder mismatch", placeholders),
+                ("filename mismatch", files),
+                ("boundary whitespace", edges),
+                ("incorrect repair path", paths),
+                ("unresolved translation token", tokens),
+                ("obsolete repair advice", obsolete),
+            )
+            for label, keys in checks:
+                if keys:
+                    failures.append(f"{family}:{culture}: {label}: {', '.join(keys)}")
+            report.append({
+                "family": family, "culture": culture, "required": len(base),
+                "translated_entries": len(set(base) & set(values)),
+                "missing": missing, "empty": empty, "placeholder_errors": placeholders,
+                "filename_errors": files, "boundary_errors": edges, "repair_path_errors": paths,
+                "unresolved_tokens": tokens, "obsolete_advice": obsolete,
+            })
     catalog = json.loads((ROOT / "utils/localization-interface-catalog.json").read_text(encoding="utf-8"))
     for key, row in catalog.items():
         expected = "UI_" + hashlib.sha256(row["source"].encode()).hexdigest()[:16].upper()

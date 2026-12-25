@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Güncellemeleri Kontrol Et</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Güncellemeden sonra DS4Windows’u otomatik olarak yeniden aç</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Uygulama içinden yapılan güncelleme başarılı olursa ve Windows’un yeniden başlatılması gerekmiyorsa DS4Windows’u yeniden açar.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows Açıldığında Güncellemeleri Kontrol Et</value>
   </data>
@@ -378,7 +384,7 @@ Bu seçenekteki değişiklikler denetleyici bağlandığında geçerli olur.</va
     <value>Gerçek Dünya Kalibrasyonu</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Sanal denetleyici başlatılamadı ( hatası {0}). Ayarlar &gt; Denetleyiciler'i açın ve Install / Repair VIIPER'i seçin.</value>
+    <value>Sanal denetleyici başlatılamadı (hata {0}). Ayarlar &gt; Bileşenler bölümünü açın ve “Yükleme / Onarım VIIPER” seçeneğini seçin. Ayrıntılar için günlüğe bakın.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Kablosuz cihaz için Veri bütünlüğü kontrolleri başarısız oldu. Cihaz Kapatılıyor.</value>
@@ -432,7 +438,7 @@ Bu seçenekteki değişiklikler denetleyici bağlandığında geçerli olur.</va
     <value>Fuzz, analog çubuk hareketinin en düşük birimi sayısını belirler, aktif bölgede, çıktı eşleyicide değiştirildiği şekilde kaydedilmeden önce. Bu ayar sabit bir posizyon koruyamayan eskimiş çubuklar için kullanışlı olabilir. Değer, ham çubuk biriminde ifade edilmiştir.</value>
   </data>
   <data name="StickMaxOutputForceTooltip" xml:space="preserve">
-    <value>Her zaman maksimum çıktı ayarını tercih etmeye zorla. Dairesel çıktı değeri için 100% Maksimum Çıktı ve kısıtlama değerinde kullanışlıdır. </value>
+    <value>Her zaman maksimum çıktı ayarını tercih etmeye zorla. Dairesel çıktı değeri için 100% Maksimum Çıktı ve kısıtlama değerinde kullanışlıdır.</value>
   </data>
   <data name="StickMaxOutputTooltip" xml:space="preserve">
     <value>Bazı durumlarda, analog çubuk çıktısının maksimum çıktı değerini limitlemek kullanışlı olabilir. Maksimum Çıktı analog çubuğun final çıktı değerini kısıtlayabilmeyi sağlar.</value>
@@ -636,10 +642,13 @@ Devre Dışı:
     <value>Switch Pro Denetleyici Desteği</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Taklitçi</value>
+    <value>Üçüncü taraf DS4 uyumluluğu</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Üçüncü taraf DS4’te titreşim veya ışık çubuğu çalışmıyorsa deneyin. Sony kontrolcülerde kapalı bırakın.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Sony olmayan bir DS4 denetleyicisi için kullanılan bazı bayrakları değiştirin. Bu, bazı üçüncü taraf DS4 kopyaları için titreşim ve ışık çubuğu desteğini düzeltebilir.</value>
+    <value>Copycat, bu kontrolcünün USB ve Bluetooth üzerinden efektleri alma biçimini değiştirir. Bluetooth sesini ve ışık çubuğu yanıp sönme komutlarını devre dışı bırakır.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Karanlık</value>
@@ -849,7 +858,7 @@ Devre Dışı:
     <value>Dokunma</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Desteklenen VIIPER ve USB/IP sürümlerini gerektirir. Ayarlar &gt; Kontrolörler'i açın ve VIIPER'i Kurun / Onar'ı seçin.</value>
+    <value>VIIPER ve USB/IP'nin desteklenen sürümleri gereklidir. Ayarlar &gt; Bileşenler bölümünü açın ve “Yükleme / Onarım VIIPER” seçeneğini seçin.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Mutlak Fare</value>
@@ -3276,7 +3285,7 @@ backup için: </value>
     <value>Temayı ve aksan rengini seçin. Windows güncellemelerini otomatik olarak takip edin; Windows kontrast ayarları önceliklidir.</value>
   </data>
   <data name="UI_635661E968564E2C" xml:space="preserve">
-    <value>DS4Windows ve VIIPER'i yeniden başlatın. viper-debug.log'ı bulmak için Open log klasörünü kullanın. Raw paket kayıtları kapalı kalır.</value>
+    <value>Değişikliği uygulamak için DS4Windows ve VIIPER’i yeniden başlatın. viiper-debug.log dosyasını bulmak için günlük klasörünü açın. Ham paket kaydı kapalı kalır.</value>
   </data>
   <data name="UI_635AE219AD13DC71" xml:space="preserve">
     <value>Raporlama Bir Konu</value>
@@ -4176,6 +4185,9 @@ backup için: </value>
   </data>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER setup dikkat gerektirir</value>
+  </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Profil Düzenleyici &gt; Gelişmiş &gt; Ses bölümünden hoparlör sesini artırın.</value>
   </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Kontrolör hoparlörü sessiz veya ses kalitesi sıfır. Profile Editor &gt; Advanced &gt; Audio ve kontrolör sessiz düğmesini kontrol edin.</value>
@@ -6778,6 +6790,12 @@ backup için: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Renk seç</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Değişiklikler hemen önizlenir.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Canlı X/Y girişi ve çıkışı.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Geciken kontrolcü sesini ve dokunsal geri bildirimi atla</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Bir takılmadan sonra geciken hoparlör sesini ve dalga biçimli dokunsal geri bildirimi atlar. Önceki oynatma davranışına dönmek için bu seçeneği kapatın. Değişikliği uygulamak için kontrolcü hizmetini durdurup yeniden başlatın.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Game Bar’da Bluetooth kontrolcü girişini sürdür</value>
   </data>
@@ -6813,6 +6831,11 @@ backup için: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows girişini kullan</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Paylaşılan sürücüleri yönet…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Bileşen tanı bilgilerini kopyala</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense hareket aktarımı</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Hareket yumuşatma</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Yüksek değerler nişanı sabitler. Düşük değerler tepkiyi hızlandırır. Yumuşatmayı kapatmak için 0 seçin.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Hızlı hareketlerde yumuşatmayı azalt</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3 ivmeölçerini kullanarak kontrol cihazını yukarı, aşağı veya yana eğip akıcı bir şekilde nişan alın.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Jiroskop ölü bölgesi</value>
   </data>
@@ -6993,6 +7016,9 @@ backup için: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Arka görünüm</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Eylemi değiştirmek için eşlemeye çift tıklayın.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Listede düzenle</value>
   </data>
@@ -7051,4 +7077,232 @@ backup için: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>DsHidMini gibi uyumlu bir sürücü kullanan fiziksel DualShock 3 kumandalarını algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>DualShock 4 kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>DualSense ve DualSense Edge kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Nintendo Switch 2 GameCube kumandalarını USB veya Bluetooth üzerinden algılar ve düğmelerin yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Orijinal Nintendo Switch Joy-Con kumandalarını algılar ve düğmelerin tek tek veya çift olarak yeniden eşlenmesini sağlar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Bu kumanda bir daha bağlandığında Home düğmesinin ışığını yakar.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Giriş raporları arasındaki süreyi ve emüle edilen çıkışın zamanlamasını kaydeder. Günlük sayfasından bir özet kopyalayabilirsiniz.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Genel Bakışı Özelleştir</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Donanım yazılımı güncellemeleri…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Donanım yazılımı güncellemelerini fiziksel kumandanın bağlı olduğu cihazda kontrol edin.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Donanım yazılımı güncelleme aracı veya yönergeleri açılamadı.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Kontrolcü başlığı</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Etkin profil seçiciyi göster</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kartlar</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Alt bölüm düğmeleri</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Ses Titreşimini aç</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Kontrolcü Okumalarını aç</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Yoğunluk</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Jiroskop çubuğu maksimum bölgesi</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Etkinleştirme: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Otomatik Profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Geçici profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Bu ayarları değiştirmek için etkin profili düzenleyicide açın.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profili izle</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Desteklenen Bluetooth kontrolcüleri için tüm profillerde tek bir boşta kalma süresi ayarlayın. Genel modda otomatik kapatmayı devre dışı bırakmak için 0 dakika kullanın.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Boşta kalma süresi (dakika)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma için genel ayar önceliklidir.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Ses Titreşimi modu</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>{0} sırasında kapalı</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Canlı giriş kullanılamıyor</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Kapatma modu</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Bluetooth kontrolcülerini otomatik kapatma tercihi kaydedilemedi.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>fare hassasiyet</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Dokunmatik yüzeyin sol tarafına tıklama</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Dokunmatik yüzeyin sağ tarafına tıklama</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>DS4Windows’un kontrol cihazının hareketini nasıl kullandığı.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ve USB/IP, oyunların gördüğü sanal oyun kumandasını sağlar. Windows, kurulum veya onarım sırasında yönetici onayı ister.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Oyun kumandası bağla</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB bağlantısı için veri aktarabilen bir kablo kullanın. Kumandanız görünmüyorsa Aygıt Seçenekleri’nde kumanda türünün etkin olduğunu kontrol edin.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth için kumandayı eşleştirme moduna alın ve Windows Bluetooth ayarlarını açın. Bazı Nintendo kumandaları DS4Windows üzerinden eşleştirilir. Modelinize uygun adımlar için başlangıç kılavuzuna bakın.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>USB/IP’yi geri yüklemenin sonraki adımını görmek için Ayarlar → Bileşenler’i açın.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide’ı yükle</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput’ı yükle</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Yüklü</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Durum kullanılamıyor</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Yönetici onayı iptal edildi.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Sürücü yüklendi. Kurulumu tamamlamak için Windows’u yeniden başlatın.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Sürücü yüklendi. Sürücüyü kullanmak için kumanda hizmetini durdurup yeniden başlatın.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Taşınabilir laboratuvarda sürücü kurulumu kullanılamaz.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Sanal kumanda çıkışı kullanıcı tercihiyle duraklatıldı</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER hazır</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER ve usbip-win2 kurulumu gerekiyor</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Oynatma yönlendirmesi</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Sanal kumandaya gönderilen sesler için Oyun Sesi’ni seçin veya bir Windows ses çıkışı seçerek o aygıtta çalınan her şeyi aktarın.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth hoparlör ses işleme</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Eski mikrofon yönlendirmesi</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Seçili ses hedefleri susturulduğunda sessiz LED’i yanar.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Algılanmadı</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Duraklatıldı</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Bu kumandanın aygıta özel seçenekleri yok.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kart düzeni</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Değişken</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 sütun</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 sütun</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Kartları yeniden sırala</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Sol sütun</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Sağ sütun</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kart konumlarını kilitle</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Kartı taşımak için sürükleyin</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kareler ivme girişini, halkalar X/Z çıkışını gösterir. Jiroskop ve Y yalnızca girişi gösterir.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Renkli kare girişi, gri kare profil çıkışını gösterir. Kırmızı, ölü bölgeleri ve kaymayı belirtir.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z girişi ve profil çıkışı</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Tuş basıncını görmek için SXS modunda bir DualShock 3 bağlayın.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Karşılaştır</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profilleri karşılaştır</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profil oluştur</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Seçili profili düzenle</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Seçili profili kopyala</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Seçili profili yeniden adlandır</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Seçili profili sil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabrika ayarları</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Yalnızca farkları göster</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Yinelenenleri bul</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Farkları kopyala</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profilleri yer değiştir</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Farklar</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Ayarlar aynı</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Yinelenen profil bulunamadı</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Karşılaştırılamadı</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopyalandı</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopyalanamadı. Yeniden deneyin.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Kullanan</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Kaydırarak geçiş</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Tüm eylemler zaten yüklü. Değişiklik yapılmadı.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} yeni eylem içe aktarılsın mı? Bu adları içeren profiller, makrolar ve programlar dahil olmak üzere eylemleri hemen çalıştırabilir. Yalnızca güvendiğiniz dosyaları içe aktarın.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Mevcut eylemlerin atamaları korunur. Yeniden adlandırılan kopyaları inceleyip elle seçin.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Aktar</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>DS4Windows’tan aktar</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Profiles ve Actions.xml içeren eski veri klasörünü seçin. Çakışan profillere yeni adlar verilir.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Denetleyici profil bağlantıları</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Denetleyici ayarları</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Pencere ve bildirim ayarları</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Önizleme</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Başka bir veri klasörü seçin.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Atlandı</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Korundu</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Ekle</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Eksik eylemler</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>İncele</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program kullanılamıyor</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Dosyaları kontrol edin ve yeniden önizleyin.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>İçe aktarılacak öğe yok</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Yalnızca güvenilir dosyaları içe aktarın. Profiller makroları ve programları hemen çalıştırabilir.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Aktarım tamamlandı. Yedekleme klasörü</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Yalnızca etkin olanları göster</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Bu profil için etkinleştirilmiş eylem yok.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Pil uyarısını etkinleştir</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Yerel çok oyunculu oyun</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Giriş yuvasına göre çıkış seç</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Uygulamak için DS4Windows'u durdurup başlatın. Kayıtlı profiller ve devre dışı çıkışlar değişmez.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Giriş yuvaları 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Giriş yuvaları 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profil ayarını kullan</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Kontrolcü testi</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Algılama sırasına göre Windows cihazları. A = eksen, POV = yön düğmesi.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Uyumlu cihaz algılanmadı.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput dört kontrolcüyü destekler. Daha fazla oyuncu için oyun destekliyorsa DualShock 4 veya Generic Joystick deneyin.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB mikrofonu</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB kontrolcü sesi</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Mikrofonu etkinleştir</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Ses cihazını etkinleştir</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Kayıt devre dışı. Kontrolcü mikrofonunu iletmek için etkinleştirin.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Çalma devre dışı. Kulaklıkla bile dokunsal geri bildirim için gereklidir.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Kontrolcü sesi için çalmayı etkinleştirin.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Dokunsal geri bildirim dört kanal gerektirir. Windows ses biçimini kontrol edin.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Cihazın bağlantısı kesildi. Tekrar bağlayın.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Cihaz bulunamadı. Kontrolcüyü tekrar bağlayıp Windows ses ayarlarını kontrol edin.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Birden fazla cihaz eşleşiyor. Windows ses ayarlarını kontrol edin.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Windows ses ayarlarında cihazı kontrol edin.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Cihaz etkinleştirildi. Ses yeniden deneniyor.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Etkinleştirilemedi. Windows ses ayarlarını kontrol edin.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Çubuğu merkezden kenara doğru hareket ettirirken vereceği tepkiyi ayarlayın.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Bir eylem seçin ve tetiklemek için çubuğu ne kadar hareket ettirmeniz gerektiğini belirleyin.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Merkezi elle veya otomatik olarak ayarlayarak çubuk kaymasını düzeltin.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Dokunmatik yüzeyde işaretçi hızını, dokunmayı ve kaydırmayı ayarlayın.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Eylemin tıkladığınızda, dokunmatik yüzeye dokunduğunuzda veya parmağınızı kaldırdığınızda başlamasını seçin.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide tüm oyun kumandalarını serbest bırakamadı. Bazıları hâlâ gizli olabilir.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>{0} numaralı kumanda bağlı ancak sanal {1} kullanılamıyor.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide, {0} numaralı kumandayı gizleyemedi. Oyunlar girdileri iki kez algılayabilir.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Otomatik profiller, {1} numaralı kumanda için '{0}' profilini yükleyemedi.</value></data>
 </root>

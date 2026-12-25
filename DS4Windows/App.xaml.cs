@@ -159,6 +159,13 @@ namespace DS4WinWPF
                 return;
             }
 
+            if (DS4Windows.ManagedViiperKey.TryRunHelper(e.Args, out int keyRepairExitCode))
+            {
+                runShutdown = false;
+                Current.Shutdown(keyRepairExitCode);
+                return;
+            }
+
             if (StartupMethods.TryRunTaskRefreshHelper(e.Args,
                     out int startupTaskExitCode))
             {
@@ -473,14 +480,15 @@ namespace DS4WinWPF
                 logger.Info($@"Profiles.xml not read at location ${DS4Windows.Global.appdatapath}\Profiles.xml. Using default app settings");
             }
 
-            // Ask user which devices the mapper should attempt to open when detected.
-            // Currently only support DS4 by default to avoid extra complications from
-            // Steam Input
+            // Apply the saved theme and language before showing startup UI.
+            SetUICulture(DS4Windows.Global.UseLang);
+            ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
+
             if (firstRun)
             {
-                DS4Forms.FirstLaunchUtilWindow firstLaunchUtilWin =
-                    new DS4Forms.FirstLaunchUtilWindow(DS4Windows.Global.DeviceOptions);
-                ShowStartupDialog(firstLaunchUtilWin);
+                var deviceOptions = new DS4Forms.ControllerRegisterOptionsWindow(
+                    DS4Windows.Global.DeviceOptions, rootHub, firstLaunch: true);
+                ShowStartupDialog(deviceOptions);
                 DS4Windows.Global.Save();
             }
 
@@ -498,12 +506,6 @@ namespace DS4WinWPF
                 logger.Info("Default config created");
             }
 
-            // Apply the saved theme before showing any startup UI. This keeps
-            // prerequisite prompts consistent with the main application in
-            // both explicit and Windows-following theme modes.
-            SetUICulture(DS4Windows.Global.UseLang);
-            ChangeTheme(DS4Windows.Global.UseCurrentTheme, false);
-
             // Identity/conflict preflight and the exclusive mapper gate are
             // already established. Launch only after settings and their data
             // directory are loaded, so logging/tray choices reach the first
@@ -516,19 +518,14 @@ namespace DS4WinWPF
                 catch (Exception error) { logger.Warn("Could not sync the VIIPER tray preference: " + error.Message); }
             }
 
-            // VIIPER is the only virtual-controller backend. Make a missing
-            // backend actionable at startup instead of letting profile output
-            // fail later with an opaque device error. The installer requests
-            // elevation itself, so DS4Windows does not need to stay elevated.
+            // Keep installer and UAC prompts ahead of the main window. Reuse
+            // this readiness result when starting the controller service.
+            bool controllerPrerequisitesReady = false;
             if (Environment.Is64BitProcess)
             {
                 if (!DS4Windows.Installation.UsbipComponentState.IsPaused(DS4Windows.Installation.UsbipComponentState.Read()))
                     DS4Windows.ViiperSetupManager.RefreshSelectedStartupTaskOnLaunch();
-                // Keep the UI and repair diagnostics available when the
-                // backend is unhealthy. Virtual output already fails closed
-                // at its own readiness gate; exiting here made an install
-                // problem indistinguishable from an application crash.
-                DS4Windows.ViiperSetupManager.EnsureReadyWithPrompt(null);
+                controllerPrerequisitesReady = DS4Windows.ViiperSetupManager.EnsureReadyWithPrompt(null);
             }
             else
             {
@@ -576,6 +573,9 @@ namespace DS4WinWPF
             bool runningAsAdmin = DS4Windows.Global.IsAdministrator();
             rootHub.LogDebug($"Running as {(runningAsAdmin ? "Admin" : "User")}");
 
+            if (!DS4Windows.PortableLabContext.IsActive)
+                DS4Windows.HidHideOwnershipStore.CleanupAbandonedLeases();
+
             if (DS4Windows.Global.hidHideInstalled)
             {
                 StartupDiag(logger, "CheckHidHidePresence begin");
@@ -587,7 +587,7 @@ namespace DS4WinWPF
             rootHub.LoadPermanentSlotsConfig();
             StartupDiag(logger, "LoadPermanentSlotsConfig end");
             StartupDiag(logger, "MainWindow.LateChecks begin");
-            window.LateChecks(parser);
+            window.LateChecks(parser, controllerPrerequisitesReady);
             StartupDiag(logger, "MainWindow.LateChecks returned");
 
             if (DS4Windows.PortableBrokerContext.IsActive)
@@ -647,6 +647,8 @@ namespace DS4WinWPF
                 DS4Windows.PortableBrokerContext.Current;
             if (portable == null || DS4Windows.Installation.UsbipComponentState.IsPaused(DS4Windows.Installation.UsbipComponentState.Read())) return true;
             if (!portable.IsVerifiedBackend(portable.ViiperPath)) return true;
+            if (!DS4Windows.ViiperSetupManager.HasSafeRuntimePrerequisites(DS4Windows.ViiperSetupManager.GetStatus()))
+                return true;
             try
             {
                 portable.StartAndWaitUntilReady();
@@ -876,7 +878,7 @@ namespace DS4WinWPF
                 }
 
                 CreateBaseThread();
-                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog(true);
+                DS4Forms.WelcomeDialog dialog = new DS4Forms.WelcomeDialog();
                 dialog.ShowDialog();
                 runShutdown = false;
                 exitApp = true;

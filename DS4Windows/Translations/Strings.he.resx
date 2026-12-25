@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>בדוק עדכונים כעת</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>פתיחה מחדש אוטומטית של DS4Windows לאחר עדכון</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>פותח מחדש את DS4Windows לאחר עדכון מוצלח מתוך היישום, אם אין צורך להפעיל את Windows מחדש.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>בדוק את העדכונים ב DS4Windows Startup</value>
   </data>
@@ -390,7 +396,7 @@
     <value>מומלץ. מספק רמקולים, אפקטיקות DualSense המוחלפות, אפקטים תואמים ל-Adaptive-Trigger, תאורה של מנהל משחקים למנהל הפיזי מחובר. כבה את זה רק כאשר מנהל אינו יכול לקבל את היציאה; כשלעצמה, הוא מסיר את ההשפעות המשחקים האלה.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>המנהל הווירטואלי לא יכול להתחיל (שגיאה {0}). פתח הגדרות &gt; מנהלים ובחר התקנה / תיקון VIIPER.</value>
+    <value>לא ניתן להפעיל את הבקר הווירטואלי (שגיאה {0}). פתחו את הגדרות ← רכיבים ובחרו באפשרות „התקנה / תיקון VIIPER”. פרטים נוספים מופיעים ביומן.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>בדיקת שלמות הנתונים נכשלה עבור מכשיר אלחוטי.</value>
@@ -624,10 +630,13 @@
     <value>תמיכה ב-Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>עותק</value>
+    <value>תאימות לבקרי DS4 של יצרנים אחרים</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>כדאי לנסות אם הרטט או פס התאורה לא פועלים בבקר DS4 של יצרן אחר. בבקרי Sony יש להשאיר את האפשרות כבויה.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>לשנות כמה דגלים המשמשים עבור מנהל DS4 שאינו של Sony. ייתכן שתוקן תמיכה ב- rumble ו- lightbar עבור כמה קליונים DS4 של צד שלישי</value>
+    <value>מצב Copycat משנה את אופן קבלת האפקטים בבקר זה דרך USB ו־Bluetooth. הוא משבית שמע דרך Bluetooth ופקודות הבהוב של פס התאורה.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>אפל</value>
@@ -825,7 +834,7 @@
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>זקוק לגרסאות VIIPER ו- USB/IP המומלצות. פתח הגדרות &gt; מנהלים ובחר התקנה / תיקון VIIPER.</value>
+    <value>נדרשות גרסאות נתמכות של VIIPER ושל USB/IP. פתחו את הגדרות ← רכיבים ובחרו באפשרות „התקנה / תיקון VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>עכבר מוחלט</value>
@@ -4153,6 +4162,9 @@
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER הגדרת זקוקה לתשומת לב</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>הגבר את עוצמת הקול של הרמקול בעורך הפרופיל &gt; מתקדם &gt; שמע.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>רמקול הבקרה מוטה או נפחו הוא אפס.בדקו את עורך הפרופיל &gt; מתקדם &gt; אודיו ואת כפתור המוטה של הבקרה.</value>
   </data>
@@ -6754,6 +6766,12 @@
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>בחירת צבע</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>השינויים מוצגים בתצוגה מקדימה מיד.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>קלט ופלט X/Y בזמן אמת.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>דילוג על שמע ומשוב הפטי מושהים בבקר</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>מדלג לאחר תקיעה על שמע רמקול ועל משוב הפטי בצורת גל שהגיעו באיחור. אפשר לכבות את ההגדרה כדי לחזור לאופן ההפעלה הקודם. כדי להחיל את השינוי, יש לעצור את שירות הבקרים ולהפעיל אותו מחדש.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>שמירה על קלט בקר Bluetooth ב-Game Bar</value>
   </data>
@@ -6789,6 +6807,11 @@
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>שימוש בקלט של Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>ניהול מנהלי התקנים משותפים…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>העתקת פרטי האבחון של הרכיבים</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>העברת תנועה ישירה של DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>החלקת תנועה</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>ערכים גבוהים מייצבים את הכוונת. ערכים נמוכים מקצרים את זמן התגובה. ערך 0 מבטל את ההחלקה.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>הפחתת ההחלקה בתנועות מהירות</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>מד התאוצה של DualShock 3 מאפשר לכוון בצורה חלקה על ידי הטיית הבקר למעלה, למטה או לצדדים.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>אזור מת של הג׳יירוסקופ</value>
   </data>
@@ -6969,6 +6992,9 @@
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>מבט אחורי</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>לחץ פעמיים על מיפוי כדי לשנות את הפעולה שלו.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>עריכה ברשימה</value>
   </data>
@@ -7027,4 +7053,232 @@
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>סגירה</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 3 פיזיים שמשתמשים במנהל התקן תואם כגון DsHidMini ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>מזהה בקרי DualShock 4 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>מזהה בקרי DualSense ו-DualSense Edge דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>מזהה בקרי GameCube של Nintendo Switch 2 דרך USB או Bluetooth ומאפשר למפות מחדש את הלחצנים שלהם.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>מזהה את בקרי ה-Joy-Con המקוריים של Nintendo Switch ומאפשר למפות אותם מחדש בנפרד או כזוג.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>מדליק את נורית לחצן Home בפעם הבאה שבקר זה מתחבר.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>מתעד את המרווחים בין דיווחי הקלט ואת תזמון הפלט המדומה. ניתן להעתיק סיכום מדף היומן.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>התאמה אישית של הסקירה</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>עדכוני קושחה…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>בדקו אם יש עדכוני קושחה במכשיר שאליו מחובר הבקר הפיזי.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את כלי עדכון הקושחה או את ההוראות.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>כותרת הבקר</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>הצגת בורר הפרופיל הפעיל</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>כרטיסים</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>כפתורים בתחתית</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>פתיחת משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>פתיחת נתוני הבקר</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>עוצמה</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>טווח מרבי של מקלון הג׳יירו</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>הפעלה: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>פרופיל אוטומטי: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>פרופיל זמני: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>כדי לשנות הגדרות אלה, יש לפתוח את הפרופיל הפעיל בעורך.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>כיבוי אוטומטי דרך Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>לפי הפרופיל</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>הגדרת זמן חוסר פעילות אחיד לבקרי Bluetooth נתמכים בכל הפרופילים. בחירה ב־0 דקות מבטלת את הכיבוי האוטומטי במצב כללי.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>זמן חוסר פעילות (דקות)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>הגדרת הכיבוי האוטומטי הכללית של Bluetooth מקבלת עדיפות.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>מצב משוב מישושי מבוסס שמע</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>כבוי כאשר {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>קלט בזמן אמת אינו זמין</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>מצב כיבוי</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הגדרת הכיבוי האוטומטי דרך Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>רגישות עכבר</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>לחיצה בצד שמאל של משטח המגע</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>לחיצה בצד ימין של משטח המגע</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>כיצד DS4Windows משתמש בתנועת הבקר.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ו־USB/IP מספקים את הבקר הווירטואלי שהמשחקים מזהים. Windows מבקש אישור מנהל מערכת במהלך ההתקנה או התיקון.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>חיבור בקר</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>לחיבור USB השתמשו בכבל להעברת נתונים. אם הבקר לא מופיע, ודאו שהסוג שלו מופעל באפשרויות ההתקן.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>לחיבור Bluetooth העבירו את הבקר למצב צימוד ופתחו את הגדרות Bluetooth של Windows. חלק מבקרי Nintendo מצומדים דרך DS4Windows. במדריך ההתחלה מופיעים השלבים עבור הדגם שלכם.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>פתחו הגדרות ← רכיבים כדי לראות את השלב הבא בשחזור USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>התקנת HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>התקנת FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>מותקן</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>המצב אינו זמין</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>אישור מנהל המערכת בוטל.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>מנהל ההתקן הותקן. הפעילו מחדש את Windows לסיום ההתקנה.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>מנהל ההתקן הותקן. עצרו והפעילו מחדש את שירות הבקרים כדי להשתמש בו.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>התקנת מנהלי התקנים אינה זמינה במעבדה הניידת.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>פלט הבקר הווירטואלי הושהה לפי בחירת המשתמש</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER מוכן</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>יש להגדיר את VIIPER ואת usbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>ניתוב השמעה</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>בחרו בשמע המשחק כדי להשמיע צלילים שנשלחים לבקר הווירטואלי, או בחרו בפלט שמע של Windows כדי להזרים את כל מה שמושמע בהתקן הזה.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>עיבוד שמע לרמקול ב־Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>ניתוב מיקרופון מדור קודם</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>נורית ההשתקה דולקת כאשר יעדי השמע שנבחרו מושתקים.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>לא זוהה</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>מושהה</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>לבקר הזה אין אפשרויות ייחודיות.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>פריסת כרטיסים</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>משתנה</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>עמודה אחת</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>שתי עמודות</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>שינוי סדר הכרטיסים</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>עמודה שמאלית</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>עמודה ימנית</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>נעילת מיקומי הכרטיסים</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>גרירה להזזת הכרטיס</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>הריבועים מציגים את קלט התאוצה והטבעות את פלט X/Z. הגירוסקופ וציר Y מציגים קלט בלבד.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>הריבוע הצבעוני מציג את הקלט והריבוע האפור את פלט הפרופיל. אדום מסמן אזורים מתים וסחיפה.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>קלט X/Z ופלט הפרופיל</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>כדי לראות את הלחץ על הכפתורים יש לחבר DualShock 3 במצב SXS.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>השוואה</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>השוואת פרופילים</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>יצירת פרופיל</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>עריכת הפרופיל הנבחר</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>העתקת הפרופיל הנבחר</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>שינוי שם הפרופיל הנבחר</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>מחיקת הפרופיל הנבחר</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>הגדרות יצרן</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>הצגת הבדלים בלבד</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>חיפוש כפילויות</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>העתקת הבדלים</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>החלפת מיקום הפרופילים</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>הבדלים</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>הגדרות זהות</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>לא נמצאו כפילויות</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>לא ניתן להשוות</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>הועתק</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>ההעתקה נכשלה. נסו שוב.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>בשימוש על ידי</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>החלפה בהחלקה</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>כל הפעולות כבר מותקנות. לא בוצעו שינויים.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>לייבא {0} פעולות חדשות? פרופילים שמכילים את השמות האלה יכולים להפעיל אותן מיד, כולל פקודות מאקרו ותוכניות. יש לייבא רק קבצים מהימנים.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>השיוכים של הפעולות הקיימות נשמרים. יש לבדוק ולבחור ידנית את העותקים ששמם שונה.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>העברה</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>העברה מ־DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>בחרו את תיקיית הנתונים הישנה המכילה את Profiles ואת Actions.xml. פרופילים עם שמות מתנגשים יקבלו שם חדש.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>שיוך פרופילים לבקרים</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>הגדרות בקרים</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>הגדרות חלון והתראות</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>תצוגה מקדימה</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>בחרו תיקיית נתונים אחרת.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>דילוג</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>נשמר</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>הוספה</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>פעולות חסרות</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>בדיקה</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>התוכנית אינה זמינה</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>בדקו את הקבצים והציגו שוב תצוגה מקדימה.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>אין מה לייבא</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>יש לייבא רק קבצים מהימנים. פרופילים יכולים להריץ מיד פקודות מאקרו ותוכניות.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>ההעברה הושלמה. תיקיית הגיבוי</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>הצג רק פעולות מופעלות</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>אין פעולות מופעלות בפרופיל זה.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>הפעל התראת סוללה</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>משחק מקומי מרובה משתתפים</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>בחירת פלט לפי חריץ קלט</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>יש לעצור ולהפעיל את DS4Windows כדי להחיל את השינויים. פרופילים שמורים ופלטים מושבתים יישארו ללא שינוי.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>חריצי קלט 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>חריצי קלט 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>שימוש בהגדרת הפרופיל</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>בדיקת בקרים</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>התקני Windows בסדר הזיהוי. A = ציר, POV = מתג כיוונים.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>לא זוהו התקנים תואמים.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput תומך בארבעה בקרים. לשחקנים נוספים כדאי לנסות DualShock 4 או Generic Joystick אם המשחק תומך בכך.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>מיקרופון USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>שמע בקר USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>הפעלת המיקרופון</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>הפעלת התקן השמע</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>ההקלטה מושבתת. יש להפעיל אותה להעברת שמע ממיקרופון הבקר.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>ההשמעה מושבתת. היא נחוצה למשוב מישושי גם עם אוזניות.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>יש להפעיל את ההשמעה לשמע הבקר.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>משוב מישושי דורש ארבעה ערוצים. יש לבדוק את תבנית השמע ב־Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>ההתקן נותק. יש לחבר אותו מחדש.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>ההתקן חסר. יש לחבר את הבקר מחדש ולבדוק את השמע ב־Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>נמצאו כמה התקנים מתאימים. יש לבדוק את השמע ב־Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>יש לבדוק את ההתקן בהגדרות השמע של Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>ההתקן הופעל. מתבצע ניסיון חוזר להשמעת שמע.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>לא ניתן להפעיל את ההתקן. יש לבדוק את השמע ב־Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>התאמת תגובת המוט בזמן הזזתו מהמרכז לקצה.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>בחירת פעולה והמרחק שיש להזיז את המוט כדי להפעיל אותה.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>תיקון סטיית המוט באמצעות כוונון ידני או אוטומטי של המרכז.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>התאמת מהירות הסמן, ההקשות והגלילה במשטח המגע.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>בחירה אם להפעיל את הפעולה בלחיצה על משטח המגע, בנגיעה בו או בהרמת האצבע.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>‏HidHide לא הצליח לשחרר את כל הבקרים. ייתכן שחלקם עדיין מוסתרים.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>בקר {0} מחובר, אך ההתקן הווירטואלי {1} אינו זמין.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>‏HidHide לא הצליח להסתיר את בקר {0}. משחקים עלולים לקבל קלט כפול.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>הפרופילים האוטומטיים לא הצליחו לטעון את '{0}' עבור בקר {1}.</value></data>
 </root>

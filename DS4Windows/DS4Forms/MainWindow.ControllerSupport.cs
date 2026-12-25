@@ -26,7 +26,7 @@ public partial class MainWindow
                 if (family == ControllerSupportFamily.GameCube)
                     App.rootHub.RefreshGameCubeBluetoothSupport();
                 if (displayedControllerSupport == family)
-                    controllerSupportBanner.Dismiss();
+                    ClearControllerSupportNotice();
                 return;
             }
 
@@ -51,16 +51,22 @@ public partial class MainWindow
             if (Global.DeviceOptions.IsSupportEnabled(candidate.Family))
                 continue;
             displayedControllerSupport = candidate.Family;
-            controllerSupportBanner.Show(
+            banners.Notify(BannerTopic.Support, new(
                 UiText.Format("{0} detected. Enable support in Device Options to use it with DS4Windows.", candidate.Name),
                 ActionConfirmationKind.Status, UiText.Get("Enable support"),
-                () => EnableDetectedControllerSupport(candidate.Family));
+                () => EnableDetectedControllerSupport(candidate.Family)));
             return;
         }
     }
 
-    private void ControllerSupportBanner_Dismissed()
+    private void ControllerSupportBanner_Dismissed(BannerKey key)
     {
+        if (key.Topic == BannerTopic.Support) ClearControllerSupportNotice();
+    }
+
+    private void ClearControllerSupportNotice()
+    {
+        banners.Clear(new(BannerTopic.Support));
         displayedControllerSupport = ControllerSupportFamily.None;
         ShowNextControllerSupportNotice();
     }
@@ -84,6 +90,7 @@ public partial class MainWindow
             checkBox.GetBindingExpression(CheckBox.IsCheckedProperty)?.UpdateTarget();
             return;
         }
+        automaticallyEnableControllerSupportCk.GetBindingExpression(CheckBox.IsCheckedProperty)?.UpdateTarget();
         if (options.AutomaticallyEnableControllerSupport)
             RefreshControllerSupportDetection();
     }

@@ -32,6 +32,8 @@ internal sealed class XboxOneInteropFeedbackTarget : IDisposable
     private readonly TaskCompletionSource<bool> fourFeedbackAcknowledgements =
         new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly bool mapImpulse;
+    private readonly int firstApplyDelayMilliseconds;
+    private bool firstApplyDelayed;
     private readonly XboxOneInteropTerminalFailure terminalFailure;
     private int terminalRejections;
     private int droppedAcknowledgements;
@@ -50,10 +52,12 @@ internal sealed class XboxOneInteropFeedbackTarget : IDisposable
     }
 
     internal XboxOneInteropFeedbackTarget(bool mapImpulse = true,
-        XboxOneInteropTerminalFailure terminalFailure = XboxOneInteropTerminalFailure.None)
+        XboxOneInteropTerminalFailure terminalFailure = XboxOneInteropTerminalFailure.None,
+        int firstApplyDelayMilliseconds = 0)
     {
         this.mapImpulse = mapImpulse;
         this.terminalFailure = terminalFailure;
+        this.firstApplyDelayMilliseconds = firstApplyDelayMilliseconds;
         Assert.IsTrue(Switch2BluetoothFeedbackLifetime.TryCreate(lease,
             Switch2ControllerModel.ProController2, DeviceGeneration, TransportGeneration, out feedback));
         Assert.IsTrue(feedback.TryActivate());
@@ -142,6 +146,24 @@ internal sealed class XboxOneInteropFeedbackTarget : IDisposable
             previous.RightTrigger == frame.RightTrigger;
         lastDeliveryWasNewEffect = nonzero && !frame.IsStop && !refresh;
         lastDeliveryWasStop = frame.IsStop;
+        bool droppedExpiredApply = false;
+        Span<byte> effectiveWire = wire.AsSpan(0, length);
+        if (nonzero && !firstApplyDelayed && firstApplyDelayMilliseconds > 0)
+        {
+            firstApplyDelayed = true;
+            // Stall the real feedback dispatcher while the independent reader
+            // and the Go API/USB-IP peers continue running.
+            Thread.Sleep(firstApplyDelayMilliseconds);
+            Assert.IsTrue(ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now));
+            droppedExpiredApply = ViiperOutDevice.TryNeutralizeExpiredXboxOneApply(
+                frame, now, out var neutral);
+            if (firstApplyDelayMilliseconds == 275)
+                Assert.IsTrue(droppedExpiredApply, "The first Apply must expire during the stall.");
+            if (droppedExpiredApply)
+            {
+                Assert.IsTrue(neutral.TryWriteTo(effectiveWire));
+            }
+        }
         if (frame.IsStop)
         {
             StopEntered.Set();
@@ -159,13 +181,13 @@ internal sealed class XboxOneInteropFeedbackTarget : IDisposable
             previousFrame = frame;
             return false;
         }
-        Assert.IsTrue(session.TryPublish(wire.AsSpan(0, length), mapImpulseTriggersToHdRumble: mapImpulse));
+        Assert.IsTrue(session.TryPublish(effectiveWire, mapImpulseTriggersToHdRumble: mapImpulse));
         Assert.IsTrue(Switch2BluetoothHdRumbleCodec.TryDecodeProController(lease.LastPayload,
             out _, out var left, out var right, out _));
-        if (lastDeliveryWasNewEffect || frame.IsStop)
+        if (!droppedExpiredApply && (lastDeliveryWasNewEffect || frame.IsStop))
             Assert.IsTrue(lease.PayloadCount > before,
                 $"No new HD write: command={frame.Command}, sequence={frame.Sequence}, body={frame.BodyLow}/{frame.BodyHigh}, impulse={frame.LeftTrigger}/{frame.RightTrigger}, existingAmplitude={HasAmplitude(left) || HasAmplitude(right)}.");
-        bool expectedAmplitude = !frame.IsStop && (frame.BodyLow != 0 || frame.BodyHigh != 0 ||
+        bool expectedAmplitude = !droppedExpiredApply && !frame.IsStop && (frame.BodyLow != 0 || frame.BodyHigh != 0 ||
             mapImpulse && (frame.LeftTrigger != 0 || frame.RightTrigger != 0));
         // Timed ordinary neutral may use the existing impulse-release envelope.
         // A terminal Stop may not. Refreshes still have to preserve the selected

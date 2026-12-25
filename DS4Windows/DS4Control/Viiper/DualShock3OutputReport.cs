@@ -1,5 +1,4 @@
 using System;
-using System.Buffers.Binary;
 
 namespace DS4Windows;
 
@@ -48,15 +47,10 @@ internal static class DualShock3OutputReport
         report[29] = 2; // USB cable
         report[30] = device < 0 ? (byte)5 : (byte)Math.Clamp((state.Battery + 19) / 20, 1, 5);
         report[31] = 0x10;
-        WriteSensor(report.AsSpan(41), 512);
-        WriteSensor(report.AsSpan(43), 512);
-        WriteSensor(report.AsSpan(45), 625);
-        WriteSensor(report.AsSpan(47), 512);
+        (state.DS3Motion ?? DS3MotionSample.Neutral).WriteUsb(
+            report.AsSpan(DS3MotionSample.ReportOffset));
         return report;
     }
-
-    private static void WriteSensor(Span<byte> destination, int value) =>
-        BinaryPrimitives.WriteUInt16BigEndian(destination, (ushort)value);
 
     internal static byte ReadPressure(DS4State state, DS4Controls control)
     {

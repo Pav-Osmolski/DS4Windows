@@ -92,6 +92,12 @@ namespace DS4Windows
                 return;
             }
 
+            int battery = device.getBattery();
+            bool batteryAlert = !defaultLight && !useForceLight && useLightRoutine &&
+                lightModeInfo.BatteryAlertEnabled && device.BatteryReadingAvailable &&
+                (device.FeatureSet & VidPidFeatureSet.NoBatteryReading) == 0 &&
+                !device.isCharging() && battery >= 0 && battery <= 100 && battery <= lightModeInfo.flashAt;
+
             if (!defaultLight && !useForceLight && useLightRoutine)
             {
                 if (lightModeInfo.useCustomLed)
@@ -147,7 +153,7 @@ namespace DS4Windows
                     }
                 }
 
-                if (device.getBattery() <= lightModeInfo.flashAt && !defaultLight && !device.isCharging())
+                if (batteryAlert)
                 {
                     ref DS4Color flashColor = ref lightModeInfo.m_FlashLed; //ref getFlashColor(deviceNum);
                     if (!(flashColor.red == 0 &&
@@ -203,7 +209,8 @@ namespace DS4Windows
                     }
                 }
 
-                int idleDisconnectTimeout = getIdleDisconnectTimeout(deviceNum);
+                int idleDisconnectTimeout = DeviceOptions.BluetoothIdleShutdown.ResolveSeconds(
+                    getIdleDisconnectTimeout(deviceNum), device.ConnectionType == ConnectionType.BT);
                 if (idleDisconnectTimeout > 0 && lightModeInfo.ledAsBattery &&
                     (!device.isCharging() || device.getBattery() >= 100))
                 {
@@ -363,11 +370,9 @@ namespace DS4Windows
                         lightState.LightBarFlashDurationOff = lightState.LightBarFlashDurationOn = (byte)(25 - forcedFlash[deviceNum]);
                         lightState.LightBarExplicitlyOff = true;
                     }
-                    else if (device.getBattery() <= lightModeInfo.flashAt && lightModeInfo.flashType == 0 && !defaultLight && !device.isCharging())
+                    else if (batteryAlert && lightModeInfo.flashType == 0)
                     {
-                        int level = device.getBattery() / 10;
-                        if (level >= 10)
-                            level = 10; // all values of >~100% are rendered the same
+                        int level = battery / 10;
 
                         lightState.LightBarFlashDurationOn = BatteryIndicatorDurations[level, 0];
                         lightState.LightBarFlashDurationOff = BatteryIndicatorDurations[level, 1];

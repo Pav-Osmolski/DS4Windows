@@ -25,7 +25,7 @@
     </Window.Resources>
     <Grid>
     <DockPanel>
-        <tb:TaskbarIcon x:Name="notifyIcon" Icon="{Binding IconSource,Mode=OneWay,Converter={StaticResource TrayIconConverter}}" ToolTipText="{Binding TooltipText,Mode=OneWay}" MenuActivation="RightClick" TrayRightMouseUp="NotifyIcon_TrayRightMouseUp" TrayMiddleMouseDown="NotifyIcon_TrayMiddleMouseDown" TrayMouseDoubleClick="NotifyIcon_TrayMouseDoubleClick">
+        <tb:TaskbarIcon x:Name="notifyIcon" Icon="{Binding IconSource,Mode=OneWay,Converter={StaticResource TrayIconConverter}}" MenuActivation="RightClick" TrayRightMouseUp="NotifyIcon_TrayRightMouseUp" TrayMiddleMouseDown="NotifyIcon_TrayMiddleMouseDown" TrayMouseDoubleClick="NotifyIcon_TrayMouseDoubleClick">
             <!--<tb:TaskbarIcon.ContextMenu>
                 <ContextMenu>
                     <MenuItem Header="{lex:Loc Strings:UI_ED077F3D8125D60D}" />
@@ -37,6 +37,9 @@
 
         <local:AppFooterControl x:Name="footerControl" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" />
         <TabControl x:Name="mainTabCon" DockPanel.Dock="Top" SelectionChanged="MainTabCon_SelectionChanged" Style="{StaticResource BridgeMainTabControlStyle}">
+            <TabControl.Tag>
+                <local:OverviewHeaderActionsControl x:Name="overviewHeaderActions" />
+            </TabControl.Tag>
             <TabItem x:Name="overviewTab" Header="{lex:Loc Strings:UI_D4B1EA5708DD5329}" Tag="&#xE80F;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_A063C90272AC00A9}">
                 <DockPanel>
                     <Border x:Name="overviewSaveFailurePanel" DockPanel.Dock="Top" Visibility="Collapsed" Margin="24,12,24,0" Padding="16" BorderThickness="1" BorderBrush="{DynamicResource BorderColor}">
@@ -47,7 +50,12 @@
                         </DockPanel>
                     </Border>
                 <local:ControllerOverviewControl x:Name="controllerOverviewControl"
+                                                 Layout="{Binding Layout, ElementName=overviewHeaderActions}"
+                                                 CardPlacementChanged="ControllerOverview_CardPlacementChanged"
                                                  EditProfileRequested="ControllerOverview_EditProfileRequested"
+                                                 ProfileSectionRequested="ControllerOverview_ProfileSectionRequested"
+                                                 ProfileSelectionRequested="ControllerOverview_ProfileSelectionRequested"
+                                                 QuickProfileSettingsChanged="ControllerOverview_QuickProfileSettingsChanged"
                                                  ControllerDetailsRequested="ControllerOverview_ControllerDetailsRequested"
                                                  ControllerInfoRequested="ControllerOverview_ControllerInfoRequested"
                                                  DeviceOptionsRequested="ControllerOverview_DeviceOptionsRequested"
@@ -147,25 +155,28 @@
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                    <Border Background="{DynamicResource CardBackgroundColor}"
-                                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                                            CornerRadius="3" Padding="10,5" Height="28" VerticalAlignment="Top">
-                                        <Border.RenderTransform>
-                                            <TranslateTransform Y="0.5" />
-                                        </Border.RenderTransform>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
-                                            <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SuccessColor}" />
-                                        </StackPanel>
-                                    </Border>
-<Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}" ToolTip="{lex:Loc Strings:ControllerInfoHelp}"
-                                    HorizontalAlignment="Right" Margin="0,9,0,0" Click="ControllerCardInfo_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                                    <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                        <Border x:Name="controllerCardBattery" Background="{DynamicResource CardBackgroundColor}"
+                                                BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
+                                                CornerRadius="3" Padding="10,4" VerticalAlignment="Top"
+                                                Height="{Binding ActualHeight, ElementName=controllerCardInfoButton}">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform Y="0.5" />
+                                            </Border.RenderTransform>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
+                                                <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SuccessColor}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}"
+                                                ToolTip="{lex:Loc Strings:ControllerInfoHelp}" HorizontalAlignment="Right"
+                                                Margin="0,9,0,0" Click="ControllerCardInfo_Click">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14"
+                                                           VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
                                     </StackPanel>
 
                                     <Separator Grid.Row="1" Grid.ColumnSpan="2" Margin="0,15,0,14"
@@ -231,7 +242,7 @@
                                                     Width="{Binding ActualWidth, ElementName=controllerCardInfoButton}"
                                                     Height="{Binding ActualHeight, ElementName=selectProfCombo}"
                                                     Background="{Binding LightColor, Mode=OneWay}" BorderBrush="{DynamicResource BorderColor}"
-                                                    Tag="{Binding DevIndex, Mode=OneTime}" Click="LightColorBtn_Click"
+                                                    Click="LightColorBtn_Click"
                                                     ToolTip="{lex:Loc Strings:UI_0F181154D34FDBC2}" />
                                     </Grid>
                                 </Grid>
@@ -347,35 +358,48 @@
                         <Border x:Name="profOptsToolbar" Background="Transparent" BorderThickness="0"
                                 Padding="0" Margin="0,0,0,16">
                             <WrapPanel VerticalAlignment="Center">
-                                <Button x:Name="newProfListBtn" Click="NewProfListBtn_Click"
+                                <Button x:Name="newProfListBtn" ToolTip="{lex:Loc Strings:ProfileNewTip}" ToolTipService.ShowOnDisabled="True"
+                                        Click="NewProfListBtn_Click"
                                         Style="{StaticResource BridgePrimaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_FCF4F3F4D5F73EF8}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="editProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="EditProfBtn_Click"
+                                <Button x:Name="editProfBtn" ToolTip="{lex:Loc Strings:ProfileEditTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="EditProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Edit}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="dupProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DupProfBtn_Click"
+                                <Button x:Name="dupProfBtn" ToolTip="{lex:Loc Strings:ProfileDuplicateTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DupProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Duplicate}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="renameProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="RenameProfBtn_Click"
+                                <Button x:Name="compareProfBtn" ToolTip="{lex:Loc Strings:ProfileCompareTitle}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="CompareProfBtn_Click"
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8AB;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:ProfileCompare}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="renameProfBtn" ToolTip="{lex:Loc Strings:ProfileRenameTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="RenameProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc RenameProfile}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="deleteProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DeleteProfBtn_Click"
+                                <Button x:Name="deleteProfBtn" ToolTip="{lex:Loc Strings:ProfileDeleteTip}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="DeleteProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Foreground="{DynamicResource DangerColor}"
                                         Margin="0,0,16,6">
                                     <StackPanel Orientation="Horizontal">
@@ -383,24 +407,51 @@
                                         <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Delete}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="importProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="ImportProfBtn_Click"
+                                <Button x:Name="importProfBtn" ToolTip="{lex:Loc Strings:UI_02B3630D80342B2E}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="ImportProfBtn_Click"
                                         Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8B5;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_02B3630D80342B2E}" VerticalAlignment="Center" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Import}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="exportProfBtn" MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="ExportProfBtn_Click"
-                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6">
+                                <Button x:Name="exportProfBtn" ToolTip="{lex:Loc Strings:UI_AC909944B8B33F4B}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" IsEnabled="False" Click="ExportProfBtn_Click"
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8B6;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:UI_AC909944B8B33F4B}" VerticalAlignment="Center" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Export}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="migrateProfiles" AutomationProperties.Name="{lex:Loc Strings:Migrate}" ToolTip="{lex:Loc Strings:MigrationHint}" ToolTipService.ShowOnDisabled="True"
+                                        MinHeight="{Binding ElementName=newProfListBtn, Path=ActualHeight}" Click="MigrateProfiles_Click"
+                                        Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8DE;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,7,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <TextBlock Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Text="{lex:Loc Strings:Migrate}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                             </WrapPanel>
                         </Border>
 
-                        <local:SettingsStorageControl x:Name="settingsStorageControl" Grid.Row="1" />
+                        <StackPanel Grid.Row="1">
+                            <local:SettingsStorageControl x:Name="settingsStorageControl" />
+                            <Border x:Name="missingActionsNotice" Visibility="Collapsed" Style="{StaticResource BridgeCardStyle}" Padding="16,12" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <TextBlock x:Name="missingActionsSummary" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,6" />
+                                        <Button Content="{lex:Loc Strings:ImportSpecialActions}" Click="ImportMissing_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6"/>
+                                        <Button Content="{lex:Loc Strings:UI_45989DE49FB7F66D}" Click="MissingDetails_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,8,6"/>
+                                        <Button Content="{lex:Loc Strings:UI_48845BFF334A50A5}" Click="DismissMissing_Click"
+                                                Style="{StaticResource BridgeSecondaryButtonStyle}" Margin="0,0,0,6"/>
+                                    </WrapPanel>
+                                    <TextBox x:Name="missingActionsList" IsReadOnly="True" TextWrapping="Wrap" Visibility="Collapsed"
+                                             MaxHeight="160" VerticalScrollBarVisibility="Auto" Padding="8" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
 
                         <Border x:Name="dupBoxBar" Grid.Row="2" Style="{StaticResource BridgeCardStyle}"
                                 Padding="18" Margin="0,0,0,14" Visibility="Collapsed">
@@ -501,18 +552,14 @@
                                     </Grid>
                                     <ListBox Grid.Row="1" x:Name="profilesListBox" Background="Transparent" BorderThickness="0"
                                              Padding="1" SelectionChanged="ProfilesListBox_SelectionChanged"
-                                             MouseDoubleClick="ProfilesListBox_MouseDoubleClick"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                             MouseDoubleClick="ProfilesListBox_MouseDoubleClick">
+                                        <!-- The page owns scrolling. An inner ScrollViewer consumes wheel
+                                             input over rows even when its own scroll range is zero. -->
                                         <ListBox.Template>
                                             <ControlTemplate TargetType="ListBox">
-                                                <ScrollViewer Style="{DynamicResource BridgeDropDownScrollViewerStyle}"
-                                                              Padding="{TemplateBinding Padding}"
-                                                              VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
-                                                              HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                                              CanContentScroll="False">
+                                                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
                                                     <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-                                                </ScrollViewer>
+                                                </Border>
                                             </ControlTemplate>
                                         </ListBox.Template>
                                         <ListBox.Resources>
@@ -635,12 +682,12 @@
                     </Border>
                 </Grid>
             </TabItem>
-            <TabItem Header="{lex:Loc AutoProfiles}" Tag="&#xE823;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_06242BFBF878FE7A}">
+            <TabItem x:Name="autoProfilesTab" Header="{lex:Loc AutoProfiles}" Tag="&#xE823;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_06242BFBF878FE7A}">
                 <local:AutoProfiles x:Name="autoProfControl">
 
                 </local:AutoProfiles>
             </TabItem>
-            <TabItem Header="{lex:Loc OutputSlots}" Tag="&#xE950;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_C82F7ECB77AF2005}">
+            <TabItem x:Name="outputSlotsTab" Header="{lex:Loc OutputSlots}" Tag="&#xE950;" IsEnabled="{Binding FullTabsEnabled,Mode=OneWay}" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_C82F7ECB77AF2005}">
                 <local:OutputSlotManagerControl x:Name="slotManControl">
 
                 </local:OutputSlotManagerControl>
@@ -759,6 +806,30 @@
                                                 <Label Content="ms" VerticalAlignment="Center" Padding="0" Margin="8,0,0,0"  VerticalContentAlignment="Center"/>
                                             </StackPanel>
                                         </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource BridgeCardStyle}" Loaded="BluetoothIdleShutdown_Loaded">
+                                    <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleShutOff}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:GlobalIdleShutOffHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" />
+                                        <DockPanel Margin="{StaticResource spaceMargin}">
+                                            <ComboBox x:Name="bluetoothIdleShutdownMode" DockPanel.Dock="Right" Width="220"
+                                                      Style="{DynamicResource BridgeSettingsComboBoxStyle}"
+                                                      AutomationProperties.Name="{lex:Loc Strings:GlobalIdleMode}"
+                                                      SelectionChanged="BluetoothIdleShutdownMode_Changed">
+                                                <ComboBoxItem Content="{lex:Loc Strings:GlobalIdleFollowProfile}" />
+                                                <ComboBoxItem Content="{lex:Loc Strings:GlobalIdleOverride}" />
+                                            </ComboBox>
+                                            <TextBlock Text="{lex:Loc Strings:GlobalIdleMode}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </DockPanel>
+                                        <DockPanel x:Name="bluetoothIdleShutdownTimeout" Margin="{StaticResource spaceMargin}">
+                                            <xctk:IntegerUpDown x:Name="bluetoothIdleShutdownMinutes" DockPanel.Dock="Right"
+                                                                MinWidth="80" MinHeight="34" Minimum="0" Maximum="60"
+                                                                UpdateValueOnEnterKey="True" ClipValueToMinMax="True"
+                                                                ValueChanged="BluetoothIdleShutdownMinutes_Changed"
+                                                                AutomationProperties.Name="{lex:Loc Strings:GlobalIdleTimeout}" />
+                                            <TextBlock Text="{lex:Loc Strings:GlobalIdleTimeout}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </DockPanel>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -945,13 +1016,36 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_F649A744971CBD4D}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_F27CEC7341696391}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:SkipDelayedControllerMediaLabel}" IsChecked="{Binding SkipDelayedControllerMedia}"
+                                                  Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}"
+                                                  ToolTip="{lex:Loc Strings:SkipDelayedControllerMediaDescription}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:SkipDelayedControllerMediaDescription}" />
                                         <CheckBox x:Name="gameBarBluetoothRecoveryCk" Content="{lex:Loc Strings:GameBarBluetoothInputRecoveryLabel}" IsChecked="{Binding GameBarBluetoothInputRecovery}" ToolTip="{lex:Loc Strings:GameBarBluetoothInputRecoveryDescription}" Margin="{StaticResource spaceMargin}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc DisconnectFromBtWhenStopping}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding DisconnectBTStop}" ToolTip="{lex:Loc Strings:UI_27C4E6B16BC97DCA}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc QuickCharge}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding QuickCharge}" ToolTip="{lex:Loc Resources:QuickCharge}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
-                                        <CheckBox Content="{lex:Loc AutomaticallyEnableControllerSupport}" Margin="{StaticResource spaceMargin}"
+                                        <CheckBox x:Name="automaticallyEnableControllerSupportCk" Content="{lex:Loc AutomaticallyEnableControllerSupport}" Margin="{StaticResource spaceMargin}"
                                                   IsChecked="{Binding AutomaticallyEnableControllerSupport, Mode=OneWay}" Click="AutomaticallyEnableControllerSupport_Click"
                                                   ToolTip="{lex:Loc AutomaticallyEnableControllerSupportTip}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <Button x:Name="deviceOptionSettingsBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0" MinWidth="140" Content="{lex:Loc DeviceOptions}" Click="DeviceOptionSettingsBtn_Click" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource BridgeCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:MultiplayerTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:MultiplayerHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <CheckBox x:Name="multiplayerCk" Content="{lex:Loc Strings:RouteBySlot}" IsChecked="{Binding MultiplayerEnabled}" Margin="0" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <WrapPanel IsEnabled="{Binding IsChecked, ElementName=multiplayerCk}">
+                                            <StackPanel Margin="0,10,16,0" Width="240">
+                                                <TextBlock Text="{lex:Loc Strings:FirstFourSlots}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
+                                                <ComboBox ItemsSource="{Binding MultiplayerOutputs}" DisplayMemberPath="Name" SelectedValuePath="Type" IsSynchronizedWithCurrentItem="False"
+                                                          SelectedValue="{Binding MultiplayerFirst}" AutomationProperties.Name="{lex:Loc Strings:FirstFourSlots}" MinHeight="34" />
+                                            </StackPanel>
+                                            <StackPanel Margin="0,10,16,0" Width="240">
+                                                <TextBlock Text="{lex:Loc Strings:LastFourSlots}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
+                                                <ComboBox ItemsSource="{Binding MultiplayerOutputs}" DisplayMemberPath="Name" SelectedValuePath="Type" IsSynchronizedWithCurrentItem="False"
+                                                          SelectedValue="{Binding MultiplayerSecond}" AutomationProperties.Name="{lex:Loc Strings:LastFourSlots}" MinHeight="34" />
+                                            </StackPanel>
+                                        </WrapPanel>
                                     </StackPanel>
                                 </Border>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
@@ -1056,7 +1150,7 @@
                                                     <Image Source="/DS4Windows;component/Resources/Components/VIIPER-Logo-512.png" Width="26" Height="26" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                                                 </Button>
                                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="VIIPER" FontWeight="SemiBold" />
+                                                    <TextBlock Text="VIIPER (DS4Windows fork)" FontWeight="SemiBold" TextWrapping="Wrap" />
                                                     <TextBlock x:Name="componentViiperStatus" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,3,0,0" />
                                                 </StackPanel>
                                                 <WrapPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -1129,7 +1223,7 @@
                                                 </StackPanel>
                                                 <WrapPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
                                                     <Button Content="{lex:Loc Strings:UI_1F7E729BF03F4FA1}" Click="ComponentHidingSettings_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0,0,8,0" />
-                                                    <Button x:Name="componentHidHideButton" Content="{lex:Loc Strings:UI_A28F5DD1BC8B559E}" Click="ComponentHidHide_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="0" />
+                                                    <Button x:Name="componentHidHideInstallButton" Content="{lex:Loc DriverSetupInstallHidHide}" Click="ComponentHidHideInstall_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Visibility="Collapsed" Margin="0" />
                                                     <Button x:Name="recoverHiddenControllersButton" Content="{lex:Loc Strings:UI_442FD3C0BEDEE357}" Click="RecoverHiddenControllers_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="8,0,0,0" />
                                                 </WrapPanel>
                                             </Grid>
@@ -1181,6 +1275,12 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_22E2BADA8F1C65CD}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_A82D9E1591380823}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <CheckBox Content="{lex:Loc CheckUpdateStartup}" Margin="{StaticResource spaceMargin}" IsEnabled="{Binding SystemIntegrationEnabled}" IsChecked="{Binding CheckForUpdates}" ToolTip="{lex:Loc Strings:UI_1F6A26F958CAE7AE}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:ReopenAfterUpdateLabel}" Margin="{StaticResource spaceMargin}"
+                                                  IsChecked="{Binding ReopenAfterUpdate}"
+                                                  Visibility="{Binding ShowReopenAfterUpdate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                  ToolTip="{lex:Loc Strings:ReopenAfterUpdateDescription}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:ReopenAfterUpdateDescription}"
+                                                  Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <StackPanel x:Name="checkEveryOptionsStack" Orientation="Horizontal" Margin="{StaticResource spaceMargin}" IsEnabled="{Binding CheckForUpdates}">
                                             <Label Content="{lex:Loc CheckEvery}" VerticalAlignment="Center" Padding="0" />
                                             <xctk:IntegerUpDown d:IsHidden="True" Value="{Binding CheckEvery}" MinWidth="80" Margin="8,0,0,0" ButtonSpinnerLocation="Right" Increment="1" Maximum="30" Minimum="0" MinHeight="34" VerticalContentAlignment="Center" />
@@ -1204,7 +1304,7 @@
                                             <Button x:Name="profFolderBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ProfFolderBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc ProfileFolder}" VerticalAlignment="Center" />
                                             <Button x:Name="controlPanelBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ControlPanelBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc ControlPanel}" VerticalAlignment="Center" />
                                             <Button x:Name="html5GameBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="Html5GameBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc GamepadTest}" VerticalAlignment="Center" />
-                                            <Button x:Name="xinputCheckerBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="XinputCheckerBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc XInputChecker}" ToolTip="{lex:Loc Strings:UI_AC7C721963EF69E5}" VerticalAlignment="Center" />
+                                            <Button x:Name="xinputCheckerBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="XinputCheckerBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc Strings:ControllerTester}" ToolTip="{lex:Loc Strings:UI_ABAF526A45DDBA31}" VerticalAlignment="Center" />
                                             <Button x:Name="driverSetupBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding SystemIntegrationEnabled}" Click="DriverSetupBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc DriverSetup}" VerticalAlignment="Center" />
                                         </WrapPanel>
                                     </StackPanel>
@@ -1214,6 +1314,12 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_268F14BBFE119C1E}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:UI_6D4C04233349E239}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <CheckBox x:Name="verboseLoggingCheck" Content="{lex:Loc Strings:UI_982BB6C1FEFEFB62}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding VerboseStartupLogging}" ToolTip="{lex:Loc Strings:UI_C518860EB8CB91D9}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox Content="{lex:Loc Strings:UI_08E5FA182E781596}" Margin="{StaticResource spaceMargin}"
+                                                  IsChecked="{Binding ViiperDebugLogging}" IsEnabled="{Binding SystemIntegrationEnabled}"
+                                                  ToolTip="{lex:Loc Strings:UI_635661E968564E2C}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
+                                        <CheckBox x:Name="settingsControllerTimingCapture" Content="{lex:Loc ControllerTimingDiagnostics}" Margin="{StaticResource spaceMargin}"
+                                                  Click="ControllerTimingCapture_Click" ToolTip="{lex:Loc ControllerTimingDiagnosticsTip}"
+                                                  Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <CheckBox Content="{lex:Loc Strings:UI_9B53928B07817161}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding ProfileEditorTimingLogging}" ToolTip="{lex:Loc Strings:UI_2A982EC54B97D436}" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
                                         <Button Content="{lex:Loc Strings:UI_7230E6FD98806CA9}" HorizontalAlignment="Left" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="OpenSettingsLog_Click" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -1266,6 +1372,13 @@
                                                 <TextBlock Text="{lex:Loc Strings:UI_72E9A59F5A1D6289}" Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
                                                 <xctk:IntegerUpDown d:IsHidden="True" x:Name="updPortNum" IsEnabled="{Binding UseUDPServer}" MinWidth="80" Value="{Binding UdpPort, UpdateSourceTrigger=LostFocus,FallbackValue='26760'}" ButtonSpinnerLocation="Right" Increment="1" Maximum="65535" Minimum="0" MinHeight="34" VerticalContentAlignment="Center" />
                                             </StackPanel>
+                                        </WrapPanel>
+                                        <WrapPanel IsEnabled="{Binding UseUDPServer,Mode=OneWay}" Margin="0,0,0,12">
+                                            <CheckBox x:Name="extraMotionCk" Content="{lex:Loc Strings:LastFourSlots}" IsChecked="{Binding ExtraMotionServer}"
+                                                      VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,12,0" />
+                                            <xctk:IntegerUpDown AutomationProperties.Name="{lex:Loc Strings:LastFourSlots}" IsEnabled="{Binding IsChecked, ElementName=extraMotionCk}"
+                                                                Value="{Binding ExtraMotionPort, UpdateSourceTrigger=LostFocus}" Minimum="1" Maximum="65535" Increment="1" MinWidth="100" MinHeight="34" />
+                                            <Button Content="{lex:Loc Strings:UI_59C2372C62E35069}" Click="UseUdpServerCk_Click" Style="{DynamicResource BridgeSecondaryButtonStyle}" Margin="12,0,0,0" />
                                         </WrapPanel>
                                         <CheckBox Content="{lex:Loc UseSmoothing}" IsChecked="{Binding UseUdpSmoothing,FallbackValue='False'}" IsEnabled="{Binding UseUDPServer,Mode=OneWay}" Margin="0,4,0,10" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" />
                                         <WrapPanel x:Name="udpEuroPanel" Margin="{StaticResource spaceMargin}" Visibility="{Binding UdpServerOneEuroPanelVisibility,FallbackValue='Collapsed'}">
@@ -1412,6 +1525,7 @@
                                           VerticalAlignment="Center" VerticalContentAlignment="Center"
                                           ToolTip="{lex:Loc Strings:UI_635661E968564E2C}" />
                                 <CheckBox x:Name="controllerTimingCapture" Content="{lex:Loc Strings:ControllerTimingDiagnostics}"
+                                          ToolTip="{lex:Loc Strings:ControllerTimingDiagnosticsTip}"
                                           Click="ControllerTimingCapture_Click" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"
                                           MinHeight="34" Margin="0,0,0,8" VerticalAlignment="Center" VerticalContentAlignment="Center" />
                             </WrapPanel>
@@ -1479,10 +1593,7 @@
 
         </TabControl>
     </DockPanel>
-        <StackPanel Panel.ZIndex="10" HorizontalAlignment="Center" VerticalAlignment="Top"
-                    Margin="24,16,24,0" MaxWidth="560">
-            <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Margin="0,0,0,8"/>
-            <local:ActionConfirmationBanner x:Name="controllerSupportBanner"/>
-        </StackPanel>
+        <local:ActionConfirmationBanner x:Name="actionConfirmationBanner" Panel.ZIndex="10"
+            HorizontalAlignment="Center" VerticalAlignment="Top" Margin="24,16,24,0" MaxWidth="560"/>
     </Grid>
 </Window>

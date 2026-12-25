@@ -48,6 +48,14 @@ To run the action assigned to Triangle, send an OSC integer `1` to
 use the active profile, including button remaps, macros, and modifier buttons.
 Send mapped button commands to `127.0.0.1` from the same PC. The existing
 `/ds4windows/0/press/triangle` command remains available for direct output.
+
+The touchpad button names are `touchleft`, `touchright`, `touchupper` and
+`touchmulti`. For example, `/ds4windows/0/mapped-press/touchmulti` runs the
+active profile's **Multitouch** mapping, including a macro. The same names work
+with `/ds4windows/0/press/` for direct clicks on a virtual DualShock 4, DualSense
+or DualSense Edge. A direct upper click adds no finger contact. A direct
+multitouch click places two contacts on the pad. Send `1` to press and `0` to release.
+
 Use the implemented message paths in the
 [control service](../DS4Windows/DS4Control/ControlService.cs) and
 [monitoring worker](../DS4Windows/DS4Control/OscMonitoringWorker.cs) when developing a client;

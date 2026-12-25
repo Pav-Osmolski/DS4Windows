@@ -110,7 +110,7 @@ public class UsbControllerMicrophoneTests
                 Assert.AreEqual(OutContType.None, PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
                     type, ConnectionType.USB, 0x054C, pid, output, false));
                 Assert.AreNotEqual(OutContType.None, PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
-                    type, ConnectionType.USB, 0x054C, pid, output, false, allowUsbMicrophone: true));
+                    type, ConnectionType.USB, 0x054C, pid, output, false, microphoneEnabled: true));
             }
         }
     }
@@ -125,7 +125,7 @@ public class UsbControllerMicrophoneTests
         var source = new TestDevice(type, ConnectionType.USB, vid, pid);
         Assert.IsFalse(ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(source));
         Assert.AreEqual(OutContType.None, PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
-            type, ConnectionType.USB, vid, pid, OutContType.ViiperX360, false, allowUsbMicrophone: true));
+            type, ConnectionType.USB, vid, pid, OutContType.ViiperX360, false, microphoneEnabled: true));
     }
 
     [TestMethod]

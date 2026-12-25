@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>التحقق من وجود تحديث الأن</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>إعادة فتح DS4Windows تلقائيًا بعد التحديث</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>يُعاد فتح DS4Windows بعد نجاح التحديث من داخل التطبيق إذا لم يلزم إعادة تشغيل Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows التحقق من وجود تحديث عند تشغيل</value>
   </data>
@@ -395,7 +401,7 @@
     <value>الموصى به. يرسّخ الارتباك، وتقسيمات DualSense المتحركة، وتأثيرات التبديل المتوافقة، وإضاءة التحكم من الألعاب إلى التحكم الفكري المرتبط. إلغاء هذا فقط عندما لا يستطيع التحكم الحصول على النتائج؛ إلغاء ذلك يزيل تلك الآثار المتعلقة باللعب. إعادة اتصال التحكم بعد تغيير هذا الإعداد.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>لم يتمكن التحكم الفعلي من بدء (خطأ {0}). فتح الإعدادات &gt; التحكمات ثم اختيار تثبيت / إصلاح VIIPER.</value>
+    <value>تعذّر تشغيل يد التحكم الافتراضية (الخطأ {0}). افتح الإعدادات ← المكوّنات واختر «تثبيت / إصلاح VIIPER». راجع السجل لمزيد من التفاصيل.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>لم يتم التحقق من سلامة البيانات على الجهاز اللاسلكي.</value>
@@ -629,10 +635,13 @@
     <value>دعم Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>نسخة</value>
+    <value>التوافق مع وحدات DS4 من جهات أخرى</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>جرّب هذا الخيار إذا تعطل الاهتزاز أو شريط الإضاءة في وحدة DS4 من جهة أخرى. اتركه معطلاً لوحدات Sony.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>تغيير بعض العلامات التي تستخدم لـ DS4 غير سوني. قد يتم تحسين دعم الرماد واللون الضوئي لبعض زوايا DS4 من جهة ثانية</value>
+    <value>يغيّر وضع Copycat طريقة تلقّي وحدة التحكم هذه للمؤثرات عبر USB وBluetooth. ويعطّل الصوت عبر Bluetooth وأوامر وميض شريط الإضاءة.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>الظلام</value>
@@ -830,7 +839,7 @@
     <value>TouchPad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>تحتاج إلى إصدارات VIIPER و USB/IP المستخدمة. ابدأ الإعدادات &gt; التحكمات واختار تثبيت / إصلاح VIIPER.</value>
+    <value>يتطلب ذلك إصدارين مدعومين من VIIPER وUSB/IP. افتح الإعدادات ← المكوّنات واختر «تثبيت / إصلاح VIIPER».</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>الفئران الكبيرة</value>
@@ -4158,6 +4167,9 @@ Backup : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER الإعداد يحتاج إلى الاهتمام</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>ارفع مستوى صوت مكبر الصوت في محرر الملف الشخصي &gt; خيارات متقدمة &gt; الصوت.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>يتم التحكم في كاميرا المراقبة أو حجمها بنسبة صفر. تحقق من كتابة الملفات &gt; المتقدمة &gt; الصوت وبدء التحكم في الكاميرا.</value>
   </data>
@@ -6759,6 +6771,12 @@ Backup : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>اختيار اللون</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>تُعايَن التغييرات فورًا.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>إدخال وإخراج X/Y مباشرة.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>تخطي صوت وحدة التحكم والاهتزازات المتأخرة</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>تخطَّ صوت مكبر وحدة التحكم والاهتزازات القائمة على الموجات التي تأخرت بسبب توقف مؤقت. عطّل هذا الخيار لاستعادة سلوك التشغيل السابق. أوقف خدمة وحدات التحكم ثم شغّلها لتطبيق التغيير.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>الحفاظ على عمل إدخال وحدة تحكم Bluetooth في Game Bar</value>
   </data>
@@ -6794,6 +6812,11 @@ Backup : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>استخدام إدخال Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>إدارة برامج التشغيل المشتركة…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>نسخ تشخيصات المكوّنات</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>تمرير حركة DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>تنعيم الحركة</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>تزيد القيم الأعلى ثبات التصويب وتسرّع القيم الأقل الاستجابة. اختر 0 لإيقاف التنعيم.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>تقليل التنعيم أثناء الحركات السريعة</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>استخدم مقياس التسارع في DualShock 3 للتصويب بسلاسة عن طريق إمالة وحدة التحكم لأعلى أو لأسفل أو إلى أحد الجانبين.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>المنطقة الميتة للجيروسكوب</value>
   </data>
@@ -6974,6 +6997,9 @@ Backup : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>منظر خلفي</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>انقر نقرًا مزدوجًا على تعيين لتغيير الإجراء المرتبط به.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>تحرير في القائمة</value>
   </data>
@@ -7032,4 +7058,232 @@ Backup : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>إغلاق</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualShock 3 الفعلية وأعد تعيين أزرارها باستخدام برنامج تشغيل متوافق مثل DsHidMini.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualShock 4 وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم DualSense وDualSense Edge وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>اكتشف وحدة تحكم Nintendo Switch 2 GameCube وأعد تعيين أزرارها عبر USB أو Bluetooth.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>اكتشف وحدات تحكم Joy-Con الأصلية لجهاز Nintendo Switch وأعد تعيين أزرارها، منفردة أو كزوج.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>أضئ زر Home عند توصيل وحدة التحكم هذه في المرة القادمة.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>سجّل الفواصل بين تقارير إدخال وحدة التحكم وتوقيت الإخراج المحاكى. يمكنك نسخ ملخص من صفحة السجل.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>تخصيص النظرة العامة</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>تحديثات البرنامج الثابت…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>تحقّق من تحديثات البرنامج الثابت على الجهاز المتصل بوحدة التحكم الفعلية.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>تعذّر فتح أداة تحديث البرنامج الثابت أو تعليماتها.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>رأس وحدة التحكم</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>إظهار محدد الملف النشط</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>البطاقات</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>أزرار التذييل</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>فتح الاهتزاز الصوتي</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>فتح قراءات وحدة التحكم</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>الشدة</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>الحد الأقصى لنطاق عصا الجيروسكوب</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>التفعيل: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>ملف تلقائي: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>ملف مؤقت: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>افتح الملف النشط في المحرر لتغيير هذه الإعدادات.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>الإيقاف التلقائي عبر Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>اتباع الملف</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>حدد مهلة خمول واحدة لوحدات تحكم Bluetooth المدعومة في جميع الملفات. استخدم 0 دقيقة لتعطيل الإيقاف التلقائي في الوضع العام.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>مهلة الخمول (بالدقائق)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>لإعداد الإيقاف التلقائي العام عبر Bluetooth الأولوية.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>وضع الاهتزاز الصوتي</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>متوقف أثناء {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>الإدخال المباشر غير متاح</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>وضع الإيقاف</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>تعذر حفظ إعداد الإيقاف التلقائي عبر Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>حساسية الفئران</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>النقر على الجانب الأيسر من لوحة اللمس</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>النقر على الجانب الأيمن من لوحة اللمس</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>كيفية استخدام DS4Windows لحركة وحدة التحكم.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>يوفّر VIIPER وUSB/IP وحدة التحكم الافتراضية التي تراها الألعاب. يطلب Windows موافقة المسؤول أثناء التثبيت أو الإصلاح.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>توصيل وحدة تحكم</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>لاتصال USB، استخدم كابلًا يدعم نقل البيانات. إذا لم تظهر وحدة التحكم، فتحقق من تمكين نوعها في خيارات الأجهزة.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>لاتصال Bluetooth، ضع وحدة التحكم في وضع الاقتران وافتح إعدادات Bluetooth في Windows. تقترن بعض وحدات تحكم Nintendo عبر DS4Windows. راجع دليل بدء الاستخدام لمعرفة خطوات طرازك.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>افتح الإعدادات ← المكوّنات لمعرفة الخطوة التالية لاستعادة USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>تثبيت HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>تثبيت FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>الحالة غير متاحة</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>أُلغيت موافقة المسؤول.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>اكتمل إعداد برنامج التشغيل. أعد تشغيل Windows لإكمال العملية.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>اكتمل إعداد برنامج التشغيل. أوقف خدمة وحدات التحكم وأعد تشغيلها لاستخدامه.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>إعداد برامج التشغيل غير متاح في المختبر المحمول.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>تم إيقاف إخراج وحدة التحكم الافتراضية مؤقتًا حسب الاختيار</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER جاهز</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>يلزم إعداد VIIPER وusbip-win2</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>توجيه التشغيل</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>اختر صوت اللعبة لسماع الأصوات المرسلة إلى وحدة التحكم الافتراضية، أو حدّد مخرج صوت في Windows لبث كل ما يُشغّل عبر ذلك الجهاز.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>معالجة صوت مكبر الصوت عبر Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>توجيه الميكروفون القديم</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>يضيء مؤشر الكتم ما دامت وجهات الصوت المحددة مكتومة.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>لم يتم الكشف عنه</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>لا توجد خيارات خاصة بوحدة التحكم هذه.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>تخطيط البطاقات</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>متغير</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>عمود واحد</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>عمودان</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>إعادة ترتيب البطاقات</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>العمود الأيسر</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>العمود الأيمن</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>قفل مواضع البطاقات</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>اسحب لنقل البطاقة</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>تُظهر المربعات دخل التسارع والحلقات خرج X/Z. يعرض الجيروسكوب والمحور Y الدخل فقط.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>يعرض المربع الملوّن الإدخال ويعرض المربع الرمادي إخراج ملف التعريف. يشير الأحمر إلى المناطق الميتة والانحراف.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>دخل X/Z وخرج ملف التعريف</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>وصّل DualShock 3 في وضع SXS لعرض ضغط الأزرار.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>مقارنة الملفات الشخصية</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>إنشاء ملف شخصي</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>تحرير الملف المحدد</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>نسخ الملف المحدد</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>إعادة تسمية الملف المحدد</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>حذف الملف المحدد</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>إعدادات المصنع</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>عرض الاختلافات فقط</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>البحث عن التكرارات</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>نسخ الاختلافات</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>تبديل الملفين</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>الاختلافات</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>إعدادات متطابقة</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>لم يُعثر على تكرارات</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>تعذرت المقارنة</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>تم النسخ</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>تعذر النسخ. حاول مجددًا.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>مستخدم بواسطة</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>تبديل الملفات بالسحب</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>جميع الإجراءات مثبتة بالفعل. لم يتم إجراء أي تغييرات.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>هل تريد استيراد {0} من الإجراءات الجديدة؟ يمكن لملفات التعريف التي تحتوي على هذه الأسماء تشغيلها فورًا، بما في ذلك وحدات الماكرو والبرامج. استورد الملفات الموثوقة فقط.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>تحتفظ الإجراءات الحالية بتعييناتها. راجع النسخ التي تغيرت أسماؤها وحددها يدويًا.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>ترحيل</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>الترحيل من DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>اختر مجلد البيانات القديم الذي يضم Profiles وActions.xml. تُعاد تسمية الملفات الشخصية المتعارضة.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>روابط الملفات الشخصية بأجهزة التحكم</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>إعدادات أجهزة التحكم</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>إعدادات النوافذ والإشعارات</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>معاينة</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>اختر مجلد بيانات آخر.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>تم التخطي</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>تم الاحتفاظ</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>إضافة</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>إجراءات مفقودة</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>مراجعة</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>البرنامج غير متاح</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>تحقق من الملفات وأعد المعاينة.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>لا شيء لاستيراده</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>استورد الملفات الموثوقة فقط. يمكن للملفات الشخصية تشغيل برامج ووحدات ماكرو فورًا.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>اكتمل الترحيل. مجلد النسخ الاحتياطية</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>عرض الإجراءات المفعّلة فقط</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>لا توجد إجراءات مفعّلة لهذا الملف الشخصي.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>تفعيل تنبيه البطارية</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>اللعب الجماعي المحلي</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>اختيار المخارج حسب منفذ الإدخال</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>أوقف DS4Windows ثم شغّله لتطبيق التغييرات. تبقى الملفات المحفوظة والمخارج المعطلة كما هي.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>منافذ الإدخال 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>منافذ الإدخال 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>استخدام إعداد الملف الشخصي</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>اختبار وحدات التحكم</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>أجهزة Windows بترتيب اكتشافها. A = المحور، POV = مفتاح الاتجاهات.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>لم تُكتشف أجهزة متوافقة.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>يدعم XInput أربع وحدات تحكم. للمزيد من اللاعبين جرّب DualShock 4 أو Generic Joystick إذا كانت اللعبة تدعمهما.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>ميكروفون USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>صوت وحدة التحكم USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>تمكين الميكروفون</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>تمكين جهاز الصوت</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>التسجيل معطّل. مكّنه لتمرير صوت ميكروفون وحدة التحكم.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>التشغيل معطّل. تتطلبه الاستجابة اللمسية حتى مع سماعات الرأس.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>مكّن التشغيل لاستخدام صوت وحدة التحكم.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>تتطلب الاستجابة اللمسية أربع قنوات. تحقق من تنسيق الصوت في Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>انقطع اتصال الجهاز. أعد توصيله.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>الجهاز غير موجود. أعد توصيل وحدة التحكم وتحقق من صوت Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>تطابق عدة أجهزة. تحقق من صوت Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>تحقق من الجهاز في إعدادات صوت Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>تم تمكين الجهاز. تجري إعادة محاولة تشغيل الصوت.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>تعذر تمكين الجهاز. تحقق من صوت Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>اضبط استجابة العصا عند تحريكها من المركز إلى الحافة.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>اختر إجراءً وحدد مسافة تحريك العصا لتفعيله.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>صحّح انحراف العصا بضبط المركز يدويًا أو تلقائيًا.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>اضبط سرعة المؤشر والنقر والتمرير على لوحة اللمس.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>اختر متى يبدأ الإجراء على لوحة اللمس، عند الضغط أو اللمس أو رفع إصبعك.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>تعذّر على HidHide إظهار جميع وحدات التحكم. قد يظل بعضها مخفيًا.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>وحدة التحكم {0} متصلة، لكن {1} الافتراضية غير متاحة.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>تعذّر على HidHide إخفاء وحدة التحكم {0}. قد تستقبل الألعاب الإدخال مرتين.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>تعذّر على ملفات التعريف التلقائية تحميل '{0}' لوحدة التحكم {1}.</value></data>
 </root>

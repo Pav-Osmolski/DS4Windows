@@ -64,7 +64,7 @@ public class MultiActionGestureControlsTests
             string file = Path.Combine(folder, "Actions.xml");
             SpecialActionImport.SaveMerged(file, new[] { action }, Array.Empty<SpecialAction>());
             using var input = File.OpenRead(file);
-            var imported = SpecialActionImport.Read(input, Array.Empty<string>()).Single().MultiActionOptions;
+            var imported = SpecialActionImport.Read(input).Single().MultiActionOptions;
             Assert.IsFalse(imported.Enabled[0]); Assert.AreEqual(model.TapName, imported.Names[0]);
             Assert.AreEqual("51/51", imported.Macros[3]); Assert.IsFalse(imported.Enabled[3]);
         }

@@ -208,8 +208,10 @@ namespace DS4WinWPF.DS4Forms
         private readonly DS4StateOwnedSnapshot interSnapshot = new();
         private DS4State baseState => baseSnapshot.State;
         private DS4State interState => interSnapshot.State;
-        private DS4StateExposed exposeState;
+        internal enum AxisCategory { LeftStick, RightStick, Triggers, Motion, Pressure }
+        private AxisCategory selectedCategory;
         private bool dockedInAxisConfig;
+        private readonly List<(DS4Controls Button, TextBlock Input, TextBlock Output)> pressureRows = new();
         private const int CANVAS_WIDTH = 130;
         private const int CANVAS_MIDPOINT = CANVAS_WIDTH / 2;
 
@@ -217,7 +219,6 @@ namespace DS4WinWPF.DS4Forms
         {
             InitializeComponent();
             inputContNum.Content = $"#{deviceNum + 1}";
-            exposeState = new DS4StateExposed(baseState);
 
             readingTimer = new NonFormTimer();
             readingTimer.Interval = 1000 / 60.0;
@@ -248,6 +249,63 @@ namespace DS4WinWPF.DS4Forms
             if (dockedInAxisConfig == docked) return;
             dockedInAxisConfig = docked;
             UpdateStatusCardWidth();
+            ApplyCategory();
+        }
+
+        internal void SelectAxisCategory(AxisCategory category)
+        {
+            if (selectedCategory == category) return;
+            selectedCategory = category;
+            if (dockedInAxisConfig) ApplyCategory();
+        }
+
+        private void ApplyCategory()
+        {
+            Visibility Show(AxisCategory? category) =>
+                !dockedInAxisConfig || category == selectedCategory ? Visibility.Visible : Visibility.Collapsed;
+            controllerStatusCard.Visibility = touchCard.Visibility = Show(null);
+            leftStickCard.Visibility = Show(AxisCategory.LeftStick);
+            rightStickCard.Visibility = Show(AxisCategory.RightStick);
+            triggerCard.Visibility = Show(AxisCategory.Triggers);
+            motionCard.Visibility = sensorCard.Visibility = Show(AxisCategory.Motion);
+            pressureCard.Visibility = dockedInAxisConfig ? Show(AxisCategory.Pressure) : Visibility.Collapsed;
+            readingsScroll.ScrollToTop();
+        }
+
+        internal void UpdatePressure(DS3ButtonPressure pressure, DS3ButtonPressureSettings range)
+        {
+            pressureUnavailable.Visibility = pressure.IsAvailable ? Visibility.Collapsed : Visibility.Visible;
+            pressureValues.Visibility = pressure.IsAvailable ? Visibility.Visible : Visibility.Collapsed;
+            if (!pressure.IsAvailable) return;
+            if (pressureRows.Count == 0)
+            {
+                AddRow(DS4Controls.Cross, UiText.Get("Cross"));
+                AddRow(DS4Controls.Circle, UiText.Get("Circle"));
+                AddRow(DS4Controls.Square, UiText.Get("Square"));
+                AddRow(DS4Controls.Triangle, UiText.Get("Triangle"));
+                AddRow(DS4Controls.L1, "L1");
+                AddRow(DS4Controls.R1, "R1");
+                AddRow(DS4Controls.DpadUp, "↑");
+                AddRow(DS4Controls.DpadRight, "→");
+                AddRow(DS4Controls.DpadDown, "↓");
+                AddRow(DS4Controls.DpadLeft, "←");
+            }
+            foreach (var row in pressureRows)
+            {
+                pressure.TryGetValue(row.Button, out byte value);
+                row.Input.Text = value.ToString();
+                row.Output.Text = range.Map(value).ToString();
+            }
+
+            void AddRow(DS4Controls button, string text)
+            {
+                var input = new TextBlock { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+                var output = new TextBlock { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+                pressureValues.Children.Add(new TextBlock { Text = text, Margin = new Thickness(0, 4, 0, 4) });
+                pressureValues.Children.Add(input);
+                pressureValues.Children.Add(output);
+                pressureRows.Add((button, input, output));
+            }
         }
 
         private void ReadingsCards_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -375,8 +433,6 @@ namespace DS4WinWPF.DS4Forms
                 ? Program.rootHub.DS4Controllers[inputIndex] : null;
             if (ds != null)
             {
-                // Don't bother waiting for UI thread to grab references
-                //DS4StateExposed tmpexposeState = Program.rootHub.ExposedState[deviceNum];
                 DS4State tmpbaseState = Program.rootHub.getDS4State(inputIndex);
                 DS4State tmpinterState = Program.rootHub.getDS4StateTemp(inputIndex);
                 long cntCalibrating =
@@ -396,69 +452,33 @@ namespace DS4WinWPF.DS4Forms
                     if (!useTimer || inputIndex != deviceNum || profileIndex != profileDeviceNum ||
                         !ReferenceEquals(ds, Program.rootHub.DS4Controllers[inputIndex]))
                         return;
-                    int x = baseState.LX;
-                    int y = baseState.LY;
-
-                    Canvas.SetLeft(lsValRec, x / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(lsValRec, y / 255.0 * CANVAS_WIDTH - 3);
-                    //bool mappedLS = interState.LX != x || interState.LY != y;
-                    //if (mappedLS)
-                    //{
-                    Canvas.SetLeft(lsMapValRec, interState.LX / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(lsMapValRec, interState.LY / 255.0 * CANVAS_WIDTH - 3);
-                    //}
-
-                    x = baseState.RX;
-                    y = baseState.RY;
-                    Canvas.SetLeft(rsValRec, x / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(rsValRec, y / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetLeft(rsMapValRec, interState.RX / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(rsMapValRec, interState.RY / 255.0 * CANVAS_WIDTH - 3);
-
-                    x = exposeState.getAccelX() + 127;
-                    y = exposeState.getAccelZ() + 127;
-                    Canvas.SetLeft(sixAxisValRec, x / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(sixAxisValRec, y / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetLeft(sixAxisMapValRec, Math.Min(Math.Max(interState.Motion.outputAccelX + 127.0, 0), 255.0) / 255.0 * CANVAS_WIDTH - 3);
-                    Canvas.SetTop(sixAxisMapValRec, Math.Min(Math.Max(interState.Motion.outputAccelZ + 127.0, 0), 255.0) / 255.0 * CANVAS_WIDTH - 3);
-
-                    l2Slider.Value = baseState.L2;
-
-                    if (interState.L2 >= 255)
+                    if (pressureCard.Visibility == Visibility.Visible)
+                        UpdatePressure(baseState.DS3Pressure, Global.store.ds3PressureSettings[profileIndex]);
+                    if (leftStickCard.Visibility == Visibility.Visible)
                     {
-                        l2ValLbBrush.Color = Colors.Green;
+                        Plot(lsValRec, lsMapValRec, baseState.LX, baseState.LY, interState.LX, interState.LY);
+                        lxInValLb.Content = baseState.LX;
+                        lxOutValLb.Content = interState.LX;
+                        lyInValLb.Content = baseState.LY;
+                        lyOutValLb.Content = interState.LY;
                     }
-                    else if (interState.L2 == 0)
+                    if (rightStickCard.Visibility == Visibility.Visible)
                     {
-                        l2ValLbBrush.Color = Colors.Red;
+                        Plot(rsValRec, rsMapValRec, baseState.RX, baseState.RY, interState.RX, interState.RY);
+                        rxInValLb.Content = baseState.RX;
+                        rxOutValLb.Content = interState.RX;
+                        ryInValLb.Content = baseState.RY;
+                        ryOutValLb.Content = interState.RY;
                     }
-                    else
+                    if (triggerCard.Visibility == Visibility.Visible)
+                        UpdateTriggers(baseState, interState);
+                    if (motionCard.Visibility == Visibility.Visible)
                     {
-                        l2ValLbBrush.Color = ((SolidColorBrush)FindResource("ForegroundColor")).Color;
+                        UpdateMotion(baseState.Motion, interState.Motion);
+                        gyroCalEllipse.Visibility = cntCalibrating > 0 && ((cntCalibrating / 250) % 2 == 1)
+                            ? Visibility.Visible : Visibility.Hidden;
                     }
-
-                    r2Slider.Value = baseState.R2;
-
-                    if (interState.R2 >= 255)
-                    {
-                        r2ValLbBrush.Color = Colors.Green;
-                    }
-                    else if (interState.R2 == 0)
-                    {
-                        r2ValLbBrush.Color = Colors.Red;
-                    }
-                    else
-                    {
-                        r2ValLbBrush.Color = ((SolidColorBrush)FindResource("ForegroundColor")).Color;
-                    }
-
-                    gyroYawSlider.Value = baseState.Motion.gyroYawFull;
-                    gyroPitchSlider.Value = baseState.Motion.gyroPitchFull;
-                    gyroRollSlider.Value = baseState.Motion.gyroRollFull;
-
-                    accelXSlider.Value = exposeState.getAccelX();
-                    accelYSlider.Value = exposeState.getAccelY();
-                    accelZSlider.Value = exposeState.getAccelZ();
+                    if (dockedInAxisConfig) return;
 
                     touchXValLb.Content = baseState.TrackPadTouch0.X;
                     touchYValLb.Content = baseState.TrackPadTouch0.Y;
@@ -472,48 +492,83 @@ namespace DS4WinWPF.DS4Forms
                     {
                         warnMode = LatencyWarnMode.Warn;
                         inpuDelayBackBrush.Color = Colors.Red;
-                        inpuDelayForeBrush.Color = Colors.White;
+                        inputDelayLb.Foreground = Brushes.White;
                     }
                     else if (latency > (warnInterval * 0.5))
                     {
                         warnMode = LatencyWarnMode.Caution;
                         inpuDelayBackBrush.Color = Colors.Yellow;
-                        inpuDelayForeBrush.Color = Colors.Black;
+                        inputDelayLb.Foreground = Brushes.Black;
                     }
                     else
                     {
                         warnMode = LatencyWarnMode.None;
                         inpuDelayBackBrush.Color = Colors.Transparent;
-                        inpuDelayForeBrush.Color = ((SolidColorBrush)FindResource("ForegroundColor")).Color;
+                        inputDelayLb.Foreground = (Brush)FindResource("ForegroundColor");
                     }
 
                     prevWarnMode = warnMode;
 
                     batteryLvlLb.Content = $"{Translations.Strings.Battery}: {baseState.Battery}%";
-                    gyroCalEllipse.Visibility = cntCalibrating > 0 && ((cntCalibrating / 250) % 2 == 1) ? Visibility.Visible : Visibility.Hidden;
-                    UpdateCoordLabels(baseState, interState, exposeState);
                 });
             }
 
         }
 
-        private void UpdateCoordLabels(DS4State inState, DS4State mapState,
-            DS4StateExposed exposeState)
+        private static void Plot(Rectangle input, Rectangle output, int x, int y, int mappedX, int mappedY, int range = 255)
         {
-            lxInValLb.Content = inState.LX;
-            lxOutValLb.Content = mapState.LX;
-            lyInValLb.Content = inState.LY;
-            lyOutValLb.Content = mapState.LY;
+            void Position(Rectangle marker, int px, int py)
+            {
+                Canvas.SetLeft(marker, Math.Clamp(px, 0, range) * (double)CANVAS_WIDTH / range - marker.Width / 2);
+                Canvas.SetTop(marker, Math.Clamp(py, 0, range) * (double)CANVAS_WIDTH / range - marker.Height / 2);
+            }
 
-            rxInValLb.Content = inState.RX;
-            rxOutValLb.Content = mapState.RX;
-            ryInValLb.Content = inState.RY;
-            ryOutValLb.Content = mapState.RY;
+            Position(input, x, y);
+            Position(output, mappedX, mappedY);
+            // Keep both colours visible at identical coordinates without enlarging either marker.
+            double edge = x == mappedX && y == mappedY ? 1 : 0;
+            if (input.StrokeThickness != edge) input.StrokeThickness = edge;
+        }
 
-            sixAxisXInValLb.Content = exposeState.AccelX;
-            sixAxisXOutValLb.Content = mapState.Motion.outputAccelX;
-            sixAxisZInValLb.Content = exposeState.AccelZ;
-            sixAxisZOutValLb.Content = mapState.Motion.outputAccelZ;
+        internal void UpdateMotion(SixAxis input, SixAxis mapped)
+        {
+            Plot(sixAxisValRec, sixAxisMapValRec, input.accelX + 128, input.accelZ + 128,
+                mapped.outputAccelX + 128, mapped.outputAccelZ + 128, 256);
+            sixAxisXInValLb.Content = input.accelX;
+            sixAxisXOutValLb.Content = mapped.outputAccelX;
+            sixAxisZInValLb.Content = input.accelZ;
+            sixAxisZOutValLb.Content = mapped.outputAccelZ;
+            gyroYawSlider.Value = input.gyroYawFull;
+            gyroPitchSlider.Value = input.gyroPitchFull;
+            gyroRollSlider.Value = input.gyroRollFull;
+            Position(accelXInput, input.accelX);
+            Position(accelYInput, input.accelY);
+            Position(accelZInput, input.accelZ);
+            Position(accelXOutput, mapped.outputAccelX);
+            Position(accelZOutput, mapped.outputAccelZ);
+
+            static void Position(FrameworkElement marker, int value)
+            {
+                // Leave room at both ends for the entire output ring.
+                double travel = ((Canvas)marker.Parent).Width - 14;
+                Canvas.SetLeft(marker, 7 + (Math.Clamp(value, -128, 128) + 128) * travel / 256 - marker.Width / 2);
+            }
+        }
+
+        internal void UpdateTriggers(DS4State inState, DS4State mapState)
+        {
+            Brush LabelColor(byte value) => value switch
+            {
+                0 => Brushes.Red,
+                255 => Brushes.Green,
+                _ => Foreground
+            };
+            l2ValLb.Foreground = LabelColor(mapState.L2);
+            r2ValLb.Foreground = LabelColor(mapState.R2);
+            l2Input.Value = inState.L2;
+            l2Output.Value = mapState.L2;
+            r2Input.Value = inState.R2;
+            r2Output.Value = mapState.R2;
 
             l2InValLb.Content = inState.L2;
             l2OutValLb.Content = mapState.L2;

@@ -11,7 +11,7 @@ adaptive triggers to your physical controller.
 
 | Physical input | Connection and setup | Features to explore |
 | --- | --- | --- |
-| DualShock 3 | Requires compatible controller drivers; see Device Options | Button/stick mapping and rumble. DsHidMini SXS mode supports [pressure-sensitive mappings](user-guide.md#dualshock-3-pressure-sensitive-mappings); DS4-compatible mode carries only L2/R2 pressure. Do not assume DS4/DualSense feature parity |
+| DualShock 3 | Requires a compatible driver such as DsHidMini | Button and stick mapping, rumble and motion. DsHidMini SXS and DS4Windows-compatible (DS4W) modes support [estimated pitch and roll](profile-editor.md#dualshock-3-motion) with accelerometer data. Use SXS for [pressure-sensitive mappings](user-guide.md#dualshock-3-pressure-sensitive-mappings) beyond L2 and R2 and for raw motion passthrough to DualShock 3 output. |
 | DualShock 4 | USB or Bluetooth | Touchpad, gyro, lightbar, rumble and supported controller-audio routes |
 | DualSense / DualSense Edge | USB or Bluetooth | Touchpad, gyro, lighting, audio, advanced haptics and adaptive triggers |
 | Switch Pro | USB or Bluetooth | Mapping, motion and Nintendo feedback/settings |
@@ -26,9 +26,21 @@ Bluetooth adapter or game. Device Options are under **Settings → Controllers**
 See [Nintendo setup](nintendo-options.md) and [Moonlight/Sunshine](moonlight-support.md)
 for their distinct connection procedures.
 
+## Third-party DualShock 4 controllers
+
+If buttons work but rumble or the lightbar does not, open **Device Options**,
+select the affected controller under **Detected Controllers** and try
+**Third-party DS4 compatibility** (previously **Copycat**). Test rumble and
+a steady lightbar colour. Turn the option back off if it makes no difference.
+
+This setting changes how DS4Windows sends effects to that controller over
+USB and Bluetooth. It skips lightbar flash commands and disables DS4Windows
+Bluetooth audio for that controller. Leave it off for genuine Sony controllers.
+The choice is saved per controller and applies across profiles.
+
 ## Controller polling
 
-**Profile Editor → Advanced → Controller polling** shows whether DS4Windows can
+**Profile Editor → Advanced → Connection → Controller polling** shows whether DS4Windows can
 request a different input reporting rate for the selected physical controller.
 Currently this is implemented for the DualShock 4 protocol. Saving the profile
 applies the selection on Bluetooth; it does not change USB polling. Offline
@@ -83,6 +95,9 @@ Open **Profile Editor → Advanced → Output** and choose **Emulated Controller
 
 Restart a game after changing output if it keeps using the old device. Configure
 HidHide and overlapping Steam Input mappings so the game sees the intended pad.
+
+For five to eight controllers, see [Local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers)
+for per-group output choices, the four-controller XInput limit and motion ports.
 
 ## Hardware and connection limits
 

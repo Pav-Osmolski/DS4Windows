@@ -313,8 +313,7 @@ namespace DS4WindowsTests
         public void CheckReadProfile()
         {
             // Test profile reading. Will fail if an XML exception is thrown
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                   ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
             using StringReader sr = new StringReader(defaultProfileXml);
             BackingStore tempStore = new BackingStore();
             ProfileDTO dto = serializer.Deserialize(sr) as ProfileDTO;
@@ -352,7 +351,7 @@ namespace DS4WindowsTests
                 {
                     migration.Close();
                 }
-                var serializer = new XmlSerializer(typeof(ProfileDTO), ProfileDTO.GetAttributeOverrides());
+                var serializer = ProfileDTO.Serializer;
                 using var reader = new StringReader(migrated);
                 var dto = (ProfileDTO)serializer.Deserialize(reader);
                 dto.DeviceIndex = 0;
@@ -497,8 +496,7 @@ namespace DS4WindowsTests
             Assert.AreEqual(bool.FalseString,
                 roundTrip.DualSenseMuteButtonSwitchesProfilesString);
 
-            var serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             using var writer = new StringWriter();
             serializer.Serialize(writer, roundTrip);
             StringAssert.Contains(writer.ToString(),
@@ -515,8 +513,7 @@ namespace DS4WindowsTests
         public void LegacyMuteButtonModesMigrateWithoutLosingProfileChoices()
         {
             var store = new BackingStore();
-            var serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             const string legacyMicrophoneXml =
                 "<DS4Windows>" +
                 "<DualSenseMuteButtonMutesMicrophone>True</DualSenseMuteButtonMutesMicrophone>" +
@@ -583,8 +580,7 @@ namespace DS4WindowsTests
         public void LegacyInactiveMuteButtonNamesRemainDisabled()
         {
             var store = new BackingStore();
-            var serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            var serializer = ProfileDTO.Serializer;
             const string legacyInactiveXml =
                 "<DS4Windows>" +
                 "<DualSenseMuteButtonLightEnabled>False</DualSenseMuteButtonLightEnabled>" +
@@ -630,8 +626,7 @@ namespace DS4WindowsTests
         {
             BackingStore tempStore = new BackingStore();
             // Test profile reading. Will fail if an XML exception is thrown
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                   ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
             using (StringReader sr = new StringReader(defaultProfileXml))
             {
                 ProfileDTO dto = serializer.Deserialize(sr) as ProfileDTO;
@@ -640,8 +635,6 @@ namespace DS4WindowsTests
             }
 
             string testStr = string.Empty;
-            serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
             using (Utf8StringWriter strWriter = new Utf8StringWriter())
             {
                 using XmlWriter xmlWriter = XmlWriter.Create(strWriter,

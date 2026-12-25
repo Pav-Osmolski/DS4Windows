@@ -50,6 +50,8 @@ namespace DS4Windows
         private readonly int[] bluetoothStartGeneration = new int[ControllerCount];
         private readonly bool[] bluetoothStartPending = new bool[ControllerCount];
         private readonly bool[] startFailed = new bool[ControllerCount];
+        private readonly bool[] speakerMissing = new bool[ControllerCount];
+        internal bool UsbSpeakerMissing(int slot) => Volatile.Read(ref speakerMissing[slot]);
         private readonly object[] bluetoothStartGates = Enumerable.Range(0,
             ControllerCount).Select(_ => new object()).ToArray();
         private IWaveIn capture;
@@ -57,6 +59,7 @@ namespace DS4Windows
         private string captureEndpointId = string.Empty;
         private ControllerAudioEndpointKind captureEndpointKind;
         private int captureUsbipPort = -1;
+        private (string Speaker, int Port)? pendingGameAudio;
         private bool disposed;
 
         private readonly NonBlockingRuntimeStatus<ControllerRuntimeLaneState>[] statusSnapshots =
@@ -80,6 +83,8 @@ namespace DS4Windows
 
             return statusSnapshots[slot].Read(syncRoot, () =>
             {
+                if (slots[slot] != null && capture == null)
+                    return ControllerRuntimeLaneState.Starting;
                 if (slots[slot] != null || bluetoothSlots[slot] != null)
                 {
                     return ControllerRuntimeLaneState.Ready;
@@ -165,11 +170,12 @@ namespace DS4Windows
                         if (disposed || generation != bluetoothStartGeneration[slot])
                             return;
 
+                        if (endpoint != null) speakerMissing[slot] = false;
                         if (endpoint == null)
                         {
-                            AppLogger.LogToGui(
-                                "DualSense audio passthrough could not find a controller speaker endpoint.",
-                                true);
+                            if (!speakerMissing[slot])
+                                AppLogger.LogToGui($"Controller {slot + 1} USB speaker unavailable. Check the audio device on Overview.", true);
+                            speakerMissing[slot] = true;
                             playbackToDispose = slots[slot];
                             slots[slot] = null;
                             if (!slots.Any(item => item != null))
@@ -273,6 +279,7 @@ namespace DS4Windows
                     bluetoothStartPending[slot] = false;
                     bluetoothStartGeneration[slot]++;
                     startFailed[slot] = true;
+                    speakerMissing[slot] = false;
 
                     if (!slots.Any(item => item != null))
                     {
@@ -293,6 +300,7 @@ namespace DS4Windows
             lock (syncRoot)
             {
                 disposed = false;
+                Array.Clear(speakerMissing);
                 for (int i = 0; i < slots.Length; i++)
                 {
                     playbacks[i] = slots[i];
@@ -608,6 +616,7 @@ namespace DS4Windows
                 return;
             }
 
+            var previousPending = pendingGameAudio;
             StopCapture();
 
             if (ProcessLoopbackWaveCapture.TryParseAutomaticEndpointId(
@@ -661,9 +670,11 @@ namespace DS4Windows
                     endpointKind != ControllerAudioEndpointKind.Any);
             if (sourceEndpoint == null && expectsControllerEndpoint)
             {
-                AppLogger.LogToGui(
-                    "Emulated controller audio endpoint is not available yet. Waiting for the virtual controller to enumerate.",
-                    true);
+                pendingGameAudio = (speakerEndpointId, preferredUsbipPort);
+                if (previousPending != pendingGameAudio)
+                    AppLogger.LogToGui(
+                        "Controller speaker is waiting for the virtual playback device. Check Overview for audio device issues. System Audio Haptics can run independently.",
+                        true);
                 return;
             }
 
@@ -693,6 +704,7 @@ namespace DS4Windows
 
         private void StopCapture()
         {
+            pendingGameAudio = null;
             IWaveIn oldCapture = capture;
             capture = null;
             captureFormat = null;
@@ -788,6 +800,7 @@ namespace DS4Windows
                     {
                         return requested;
                     }
+                    requested.Dispose();
                 }
                 catch
                 {
@@ -804,20 +817,6 @@ namespace DS4Windows
             {
                 autoEndpoint.Dispose();
                 autoEndpoint = null;
-            }
-
-            if (autoEndpoint == null)
-            {
-                string endpointNames = string.Join(", ", enumerator
-                    .EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active)
-                    .Where(device => !usedIds.Contains(device.ID))
-                    .Select(endpoint => endpoint.FriendlyName));
-
-                AppLogger.LogToGui(
-                    string.IsNullOrEmpty(endpointNames) ?
-                        "No active Windows playback endpoints were found for DualSense speaker passthrough." :
-                        $"DualSense speaker auto-detect failed. Active playback endpoints: {endpointNames}",
-                    true);
             }
 
             return autoEndpoint;
@@ -848,13 +847,6 @@ namespace DS4Windows
                 if (endpoint?.State != DeviceState.Active)
                 {
                     endpoint?.Dispose();
-                    return null;
-                }
-
-                if (autoDetect && preferredUsbipPort >= 0 &&
-                    !EndpointMatchesUsbipPort(endpoint, preferredUsbipPort))
-                {
-                    endpoint.Dispose();
                     return null;
                 }
 
@@ -968,26 +960,38 @@ namespace DS4Windows
             ControllerAudioEndpointKind preferredKind = ControllerAudioEndpointKind.Any,
             int preferredUsbipPort = -1, string excludedEndpointId = null)
         {
-            IEnumerable<MMDevice> endpoints = enumerator
-                .EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active)
-                .Where(endpoint => !string.Equals(endpoint.ID, excludedEndpointId, StringComparison.Ordinal))
-                .Where(IsControllerAudioEndpoint);
-
-            if (preferredKind != ControllerAudioEndpointKind.Any)
+            // An assigned port is an ownership constraint. If its audio
+            // interface is late, wait instead of capturing another player.
+            MMDevice best = null;
+            int bestScore = int.MinValue;
+            try
             {
-                endpoints = endpoints.Where(endpoint =>
+                foreach (var endpoint in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
                 {
-                    ControllerAudioEndpointKind kind = ClassifyEndpoint(endpoint);
-                    return kind == preferredKind || kind == ControllerAudioEndpointKind.Any;
-                });
+                    try
+                    {
+                        if (string.Equals(endpoint.ID, excludedEndpointId, StringComparison.Ordinal) ||
+                            !IsControllerAudioEndpoint(endpoint) ||
+                            (preferredUsbipPort >= 0 && !EndpointMatchesUsbipPort(endpoint, preferredUsbipPort)))
+                            continue;
+                        var kind = ClassifyEndpoint(endpoint);
+                        if (preferredKind != ControllerAudioEndpointKind.Any &&
+                            kind != preferredKind && kind != ControllerAudioEndpointKind.Any) continue;
+                        int score = EndpointScore(endpoint, preferredKind, previousEndpointId);
+                        if (score <= bestScore) continue;
+                        best?.Dispose();
+                        best = endpoint;
+                        bestScore = score;
+                    }
+                    finally { if (!ReferenceEquals(endpoint, best)) endpoint.Dispose(); }
+                }
+                return best;
             }
-
-            return endpoints
-                .OrderByDescending(endpoint =>
-                    EndpointMatchesUsbipPort(endpoint, preferredUsbipPort))
-                .ThenByDescending(endpoint => EndpointScore(endpoint,
-                    preferredKind, previousEndpointId))
-                .FirstOrDefault();
+            catch
+            {
+                best?.Dispose();
+                throw;
+            }
         }
 
         private static bool EndpointMatchesUsbipPort(MMDevice endpoint,

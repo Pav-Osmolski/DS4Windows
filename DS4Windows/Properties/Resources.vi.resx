@@ -74,10 +74,10 @@
     <value>Lời bài hát Always Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Chọn Controller * Number *</value>
+    <value>Gán cho tay cầm *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Pin: * Số lượng *%</value>
+    <value>Pin: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Sử dụng tốt nhất với bên phải như một chức năng chuột</value>
@@ -101,7 +101,7 @@
     <value>Charged</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Số lượng: * số lượng *%</value>
+    <value>Đang sạc: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Kiểm tra pin</value>
@@ -128,7 +128,7 @@
     <value>Kết nối...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Edit Profile for Controller *Number* (Sửa đổi hồ sơ cho điều khiển)</value>
+    <value>Chỉnh sửa hồ sơ cho tay cầm *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
     <value>Tạo hồ sơ cho Controller *number*</value>
@@ -164,7 +164,7 @@
     <value>Disconnected</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Tải về * Số lượng *%</value>
+    <value>Đang tải xuống: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>Download Phiên bản *number* now?</value>
@@ -186,7 +186,7 @@
     <value>rơi trở lại</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Trở lại * button*</value>
+    <value>Quay lại *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>Lời bài hát: Mouse Button Down</value>
@@ -273,7 +273,7 @@
     <value>độ trễ của bộ điều khiển {0} trên 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Khởi động * Chương trình *</value>
+    <value>Chạy *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Cũng làm mờ ánh sáng bởi thời gian vắng mặt nếu được bật khi DS4 được sạc đầy</value>
@@ -282,7 +282,7 @@
     <value>Tải...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Load * Hồ sơ *</value>
+    <value>Tải hồ sơ *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>macro</value>
@@ -324,7 +324,7 @@
     <value>Mở Installer</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Mở Settings &gt; Controllers và chọn Install / Repair VIIPER.</value>
+    <value>Mở Cài đặt &gt; Thành phần và chọn “Cài đặt / sửa chữa VIIPER”.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Các file vị trí khác sẽ bị xóa</value>
@@ -339,7 +339,7 @@
     <value>Thiết lập mới</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*Tên hồ sơ* không thể khôi phục được.</value>
+    <value>Không thể khôi phục hồ sơ *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Profile Folder Di chuyển đến Program folder</value>
@@ -528,7 +528,7 @@
     <value>Vui lòng nhập tên hợp lệ</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Chờ * số * ms</value>
+    <value>Chờ *number* ms</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Will giữ</value>
@@ -567,7 +567,7 @@
     <value>Lời bài hát Roundness Of Square Stick Corners</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>File .xml bị hỏng. bắt đầu từ đầu.</value>
+    <value>Tệp Actions.xml bị hỏng. Danh sách hành động sẽ được tạo lại từ đầu.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>Kích hoạt OSC Server. Lắng nghe port trên tất cả các địa chỉ.</value>

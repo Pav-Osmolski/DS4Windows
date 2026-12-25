@@ -392,8 +392,7 @@ namespace DS4WindowsTests
             Assert.AreEqual(true, !string.IsNullOrEmpty(profileXml));
 
             // Test profile reading. Will fail if an XML exception is thrown
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                   ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
             using StringReader sr = new StringReader(profileXml);
             BackingStore tempStore = new BackingStore();
             ProfileDTO dto = serializer.Deserialize(sr) as ProfileDTO;
@@ -423,8 +422,7 @@ namespace DS4WindowsTests
         private string ObtainConvertedJaysXML(BackingStore tempStore)
         {
             string testStr = string.Empty;
-            XmlSerializer serializer = new XmlSerializer(typeof(ProfileDTO),
-                ProfileDTO.GetAttributeOverrides());
+            XmlSerializer serializer = ProfileDTO.Serializer;
             using (Utf8StringWriter strWriter = new Utf8StringWriter())
             {
                 using XmlWriter xmlWriter = XmlWriter.Create(strWriter,

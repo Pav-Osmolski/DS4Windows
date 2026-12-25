@@ -17,7 +17,7 @@ internal sealed class HapticsTimingTrace
     private static HapticsTimingTrace current;
     private readonly object gate = new();
     private readonly Row[] rows;
-    private readonly sbyte[,] crossStates = new sbyte[2, ControlService.MAX_DS4_CONTROLLER_COUNT];
+    private readonly sbyte[,] buttonStates = new sbyte[4, ControlService.MAX_DS4_CONTROLLER_COUNT];
     private readonly long startedAt;
     private readonly long expiresAt;
     private long endedAt;
@@ -33,7 +33,7 @@ internal sealed class HapticsTimingTrace
         UsbHidMotorWrite, BluetoothRearPublished, UsbLoopbackOnset, UsbRenderOnset,
         ControllerMotion, BluetoothControllerBuffer, BluetoothPresented, BluetoothBackpressure,
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
-        ControllerMode, SystemCpu, GamePages,
+        ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -75,22 +75,25 @@ internal sealed class HapticsTimingTrace
         }
     }
 
-    internal void ObserveCross(bool virt, int slot, bool pressed, long timestamp, int bluetooth = 0,
-        long sequence = 0, long relatedTimestamp = 0)
+    internal void ObserveButton(bool virt, int slot, bool pressed, long timestamp, int bluetooth = 0,
+        long sequence = 0, long relatedTimestamp = 0, bool circle = false)
     {
         if ((uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return;
         lock (gate)
         {
             if (!IsInWindow(timestamp)) return;
-            int stage = virt ? 1 : 0;
-            sbyte previous = crossStates[stage, slot];
+            int stage = (circle ? 2 : 0) + (virt ? 1 : 0);
+            sbyte previous = buttonStates[stage, slot];
             sbyte state = pressed ? (sbyte)1 : (sbyte)-1;
-            crossStates[stage, slot] = state;
+            buttonStates[stage, slot] = state;
             // An initial released sample establishes a baseline, but the first
             // press still matters for change-only virtual input streams.
             if (previous != state && (previous != 0 || pressed))
             {
-                Append(new Row(timestamp, virt ? Stage.VirtualCrossWritten : Stage.PhysicalCross,
+                Stage edge = circle
+                    ? (virt ? Stage.VirtualCircleWritten : Stage.PhysicalCircle)
+                    : (virt ? Stage.VirtualCrossWritten : Stage.PhysicalCross);
+                Append(new Row(timestamp, edge,
                     slot + 1, pressed ? 1 : 0, bluetooth, 0, 0, sequence, relatedTimestamp));
             }
         }
@@ -210,8 +213,8 @@ internal sealed class HapticsTimingTrace
                 combined.Add(new(ts, stage, 0, a, b, c, d, sequence, related, pid, tid)));
         combined.Sort((first, second) => first.Timestamp.CompareTo(second.Timestamp));
         file.WriteLine(FormattableString.Invariant(
-            $"# DS4Windows haptics timing, issue 164, format 2, duration_ms={Ms(endedAt):F3}, rows={combined.Count}, dropped={dropped}, bridge_available={bridge.Available}, bridge_lost={bridge.Lost}, origin_qpc={startedAt}, qpc_hz={Stopwatch.Frequency}, app_pid={Environment.ProcessId}"));
-        file.WriteLine("# Cross: A=pressed; physical B=Bluetooth. Virtual related_ms=queued time.");
+            $"# DS4Windows haptics timing, issue 164, format 3, duration_ms={Ms(endedAt):F3}, rows={combined.Count}, dropped={dropped}, bridge_available={bridge.Available}, bridge_lost={bridge.Lost}, origin_qpc={startedAt}, qpc_hz={Stopwatch.Frequency}, app_pid={Environment.ProcessId}"));
+        file.WriteLine("# Cross and Circle: A=pressed; physical B=Bluetooth. Virtual related_ms=queued time.");
         file.WriteLine("# VIIPER: A/B=motor bytes or A=signed rear peak (0-128, -1=missing), B=rear fingerprint for ViiperRear; C=flags or frames; D=sidecar.");
         file.WriteLine("# USB audio: A/B=rear peaks (0-1000); C=frames; D=buffered frames; sequence=source frame offset for loopback.");
         file.WriteLine("# USB onset: A=first signal frame in block; B=sample rate. USB reset: C=discarded frames.");

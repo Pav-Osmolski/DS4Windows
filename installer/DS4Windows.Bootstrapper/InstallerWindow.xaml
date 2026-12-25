@@ -204,13 +204,17 @@
 
       <Grid x:Name="FailurePage" Visibility="Collapsed">
         <StackPanel VerticalAlignment="Center">
-          <TextBlock Text="Setup needs attention" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center" />
-          <TextBlock x:Name="FailureMessage" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="50,12,50,24" />
+          <TextBlock x:Name="FailureHeading" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" Margin="30,0" />
+          <ScrollViewer MaxHeight="138" VerticalScrollBarVisibility="Auto" Margin="40,12,40,0">
+            <TextBlock x:Name="FailureMessage" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" />
+          </ScrollViewer>
+          <TextBlock x:Name="FailureCode" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,12,0,20" />
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Style="{StaticResource SecondaryButton}" Content="Open log" Margin="0,0,10,0" Click="OpenLog_Click" />
             <Button Style="{StaticResource SecondaryButton}" Content="Copy diagnostics" Margin="0,0,10,0" Click="CopyDiagnostics_Click" />
             <Button Style="{StaticResource PrimaryButton}" Content="Retry" Click="Retry_Click" />
           </StackPanel>
+          <TextBlock x:Name="DiagnosticsStatus" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,10,0,0" />
           <Button Content="Close" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MutedBrush}" Cursor="Hand" Margin="0,18,0,0" Click="CloseFailure_Click" />
         </StackPanel>
       </Grid>

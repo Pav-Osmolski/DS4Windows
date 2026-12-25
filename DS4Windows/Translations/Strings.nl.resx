@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Updates ophalen</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>DS4Windows automatisch opnieuw openen na een update</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Opent DS4Windows opnieuw na een geslaagde update vanuit de app als Windows niet opnieuw hoeft te worden opgestart.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Updates ophalen bij opstarten DS4Windows</value>
   </data>
@@ -125,7 +131,7 @@
     <value>Controleurs</value>
   </data>
   <data name="ControlPanel" xml:space="preserve">
-    <value>Configuratiescherm </value>
+    <value>Configuratiescherm</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Verwijderen</value>
@@ -401,7 +407,7 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
     <value>Gedeelde toegang</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>De virtuele controller kon niet starten (fout {0}). Open Settings &gt; Controllers en selecteer Install / Repair VIIPER.</value>
+    <value>De virtuele controller kon niet worden gestart (fout {0}). Ga naar Instellingen &gt; Onderdelen en kies ‘Installatie / reparatie VIIPER’. Zie het logboek voor meer informatie.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Data-integriteit checks gefaald voor draadloos apparaat. Apparaat afsluiten.</value>
@@ -512,14 +518,13 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
     <value>Fuzz specifieert hoeveel de analoge stick moet bewegen, in de actieve zone, voor de uitvoer geregistreerd wordt. Deze instelling kan handig zijn voor versleten sticks die geen constante positie kunnen houden. De uitgedrukte waarde is ruwe invoer.</value>
   </data>
   <data name="StickMaxOutputForceTooltip" xml:space="preserve">
-    <value>Gebruik altijd maximum Uitvoer. Handig voor 100% max uitvoer en om de uitvoer te beperken tot een cirkel. </value>
+    <value>Gebruik altijd maximum Uitvoer. Handig voor 100% max uitvoer en om de uitvoer te beperken tot een cirkel.</value>
   </data>
   <data name="StickMaxOutputTooltip" xml:space="preserve">
     <value>Beperkt de maximale uitvoerwaarde van de analoge stick door alle hogere invoerwaarden te verlagen tot de maximum waarde.</value>
   </data>
   <data name="AntiDeadzoneTooltip" xml:space="preserve">
-    <value>Een anti-deadzone geeft de minimum uitvoerwaarde die wordt gegenereerd als een as de toegewezen deadzone heeft verlaten. Als er geen anti-deadzone is toegewezen, zou een as voorbij de toegewezen deadzone in DS4Windows moeten bewegen en dan nog eens voorbij de toegewezen deadzone van het spel. De typische toegewezen deadzone voor XInput LS in een videogame is ongeveer 8000 (25%). 
-</value>
+    <value>Een anti-deadzone geeft de minimum uitvoerwaarde die wordt gegenereerd als een as de toegewezen deadzone heeft verlaten. Als er geen anti-deadzone is toegewezen, zou een as voorbij de toegewezen deadzone in DS4Windows moeten bewegen en dan nog eens voorbij de toegewezen deadzone van het spel. De typische toegewezen deadzone voor XInput LS in een videogame is ongeveer 8000 (25%).</value>
   </data>
   <data name="StickInputCurveTooltip" xml:space="preserve">
     <value>VEROUDERDE INSTELLING. Probeert een curve toe te passen gebaseerd op ruwe invoercoördinaten vóór de deadzone toegepast is. Onstabiel</value>
@@ -1092,10 +1097,13 @@ Uitgeschakeld:
     <value>Switch Pro controller ondersteuning</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopieer</value>
+    <value>Compatibiliteit met DS4 van andere fabrikanten</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Probeer dit als de trilling of lichtbalk van een DS4 van een andere fabrikant niet werkt. Laat dit uit voor Sony-controllers.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Verander enkele waarden die gebruikt worden voor een non-Sony DS4-controller. Dit kan vibratie en lightbar ondersteuning herstellen voor bepaalde onofficiële DS4-controllers.</value>
+    <value>Copycat verandert hoe deze controller effecten via USB en Bluetooth ontvangt. Bluetooth-audio en knipperopdrachten voor de lichtbalk worden uitgeschakeld.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Donker</value>
@@ -1293,7 +1301,7 @@ Uitgeschakeld:
     <value>Touchpad</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Vereist de ondersteunde versies VIIPER en USB/IP. Open Settings &gt; Controllers en selecteer Install / Repair VIIPER.</value>
+    <value>Er zijn ondersteunde versies van VIIPER en USB/IP nodig. Ga naar Instellingen &gt; Onderdelen en kies ‘Installatie / reparatie VIIPER’.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolute muis</value>
@@ -4183,6 +4191,9 @@ De backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER instelling vereist aandacht</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Verhoog het luidsprekervolume onder Profieleditor &gt; Geavanceerd &gt; Audio.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>De controller luidspreker is verstopt of het volume is nul. Controleer Profile Editor &gt; Geavanceerd &gt; Audio en de controller mute knop.</value>
   </data>
@@ -6784,6 +6795,12 @@ De backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Kleur kiezen</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Wijzigingen worden direct weergegeven.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Live X/Y-invoer en -uitvoer.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Vertraagde controlleraudio en haptiek overslaan</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Slaat na een hapering vertraagd luidsprekergeluid en haptiek op basis van golfvormen over. Schakel dit uit om het eerdere afspeelgedrag te herstellen. Stop en start de controllerservice om de wijziging toe te passen.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Bluetooth-controllerinvoer behouden in Game Bar</value>
   </data>
@@ -6819,6 +6836,11 @@ De backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows-invoer gebruiken</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Gedeelde stuurprogramma’s beheren…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Diagnosegegevens van onderdelen kopiëren</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-doorgifte</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Bewegingen afvlakken</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Een hogere waarde geeft stabieler richten. Een lagere waarde reageert sneller. Stel in op 0 om afvlakking uit te schakelen.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Minder afvlakking bij snelle bewegingen</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Gebruik de versnellingsmeter van de DualShock 3 om soepel te richten door de controller omhoog, omlaag of opzij te kantelen.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Dode zone van gyroscoop</value>
   </data>
@@ -6999,6 +7021,9 @@ De backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Achteraanzicht</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Dubbelklik op een toewijzing om de actie te wijzigen.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Bewerken in de lijst</value>
   </data>
@@ -7057,4 +7082,232 @@ De backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Sluiten</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Herkent fysieke DualShock 3-controllers met een compatibel stuurprogramma zoals DsHidMini en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Herkent DualShock 4-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Herkent DualSense- en DualSense Edge-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Herkent Nintendo Switch 2 GameCube-controllers via USB of Bluetooth en maakt het toewijzen van knoppen mogelijk.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Herkent originele Nintendo Switch Joy-Con en maakt het toewijzen van knoppen mogelijk, afzonderlijk of als paar.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Laat de Home-knop oplichten wanneer deze controller opnieuw verbinding maakt.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Registreert de intervallen tussen invoerrapporten en de timing van de geëmuleerde uitvoer. Op de logboekpagina kun je een overzicht kopiëren.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Overzicht aanpassen</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-updates…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Controleer op firmware-updates op het apparaat waarmee de fysieke controller is verbonden.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Het programma of de instructies voor firmware-updates konden niet worden geopend.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Controllerkop</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Actieve profielkiezer tonen</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kaarten</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Voettekstknoppen</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Audiohaptiek openen</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Controllerwaarden openen</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensiteit</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Maximale zone gyrostick</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Activering: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatisch profiel: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tijdelijk profiel: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Open het actieve profiel in de editor om deze instellingen te wijzigen.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Bluetooth automatisch uitschakelen</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profiel volgen</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globaal</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Stel één inactiviteitstime-out in voor ondersteunde Bluetooth-controllers in alle profielen. Gebruik 0 minuten om automatisch uitschakelen in de globale modus uit te zetten.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Inactiviteitstime-out (minuten)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>De globale instelling voor automatisch uitschakelen van Bluetooth-controllers heeft voorrang.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Modus voor audiohaptiek</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Uit tijdens {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Live-invoer is niet beschikbaar</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Uitschakelmodus</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>De voorkeur voor het automatisch uitschakelen van Bluetooth-controllers kon niet worden opgeslagen.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Muis gevoeligheid</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Klik op linkerkant van touchpad</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Klik op rechterkant van touchpad</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hoe DS4Windows de beweging van je controller gebruikt.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER en USB/IP leveren de virtuele controller die games herkennen. Windows vraagt om beheerdersgoedkeuring tijdens de installatie of reparatie.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Een controller verbinden</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Gebruik voor USB een datakabel. Zie je de controller niet, controleer dan of het type bij Apparaatopties is ingeschakeld.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Zet de controller voor Bluetooth in de koppelmodus en open de Bluetooth-instellingen van Windows. Sommige Nintendo-controllers koppel je via DS4Windows. Bekijk de handleiding Aan de slag voor de stappen voor jouw model.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Open Instellingen → Onderdelen voor de volgende stap om USB/IP te herstellen.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide installeren</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput installeren</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Status niet beschikbaar</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>De beheerdersgoedkeuring is geannuleerd.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Het stuurprogramma is geïnstalleerd. Start Windows opnieuw op om de installatie te voltooien.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Het stuurprogramma is geïnstalleerd. Stop en start de controllerservice opnieuw om het te gebruiken.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Stuurprogramma’s installeren is niet mogelijk in het draagbare lab.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuele controller-uitvoer is op verzoek gepauzeerd</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER is klaar</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER en usbip-win2 moeten worden ingesteld</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Routering voor afspelen</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Kies Game-audio voor geluid dat naar de virtuele controller wordt gestuurd, of selecteer een Windows-audio-uitvoer om alles te streamen wat via dat apparaat wordt afgespeeld.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Audioverwerking voor Bluetooth-luidspreker</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Oude microfoonroutering</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>De dempingsled brandt zolang de geselecteerde audiokanalen gedempt zijn.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Niet gedetecteerd</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Gepauzeerd</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Deze controller heeft geen apparaatspecifieke opties.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kaartindeling</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Variabel</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolom</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolommen</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Kaarten herschikken</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Linkerkolom</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Rechterkolom</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kaartposities vergrendelen</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Sleep om de kaart te verplaatsen</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Vierkanten tonen de gemeten versnelling en ringen de X/Z-uitvoer. De gyroscoop en Y tonen alleen invoer.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Het gekleurde vierkant toont de invoer en het grijze vierkant de profieluitvoer. Rood markeert dode zones en drift.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-invoer en profieluitvoer</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Sluit een DualShock 3 in SXS-modus aan om de druk op de knoppen te zien.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vergelijken</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profielen vergelijken</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profiel maken</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Geselecteerd profiel bewerken</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Geselecteerd profiel kopiëren</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Geselecteerd profiel hernoemen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Geselecteerd profiel verwijderen</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Fabrieksinstellingen</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Alleen verschillen tonen</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Duplicaten zoeken</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Verschillen kopiëren</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profielen omwisselen</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Verschillen</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identieke instellingen</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Geen duplicaten gevonden</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vergelijken mislukt</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Gekopieerd</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiëren mislukt. Probeer het opnieuw.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Gebruikt door</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Wisselen met veeggebaar</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Alle acties zijn al geïnstalleerd. Er is niets gewijzigd.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>{0} nieuwe acties importeren? Profielen met deze actienamen kunnen de acties meteen uitvoeren, ook macro’s en programma’s. Importeer alleen vertrouwde bestanden.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Bestaande acties behouden hun toewijzingen. Controleer de kopieën met een nieuwe naam en selecteer ze handmatig.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Migreren</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Migreren vanuit DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Kies de oude gegevensmap met Profiles en Actions.xml. Conflicterende profielen krijgen een nieuwe naam.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profielkoppelingen voor controllers</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Controllerinstellingen</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Venster en meldingen</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Voorbeeld</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Kies een andere gegevensmap.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Overgeslagen</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Behouden</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Ontbrekende acties</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Controleren</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Programma niet beschikbaar</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Controleer de bestanden en vernieuw het voorbeeld.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Niets om te importeren</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importeer alleen vertrouwde bestanden. Profielen kunnen direct macro’s en programma’s uitvoeren.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Migratie voltooid. Back-upmap</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Alleen ingeschakelde acties tonen</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Er zijn geen acties ingeschakeld voor dit profiel.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Batterijwaarschuwing inschakelen</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokale multiplayer</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Uitvoer per invoerpositie kiezen</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Stop en start DS4Windows om toe te passen. Opgeslagen profielen en uitgeschakelde uitvoer blijven ongewijzigd.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Invoerposities 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Invoerposities 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profielinstelling gebruiken</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Controllertest</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-apparaten in detectievolgorde. A = as, POV = richtingsschakelaar.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Geen compatibele apparaten gevonden.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput ondersteunt vier controllers. Probeer voor meer spelers DualShock 4 of Generic Joystick als het spel dit ondersteunt.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-microfoon</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Audio van USB-controller</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Microfoon inschakelen</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Audioapparaat inschakelen</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Opname uitgeschakeld. Schakel deze in om de controllermicrofoon door te sturen.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Afspelen uitgeschakeld. Haptische feedback vereist dit ook met een hoofdtelefoon.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Schakel afspelen in voor controlleraudio.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptische feedback vereist vier kanalen. Controleer de geluidsindeling in Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Audioapparaat losgekoppeld. Sluit het opnieuw aan.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Audioapparaat ontbreekt. Sluit de controller opnieuw aan en controleer het geluid in Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Meerdere apparaten gevonden. Controleer het geluid in Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Controleer het apparaat bij Geluid in Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Apparaat ingeschakeld. Audio wordt opnieuw geprobeerd.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Inschakelen mislukt. Controleer het geluid in Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Pas aan hoe de stick reageert als je hem vanuit het midden naar de rand beweegt.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Kies een actie en stel in hoe ver je de stick moet bewegen om deze te activeren.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Corrigeer stickdrift door het middelpunt handmatig of automatisch aan te passen.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Pas de aanwijzersnelheid, tikken en scrollen op het touchpad aan.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Kies of de actie begint wanneer je klikt, het touchpad aanraakt of je vinger optilt.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide kon niet alle controllers vrijgeven. Sommige zijn mogelijk nog verborgen.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} is verbonden, maar het virtuele apparaat {1} is niet beschikbaar.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kon controller {0} niet verbergen. Games kunnen dubbele invoer ontvangen.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatische profielen konden ‘{0}’ niet laden voor controller {1}.</value></data>
 </root>

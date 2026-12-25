@@ -2,15 +2,15 @@
 
 [Documentation index](README.md) · [Getting started](getting-started.md)
 
-These interface captures were supplied by Pav-Osmolski during October and November
-2026, including the latest Settings, component-management and installer screens. Selected options
-illustrate the interface; they are not recommendations for every controller.
+These captures show DS4Windows pages, dialogs and Setup. The selected options
+are examples. Available options depend on your controller and connection.
 
 ## Overview
 
-See the active profile, connection, battery and virtual-controller status. [Overview guide](user-guide.md#overview).
+See the active profile, connection, battery and virtual-controller status. Use
+**Sound settings** or **Customize** from the main header. [Overview guide](user-guide.md#overview)
 
-![Overview dashboard with a connected DualSense and quick profile controls](images/site/overview.webp)
+![Overview with a connected DualSense, controller audio settings and header actions](images/site/overview.webp)
 
 ### Expanded activity footer
 
@@ -28,9 +28,11 @@ Assign a saved profile or open controller details. [Controllers guide](user-guid
 
 ### Controller info
 
-Inspect available physical and emulated controller details. [Controller info guide](controller-info.md).
+Inspect physical and emulated controller details. For supported physical
+controllers, open the manufacturer's updater or instructions from **Firmware
+updates…**. [Controller info guide](controller-info.md)
 
-![Controller info showing physical identity and status](images/site/controller-info-dialog.webp)
+![Controller info showing physical identity, status and the Firmware updates button](images/site/controller-info-dialog.webp)
 
 ## Profiles
 
@@ -38,11 +40,27 @@ Create and organise profiles, choose a view, or manage their save location. [Pro
 
 ![Profiles page with custom icons, view controls and settings storage options](images/site/profiles.webp)
 
+### Migrate from DS4Windows
+
+Open **Profiles > Migrate** to choose which profiles, actions and settings to bring
+over from an old data folder. Choose **Preview** to check what will change before importing.
+[Migration guide](profile-editor.md#migrate-a-folder)
+
+![Migration window with the source folder picker, import options and destination in the preview pane](images/site/profiles-migrate.webp)
+
+### Compare profiles
+
+Select a profile and choose **Compare** to see its settings alongside another
+saved profile or **Factory defaults**. Use **Find duplicates** to check all saved
+profiles for matches. [Comparison guide](user-guide.md#compare-saved-profiles)
+
+![Compare profiles showing differences grouped by section, with search and Copy differences controls](images/site/profiles-compare-profiles.webp)
+
 ## Profile Editor
 
-Choose a control on the diagram or mapping list, then configure its action. [Profile Editor guide](profile-editor.md).
+Choose **List** or **Tiles** beside **Show live preview**. Double-click a row or tile to change its action. [Button Mapping guide](profile-editor.md#button-mapping).
 
-![Profile Editor Button Mapping page with controller diagram and mapping cards](images/site/profile-editor-button-mapping.webp)
+![DualSense diagram, List and Tiles buttons, mapping rows and live input preview](images/site/profile-editor-button-mapping.webp)
 
 ### Button mapping dialog
 
@@ -55,6 +73,8 @@ Assign a controller output, keyboard key, mouse action or macro. [Button Mapping
 Create and enable shortcuts for macros, profile shifts and other actions. [Special Actions guide](profile-editor.md#special-actions).
 
 ![Special Actions list and profile action controls](images/site/profile-editor-special-actions.webp)
+
+![Edit Action dialog for configuring a profile shortcut](images/site/profile-editor-special-actions-edit-action.webp)
 
 ### Controller Readings
 
@@ -148,7 +168,7 @@ Find startup, appearance, controller and integration preferences. [Settings guid
 
 ### Controller settings
 
-Manage battery alerts, physical-controller hiding and connection preferences. [Controller settings guide](user-guide.md#settings).
+Manage physical-controller support, device hiding and connection preferences. [Controller settings guide](user-guide.md#settings)
 
 ![Settings Controllers tab showing battery alerts and physical-controller preferences](images/site/settings-controllers.webp)
 
@@ -166,7 +186,8 @@ Right-click the DS4Windows tray icon to switch profiles, stop the controller ser
 
 ## Installation
 
-Setup displays the bundled component versions and offers desktop and Start-menu shortcuts. [Installation guide](getting-started.md).
+Setup displays the component versions included in the package you download and
+offers desktop and Start-menu shortcuts. [Installation guide](getting-started.md)
 
 ![DS4Windows Setup showing component status and installation options](images/site/installer.webp)
 

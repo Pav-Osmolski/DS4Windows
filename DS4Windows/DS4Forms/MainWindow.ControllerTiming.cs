@@ -4,8 +4,10 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
+using System.Windows.Controls;
 using DS4Windows;
 using DS4Windows.InputDevices;
+using DS4Windows.Switch2;
 
 namespace DS4WinWPF.DS4Forms;
 
@@ -15,9 +17,10 @@ public partial class MainWindow
 
     private void ControllerTimingCapture_Click(object sender, RoutedEventArgs e)
     {
-        bool capturing = controllerTimingCapture.IsChecked == true;
+        bool capturing = ((CheckBox)sender).IsChecked == true;
         completedControllerTimingSummary = capturing ? null : BuildControllerTimingSummary();
         ViiperLatencyHistogram.SetEnabled(capturing);
+        controllerTimingCapture.IsChecked = settingsControllerTimingCapture.IsChecked = capturing;
         copyControllerTimingBtn.IsEnabled = capturing || completedControllerTimingSummary != null;
         logActionStatus.Text = string.Empty;
     }
@@ -63,6 +66,12 @@ public partial class MainWindow
             {
                 AppendTimingMetric(lines, "HID read wait", dualSense.PhysicalReadObservationWaitLatencySnapshot);
                 AppendTimingMetric(lines, "Report callback", dualSense.PhysicalReportCallbackLatencySnapshot);
+            }
+            else if (device is Switch2RuntimeInputDevice switch2)
+            {
+                var (notificationGaps, publicationDelay) = switch2.CaptureBluetoothInputTiming();
+                AppendTimingMetric(lines, "Bluetooth notification gaps (published reports)", notificationGaps);
+                AppendTimingMetric(lines, "Bluetooth notification to input publication", publicationDelay);
             }
 
             var output = Volatile.Read(ref service.outputDevices[index]) as ViiperOutDevice;

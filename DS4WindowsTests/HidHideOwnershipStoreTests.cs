@@ -149,6 +149,61 @@ public sealed class HidHideOwnershipStoreTests
     }
 
     [TestMethod]
+    public void NormalCloseAutomaticallyRemovesTheLease()
+    {
+        string path;
+        using (var owner = new HidHideOwnershipStore(directory))
+        {
+            path = Path.Combine(directory, owner.Owner + ".lease");
+            CollectionAssert.Contains(Directory.GetFiles(directory, "*.lease"), path);
+        }
+        Assert.IsFalse(File.Exists(path));
+    }
+
+    [TestMethod]
+    public void StartupRemovesAbandonedLegacyLeasesAndPreservesLiveLeasesAndRecoveryData()
+    {
+        using var owner = new HidHideOwnershipStore(directory);
+        using (var tx = owner.Open())
+        {
+            tx.Claim(new[] { Controller }, Array.Empty<string>());
+            tx.ConfirmAdded(new[] { Controller });
+        }
+
+        string journal = Path.Combine(directory, "ownership.json");
+        string savedJournal = File.ReadAllText(journal);
+        string backupDirectory = Path.Combine(directory, "Backups");
+        Directory.CreateDirectory(backupDirectory);
+        string backupPath = Path.Combine(backupDirectory, Guid.NewGuid().ToString("N") + ".lease");
+        string unrelatedFile = Path.Combine(directory, "unrecognized.lease");
+        File.WriteAllText(backupPath, "backup");
+        File.WriteAllText(unrelatedFile, "unrelated");
+
+        string[] abandoned = Enumerable.Range(0, 4)
+            .Select(_ => Path.Combine(directory, Guid.NewGuid().ToString("N") + ".lease")).ToArray();
+        foreach (string path in abandoned) File.WriteAllText(path, string.Empty);
+        string legacyLivePath = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".lease");
+        using (new FileStream(legacyLivePath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.Read))
+        {
+            HidHideOwnershipStore.CleanupAbandonedLeases(directory);
+
+            Assert.IsTrue(File.Exists(legacyLivePath));
+            Assert.IsTrue(File.Exists(Path.Combine(directory, owner.Owner + ".lease")));
+            Assert.IsTrue(abandoned.All(path => !File.Exists(path)));
+            Assert.AreEqual(savedJournal, File.ReadAllText(journal));
+            Assert.AreEqual("backup", File.ReadAllText(backupPath));
+            Assert.AreEqual("unrelated", File.ReadAllText(unrelatedFile));
+
+            using var successor = new HidHideOwnershipStore(directory);
+            using var tx = successor.Open();
+            Assert.IsTrue(tx.IsProtected(Controller));
+        }
+
+        HidHideOwnershipStore.CleanupAbandonedLeases(directory);
+        Assert.IsFalse(File.Exists(legacyLivePath));
+    }
+
+    [TestMethod]
     public void UncertainOwnerIsNotReclaimed()
     {
         using (var first = new HidHideOwnershipStore(directory))

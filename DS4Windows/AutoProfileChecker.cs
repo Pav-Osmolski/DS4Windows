@@ -49,7 +49,15 @@ namespace DS4WinWPF
         private volatile bool running;
 
         public int AutoProfileDebugLogLevel { get => autoProfileDebugLogLevel; set => autoProfileDebugLogLevel = value; }
-        public bool Running { get => running; set => running = value; }
+        public bool Running
+        {
+            get => running;
+            set
+            {
+                running = value;
+                if (!value) Array.Clear(failures);
+            }
+        }
 
         public delegate void ChangeServiceHandler(AutoProfileChecker sender, bool state);
         public event ChangeServiceHandler RequestServiceChange;
@@ -131,46 +139,31 @@ namespace DS4WinWPF
                     for (int j = 0; j < ControlService.CURRENT_DS4_CONTROLLER_LIMIT; j++)
                     {
                         AutoProfileEntity controllerProfileEntity = matchedControllerProfileEntities[j];
-                        if (controllerProfileEntity == null)
+                        string tempname = controllerProfileEntity?.GetProfileNameForController(j);
+                        if (string.IsNullOrEmpty(tempname) || tempname == "(none)")
                         {
+                            ClearFailure(j);
                             continue;
                         }
 
-                        string tempname = controllerProfileEntity.GetProfileNameForController(j);
-                        if (tempname != string.Empty && tempname != "(none)")
+                        if ((Global.useTempProfile[j] && tempname != Global.tempprofilename[j]) ||
+                            (!Global.useTempProfile[j] && tempname != Global.ProfilePath[j]) ||
+                            forceLoadProfile)
                         {
-                            // An active rule owns even an already-loaded mute target.
-                            ProfileSwipePolicy.PublishTemporarySelection(j, false);
-                            if ((Global.useTempProfile[j] && tempname != Global.tempprofilename[j]) ||
-                                (!Global.useTempProfile[j] && tempname != Global.ProfilePath[j]) ||
-                                forceLoadProfile)
-                            {
-                                if (autoProfileDebugLogLevel > 0)
-                                    DS4Windows.AppLogger.LogToGui($"DEBUG: Auto-Profile. LoadProfile Controller {j + 1}={tempname}  DeviceRule={controllerProfileEntity.DeviceOption}", false, true);
-
-                                if (Global.autoProfileSwitchNotifyChoice !=
-                                    AutoProfileDisplayProfileSwitchChoices.None)
-                                {
-                                    DisplayProfileChange(j, tempname);
-                                }
-
-                                DS4Device device = Program.rootHub.DS4Controllers[j];
-                                if (device != null)
-                                {
-                                    if (!Global.TryLoadAutoProfile(j, device, tempname,
-                                            true, Program.rootHub))
-                                    {
-                                        AppLogger.LogToGui(
-                                            $"Auto-Profile could not load '{tempname}' for controller {j + 1}.",
-                                            false, true);
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                if (autoProfileDebugLogLevel > 0)
-                                    DS4Windows.AppLogger.LogToGui($"DEBUG: Auto-Profile. LoadProfile Controller {j + 1}={tempname} (already loaded)", false, true);
-                            }
+                            if (autoProfileDebugLogLevel > 0)
+                                DS4Windows.AppLogger.LogToGui($"DEBUG: Auto-Profile. LoadProfile Controller {j + 1}={tempname}  DeviceRule={controllerProfileEntity.DeviceOption}", false, true);
+                            DS4Device device = Program.rootHub.DS4Controllers[j];
+                            if (device != null)
+                                ApplySelection(j, device, tempname, Program.rootHub);
+                        }
+                        else
+                        {
+                            ClearFailure(j);
+                            // An active rule also owns an already-loaded manual mute target.
+                            ProfileSwipePolicy.PublishTemporarySelection(j, false,
+                                ProfileSwipePolicy.IsAutoProfile(j, tempname) ? tempname : null);
+                            if (autoProfileDebugLogLevel > 0)
+                                DS4Windows.AppLogger.LogToGui($"DEBUG: Auto-Profile. LoadProfile Controller {j + 1}={tempname} (already loaded)", false, true);
                         }
                     }
 
@@ -206,6 +199,7 @@ namespace DS4WinWPF
                     tempAutoProfile = null;
                     for (int j = 0; j < ControlService.CURRENT_DS4_CONTROLLER_LIMIT; j++)
                     {
+                        if (!Global.useTempProfile[j] || !Global.AutoProfileRevertDefaultProfile) ClearFailure(j);
                         if (Global.useTempProfile[j])
                         {
                             if (DS4Windows.Global.AutoProfileRevertDefaultProfile)
@@ -213,17 +207,10 @@ namespace DS4WinWPF
                                 if (autoProfileDebugLogLevel > 0)
                                     DS4Windows.AppLogger.LogToGui($"DEBUG: Auto-Profile. Unknown process. Reverting to default profile. Controller {j + 1}={Global.ProfilePath[j]} (default)", false, true);
 
-                                if (Global.autoProfileSwitchNotifyChoice !=
-                                    AutoProfileDisplayProfileSwitchChoices.None)
-                                {
-                                    DisplayProfileChange(j, "default");
-                                }
-
                                 DS4Device device = Program.rootHub.DS4Controllers[j];
                                 if (device != null)
                                 {
-                                    if (!Global.TryLoadAutoProfile(j, device, null,
-                                            false, Program.rootHub))
+                                    if (!ApplySelection(j, device, null, Program.rootHub))
                                     {
                                         // A busy/retiring source must not make a
                                         // failed revert look complete next tick.
@@ -396,6 +383,38 @@ namespace DS4WinWPF
                     Thread.Sleep(10);
                 }
             }
+        }
+
+        internal sealed record LoadFailure(DS4Device Source, string Name);
+        private readonly LoadFailure[] failures = new LoadFailure[Global.MAX_DS4_CONTROLLER_COUNT];
+
+        internal LoadFailure Failure(int slot) => Volatile.Read(ref failures[slot]);
+        internal void ForgetFailure(int slot, LoadFailure stale) =>
+            Interlocked.CompareExchange(ref failures[slot], null, stale);
+
+        internal void ClearFailure(int slot) => Volatile.Write(ref failures[slot], null);
+
+        internal bool ApplySelection(int slot, DS4Device source, string temporaryName, ControlService service)
+        {
+            string name = temporaryName ?? Global.ProfilePath[slot];
+            bool loaded = Global.TryLoadAutoProfile(slot, source, temporaryName, temporaryName != null, service);
+            if (!ReferenceEquals(service.DS4Controllers[slot], source) || source.IsRemoving)
+                return false;
+            if (loaded)
+            {
+                ClearFailure(slot);
+                DisplayProfileChange(slot, temporaryName ?? "default");
+            }
+            else
+            {
+                var failure = new LoadFailure(source, name);
+                if (Failure(slot) != failure)
+                {
+                    Volatile.Write(ref failures[slot], failure);
+                    AppLogger.LogToGui($"Auto-Profile could not load '{name}' for controller {slot + 1}.", true, false);
+                }
+            }
+            return loaded;
         }
 
         private void DisplayProfileChange(int ind, string profile)

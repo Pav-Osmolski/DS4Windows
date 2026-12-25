@@ -39,14 +39,16 @@ public sealed class SidebarIconOption : INotifyPropertyChanged
 
     public SidebarIconChoice Value { get; }
     public string Name { get; }
-    public ImageSource Image => shiftedImage ?? image.Value;
+    public ImageSource Image => hue == 0
+        ? image.Value
+        : shiftedImage ??= SidebarIconCatalog.RotateHue(hueSource.Value, hue);
 
     internal void SetHue(double degrees)
     {
         degrees = SidebarIconPolicy.NormalizeHue(degrees) % 360;
         if (hue == degrees) return;
         hue = degrees;
-        shiftedImage = degrees == 0 ? null : SidebarIconCatalog.RotateHue(hueSource.Value, degrees);
+        shiftedImage = null;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Image)));
     }
     public override string ToString() => Name;

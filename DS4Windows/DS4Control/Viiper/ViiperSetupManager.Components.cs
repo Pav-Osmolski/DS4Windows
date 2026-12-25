@@ -4,12 +4,91 @@ using System.IO;
 using System.Reflection;
 using System.Security.Principal;
 using System.Threading.Tasks;
+using System.Windows;
+using Microsoft.Win32;
 
 namespace DS4Windows;
 
 public static partial class ViiperSetupManager
 {
     private const string UsbipComponentHostArgument = "--manage-usbip-component";
+    private const string DisableCitrixAction = "DisableCitrix";
+    private const string InstallPortableUsbipAction = "InstallPortableUsbip";
+    private const string CitrixRestartMessage = "Citrix generic USB redirection is disabled. Restart Windows when ready. After signing in, open this portable copy and select Install / Repair VIIPER again to finish USB/IP setup.";
+    private const string UsbipRestartMessage = "Windows needs to restart before it can verify USB/IP. After signing in, open this portable copy again. If virtual output still needs attention, select Install / Repair VIIPER.";
+    private static readonly Lazy<string> PortableSetupBootSession = new(Installation.StartupSetupRecovery.BootSessionId);
+
+    private static string GetPortableDriverRestartMessage()
+    {
+        using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
+        using var settings = machine.OpenSubKey(@"SOFTWARE\DS4Windows");
+        string citrixBoot = settings?.GetValue("CitrixUsbMonitorRepairBoot") as string;
+        string usbipBoot = settings?.GetValue("PortableUsbipInstallBoot") as string;
+        if (citrixBoot == null && usbipBoot == null) return null;
+        try
+        {
+            string boot = PortableSetupBootSession.Value;
+            if (citrixBoot == boot) return CitrixRestartMessage;
+            return usbipBoot == boot ? UsbipRestartMessage : null;
+        }
+        catch (Exception)
+        {
+            return "DS4Windows could not verify that Windows restarted after driver setup. Reopen this portable copy after restarting Windows.";
+        }
+    }
+
+    internal static async Task RepairFromComponentsAsync(Window owner, Action onReady = null)
+    {
+        if (!PortableBrokerContext.IsActive)
+        {
+            EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
+            return;
+        }
+
+        ViiperPrerequisiteStatus status = await Task.Run(GetFreshDependencyStatus);
+        if (status.UsbipPaused) return;
+        if (status.PortableDriverRestartMessage != null)
+        {
+            ShowInstallerMessage(owner, UiText.Get(status.PortableDriverRestartMessage),
+                UiText.Get("Restart required"), MessageBoxImage.Warning);
+            return;
+        }
+        if (HasSafeRuntimePrerequisites(status))
+        {
+            EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
+            return;
+        }
+
+        bool citrixConflict = status.CitrixUsbMonitorConflict;
+        string action = citrixConflict ? DisableCitrixAction : InstallPortableUsbipAction;
+        string title = UiText.Get(citrixConflict ? "Disable Citrix USB redirection" : "Install or verify USB/IP");
+        string detail = citrixConflict
+            ? UiText.Get("Citrix generic USB redirection conflicts with USB/IP. Repair turns off that Citrix feature, and it stays off after Windows restarts.") + "\n\n" +
+              UiText.Get("Choose No if you rely on redirecting USB devices through Citrix. DS4Windows virtual output will stay paused.") + "\n\n" +
+              UiText.Get("Choose Yes to approve the change. Windows will ask for administrator approval, then you can restart when ready.")
+            : UiText.Get("Continue to install or verify the supported USB/IP driver? Windows will ask for administrator approval and may need to restart.");
+        if (MessageBox.Show(owner, detail, title, MessageBoxButton.YesNo,
+                MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+
+        int result = await RunUsbipComponentActionAsync(action);
+        if (result == 3010)
+        {
+            string message = UiText.Get(citrixConflict ? CitrixRestartMessage : UsbipRestartMessage);
+            ShowInstallerMessage(owner, message, UiText.Get("Restart required"), MessageBoxImage.Warning);
+            return;
+        }
+        if (result != 0) throw new IOException(BuildInstallerFailureMessage(result, GetInfrastructureActionsLogPath()));
+        if (citrixConflict)
+        {
+            ShowInstallerMessage(owner, UiText.Get("The Citrix USB conflict has cleared. Select Install / Repair VIIPER again to check USB/IP."),
+                title, MessageBoxImage.Information);
+            return;
+        }
+
+        status = await Task.Run(GetFreshDependencyStatus);
+        if (!HasSafeRuntimePrerequisites(status)) throw new IOException(UiText.Get(status.DisplayText));
+        EnsureReadyWithPrompt(owner, forcePrompt: true, onReady: onReady);
+    }
 
     internal static async Task<int> RunUsbipComponentActionAsync(string action)
     {
@@ -64,10 +143,14 @@ public static partial class ViiperSetupManager
         {
             using WindowsIdentity identity = WindowsIdentity.GetCurrent();
             if (PortableLabContext.IsActive || !Environment.Is64BitProcess ||
-                args.Length != 3 || args[1] is not ("Remove" or "Verify" or "Restore") ||
+                args.Length != 3 || args[1] is not ("Remove" or "Verify" or "Restore" or DisableCitrixAction or InstallPortableUsbipAction) ||
                 !Guid.TryParseExact(args[2], "N", out _) ||
                 !new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator))
                 throw new InvalidOperationException("USB/IP management requires an elevated x64 DS4Windows process and a valid component action.");
+
+            if ((args[1] is DisableCitrixAction or InstallPortableUsbipAction) &&
+                PortableBrokerRepair.TryGetPortableRoot(ApplicationPaths.PackageRoot) == null)
+                throw new InvalidOperationException("Portable USB/IP setup requires the original portable package.");
 
             string sid = identity.User.Value;
             string root = Installation.StartupSetupRecovery.EnsureProtectedStagingRoot(sid);
@@ -81,7 +164,7 @@ public static partial class ViiperSetupManager
             using (FileStream output = new FileStream(script, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 resource.CopyTo(output);
 
-            if (args[1] == "Restore")
+            if (args[1] is "Restore" or InstallPortableUsbipAction)
             {
                 string source = Path.Combine(ApplicationPaths.PackageRoot, "extras", BundledUsbipName);
                 EnsurePathDoesNotTraverseReparsePoints(source, requireExisting: true);

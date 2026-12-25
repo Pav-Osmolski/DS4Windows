@@ -21,7 +21,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="..\..\DS4Windows\DS4W.ico" Link="DS4W.ico" />
+    <Compile Include="..\InfrastructureFailure.cs" Link="InfrastructureFailure.cs" />
     <Compile Include="..\InstallerStartupTaskPolicy.cs" Link="InstallerStartupTaskPolicy.cs" />
+    <Compile Include="..\ManagedViiperPorts.cs" Link="ManagedViiperPorts.cs" />
     <Compile Include="..\StartupSetupState.cs" Link="StartupSetupState.cs" />
     <Compile Include="..\UsbipComponentState.cs" Link="UsbipComponentState.cs" />
     <Compile Include="..\ControllerStartupConflicts.cs" Link="ControllerStartupConflicts.cs" />

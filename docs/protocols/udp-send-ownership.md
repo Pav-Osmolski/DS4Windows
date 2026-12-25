@@ -116,7 +116,8 @@ validation is therefore still open despite the 33 focused UDP passes.
   currently inherits a blank legacy Sony serial, and `GetPadDetailForIdx`
   treats that as disconnected. Define a nonsecret DSU identifier without
   repurposing HID identity or leaking persistent identity secrets.
-- Preserve the explicit four DSU slots, physical motion precision until DSU
+- Preserve four DSU slots per endpoint (independent sessions for input slots
+  1–4 and optionally 5–8), physical motion precision until DSU
   encoding, source isolation and an explicit overflow policy. Preserve input
   edges in the canonical virtual-pad path independently of optional UDP loss.
 

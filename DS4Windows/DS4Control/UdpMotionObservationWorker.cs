@@ -20,7 +20,7 @@ internal delegate void UdpMotionObservationDispatch(UdpServerSession session,
 /// </summary>
 internal sealed class UdpMotionObservationWorker : IDisposable
 {
-    private readonly Source[] sources = new Source[UdpServer.NUMBER_SLOTS];
+    private readonly Source[] sources = new Source[Global.MAX_DS4_CONTROLLER_COUNT];
     private readonly AutoResetEvent wake = new(false);
     private readonly UdpMotionObservationDispatch dispatch;
     private readonly Thread thread;
@@ -205,7 +205,7 @@ internal sealed class UdpMotionObservationWorker : IDisposable
                 int current = Volatile.Read(ref status);
                 return new DualShockPadMeta
                 {
-                    PadId = (byte)Token.Slot, PadMacAddress = address,
+                    PadId = DsuEndpoints.PadId(Token.Slot), PadMacAddress = address,
                     ConnectionType = connection, Model = DsModel.DS4,
                     PadState = IsRetired ? DsState.Disconnected : current == 0 ? DsState.Reserved : DsState.Connected,
                     IsActive = !IsRetired && current != 0, BatteryStatus = (DsBattery)(current & 255),

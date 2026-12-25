@@ -278,10 +278,10 @@
     <value>ALWAYS RAINBOW MODE</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>コントローラー番号(コントローラー番号)</value>
+    <value>コントローラー *number* に割り当てる</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>バッテリー: *番号*%</value>
+    <value>バッテリー: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>右側をマウス機能として最適に使用</value>
@@ -302,7 +302,7 @@
     <value>充電</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>充電量: *番号*%</value>
+    <value>充電中: *number*%</value>
   </data>
   <data name="CloseDS4W" xml:space="preserve">
     <value>近く DS4Windows?</value>
@@ -317,10 +317,10 @@
     <value>つながり...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>コントローラーのプロフィールを編集する *番号*</value>
+    <value>コントローラー *number* のプロファイルを編集</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>コントローラーのプロフィールを作成する *番号*</value>
+    <value>コントローラー *number* のプロファイルを作成</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>コピー完了し、DS4Windowsを再起動してプログラムディレクトリから設定を削除してください。</value>
@@ -347,7 +347,7 @@
     <value>編集</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>*ボタンに戻る</value>
+    <value>*button* に戻す</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>第5回 マウスボタンダウン</value>
@@ -431,7 +431,7 @@
     <value>オープンインストーラー</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Settings &gt; Controllers を開いて、Install / Repair VIIPER を選択します。</value>
+    <value>「設定 &gt; コンポーネント」を開き、「VIIPER のインストール / 修復」を選択してください。</value>
   </data>
   <data name="PleaseImport" xml:space="preserve">
     <value>プロフィールをインポートまたは作成してください。</value>
@@ -530,7 +530,7 @@
     <value>タッチパッドをマウスとして無効にします。</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>番号 *ms *ms</value>
+    <value>*number* ミリ秒待機</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>ウィル Keep</value>

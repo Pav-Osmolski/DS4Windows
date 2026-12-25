@@ -42,12 +42,7 @@ namespace DS4WinWPF.DS4Forms
 
         protected override void OnSourceInitialized(EventArgs e)
         {
-            // The HWND can be exposed before WPF renders its first content.
-            // Set its clear colour before SourceInitialized observers or ShowDialog
-            // can reveal the platform's unthemed initial surface.
-            var source = HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
-            source?.AddHook(PaintNativeBackground);
-            UpdateNativeBackground();
+            UpdateNativeCaption();
             base.OnSourceInitialized(e);
             FitToWorkArea();
         }
@@ -55,18 +50,14 @@ namespace DS4WinWPF.DS4Forms
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
-            if (e.Property == BackgroundProperty || e.Property == ForegroundProperty) UpdateNativeBackground();
+            if (e.Property == BackgroundProperty || e.Property == ForegroundProperty) UpdateNativeCaption();
         }
 
-        private void UpdateNativeBackground()
+        private void UpdateNativeCaption()
         {
-            // FromVisual is still null for an unshown HWND; do not create a
-            // handle here just to update a resource during construction.
             IntPtr handle = new WindowInteropHelper(this).Handle;
             if (handle == IntPtr.Zero) return;
             if (Background is not SolidColorBrush brush) return;
-            if (HwndSource.FromHwnd(handle)?.CompositionTarget is HwndTarget target)
-                target.BackgroundColor = brush.Color;
             int color = brush.Color.R | (brush.Color.G << 8) | (brush.Color.B << 16);
             // The DWM frame is painted separately from WPF's client surface.
             int dark = brush.Color.R * .2126 + brush.Color.G * .7152 + brush.Color.B * .0722 < 128 ? 1 : 0;
@@ -79,36 +70,6 @@ namespace DS4WinWPF.DS4Forms
             }
         }
 
-        private IntPtr PaintNativeBackground(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
-        {
-            // Windows may erase the client area before the first WPF render.
-            // Paint that actual native DC with the current theme, rather than
-            // just changing the later composition clear colour.
-            if (message == 0x0014 && wParam != IntPtr.Zero && Background is SolidColorBrush brush &&
-                GetClientRect(hwnd, out NativeRect rect))
-            {
-                int color = brush.Color.R | (brush.Color.G << 8) | (brush.Color.B << 16);
-                IntPtr nativeBrush = CreateSolidBrush(color);
-                if (nativeBrush != IntPtr.Zero)
-                {
-                    try { handled = FillRect(wParam, ref rect, nativeBrush) != 0; }
-                    finally { DeleteObject(nativeBrush); }
-                    if (handled) return new IntPtr(1);
-                }
-            }
-            return IntPtr.Zero;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct NativeRect { public int Left, Top, Right, Bottom; }
-        [DllImport("user32.dll")]
-        private static extern bool GetClientRect(IntPtr hwnd, out NativeRect rect);
-        [DllImport("user32.dll")]
-        private static extern int FillRect(IntPtr dc, ref NativeRect rect, IntPtr brush);
-        [DllImport("gdi32.dll")]
-        private static extern IntPtr CreateSolidBrush(int color);
-        [DllImport("gdi32.dll")]
-        private static extern bool DeleteObject(IntPtr value);
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 

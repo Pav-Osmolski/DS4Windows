@@ -56,6 +56,7 @@ namespace DS4Windows
             new ViiperOutDevice[MAX_DS4_CONTROLLER_COUNT];
         private readonly object playStationFeatureOutputLock = new object();
         private readonly GameBarIntegration gameBarIntegration = new GameBarIntegration();
+        private readonly ControllerInputPowerRequest controllerInputPowerRequest = new();
         private readonly object hidHideSessionLock = new object();
         private readonly object hidHideDriverMutationLock = new object();
         private readonly HidHideManagedDeviceRegistry<DS4Device>
@@ -99,21 +100,16 @@ namespace DS4Windows
         private System.Threading.Timer gameBarStateTimer;
         private int gameBarStateUpdateGate = 0;
         public OutputDevice[] outputDevices = new OutputDevice[MAX_DS4_CONTROLLER_COUNT] { null, null, null, null, null, null, null, null };
-        private OneEuroFilter3D[] udpEuroPairAccel = new OneEuroFilter3D[UdpServer.NUMBER_SLOTS]
-        {
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-        };
-        private OneEuroFilter3D[] udpEuroPairGyro = new OneEuroFilter3D[UdpServer.NUMBER_SLOTS]
-        {
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-            new OneEuroFilter3D(), new OneEuroFilter3D(),
-        };
+        private readonly OneEuroFilter3D[] udpEuroPairAccel = CreateUdpFilters();
+        private readonly OneEuroFilter3D[] udpEuroPairGyro = CreateUdpFilters();
+        private static OneEuroFilter3D[] CreateUdpFilters() =>
+            Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT).Select(_ => new OneEuroFilter3D()).ToArray();
+
         Thread eventDispatchThread;
         Dispatcher eventDispatcher;
         public bool suspending;
 
-        private UdpServer _udpServer;
+        private volatile DsuEndpoints _udpServer;
         private readonly UdpMotionObservationWorker switch2UdpObservations;
         private DSXUdpServer _dsxUdpServer;
         private object dsxOutputGate = new();
@@ -184,13 +180,14 @@ namespace DS4Windows
             switch2PreparationProgress ?? controllerDiscoveryProgress;
 
         internal async Task<GyroCalibrationResult> RestartGyroCalibrationAsync(int slot, DS4Device device,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken, TimeProvider clock = null)
         {
             if (!running || device == null || (uint)slot >= DS4Controllers.Length ||
                 !ReferenceEquals(DS4Controllers[slot], device))
                 return GyroCalibrationResult.NoController;
 
-            var timeout = Stopwatch.StartNew();
+            clock ??= TimeProvider.System;
+            long started = clock.GetTimestamp();
             var timeLimit = TimeSpan.FromSeconds(15);
             var attempts = new ConcurrentDictionary<DS4Device, TaskCompletionSource<(ulong Primary, ulong Secondary)>>();
             if (device is InputDevices.JoyConDevice { ProfileConnection: { } connection })
@@ -215,9 +212,9 @@ namespace DS4Windows
                 if (attempts.All(attempt => attempt.Value.Task.IsCompletedSuccessfully &&
                     HasCommittedCalibration(attempt.Key, attempt.Value.Task.Result)))
                     return GyroCalibrationResult.Completed;
-                if (timeout.Elapsed >= timeLimit)
+                if (clock.GetElapsedTime(started) >= timeLimit)
                     return GyroCalibrationResult.TimedOut;
-                await Task.Delay(100, cancellationToken).ConfigureAwait(false);
+                await Task.Delay(TimeSpan.FromMilliseconds(100), clock, cancellationToken).ConfigureAwait(false);
             }
 
             void QueueForSlot(int index, DS4Device target) =>
@@ -235,7 +232,7 @@ namespace DS4Windows
 
             void Restart(DS4Device target)
             {
-                if (cancellationToken.IsCancellationRequested || timeout.Elapsed >= timeLimit) return;
+                if (cancellationToken.IsCancellationRequested || clock.GetElapsedTime(started) >= timeLimit) return;
                 var baseline = target.GyroCalibrationRevisions;
                 target.ResetContinuousGyroCalibration();
                 attempts[target].TrySetResult(baseline);
@@ -248,11 +245,8 @@ namespace DS4Windows
             }
         }
 
-        private byte[][] udpOutBuffers = new byte[UdpServer.NUMBER_SLOTS][]
-        {
-            new byte[UdpServer.DATA_RSP_PACKET_LEN], new byte[UdpServer.DATA_RSP_PACKET_LEN],
-            new byte[UdpServer.DATA_RSP_PACKET_LEN], new byte[UdpServer.DATA_RSP_PACKET_LEN],
-        };
+        private readonly byte[][] udpOutBuffers = Enumerable.Range(0, MAX_DS4_CONTROLLER_COUNT)
+            .Select(_ => new byte[UdpServer.DATA_RSP_PACKET_LEN]).ToArray();
 
         private DS4State[] oscState = new DS4State[MAX_DS4_CONTROLLER_COUNT];
         private readonly DS4State[] oscMonitorPreviousState =
@@ -272,7 +266,7 @@ namespace DS4Windows
         void GetPadDetailForIdx(int padIdx, ref DualShockPadMeta meta)
         {
             //meta = new DualShockPadMeta();
-            meta.PadId = (byte)padIdx;
+            meta.PadId = DsuEndpoints.PadId(padIdx);
             meta.Model = DsModel.DS4;
 
             var d = DS4Controllers[padIdx];
@@ -284,7 +278,7 @@ namespace DS4Windows
                     switch2UdpObservations.TryGetMetadata(padIdx, d, out var observed))
                     meta = observed;
                 else
-                    meta = new DualShockPadMeta { PadId = (byte)padIdx, PadState = DsState.Disconnected };
+                    meta = new DualShockPadMeta { PadId = DsuEndpoints.PadId(padIdx), PadState = DsState.Disconnected };
                 return;
             }
             if (d == null || d is InputDevices.JoyConDevice { PrimaryDevice: false })
@@ -381,7 +375,7 @@ namespace DS4Windows
                     DS4Controllers, touchPad, slotManager,
                     new Switch2ControlServiceProfileStage(this),
                     On_Report, new Switch2UdpMotionObserver(switch2UdpObservations,
-                        () => Volatile.Read(ref _udpServer)?.CurrentSession),
+                        slot => _udpServer?.Session(slot)),
                     reportDiagnosticsWorker, On_Report);
 
             Switch2JoyConPairFileStore.TryOpen(
@@ -468,7 +462,8 @@ namespace DS4Windows
 
             outputslotMan = new OutputSlotManager(
                 EnsureHidHideDoesNotCloakVirtualSonyOutputs);
-            //outputslotMan.SlotAssigned += OutputslotMan_SlotAssigned;
+            outputslotMan.SlotAssigned += CheckXboxCapacity;
+            outputslotMan.SlotUnassigned += CheckXboxCapacity;
             deviceOptions = Global.DeviceOptions;
 
             DS4Devices.RequestElevation += DS4Devices_RequestElevation;
@@ -629,6 +624,19 @@ namespace DS4Windows
                         break;
                     case "share":
                         oscState[stateInd].Share = buttonBool;
+                        break;
+                    case "touchleft":
+                    case "touchright":
+                    case "touchupper":
+                    case "touchmulti":
+                        if (Volatile.Read(ref running) && isUsingOSCServer() &&
+                            DS4Controllers[stateInd] is { PrimaryDevice: true, IsRemoved: false, IsRemoving: false } touchOwner)
+                        {
+                            oscMappedButtons[stateInd].SetDirectTouchpadClick(touchOwner,
+                                Global.ReadProfileSwitchRevision(stateInd),
+                                OscMappedButtonState.GetDirectTouchpadClick(command[4]),
+                                buttonBool);
+                        }
                         break;
                 }
             }
@@ -1527,6 +1535,7 @@ namespace DS4Windows
                         }
 
                         RefreshHidHideAttributes(hidHideDevice);
+                        dev.HidHideSetupFailed = false;
                         connectionEstablished = true;
                         return true;
                     }
@@ -1751,27 +1760,34 @@ namespace DS4Windows
             }
         }
 
+        internal volatile bool HidHideReleaseFailed;
+
         private void ReleaseHidHideManagedDevices()
         {
+            HidHideReleaseFailed = false;
             if (PortableLabContext.IsActive || !Global.hidHideInstalled) return;
+            bool owned = hidHideManagedDevices.HasOwnedIds;
             try
             {
                 lock (hidHideDriverMutationLock)
                 {
                     var plan = hidHideManagedDevices.BeginServiceRelease();
                     using var ownership = HidHideOwnership.Open();
+                    owned |= ownership.CurrentOwnedIds.Any();
                     using var device = new HidHideAPIDevice(exclusive: true);
                     if (!device.IsOpen()) throw new IOException("The HidHide control device could not be opened.");
                     if (plan.SessionIds.Count > 0)
                     {
                         bool released = device.ClearSessionBlacklist();
                         hidHideManagedDevices.CompleteSessionRelease(plan.SessionIds, released);
+                        HidHideReleaseFailed = !released;
                         if (!released) LogDebug("HidHide session cleanup failed; cleanup will be retried.", true);
                     }
                     // Includes write-ahead additions whose IOCTL failed or whose
                     // connection was cancelled before the in-memory registry saw them.
                     ReleasePersistentHidHideRules(device, ownership,
                         plan.PersistentIds.Concat(ownership.CurrentOwnedIds).Distinct(StringComparer.OrdinalIgnoreCase), "service stop");
+                    owned = hidHideManagedDevices.HasOwnedIds;
                     lock (hidHideSessionLock)
                     {
                         if (hidHideActiveStateBeforeManagedSession == false &&
@@ -1791,6 +1807,7 @@ namespace DS4Windows
             }
             catch (Exception ex)
             {
+                HidHideReleaseFailed = owned;
                 LogDebug($"HidHide cleanup could not finish: {ex.Message}. Saved ownership will be retried on the next start.", true);
             }
         }
@@ -1816,7 +1833,8 @@ namespace DS4Windows
                 return;
             }
 
-            if (EnsureHidHideSessionForDevice(device))
+            device.HidHideSetupFailed = !EnsureHidHideSessionForDevice(device);
+            if (!device.HidHideSetupFailed)
             {
                 ChangeExclusiveStatus(device);
                 StartupDiag($"HidHide virtual-output containment ready index={index} type={contType}");
@@ -1898,64 +1916,42 @@ namespace DS4Windows
             }
         }
 
-        private void TestQueueBus(Action temp)
+        private void StartDsu()
         {
-            eventDispatcher.BeginInvoke(() =>
-            {
-                temp?.Invoke();
-            });
+            _udpServer.Apply(Global.getUDPServerListenAddress(), Global.getUDPServerPortNum(),
+                Global.ExtraMotionServer ? Global.ExtraMotionPort : null, (message, error) =>
+                {
+                    LogDebug(message, error);
+                    if (error) AppLogger.LogToTray(message, true, true);
+                });
         }
 
-        public void ChangeUDPStatus(bool state, bool openPort = true)
+        private void StopDsu()
         {
+            var previous = _udpServer;
+            _udpServer = null;
+            previous?.Stop();
+            for (int i = 0; i < MAX_DS4_CONTROLLER_COUNT; i++)
+                ResetUdpSmoothingFilters(i);
+        }
 
-            if (state && _udpServer == null)
+        internal void ApplyMotionSettings()
+        {
+            lock (serviceLifecycleLock)
             {
-                udpChangeStatus = true;
-                TestQueueBus(() =>
+                if (!running) return;
+                if (Global.isUsingUDPServer())
                 {
-                    _udpServer = new UdpServer(GetPadDetailForIdx);
-                    if (openPort)
-                    {
-                        // Change thread affinity of object to have normal priority
-                        Task.Run(() =>
-                        {
-                            var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-                            var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-                            try
-                            {
-                                _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                                LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-                            }
-                            catch (System.Net.Sockets.SocketException ex)
-                            {
-                                var errMsg = String.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                                LogDebug(errMsg, true);
-                                AppLogger.LogToTray(errMsg, true, true);
-                            }
-                        }).Wait();
-                    }
-
-                    udpChangeStatus = false;
-                });
-            }
-            else if (!state && _udpServer != null)
-            {
-                TestQueueBus(() =>
+                    bool attach = _udpServer == null;
+                    _udpServer ??= new DsuEndpoints(GetPadDetailForIdx);
+                    StartDsu();
+                    if (attach) ChangeMotionEventStatus();
+                }
+                else if (_udpServer != null)
                 {
-                    udpChangeStatus = true;
-                    _udpServer.Stop();
-                    _udpServer = null;
-                    AppLogger.LogToGui("Closed UDP server", false);
-                    udpChangeStatus = false;
-
-                    for (int i = 0; i < UdpServer.NUMBER_SLOTS; i++)
-                    {
-                        ResetUdpSmoothingFilters(i);
-                    }
-                });
+                    StopDsu();
+                    ChangeMotionEventStatus();
+                }
             }
         }
 
@@ -2176,78 +2172,22 @@ namespace DS4Windows
             }
         }
 
-        public void ChangeMotionEventStatus(bool state)
+        private void ChangeMotionEventStatus()
         {
-            IEnumerable<DS4Device> devices = DS4Devices.getDS4Controllers();
-            if (state)
+            // Discovery order can change after a disconnect. Retain the exact
+            // owner and recheck it when the queued callback actually runs.
+            for (int i = 0; i < DS4Controllers.Length; i++)
             {
-                int i = 0;
-                foreach (DS4Device dev in devices)
+                int slot = i;
+                var device = DS4Controllers[slot];
+                if (device == null || device is Switch2RuntimeInputDevice) continue;
+                device.queueEvent(() =>
                 {
-                    int tempIdx = i;
-                    dev.queueEvent(() =>
-                    {
-                        if (tempIdx < UdpServer.NUMBER_SLOTS)
-                        {
-                            PrepareDevUDPMotion(dev, tempIdx);
-                        }
-                    });
-
-                    i++;
-                }
-            }
-            else
-            {
-                foreach (DS4Device dev in devices)
-                {
-                    dev.queueEvent(() =>
-                    {
-                        RemoveDevUDPMotion(dev);
-                    });
-                }
-            }
-        }
-
-        private bool udpChangeStatus = false;
-        public bool changingUDPPort = false;
-        public async void UseUDPPort()
-        {
-            changingUDPPort = true;
-            IEnumerable<DS4Device> devices = DS4Devices.getDS4Controllers();
-            foreach (DS4Device dev in devices)
-            {
-                dev.queueEvent(() =>
-                {
-                    SetDevUDPMotionSubscription(dev, subscribe: false);
+                    if (!ReferenceEquals(DS4Controllers[slot], device)) return;
+                    if (_udpServer == null) RemoveDevUDPMotion(device);
+                    else if (device.MotionEvent == null) PrepareDevUDPMotion(device, slot);
                 });
             }
-
-            await Task.Delay(100);
-
-            var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-            var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-            try
-            {
-                _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                foreach (DS4Device dev in devices)
-                {
-                    dev.queueEvent(() =>
-                    {
-                        SetDevUDPMotionSubscription(dev, subscribe: true);
-                    });
-                }
-                LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-            }
-            catch (System.Net.Sockets.SocketException ex)
-            {
-                var errMsg = String.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                LogDebug(errMsg, true);
-                AppLogger.LogToTray(errMsg, true, true);
-            }
-
-            changingUDPPort = false;
         }
 
         private void WarnExclusiveModeFailure(DS4Device device)
@@ -2358,6 +2298,7 @@ namespace DS4Windows
             {
                 Global.OutContType[index] = contType;
             }
+            contType = ResolveOutput(index, contType);
             Global.outDevTypeTemp[index] = Global.outDevTypeTemp[index].Normalize();
             StartupDiag($"PluginOutDev enter index={index} contType={contType} useDInputOnly={useDInputOnly[index]} profileDInputOnly={getDInputOnly(index)}");
 
@@ -2555,6 +2496,8 @@ namespace DS4Windows
                 controllerDiscoveryProgress = new(ControllerDiscoveryPhase.Starting);
                 try
                 {
+                    routing = new MultiplayerRouting(Global.MultiplayerEnabled,
+                        Global.MultiplayerFirst, Global.MultiplayerSecond);
                     return StartCore(showlog);
                 }
                 finally
@@ -2751,6 +2694,7 @@ namespace DS4Windows
         {
             // Latch once per service session, including controllers reconnected later.
             gameBarBluetoothInputRecoveryForSession = Global.GameBarBluetoothInputRecovery;
+            HidHideReleaseFailed = false;
             RecoverHidHideOwnedRules();
             hidHideManagedDevices.OpenLifecycle(Global.KeepControllersHiddenOnReconnect);
             reportDiagnosticsWorker.Resume();
@@ -2825,16 +2769,8 @@ namespace DS4Windows
                     StartupDiag("OSC sender start requested");
                 }
 
-                if (isUsingUDPServer() && _udpServer == null)
-                {
-                    StartupDiag("UDP change-status start begin");
-                    ChangeUDPStatus(true, false);
-                    while (udpChangeStatus == true)
-                    {
-                        Thread.SpinWait(500);
-                    }
-                    StartupDiag("UDP change-status start end");
-                }
+                if (isUsingUDPServer())
+                    _udpServer ??= new DsuEndpoints(GetPadDetailForIdx);
 
                 if (!legacyHidSlotAuthority.TryOpenNext(
                         out ulong inputServiceGeneration,
@@ -2920,6 +2856,7 @@ namespace DS4Windows
 
                 StartupDiag("ControlService.Start setting running=true");
                 running = true;
+                controllerInputPowerRequest.Start();
                 StartGameBarStateTimer();
                 if (!switch2ProUsbProductionCoordinator.TryStart(
                         inputServiceGeneration))
@@ -2930,27 +2867,7 @@ namespace DS4Windows
                 BeginSwitch2BluetoothDiscovery(inputServiceGeneration);
 
                 if (_udpServer != null)
-                {
-                    //var UDP_SERVER_PORT = 26760;
-                    var UDP_SERVER_PORT = Global.getUDPServerPortNum();
-                    var UDP_SERVER_LISTEN_ADDRESS = Global.getUDPServerListenAddress();
-
-                    try
-                    {
-                        StartupDiag($"UDP server Start begin address={UDP_SERVER_LISTEN_ADDRESS} port={UDP_SERVER_PORT}");
-                        _udpServer.Start(UDP_SERVER_PORT, UDP_SERVER_LISTEN_ADDRESS);
-                        LogDebug($"UDP server listening on address {UDP_SERVER_LISTEN_ADDRESS} port {UDP_SERVER_PORT}");
-                        StartupDiag("UDP server Start end");
-                    }
-                    catch (System.Net.Sockets.SocketException ex)
-                    {
-                        StartupDiag($"UDP server Start exception {ex.SocketErrorCode}: {ex.Message}");
-                        var errMsg = string.Format("Couldn't start UDP server on address {0}:{1}, outside applications won't be able to access pad data ({2})", UDP_SERVER_LISTEN_ADDRESS, UDP_SERVER_PORT, ex.SocketErrorCode);
-
-                        LogDebug(errMsg, true);
-                        AppLogger.LogToTray(errMsg, true, true);
-                    }
-                }
+                    StartDsu();
 
                 if (Global.IsUsingDSXUDPServer())
                 {
@@ -3029,6 +2946,8 @@ namespace DS4Windows
                 if (!ReferenceEquals(sender, sourceDevice) ||
                     !ReferenceEquals(DS4Controllers[tempIdx], sourceDevice))
                     return;
+                var session = _udpServer?.Session(tempIdx);
+                if (session == null && tempIdx >= UdpServer.NUMBER_SLOTS) return;
                 DualShockPadMeta padDetail = new DualShockPadMeta();
                 GetPadDetailForIdx(tempIdx, ref padDetail);
                 udpObservation.Capture(CurrentState[tempIdx]);
@@ -3063,7 +2982,7 @@ namespace DS4Windows
                             Global.Switch2CemuhookYawSensitivity[tempIdx]);
                 }
 
-                _udpServer?.NewReportIncoming(ref padDetail, stateForUdp, udpOutBuffers[tempIdx]);
+                session?.NewReportIncoming(ref padDetail, stateForUdp, udpOutBuffers[tempIdx]);
             };
         }
 
@@ -3248,6 +3167,7 @@ namespace DS4Windows
                     runHotPlug = false;
                     inServiceTask = true;
                     StopGameBarStateTimer();
+                    controllerInputPowerRequest.Stop();
                     StopAllGameBarCompatibilityOutputs();
                     StartupDiag("ControlService.Stop PreServiceStop begin");
                     batteryAlerts?.Stop();
@@ -3307,6 +3227,13 @@ namespace DS4Windows
                             }
                             anyUnplugged |= hadOutput;
                             continue;
+                        }
+                        if (tempDevice.DeviceType == InputDevices.InputDeviceType.DS4)
+                        {
+                            if (tempDevice.BluetoothSpeakerStreaming)
+                                dualShock4AudioPassthrough.Stop(i);
+                            if (!tempDevice.ClearDualShock4FlashForStop())
+                                StartupDiag($"DS4 flash reset not confirmed before stop, slot {i}");
                         }
                         if ((DCBTatStop && !tempDevice.isCharging()) || suspending)
                         {
@@ -3377,6 +3304,7 @@ namespace DS4Windows
                     LogDebug(DS4WinWPF.Properties.Resources.StoppingDS4);
 
                 StartupDiag("ControlService.Stop DualSenseAudio reset begin");
+                for (int slot = 0; slot < audioWatches.Length; slot++) SetAudioWatch(slot, null);
                 dualSenseAudioPassthrough.ResetForServiceStop();
                 dualSenseUsbHaptics.StopAll();
                 StartupDiag("ControlService.Stop DualSenseAudio reset end");
@@ -3410,7 +3338,7 @@ namespace DS4Windows
                 if (_udpServer != null)
                 {
                     StartupDiag("ControlService.Stop UDP stop begin");
-                    ChangeUDPStatus(false);
+                    StopDsu();
                     StartupDiag("ControlService.Stop UDP stop requested");
                 }
 
@@ -3642,7 +3570,7 @@ namespace DS4Windows
             };
             StartupDiag($"Report hook added index={index}");
 
-            if (_udpServer != null && index < UdpServer.NUMBER_SLOTS)
+            if (_udpServer != null && index < MAX_DS4_CONTROLLER_COUNT)
             {
                 StartupDiag($"PrepareDevUDPMotion begin index={index}");
                 PrepareDevUDPMotion(device, tempIdx);
@@ -3728,7 +3656,7 @@ namespace DS4Windows
             }
             StartupDiag($"Typed report hook added index={index}");
 
-            if (_udpServer != null && index < UdpServer.NUMBER_SLOTS)
+            if (_udpServer != null && index < MAX_DS4_CONTROLLER_COUNT)
             {
                 StartupDiag($"PrepareDevUDPMotion begin index={index}");
                 PrepareDevUDPMotion(device, index);
@@ -3900,7 +3828,7 @@ namespace DS4Windows
 
         public void ResetUdpSmoothingFilters(int idx)
         {
-            if (idx < UdpServer.NUMBER_SLOTS)
+            if ((uint)idx < MAX_DS4_CONTROLLER_COUNT)
             {
                 OneEuroFilter3D temp = udpEuroPairAccel[idx] = new OneEuroFilter3D();
                 temp.SetFilterAttrs(Global.UDPServerSmoothingMincutoff, Global.UDPServerSmoothingBeta);
@@ -3963,7 +3891,7 @@ namespace DS4Windows
         {
             ViiperOutDevice primary = outputDevices[index] as ViiperOutDevice;
             OutContType primaryType = primary?.OutputType ??
-                Global.OutContType[index].Normalize();
+                ResolveOutput(index, Global.OutContType[index]);
 
             if (primary?.IsRuntimeConnected == true &&
                 PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(
@@ -3973,13 +3901,29 @@ namespace DS4Windows
                 return primary;
             }
 
-            OutContType desiredSidecar = primary?.IsRuntimeConnected == true
+            bool keyboardOnly = getDInputOnly(index);
+            bool microphoneEnabled = Global.DualSenseEnableMicrophonePassthrough[index];
+            OutContType desiredSidecar = keyboardOnly || primary?.IsRuntimeConnected == true
                 ? PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
-                    source, primaryType, getDInputOnly(index),
-                    allowUsbMicrophone: Global.DualSenseEnableMicrophonePassthrough[index])
+                    source, primaryType, keyboardOnly, microphoneEnabled)
                 : OutContType.None;
             if (desiredSidecar == OutContType.None)
             {
+                // Keep an open recording handle valid across a mic-off profile.
+                // The microphone worker stops forwarding on the profile flag.
+                // Never create a new interface just to serve silence.
+                if (keyboardOnly && !microphoneEnabled)
+                {
+                    lock (playStationFeatureOutputLock)
+                    {
+                        var current = playStationFeatureOutputDevices[index];
+                        if (current?.IsRuntimeConnected == true && current.IsVirtualMicrophoneInterfaceActive &&
+                            current.OutputType == PlayStationFeatureOutputPolicy.GetAudioOnlySidecarType(
+                                source, primaryType, true, microphoneEnabled: true) &&
+                            current.CanReuseForPhysicalController(index))
+                            return current;
+                    }
+                }
                 DisconnectPlayStationFeatureOutput(index);
                 return null;
             }
@@ -4251,7 +4195,8 @@ namespace DS4Windows
                 bool silentHapticsCarrier =
                     RequiresDualSenseBluetoothMediaCarrier(
                         dualsense.ConnectionType, speakerEnabled,
-                        audioHapticsEnabled, playStationFeatureOutputType);
+                        audioHapticsEnabled, playStationFeatureOutputType,
+                        audioOnlySidecar: playStationFeatureOutput?.IsAudioOnlySidecar == true);
                 bool mediaCarrierEnabled = speakerEnabled ||
                     silentHapticsCarrier;
                 string speakerCaptureEndpointId =
@@ -4352,10 +4297,12 @@ namespace DS4Windows
                     dualSenseAudioPassthrough.Stop(ind);
                 }
 
-                // A supported USB source waits for its VIIPER capture route;
-                // never fall back to a render/cable route during startup.
+                // A supported controller waits for its own VIIPER route. A
+                // Bluetooth pad has no physical Windows mic to auto-detect.
                 if (DualSenseEnableMicrophonePassthrough[ind] &&
                     !ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(dualsense) &&
+                    (!ControllerMicrophoneRoutePolicy.IsEligibleBluetoothSource(dualsense) ||
+                        !string.IsNullOrWhiteSpace(DualSenseMicrophoneCaptureEndpointId[ind])) &&
                     !useViiperControllerMicrophone)
                 {
                     dualSenseMicrophonePassthrough.Start(DualSenseMicrophoneVolume[ind],
@@ -4424,7 +4371,7 @@ namespace DS4Windows
                 playStationFeatureOutputType,
                 DualSenseAudioSpeakerEndpointId[ind],
                 playStationFeatureOutput?.DirectSpeakerUsbipPort ?? -1);
-
+            WatchControllerAudio(ind, device);
         }
 
         internal bool ApplyAudioHapticsToGameReport(int deviceIndex,
@@ -4460,7 +4407,8 @@ namespace DS4Windows
 
         internal static bool RequiresDualSenseBluetoothMediaCarrier(
             ConnectionType connectionType, bool speakerEnabled,
-            bool audioHapticsEnabled, OutContType outputType)
+            bool audioHapticsEnabled, OutContType outputType,
+            bool audioOnlySidecar = false)
         {
             if (connectionType != ConnectionType.BT || speakerEnabled)
             {
@@ -4468,9 +4416,11 @@ namespace DS4Windows
             }
 
             outputType = outputType.Normalize();
-            return audioHapticsEnabled ||
-                outputType == OutContType.ViiperDualSense ||
-                outputType == OutContType.ViiperDualSenseEdge;
+            // A companion exposes audio alongside another gamepad persona.
+            // Its microphone and received rear-channel feedback have their
+            // own paths through the shared physical Bluetooth transport.
+            return audioHapticsEnabled || (!audioOnlySidecar &&
+                outputType is OutContType.ViiperDualSense or OutContType.ViiperDualSenseEdge);
         }
 
         internal bool IsControllerHeadsetOnlyAudio(int index)
@@ -4981,6 +4931,9 @@ namespace DS4Windows
                 return false;
             }
 
+            if (!device.ClearDualShock4FlashForStop())
+                StartupDiag($"DS4 flash reset not confirmed before stop, slot {index}");
+
             Action<DS4Device> afterStop = null;
             if ((DCBTatStop && !device.isCharging()) || suspending)
             {
@@ -5081,6 +5034,7 @@ namespace DS4Windows
                 LogDebug(removed);
                 AppLogger.LogToTray(removed);
             }
+            SetAudioWatch(index, null);
             dualSenseAudioPassthrough.Stop(index);
             dualSenseUsbHaptics.Stop(index);
             dualShock4AudioPassthrough.Stop(index);
@@ -5161,6 +5115,23 @@ namespace DS4Windows
         private readonly ControllerVirtualOutputAttempt[] virtualOutputAttempts =
             new ControllerVirtualOutputAttempt[MAX_DS4_CONTROLLER_COUNT];
 
+        internal ControllerRuntimeSignals? OutputProblem(int index, DS4Device device)
+        {
+            var output = outputDevices[index] as ViiperOutDevice;
+            bool hidingFailed = device.HidHideSetupFailed && DS4Devices.isExclusiveMode && !PortableLabContext.IsActive;
+            if (!hidingFailed && Volatile.Read(ref virtualOutputAttempts[index])?.Failed != true &&
+                output?.HasRuntimeFault != true) return null;
+
+            var signals = GetControllerRuntimeSignals(index);
+            return ReferenceEquals(device, DS4Controllers[index]) && NeedsOutputWarning(signals, hidingFailed)
+                ? signals : null;
+        }
+
+        internal static bool NeedsOutputWarning(ControllerRuntimeSignals signals, bool hidingFailed) =>
+            signals.PhysicalPresent && signals.PhysicalSynced && signals.PhysicalAlive &&
+            !signals.PhysicalCleanupQuarantined && signals.ProfileSelected && signals.VirtualRequired &&
+            (signals.VirtualFailed || (hidingFailed && signals.VirtualConnected && signals.VirtualTypeMatches));
+
         public ControllerRuntimeSignals GetControllerRuntimeSignals(int index)
         {
             if (index < 0 || index >= CURRENT_DS4_CONTROLLER_LIMIT)
@@ -5181,7 +5152,7 @@ namespace DS4Windows
             bool physicalSynced = physicalPresent && device.isSynced();
             bool physicalAlive = physicalSynced && device.IsAlive();
             bool virtualRequired = !Global.getDInputOnly(index);
-            OutContType desiredType = Global.OutContType[index].Normalize();
+            OutContType desiredType = ResolveOutput(index, Global.OutContType[index]);
             ViiperOutDevice viiperOutput = outputDevices[index] as ViiperOutDevice;
             ViiperOutDevice playStationFeatureOutput =
                 GetPlayStationFeatureOutput(index);
@@ -5300,7 +5271,7 @@ namespace DS4Windows
                 profileSelected: !string.IsNullOrWhiteSpace(Global.useTempProfile[index]
                     ? Global.tempprofilename[index] : Global.ProfilePath[index]),
                 virtualHapticsPlaybackDisabled: advancedHapticsRequired &&
-                    advancedHapticsOutput?.IsVirtualHapticsPlaybackDisabled == true);
+                    VirtualPlaybackDisabled(index, advancedHapticsOutput));
         }
 
         internal static bool ShouldUseGameBarControllerCompatibility(bool enabled,
@@ -5364,7 +5335,7 @@ namespace DS4Windows
                 if (DS4Controllers[i] != null &&
                     ShouldUseGameBarControllerCompatibility(
                         Global.GameBarControllerCompatibility[i],
-                        Global.OutContType[i], getDInputOnly(i)))
+                        ResolveOutput(i, Global.OutContType[i]), getDInputOnly(i)))
                 {
                     return true;
                 }
@@ -5427,7 +5398,7 @@ namespace DS4Windows
 
             if (ShouldUseGameBarControllerCompatibility(
                 Global.GameBarControllerCompatibility[ind],
-                Global.OutContType[ind], getDInputOnly(ind)))
+                ResolveOutput(ind, Global.OutContType[ind]), getDInputOnly(ind)))
             {
                 cState.PS = false;
                 tempControlState.PS = false;
@@ -5472,7 +5443,7 @@ namespace DS4Windows
                     DS4Controllers[i] != null &&
                     ShouldUseGameBarControllerCompatibility(
                         Global.GameBarControllerCompatibility[i],
-                        Global.OutContType[i], getDInputOnly(i));
+                        ResolveOutput(i, Global.OutContType[i]), getDInputOnly(i));
                 if (shouldRoute)
                 {
                     ActivateGameBarCompatibilityOutput(i);
@@ -5512,7 +5483,7 @@ namespace DS4Windows
             // creating a companion or neutralizing the current native output.
             if (!ShouldUseGameBarControllerCompatibility(
                     Global.GameBarControllerCompatibility[index],
-                    Global.OutContType[index], getDInputOnly(index)))
+                    ResolveOutput(index, Global.OutContType[index]), getDInputOnly(index)))
             {
                 return;
             }
@@ -6039,8 +6010,11 @@ namespace DS4Windows
                 return;
             }
 
-            gameBarStateTimer = new System.Threading.Timer(_ => UpdateGameBarState(),
-                null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
+            gameBarStateTimer = new System.Threading.Timer(_ =>
+            {
+                controllerInputPowerRequest.Update(Environment.TickCount64);
+                UpdateGameBarState();
+            }, null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
         }
 
         private void StopGameBarStateTimer()
@@ -6158,6 +6132,9 @@ namespace DS4Windows
                     tempControlState = CurrentState[ind];
                 }
 
+                if (device.isSynced() && ReferenceEquals(Volatile.Read(ref DS4Controllers[ind]), device))
+                    controllerInputPowerRequest.ObserveInput(cState, Environment.TickCount64);
+
                 DS4State pState = projectedPreviousState ?? device.getPreviousStateRef();
                 //device.getPreviousState(PreviousState[ind]);
                 //DS4State pState = PreviousState[ind];
@@ -6226,8 +6203,12 @@ namespace DS4Windows
                 }
 
                 if (device is InputDevices.DualSenseDevice && HapticsTimingTrace.Active is { } hapticsTrace)
-                    hapticsTrace.ObserveCross(false, ind, cState.Cross, Stopwatch.GetTimestamp(),
-                        bluetooth: device.ConnectionType == ConnectionType.BT ? 1 : 0);
+                {
+                    long observed = Stopwatch.GetTimestamp();
+                    int bluetooth = device.ConnectionType == ConnectionType.BT ? 1 : 0;
+                    hapticsTrace.ObserveButton(false, ind, cState.Cross, observed, bluetooth);
+                    hapticsTrace.ObserveButton(false, ind, cState.Circle, observed, bluetooth, circle: true);
+                }
 
                 device.Debouncer.ApplyProfile(Global.DebouncingMs[ind], Global.ButtonDebounceOverrides[ind]);
                 cState = device.Debouncer.ProcessInput(cState);
@@ -6239,13 +6220,16 @@ namespace DS4Windows
                 cState = Mapping.SetCurveAndDeadzone(ind, cState, TempState[ind], device,
                     out Mapping.MouseStickIntent mouseStickIntent);
 
+                OscTouchpadClicks oscMappedTouchpadClicks = OscTouchpadClicks.None;
+                OscTouchpadClicks oscDirectTouchpadClicks = OscTouchpadClicks.None;
                 if (isUsingOSCServer())
                 {
                     if (recordingMacro)
                         oscMappedButtons[ind].Clear(device);
                     else
                     {
-                        ulong oscButtons = oscMappedButtons[ind].Read(device, Global.ReadProfileSwitchRevision(ind));
+                        ulong oscButtons = oscMappedButtons[ind].Read(device,
+                            Global.ReadProfileSwitchRevision(ind), out oscDirectTouchpadClicks);
                         if (oscButtons != 0)
                         {
                             DS4State mappedOscSource = oscMappedRawState[ind];
@@ -6253,6 +6237,7 @@ namespace DS4Windows
                             OscMappedButtonState.Apply(mappedOscSource, oscButtons);
                             physicalActionState = mappedOscSource;
                             OscMappedButtonState.Apply(cState, oscButtons);
+                            oscMappedTouchpadClicks = OscMappedButtonState.GetMappedTouchpadClicks(oscButtons);
                         }
                     }
                 }
@@ -6275,7 +6260,8 @@ namespace DS4Windows
                         oscMonitoringPending = true;
                     }
 
-                    Mapping.MapCustom(ind, cState, tempMapState, ExposedState[ind], touchPad[ind], this, physicalActionState, mouseStickIntent);
+                    Mapping.MapCustom(ind, cState, tempMapState, ExposedState[ind], touchPad[ind], this,
+                        physicalActionState, mouseStickIntent, oscMappedTouchpadClicks);
                     deferredDiagnostics.Switch2MouseMapperRan = true;
 
                     // Mapping owns controls; same-report physical metadata,
@@ -6297,6 +6283,16 @@ namespace DS4Windows
                     // deferred gyro/touch contribution when mapping resumes.
                     Mapping.DiscardPostMapStickData(ind);
                     Mapping.ResetFlickStickCalibration(ind);
+                }
+
+                if (oscDirectTouchpadClicks != OscTouchpadClicks.None)
+                {
+                    // Direct OSC clicks are output controls. Keep the current input snapshot intact.
+                    DS4State outputState = MappedState[ind];
+                    if (!ReferenceEquals(cState, outputState))
+                        cState.CopyTo(outputState);
+                    OscMappedButtonState.ApplyDirectTouchpadClicks(outputState, oscDirectTouchpadClicks);
+                    cState = outputState;
                 }
 
                 if (!useDInputOnly[ind])

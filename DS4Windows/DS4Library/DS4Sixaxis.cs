@@ -17,6 +17,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 using System;
+using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Threading;
 
@@ -220,7 +221,7 @@ namespace DS4Windows
         private ulong gyroCalibrationRevision;
         private Stopwatch gyroAverageTimer = new Stopwatch();
 
-        private readonly DS3PitchRollEstimator ds3PitchRoll = new();
+        private DS3PitchRollEstimator ds3PitchRoll;
 
         public long CntCalibrating
         {
@@ -383,18 +384,33 @@ namespace DS4Windows
         }
 
         public unsafe void handleSixaxis(byte* gyro, byte* accel, DS4State state,
-            double elapsedDelta)
+            double elapsedDelta) =>
+            HandleMotion(new ReadOnlySpan<byte>(gyro, 6), new ReadOnlySpan<byte>(accel, 6),
+                state, elapsedDelta, false, -1);
+
+        internal void HandleDs4Report(ReadOnlySpan<byte> report, DS4State state, double elapsedDelta,
+            VidPidFeatureSet features, int device) =>
+            HandleMotion(report.Slice(13, 6), report.Slice(19, 6), state, elapsedDelta,
+                (features & VidPidFeatureSet.DsHidMiniDs4W) != 0, device);
+
+        private void HandleMotion(ReadOnlySpan<byte> gyro, ReadOnlySpan<byte> accel, DS4State state,
+            double elapsedDelta, bool ds4w, int device)
         {
             unchecked
             {
-                int currentYaw = (short)((ushort)(gyro[3] << 8) | gyro[2]);
-                int currentPitch = (short)((ushort)(gyro[1] << 8) | gyro[0]);
-                int currentRoll = (short)((ushort)(gyro[5] << 8) | gyro[4]);
-                int AccelX = (short)((ushort)(accel[1] << 8) | accel[0]);
-                int AccelY = (short)((ushort)(accel[3] << 8) | accel[2]);
-                int AccelZ = (short)((ushort)(accel[5] << 8) | accel[4]);
+                int currentYaw = BinaryPrimitives.ReadInt16LittleEndian(gyro[2..]);
+                int currentPitch = BinaryPrimitives.ReadInt16LittleEndian(gyro);
+                int currentRoll = BinaryPrimitives.ReadInt16LittleEndian(gyro[4..]);
+                int AccelX = BinaryPrimitives.ReadInt16LittleEndian(accel);
+                int AccelY = BinaryPrimitives.ReadInt16LittleEndian(accel[2..]);
+                int AccelZ = BinaryPrimitives.ReadInt16LittleEndian(accel[4..]);
 
-                //Console.WriteLine("AccelZ: {0}", AccelZ);
+                // DsHidMini zeroes the motion fields until it has a valid sample.
+                if (ds4w && AccelX == 0 && AccelY == 0 && AccelZ == 0)
+                {
+                    ClearDs3Motion(state, elapsedDelta);
+                    return;
+                }
 
                 if (calibrationDone)
                     applyCalibs(ref currentYaw, ref currentPitch, ref currentRoll, ref AccelX, ref AccelY, ref AccelZ);
@@ -407,6 +423,10 @@ namespace DS4Windows
                 currentYaw -= gyro_offset_x;
                 currentPitch -= gyro_offset_y;
                 currentRoll -= gyro_offset_z;
+
+                // DS4W already uses the DS4 frame and units. Keep its measured yaw.
+                if (ds4w)
+                    (currentPitch, currentRoll) = EstimateDs3Tilt(state, device, AccelX, AccelY, AccelZ);
 
                 SixAxisEventArgs args = null;
                 if (AccelX != 0 || AccelY != 0 || AccelZ != 0)
@@ -425,25 +445,27 @@ namespace DS4Windows
             }
         }
 
-        public unsafe void handleDS3Sixaxis(byte* gyro, byte* accel, DS4State state,
-            double elapsedDelta, int device)
+        internal void HandleDS3Sixaxis(DS4State state, double elapsedDelta, int device)
         {
             unchecked
             {
-                int currentYaw = (short)((ushort)(gyro[1] << 8) | gyro[0]);
+                if (state.DS3Motion is not { } sample)
+                {
+                    ClearDs3Motion(state, elapsedDelta);
+                    return;
+                }
+
+                // DsHidMini's calibrated SXS yaw is clockwise-positive. Its DS4W
+                // report uses the opposite sign. X already matches after the
+                // conversion below. Keep the original sample for native DS3 output.
+                int yawDelta = sample.InputFormat == DS3MotionInputFormat.DsHidMiniCalibrated
+                    ? 512 - sample.Yaw : sample.Yaw - 512;
+                int currentYaw = (int)(yawDelta * 90 * SixAxis.GYRO_RES_IN_DEG_SEC / 123.0f);
                 int currentPitch = 0;
                 int currentRoll = 0;
-                int AccelX = (short)((ushort)(accel[1] << 8) | accel[0]);
-                int AccelZ = (short)((ushort)(accel[3] << 8) | accel[2]);
-                int AccelY = (short)((ushort)(accel[5] << 8) | accel[4]);
-
-                // DS3 to DS4
-                currentYaw = (int)((currentYaw - 512) * 90 * SixAxis.GYRO_RES_IN_DEG_SEC / 123.0f);
-                AccelX = (int)((512 - AccelX) * SixAxis.ACC_RES_PER_G / 113.0f);
-                AccelZ = (int)((512 - AccelZ) * SixAxis.ACC_RES_PER_G / 113.0f);
-                AccelY = (int)((512 - AccelY) * SixAxis.ACC_RES_PER_G / 113.0f);
-
-                //Console.WriteLine("AccelZ: {0}", AccelZ);
+                int AccelX = (int)((512 - sample.X) * SixAxis.ACC_RES_PER_G / 113.0f);
+                int AccelZ = (int)((512 - sample.Y) * SixAxis.ACC_RES_PER_G / 113.0f);
+                int AccelY = (int)((512 - sample.Z) * SixAxis.ACC_RES_PER_G / 113.0f);
 
                 if (calibrationDone)
                     applyCalibs(ref currentYaw, ref currentPitch, ref currentRoll, ref AccelX, ref AccelY, ref AccelZ);
@@ -455,17 +477,7 @@ namespace DS4Windows
 
                 currentYaw -= gyro_offset_x;
 
-                if ((uint)device < Global.MAX_DS4_CONTROLLER_COUNT &&
-                    Global.UseDs3PitchRollSim[device])
-                {
-                    (currentPitch, currentRoll) = ds3PitchRoll.Update(
-                        AccelX, AccelY, AccelZ, state.totalMicroSec,
-                        Global.ReadProfileSwitchRevision(device));
-                }
-                else
-                {
-                    ds3PitchRoll.Reset();
-                }
+                (currentPitch, currentRoll) = EstimateDs3Tilt(state, device, AccelX, AccelY, AccelZ);
 
                 SixAxisEventArgs args = null;
                 if (AccelX != 0 || AccelY != 0 || AccelZ != 0)
@@ -482,6 +494,27 @@ namespace DS4Windows
                     }
                 }
             }
+        }
+
+        private (int Pitch, int Roll) EstimateDs3Tilt(DS4State state, int device, int x, int y, int z)
+        {
+            if ((uint)device >= Global.MAX_DS4_CONTROLLER_COUNT || !Global.UseDs3PitchRollSim[device])
+            {
+                ds3PitchRoll?.Reset();
+                return default;
+            }
+
+            ds3PitchRoll ??= new DS3PitchRollEstimator();
+            return ds3PitchRoll.Update(x, y, z, state.totalMicroSec,
+                Global.ReadProfileSwitchRevision(device), Global.Ds3MotionSmoothingMs[device],
+                Global.Ds3AdaptiveSmoothing[device]);
+        }
+
+        private void ClearDs3Motion(DS4State state, double elapsedDelta)
+        {
+            ds3PitchRoll?.Reset();
+            now.populate(0, 0, 0, 0, 0, 0, elapsedDelta, sPrev);
+            state.Motion = now;
         }
 
         // Entry point to run continuous calibration for non-DS4 input devices

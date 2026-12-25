@@ -74,10 +74,10 @@
     <value>Завжди в режимі Rainbow</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>Присвоєння до контролера *Номер*</value>
+    <value>Призначити контролеру *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>Акумуляторна батарея *Номер*%</value>
+    <value>Заряд батареї: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>Найкраще використовується з правою стороною як функція миші</value>
@@ -101,7 +101,7 @@
     <value>Завантажити</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>Завантаження: * Кількість *%</value>
+    <value>Заряджання: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>Перевірка батареї</value>
@@ -128,13 +128,13 @@
     <value>Зв’язати...</value>
   </data>
   <data name="ContextEdit" xml:space="preserve">
-    <value>Редагувати профіль для контролера *номер*</value>
+    <value>Змінити профіль контролера *number*</value>
   </data>
   <data name="ContextNew" xml:space="preserve">
-    <value>Створити профіль для контролера *номер*</value>
+    <value>Створити профіль для контролера *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>Контролер *Адреса Mac* було видалено або зникло підключення</value>
+    <value>Контролер *Mac address* від’єднано або зв’язок із ним втрачено</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>Копіюйте повністю, будь ласка, перезапустіть DS4Windows і видаліть налаштування з Програми Directory</value>
@@ -143,7 +143,7 @@
     <value>Натисніть, щоб скопіювати повний колір</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>Попередження: Виключно не можна відкрити DS4 *адресу Mac*.</value>
+    <value>Попередження: не вдалося відкрити DS4 *Mac address* у монопольному режимі.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>День</value>
@@ -164,7 +164,7 @@
     <value>Відключені</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>Завантажити * Кількість *%</value>
+    <value>Завантаження: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>Завантажити версію *number* now?</value>
@@ -186,7 +186,7 @@
     <value>Падіння назад</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>Повернутись до *Button*</value>
+    <value>Повернутися до *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>П'ята миша кнопкою вниз</value>
@@ -273,7 +273,7 @@
     <value>Латентність контролера {0} більше 10 ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>Запуск * Програма *</value>
+    <value>Запустити *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>Також пом'якшується світло через час бездіяльності, якщо включено, коли DS4 повністю заряджений</value>
@@ -282,7 +282,7 @@
     <value>Завантажити...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Завантажити * Профіль *</value>
+    <value>Завантажити профіль *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>Макро</value>
@@ -324,7 +324,7 @@
     <value>Відкриття інсталятора</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>Відкрийте «Налаштування» &gt; «Контролери» і виберіть «Інсталяція/Ремонт» VIIPER.</value>
+    <value>Відкрийте «Налаштування &gt; Компоненти» і виберіть «Встановлення / відновлення VIIPER».</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>Інші файли розташування будуть видалені</value>
@@ -339,7 +339,7 @@
     <value>Новий профіль</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>* Ім'я профілю * не може бути відновлено.</value>
+    <value>Не вдалося відновити профіль *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>Профіль Папка Переміщена в папку програми</value>
@@ -528,7 +528,7 @@
     <value>Будь ласка, введіть дійсне ім'я</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>Завантажити *Number *ms</value>
+    <value>Зачекати *number* мс</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>Буде зберігати</value>

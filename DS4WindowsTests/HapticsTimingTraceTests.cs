@@ -13,17 +13,34 @@ namespace DS4Windows.Tests;
 public sealed class HapticsTimingTraceTests
 {
     [TestMethod]
+    public void ReturnalCircleEdgesHaveIndependentPhysicalAndVirtualTimestamps()
+    {
+        var trace = new HapticsTimingTrace(100, capacity: 8);
+        trace.ObserveButton(false, 0, true, 101);
+        trace.ObserveButton(false, 0, true, 102, bluetooth: 1, circle: true);
+        trace.ObserveButton(false, 0, true, 103, bluetooth: 1, circle: true);
+        trace.ObserveButton(true, 0, true, 104, sequence: 9, relatedTimestamp: 103, circle: true);
+        trace.ObserveButton(false, 0, false, 105, bluetooth: 1, circle: true);
+        trace.Stop(106);
+        string[] lines = ToLines(trace);
+        StringAssert.Contains(lines[0], "rows=4, dropped=0");
+        Assert.AreEqual("PhysicalCircle,1,1,1,0,0,0,", WithoutTimestamp(lines[^3]));
+        StringAssert.StartsWith(WithoutTimestamp(lines[^2]), "VirtualCircleWritten,1,1,0,0,0,9,");
+        Assert.AreEqual("PhysicalCircle,1,0,1,0,0,0,", WithoutTimestamp(lines[^1]));
+    }
+
+    [TestMethod]
     public void ObservesCrossEdgesIndependentlyAndBoundsCapture()
     {
         var trace = new HapticsTimingTrace(100, capacity: 3);
-        trace.ObserveCross(false, 0, false, 100);
-        trace.ObserveCross(false, 0, true, 101);
-        trace.ObserveCross(false, 0, true, 102);
-        trace.ObserveCross(true, 0, true, 103, sequence: 42, relatedTimestamp: 101);
-        trace.ObserveCross(false, 0, false, 104);
-        trace.ObserveCross(true, 0, false, 105);
+        trace.ObserveButton(false, 0, false, 100);
+        trace.ObserveButton(false, 0, true, 101);
+        trace.ObserveButton(false, 0, true, 102);
+        trace.ObserveButton(true, 0, true, 103, sequence: 42, relatedTimestamp: 101);
+        trace.ObserveButton(false, 0, false, 104);
+        trace.ObserveButton(true, 0, false, 105);
         long expiresAt = 100 + Stopwatch.Frequency * HapticsTimingTrace.DurationSeconds;
-        trace.ObserveCross(false, 0, true, expiresAt);
+        trace.ObserveButton(false, 0, true, expiresAt);
         trace.Stop(expiresAt + 1000);
         trace.Record(106, HapticsTimingTrace.Stage.UsbBuffered, 0);
 

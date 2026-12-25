@@ -130,11 +130,53 @@ public class SpecialActionPersistenceAndGestureTests
     }
 
     [TestMethod]
+    public void ImportReusesExactMatchesAndReservesOriginalNamesBeforeRenamingConflicts()
+    {
+        const string xml = """
+            <Actions>
+              <Action Name="Mute"><Trigger>PS</Trigger><Type>Key</Type><Details>173</Details></Action>
+              <Action Name="Play"><Trigger>Cross</Trigger><Type>Macro</Type><Details>65/65</Details></Action>
+              <Action Name="Play (imported 1)"><Trigger>Triangle</Trigger><Type>Key</Type><Details>179</Details></Action>
+            </Actions>
+            """;
+        var existing = new[] { new SpecialAction("Mute", "PS", "Key", "173"),
+            new SpecialAction("Play", "Cross", "Macro", "65/65", extras: "Repeat") };
+        using var source = new MemoryStream(Encoding.UTF8.GetBytes(xml));
+        var plan = SpecialActionImport.Prepare(source, existing, new[] { "Play (imported 2)" });
+        CollectionAssert.AreEqual(new[] { "Play (imported 3)" }, plan.Renamed);
+        CollectionAssert.AreEqual(new[] { "Play (imported 3)", "Play (imported 1)" },
+            plan.Additions.Select(a => a.name).ToArray());
+        Assert.IsTrue(existing[1].keyType.HasFlag(DS4KeyType.RepeatMacro));
+        Assert.AreEqual("Play", existing[1].name);
+        Assert.IsFalse(plan.Additions[0].keyType.HasFlag(DS4KeyType.RepeatMacro));
+    }
+
+    [TestMethod]
+    public void MergingPreservesScanCodesAndGyroDelayAndReimportIsANoOp()
+    {
+        var root = Directory.CreateTempSubdirectory("ds4w-action-roundtrip-");
+        try
+        {
+            string file = Path.Combine(root.FullName, "Actions.xml");
+            var existing = new[] { new SpecialAction("Scan", "Circle", "Key", "65 Scan Code"),
+                new SpecialAction("Calibrate", "PS", "GyroCalibration", "1.5", 1.5) };
+            SpecialActionImport.SaveMerged(file, existing, Array.Empty<SpecialAction>());
+            using var stream = File.OpenRead(file);
+            var actions = SpecialActionImport.Read(stream);
+            Assert.IsTrue(actions[0].keyType.HasFlag(DS4KeyType.ScanCode));
+            Assert.AreEqual(1.5, actions[1].delayTime);
+            stream.Position = 0;
+            Assert.AreEqual(0, SpecialActionImport.Prepare(stream, existing).Additions.Count);
+        }
+        finally { root.Delete(true); }
+    }
+
+    [TestMethod]
     public void ImportRenamesCollisionsAndPreservesActionsAcrossAtomicMerge()
     {
         const string xml = "<Actions><Action Name='Play/Pause'><Trigger>Cross</Trigger><Type>MultiAction</Type><Details>65/65,66/66,67/67,68/68,750,200</Details></Action></Actions>";
         using var source = new MemoryStream(Encoding.UTF8.GetBytes(xml));
-        var imported = SpecialActionImport.Read(source, new[] { "Play/Pause" });
+        var imported = SpecialActionImport.Prepare(source, new[] { new SpecialAction("Play/Pause", "PS", "Key", "179") }).Additions;
         Assert.AreEqual("Play/Pause (imported 1)", imported.Single().name);
         string directory = Path.Combine(Path.GetTempPath(), "DS4W-action-import-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         try
@@ -144,7 +186,7 @@ public class SpecialActionPersistenceAndGestureTests
             SpecialActionImport.SaveMerged(path, new[] { new SpecialAction("Existing", "PS", "DisconnectBT", "0") }, imported);
             Assert.AreEqual("original", File.ReadAllText(Directory.GetFiles(directory, "*.bak").Single()));
             using var file = File.OpenRead(path);
-            var roundtrip = SpecialActionImport.Read(file, Array.Empty<string>());
+            var roundtrip = SpecialActionImport.Read(file);
             Assert.AreEqual(2, roundtrip.Count);
             Assert.AreEqual(750, roundtrip[1].MultiActionOptions.HoldMilliseconds);
             Assert.AreEqual("68/68", roundtrip[1].MultiActionOptions.Macros[3]);
@@ -160,7 +202,7 @@ public class SpecialActionPersistenceAndGestureTests
     public void ImportRejectsUnsafeOrUnsupportedFiles(string xml)
     {
         using var input = new MemoryStream(Encoding.UTF8.GetBytes(xml));
-        Assert.Throws<Exception>(() => { try { SpecialActionImport.Read(input, Array.Empty<string>()); }
+        Assert.Throws<Exception>(() => { try { SpecialActionImport.Read(input); }
             catch (Exception e) { throw new Exception("Rejected", e); } });
     }
 }

@@ -60,13 +60,13 @@ public sealed partial class Switch2BluetoothPlayerLedCommandChannelTests
         {
             Assert.IsFalse(token.CanBeCanceled, "The actual WinRT write must stay observable.");
             entered.TrySetResult();
-            return new ValueTask<bool>(finish.Task);
+            return new ValueTask<bool>(finish.Task.WaitAsync(TimeSpan.FromSeconds(10)));
         };
         var channel = new Switch2BluetoothPlayerLedCommandChannel(command, response);
         Assert.IsTrue(await channel.PrepareAsync(CancellationToken.None));
         using var cancellation = new CancellationTokenSource();
         Task<string> setup = channel.ConfigureLabAudioAsync(cancellation.Token);
-        await entered.Task;
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.AreEqual(Switch2BluetoothPlayerLedChannelFailure.Busy,
             (await channel.SetPlayerAsync(1, CancellationToken.None)).Failure);
         cancellation.Cancel();
@@ -219,14 +219,14 @@ public sealed partial class Switch2BluetoothPlayerLedCommandChannelTests
         {
             events.Add("write");
             writeEntered.TrySetResult();
-            return await releaseWrite.Task;
+            return await releaseWrite.Task.WaitAsync(TimeSpan.FromSeconds(10));
         };
         var channel = new Switch2BluetoothPlayerLedCommandChannel(command,
             response);
         Assert.IsTrue(await channel.PrepareAsync(CancellationToken.None));
         Task<Switch2BluetoothPlayerLedChannelResult> exchange = channel.
             SetPlayerAsync(1, CancellationToken.None).AsTask();
-        await writeEntered.Task;
+        await writeEntered.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
         Task<bool> retirement = channel.RetireAsync(
             CancellationToken.None).AsTask();
@@ -235,6 +235,7 @@ public sealed partial class Switch2BluetoothPlayerLedCommandChannelTests
         releaseWrite.TrySetResult(true);
         Assert.IsFalse((await exchange).Succeeded);
         Assert.IsTrue(await retirement);
+        CollectionAssert.Contains(events, "write");
         Assert.IsTrue(events.IndexOf("detach") > events.IndexOf("write"));
     }
 

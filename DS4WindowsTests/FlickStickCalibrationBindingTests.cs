@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
-using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 using DS4WinWPF.DS4Forms.ViewModels;
@@ -80,8 +79,7 @@ public class FlickStickCalibrationBindingTests
 
         var dto = new ProfileDTO { DeviceIndex = 0, SerializeAppAttrs = false };
         dto.MapFrom(source);
-        var serializer = new XmlSerializer(typeof(ProfileDTO),
-            ProfileDTO.GetAttributeOverrides());
+        var serializer = ProfileDTO.Serializer;
         string xml;
         using (var writer = new StringWriter())
         {

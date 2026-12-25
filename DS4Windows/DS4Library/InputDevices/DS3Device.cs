@@ -33,6 +33,7 @@ namespace DS4Windows.InputDevices
         private DS4HapticState previousHapticState = new DS4HapticState();
         private byte[] featureReport;
         private bool inputTransportLost;
+        private DS3MotionInputFormat motionInputFormat;
         internal Func<byte[], bool> PhysicalOutputWriteTestHook;
 
         public override event ReportHandler<EventArgs> Report = null;
@@ -50,6 +51,14 @@ namespace DS4Windows.InputDevices
         public override void PostInit()
         {
             conType = DetermineConnectionType(hDevice);
+            // The backing USB/Bluetooth device node owns the DsHidMini driver.
+            // The HID child can report a Microsoft HID class driver instead.
+            if (!string.IsNullOrEmpty(hDevice.ParentPath))
+            {
+                motionInputFormat = DS3MotionSample.GetInputFormat(
+                    Global.GetStringDeviceProperty(hDevice.ParentPath, NativeMethods.DEVPKEY_Device_Provider),
+                    Global.GetStringDeviceProperty(hDevice.ParentPath, NativeMethods.DEVPKEY_Device_DriverVersion));
+            }
             Mac = hDevice.GenerateFakeHwSerial();
             deviceType = InputDeviceType.DS3;
             gyroMouseSensSettings = new GyroMouseSens();
@@ -104,7 +113,7 @@ namespace DS4Windows.InputDevices
                 Console.WriteLine("Thread already running for DS4: " + Mac);
         }
 
-        private unsafe void ReadInput()
+        private void ReadInput()
         {
             unchecked
             {
@@ -294,22 +303,11 @@ namespace DS4Windows.InputDevices
                     cState.ds4Timestamp = (ushort)((tempStamp / 16) % ushort.MaxValue);
                     timeStampPrevious = tempStamp;
 
-                    fixed (byte* pbInput = &featureReport[41+reportOffset], pbGyro = gyro, pbAccel = accel)
+                    int sensorOffset = reportOffset + DS3MotionSample.ReportOffset;
+                    cState.DS3Motion = DS3MotionSample.ReadSxs(featureReport.AsSpan(sensorOffset), motionInputFormat);
+                    if (synced)
                     {
-                        for (int i = 0; i < 6; i++)
-                        {
-                            pbAccel[i] = pbInput[i];
-                        }
-
-                        for (int i = 6; i < 8; i++)
-                        {
-                            pbGyro[i - 6] = pbInput[i];
-                        }
-
-                        if (synced)
-                        {
-                            sixAxis.handleDS3Sixaxis(pbGyro, pbAccel, cState, elapsedDeltaTime, deviceSlotNumber);
-                        }
+                        sixAxis.HandleDS3Sixaxis(cState, elapsedDeltaTime, deviceSlotNumber);
                     }
 
                     /* Debug output of incoming HID data:
@@ -322,9 +320,10 @@ namespace DS4Windows.InputDevices
                     }
                     ///*/
 
+                    int timeoutSeconds = EffectiveIdleTimeout;
                     if (conType == ConnectionType.USB)
                     {
-                        if (idleTimeout == 0)
+                        if (timeoutSeconds == 0)
                         {
                             lastActive = utcNow;
                         }
@@ -340,12 +339,12 @@ namespace DS4Windows.InputDevices
                     else
                     {
                         bool shouldDisconnect = false;
-                        if (!isRemoved && idleTimeout > 0)
+                        if (!isRemoved && timeoutSeconds > 0)
                         {
                             idleInput = isDS4Idle();
                             if (idleInput)
                             {
-                                DateTime timeout = lastActive + TimeSpan.FromSeconds(idleTimeout);
+                                DateTime timeout = lastActive + TimeSpan.FromSeconds(timeoutSeconds);
                                 if (!charging)
                                     shouldDisconnect = utcNow >= timeout;
                             }

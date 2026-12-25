@@ -43,21 +43,31 @@ public sealed class DualSenseSettingsRefreshAdmissionTests
     }
 
     [TestMethod]
+    [DoNotParallelize]
+    [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.AggressiveOptimization)]
     public void WarmClassifierAllocatesNothingWithPositiveAllocationControl()
     {
         byte[] original = Settings();
         bool valid = true;
         for (int index = 0; index < 6000; index++)
             valid &= DualSenseDevice.IsNativeRumbleSettingsRefresh(original, 0);
-        long before = GC.GetAllocatedBytesForCurrentThread();
-        for (int index = 0; index < 6000; index++)
-            valid &= DualSenseDevice.IsNativeRumbleSettingsRefresh(original, 0);
-        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        // Match the other feedback allocation gates. Keep both measurements
+        // in the same no-GC region so the run order cannot introduce a GC
+        // allocation-context adjustment between the counter reads.
+        long allocated, control;
+        using (StrictAllocationMeasurementScope.Begin())
+        {
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int index = 0; index < 6000; index++)
+                valid &= DualSenseDevice.IsNativeRumbleSettingsRefresh(original, 0);
+            allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            before = GC.GetAllocatedBytesForCurrentThread();
+            GC.KeepAlive(new byte[128]);
+            control = GC.GetAllocatedBytesForCurrentThread() - before;
+        }
         Assert.IsTrue(valid);
         Assert.AreEqual(0L, allocated);
-        before = GC.GetAllocatedBytesForCurrentThread();
-        GC.KeepAlive(new byte[128]);
-        Assert.IsTrue(GC.GetAllocatedBytesForCurrentThread() - before >= 128);
+        Assert.IsTrue(control >= 128);
     }
 
     [TestMethod]
@@ -135,7 +145,7 @@ public sealed class DualSenseSettingsRefreshAdmissionTests
             Assert.AreEqual(DualSenseBluetoothAudioPacer.GameStateAndTemplatePayloadLength, command.Payload.Length);
             CollectionAssert.AreEqual(exact.Skip(13).Take(47).ToArray(), command.Payload.Take(47).ToArray());
         }
-        Assert.AreEqual(17, typeof(DualSenseBluetoothAudioPacer).GetField("ProtocolVersion",
+        Assert.AreEqual(18, typeof(DualSenseBluetoothAudioPacer).GetField("ProtocolVersion",
             BindingFlags.Static | BindingFlags.NonPublic)!.GetRawConstantValue());
     }
 

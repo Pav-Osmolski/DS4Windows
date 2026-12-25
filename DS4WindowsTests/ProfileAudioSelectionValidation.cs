@@ -1,7 +1,9 @@
 using System.Runtime.CompilerServices;
+using System.Windows.Controls.Primitives;
 using System.Windows.Controls;
 using System.Windows.Data;
 using DS4Windows;
+using DS4WinWPF.DS4Forms.Converters;
 using DS4WinWPF.DS4Forms.ViewModels;
 
 namespace DS4WindowsTests;
@@ -10,6 +12,8 @@ internal static class ProfileAudioSelectionValidation
 {
     internal static void Validate()
     {
+        ValidateVolumePresentation();
+
         string previousSource = Global.DualSenseAudioCaptureEndpointId[0];
         string previousSpeaker = Global.DualSenseAudioSpeakerEndpointId[0];
         try
@@ -42,6 +46,38 @@ internal static class ProfileAudioSelectionValidation
         {
             Global.DualSenseAudioCaptureEndpointId[0] = previousSource;
             Global.DualSenseAudioSpeakerEndpointId[0] = previousSpeaker;
+        }
+    }
+
+    private static void ValidateVolumePresentation()
+    {
+        var vm = (ProfileSettingsViewModel)RuntimeHelpers.GetUninitializedObject(typeof(ProfileSettingsViewModel));
+        var converter = new ControllerVolumePercentConverter();
+        foreach (var (property, levels) in new[]
+        {
+            (nameof(ProfileSettingsViewModel.DualSenseSpeakerVolume), Global.DualSenseSpeakerVolume),
+            (nameof(ProfileSettingsViewModel.DualSenseHeadphoneVolume), Global.DualSenseHeadphoneVolume),
+            (nameof(ProfileSettingsViewModel.DualSenseMicrophoneVolume), Global.DualSenseMicrophoneVolume),
+        })
+        {
+            byte previousLevel = levels[0];
+            try
+            {
+                levels[0] = 127;
+                var slider = new Slider { Maximum = 100, TickFrequency = 1, IsSnapToTickEnabled = true };
+                slider.SetBinding(RangeBase.ValueProperty, new Binding(property)
+                {
+                    Source = vm,
+                    Converter = converter,
+                    Mode = BindingMode.TwoWay,
+                });
+                Assert.AreEqual(50d, slider.Value);
+                Assert.AreEqual((byte)127, levels[0], "Opening the editor must preserve the exact saved level.");
+
+                slider.SetCurrentValue(RangeBase.ValueProperty, 25d);
+                Assert.AreEqual((byte)64, levels[0], "Editing a percentage must update the existing profile value.");
+            }
+            finally { levels[0] = previousLevel; }
         }
     }
 

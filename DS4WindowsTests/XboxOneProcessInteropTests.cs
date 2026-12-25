@@ -17,11 +17,14 @@ public class XboxOneProcessInteropTests
     [DataRow("cancel")]
     [DataRow("deadline")]
     [DataRow("retained")]
+    [DataRow("retained", 150)]
+    [DataRow("retained", 275)]
     [DataRow("retained-no-impulse")]
     [DataRow("retained-stop-reject")]
     [DataRow("retained-stop-ack-drop")]
     [DataRow("retained-stop-ack-timeout")]
-    public async Task RealGoApiAndDs4ClientRetireExactXboxActivation(string mode)
+    public async Task RealGoApiAndDs4ClientRetireExactXboxActivation(string mode,
+        int firstApplyDelayMilliseconds = 0)
     {
         string root = Environment.GetEnvironmentVariable("DS4W_XBOX_INTEROP_ROOT");
         string digest = Environment.GetEnvironmentVariable("DS4W_XBOX_INTEROP_SHA256");
@@ -57,6 +60,7 @@ public class XboxOneProcessInteropTests
         Task disposal = Task.CompletedTask;
         using XboxOneInteropFeedbackTarget feedback = mode.StartsWith("retained", StringComparison.Ordinal)
             ? new(mapImpulse: mode != "retained-no-impulse",
+                firstApplyDelayMilliseconds: firstApplyDelayMilliseconds,
                 terminalFailure: mode == "retained-stop-reject" ? XboxOneInteropTerminalFailure.RejectWrite :
                     mode == "retained-stop-ack-drop" ? XboxOneInteropTerminalFailure.DropAcknowledgement :
                     mode == "retained-stop-ack-timeout" ? XboxOneInteropTerminalFailure.WithholdAcknowledgement :

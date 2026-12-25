@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Frissítés keresése most</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>A DS4Windows automatikus újranyitása frissítés után</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Újranyitja a DS4Windows alkalmazást, ha az alkalmazáson belüli frissítés sikeres volt, és nem kell újraindítani a Windowst.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>DS4Windows frissítések keresése induláskor</value>
   </data>
@@ -269,7 +275,7 @@
     <value>Ablak címe. ^ABC = Egyezés a string elején (^) | ABC$ = Egyezés a string végén ($) | *ABC = Tartalmazza a stringet (*)</value>
   </data>
   <data name="GamepadTest" xml:space="preserve">
-    <value>Játékvezerlő teszt </value>
+    <value>Játékvezerlő teszt</value>
   </data>
   <data name="EnableOutputDataToDS4" xml:space="preserve">
     <value>Kimenő adat engedélyezése a DS4-nek</value>
@@ -388,7 +394,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Ajánlott. Hangot, átalakított DualSense haptikát, kompatibilis adaptív kiváltó hatásokat és a játékokból származó vezérlőfényt küld a csatlakoztatott fizikai vezérlőhöz. Csak akkor kapcsolja ki ezt, ha a vezérlő nem tud kimeneteket fogadni; kikapcsolása eltávolítja a játék visszajelzési hatásait. A beállítás módosítása után csatlakoztassa újra a vezérlőt.</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>A virtuális vezérlő nem tudott elindulni (hiba {0}). Nyissa meg a Beállítások &gt; Vezérlők lehetőséget, majd válassza az Install / Repair VIIPER lehetőséget.</value>
+    <value>A virtuális vezérlő nem indítható el (hibakód: {0}). Nyissa meg a(z) Beállítások &gt; Összetevők lapot, és válassza a „A VIIPER telepítése / javítása” lehetőséget. A részleteket a naplóban találja.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>A vezeték nélküli eszköz adatintegritási ellenőrzése sikertelen.</value>
@@ -622,10 +628,13 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Switch Pro Controller támogatás</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopírozás</value>
+    <value>Kompatibilitás más gyártók DS4 vezérlőivel</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Próbáld ki, ha más gyártó DS4 vezérlőjén nem működik a rezgés vagy a fénysáv. Sony vezérlőn hagyd kikapcsolva.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Változtassa meg a nem Sony DS4 vezérlőhöz használt néhány zászlót. Megjavíthatja a harmadik fél DS4 klónjaira vonatkozó rumble és lightbar-támogatást</value>
+    <value>A Copycat mód megváltoztatja, hogyan fogadja ez a vezérlő az effekteket USB-n és Bluetooth-on. Letiltja a Bluetooth-hangot és a fénysáv villogtatási parancsait.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Sötét</value>
@@ -823,7 +832,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>érintés</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Szükséges a támogatott VIIPER és USB/IP verziók. Nyissa meg a Beállítások &gt; Vezérlők lehetőséget, majd válassza az Install / Repair VIIPER lehetőséget.</value>
+    <value>A VIIPER és az USB/IP támogatott verziójára van szükség. Nyissa meg a(z) Beállítások &gt; Összetevők lapot, és válassza a „A VIIPER telepítése / javítása” lehetőséget.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Abszolút egér</value>
@@ -4151,6 +4160,9 @@ A háttérben: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER beállítás figyelmet igényel</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Növeld a hangszóró hangerejét a Profilszerkesztő &gt; Speciális &gt; Hang menüben.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Ellenőrizze a Profilszerkesztő &gt; Továbbfejlesztett &gt; Hang és a vezérlő hallgatás gombját.</value>
   </data>
@@ -6172,7 +6184,7 @@ A háttérben: </value>
     <value>Az eredeti vezérlő-kalibrálás használata, vagy alapértelmezés szerint, ha nem áll rendelkezésre.</value>
   </data>
   <data name="UI_FB55C412158E8F13" xml:space="preserve">
-    <value>Beépítés / javítás VIIPER</value>
+    <value>A VIIPER telepítése / javítása</value>
   </data>
   <data name="UI_FBE3B925F47287BC" xml:space="preserve">
     <value>VIIPER állapot ismeretlen</value>
@@ -6752,6 +6764,12 @@ A háttérben: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Szín kiválasztása</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>A változások azonnal láthatók.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Élő X/Y bemenet és kimenet.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Késő vezérlőhang és haptikus visszajelzés kihagyása</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Akadás után kihagyja a késve érkező hangszóróhangot és a hullámforma-alapú haptikus visszajelzést. A korábbi lejátszás visszaállításához kapcsolja ki ezt a beállítást. A módosítás alkalmazásához állítsa le, majd indítsa el újra a vezérlőszolgáltatást.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>A Bluetooth-vezérlő bemenetének fenntartása a Game Barban</value>
   </data>
@@ -6787,6 +6805,11 @@ A háttérben: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Windows-bemenet használata</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Megosztott illesztőprogramok kezelése…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Összetevők diagnosztikájának másolása</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense mozgásadatok továbbítása</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Mozgássimítás</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>A magasabb érték stabilabb célzást, az alacsonyabb gyorsabb reakciót ad. A 0 kikapcsolja a simítást.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Kevesebb simítás gyors mozgásoknál</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>A DualShock 3 gyorsulásmérőjével finoman célozhatsz a kontroller felfelé, lefelé vagy oldalra döntésével.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Giroszkóp holtzónája</value>
   </data>
@@ -6967,6 +6990,9 @@ A háttérben: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Hátulnézet</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>A művelet módosításához kattintson duplán a hozzárendelésre.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Szerkesztés a listában</value>
   </data>
@@ -7025,4 +7051,232 @@ A háttérben: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Bezárás</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Felismeri a kompatibilis illesztőprogramot, például a DsHidMinit használó fizikai DualShock 3 vezérlőket, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Felismeri a DualShock 4 vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Felismeri a DualSense és DualSense Edge vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Felismeri a Nintendo Switch 2 GameCube vezérlőket USB- vagy Bluetooth-kapcsolaton, és lehetővé teszi a gombok átkiosztását.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Felismeri az eredeti Nintendo Switch Joy-Con vezérlőket, és lehetővé teszi a gombok átkiosztását külön vagy párban.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>A vezérlő következő csatlakoztatásakor világít a Home gomb.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Rögzíti a bemeneti jelentések közötti időközöket és az emulált kimenet időzítését. Az összegzés a Napló oldalról másolható.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Áttekintés testreszabása</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Firmware-frissítések…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Azon az eszközön keressen firmware-frissítéseket, amelyhez a fizikai vezérlő csatlakozik.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>A firmware-frissítő eszköz vagy az útmutató nem nyitható meg.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Vezérlő fejléce</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Aktív profilválasztó megjelenítése</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kártyák</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Láblécgombok</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Hanghaptika megnyitása</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Vezérlőadatok megnyitása</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intenzitás</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Giroszkópos kar maximális zónája</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktiválás: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automatikus profil: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Ideiglenes profil: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>A beállítások módosításához nyisd meg az aktív profilt a szerkesztőben.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatikus kikapcsolás Bluetooth-on</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profil szerint</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globális</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Állíts be közös tétlenségi időt a támogatott Bluetooth-vezérlőkhöz minden profilban. Globális módban a 0 perc kikapcsolja az automatikus kikapcsolást.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Tétlenségi idő (perc)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>A globális Bluetooth-kikapcsolási beállítás elsőbbséget élvez.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Hanghaptika módja</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Kikapcsolva ekkor: {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Az élő bemenet nem érhető el</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Kikapcsolási mód</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Az automatikus Bluetooth-kikapcsolás beállítása nem menthető.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>egér érzékenység</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kattintás az érintőpad bal oldalán</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kattintás az érintőpad jobb oldalán</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Hogyan használja a DS4Windows a vezérlő mozgását.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>A játékok a VIIPER és az USB/IP által biztosított virtuális vezérlőt érzékelik. A Windows rendszergazdai jóváhagyást kér a telepítés vagy a javítás során.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Vezérlő csatlakoztatása</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>USB-kapcsolathoz adatkábel szükséges. Ha a vezérlő nem jelenik meg, ellenőrizd, hogy a típusa engedélyezve van-e az Eszközbeállításokban.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Bluetooth-kapcsolathoz állítsd a vezérlőt párosítási módba, és nyisd meg a Windows Bluetooth-beállításait. Egyes Nintendo vezérlőket a DS4Windows alkalmazásban kell párosítani. A Kezdő lépések útmutatóban keresd a saját modelledet.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Az USB/IP visszaállításának következő lépéséhez nyisd meg a Beállítások → Összetevők lapot.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>HidHide telepítése</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>FakerInput telepítése</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Telepítve</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Az állapot nem érhető el</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>A rendszergazdai jóváhagyást megszakították.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Az illesztőprogram telepítve van. A befejezéshez indítsd újra a Windowst.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Az illesztőprogram telepítve van. A használatához állítsd le, majd indítsd újra a vezérlőszolgáltatást.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Az illesztőprogramok telepítése a hordozható tesztkörnyezetben nem érhető el.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>A virtuális vezérlőkimenet kérésre szünetel</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>A VIIPER készen áll</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>A VIIPER és az usbip-win2 beállítása szükséges</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Lejátszás irányítása</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>A Játékhang beállítás a virtuális vezérlőnek küldött hangokat továbbítja. Windows-hangkimenet választásakor az adott eszközön lejátszott összes hang továbbításra kerül.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-hangszóró hangfeldolgozása</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Régi mikrofonirányítás</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>A némításjelző LED világít, amíg a kijelölt hangcsatornák némítva vannak.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nem észlelhető</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Szüneteltetve</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Ehhez a vezérlőhöz nincsenek eszközspecifikus beállítások.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Kártyák elrendezése</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Változó</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 oszlop</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 oszlop</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Kártyák átrendezése</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Bal oszlop</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Jobb oszlop</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Kártyapozíciók zárolása</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Húzással mozgathatja a kártyát</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>A négyzetek a gyorsulás bemenetét, a körök az X/Z kimenetet jelzik. A giroszkóp és az Y tengely csak bemenetet mutat.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>A színes négyzet a bemenetet, a szürke a profil kimenetét jelzi. A piros a holtzónákat és a sodródást mutatja.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z bemenet és profilkimenet</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>A gombnyomás erősségének megtekintéséhez csatlakoztass egy DualShock 3 vezérlőt SXS módban.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Összevetés</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Profilok összehasonlítása</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Profil létrehozása</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>A kijelölt profil szerkesztése</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>A kijelölt profil másolása</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>A kijelölt profil átnevezése</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>A kijelölt profil törlése</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Gyári beállítások</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Csak az eltérések</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Másolatok keresése</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Eltérések másolása</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Profilok felcserélése</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Eltérések</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Azonos beállítások</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Nincsenek másolatok</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Nem hasonlítható össze</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Másolva</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Sikertelen másolás. Próbálja újra.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Használja</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Váltás csúsztatással</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Már minden művelet telepítve van. Nem történt változás.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Importál {0} új műveletet? Az ezeket a neveket tartalmazó profilok azonnal futtathatják a műveleteket, beleértve a makrókat és a programokat is. Csak megbízható fájlokat importáljon.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>A meglévő műveletek hozzárendelései megmaradnak. Ellenőrizze és válassza ki kézzel az átnevezett másolatokat.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Átvitel</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Átvitel a DS4Windowsból</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Válassza ki a Profiles mappát és az Actions.xml fájlt tartalmazó régi adatmappát. Az ütköző profilok új nevet kapnak.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Profilok hozzárendelése a vezérlőkhöz</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Vezérlőbeállítások</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ablak és értesítések</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Előnézet</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Válasszon másik adatmappát.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Kihagyva</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Megtartva</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Hozzáadás</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Hiányzó műveletek</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>A program nem érhető el</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Ellenőrizze a fájlokat, majd frissítse az előnézetet.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Nincs mit importálni</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Csak megbízható fájlokat importáljon. A profilok azonnal futtathatnak makrókat és programokat.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Az átvitel befejeződött. Biztonsági mentések mappája</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Csak az engedélyezettek megjelenítése</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Ehhez a profilhoz nincs engedélyezett művelet.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Akkumulátorriasztás engedélyezése</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Helyi többjátékos mód</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Kimenetek kiválasztása bemeneti hely szerint</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Állítsd le és indítsd el a DS4Windows alkalmazást. A mentett profilok és a letiltott kimenetek változatlanok maradnak.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Bemeneti helyek 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Bemeneti helyek 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Profilbeállítás használata</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Kontrollerteszt</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-eszközök észlelési sorrendben. A = tengely, POV = iránykapcsoló.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nincs észlelt kompatibilis eszköz.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>Az XInput négy kontrollert támogat. Több játékoshoz próbáld ki a DualShock 4 vagy Generic Joystick módot, ha a játék támogatja.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-mikrofon</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB-vezérlő hangja</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Mikrofon engedélyezése</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Hangeszköz engedélyezése</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>A felvétel le van tiltva. Engedélyezze a mikrofon hangjának továbbításához.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>A lejátszás le van tiltva. A haptikus visszajelzéshez fejhallgatóval is szükséges.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Engedélyezze a lejátszást a vezérlő hangjához.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>A haptikus visszajelzés négy csatornát igényel. Ellenőrizze a Windows hangformátumát.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Az eszköz levált. Csatlakoztassa újra.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Hiányzó eszköz. Csatlakoztassa újra a vezérlőt és ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Több megfelelő eszköz van. Ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Ellenőrizze az eszközt a Windows hangbeállításaiban.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Eszköz engedélyezve. A hang újraindítása folyamatban.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Sikertelen engedélyezés. Ellenőrizze a Windows hangbeállításait.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Állítsd be, hogyan reagáljon a kar, amikor középről a széle felé mozgatod.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Válassz műveletet, és állítsd be, mennyire kell kitéríteni a kart az indításához.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>A középpont kézi vagy automatikus beállításával korrigálhatod a kar sodródását.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Állítsd be a mutató sebességét, a koppintást és a görgetést az érintőpadon.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Válaszd ki, hogy kattintáskor, az érintőpad megérintésekor vagy az ujjad felemelésekor induljon a művelet.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>A HidHide nem tudta az összes kontrollert feloldani. Néhány még rejtett lehet.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>A(z) {0}. kontroller csatlakoztatva van, de a virtuális {1} nem érhető el.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>A HidHide nem tudta elrejteni a(z) {0}. kontrollert. A játékok dupla bemenetet kaphatnak.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Az automatikus profilok nem tudták betölteni a(z) „{0}” profilt a(z) {1}. kontrollerhez.</value></data>
 </root>

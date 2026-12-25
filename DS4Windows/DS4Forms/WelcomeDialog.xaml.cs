@@ -9,11 +9,13 @@ the Free Software Foundation, either version 3 of the License, or
 */
 
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using DS4Windows;
 
 namespace DS4WinWPF.DS4Forms
@@ -33,70 +35,145 @@ namespace DS4WinWPF.DS4Forms
         private const string FakerInputX86Sha256 =
             "0C0A01EEF8C57C9B3DB917131995A10ADB3599CC643D2F27AD28D9511B96DEC1";
 
-        public WelcomeDialog(bool loadConfig = false)
+        private bool actionRunning;
+        private bool optionalInstallRunning;
+        private string setupLogPath;
+
+        internal bool OpenComponentsRequested { get; private set; }
+
+        public WelcomeDialog()
         {
-            if (loadConfig)
-            {
-                DS4Windows.Global.FindConfigLocation();
-                DS4Windows.Global.Load();
-            }
-
             InitializeComponent();
-            step4HidHidePanel.IsEnabled = IsHidHideCompatible();
-            step5FakerInputPanel.IsEnabled = DS4Windows.Global.IsWin8OrGreater();
-
-            DS4Windows.ViiperPrerequisiteStatus status =
-                DS4Windows.ViiperSetupManager.GetStatus(tryStartServer: true);
-            if (status.Ready)
-            {
-                viiperInstallBtn.Content = "VIIPER is ready";
-            }
+            SetUsbipStatus(UiText.Get("Checking component status…"));
         }
 
-        private void ViiperInstallBtn_Click(object sender, RoutedEventArgs e)
+        private async void WelcomeDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DS4Windows.ViiperPrerequisiteStatus status =
-                DS4Windows.ViiperSetupManager.GetStatus(tryStartServer: true);
-            if (status.Ready)
+            Loaded -= WelcomeDialog_Loaded;
+            componentsBtn.Visibility = Owner == null ? Visibility.Collapsed : Visibility.Visible;
+            await RunSetupActionAsync();
+        }
+
+        private async void RefreshBtn_Click(object sender, RoutedEventArgs e) =>
+            await RunSetupActionAsync();
+
+        private async void ViiperInstallBtn_Click(object sender, RoutedEventArgs e) =>
+            await RunSetupActionAsync(() => ViiperSetupManager.RepairFromComponentsAsync(this));
+
+        private async void ViiperStartBtn_Click(object sender, RoutedEventArgs e) =>
+            await RunSetupActionAsync(() => Task.Run(ViiperSetupManager.StartFromComponents));
+
+        private async void HidHideInstall_Click(object sender, RoutedEventArgs e) =>
+            await RunSetupActionAsync(() => RunBundledInstallerAsync(hidHide: true));
+
+        private async void FakerInputInstallBtn_Click(object sender, RoutedEventArgs e) =>
+            await RunSetupActionAsync(() => RunBundledInstallerAsync(hidHide: false));
+
+        private async Task RunSetupActionAsync(Func<Task> action = null)
+        {
+            if (actionRunning) return;
+            if (PortableLabContext.IsActive)
             {
-                viiperInstallBtn.Content = "VIIPER is ready";
+                viiperStatusText.Text = UiText.Get("Driver setup is unavailable in the portable lab.");
+                SetUsbipStatus(UiText.Get("Status unavailable"));
+                driverActions.IsEnabled = false;
                 return;
             }
 
-            bool launched = DS4Windows.ViiperSetupManager.
-                EnsureReadyWithPrompt(this, forcePrompt: true);
-            viiperInstallBtn.Content = launched
-                ? "Setup opened — finish it, then click here to verify"
-                : "VIIPER setup needs attention";
-        }
-
-        private async void HidHideInstall_Click(object sender, RoutedEventArgs e) =>
-            await RunBundledInstallerAsync(hidHideInstallBtn, hidHide: true);
-
-        private async void FakerInputInstallBtn_Click(object sender, RoutedEventArgs e) =>
-            await RunBundledInstallerAsync(fakerInputInstallBtn, hidHide: false);
-
-        private async Task RunBundledInstallerAsync(System.Windows.Controls.Button button, bool hidHide)
-        {
-            if (DS4Windows.PortableLabContext.IsActive) return;
-            string component = hidHide ? "HidHide" : "FakerInput";
+            actionRunning = true;
+            driverActions.IsEnabled = optionalDrivers.IsEnabled = false;
+            ShowOperationStatus(null);
             try
             {
-                SetInstallerControlsEnabled(false);
-                bool restart = await InstallOptionalDriverAsync(hidHide, text => button.Content = text);
-                button.Content = restart ? $"{component} setup complete — restart required" : $"{component} setup complete";
-                if (restart)
-                    MessageBox.Show(this,
-                        global::DS4Windows.UiText.Format("{0} was installed successfully. Restart Windows to finish setup.", component),
-                        global::DS4Windows.UiText.Format("{0} setup", component), MessageBoxButton.OK, MessageBoxImage.Information);
+                if (action != null)
+                {
+                    try { await action(); }
+                    catch (Win32Exception error) when (error.NativeErrorCode == 1223)
+                    {
+                        ShowOperationStatus(UiText.Get("Administrator approval was cancelled."));
+                    }
+                    catch (Exception error) { ShowError(error); }
+                }
+
+                viiperStatusText.Text = UiText.Get("Checking component status…");
+                SetUsbipStatus(viiperStatusText.Text);
+                var result = await Task.Run(() =>
+                {
+                    var status = ViiperSetupManager.GetFreshDependencyStatus();
+                    return (Status: status, CanStart: ViiperSetupManager.CanStartFromComponents(status),
+                        HidHide: Global.IsHidHideInstalled(), FakerInput: Global.IsFakerInputInstalled());
+                });
+                ApplyComponentStatus(result.Status, result.CanStart, result.HidHide, result.FakerInput);
             }
             catch (Exception error)
             {
-                button.Content = $"{component} setup failed";
-                MessageBox.Show(this, global::DS4Windows.UiText.Format("Could not install {0}: {1}", component, error.Message),
-                    global::DS4Windows.UiText.Format("{0} setup", component), MessageBoxButton.OK, MessageBoxImage.Error);
+                ApplyComponentStatus(null, false, null, null);
+                ShowError(error);
             }
-            finally { SetInstallerControlsEnabled(true); }
+            finally
+            {
+                actionRunning = false;
+                driverActions.IsEnabled = optionalDrivers.IsEnabled = true;
+                FindSetupLog();
+            }
+        }
+
+        private void SetUsbipStatus(string status) => usbipStatusText.Text = $"USB/IP · {status}";
+
+        internal void ApplyComponentStatus(ViiperPrerequisiteStatus status, bool canStart,
+            bool? hidHideInstalled, bool? fakerInputInstalled)
+        {
+            viiperStatusText.Text = status == null ? UiText.Get("Status unavailable") : UiText.Get(status.DisplayText);
+            SetUsbipStatus(status?.UsbipDriverStatusText ?? UiText.Get("Status unavailable"));
+            bool paused = status?.UsbipPaused == true;
+            pausedOutputHelp.Visibility = paused ? Visibility.Visible : Visibility.Collapsed;
+            viiperInstallBtn.Visibility = status != null && !paused && (!status.Ready || ViiperRecovery.RepairRequired)
+                ? Visibility.Visible : Visibility.Collapsed;
+            viiperStartBtn.Visibility = canStart ? Visibility.Visible : Visibility.Collapsed;
+            SetOptionalDriverStatus(hidHideStatusText, hidHideInstallBtn, hidHideInstalled,
+                Global.IsWin10OrGreater() && Environment.Is64BitOperatingSystem);
+            SetOptionalDriverStatus(fakerInputStatusText, fakerInputInstallBtn, fakerInputInstalled, Global.IsWin8OrGreater());
+        }
+
+        private static void SetOptionalDriverStatus(TextBlock statusText, Button installButton, bool? installed, bool compatible)
+        {
+            statusText.Text = installed switch
+            {
+                true => UiText.Get("Installed"),
+                false when compatible => string.Empty,
+                _ => UiText.Get("Status unavailable"),
+            };
+            statusText.Visibility = string.IsNullOrEmpty(statusText.Text) ? Visibility.Collapsed : Visibility.Visible;
+            installButton.Visibility = installed == false && compatible ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async Task RunBundledInstallerAsync(bool hidHide)
+        {
+            optionalInstallRunning = true;
+            componentsBtn.IsEnabled = closeBtn.IsEnabled = false;
+            try
+            {
+                bool restart = await InstallOptionalDriverAsync(hidHide, ShowOperationStatus);
+                ShowOperationStatus(UiText.Get(restart ? "Driver setup completed. Restart Windows to finish."
+                    : "Driver setup completed. Stop and start the controller service to use the driver."));
+            }
+            finally
+            {
+                optionalInstallRunning = false;
+                componentsBtn.IsEnabled = closeBtn.IsEnabled = true;
+            }
+        }
+
+        private void ShowOperationStatus(string message)
+        {
+            operationStatusText.Text = message ?? string.Empty;
+            operationStatusText.Visibility = string.IsNullOrEmpty(message) ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void ShowError(Exception error)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(error, "Controller/driver setup action failed");
+            ShowOperationStatus(error.Message);
         }
 
         internal static async Task<bool> InstallOptionalDriverAsync(bool hidHide, Action<string> progress = null)
@@ -143,32 +220,46 @@ namespace DS4WinWPF.DS4Forms
             return process.ExitCode != 0;
         }
 
-        private void SetInstallerControlsEnabled(bool enabled)
+        private void FindSetupLog()
         {
-            viiperInstallBtn.IsEnabled = enabled;
-            step4HidHidePanel.IsEnabled = enabled && IsHidHideCompatible();
-            step5FakerInputPanel.IsEnabled = enabled &&
-                DS4Windows.Global.IsWin8OrGreater();
+            string installerLog = ViiperSetupManager.GetInfrastructureActionsLogPath();
+            string hostLog = ViiperSetupManager.GetInstallerHostLogPath();
+            setupLogPath = File.Exists(installerLog) ? installerLog : File.Exists(hostLog) ? hostLog : null;
+            openLogBtn.Visibility = setupLogPath == null ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        private static bool IsHidHideCompatible() =>
-            DS4Windows.Global.IsWin10OrGreater() &&
-            Environment.Is64BitOperatingSystem;
+        private void OpenLogBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (setupLogPath != null) OpenTarget(setupLogPath);
+        }
 
-        private void Step2Btn_Click(object sender, RoutedEventArgs e) =>
-            DS4Windows.Util.StartProcessHelper(
-                "https://support.xbox.com/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc");
+        private void BluetoothSettings_Click(object sender, RoutedEventArgs e) =>
+            OpenTarget("ms-settings:bluetooth");
 
-        private void BluetoothSetLink_Click(object sender,
-            RoutedEventArgs e) => Process.Start("control", "bthprops.cpl");
+        private void GettingStarted_Click(object sender, RoutedEventArgs e) =>
+            OpenTarget("https://pav-osmolski.github.io/DS4Windows/docs/getting-started/");
 
-        private void FinishedBtn_Click(object sender, RoutedEventArgs e) =>
+        private void Troubleshooting_Click(object sender, RoutedEventArgs e) =>
+            OpenTarget("https://pav-osmolski.github.io/DS4Windows/docs/troubleshooting/");
+
+        private void OpenTarget(string target)
+        {
+            try { using var process = Process.Start(new ProcessStartInfo(target) { UseShellExecute = true }); }
+            catch (Exception error) { ShowError(error); }
+        }
+
+        private void Components_Click(object sender, RoutedEventArgs e)
+        {
+            OpenComponentsRequested = true;
             Close();
-    }
+        }
 
-    public class WelcomeDialogResourcePaths
-    {
-        public string PairmodePNG =>
-            $"{DS4Windows.Global.RESOURCES_PREFIX}/Icons/Connection/PairingMode.png";
+        private void CloseBtn_Click(object sender, RoutedEventArgs e) => Close();
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+            e.Cancel |= optionalInstallRunning;
+        }
     }
 }

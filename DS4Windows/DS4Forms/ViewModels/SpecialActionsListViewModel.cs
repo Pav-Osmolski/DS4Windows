@@ -19,6 +19,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -34,11 +36,64 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private ObservableCollection<SpecialActionItem> actionCol =
             new ObservableCollection<SpecialActionItem>();
         private int specialActionIndex = -1;
+        private readonly HashSet<string> missingActions = new(StringComparer.Ordinal);
         private readonly LatestPreferenceWriter<string[]> orderWriter;
         internal Func<SettingsStorage> Storage = () => SettingsStorage.Current;
         internal Task OrderSaved => orderWriter.Saved;
-        public bool CanMoveUp => currentSAItem != null && actionCol.IndexOf(currentSAItem) > 0;
-        public bool CanMoveDown => currentSAItem != null && actionCol.IndexOf(currentSAItem) is int index && index >= 0 && index < actionCol.Count - 1;
+        // Only the editor creates a WPF view. Save, import and execution order
+        // always use the full collection, including rows hidden by the filter.
+        private ListCollectionView actionView;
+        public ListCollectionView ActionView => actionView ??= new ListCollectionView(actionCol)
+        {
+            LiveFilteringProperties = { nameof(SpecialActionItem.Active) },
+            IsLiveFiltering = true,
+            IsLiveSorting = true
+        };
+
+        public bool ShowEnabledOnly
+        {
+            get => actionView?.Filter != null;
+            set
+            {
+                if (value == ShowEnabledOnly) return;
+                ActionView.Filter = value ? item => ((SpecialActionItem)item).Active : null;
+                ShowEnabledOnlyChanged?.Invoke(this, EventArgs.Empty);
+                RefreshMoveState();
+            }
+        }
+        public event EventHandler ShowEnabledOnlyChanged;
+
+        internal void SetEnabledSort(ListSortDirection? direction)
+        {
+            if (!direction.HasValue && ActionView.SortDescriptions.Count == 0) return;
+            // Enabled is profile-specific. Keep the installation's saved order
+            // as a tie breaker and restore it when the user clears this sort.
+            using (ActionView.DeferRefresh())
+            {
+                ActionView.SortDescriptions.Clear();
+                if (direction.HasValue)
+                {
+                    ActionView.SortDescriptions.Add(new SortDescription(nameof(SpecialActionItem.Active), direction.Value));
+                    ActionView.SortDescriptions.Add(new SortDescription(nameof(SpecialActionItem.Index), ListSortDirection.Ascending));
+                }
+            }
+            RefreshMoveState();
+        }
+
+        private int MoveTarget(int direction)
+        {
+            if (direction == 0 || currentSAItem == null || actionView?.SortDescriptions.Count > 0)
+                return -1;
+            int index = actionCol.IndexOf(currentSAItem);
+            if (index < 0 || (ShowEnabledOnly && !currentSAItem.Active)) return -1;
+            int step = Math.Sign(direction);
+            for (int i = index + step; i >= 0 && i < actionCol.Count; i += step)
+                if (!ShowEnabledOnly || actionCol[i].Active) return i;
+            return -1;
+        }
+
+        public bool CanMoveUp => MoveTarget(-1) >= 0;
+        public bool CanMoveDown => MoveTarget(1) >= 0;
         public event EventHandler CanMoveUpChanged;
         public event EventHandler CanMoveDownChanged;
         private void RefreshMoveState()
@@ -119,12 +174,17 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             actionCol.Clear();
 
             List<string> pactions = Global.ProfileActions[deviceNum];
+            // A legacy profile can arrive before Actions.xml. Remember only names
+            // missing at load time, so deleting or renaming a row leaves no ghost.
+            missingActions.Clear();
+            missingActions.UnionWith(pactions);
             int idx = 0;
             foreach (SpecialAction action in actions)
             {
                 string displayName = GetActionDisplayName(action);
                 SpecialActionItem item = new SpecialActionItem(action, displayName, idx);
 
+                missingActions.Remove(action.name);
                 if (pactions.Contains(action.name))
                 {
                     item.Active = true;
@@ -161,11 +221,10 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public void MoveSelectedAction(int direction)
         {
-            int index = actionCol.IndexOf(currentSAItem);
-            int target = index + Math.Sign(direction);
-            if (direction == 0 || index < 0 || target < 0 || target >= actionCol.Count) return;
+            int target = MoveTarget(direction);
+            if (target < 0) return;
             var selected = currentSAItem;
-            actionCol.Move(index, target);
+            actionCol.Move(actionCol.IndexOf(selected), target);
             CurrentSpecialActionItem = selected;
             SpecialActionIndex = target;
             RememberOrder();
@@ -251,10 +310,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             // existing enabled order and append only newly enabled actions in
             // the stable global action order.
             var enabled = pactions.ToHashSet(StringComparer.Ordinal);
+            missingActions.ExceptWith(actionCol.Select(item => item.ActionName));
             Global.ProfileActions[deviceNum] = Global.ProfileActions[deviceNum]
-                .Concat(Global.GetActions().Select(action => action.name))
+                .Where(name => enabled.Contains(name) || missingActions.Contains(name))
+                .Concat(Global.GetActions().Select(action => action.name).Where(enabled.Contains))
                 .Concat(pactions)
-                .Where(enabled.Contains).Distinct(StringComparer.Ordinal).ToList();
+                .Distinct(StringComparer.Ordinal).ToList();
             Global.CacheExtraProfileInfo(deviceNum);
         }
 

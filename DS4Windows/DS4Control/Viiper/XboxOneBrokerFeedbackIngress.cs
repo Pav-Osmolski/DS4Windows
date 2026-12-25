@@ -86,11 +86,13 @@ namespace DS4Windows
         /// ordering are enforced by ControllerFeedbackFrame/Runtime rather
         /// than duplicated here.
         /// </summary>
-        internal bool TryPublish(ReadOnlySpan<byte> wire)
+        internal bool TryPublish(ReadOnlySpan<byte> wire) =>
+            ControllerFeedbackFrame.TryReadFrom(wire, out var frame) &&
+            TryPublish(frame);
+
+        internal bool TryPublish(in ControllerFeedbackFrame frame)
         {
-            if (!ControllerFeedbackFrame.TryReadFrom(wire,
-                    out ControllerFeedbackFrame frame) ||
-                frame.Source != source ||
+            if (frame.Source != source ||
                 frame.DeviceGeneration != deviceGeneration ||
                 frame.TransportGeneration != transportGeneration ||
                 frame.OwnershipEpoch != ownershipEpoch ||

@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Automatycznie otwórz ponownie DS4Windows po aktualizacji</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Otwiera ponownie DS4Windows po pomyślnej aktualizacji z poziomu aplikacji, jeśli nie trzeba ponownie uruchamiać systemu Windows.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Sprawdź aktualizacje w zakładce Startup DS4Windows</value>
   </data>
@@ -379,7 +385,7 @@ Przykład: 1_DS4Windows</value>
     <value>Kalibracja w świecie rzeczywistym</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Wirtualny sterownik nie mógł się uruchomić (błąd {0}). Otwórz Ustawienia &gt; Sterowniki i wybierz pozycję Zainstaluj / Napraw VIIPER.</value>
+    <value>Nie udało się uruchomić wirtualnego kontrolera (błąd {0}). Otwórz Ustawienia &gt; Składniki i wybierz „Instalacja / naprawa VIIPER”. Szczegóły znajdziesz w dzienniku.</value>
   </data>
   <data name="AddWindowTitleRule" xml:space="preserve">
     <value>Dodaj regułę tytułu okna</value>
@@ -625,10 +631,13 @@ Przykład: 1_DS4Windows</value>
     <value>Wsparcie dla Switch Pro Controller</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopiuj</value>
+    <value>Zgodność z DS4 innych producentów</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Wypróbuj tę opcję, jeśli w DS4 innego producenta nie działają wibracje lub pasek świetlny. W kontrolerach Sony pozostaw ją wyłączoną.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Zmień niektóre flagi używane dla sterownika DS4, który nie jest kontrolerem firmy Sony. Może to naprawić obsługę rumble i lightbar dla niektórych klonów DS4 innych firm</value>
+    <value>Tryb Copycat zmienia sposób odbierania efektów przez ten kontroler przez USB i Bluetooth. Wyłącza dźwięk przez Bluetooth i polecenia migania paska świetlnego.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>ciemności</value>
@@ -826,7 +835,7 @@ Przykład: 1_DS4Windows</value>
     <value>dotykowy</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Wymaga obsługiwanej wersji VIIPER i USB/IP. Otwórz Ustawienia &gt; Sterowniki i wybierz pozycję Instaluj / Napraw VIIPER.</value>
+    <value>Wymagane są obsługiwane wersje VIIPER i USB/IP. Otwórz Ustawienia &gt; Składniki i wybierz „Instalacja / naprawa VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Absolutna mysz</value>
@@ -4154,6 +4163,9 @@ i backup: </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER ustawienie wymaga uwagi</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Zwiększ głośność głośnika w sekcji Edytor profilu &gt; Zaawansowane &gt; Dźwięk.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Głośnik kontrolera jest zamknięty lub jego głośność wynosi zero. Sprawdź Edytor profilu &gt; Zaawansowane &gt; Dźwięk i przycisk Mute controller.</value>
   </data>
@@ -6755,6 +6767,12 @@ i backup: </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Wybierz kolor</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Zmiany są od razu widoczne w podglądzie.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Bieżące wejście i wyjście X/Y.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Pomijaj opóźniony dźwięk i efekty haptyczne kontrolera</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Po zacięciu pomija opóźniony dźwięk głośnika i efekty haptyczne oparte na przebiegach. Wyłącz tę opcję, aby przywrócić poprzedni sposób odtwarzania. Zatrzymaj i ponownie uruchom usługę kontrolerów, aby zastosować zmianę.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Utrzymuj działanie kontrolera Bluetooth w Game Bar</value>
   </data>
@@ -6790,6 +6808,11 @@ i backup: </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Użyj wejścia Windows</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Zarządzaj udostępnionymi sterownikami…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopiuj dane diagnostyczne składników</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>Przekazywanie ruchu DualSense</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Wygładzanie ruchu</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Wyższe wartości stabilizują celowanie. Niższe przyspieszają reakcję. Ustaw 0, aby wyłączyć wygładzanie.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Zmniejsz wygładzanie przy szybkich ruchach</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>Akcelerometr kontrolera DualShock 3 pozwala płynnie celować, przechylając kontroler w górę, w dół lub na boki.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Martwa strefa żyroskopu</value>
   </data>
@@ -6970,6 +6993,9 @@ i backup: </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Widok z tyłu</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Kliknij dwukrotnie przypisanie, aby zmienić jego działanie.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Edytuj na liście</value>
   </data>
@@ -7028,4 +7054,232 @@ i backup: </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Zamknij</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Wykrywa fizyczne kontrolery DualShock 3 korzystające ze zgodnego sterownika, np. DsHidMini, i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Wykrywa kontrolery DualShock 4 przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Wykrywa kontrolery DualSense i DualSense Edge przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Wykrywa kontrolery GameCube do Nintendo Switch 2 przez USB lub Bluetooth i pozwala zmieniać mapowanie przycisków.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Wykrywa oryginalne kontrolery Joy-Con do Nintendo Switch i pozwala zmieniać mapowanie przycisków, osobno lub po sparowaniu.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Włącza podświetlenie przycisku HOME przy następnym połączeniu tego kontrolera.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Rejestruje odstępy między raportami wejściowymi i czasy emulowanego wyjścia. Podsumowanie można skopiować na stronie dziennika.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Dostosuj przegląd</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Aktualizacje oprogramowania sprzętowego…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Sprawdź aktualizacje oprogramowania sprzętowego na urządzeniu, z którym połączony jest fizyczny kontroler.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Nie udało się otworzyć narzędzia ani instrukcji aktualizacji oprogramowania sprzętowego.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Nagłówek kontrolera</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Pokaż wybór aktywnego profilu</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Karty</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Przyciski stopki</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Otwórz haptykę dźwiękową</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Otwórz odczyty kontrolera</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Intensywność</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Strefa maksymalna drążka sterowanego żyroskopem</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktywacja: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Profil automatyczny: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Profil tymczasowy: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Otwórz aktywny profil w edytorze, aby zmienić te ustawienia.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automatyczne wyłączanie kontrolerów Bluetooth</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Według profilu</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Globalnie</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Ustaw jeden czas bezczynności dla obsługiwanych kontrolerów Bluetooth we wszystkich profilach. Ustaw 0 minut, aby wyłączyć tę funkcję w trybie globalnym.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Czas bezczynności (minuty)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Globalne ustawienie automatycznego wyłączania kontrolerów Bluetooth ma pierwszeństwo.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Tryb haptyki dźwiękowej</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Wyłączone podczas: {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Odczyt wejścia na żywo jest niedostępny</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Tryb wyłączania</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Nie udało się zapisać ustawienia automatycznego wyłączania kontrolerów Bluetooth.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>wrażliwość myszy</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kliknięcie po lewej stronie panelu dotykowego</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kliknięcie po prawej stronie panelu dotykowego</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Określa, jak DS4Windows wykorzystuje ruch kontrolera.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER i USB/IP udostępniają wirtualny kontroler widoczny w grach. Podczas instalacji lub naprawy system Windows prosi o zgodę administratora.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Podłącz kontroler</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Do połączenia USB użyj kabla do przesyłania danych. Jeśli kontroler się nie pojawia, sprawdź, czy jego typ jest włączony w opcjach urządzeń.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Aby połączyć się przez Bluetooth, włącz tryb parowania na kontrolerze i otwórz ustawienia Bluetooth w systemie Windows. Niektóre kontrolery Nintendo paruje się w DS4Windows. Instrukcje dla swojego modelu znajdziesz w przewodniku Pierwsze kroki.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Otwórz Ustawienia → Składniki, aby sprawdzić kolejny krok przywracania USB/IP.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Zainstaluj HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Zainstaluj FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Zainstalowano</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Stan niedostępny</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Anulowano zatwierdzenie przez administratora.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Sterownik jest zainstalowany. Uruchom ponownie system Windows, aby zakończyć konfigurację.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Sterownik jest zainstalowany. Zatrzymaj i uruchom ponownie usługę kontrolerów, aby z niego korzystać.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Instalacja sterowników jest niedostępna w przenośnym laboratorium.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Wyjście wirtualnego kontrolera wstrzymano na życzenie</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER jest gotowy</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER i usbip-win2 wymagają konfiguracji</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Przekierowanie odtwarzania</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Wybierz Dźwięk gry, aby przesyłać dźwięki kierowane do wirtualnego kontrolera, lub wybierz wyjście audio systemu Windows, aby przesyłać wszystko, co jest odtwarzane na tym urządzeniu.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Przetwarzanie dźwięku głośnika przez Bluetooth</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Starsze przekierowanie mikrofonu</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Dioda wyciszenia świeci, gdy wybrane kanały dźwięku są wyciszone.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Nie wykryto</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Wstrzymano</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Ten kontroler nie ma opcji specyficznych dla urządzenia.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Układ kart</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Zmienny</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 kolumna</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 kolumny</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Zmień kolejność kart</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Lewa kolumna</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Prawa kolumna</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Zablokuj pozycje kart</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Przeciągnij, aby przenieść kartę</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Kwadraty pokazują odczyty przyspieszenia, a okręgi wyjście X/Z. Żyroskop i oś Y pokazują tylko wejście.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Kolorowy kwadrat wskazuje sygnał wejściowy, a szary sygnał wyjściowy profilu. Czerwień oznacza martwe strefy i dryf.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>Wejście X/Z i wyjście profilu</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Podłącz kontroler DualShock 3 w trybie SXS, aby zobaczyć siłę nacisku przycisków.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Porównaj</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Porównaj profile</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Utwórz profil</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Edytuj wybrany profil</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Skopiuj wybrany profil</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Zmień nazwę wybranego profilu</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Usuń wybrany profil</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Ustawienia fabryczne</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Pokaż tylko różnice</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Znajdź duplikaty</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopiuj różnice</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Zamień profile miejscami</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Różnice</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Identyczne ustawienia</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Nie znaleziono duplikatów</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Nie można porównać</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Skopiowano</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Nie udało się skopiować. Spróbuj ponownie.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Używane przez</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Zmiana gestem</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Wszystkie akcje są już zainstalowane. Nie wprowadzono zmian.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Zaimportować nowe akcje ({0})? Profile zawierające te nazwy mogą od razu uruchamiać akcje, w tym makra i programy. Importuj tylko zaufane pliki.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Istniejące akcje zachowują swoje przypisania. Sprawdź kopie ze zmienionymi nazwami i wybierz je ręcznie.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Przenieś</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Przenieś z DS4Windows</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Wybierz stary folder danych zawierający folder Profiles i plik Actions.xml. Profile o takich samych nazwach otrzymają nowe nazwy.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Powiązania profili z kontrolerami</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ustawienia kontrolerów</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ustawienia okna i powiadomień</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Podgląd</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Wybierz inny folder danych.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Pominięto</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Zachowano</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Brakujące akcje</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Sprawdź</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Program niedostępny</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Sprawdź pliki i ponownie wyświetl podgląd.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Brak danych do zaimportowania</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Importuj tylko zaufane pliki. Profile mogą od razu uruchamiać makra i programy.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Przenoszenie zakończone. Folder kopii zapasowej</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Pokaż tylko włączone</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>W tym profilu nie włączono żadnych akcji.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Włącz ostrzeżenie o stanie baterii</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Lokalna gra wieloosobowa</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Wybierz wyjścia według gniazd wejściowych</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Zatrzymaj i uruchom DS4Windows, aby zastosować zmiany. Zapisane profile i wyłączone wyjścia pozostaną bez zmian.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Gniazda wejściowe 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Gniazda wejściowe 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Użyj ustawienia profilu</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Tester kontrolerów</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Urządzenia Windows w kolejności wykrycia. A = oś, POV = przełącznik kierunkowy.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Nie wykryto zgodnych urządzeń.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput obsługuje cztery kontrolery. Dla kolejnych graczy wypróbuj DualShock 4 lub Generic Joystick, jeśli gra je obsługuje.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>Mikrofon USB</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>Dźwięk kontrolera USB</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Włącz mikrofon</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Włącz urządzenie audio</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Nagrywanie jest wyłączone. Włącz je, aby przekazywać dźwięk z mikrofonu kontrolera.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Odtwarzanie wyłączone. Wibracje haptyczne wymagają go nawet przy użyciu słuchawek.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Włącz odtwarzanie, aby używać dźwięku kontrolera.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Haptyka wymaga czterech kanałów. Sprawdź format dźwięku w systemie Windows.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Urządzenie odłączone. Podłącz je ponownie.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Brak urządzenia. Podłącz kontroler ponownie i sprawdź ustawienia dźwięku Windows.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Pasuje kilka urządzeń. Sprawdź ustawienia dźwięku Windows.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Sprawdź urządzenie w ustawieniach dźwięku Windows.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Urządzenie włączone. Ponawianie próby odtwarzania.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Nie udało się włączyć urządzenia. Sprawdź ustawienia dźwięku Windows.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Dostosuj reakcję drążka podczas wychylania go od środka do krawędzi.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Wybierz akcję i określ, jak daleko trzeba wychylić drążek, aby ją uruchomić.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Skoryguj dryf drążka, ustawiając jego środek ręcznie lub automatycznie.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Dostosuj szybkość wskaźnika, stuknięcia i przewijanie na panelu dotykowym.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Wybierz, czy akcja ma się rozpocząć po kliknięciu, dotknięciu panelu czy uniesieniu palca.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide nie mógł zwolnić wszystkich kontrolerów. Niektóre mogą być nadal ukryte.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Kontroler {0} jest podłączony, ale wirtualny kontroler {1} jest niedostępny.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide nie mógł ukryć kontrolera {0}. Gry mogą rejestrować każde naciśnięcie dwukrotnie.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Nie udało się automatycznie wczytać profilu „{0}” dla kontrolera {1}.</value></data>
 </root>

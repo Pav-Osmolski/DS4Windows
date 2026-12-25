@@ -44,6 +44,50 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => DS4Windows.Global.UseExclusiveMode = value;
         }
 
+        public IReadOnlyList<OutputControllerChoice> MultiplayerOutputs { get; } =
+            OutputControllerChoice.All.Prepend(new OutputControllerChoice(OutContType.None)).ToArray();
+
+        public bool MultiplayerEnabled
+        {
+            get => Global.MultiplayerEnabled;
+            set => Global.MultiplayerEnabled = value;
+        }
+
+        public OutContType MultiplayerFirst
+        {
+            get => Global.MultiplayerFirst;
+            set => Global.MultiplayerFirst = value;
+        }
+
+        public OutContType MultiplayerSecond
+        {
+            get => Global.MultiplayerSecond;
+            set => Global.MultiplayerSecond = value;
+        }
+
+        public bool ExtraMotionServer
+        {
+            get => Global.ExtraMotionServer;
+            set => Global.ExtraMotionServer = value;
+        }
+
+        public int ExtraMotionPort
+        {
+            get => Global.ExtraMotionPort;
+            set => Global.ExtraMotionPort = value;
+        }
+
+        public bool SkipDelayedControllerMedia
+        {
+            get => Global.SkipDelayedControllerMedia;
+            set
+            {
+                if (value == Global.SkipDelayedControllerMedia) return;
+                Global.SkipDelayedControllerMedia = value;
+                Global.Save();
+            }
+        }
+
         public bool GameBarBluetoothInputRecovery
         {
             get => Global.GameBarBluetoothInputRecovery;
@@ -412,6 +456,19 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler CheckForUpdatesChanged;
+
+        public bool ShowReopenAfterUpdate => SystemIntegrationEnabled && InstallationModeInfo.IsInstalled;
+
+        public bool ReopenAfterUpdate
+        {
+            get => Global.ReopenAfterUpdate;
+            set
+            {
+                if (value == Global.ReopenAfterUpdate) return;
+                Global.ReopenAfterUpdate = value;
+                Global.Save();
+            }
+        }
 
         public int CheckEvery
         {

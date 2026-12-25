@@ -183,6 +183,49 @@ namespace DS4Windows.Tests
         }
 
         [TestMethod]
+        [DataRow(577, "digital signature", 577)]
+        [DataRow(1260, "application control blocked", 1260)]
+        [DataRow(4551, "application control blocked", 4551)]
+        [DataRow(unchecked((int)0x800711C7), "application control blocked", 4551)]
+        [DataRow(10013, null, 10013)]
+        [DataRow(10048, null, 10048)]
+        [DataRow(5, null, 5)]
+        [DataRow(1223, null, 1223)]
+        public void LaunchDiagnosticUsesOnlyKnownPolicyAndSignatureResults(int result, string expected, int nativeCode)
+        {
+            string diagnostic = ViiperStartupDiagnostics.DescribeApplicationControlBlock(result);
+            if (expected == null)
+            {
+                Assert.IsNull(diagnostic);
+                return;
+            }
+            StringAssert.Contains(diagnostic, expected);
+            StringAssert.Contains(diagnostic, $"Windows error {nativeCode}");
+        }
+
+        [TestMethod]
+        public void PolicyLaunchBlockIsShownUntilBrokerBecomesReady()
+        {
+            string block = ViiperStartupDiagnostics.DescribeApplicationControlBlock(4551);
+            var status = new ViiperPrerequisiteStatus
+            {
+                ViiperInstalled = true,
+                ViiperPackageCurrent = true,
+                ViiperStartupTaskReady = true,
+                UsbipInstalled = true,
+                UsbipExecutableSafe = true,
+                UsbipDriverFilesSafe = true,
+                UsbipRuntimeReady = true,
+                ServerLaunchBlockMessage = block,
+            };
+            Assert.AreEqual(block, status.DisplayText);
+
+            status.ServerRunning = true;
+            Assert.IsTrue(status.Ready);
+            Assert.AreEqual("VIIPER ready", status.DisplayText);
+        }
+
+        [TestMethod]
         [DataRow(true)]
         [DataRow(false)]
         public void FailedRunningBrokerProbeIsNotReportedAsMissingServerOrTaskRepair(
@@ -416,6 +459,8 @@ namespace DS4Windows.Tests
         [DataRow(false, null, null, false)]
         [DataRow(true, "Stopped", 4, false)]
         [DataRow(true, "Running", 4, true)]
+        [DataRow(true, "Stop Pending", 4, true)]
+        [DataRow(true, null, 4, true)]
         [DataRow(true, "Stopped", 2, true)]
         [DataRow(true, null, 3, true)]
         [DataRow(true, null, null, true)]
@@ -425,6 +470,19 @@ namespace DS4Windows.Tests
             Assert.AreEqual(expected, ViiperSetupManager.
                 IsUnsafeCitrixUsbMonitorState(installed, state,
                     startValue));
+        }
+
+        [TestMethod]
+        [DataRow(@"C:\WINDOWS\system32\DRIVERS\ctxusbm.sys", true)]
+        [DataRow(@"\SystemRoot\System32\drivers\ctxusbmon.sys", true)]
+        [DataRow("\"C:\\Windows\\System32\\drivers\\CTXUSBM.SYS\" ", true)]
+        [DataRow(@"System32\drivers\ctxusbm.sys.bak", false)]
+        [DataRow(@"System32\drivers\ctxusbmon.sys\other.sys", false)]
+        [DataRow("other-ctxusbm.sys", false)]
+        [DataRow(null, false)]
+        public void CitrixUsbMonitorRecognizesExactDriverName(string path, bool expected)
+        {
+            Assert.AreEqual(expected, ViiperSetupManager.IsKnownCitrixUsbMonitorImage(path));
         }
 
         [TestMethod]

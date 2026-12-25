@@ -97,6 +97,12 @@
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Tarkista Päivitys Nyt</value>
   </data>
+  <data name="ReopenAfterUpdateLabel" xml:space="preserve">
+    <value>Avaa DS4Windows automaattisesti uudelleen päivityksen jälkeen</value>
+  </data>
+  <data name="ReopenAfterUpdateDescription" xml:space="preserve">
+    <value>Avaa DS4Windows uudelleen onnistuneen sovelluksen sisäisen päivityksen jälkeen, jos Windowsia ei tarvitse käynnistää uudelleen.</value>
+  </data>
   <data name="CheckUpdateStartup" xml:space="preserve">
     <value>Tarkista päivitykset DS4Windowsin käynnistyksen yhteydessä</value>
   </data>
@@ -378,7 +384,7 @@ Esimerkki: Whyme_DS4Windows</value>
     <value>Tosimaailman kalibrointi</value>
   </data>
   <data name="ViGEmPluginFailure" xml:space="preserve">
-    <value>Virtuaalinen ohjain ei pystynyt käynnistämään (virhe {0}). Avaa Asetukset &gt; Ohjaimet ja valitse Install / Repair VIIPER.</value>
+    <value>Virtuaaliohjaimen käynnistys epäonnistui (virhe {0}). Avaa Asetukset &gt; Komponentit ja valitse ”Asennus / korjaus VIIPER”. Katso lisätietoja lokista.</value>
   </data>
   <data name="CRC32Fail" xml:space="preserve">
     <value>Langattoman laitteen tietojen eheystarkistukset epäonnistuivat. Sulkeva laite.</value>
@@ -636,10 +642,13 @@ Liikuntarajoitteinen:
     <value>Switch Pro-Ohjaimen Tuki</value>
   </data>
   <data name="Copycat" xml:space="preserve">
-    <value>Kopioi</value>
+    <value>Muiden valmistajien DS4-ohjainten tuki</value>
+  </data>
+  <data name="CopycatHint" xml:space="preserve">
+    <value>Kokeile tätä, jos muun valmistajan DS4-ohjaimen värinä tai valopalkki ei toimi. Pidä asetus pois käytöstä Sonyn ohjaimilla.</value>
   </data>
   <data name="CopycatTip" xml:space="preserve">
-    <value>Muuta joitain muussa kuin Sony DS4 -ohjaimessa käytettyjä lippuja. Se saattaa korjata rumble- ja lightbar-tuen joillekin kolmannen osapuolen DS4-klooneille</value>
+    <value>Copycat muuttaa tapaa, jolla tämä ohjain vastaanottaa tehosteita USB- ja Bluetooth-yhteydellä. Se poistaa Bluetooth-äänen ja valopalkin vilkkumiskomennot käytöstä.</value>
   </data>
   <data name="Dark" xml:space="preserve">
     <value>Tumma</value>
@@ -849,7 +858,7 @@ Liikuntarajoitteinen:
     <value>kosketusnäyttö</value>
   </data>
   <data name="ViGEm117MinNeeded" xml:space="preserve">
-    <value>Vaatii tuetut VIIPER- ja USB/IP-versiot. Avaa Asetukset &gt; Ohjaimet ja valitse Install / Repair VIIPER.</value>
+    <value>Tarvitset tuetut VIIPER- ja USB/IP-versiot. Avaa Asetukset &gt; Komponentit ja valitse ”Asennus / korjaus VIIPER”.</value>
   </data>
   <data name="AbsoluteMouse" xml:space="preserve">
     <value>Täydellinen hiiri</value>
@@ -4177,6 +4186,9 @@ Varmuuskopiointi : </value>
   <data name="UI_9255B99DDB12B222" xml:space="preserve">
     <value>VIIPER asennus vaatii huomiota</value>
   </data>
+  <data name="UI_C7C2354F61B694E6" xml:space="preserve">
+    <value>Lisää kaiuttimen äänenvoimakkuutta kohdassa Profiilieditori &gt; Lisäasetukset &gt; Ääni.</value>
+  </data>
   <data name="UI_92C0B64C3A3D57A0" xml:space="preserve">
     <value>Ohjaimen kaiuttimen äänenvoimakkuus on nolla. Tarkista Profile Editor &gt; Advanced &gt; Audio ja ohjaimen äänenvoimakkuuspainike.</value>
   </data>
@@ -6778,6 +6790,12 @@ Varmuuskopiointi : </value>
   <data name="UI_BC72FF3C85FBD0E8" xml:space="preserve"><value>Valitse väri</value></data>
   <data name="UI_F417EC0D05827EEA" xml:space="preserve"><value>Muutokset näkyvät heti esikatselussa.</value></data>
   <data name="UI_E4DB9A5AD7E50B2E" xml:space="preserve"><value>Reaaliaikainen X/Y-tulo ja -lähtö.</value></data>
+  <data name="SkipDelayedControllerMediaLabel" xml:space="preserve">
+    <value>Ohita ohjaimen viivästynyt ääni ja haptinen palaute</value>
+  </data>
+  <data name="SkipDelayedControllerMediaDescription" xml:space="preserve">
+    <value>Ohittaa katkoksen jälkeen viivästyneen kaiutinäänen ja aaltomuotoisen haptisen palautteen. Poista asetus käytöstä, jos haluat palauttaa aiemman toistotavan. Pysäytä ohjainpalvelu ja käynnistä se uudelleen, jotta muutos tulee voimaan.</value>
+  </data>
   <data name="GameBarBluetoothInputRecoveryLabel" xml:space="preserve">
     <value>Pidä Bluetooth-ohjaimen syöte toiminnassa Game Barissa</value>
   </data>
@@ -6813,6 +6831,11 @@ Varmuuskopiointi : </value>
   <data name="UI_6FF14A035524A4A2" xml:space="preserve"><value>Käytä Windowsin syötettä</value></data>
   <data name="UI_A7B3C719D03BDBC3" xml:space="preserve"><value>Hallitse jaettuja ajureita…</value></data>
   <data name="UI_4246DC6CCF612AED" xml:space="preserve"><value>Kopioi komponenttien diagnostiikka</value></data>
+  <data name="GyroDualSensePassthroughTitle" xml:space="preserve"><value>DualSense-läpivienti</value></data>
+  <data name="Ds3MotionSmoothing" xml:space="preserve"><value>Liikkeen tasoitus</value></data>
+  <data name="Ds3MotionSmoothingHelp" xml:space="preserve"><value>Suurempi arvo vakauttaa tähtäystä. Pienempi arvo nopeuttaa vastetta. Arvo 0 poistaa tasoituksen käytöstä.</value></data>
+  <data name="Ds3AdaptiveSmoothing" xml:space="preserve"><value>Vähennä tasoitusta nopeissa liikkeissä</value></data>
+  <data name="Ds3MotionDescription" xml:space="preserve"><value>DualShock 3:n kiihtyvyysanturin avulla voit tähdätä sulavasti kallistamalla ohjainta ylös, alas tai sivuille.</value></data>
   <data name="DualSenseGyroDeadband" xml:space="preserve">
     <value>Gyroskoopin kuollut alue</value>
   </data>
@@ -6993,6 +7016,9 @@ Varmuuskopiointi : </value>
   <data name="EdgeControllerRearView" xml:space="preserve">
     <value>Näkymä takaa</value>
   </data>
+  <data name="MappingEditHint" xml:space="preserve">
+    <value>Muuta määrityksen toimintoa kaksoisnapsauttamalla sitä.</value>
+  </data>
   <data name="EditInControllerMappingList" xml:space="preserve">
     <value>Muokkaa luettelossa</value>
   </data>
@@ -7051,4 +7077,232 @@ Varmuuskopiointi : </value>
   <data name="UI_48845BFF334A50A5" xml:space="preserve">
     <value>Sulje</value>
   </data>
+  <data name="ControllerSupportDS3Tip" xml:space="preserve">
+    <value>Tunnistaa fyysiset DualShock 3 -ohjaimet, jotka käyttävät yhteensopivaa ajuria, kuten DsHidMiniä, ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDS4Tip" xml:space="preserve">
+    <value>Tunnistaa DualShock 4 -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportDualSenseTip" xml:space="preserve">
+    <value>Tunnistaa DualSense- ja DualSense Edge -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportGameCubeTip" xml:space="preserve">
+    <value>Tunnistaa Nintendo Switch 2 GameCube -ohjaimet USB- tai Bluetooth-yhteydellä ja mahdollistaa painikkeiden uudelleenmäärityksen.</value>
+  </data>
+  <data name="ControllerSupportJoyConTip" xml:space="preserve">
+    <value>Tunnistaa alkuperäiset Nintendo Switchin Joy-Con-ohjaimet ja mahdollistaa painikkeiden uudelleenmäärityksen erikseen tai parina.</value>
+  </data>
+  <data name="ControllerHomeLightTip" xml:space="preserve">
+    <value>Sytyttää Home-painikkeen valon, kun ohjain yhdistetään seuraavan kerran.</value>
+  </data>
+  <data name="ControllerTimingDiagnosticsTip" xml:space="preserve">
+    <value>Tallentaa syöteraporttien välit ja emuloidun lähdön ajoituksen. Yhteenvedon voi kopioida lokisivulta.</value>
+  </data>
+  <data name="OverviewCustomizeTitle" xml:space="preserve">
+    <value>Mukauta yleiskatsausta</value>
+  </data>
+  <data name="ControllerFirmwareUpdates" xml:space="preserve">
+    <value>Laiteohjelmistopäivitykset…</value>
+  </data>
+  <data name="ControllerFirmwareRemoteInput" xml:space="preserve">
+    <value>Tarkista laiteohjelmistopäivitykset laitteessa, johon fyysinen ohjain on yhdistetty.</value>
+  </data>
+  <data name="ControllerFirmwareOpenFailed" xml:space="preserve">
+    <value>Laiteohjelmiston päivitystyökalua tai ohjeita ei voitu avata.</value>
+  </data>
+  <data name="OverviewControllerHeader" xml:space="preserve">
+    <value>Ohjaimen otsake</value>
+  </data>
+  <data name="OverviewActiveProfilePicker" xml:space="preserve">
+    <value>Näytä aktiivisen profiilin valitsin</value>
+  </data>
+  <data name="OverviewCards" xml:space="preserve">
+    <value>Kortit</value>
+  </data>
+  <data name="OverviewFooterButtons" xml:space="preserve">
+    <value>Alatunnisteen painikkeet</value>
+  </data>
+  <data name="OverviewOpenAudioHaptics" xml:space="preserve">
+    <value>Avaa äänihaptiikka</value>
+  </data>
+  <data name="OverviewOpenReadings" xml:space="preserve">
+    <value>Avaa ohjaimen lukemat</value>
+  </data>
+  <data name="OverviewAudioHapticsIntensity" xml:space="preserve">
+    <value>Voimakkuus</value>
+  </data>
+  <data name="UI_04CDF6F867DCCD1E" xml:space="preserve">
+    <value>Gyroskooppisauvan enimmäisalue</value>
+  </data>
+  <data name="UI_19EC8E4F8A5B10CE" xml:space="preserve">
+    <value>Aktivointi: {0}</value>
+  </data>
+  <data name="UI_FC1FA211E6BDB3F8" xml:space="preserve">
+    <value>Automaattinen profiili: {0}</value>
+  </data>
+  <data name="UI_779577FC0CAD813F" xml:space="preserve">
+    <value>Tilapäinen profiili: {0}</value>
+  </data>
+  <data name="UI_F50DCF47E6F2132B" xml:space="preserve">
+    <value>Muuta näitä asetuksia avaamalla aktiivinen profiili editorissa.</value>
+  </data>
+  <data name="GlobalIdleShutOff" xml:space="preserve">
+    <value>Automaattinen Bluetooth-sammutus</value>
+  </data>
+  <data name="GlobalIdleFollowProfile" xml:space="preserve">
+    <value>Profiilin mukaan</value>
+  </data>
+  <data name="GlobalIdleOverride" xml:space="preserve">
+    <value>Yleinen</value>
+  </data>
+  <data name="GlobalIdleShutOffHelp" xml:space="preserve">
+    <value>Aseta yksi aikakatkaisu tuetuille Bluetooth-ohjaimille kaikissa profiileissa. Arvo 0 minuuttia poistaa automaattisen sammutuksen käytöstä yleisessä tilassa.</value>
+  </data>
+  <data name="GlobalIdleTimeout" xml:space="preserve">
+    <value>Käyttämättömyysaika (minuuttia)</value>
+  </data>
+  <data name="GlobalIdleProfileOverrideTip" xml:space="preserve">
+    <value>Yleinen automaattinen Bluetooth-sammutusasetus on ensisijainen.</value>
+  </data>
+  <data name="OverviewHapticsModeLabel" xml:space="preserve">
+    <value>Äänihaptiikan tila</value>
+  </data>
+  <data name="UI_6C3B2F33A23AA27D" xml:space="preserve">
+    <value>Pois käytöstä ehdolla {0}</value>
+  </data>
+  <data name="UI_A44C9FECA321769E" xml:space="preserve">
+    <value>Reaaliaikaista syötettä ei ole saatavilla</value>
+  </data>
+  <data name="GlobalIdleMode" xml:space="preserve">
+    <value>Sammutustila</value>
+  </data>
+  <data name="UI_ECF3891B19128A3B" xml:space="preserve">
+    <value>Automaattisen Bluetooth-sammutuksen asetusta ei voitu tallentaa.</value>
+  </data>
+  <data name="UI_73BA9F3D3B7FDE79" xml:space="preserve">
+    <value>Hiiren herkkyys</value>
+  </data>
+  <data name="UI_9A2A9889C3A08D20" xml:space="preserve">
+    <value>Kosketuslevyn vasemman puolen painallus</value>
+  </data>
+  <data name="UI_ACAFB30C2F08968F" xml:space="preserve">
+    <value>Kosketuslevyn oikean puolen painallus</value>
+  </data>
+  <data name="OverviewGyroOutputModeDescription" xml:space="preserve">
+    <value>Miten DS4Windows käyttää ohjaimen liikettä.</value>
+  </data>
+  <data name="DriverSetupVirtualOutputHelp" xml:space="preserve"><value>VIIPER ja USB/IP tarjoavat peleille näkyvän virtuaaliohjaimen. Windows pyytää järjestelmänvalvojan hyväksynnän asennuksen tai korjauksen aikana.</value></data>
+  <data name="DriverSetupConnectHeading" xml:space="preserve"><value>Yhdistä ohjain</value></data>
+  <data name="DriverSetupUsbHelp" xml:space="preserve"><value>Käytä USB-yhteyteen tiedonsiirtokaapelia. Jos ohjain ei näy, tarkista laiteasetuksista, että sen tyyppi on käytössä.</value></data>
+  <data name="DriverSetupBluetoothHelp" xml:space="preserve"><value>Siirrä ohjain pariliitostilaan ja avaa Windowsin Bluetooth-asetukset. Jotkin Nintendo-ohjaimet pariliitetään DS4Windowsissa. Katso mallikohtaiset ohjeet aloitusoppaasta.</value></data>
+  <data name="DriverSetupPausedHelp" xml:space="preserve"><value>Katso seuraava USB/IP:n palautusvaihe kohdasta Asetukset → Komponentit.</value></data>
+  <data name="DriverSetupInstallHidHide" xml:space="preserve"><value>Asenna HidHide</value></data>
+  <data name="DriverSetupInstallFakerInput" xml:space="preserve"><value>Asenna FakerInput</value></data>
+  <data name="UI_F8B32F4E92BD84CE" xml:space="preserve"><value>Asennettu</value></data>
+  <data name="UI_7EB5AF92E49C32F0" xml:space="preserve"><value>Tilaa ei saatavilla</value></data>
+  <data name="UI_B4A47F84BCD41F63" xml:space="preserve"><value>Järjestelmänvalvojan hyväksyntä peruutettiin.</value></data>
+  <data name="UI_6E283DB5ACED91CD" xml:space="preserve"><value>Ohjainajuri on asennettu. Viimeistele asennus käynnistämällä Windows uudelleen.</value></data>
+  <data name="UI_EBA55E0AAE62F32E" xml:space="preserve"><value>Ohjainajuri on asennettu. Pysäytä ohjainpalvelu ja käynnistä se uudelleen, jotta ajuri tulee käyttöön.</value></data>
+  <data name="UI_87A65781EBD8421E" xml:space="preserve"><value>Ajureita ei voi asentaa siirrettävässä testiympäristössä.</value></data>
+  <data name="UI_BC9B917AF1685692" xml:space="preserve"><value>Virtuaaliohjaimen tulostus on keskeytetty käyttäjän valinnasta</value></data>
+  <data name="UI_BC53D90519440A75" xml:space="preserve"><value>VIIPER on valmis</value></data>
+  <data name="UI_6E764D305B8BAD47" xml:space="preserve"><value>VIIPER ja usbip-win2 vaativat määrityksen</value></data>
+  <data name="ProfileAudioPlaybackHeading" xml:space="preserve"><value>Toiston reititys</value></data>
+  <data name="ProfileAudioSourceHelp" xml:space="preserve"><value>Valitse Peliääni virtuaaliohjaimelle lähetettäviä ääniä varten tai valitse Windowsin äänilähtö, jos haluat suoratoistaa kaiken kyseisellä laitteella toistettavan äänen.</value></data>
+  <data name="ProfileAudioBluetoothProcessing" xml:space="preserve"><value>Bluetooth-kaiuttimen äänenkäsittely</value></data>
+  <data name="ProfileAudioLegacyMicRouting" xml:space="preserve"><value>Vanha mikrofonin reititys</value></data>
+  <data name="ProfileAudioMuteTargetsHelp" xml:space="preserve"><value>Mykistyksen merkkivalo palaa, kun valitut äänikohteet on mykistetty.</value></data>
+  <data name="UI_9F4A106271AA19E1" xml:space="preserve"><value>Ei havaittu</value></data>
+  <data name="UI_E159B06187D369A0" xml:space="preserve"><value>Keskeytetty</value></data>
+  <data name="DeviceOptionsNoAdditionalSettings" xml:space="preserve"><value>Tällä ohjaimella ei ole laitekohtaisia asetuksia.</value></data>
+  <data name="OverviewCardLayout" xml:space="preserve"><value>Korttien asettelu</value></data>
+  <data name="OverviewVariableColumns" xml:space="preserve"><value>Muuttuva</value></data>
+  <data name="OverviewOneColumn" xml:space="preserve"><value>1 sarake</value></data>
+  <data name="OverviewTwoColumns" xml:space="preserve"><value>2 saraketta</value></data>
+  <data name="OverviewReorderCards" xml:space="preserve"><value>Järjestä kortit uudelleen</value></data>
+  <data name="OverviewLeftColumn" xml:space="preserve"><value>Vasen sarake</value></data>
+  <data name="OverviewRightColumn" xml:space="preserve"><value>Oikea sarake</value></data>
+  <data name="OverviewLockCardPositions" xml:space="preserve"><value>Lukitse korttien sijainnit</value></data>
+  <data name="OverviewDragToMoveCard" xml:space="preserve"><value>Siirrä korttia vetämällä</value></data>
+  <data name="ReadingsSensorGuide" xml:space="preserve"><value>Neliöt näyttävät kiihtyvyyden syötteen ja renkaat X/Z-tuloksen. Gyro ja Y näyttävät vain syötteen.</value></data>
+  <data name="ReadingsMarkerGuide" xml:space="preserve"><value>Värillinen neliö näyttää syötteen ja harmaa neliö profiilin lähdön. Punainen osoittaa kuolleet alueet ja ajautumisen.</value></data>
+  <data name="ReadingsMotionComparison" xml:space="preserve"><value>X/Z-syöte ja profiilin tulos</value></data>
+  <data name="ReadingsPressureUnavailable" xml:space="preserve"><value>Näet painikkeiden paineen liittämällä DualShock 3 -ohjaimen SXS-tilassa.</value></data>
+  <data name="ProfileCompare" xml:space="preserve"><value>Vertaa</value></data>
+  <data name="ProfileCompareTitle" xml:space="preserve"><value>Vertaa profiileja</value></data>
+  <data name="ProfileNewTip" xml:space="preserve"><value>Luo profiili</value></data>
+  <data name="ProfileEditTip" xml:space="preserve"><value>Muokkaa valittua profiilia</value></data>
+  <data name="ProfileDuplicateTip" xml:space="preserve"><value>Kopioi valittu profiili</value></data>
+  <data name="ProfileRenameTip" xml:space="preserve"><value>Nimeä valittu profiili uudelleen</value></data>
+  <data name="ProfileDeleteTip" xml:space="preserve"><value>Poista valittu profiili</value></data>
+  <data name="ProfileFactory" xml:space="preserve"><value>Tehdasasetukset</value></data>
+  <data name="ProfileOnlyChanges" xml:space="preserve"><value>Näytä vain erot</value></data>
+  <data name="ProfileFindDuplicates" xml:space="preserve"><value>Etsi kaksoiskappaleet</value></data>
+  <data name="ProfileCopyChanges" xml:space="preserve"><value>Kopioi erot</value></data>
+  <data name="ProfileSwap" xml:space="preserve"><value>Vaihda profiilien paikkoja</value></data>
+  <data name="ProfileChanges" xml:space="preserve"><value>Erot</value></data>
+  <data name="ProfileIdentical" xml:space="preserve"><value>Samat asetukset</value></data>
+  <data name="ProfileNoDuplicates" xml:space="preserve"><value>Ei kaksoiskappaleita</value></data>
+  <data name="ProfileSkipped" xml:space="preserve"><value>Vertailu epäonnistui</value></data>
+  <data name="ProfileCopied" xml:space="preserve"><value>Kopioitu</value></data>
+  <data name="ProfileCopyError" xml:space="preserve"><value>Kopiointi epäonnistui. Yritä uudelleen.</value></data>
+  <data name="ProfileUsedBy" xml:space="preserve"><value>Käytössä</value></data>
+  <data name="ProfileSwipe" xml:space="preserve"><value>Vaihto pyyhkäisemällä</value></data>
+  <data name="UI_E0E65867AB32568D" xml:space="preserve"><value>Kaikki toiminnot on jo asennettu. Muutoksia ei tehty.</value></data>
+  <data name="UI_1AB4BD3B2B811933" xml:space="preserve"><value>Tuodaanko {0} uutta toimintoa? Nämä nimet sisältävät profiilit voivat suorittaa toiminnot heti, myös makrot ja ohjelmat. Tuo vain luotettavia tiedostoja.</value></data>
+  <data name="UI_3F4567616D887486" xml:space="preserve"><value>Nykyisten toimintojen määritykset säilyvät. Tarkista uudelleennimetyt kopiot ja valitse ne käsin.</value></data>
+  <data name="Migrate" xml:space="preserve"><value>Siirrä</value></data>
+  <data name="MigrationTitle" xml:space="preserve"><value>Siirrä DS4Windowsista</value></data>
+  <data name="MigrationHint" xml:space="preserve"><value>Valitse vanha tietokansio, jossa ovat Profiles ja Actions.xml. Samannimiset profiilit nimetään uudelleen.</value></data>
+  <data name="MigrationLinks" xml:space="preserve"><value>Ohjainten profiililinkit</value></data>
+  <data name="MigrationDevices" xml:space="preserve"><value>Ohjainasetukset</value></data>
+  <data name="MigrationPreferences" xml:space="preserve"><value>Ikkuna- ja ilmoitusasetukset</value></data>
+  <data name="MigrationPreview" xml:space="preserve"><value>Esikatselu</value></data>
+  <data name="MigrationSame" xml:space="preserve"><value>Valitse toinen tietokansio.</value></data>
+  <data name="MigrationSkipped" xml:space="preserve"><value>Ohitettu</value></data>
+  <data name="MigrationKept" xml:space="preserve"><value>Säilytetty</value></data>
+  <data name="MigrationAdd" xml:space="preserve"><value>Lisää</value></data>
+  <data name="MigrationMissing" xml:space="preserve"><value>Puuttuvat toiminnot</value></data>
+  <data name="MigrationReview" xml:space="preserve"><value>Tarkista</value></data>
+  <data name="MigrationUnavailable" xml:space="preserve"><value>Ohjelma ei ole käytettävissä</value></data>
+  <data name="MigrationConflict" xml:space="preserve"><value>Tarkista tiedostot ja päivitä esikatselu.</value></data>
+  <data name="MigrationEmpty" xml:space="preserve"><value>Ei tuotavaa</value></data>
+  <data name="MigrationTrust" xml:space="preserve"><value>Tuo vain luotettavia tiedostoja. Profiilit voivat suorittaa makroja ja ohjelmia heti.</value></data>
+  <data name="MigrationDone" xml:space="preserve"><value>Siirto valmis. Varmuuskopiokansio</value></data>
+  <data name="ShowEnabledOnly" xml:space="preserve"><value>Näytä vain käytössä olevat</value></data>
+  <data name="NoEnabledActions" xml:space="preserve"><value>Tässä profiilissa ei ole käytössä yhtään toimintoa.</value></data>
+  <data name="EnableLightbarBatteryAlert" xml:space="preserve"><value>Ota akun varoitus käyttöön</value></data>
+  <data name="MultiplayerTitle" xml:space="preserve"><value>Paikallinen moninpeli</value></data>
+  <data name="RouteBySlot" xml:space="preserve"><value>Valitse lähdöt tulopaikan mukaan</value></data>
+  <data name="MultiplayerHint" xml:space="preserve"><value>Pysäytä ja käynnistä DS4Windows. Tallennetut profiilit ja käytöstä poistetut lähdöt säilyvät ennallaan.</value></data>
+  <data name="FirstFourSlots" xml:space="preserve"><value>Tulopaikat 1–4</value></data>
+  <data name="LastFourSlots" xml:space="preserve"><value>Tulopaikat 5–8</value></data>
+  <data name="UseProfileOutput" xml:space="preserve"><value>Käytä profiilin asetusta</value></data>
+  <data name="ControllerTester" xml:space="preserve"><value>Ohjaintesti</value></data>
+  <data name="RawControllerHint" xml:space="preserve"><value>Windows-laitteet havaitsemisjärjestyksessä. A = akseli, POV = suuntakytkin.</value></data>
+  <data name="NoRawControllers" xml:space="preserve"><value>Yhteensopivia laitteita ei löytynyt.</value></data>
+  <data name="XboxSlotWarning" xml:space="preserve"><value>XInput tukee neljää ohjainta. Kokeile useammalle pelaajalle DualShock 4- tai Generic Joystick -ohjainta, jos peli tukee sitä.</value></data>
+  <data name="UI_11F6DC0BEFAE5081" xml:space="preserve"><value>USB-mikrofoni</value></data>
+  <data name="UI_92A92AB7C839CD6D" xml:space="preserve"><value>USB-ohjaimen ääni</value></data>
+  <data name="UI_5E09A0B0EBF83838" xml:space="preserve"><value>Ota mikrofoni käyttöön</value></data>
+  <data name="UI_362C911BC28FD1A5" xml:space="preserve"><value>Ota äänilaite käyttöön</value></data>
+  <data name="UI_71E4D1847A5963C6" xml:space="preserve"><value>Tallennus ei ole käytössä. Ota se käyttöön mikrofonin äänen välitystä varten.</value></data>
+  <data name="UI_D7D071B7C3E01045" xml:space="preserve"><value>Toisto ei ole käytössä. Tuntopalaute edellyttää sitä myös kuulokkeilla.</value></data>
+  <data name="UI_EF4F63E7C8AC0CEE" xml:space="preserve"><value>Ota toisto käyttöön ohjaimen ääntä varten.</value></data>
+  <data name="UI_415204E8E6B75295" xml:space="preserve"><value>Tuntopalaute vaatii neljä kanavaa. Tarkista Windowsin äänimuoto.</value></data>
+  <data name="UI_D5881D2211D82321" xml:space="preserve"><value>Laite irrotettu. Yhdistä se uudelleen.</value></data>
+  <data name="UI_31992B88A1ACD307" xml:space="preserve"><value>Laite puuttuu. Yhdistä ohjain uudelleen ja tarkista Windowsin ääniasetukset.</value></data>
+  <data name="UI_0E6DEC93E8387B15" xml:space="preserve"><value>Useita sopivia laitteita. Tarkista Windowsin ääniasetukset.</value></data>
+  <data name="UI_A3CF5CC26A0F3151" xml:space="preserve"><value>Tarkista laite Windowsin ääniasetuksista.</value></data>
+  <data name="UI_2BF42CABEAC09BC4" xml:space="preserve"><value>Laite käytössä. Ääntä yritetään käynnistää uudelleen.</value></data>
+  <data name="UI_B24828BE39BE7EE0" xml:space="preserve"><value>Käyttöönotto epäonnistui. Tarkista Windowsin ääniasetukset.</value></data>
+  <data name="StickResponseDescription" xml:space="preserve"><value>Säädä sauvan vastetta, kun liikutat sitä keskeltä reunaan.</value></data>
+  <data name="StickOuterActionDescription" xml:space="preserve"><value>Valitse toiminto ja määritä, kuinka pitkälle sauvaa pitää liikuttaa sen käynnistämiseksi.</value></data>
+  <data name="StickCalibrationDescription" xml:space="preserve"><value>Korjaa sauvan ajelehtiminen säätämällä keskikohtaa käsin tai automaattisesti.</value></data>
+  <data name="TouchpadMouseMovementDescription" xml:space="preserve"><value>Säädä osoittimen nopeutta, napautuksia ja vieritystä kosketuslevyllä.</value></data>
+  <data name="TouchpadButtonActivationDescription" xml:space="preserve"><value>Valitse, käynnistyykö toiminto, kun napsautat kosketuslevyä, kosketat sitä tai nostat sormen.</value></data>
+  <data name="UI_0F66E58FECE6E561" xml:space="preserve"><value>HidHide ei voinut vapauttaa kaikkia ohjaimia. Osa voi olla yhä piilotettu.</value></data>
+  <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Ohjain {0} on yhdistetty, mutta virtuaalinen {1} ei ole käytettävissä.</value></data>
+  <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide ei voinut piilottaa ohjainta {0}. Pelit saattavat rekisteröidä syötteen kahdesti.</value></data>
+  <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automaattiset profiilit eivät voineet ladata profiilia ”{0}” ohjaimelle {1}.</value></data>
 </root>

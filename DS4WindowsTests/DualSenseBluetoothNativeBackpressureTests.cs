@@ -21,6 +21,26 @@ namespace DS4Windows.Tests;
 public sealed class DualSenseBluetoothNativeBackpressureTests
 {
     [TestMethod]
+    public void DerivedAudioModeReachesTheWriterEvenWithAFullNativeQueue()
+    {
+        using Fixture fixture = new();
+        var ring = Get<DualSenseRealtimeHapticsSharedRing>(fixture.Pacer, "realtimeHaptics");
+        fixture.FillCapacity(true);
+        fixture.Device.SetDerivedAudioMode(AudioHapticsMode.Mix);
+        Invoke(fixture.Device, "ClaimPhysicalOutputState");
+        Assert.AreEqual(AudioHapticsMode.Mix, ring.DerivedAudioMode);
+
+        fixture.InstallPacer(null);
+        fixture.Device.SetDerivedAudioMode(AudioHapticsMode.Replace);
+        Invoke(fixture.Device, "ClaimPhysicalOutputState");
+        fixture.InstallPacer(fixture.Pacer);
+        Assert.AreEqual(AudioHapticsMode.Replace, ring.DerivedAudioMode);
+        fixture.Device.SetDerivedAudioMode(null);
+        Invoke(fixture.Device, "ClaimPhysicalOutputState");
+        Assert.IsNull(ring.DerivedAudioMode);
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void FinalNativeCommandRetriesAfterCapacityReturnsWithoutNewPublication(bool nativeCredits)

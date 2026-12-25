@@ -35,21 +35,25 @@ $argumentAssignments = @($ast.FindAll({
     param($node)
     $node -is [Management.Automation.Language.AssignmentStatementAst] -and
         $node.Left -is [Management.Automation.Language.VariableExpressionAst] -and
-        $node.Left.VariablePath.UserPath -eq 'script:ViiperServerArguments'
+        $node.Left.VariablePath.UserPath -eq 'script:ViiperDefaultServerArguments'
 }, $true))
 if ($argumentAssignments.Count -ne 1 -or
         $argumentAssignments[0].Right -isnot [Management.Automation.Language.CommandExpressionAst] -or
         $argumentAssignments[0].Right.Expression -isnot [Management.Automation.Language.StringConstantExpressionAst]) {
     throw 'Backend startup arguments must have one literal definition.'
 }
-$script:ViiperServerArguments = $argumentAssignments[0].Right.Expression.Value
-if ($script:ViiperServerArguments -ne
+$script:ViiperDefaultServerArguments = $argumentAssignments[0].Right.Expression.Value
+if ($script:ViiperDefaultServerArguments -ne
         'server --usb.retained-import-authority-id=4923336367393615921') {
     throw 'Backend startup arguments lost the required retained-import authority.'
 }
+$script:ViiperManagedKeyArgument = ""
+Invoke-Expression (Get-BackendFunctionDefinition 'Set-ViiperLoopbackPorts')
+Set-ViiperLoopbackPorts 3241 3242
 
 foreach ($functionName in @(
         "ConvertTo-VersionFromObject",
+        "Get-UsbipUninstallEntry",
         "Set-UsbipReplacementBoundary",
         "Remove-MismatchedUsbipPackage",
         "Resolve-UsbipReplacementBoundary",
@@ -79,7 +83,34 @@ foreach ($case in @(
         }
     }
 }
+foreach ($serial in @('', 'foreign', 'DS4W0123456789A')) {
+    $block = "Port 07: device in use at high-speed`n -> usbip://localhost:13241/17-4`n -> serial: $serial"
+    if ((Test-Ds4WindowsOwnedUsbipPort $block 13241) -ne ($serial -eq 'DS4W0123456789A')) {
+        throw "Alternate USB/IP endpoint ownership did not require a DS4Windows serial."
+    }
+    if (Test-Ds4WindowsOwnedUsbipPort $block 13242) {
+        throw "USB/IP cleanup accepted an unconfigured alternate port."
+    }
+}
 Write-Host "USB-IP cleanup rejects foreign imports in both port-output formats."
+
+& {
+    Invoke-Expression (Get-BackendFunctionDefinition 'Test-UsbipRuntime')
+    $script:UsbipExecutableSha256 = 'test hash'
+    $script:UsbipLibrarySha256 = 'test hash'
+    function Test-Path { return $true }
+    function Test-FileSha256 { return $true }
+    function Split-Path { return 'C:\Fixture' }
+    function Write-SetupLog { }
+    function Invoke-UsbipRuntimeFixture {
+        Set-Variable -Name LASTEXITCODE -Scope 1 -Value -1073741515
+    }
+
+    if ((Test-UsbipRuntime 'Invoke-UsbipRuntimeFixture') -or
+            $script:UsbipRuntimeProbeState -ne 'missing-runtime-dll') {
+        throw 'USB/IP did not distinguish a missing runtime DLL from a driver failure.'
+    }
+}
 
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) (
     "DS4Windows-Usbip-Reboot-Test-" + [Guid]::NewGuid().ToString("N"))
@@ -205,6 +236,86 @@ try {
         $process | Add-Member ScriptMethod Refresh { }
         return $process
     }
+
+    # Model the verified UDE / missing filter repair path. Query only fixture
+    # records and never invoke a real uninstaller or read the host registry.
+    & {
+        $version = [Version]'0.9.8.1'
+        $record = [pscustomobject]@{
+            QuietUninstallString = '"' + $uninstaller + '"'
+            DisplayName = "USBip 0.9.8.1"
+            DisplayVersion = "0.9.8.1"
+            Publisher = "usbip-win2"
+            InstallLocation = "$usbipRoot\"
+            PSPath = 'Fixture'
+        }
+        function Get-UsbipUninstallRecords { $records }
+        $records = @($record)
+        foreach ($name in @('USBip version 0.9.8.1', 'USBip 0.9.8.1')) {
+            $record.DisplayName = $name
+            if ((Get-UsbipUninstallEntry $version) -ne $record) {
+                throw "Expected to recognise the exact registration for $name."
+            }
+        }
+        foreach ($case in @(
+            @{ Field = 'DisplayName'; Value = 'USBip 0.9.8.10' },
+            @{ Field = 'DisplayName'; Value = 'USBip 0.9.8.1 other' },
+            @{ Field = 'DisplayName'; Value = 'USBip version 0.9.7.7' },
+            @{ Field = 'Publisher'; Value = 'other' },
+            @{ Field = 'InstallLocation'; Value = $testRoot },
+            @{ Field = 'InstallLocation'; Value = '' }
+        )) {
+            $candidate = $record.PSObject.Copy()
+            $candidate.$($case.Field) = $case.Value
+            $records = @($candidate)
+            $rejected = $false
+            try { [void](Get-UsbipUninstallEntry $version) }
+            catch { $rejected = $_.Exception.Message.StartsWith('The exact usbip-win2 AppId record') }
+            if (-not $rejected) { throw "Accepted unexpected $($case.Field) in USB/IP registration." }
+        }
+        $records = @($record, $record)
+        try {
+            [void](Get-UsbipUninstallEntry $version)
+            throw 'Accepted duplicate USB/IP registrations.'
+        }
+        catch {
+            if (-not $_.Exception.Message.StartsWith('Multiple uninstall records')) { throw }
+        }
+        $records = @($record)
+        if ($null -ne (Get-UsbipUninstallEntry ([Version]'0.9.7.7'))) {
+            throw 'An unrelated installed version matched the USB/IP registration.'
+        }
+        Invoke-Expression (Get-BackendFunctionDefinition 'Get-UsbipDriverIntegrity')
+        function Get-CimInstance($className, $Filter) {
+            if ($Filter -eq "Name='usbip2_ude'") { [pscustomobject]@{ PathName = $udePath } }
+        }
+        function Resolve-SystemDriverPath($path) { $path }
+        $udePath = Join-Path $usbipRoot 'usbip2_ude.sys'
+        [IO.File]::WriteAllBytes($udePath, [byte[]](1))
+        $script:UsbipUdeDriverSha256 = (Get-FileHash -LiteralPath $udePath -Algorithm SHA256).Hash
+        $script:UsbipFilterDriverSha256 = 'unused'
+        $drivers = Get-UsbipDriverIntegrity
+        if ($drivers.Safe -or $drivers.Message -notmatch 'usbip2_ude verified .*usbip2_filter service is missing') {
+            throw 'Expected a verified UDE with a missing filter.'
+        }
+        $sameVersion = Get-UsbipUninstallEntry $version
+        if (Remove-MismatchedUsbipPackage $sameVersion $version $version) {
+            throw 'An unchanged healthy version should not be replaced.'
+        }
+        $removed = Remove-MismatchedUsbipPackage $sameVersion $version $version -ForceUnsafeReplacement
+        if (-not $removed -or -not $script:RebootRecommended -or -not $script:UsbipReplacementPhaseOne) {
+            throw 'A missing filter must go through the normal restart boundary.'
+        }
+        $state = Get-Content -Raw -LiteralPath $script:UsbipReplacementStatePath | ConvertFrom-Json
+        if ($state.RemovedVersion -ne '0.9.8.1' -or $state.RequiredVersion -ne '0.9.8.1') {
+            throw 'Missing filter repair did not persist the correct replacement versions.'
+        }
+        Remove-Item -LiteralPath $script:UsbipReplacementStatePath
+        Write-Output 'USB/IP same-version repair passed identity and missing filter checks.'
+    }
+    $script:UsbipReplacementPhaseOne = $false
+    $script:RebootRecommended = $false
+    $script:UsbipRuntimeReady = $true
 
     $entry = [pscustomobject]@{
         DisplayVersion = "0.9.7.7"
@@ -435,12 +546,14 @@ finally {
 
 & {
     Invoke-Expression (Get-BackendFunctionDefinition "Invoke-UsbipComponentAction")
+    Invoke-Expression (Get-BackendFunctionDefinition "Install-VerifiedUsbipComponent")
     $script:RequiredUsbipVersion = [Version]"0.9.8.1"
     $script:CanonicalUsbipPath = "MockUsbip:\usbip.exe"
     $script:UsbipReplacementStatePath = "MockUsbip:\boundary.json"
     $script:BundledUsbipInstallerPath = "MockUsbip:\setup.exe"
     $script:UsbipInstallerSha256 = "mock-digest"
     $script:InstallDir = "MockUsbip:\viiper"
+    $script:InfrastructureRegistryPath = "MockUsbip:\registry"
     $script:ComponentState = ""
     $script:ComponentBoot = "boot-a"
     $script:ComponentInstalled = $true
@@ -450,11 +563,26 @@ finally {
     $script:ComponentInstalls = 0
     $script:ComponentUninstalls = 0
     $script:ComponentInstallerExit = 0
+    $script:ComponentDriverCount = 0
+    $script:ComponentCitrix = $null
+    $script:ComponentRepairMarkers = [pscustomobject]@{
+        CitrixUsbMonitorRepairBoot = $null
+        PortableUsbipInstallBoot = $null
+    }
 
     function Get-UsbipComponentState { $script:ComponentState }
     function Set-UsbipComponentState([string]$state) { $script:ComponentState = $state }
     function Get-WindowsBootSessionId { $script:ComponentBoot }
-    function Get-CitrixUsbMonitorState { $null }
+    function Get-CitrixUsbMonitorState { $script:ComponentCitrix }
+    function Get-ItemProperty([string]$LiteralPath) {
+        if ($LiteralPath -ne $script:InfrastructureRegistryPath) { throw "Unexpected registry read" }
+        $script:ComponentRepairMarkers
+    }
+    function Set-PortableDriverRepairBoot([string]$name, [string]$boot) {
+        $script:ComponentRepairMarkers.$name = $boot
+    }
+    function Get-UsbipDriverIntegrity { [pscustomobject]@{ InstalledServiceCount = $script:ComponentDriverCount } }
+    function Get-UsbipUninstallRecords { @() }
     function Get-UsbipInstalledVersion { $script:RequiredUsbipVersion }
     function Test-PinnedUsbipComponent { $script:ComponentReady }
     function Get-UsbipUninstallEntry { "mock-uninstall" }
@@ -526,4 +654,42 @@ finally {
         throw "A verified restore should clear the pause without running the installer twice."
     }
     Write-Host "USB-IP component management passed active-import, reboot, removal verification and restoration checks."
+
+    $script:ComponentInstalled = $script:ComponentReady = $false
+    $script:ComponentCitrix = [pscustomobject]@{ State = "Stopped"; Start = 4 }
+    $script:ComponentRepairMarkers.CitrixUsbMonitorRepairBoot = $script:ComponentBoot
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010 -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup crossed the Citrix repair boot boundary."
+    }
+
+    $script:ComponentBoot = "boot-d"
+    $script:ComponentCitrix.State = "Running"
+    $blocked = $false
+    try { Invoke-UsbipComponentAction InstallPortableUsbip } catch { $blocked = $_.Exception.Message -like "*Citrix*" }
+    if (-not $blocked -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup proceeded while the Citrix service was still loaded."
+    }
+
+    $script:ComponentCitrix.State = "Stopped"
+    $script:ComponentDriverCount = 1
+    $blocked = $false
+    try { Invoke-UsbipComponentAction InstallPortableUsbip } catch { $blocked = $_.Exception.Message -like "*existing USB/IP*" }
+    if (-not $blocked -or $script:ComponentInstalls -ne 1) {
+        throw "Portable USB/IP setup overlaid a residual driver."
+    }
+
+    $script:ComponentDriverCount = 0
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010 -or $script:ComponentInstalls -ne 2 -or
+            $script:ComponentRepairMarkers.PortableUsbipInstallBoot -ne "boot-d") {
+        throw "Portable USB/IP installation did not preserve its own restart requirement."
+    }
+    $script:ComponentReady = $true
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 3010) {
+        throw "Portable USB/IP setup reported success before the restart requested by the installer."
+    }
+    $script:ComponentBoot = "boot-e"
+    if ((Invoke-UsbipComponentAction InstallPortableUsbip) -ne 0 -or $script:ComponentInstalls -ne 2) {
+        throw "Portable USB/IP setup should accept the verified driver after the restart."
+    }
+    Write-Host "Portable USB/IP repair passed both restart boundaries, the active Citrix guard, and residual driver refusal."
 }

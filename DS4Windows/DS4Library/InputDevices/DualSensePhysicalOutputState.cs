@@ -46,6 +46,26 @@ namespace DS4Windows.InputDevices
         DS4LightbarState ProfileLightbar,
         bool NativeGameLightbarOwnershipReleased)
     {
+        internal AudioHapticsMode? DerivedAudioMode { get; init; }
+        internal AudioHapticsMode? EffectiveAudioMode =>
+            PreviewLightRumbleActive || PreviewHeavyRumbleActive ? null : DerivedAudioMode;
+
+        // Sony's 0x02 selects HID motors instead of audio, even on a stop.
+        // Only change the outgoing copy. The next presentation must be able
+        // to restore the current game state after capture stops or goes stale.
+        internal static void ApplyAudioHaptics(byte[] report, int offset, AudioHapticsMode? mode)
+        {
+            if (!mode.HasValue) return;
+            bool activeRumble = (report[offset] & 0x02) != 0 &&
+                ((report[offset] & 0x01) != 0 || (report[offset + 38] & 0x04) != 0) &&
+                (report[offset + 2] != 0 || report[offset + 3] != 0);
+            if (mode == AudioHapticsMode.Mix && activeRumble) return;
+
+            report[offset] &= 0xFC;
+            report[offset + 38] &= 0xFB;
+            report[offset + 2] = report[offset + 3] = 0;
+        }
+
         // A session-owned presentation layer; the profile/Trigger Lab values
         // above remain current while impulses temporarily override either side.
         internal object XboxImpulseOwner { get; init; }
@@ -190,6 +210,14 @@ namespace DS4Windows.InputDevices
                 {
                     HapticPowerLevel = value,
                 });
+            }
+        }
+
+        internal bool SetDerivedAudioMode(AudioHapticsMode? mode)
+        {
+            lock (syncRoot)
+            {
+                return PublishLocked(latest with { DerivedAudioMode = mode });
             }
         }
 

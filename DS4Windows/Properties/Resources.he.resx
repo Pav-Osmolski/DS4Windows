@@ -74,10 +74,10 @@
     <value>תמיד במצב Rainbow Mode</value>
   </data>
   <data name="AssignProfile" xml:space="preserve">
-    <value>הגדרת מנהל * מספר *</value>
+    <value>שיוך לבקר *number*</value>
   </data>
   <data name="Battery" xml:space="preserve">
-    <value>סוללה: * מספר *%</value>
+    <value>סוללה: *number*%</value>
   </data>
   <data name="BestUsedRightSide" xml:space="preserve">
     <value>עדיף להשתמש בצד ימין כפונקציה עכבר</value>
@@ -101,7 +101,7 @@
     <value>תשלום</value>
   </data>
   <data name="Charging" xml:space="preserve">
-    <value>תשלום: * מספר *%</value>
+    <value>בטעינה: *number*%</value>
   </data>
   <data name="CheckBattery" xml:space="preserve">
     <value>בדוק את הסוללה</value>
@@ -134,7 +134,7 @@
     <value>צור פרופיל עבור Controller *number*</value>
   </data>
   <data name="ControllerWasRemoved" xml:space="preserve">
-    <value>מנהל * כתובת Mac* הוסרה או אבד החיבור</value>
+    <value>הבקר *Mac address* הוסר או שהחיבור אליו אבד</value>
   </data>
   <data name="CopyComplete" xml:space="preserve">
     <value>העתקה מלאה, אנא הפעל מחדש את DS4Windows ולהסיר הגדרות מ- Program Directory</value>
@@ -143,7 +143,7 @@
     <value>לחצו כדי להעתיק את הצבע המלא</value>
   </data>
   <data name="CouldNotOpenDS4" xml:space="preserve">
-    <value>אזהרה: לא ניתן לפתוח את כתובת ה-DS4 *Mac* באופן בלעדי.</value>
+    <value>אזהרה: לא ניתן לפתוח את בקר DS4 *Mac address* במצב בלעדי.</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>יום</value>
@@ -164,7 +164,7 @@
     <value>מחוץ לקשר</value>
   </data>
   <data name="Downloading" xml:space="preserve">
-    <value>הורדה * מספר *%</value>
+    <value>הורדה: *number*%</value>
   </data>
   <data name="DownloadVersion" xml:space="preserve">
     <value>הורד את גרסה *number* עכשיו?</value>
@@ -186,7 +186,7 @@
     <value>נופל בחזרה</value>
   </data>
   <data name="FallBackTo" xml:space="preserve">
-    <value>חזור ל *Button*</value>
+    <value>חזרה אל *button*</value>
   </data>
   <data name="FifthMouseDown" xml:space="preserve">
     <value>כפתור העכבר החמישי Down</value>
@@ -273,7 +273,7 @@
     <value>אטרקציה של מנהל {0} מעל 10ms ({1} ms)</value>
   </data>
   <data name="LaunchProgram" xml:space="preserve">
-    <value>פתיחת תוכנית *</value>
+    <value>הפעלת *program*</value>
   </data>
   <data name="LightByBatteryTip" xml:space="preserve">
     <value>גם את האור על ידי זמן ריק אם מופעל כאשר DS4 הוא מוחזר לחלוטין</value>
@@ -282,7 +282,7 @@
     <value>לטעון...</value>
   </data>
   <data name="LoadProfile" xml:space="preserve">
-    <value>Load * פרופיל *</value>
+    <value>טעינת הפרופיל *profile*</value>
   </data>
   <data name="Macro" xml:space="preserve">
     <value>מקרו</value>
@@ -324,7 +324,7 @@
     <value>פתיחת Installer</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>פתח את Settings &gt; Controllers ובחר Install / Repair VIIPER.</value>
+    <value>פתחו את הגדרות ← רכיבים ובחרו באפשרות „התקנה / תיקון VIIPER”.</value>
   </data>
   <data name="OtherFileLocation" xml:space="preserve">
     <value>קבצי מיקום אחרים יימחקו</value>
@@ -339,7 +339,7 @@
     <value>פרופיל חדש</value>
   </data>
   <data name="ProfileCannotRestore" xml:space="preserve">
-    <value>*לא ניתן לשחזר את שם הפרופיל.</value>
+    <value>לא ניתן לשחזר את הפרופיל *Profile name*.</value>
   </data>
   <data name="ProfileFolderMoved" xml:space="preserve">
     <value>פרופיל תיקיה הועבר לקובץ התוכנה</value>
@@ -528,7 +528,7 @@
     <value>נא להזין שם חוקי</value>
   </data>
   <data name="WaitMS" xml:space="preserve">
-    <value>מחכה *מספר *ms</value>
+    <value>המתנה של *number* אלפיות השנייה</value>
   </data>
   <data name="WillKeep" xml:space="preserve">
     <value>ימשיך</value>
@@ -567,7 +567,7 @@
     <value>ארכיון תגיות: square stick corners</value>
   </data>
   <data name="XMLActionsCorrupt" xml:space="preserve">
-    <value>קובץ .xml היה פגום, החל מאפס.</value>
+    <value>הקובץ Actions.xml היה פגום. רשימת הפעולות תיווצר מחדש.</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>הפעל את OSC Server.Listen to port on all addresses.</value>

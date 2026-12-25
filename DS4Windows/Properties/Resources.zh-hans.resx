@@ -301,7 +301,7 @@
     <value>打开安装包</value>
   </data>
   <data name="OpenScpDriver" xml:space="preserve">
-    <value>打开“设置” &gt; “控制器”,然后选择安装 / 修复 VIIPER。</value>
+    <value>打开“设置 &gt; 组件”，然后选择“安装 / 修复 VIIPER”。</value>
   </data>
   <data name="OscServer" xml:space="preserve">
     <value>使用 OSC 服务器。在所有地址上监听端口。</value>

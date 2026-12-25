@@ -754,6 +754,43 @@ public class ProfileMutationBoundaryTests
     }
 
     [TestMethod]
+    public void AutoProfileBannerAndTrayFollowSuccessfulPublicationInBothDirections()
+    {
+        using var fixture = new Fixture();
+        var source = fixture.AttachSwitch2();
+        var checker = new DS4WinWPF.AutoProfileChecker(null);
+        int announcements = 0;
+        void Count(object sender, DebugEventArgs args) => announcements++;
+        var saved = Global.autoProfileSwitchNotifyChoice;
+        Global.autoProfileSwitchNotifyChoice = AutoProfileDisplayProfileSwitchChoices.Notification;
+        AppLogger.TrayIconLog += Count;
+        try
+        {
+            Assert.IsFalse(checker.ApplySelection(Slot, source, "Candidate", fixture.Service));
+            Assert.AreEqual("Candidate", checker.Failure(Slot).Name);
+            Assert.AreEqual(0, announcements);
+            fixture.MakeValid();
+            Assert.IsTrue(checker.ApplySelection(Slot, source, "Candidate", fixture.Service));
+            Assert.IsNull(checker.Failure(Slot));
+            Assert.AreEqual(1, announcements);
+            File.Delete(fixture.Path);
+            Assert.IsFalse(checker.ApplySelection(Slot, source, null, fixture.Service));
+            Assert.AreEqual(1, announcements);
+            Assert.IsTrue(Global.useTempProfile[Slot]);
+            fixture.MakeValid();
+            Assert.IsTrue(checker.ApplySelection(Slot, source, null, fixture.Service));
+            Assert.AreEqual(2, announcements);
+            Assert.IsNull(checker.Failure(Slot));
+            Assert.IsFalse(Global.useTempProfile[Slot]);
+        }
+        finally
+        {
+            AppLogger.TrayIconLog -= Count;
+            Global.autoProfileSwitchNotifyChoice = saved;
+        }
+    }
+
+    [TestMethod]
     public void RegisteredSourceNeverFallsBackWhenItsTableIsMissingOrClosed()
     {
         using var fixture = new Fixture();
@@ -859,6 +896,8 @@ public class ProfileMutationBoundaryTests
         Assert.IsTrue(Global.TryLoadAutoProfile(Slot, source, "Candidate", false, fixture.Service));
         Assert.IsTrue(source.FireReport);
         Assert.AreNotEqual(original, File.ReadAllText(fixture.Path));
+        var backups = System.IO.Path.Combine(Global.appdatapath, "Backups", "Legacy Profiles");
+        Assert.AreEqual(original, File.ReadAllText(Directory.GetFiles(backups, "Candidate.xml", SearchOption.AllDirectories).Single()));
         StringAssert.Contains(File.ReadAllText(fixture.Path), "config_version=\"5\"");
     }
 
@@ -1125,6 +1164,8 @@ public class ProfileMutationBoundaryTests
             File.Delete(Path);
             if (otherPath != null) File.Delete(otherPath);
             Directory.Delete(profiles);
+            var backups = System.IO.Path.Combine(directory, "Backups");
+            if (Directory.Exists(backups)) Directory.Delete(backups, recursive: true);
             Directory.Delete(directory);
         }
     }

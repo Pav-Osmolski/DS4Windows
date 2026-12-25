@@ -116,6 +116,9 @@ internal interface ISwitch2BluetoothWindowsDevice : IDisposable
     /// </summary>
     bool TryRequestThroughputOptimized() => false;
 
+    // Negotiated interval in units of 1.25 ms, when Windows exposes it.
+    ushort? ReadConnectionInterval() => null;
+
     /// <summary>
     /// Copies Windows' stable associated-device identity into caller-owned
     /// transient memory. Implementations must not return a Bluetooth address,
@@ -2058,6 +2061,8 @@ internal sealed class Switch2BluetoothWindowsInputLease :
     internal Switch2PersistentPeerId PersistentPeerId { get; }
 
     internal bool ThroughputOptimizedRequested { get; }
+
+    internal ushort? ReadConnectionInterval() => device.ReadConnectionInterval();
 
     public Switch2BluetoothGattSnapshot GattSnapshot { get; }
 

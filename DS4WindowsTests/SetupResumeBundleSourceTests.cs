@@ -83,6 +83,22 @@ public sealed class SetupResumeBundleSourceTests
     }
 
     [TestMethod]
+    public void ADeleteGrantOnTheWindowsVolumeRootIsAcceptedWithoutAllowingChildDeletion()
+    {
+        byte[] sandboxRoot = Descriptor("O:SYD:(A;;0x1301bf;;;AU)(A;;FA;;;SY)(A;;FA;;;BA)");
+        StartupSetupRecovery.RequireProtectedSecurity(sandboxRoot, ancestor: true, windowsVolumeRoot: true);
+        Assert.ThrowsExactly<IOException>(() =>
+            StartupSetupRecovery.RequireProtectedSecurity(sandboxRoot, ancestor: true));
+
+        foreach (string access in new[] { "0x40", "WD", "WO", "GA" })
+        {
+            byte[] writableRoot = Descriptor($"O:SYD:(A;;{access};;;AU)(A;;FA;;;SY)(A;;FA;;;BA)");
+            Assert.ThrowsExactly<IOException>(() =>
+                StartupSetupRecovery.RequireProtectedSecurity(writableRoot, ancestor: true, windowsVolumeRoot: true));
+        }
+    }
+
+    [TestMethod]
     [DataRow("O:BUD:(A;;FA;;;BA)(A;;FRFX;;;BU)", false)]
     [DataRow("O:BAD:(A;;FA;;;BA)(A;;FW;;;BU)", false)]
     [DataRow("O:BAD:(A;;FA;;;BA)(A;;GA;;;WD)", false)]
