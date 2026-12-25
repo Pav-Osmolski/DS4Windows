@@ -171,6 +171,46 @@ public class HapticsExperimentTests
     }
 
     [TestMethod]
+    [DataRow(1050, false, "1/1 measured")]
+    [DataRow(1600, false, "0/1 measured")]
+    [DataRow(1050, true, "0/2 measured")]
+    public void DelayedGripIsMeasuredWithoutBorrowingTheNextPulse(int onset, bool nextPulse, string expected)
+    {
+        long At(int ms) => Stopwatch.Frequency * ms / 1000;
+        var trace = new HapticsTimingTrace(0, 800);
+        trace.Record(At(950), HapticsTimingTrace.Stage.ProbeSource, 0, 1);
+        trace.Record(At(1000), HapticsTimingTrace.Stage.VirtualEndpoint, 0, 100);
+        trace.Record(At(1680), HapticsTimingTrace.Stage.ViiperRear, 0, 30);
+        trace.Record(At(1690), HapticsTimingTrace.Stage.MediaHeader, 0, 0x36, 128, 254, 1);
+        trace.Record(At(1690), HapticsTimingTrace.Stage.GripOutput, 0, 30);
+        if (nextPulse) trace.Record(At(1970), HapticsTimingTrace.Stage.ProbeSource, 0, 2);
+        for (int ms = 600; ms < 2800; ms += 4)
+        {
+            int signal = ms < 1000 + onset ? 0 : (ms % 8 == 0 ? 700 : -700);
+            trace.Record(At(ms), HapticsTimingTrace.Stage.ControllerMotion, 0, signal, sequence: ms * 3000);
+        }
+        var result = trace.Analyze("delayed", true, 128, default, false);
+        StringAssert.Contains(result.Summary, expected);
+        StringAssert.Contains(result.Details, "median 680.0 ms");
+        if (expected.StartsWith("1")) StringAssert.Contains(result.Details, "output 690.0 ms");
+    }
+
+    [TestMethod]
+    public void BacklogIsFlaggedEvenWithSuccessfulWritesAndNoMissingPackets()
+    {
+        var trace = new HapticsTimingTrace(0, 10);
+        long tick = Stopwatch.Frequency / 1000;
+        trace.Record(200 * tick, HapticsTimingTrace.Stage.MediaHeader, 0, 0x36, 128, 254, 1);
+        trace.Record(200 * tick, HapticsTimingTrace.Stage.RearQueue, 0, 13, 0, 1, relatedTimestamp: 75 * tick);
+        trace.Record(201 * tick, HapticsTimingTrace.Stage.BluetoothControllerBuffer, 0, 100);
+        var result = trace.Analyze("loaded", true, 128, default, false);
+        Assert.IsFalse(result.StopSweep);
+        StringAssert.Contains(result.Summary, "review timing");
+        StringAssert.Contains(result.Details, "median 125.0 ms");
+        StringAssert.Contains(result.Details, "median 100.0, zero samples 0");
+    }
+
+    [TestMethod]
     public void ComparisonRejectsWrongWireDepthAndPreservesFailureReport()
     {
         var trace = new HapticsTimingTrace(0, 10);
