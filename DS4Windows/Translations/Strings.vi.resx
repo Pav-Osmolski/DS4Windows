@@ -7283,4 +7283,11 @@ Backup : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Tay cầm {0} đã kết nối nhưng thiết bị ảo {1} không khả dụng.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide không thể ẩn tay cầm {0}. Trò chơi có thể nhận đầu vào hai lần.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Hồ sơ tự động không thể tải '{0}' cho tay cầm {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Độ chính xác cao cho đường cong tuỳ chỉnh</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Phản hồi rung</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Tăng độ rung yếu trong trò chơi hoặc giúp cảm nhận rõ hơn các cú va chạm ngắn. Đặt mọi giá trị về 0 để khôi phục phản hồi ban đầu. Phản hồi xúc giác HD gốc và hiệu ứng cò không thay đổi.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Tăng hiệu ứng yếu (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Xung tối thiểu (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Thời gian giảm dần (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Thử va chạm nhẹ</value></data>
 </root>

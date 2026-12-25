@@ -169,7 +169,7 @@
                             i.createElement("td", null,
                              i.createElement("text", {style: {fontWeight: "bold"}}, "Example curves (click to choose):"), i.createElement("br", null),
                              i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Linear = 0.00, 0.00, 1.00, 1.00"), i.createElement("br", null),
-                             i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Enhanced Precision = 0.70, 0.28, 1.00, 1.00"), i.createElement("br", null),
+                             i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Enhanced Precision (approximation; use the built-in preset for exact output) = 0.70, 0.28, 1.00, 1.00"), i.createElement("br", null),
                              i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Easein Quadratic = 0.55, 0.09, 0.68, 0.53"), i.createElement("br", null),
                              i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Easein Cubic = 0.74, 0.12, 0.64, 0.29"), i.createElement("br", null),
                              i.createElement("text", {style: {cursor: "pointer"}, onClick: this.onClickExampleCurve}, "Easeout Quad = 0.00, 0.00, 0.41, 0.96"), i.createElement("br", null),

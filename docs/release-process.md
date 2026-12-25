@@ -65,7 +65,9 @@ For dependency or SDK changes, follow [dependency maintenance](dependency-mainte
    the original tested bytes,
    matching source archives, release-information ZIP, checksums and
    `RELEASE-BUILD.json` into the draft. Branch and PR artifacts are never eligible.
-4. Test those downloads. Existing release assets are never overwritten.
+4. Test those downloads. Complete the [security and verification checklist](#security-and-verification)
+   before publishing. For promotions you can start the scan as soon as you
+   verify the main candidate, then compare it with the draft installer. Existing release assets are never overwritten.
 5. Before publishing DS4Windows, confirm its bundled VIIPER version has a
    public release in [Pav-Osmolski/VIIPER](https://github.com/Pav-Osmolski/VIIPER/releases).
    Verify the tag commit and the SHA-256 hashes of the Windows x64 executable
@@ -92,6 +94,41 @@ To exercise attestations on a branch before enabling changes on main, dispatch
 **CI Build** with **package: installer** and **test_attestations** enabled.
 The job verifies both preview files and rejects altered copies. The release
 workflow only accepts attestations tied to the selected main commit.
+
+### Security and verification
+
+Every release needs a completed VirusTotal scan of the official x64 installer.
+This is a maintainer check in addition to CI. Use the following steps for both
+promoted and rebuilt releases.
+
+1. Compute the SHA-256 of `DS4Windows_<version>.0_Setup_x64.exe` with
+   `Get-FileHash -Algorithm SHA256`. For promotions, use the installer from
+   the verified main candidate. For rebuilds, download the draft installer first.
+2. Look up the hash on [VirusTotal](https://www.virustotal.com/gui/home/search).
+   If there is no completed report for these bytes, submit only the official
+   installer via [File upload](https://www.virustotal.com/gui/home/upload).
+   Submissions may be shared. Keep private logs, credentials and local profiles
+   out of the upload. Wait for analysis to complete and review any detections
+   before proceeding. A hash-based URL alone does not establish that a scan ran.
+3. Check that the SHA-256 in the report matches the downloaded draft installer,
+   `SHA256SUMS.txt` and `RELEASE-BUILD.json`. If the binary changes, repeat the
+   scan check. Resolve any mismatch or unexplained detection before publication.
+4. Include **🛡️ Security & verification** before **Downloads** in the release
+   notes. Replace `VERSION` with the three-part tag and `HASH` with the
+   installer SHA-256 in lowercase. Check the actual draft and reopen its report.
+   Keep the signing disclosure. A scan is one piece of evidence and cannot
+   guarantee that a file is safe.
+
+```markdown
+## 🛡️ Security & verification
+
+This release was built in public GitHub Actions workflows, tested automatically and verified against its source commit before publication.
+
+- [VirusTotal report](https://www.virustotal.com/gui/file/HASH) — Scan results for the official VERSION installer.
+- [SHA-256 checksums](https://github.com/Pav-Osmolski/DS4Windows/releases/download/VERSION/SHA256SUMS.txt) — Check your downloads.
+- [Source code](https://github.com/Pav-Osmolski/DS4Windows/tree/VERSION) — Inspect this release’s source.
+- [Build verification records](https://github.com/Pav-Osmolski/DS4Windows/releases/download/VERSION/RELEASE-BUILD.json) — Check the source commit, build provenance and assets.
+```
 
 ### Explicit rebuild fallback
 

@@ -7281,4 +7281,11 @@ El backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>El mando {0} está conectado, pero el dispositivo virtual {1} no está disponible.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide no pudo ocultar el mando {0}. Los juegos podrían registrar entradas duplicadas.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Los perfiles automáticos no pudieron cargar «{0}» para el mando {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Alta precisión para curvas personalizadas</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Respuesta de vibración</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Amplifica las vibraciones débiles del juego o haz más perceptibles los golpes breves. Pon todos los valores a cero para recuperar la respuesta original. La respuesta háptica HD nativa y los efectos de los gatillos no cambian.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Refuerzo de efectos débiles (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Pulso mínimo (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Desvanecimiento (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Probar un golpe débil</value></data>
 </root>

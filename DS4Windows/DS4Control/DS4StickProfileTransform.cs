@@ -263,6 +263,14 @@ internal static class DS4StickProfileTransform
         if (mode == 6 && !radial && !axial)
             return;
 
+        // Take one immutable custom curve snapshot for both stick axes.
+        BezierCurve.NormalizedEvaluator evaluator = mode == 6 ? curve.CaptureEvaluator() : null;
+        // A diagonal Bezier is identity. Even projecting onto and off a byte LUT
+        // can lose a count, so preserve the entire result of earlier profile stages.
+        if (evaluator == BezierCurve.NormalizedEvaluator.Linear)
+            return;
+
+        bool continuous = mode == 6 && mod.highPrecisionCustomCurve;
         bool coupledPrecision = x.IsHighResolution || y.IsHighResolution;
         bool preciseX = radial ? coupledPrecision : x.IsHighResolution;
         bool preciseY = radial ? coupledPrecision : y.IsHighResolution;
@@ -285,16 +293,14 @@ internal static class DS4StickProfileTransform
             capY = dy >= 0 ? 127 : 128;
         }
 
-        // Take one immutable custom curve snapshot for both stick axes.
-        BezierCurve.NormalizedEvaluator evaluator = mode == 6 ? curve.CaptureEvaluator() : null;
-        ApplyCurveAxis(ref x, capX > 0 ? dx / capX : 0, capX, antiDeadzoneX, mode, radial, preciseX, curve, evaluator);
-        ApplyCurveAxis(ref y, capY > 0 ? dy / capY : 0, capY, antiDeadzoneY, mode, radial, preciseY, curve, evaluator);
+        ApplyCurveAxis(ref x, capX > 0 ? dx / capX : 0, capX, antiDeadzoneX, mode, radial, preciseX, curve, evaluator, continuous);
+        ApplyCurveAxis(ref y, capY > 0 ? dy / capY : 0, capY, antiDeadzoneY, mode, radial, preciseY, curve, evaluator, continuous);
     }
 
     private static void ApplyCurveAxis(ref DS4MappedStickAxis axis, double ratio, double cap, double antiDeadzone,
-        int mode, bool radial, bool precise, BezierCurve curve, BezierCurve.NormalizedEvaluator evaluator)
+        int mode, bool radial, bool precise, BezierCurve curve, BezierCurve.NormalizedEvaluator evaluator, bool continuous)
     {
-        if (mode == 6 && !precise && antiDeadzone == 0)
+        if (mode == 6 && !continuous && !precise && antiDeadzone == 0)
         {
             if (radial)
             {
@@ -329,7 +335,7 @@ internal static class DS4StickProfileTransform
         else if (evaluator.TryEvaluateNormalized(input, out double output))
             curved = output;
         double signed = Math.CopySign(antiDeadzone + remaining * curved, ratio);
-        Store(ref axis, 128 + signed * cap, precise, round: antiDeadzone > 0);
+        Store(ref axis, 128 + signed * cap, precise, round: antiDeadzone > 0 || continuous);
     }
 
     private static double EvaluateBuiltInCurve(int mode, double input)

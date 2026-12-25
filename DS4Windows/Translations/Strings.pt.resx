@@ -7281,4 +7281,11 @@ O backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>O comando {0} está ligado, mas o dispositivo virtual {1} está indisponível.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>O HidHide não conseguiu ocultar o comando {0}. Os jogos podem registar entradas duplicadas.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Os perfis automáticos não conseguiram carregar «{0}» para o comando {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Alta precisão para curvas personalizadas</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Resposta da vibração</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Amplifique as vibrações fracas do jogo ou torne os impactos breves mais percetíveis. Defina todos os valores como zero para repor a resposta original. A resposta háptica HD nativa e os efeitos dos gatilhos mantêm-se.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Reforço de efeitos fracos (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulso mínimo (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Atenuação (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Testar impacto fraco</value></data>
 </root>

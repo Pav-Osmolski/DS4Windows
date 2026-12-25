@@ -705,6 +705,36 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => Global.UseDs3PitchRollSim[device] = value;
         }
 
+        public bool LSHighPrecisionCustomCurve
+        {
+            get => Global.LSModInfo[device].highPrecisionCustomCurve;
+            set => Global.LSModInfo[device].highPrecisionCustomCurve = value;
+        }
+
+        public bool RSHighPrecisionCustomCurve
+        {
+            get => Global.RSModInfo[device].highPrecisionCustomCurve;
+            set => Global.RSModInfo[device].highPrecisionCustomCurve = value;
+        }
+
+        public int RumbleLift
+        {
+            get => Global.RumbleResponse[device].Lift;
+            set => Global.RumbleResponse[device] = Global.RumbleResponse[device] with { Lift = value };
+        }
+
+        public int RumbleMinimumMs
+        {
+            get => Global.RumbleResponse[device].MinimumMs;
+            set => Global.RumbleResponse[device] = Global.RumbleResponse[device] with { MinimumMs = value };
+        }
+
+        public int RumbleFadeMs
+        {
+            get => Global.RumbleResponse[device].FadeMs;
+            set => Global.RumbleResponse[device] = Global.RumbleResponse[device] with { FadeMs = value };
+        }
+
         public int RumbleBoost
         {
             get => Global.RumbleBoost[device];

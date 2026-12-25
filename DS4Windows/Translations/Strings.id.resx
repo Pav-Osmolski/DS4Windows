@@ -7301,4 +7301,11 @@ Untuk backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Kontroler {0} terhubung, tetapi {1} virtual tidak tersedia.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide tidak dapat menyembunyikan kontroler {0}. Game mungkin menerima input ganda.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Profil otomatis tidak dapat memuat '{0}' untuk kontroler {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Presisi tinggi untuk kurva khusus</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Respons getaran</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Perkuat getaran lemah dalam gim atau buat benturan singkat lebih terasa. Atur semua nilai ke nol untuk memulihkan respons asli. Haptik HD bawaan dan efek pemicu tetap sama.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Penguatan efek lemah (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Durasi pulsa minimum (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Waktu peluruhan (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji benturan lemah</value></data>
 </root>
