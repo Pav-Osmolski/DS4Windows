@@ -239,6 +239,20 @@ available with all the usual readings together.
 | Delta acceleration | Optional response to changes in stick movement; tune only after the basic response works |
 | Flick stick | Configure turn calibration, threshold and timing for a mouse-look game |
 
+### Custom stick curves
+
+In **Left stick** or **Right stick → Response curve and shaping**, choose
+**Custom** to edit the curve. A straight diagonal such as `0, 0, 1, 1` has
+the same effect as **Linear**. Both keep the result of earlier adjustments,
+including dead zones. For the exact **Enhanced Precision** response, select
+that preset. The curve editor's cubic example only approximates its three
+straight segments.
+
+Enable **High precision for custom curves** on either stick to calculate a
+non-linear curve before rounding the final output. Leave it off to keep the
+previous byte lookup for existing custom profiles. High-resolution inputs and
+curves with an anti-deadzone already use a continuous calculation.
+
 Change one setting at a time and compare Controller Readings. A large dead zone
 can hide drift but also remove useful small movements. Trigger and motion-axis
 pages have their own response controls; changing a stick does not tune them.
@@ -433,6 +447,24 @@ layout, trigger behaviour and numbered button assignments. See the
 Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
 to preview the motors at the profile's current rumble strength. Changes to the
 strength apply while a test is running.
+
+### Rumble response
+
+Under **Advanced → Feedback → Rumble response**, select **Test a weak hit**
+to feel a short pulse. Try **40%** weak effect boost, **80 ms** minimum pulse
+and **40 ms** fade-out, then adjust one setting at a time and save the profile.
+
+- **Weak effect boost** lifts quiet effects while keeping silence and full
+  strength unchanged. The existing strength and motor swap still apply.
+- **Minimum pulse** counts from the beginning of a hit. A longer effect
+  already meets the minimum.
+- **Fade-out** gradually reduces each motor after the game stops it and the
+  minimum has elapsed. Both timing controls range from 0 to 250 ms.
+
+All three values default to zero. Set them back to zero for the original
+response. This applies to ordinary game motor feedback. Native DualSense
+haptics, Nintendo HD rumble, adaptive triggers and battery alerts use separate
+paths. A game using native haptics can feel different from the test pulse.
 
 ### DualShock 3 output pressure
 

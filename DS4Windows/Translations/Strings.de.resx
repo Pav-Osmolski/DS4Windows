@@ -7280,4 +7280,11 @@ Das Backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} ist verbunden, aber das virtuelle Gerät {1} ist nicht verfügbar.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide konnte Controller {0} nicht ausblenden. Spiele könnten Eingaben doppelt erfassen.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>„{0}“ konnte in den automatischen Profilen für Controller {1} nicht geladen werden.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Hohe Präzision für eigene Kurven</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Vibrationsverhalten</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Verstärke schwache Vibrationen im Spiel oder mache kurze Impulse deutlicher spürbar. Alle Werte auf null setzen, um das ursprüngliche Verhalten wiederherzustellen. Native HD-Haptik und Trigger-Effekte bleiben unverändert.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Schwache Effekte verstärken (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Mindestdauer (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Abklingzeit (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Schwachen Impuls testen</value></data>
 </root>

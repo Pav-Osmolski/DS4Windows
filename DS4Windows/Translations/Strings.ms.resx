@@ -7305,4 +7305,11 @@ Sokongan : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Pengawal {0} disambungkan, tetapi {1} maya tidak tersedia.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide tidak dapat menyembunyikan pengawal {0}. Permainan mungkin menerima input berganda.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Profil automatik tidak dapat memuatkan '{0}' untuk pengawal {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Ketepatan tinggi untuk lengkung tersuai</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Tindak balas getaran</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Kuatkan getaran lemah dalam permainan atau jadikan hentakan singkat lebih ketara. Tetapkan semua nilai kepada sifar untuk memulihkan tindak balas asal. Haptik HD asli dan kesan picu tidak berubah.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Penguatan kesan lemah (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Denyutan minimum (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Tempoh reda (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji hentakan lemah</value></data>
 </root>

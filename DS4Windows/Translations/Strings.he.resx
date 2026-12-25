@@ -7281,4 +7281,11 @@
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>בקר {0} מחובר, אך ההתקן הווירטואלי {1} אינו זמין.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>‏HidHide לא הצליח להסתיר את בקר {0}. משחקים עלולים לקבל קלט כפול.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>הפרופילים האוטומטיים לא הצליחו לטעון את '{0}' עבור בקר {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>דיוק גבוה לעקומות מותאמות אישית</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>תגובת רטט</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>אפשר לחזק רטט חלש במשחק או להדגיש מכות קצרות. איפוס כל הערכים יחזיר את התגובה המקורית. המשוב המובנה באיכות HD ואפקטי ההדקים לא ישתנו.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>הגברת אפקטים חלשים (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>משך פעימה מזערי (מ״ש)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>דעיכה (מ״ש)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>בדיקת מכה חלשה</value></data>
 </root>

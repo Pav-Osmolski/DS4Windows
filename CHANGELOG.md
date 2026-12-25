@@ -5,6 +5,15 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- Straight custom stick curves now match Linear on both sticks. High precision
+  is optional for other custom curves. Thanks to [Pejochan](https://github.com/Pejochan)
+  for the side-by-side comparisons in [#246](https://github.com/Pav-Osmolski/DS4Windows/issues/246).
+- Added per-profile weak rumble boost, minimum pulse duration, fade-out and a
+  test pulse in Advanced → Feedback. Thanks to [God-damnit-all](https://github.com/God-damnit-all)
+  for the suggestion in [#244](https://github.com/Pav-Osmolski/DS4Windows/issues/244).
+- Centred the Button mappings heading and description alongside the live preview
+  and view buttons, including when the controls wrap.
+
 ## Released
 
 ### [5.0.120](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.120) - 2026-12-23

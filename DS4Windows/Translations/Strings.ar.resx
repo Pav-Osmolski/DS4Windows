@@ -7286,4 +7286,11 @@ Backup : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>وحدة التحكم {0} متصلة، لكن {1} الافتراضية غير متاحة.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>تعذّر على HidHide إخفاء وحدة التحكم {0}. قد تستقبل الألعاب الإدخال مرتين.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>تعذّر على ملفات التعريف التلقائية تحميل '{0}' لوحدة التحكم {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>دقة عالية للمنحنيات المخصصة</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>استجابة الاهتزاز</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>قوِّ الاهتزازات الضعيفة في الألعاب أو اجعل النبضات القصيرة أوضح. اضبط كل القيم على صفر لاستعادة الاستجابة الأصلية. لا يتغير الاهتزاز عالي الدقة الأصلي أو تأثير الزناد.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>تعزيز الاهتزاز الضعيف (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>أدنى مدة للنبضة (مللي ثانية)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>التلاشي (مللي ثانية)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>اختبار نبضة ضعيفة</value></data>
 </root>

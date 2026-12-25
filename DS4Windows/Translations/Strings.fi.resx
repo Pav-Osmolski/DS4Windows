@@ -7305,4 +7305,11 @@ Varmuuskopiointi : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Ohjain {0} on yhdistetty, mutta virtuaalinen {1} ei ole käytettävissä.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide ei voinut piilottaa ohjainta {0}. Pelit saattavat rekisteröidä syötteen kahdesti.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automaattiset profiilit eivät voineet ladata profiilia ”{0}” ohjaimelle {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Mukautettujen käyrien suuri tarkkuus</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Värinävaste</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Vahvista pelin heikkoja värinöitä tai korosta lyhyitä iskuja. Palauta alkuperäinen vaste nollaamalla kaikki arvot. Alkuperäinen HD-palaute ja liipaisintehosteet säilyvät ennallaan.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Heikkojen tehosteiden vahvistus (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Pulssin vähimmäiskesto (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Häivytys (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Kokeile heikkoa iskua</value></data>
 </root>

@@ -169,6 +169,49 @@ public sealed class ProfilePersistenceTests
     }
 
     [TestMethod]
+    [DataRow(false, false)]
+    [DataRow(false, true)]
+    [DataRow(true, false)]
+    [DataRow(true, true)]
+    public void StickPrecisionAndRumbleResponseSurviveProfileFiles(bool legacy, bool missing)
+    {
+        const int slot = Global.TEST_PROFILE_INDEX;
+        string previousRoot = Global.appdatapath;
+        try
+        {
+            Global.appdatapath = directory;
+            Directory.CreateDirectory(Path.Combine(directory, "Profiles"));
+            var source = new BackingStore();
+            source.rsModInfo[slot].highPrecisionCustomCurve = true;
+            source.rumbleResponse[slot] = new RumbleResponseSettings(40, 90, 65);
+            Assert.IsTrue(legacy ? source.SaveProfileOld(slot, "Response") : source.SaveProfileNew(slot, "Response"));
+            string path = Path.Combine(directory, "Profiles", "Response.xml");
+            if (missing)
+            {
+                var xml = XDocument.Load(path);
+                foreach (var key in new[] { "LSHighPrecisionCustomCurve", "RSHighPrecisionCustomCurve",
+                    "RumbleLift", "RumbleMinimumMs", "RumbleFadeMs" })
+                    xml.Root.Element(key).Remove();
+                xml.Save(path);
+            }
+            var target = new BackingStore();
+            target.lsModInfo[slot].highPrecisionCustomCurve = true;
+            target.rumbleResponse[slot] = new RumbleResponseSettings(100, 200, 200);
+            var service = (ControlService)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+            Assert.IsTrue(legacy
+                ? target.LoadProfile(slot, false, service, path, xinputChange: false, postLoad: false)
+                : target.LoadProfileNew(slot, false, service, path, xinputChange: false, postLoad: false));
+            Assert.IsFalse(target.lsModInfo[slot].highPrecisionCustomCurve);
+            Assert.AreEqual(!missing, target.rsModInfo[slot].highPrecisionCustomCurve);
+            Assert.AreEqual(missing ? RumbleResponseSettings.Off : source.rumbleResponse[slot], target.rumbleResponse[slot]);
+        }
+        finally
+        {
+            Global.appdatapath = previousRoot;
+        }
+    }
+
+    [TestMethod]
     public void ProfileSaveUsesExistingSerializerAndPreservesReadOnlyDestination()
     {
         string previousRoot = Global.appdatapath;

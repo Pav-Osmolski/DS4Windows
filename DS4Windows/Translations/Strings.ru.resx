@@ -7319,4 +7319,11 @@
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Контроллер {0} подключён, но виртуальное устройство {1} недоступно.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide не удалось скрыть контроллер {0}. Игры могут регистрировать ввод дважды.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Не удалось автоматически загрузить профиль «{0}» для контроллера {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Высокая точность пользовательских кривых</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Отклик вибрации</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Усильте слабую вибрацию в игре или сделайте короткие удары ощутимее. Для исходного отклика обнулите все значения. Встроенная HD-вибрация и эффекты курков не изменятся.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Усиление слабых эффектов (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Минимальный импульс (мс)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Затухание (мс)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Проверить слабый удар</value></data>
 </root>

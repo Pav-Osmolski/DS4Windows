@@ -7282,4 +7282,11 @@ Backup : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>コントローラー {0} は接続されていますが、仮想 {1} は利用できません。</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide でコントローラー {0} を非表示にできませんでした。ゲームで入力が二重に認識される可能性があります。</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自動プロファイルでコントローラー {1} の「{0}」を読み込めませんでした。</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>カスタム曲線の高精度処理</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>振動の応答</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>ゲームの弱い振動を強めたり、短い衝撃を感じやすくしたりできます。すべての値をゼロにすると元の応答に戻ります。ネイティブの HD 振動やトリガー効果は変わりません。</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>弱い振動の増幅率 (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>最小振動時間 (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>フェードアウト (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>弱い衝撃をテスト</value></data>
 </root>

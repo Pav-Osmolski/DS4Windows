@@ -7288,4 +7288,11 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>控制器 {0} 已連線，但虛擬裝置 {1} 無法使用。</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide 無法隱藏控制器 {0}。遊戲可能會收到重複輸入。</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自動設定檔無法為控制器 {1} 載入「{0}」。</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>高精度自訂曲線</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>震動反應</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>增強遊戲中的微弱震動，讓短暫的衝擊更明顯。將所有值設為零即可還原原始反應。原生 HD 震動和扳機效果不受影響。</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>弱震動增強 (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脈衝時間 (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>淡出時間 (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>測試輕微衝擊</value></data>
 </root>

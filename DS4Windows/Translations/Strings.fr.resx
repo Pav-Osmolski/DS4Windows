@@ -7305,4 +7305,11 @@ Le backup : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>La manette {0} est connectée, mais le périphérique virtuel {1} est indisponible.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide n’a pas pu masquer la manette {0}. Les jeux risquent de recevoir les commandes en double.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Les profils automatiques n’ont pas pu charger « {0} » pour la manette {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Haute précision pour les courbes personnalisées</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Réponse des vibrations</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Amplifiez les vibrations faibles du jeu ou accentuez les impacts brefs. Réglez toutes les valeurs sur zéro pour retrouver la réponse initiale. Le retour haptique HD natif et les effets des gâchettes restent inchangés.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Amplification des effets faibles (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulsion minimale (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Atténuation (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Tester un impact faible</value></data>
 </root>

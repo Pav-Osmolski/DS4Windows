@@ -3098,7 +3098,7 @@ namespace DS4Windows
         private long rumbleCommandGeneration;
         private XboxOneFeedbackTiming pendingXboxOneRumbleTiming;
 
-        protected long RumbleCommandGeneration =>
+        protected internal long RumbleCommandGeneration =>
             Interlocked.Read(ref rumbleCommandGeneration);
 
         protected DS4ForceFeedbackState GetLatestRumbleState()
