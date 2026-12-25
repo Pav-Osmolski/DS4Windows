@@ -7279,4 +7279,11 @@ Il backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Il controller {0} è connesso, ma il dispositivo virtuale {1} non è disponibile.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide non ha potuto nascondere il controller {0}. I giochi potrebbero ricevere input doppi.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>I profili automatici non hanno potuto caricare «{0}» per il controller {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Alta precisione per le curve personalizzate</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Risposta della vibrazione</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Amplifica le vibrazioni deboli del gioco o rendi più percepibili i colpi brevi. Azzera tutti i valori per ripristinare la risposta originale. Il feedback aptico HD nativo e gli effetti dei grilletti restano invariati.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Amplificazione effetti deboli (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulso minimo (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Dissolvenza (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Prova un colpo debole</value></data>
 </root>

@@ -2504,8 +2504,64 @@ namespace DS4WinWPF.DS4Forms
             Heavy
         }
 
+        private readonly DispatcherTimer responseTimer = new() { Interval = TimeSpan.FromMilliseconds(10) };
+        private DS4Device responseDevice;
+        private Button responseButton;
+        private long responseStart;
+        private RumbleMotor previewMotor;
+        private RumbleResponseSettings previewSettings;
+
+        private void ResponseTest_Click(object sender, RoutedEventArgs e)
+        {
+            if (profileSettingsVM.HeavyRumbleActive || profileSettingsVM.LightRumbleActive)
+                return;
+
+            StopResponseTest();
+            responseDevice = ResolveControllerContext(profileSettingsVM.Device, triggerPreviewDeviceIndex);
+            if (responseDevice == null) return;
+
+            responseButton = (Button)sender;
+            previewSettings = Global.RumbleResponse[profileSettingsVM.Device];
+            responseStart = Environment.TickCount64;
+            previewMotor.Set(48, 0, previewSettings);
+            responseTimer.Tick += ResponseTest_Tick;
+            ResponseTest_Tick(sender, EventArgs.Empty);
+            if (responseDevice != null)
+                responseTimer.Start();
+        }
+
+        private void ResponseTest_Tick(object sender, EventArgs e)
+        {
+            long elapsed = Environment.TickCount64 - responseStart;
+            if (elapsed >= 40)
+                previewMotor.Set(0, 40, previewSettings);
+            byte value = previewMotor.Read(elapsed, previewSettings.FadeMs, responseDevice.RumbleAutostopTime);
+            if (value == 0 || !responseButton.IsVisible ||
+                !ReferenceEquals(responseDevice, ResolveControllerContext(profileSettingsVM.Device, triggerPreviewDeviceIndex)))
+            {
+                StopResponseTest();
+                return;
+            }
+            byte strength = (byte)Math.Min(255, value * ResolvePreviewRumbleBoost(responseDevice) / 100);
+            bool inverse = profileSettingsVM.InverseRumbleMotors;
+            responseDevice.SetRumblePreview(inverse, strength, !inverse, strength);
+        }
+
+        private void ResponseTest_Unloaded(object sender, RoutedEventArgs e) => StopResponseTest();
+
+        private void StopResponseTest()
+        {
+            responseTimer.Stop();
+            responseTimer.Tick -= ResponseTest_Tick;
+            responseDevice?.ClearRumblePreview();
+            responseDevice = null;
+            responseButton = null;
+            previewMotor = default;
+        }
+
         private void RumbleTestBtn_Click(object sender, RoutedEventArgs e)
         {
+            StopResponseTest();
             int deviceNum = ResolveControllerContextIndex(
                 profileSettingsVM.Device, triggerPreviewDeviceIndex);
             if (deviceNum >= 0 &&
@@ -2621,6 +2677,7 @@ namespace DS4WinWPF.DS4Forms
 
         private void ClearRumblePreview()
         {
+            StopResponseTest();
             int controllerIndex = ResolveControllerContextIndex(
                 profileSettingsVM.Device, triggerPreviewDeviceIndex);
             if (controllerIndex >= 0 &&

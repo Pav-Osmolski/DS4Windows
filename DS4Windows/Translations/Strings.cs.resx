@@ -7278,4 +7278,11 @@ Zálohování : </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Ovladač {0} je připojen, ale virtuální {1} není k dispozici.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide nemohl skrýt ovladač {0}. Hry mohou přijímat vstup dvakrát.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatické profily nemohly načíst profil „{0}“ pro ovladač {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Vysoká přesnost vlastních křivek</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Odezva vibrací</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Zesilte slabé vibrace ve hrách nebo zvýrazněte krátké impulzy. Nuly obnoví původní odezvu. Nativní HD vibrace a efekty spouští se nemění.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Zesílení slabých vibrací (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimální délka impulzu (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Doznívání (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Vyzkoušet slabý impulz</value></data>
 </root>

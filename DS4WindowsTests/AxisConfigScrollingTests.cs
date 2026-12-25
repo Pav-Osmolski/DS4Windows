@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Threading;
 using DS4WinWPF.DS4Forms;
@@ -10,6 +11,59 @@ namespace DS4WindowsTests;
 [DoNotParallelize]
 public sealed class AxisConfigScrollingTests
 {
+    [TestMethod]
+    [DataRow("DarkTheme")]
+    [DataRow("DefaultTheme")]
+    public void StickAndTouchpadLabelsRenderAsTextInEachMode(string theme)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            Grid axis = ProfileAdvancedLayoutTests.Load(theme, "AxisConfig");
+            foreach (TabControl modes in Logical(axis).OfType<TabControl>())
+            {
+                var controls = modes.Items.OfType<TabItem>().FirstOrDefault(item => (string)item.Header == "Controls");
+                if (controls != null) modes.SelectedItem = controls;
+            }
+            foreach (string name in new[] { "profileAxis0Nav", "profileAxis1Nav" })
+            {
+                ((RadioButton)axis.FindName(name)).IsChecked = true;
+                Layout(axis, 620, 1500);
+                SaveLayout(axis, $"{name}-{theme}");
+                var text = Visuals(axis).OfType<TextBlock>().Where(t => t.ActualWidth > 0).ToArray();
+                Assert.IsTrue(text.Any(t => t.Text == "\u00b0"), name);
+                Assert.IsTrue(text.Any(t => t.Text == "High precision for custom curves"), name);
+                Assert.IsFalse(text.Any(t => t.Text == typeof(TextBlock).FullName));
+            }
+            Assert.AreEqual(4, Logical(axis).OfType<TextBlock>().Count(t => t.Text == "\u00b0"),
+                "Rotation and minimum flick angle on both sticks");
+
+            Grid touch = ProfileAdvancedLayoutTests.Load(theme, "Touchpad");
+            var output = (TabControl)touch.FindName("touchOutputTabControl");
+            foreach (int index in new[] { 0, 2 })
+            {
+                output.SelectedIndex = index;
+                Layout(touch, 620, 1300);
+                SaveLayout(touch, $"Touchpad-{index}-{theme}");
+                var text = Visuals(touch).OfType<TextBlock>().Where(t => t.ActualWidth > 0).ToArray();
+                Assert.IsTrue(text.Any(t => t.Text == "\u00b0"), $"Touchpad mode {index}");
+                Assert.IsTrue(text.SelectMany(t => t.Inlines.OfType<Run>()).Any(run => run.Text.Trim() == "\u2192"));
+            }
+        });
+    }
+
+    private static void SaveLayout(FrameworkElement root, string name)
+    {
+        string directory = Environment.GetEnvironmentVariable("DS4W_PROFILE_LAYOUT_ARTIFACTS");
+        if (string.IsNullOrEmpty(directory)) return;
+        var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap((int)root.ActualWidth,
+            (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+        encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+        using var file = File.Create(Path.Combine(directory, $"{name}.png"));
+        encoder.Save(file);
+    }
+
     [TestMethod]
     [DataRow("DarkTheme", 480d)]
     [DataRow("DefaultTheme", 980d)]
@@ -86,16 +140,7 @@ public sealed class AxisConfigScrollingTests
                 Assert.IsTrue(position.X + card.ActualWidth + card.Margin.Right <= cards.ActualWidth + 1,
                     "Docked readings cards must fit inside the actual scroll viewport, including its gutter.");
             }
-            string directory = Environment.GetEnvironmentVariable("DS4W_PROFILE_LAYOUT_ARTIFACTS");
-            if (!string.IsNullOrEmpty(directory))
-            {
-                var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap((int)width, 620, 96, 96, PixelFormats.Pbgra32);
-                bitmap.Render(root);
-                var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
-                encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
-                using var file = System.IO.File.Create(System.IO.Path.Combine(directory, $"AxisDock-{theme}-{width}.png"));
-                encoder.Save(file);
-            }
+            SaveLayout(root, $"AxisDock-{theme}-{width}");
 
             ProfileEditor.MoveControllerReadings(page, dock, readings, false);
             ProfileEditor.ArrangeAxisReadingsDock(dock, false, width);

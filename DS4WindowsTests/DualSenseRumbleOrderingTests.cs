@@ -39,6 +39,79 @@ public class DualSenseRumbleOrderingTests
         });
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void GameResponseShapesThenScalesOnceAndCancelsPendingRelease(bool inverse)
+    {
+        WithRecordingDs4((_, device) =>
+        {
+            var previous = Global.RumbleResponse[0];
+            var boost = Global.RumbleBoost[0];
+            var output = new ViiperOutDevice(OutContType.None, ViiperVirtualDeviceType.DualShock4);
+            SetField(typeof(ViiperOutDevice), output, "lastInputDeviceIndex", 0);
+            SetField(typeof(ViiperOutDevice), output, "connected", true);
+            try
+            {
+                Global.RumbleResponse[0] = new RumbleResponseSettings(100, 250, 250);
+                Global.RumbleBoost[0] = 150;
+                Global.InverseRumbleMotors[0] = inverse;
+                ApplyFeedback(output, [0, 16, 0, 0, 0, 0, 0]);
+                Assert.AreEqual((byte)(inverse ? 96 : 0), device.LastRightLightFast);
+                Assert.AreEqual((byte)(inverse ? 0 : 96), device.LastLeftHeavySlow);
+                ApplyFeedback(output, new byte[7]);
+                Assert.AreEqual(96, device.LastLeftHeavySlow + device.LastRightLightFast);
+                output.RemoveFeedback(1);
+                Assert.AreEqual(96, device.LastLeftHeavySlow + device.LastRightLightFast);
+                output.RemoveFeedback(0);
+                Assert.AreEqual(0, device.LastLeftHeavySlow + device.LastRightLightFast);
+            }
+            finally
+            {
+                output.RemoveFeedbacks();
+                Global.RumbleResponse[0] = previous;
+                Global.RumbleBoost[0] = boost;
+            }
+        });
+    }
+
+    [TestMethod]
+    [DataRow("normal")]
+    [DataRow("profile")]
+    [DataRow("disabled")]
+    [DataRow("stream")]
+    public void GameResponseCannotOutliveItsOwner(string change)
+    {
+        WithRecordingDs4((_, device) =>
+        {
+            var previous = Global.RumbleResponse[0];
+            var boost = Global.RumbleBoost[0];
+            var output = new ViiperOutDevice(OutContType.None, ViiperVirtualDeviceType.DualShock4);
+            SetField(typeof(ViiperOutDevice), output, "lastInputDeviceIndex", 0);
+            SetField(typeof(ViiperOutDevice), output, "connected", true);
+            try
+            {
+                int minimum = change == "normal" ? 30 : 250;
+                Global.RumbleResponse[0] = new RumbleResponseSettings(0, minimum, minimum);
+                Global.RumbleBoost[0] = 100;
+                ApplyFeedback(output, [80, 40, 0, 0, 0, 0, 0]);
+                ApplyFeedback(output, new byte[7]);
+                Assert.IsTrue(device.LastRightLightFast > 0);
+                if (change == "profile") Global.RumbleResponse[0] = RumbleResponseSettings.Off;
+                if (change == "disabled") Global.EnableOutputDataToDS4[0] = false;
+                if (change == "stream") SetField(typeof(ViiperOutDevice), output, "streamGeneration", 42L);
+                Assert.IsTrue(SpinWait.SpinUntil(() => device.LastLeftHeavySlow + device.LastRightLightFast == 0,
+                    change == "normal" ? 1500 : 400));
+            }
+            finally
+            {
+                output.RemoveFeedbacks();
+                Global.RumbleResponse[0] = previous;
+                Global.RumbleBoost[0] = boost;
+            }
+        });
+    }
+
     private static byte[] BuildToneFrame(double frequencyHz)
     {
         byte[] feedback = new byte[ViiperOutDevice.DualSenseAtomicFeedbackLength];

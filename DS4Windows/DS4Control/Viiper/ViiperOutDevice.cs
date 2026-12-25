@@ -1101,6 +1101,7 @@ namespace DS4Windows
             int previousDeviceIndex = Volatile.Read(ref lastInputDeviceIndex);
             if (previousDeviceIndex != deviceIndex)
             {
+                CancelGameRumble();
                 ReleaseTriggerLabRumbleOverrides(previousDeviceIndex);
             }
             PublishPhysicalControllerBinding(deviceIndex);
@@ -2225,6 +2226,7 @@ namespace DS4Windows
             feedbackSpeakerSignal.Set();
             feedbackControlSignal.Set();
             WaitForFeedbackDispatchCallbacks();
+            CancelGameRumble();
             Switch2VirtualFeedbackSession retiringSwitch2Feedback =
                 Interlocked.Exchange(ref switch2FeedbackSession, null);
             Interlocked.Exchange(ref switch2XboxPolicyRefreshRequested, null);
@@ -3047,11 +3049,12 @@ namespace DS4Windows
 
         public override void RemoveFeedbacks()
         {
+            CancelGameRumble();
         }
 
         public override void RemoveFeedback(int inIdx)
         {
-            _ = inIdx;
+            CancelGameRumble(inIdx);
         }
 
         public static bool IsViiperType(OutContType type)
@@ -5505,6 +5508,7 @@ namespace DS4Windows
                 // admission lock for callbacks that had already claimed the
                 // retired generation before starting its replacement reader.
                 WaitForFeedbackDispatchCallbacks();
+                CancelGameRumble();
 
                 // The physical session can survive stream recovery, but a
                 // pre-recovery source packet must not be re-presented by a
@@ -7081,7 +7085,7 @@ namespace DS4Windows
                         Xbox360CanonicalFeedbackAdapter.ProjectLegacy(
                             xboxState, out byte heavySlow,
                             out byte lightFast);
-                        Program.rootHub.SetDevRumble(device, heavySlow,
+                        SetGameRumble(device, heavySlow,
                             lightFast, deviceIndex);
                         ApplyGameRumbleTriggerVibration(device, deviceIndex,
                             lightFast, heavySlow);
@@ -7094,7 +7098,7 @@ namespace DS4Windows
                         // The VIIPER DualShock 3 stream sends the big motor first.
                         byte heavySlow = feedback[0];
                         byte lightFast = feedback[1];
-                        Program.rootHub.SetDevRumble(device, heavySlow, lightFast, deviceIndex);
+                        SetGameRumble(device, heavySlow, lightFast, deviceIndex);
                         ApplyGameRumbleTriggerVibration(device, deviceIndex, lightFast, heavySlow);
                     }
                     break;
@@ -7102,7 +7106,7 @@ namespace DS4Windows
                 case ViiperVirtualDeviceType.DualShock4:
                     if (feedbackLength >= 7)
                     {
-                        Program.rootHub.SetDevRumble(device, feedback[1], feedback[0], deviceIndex);
+                        SetGameRumble(device, feedback[1], feedback[0], deviceIndex);
                         ApplyGameRumbleTriggerVibration(device, deviceIndex,
                             feedback[0], feedback[1]);
                         if (ShouldApplyGameLightbar(deviceIndex))
@@ -7185,7 +7189,7 @@ namespace DS4Windows
                             ShouldApplyLegacyDualSenseRumble(device, lightFast,
                                 heavySlow))
                         {
-                            Program.rootHub.SetDevRumble(device, heavySlow,
+                            SetGameRumble(device, heavySlow,
                                 lightFast, deviceIndex);
                         }
                         if (ShouldApplyGameLightbar(deviceIndex))
@@ -7202,7 +7206,7 @@ namespace DS4Windows
                 case ViiperVirtualDeviceType.GameCube:
                     if (feedbackLength == 34 && feedback[32] == 0x04)
                     {
-                        Program.rootHub.SetDevRumble(device, feedback[0], 0, deviceIndex);
+                        SetGameRumble(device, feedback[0], 0, deviceIndex);
                     }
                     break;
 
@@ -7290,7 +7294,7 @@ namespace DS4Windows
                                         output, out byte lightFast,
                                         out byte heavySlow))
                                 {
-                                    Program.rootHub.SetDevRumble(device,
+                                    SetGameRumble(device,
                                         lightFast, heavySlow, deviceIndex);
                                     ApplyGameRumbleTriggerVibration(device,
                                         deviceIndex, lightFast, heavySlow);
@@ -8094,8 +8098,7 @@ namespace DS4Windows
                 Volatile.Read(ref Global.XboxImpulseToAdaptiveTriggers[deviceIndex]),
                 out byte heavySlow, out byte lightFast,
                 out byte leftImpulse, out byte rightImpulse);
-            hub.SetDevRumble(device, heavySlow, lightFast,
-                deviceIndex);
+            SetGameRumble(device, heavySlow, lightFast, deviceIndex, release);
             if (hasIndependentTriggerActuators)
             {
                 // Ordinary body-to-trigger Trigger Lab routing is independent

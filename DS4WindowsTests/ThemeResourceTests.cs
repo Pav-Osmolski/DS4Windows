@@ -338,6 +338,8 @@ namespace DS4WindowsTests
                 var wrapped = buttons.First(b => b.TranslatePoint(new Point(), actions).Y > first.Y + 10);
                 Assert.AreEqual(first.X, wrapped.TranslatePoint(new Point(), actions).X, 0.1);
                 Save("list", 660);
+                Layout(1550);
+                Save("wide", 1550);
 
                 mappings.SelectedIndex = 1;
                 tiles.IsChecked = true;
@@ -399,6 +401,20 @@ namespace DS4WindowsTests
                 Assert.IsTrue(preview.ActualHeight > 0, $"width {width} list {list.ActualWidth} actions {actions.ActualWidth}");
                 Assert.AreEqual(preview.ActualHeight, rows.ActualHeight, 0.1);
                 Assert.AreEqual(preview.ActualHeight, tiles.ActualHeight, 0.1);
+
+                var header = (WrapPanel)((WrapPanel)preview.Parent).Parent;
+                var title = (StackPanel)header.Children[0];
+                double Centre(FrameworkElement item) =>
+                    item.TranslatePoint(new Point(0, item.ActualHeight / 2), header).Y;
+                Assert.AreEqual(Centre(rows), Centre(tiles), 0.5);
+                if (width == 1550)
+                {
+                    Assert.AreEqual(Centre(title), Centre(preview), 0.5);
+                    Assert.AreEqual(Centre(title), Centre(rows), 0.5);
+                }
+                if (width == 660)
+                    Assert.IsTrue(preview.TranslatePoint(new Point(), title).Y >= title.ActualHeight);
+
                 var bar = ThemeConsistencyValidation.Visuals(list).OfType<System.Windows.Controls.Primitives.ScrollBar>()
                     .Single(b => b.Orientation == Orientation.Vertical);
                 Assert.AreEqual(16d, bar.ActualWidth, 0.1);
@@ -993,8 +1009,8 @@ namespace DS4WindowsTests
                 Assert.Fail(failure.ToString());
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
-            // Main theme coverage, six DirectInput views, and both DualShock 3 hover surfaces.
-            Assert.AreEqual(365, renderedFiles.Count);
+            // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
+            Assert.AreEqual(366, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

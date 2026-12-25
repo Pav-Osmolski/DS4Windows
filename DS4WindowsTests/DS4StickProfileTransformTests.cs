@@ -129,7 +129,8 @@ public sealed class DS4StickProfileTransformTests
             Assert.AreEqual(expected, x.ProfileCoordinate, 1e-10, $"Mode {mode}, unit {signedUnit}");
             Assert.AreEqual(128.0, y.ProfileCoordinate, 1e-12);
             Assert.IsTrue(x.IsHighResolution);
-            Assert.AreEqual(!axial && mode != 0, y.IsHighResolution);
+            // Both Linear and the diagonal custom curve preserve the other axis verbatim.
+            Assert.AreEqual(!axial && mode is > 0 and < 6, y.IsHighResolution);
         }
     }
 

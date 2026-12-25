@@ -884,6 +884,12 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
         public bool Ds3AdaptiveSmoothing { get; set; } = true;
 
+        public bool LSHighPrecisionCustomCurve { get; set; }
+        public bool RSHighPrecisionCustomCurve { get; set; }
+        public int RumbleLift { get; set; }
+        public int RumbleMinimumMs { get; set; }
+        public int RumbleFadeMs { get; set; }
+
         [XmlElement("RumbleBoost")]
         public byte RumbleBoost
         {
@@ -2519,6 +2525,11 @@ namespace DS4WinWPF.DS4Control.DTOXml
             Switch2ModeShiftMappings =
                 Switch2ModeShiftMappingDTO.From(
                     source.ds4settings[deviceIndex]);
+            LSHighPrecisionCustomCurve = source.lsModInfo[deviceIndex].highPrecisionCustomCurve;
+            RSHighPrecisionCustomCurve = source.rsModInfo[deviceIndex].highPrecisionCustomCurve;
+            RumbleLift = source.rumbleResponse[deviceIndex].Lift;
+            RumbleMinimumMs = source.rumbleResponse[deviceIndex].MinimumMs;
+            RumbleFadeMs = source.rumbleResponse[deviceIndex].FadeMs;
             RumbleBoost = source.rumble[deviceIndex];
             RumbleAutostopTime = source.rumbleAutostopTime[deviceIndex];
             LedAsBatteryIndicator = lightInfo.ledAsBattery;
@@ -3345,6 +3356,9 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.rightStickDriftXAxis[deviceIndex] = RightStickDriftXAxis;
             destination.rightStickDriftYAxis[deviceIndex] = RightStickDriftYAxis;
 
+            destination.lsModInfo[deviceIndex].highPrecisionCustomCurve = LSHighPrecisionCustomCurve;
+            destination.rsModInfo[deviceIndex].highPrecisionCustomCurve = RSHighPrecisionCustomCurve;
+            destination.rumbleResponse[deviceIndex] = new RumbleResponseSettings(RumbleLift, RumbleMinimumMs, RumbleFadeMs);
             destination.rumble[deviceIndex] = RumbleBoost;
             destination.rumbleAutostopTime[deviceIndex] = RumbleAutostopTime;
             lightInfo.ledAsBattery = LedAsBatteryIndicator;

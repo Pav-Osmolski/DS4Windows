@@ -7305,4 +7305,11 @@ backup için: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>{0} numaralı kumanda bağlı ancak sanal {1} kullanılamıyor.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide, {0} numaralı kumandayı gizleyemedi. Oyunlar girdileri iki kez algılayabilir.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Otomatik profiller, {1} numaralı kumanda için '{0}' profilini yükleyemedi.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Özel eğriler için yüksek hassasiyet</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Titreşim tepkisi</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Oyundaki zayıf titreşimleri güçlendirin veya kısa darbeleri daha belirgin hâle getirin. İlk tepkiye dönmek için tüm değerleri sıfırlayın. Yerel HD titreşim ve tetik efektleri değişmez.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Zayıf efektleri güçlendirme (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>En kısa darbe (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Sönüm süresi (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Zayıf darbeyi dene</value></data>
 </root>

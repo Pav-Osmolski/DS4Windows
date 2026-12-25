@@ -2625,6 +2625,7 @@ namespace DS4Windows
         public static ButtonMouseInfo[] ButtonMouseInfos => m_Config.buttonMouseInfos;
         public static ButtonAbsMouseInfo[] ButtonAbsMouseInfos => m_Config.buttonAbsMouseInfos;
 
+        internal static RumbleResponseSettings[] RumbleResponse => m_Config.rumbleResponse;
         public static byte[] RumbleBoost => m_Config.rumble;
         public static byte getRumbleBoost(int index)
         {
@@ -4568,6 +4569,8 @@ namespace DS4Windows
         public Dictionary<string, string> linkedProfiles = new Dictionary<string, string>();
         // Cache properties instead of performing a string comparison every frame
         public bool[] distanceProfiles = new bool[Global.TEST_PROFILE_ITEM_COUNT] { false, false, false, false, false, false, false, false, false };
+        internal readonly RumbleResponseSettings[] rumbleResponse =
+            Enumerable.Repeat(RumbleResponseSettings.Off, Global.TEST_PROFILE_ITEM_COUNT).ToArray();
         public Byte[] rumble = new Byte[Global.TEST_PROFILE_ITEM_COUNT]
         { DEFAULT_RUMBLE, DEFAULT_RUMBLE, DEFAULT_RUMBLE,
           DEFAULT_RUMBLE, DEFAULT_RUMBLE, DEFAULT_RUMBLE,
@@ -6002,6 +6005,11 @@ namespace DS4Windows
                 XmlNode xmlColor = m_Xdoc.CreateNode(XmlNodeType.Element, "Color", null);
                 xmlColor.InnerText = lightInfo.m_Led.red.ToString() + "," + lightInfo.m_Led.green.ToString() + "," + lightInfo.m_Led.blue.ToString();
                 rootElement.AppendChild(xmlColor);
+                rootElement.AppendChild(m_Xdoc.CreateElement("LSHighPrecisionCustomCurve")).InnerText = lsModInfo[device].highPrecisionCustomCurve.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RSHighPrecisionCustomCurve")).InnerText = rsModInfo[device].highPrecisionCustomCurve.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RumbleLift")).InnerText = rumbleResponse[device].Lift.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RumbleMinimumMs")).InnerText = rumbleResponse[device].MinimumMs.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RumbleFadeMs")).InnerText = rumbleResponse[device].FadeMs.ToString();
                 XmlNode xmlRumbleBoost = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleBoost", null); xmlRumbleBoost.InnerText = rumble[device].ToString(); rootElement.AppendChild(xmlRumbleBoost);
                 XmlNode xmlRumbleAutostopTime = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleAutostopTime", null); xmlRumbleAutostopTime.InnerText = rumbleAutostopTime[device].ToString(); rootElement.AppendChild(xmlRumbleAutostopTime);
                 XmlNode xmlPlayerIndicators = m_Xdoc.CreateElement("PlayerIndicators");
@@ -7254,6 +7262,14 @@ namespace DS4Windows
                     catch { missingSetting = true; }
                 }
 
+                bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/LSHighPrecisionCustomCurve")?.InnerText, out bool readLSHighPrecisionCustomCurve);
+                lsModInfo[device].highPrecisionCustomCurve = readLSHighPrecisionCustomCurve;
+                bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RSHighPrecisionCustomCurve")?.InnerText, out bool readRSHighPrecisionCustomCurve);
+                rsModInfo[device].highPrecisionCustomCurve = readRSHighPrecisionCustomCurve;
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleLift")?.InnerText, out int readRumbleLift);
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleMinimumMs")?.InnerText, out int readRumbleMinimumMs);
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleFadeMs")?.InnerText, out int readRumbleFadeMs);
+                rumbleResponse[device] = new RumbleResponseSettings(readRumbleLift, readRumbleMinimumMs, readRumbleFadeMs);
                 try { Item = m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleBoost"); Byte.TryParse(Item.InnerText, out rumble[device]); }
                 catch { missingSetting = true; }
 
@@ -11675,6 +11691,7 @@ namespace DS4Windows
             lowerRCOn[device] = false;
             touchClickPassthru[device] = false;
 
+            rumbleResponse[device] = RumbleResponseSettings.Off;
             rumble[device] = DEFAULT_RUMBLE;
             rumbleAutostopTime[device] = 0;
             switch2MapXboxImpulseTriggersToHdRumble[device] = true;

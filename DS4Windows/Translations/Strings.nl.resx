@@ -7310,4 +7310,11 @@ De backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Controller {0} is verbonden, maar het virtuele apparaat {1} is niet beschikbaar.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kon controller {0} niet verbergen. Games kunnen dubbele invoer ontvangen.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatische profielen konden ‘{0}’ niet laden voor controller {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Hoge precisie voor aangepaste curven</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Trillingsrespons</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Versterk zwakke trillingen in games of maak korte tikken beter voelbaar. Zet alle waarden op nul voor de oorspronkelijke respons. Native HD-trillingen en triggereffecten blijven ongewijzigd.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Zwakke effecten versterken (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimale pulsduur (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Uitdooftijd (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Zwakke tik testen</value></data>
 </root>

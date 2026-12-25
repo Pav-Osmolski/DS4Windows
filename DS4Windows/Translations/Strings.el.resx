@@ -7307,4 +7307,11 @@ Example: whyme_DS4Windows</value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Το χειριστήριο {0} είναι συνδεδεμένο, αλλά το εικονικό {1} δεν είναι διαθέσιμο.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>Το HidHide δεν μπόρεσε να κρύψει το χειριστήριο {0}. Τα παιχνίδια μπορεί να λαμβάνουν διπλές εντολές.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Τα αυτόματα προφίλ δεν μπόρεσαν να φορτώσουν το «{0}» για το χειριστήριο {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Υψηλή ακρίβεια για προσαρμοσμένες καμπύλες</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Απόκριση δόνησης</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Ενισχύστε τις ασθενείς δονήσεις ή κάντε πιο αισθητούς τους σύντομους παλμούς στο παιχνίδι. Μηδενίστε όλες τις τιμές για την αρχική απόκριση. Η εγγενής απτική ανάδραση HD και τα εφέ σκανδάλης παραμένουν αμετάβλητα.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Ενίσχυση ασθενών εφέ (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Ελάχιστη διάρκεια παλμού (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Σβήσιμο (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Δοκιμή ασθενούς παλμού</value></data>
 </root>

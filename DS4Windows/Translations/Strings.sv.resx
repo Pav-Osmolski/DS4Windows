@@ -7281,4 +7281,11 @@ och backup: </value>
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>Handkontroll {0} är ansluten, men den virtuella enheten {1} är inte tillgänglig.</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide kunde inte dölja handkontroll {0}. Spel kan registrera inmatningar två gånger.</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>Automatiska profiler kunde inte läsa in ”{0}” för handkontroll {1}.</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>Hög precision för egna kurvor</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>Vibrationsrespons</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>Förstärk svaga vibrationer i spel eller gör korta stötar tydligare. Nollställ alla värden för att återställa ursprunglig respons. Inbyggd HD-haptik och avtryckareffekter påverkas inte.</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>Förstärkning av svaga effekter (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>Minsta pulslängd (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>Uttoning (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>Testa en svag stöt</value></data>
 </root>

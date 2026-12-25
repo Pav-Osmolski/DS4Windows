@@ -7449,4 +7449,11 @@
   <data name="UI_5C39C4589B55CEE8" xml:space="preserve"><value>控制器 {0} 已连接，但虚拟设备 {1} 不可用。</value></data>
   <data name="UI_0649F8CF62815B2B" xml:space="preserve"><value>HidHide 无法隐藏控制器 {0}。游戏可能会收到重复输入。</value></data>
   <data name="UI_B5D45B6B12A350B1" xml:space="preserve"><value>自动配置文件无法为控制器 {1} 加载“{0}”。</value></data>
+  <data name="HighPrecisionCustomCurve" xml:space="preserve"><value>高精度自定义曲线</value></data>
+  <data name="RumbleResponse" xml:space="preserve"><value>振动响应</value></data>
+  <data name="RumbleResponseDescription" xml:space="preserve"><value>增强游戏中的微弱振动，让短促的冲击更明显。将所有值设为零即可恢复原始响应。原生高清振动和扳机效果不受影响。</value></data>
+  <data name="RumbleLift" xml:space="preserve"><value>弱振动增强 (%)</value></data>
+  <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脉冲时间 (ms)</value></data>
+  <data name="RumbleFadeMs" xml:space="preserve"><value>淡出时间 (ms)</value></data>
+  <data name="RumbleResponsePreview" xml:space="preserve"><value>测试轻微冲击</value></data>
 </root>
