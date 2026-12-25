@@ -34,12 +34,12 @@ internal sealed class HapticsDiagnosticRun
     internal HapticsResult Result { get; private set; }
 
     internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment,
-        byte depth = HapticsPlayout.Default)
+        byte? depth = null)
     {
-        if (!HapticsPlayout.Valid(depth)) throw new ArgumentOutOfRangeException(nameof(depth));
+        if (depth is byte forced && !DualSenseBluetoothPlayout.Valid(forced)) throw new ArgumentOutOfRangeException(nameof(depth));
         controller = device;
         bluetooth = device.getConnectionType() == ConnectionType.BT;
-        requestedDepth = bluetooth ? depth : HapticsPlayout.Default;
+        requestedDepth = bluetooth ? depth ?? Global.BluetoothPlaybackDepth : DualSenseBluetoothPlayout.Safe;
         before = HapticsCounters.Read(device, bluetooth);
         this.slot = slot;
         this.virtualPort = virtualPort;
@@ -47,7 +47,7 @@ internal sealed class HapticsDiagnosticRun
         connection = device.getConnectionType().ToString();
         initialBattery = device.Battery;
         Trace = HapticsTimingTrace.Start(experiment && bluetooth ? slot : -1);
-        if (bluetooth && requestedDepth != HapticsPlayout.Default)
+        if (bluetooth && depth.HasValue)
             device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
             initialBattery, virtualPort >= 0 ? 1 : 0);

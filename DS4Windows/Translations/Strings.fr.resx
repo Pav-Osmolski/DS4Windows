@@ -7312,4 +7312,18 @@ Le backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulsion minimale (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Atténuation (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Tester un impact faible</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latence Bluetooth de la DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Le mode automatique commence à 64 et adapte l’audio et les effets haptiques à chaque DualSense ou DualSense Edge. Une valeur basse réduit le délai. Augmentez-la en cas de coupures.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Sûr)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Équilibré)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Outils de capture ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Démarrer la capture haptique</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Enregistrer la capture haptique</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capturer des impulsions de vibration programmées</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exporter le diagnostic au format ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostic avancé</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Retour haptique</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Connectez une seule DualSense ou DualSense Edge et choisissez l’émulation DualSense ou DualSense Edge. Lancez la capture, jouez jusqu’à 60 secondes, puis enregistrez. Pour le test des impulsions, posez la manette à plat. Vérifiez le fichier ZIP avant de le partager.</value></data>
 </root>

@@ -7290,4 +7290,18 @@ Backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Xung tối thiểu (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Thời gian giảm dần (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Thử va chạm nhẹ</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Độ trễ Bluetooth của DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Chế độ tự động bắt đầu ở 64 và điều chỉnh âm thanh, phản hồi xúc giác cho từng DualSense hoặc DualSense Edge. Giá trị thấp giúp giảm độ trễ. Hãy tăng giá trị nếu bị gián đoạn.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Tự động</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (An toàn)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Cân bằng)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Tối ưu)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Công cụ ghi ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Bắt đầu ghi phản hồi xúc giác</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Lưu bản ghi phản hồi xúc giác</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Ghi các xung rung định thời</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Xuất dữ liệu chẩn đoán dạng ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Chẩn đoán nâng cao</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Phản hồi xúc giác</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Kết nối một DualSense hoặc DualSense Edge và chọn giả lập DualSense hoặc DualSense Edge. Bắt đầu ghi, chơi tối đa 60 giây rồi lưu. Để kiểm tra xung rung, hãy đặt tay cầm trên mặt phẳng. Kiểm tra tệp ZIP trước khi chia sẻ.</value></data>
 </root>

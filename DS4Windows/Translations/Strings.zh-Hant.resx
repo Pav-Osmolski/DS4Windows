@@ -7295,4 +7295,18 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脈衝時間 (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出時間 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>測試輕微衝擊</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 藍牙延遲</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自動模式從 64 開始，分別調整每個 DualSense 或 DualSense Edge 的音訊和觸覺回饋。數值越低，延遲越短。若有中斷，請調高數值。</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>自動</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (安全)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (平衡)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (最佳)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>擷取工具 ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>開始擷取觸覺回饋</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>儲存觸覺回饋記錄</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>擷取定時震動脈衝</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>匯出診斷 ZIP 檔</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>進階診斷</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>觸覺回饋</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>連接一個 DualSense 或 DualSense Edge，選擇模擬 DualSense 或 DualSense Edge。開始擷取，遊玩最多 60 秒後儲存。測試脈衝時，請將控制器放在平坦的表面上。分享前請檢查 ZIP 檔。</value></data>
 </root>

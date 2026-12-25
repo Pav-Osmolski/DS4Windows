@@ -7286,4 +7286,18 @@ Il backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulso minimo (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Dissolvenza (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Prova un colpo debole</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latenza Bluetooth DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>La modalità automatica parte da 64 e regola audio e feedback aptico per ogni DualSense o DualSense Edge. Valori più bassi riducono il ritardo. In caso di interruzioni, aumenta il valore.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Sicuro)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Bilanciato)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Ottimale)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Strumenti di acquisizione ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Avvia acquisizione aptica</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Salva acquisizione aptica</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Registra impulsi di vibrazione temporizzati</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Esporta diagnostica in ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostica avanzata</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Feedback aptico</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Collega un solo DualSense o DualSense Edge e scegli l’emulazione DualSense o DualSense Edge. Avvia l’acquisizione, gioca per un massimo di 60 secondi e salva. Per il test degli impulsi, appoggia il controller su una superficie piana. Controlla lo ZIP prima di condividerlo.</value></data>
 </root>

@@ -83,6 +83,33 @@ public sealed partial class ViiperOutDevice
         int length, bool freshNativeOutput) => IsHapticsConverterTargetCurrent(target) ? length :
         freshNativeOutput ? Math.Min(length, DualSenseBluetoothHapticsReportOffset) : 0;
 
+    // Only the lifecycle worker may renew a lost binding. The hot reader
+    // continues rejecting unapproved destinations throughout the check.
+    internal bool TryRenewBluetoothGripTarget(int slot, DualSenseDevice device)
+    {
+        if (device?.ConnectionType != ConnectionType.BT || !SupportsRealtimeHaptics ||
+            !ReferenceEquals(device, ResolvePhysicalControllerTarget(slot))) return false;
+        long revision = Interlocked.Read(ref physicalControllerBindingRevision);
+        lock (physicalDualSenseIdentityLock)
+        {
+            // A transient enumeration failure on hotplug is cached as
+            // ineligible. Recheck a negative verdict off the reader thread.
+            if (!physicalDualSenseIdentityVerified) physicalDualSenseIdentityPath = null;
+        }
+        if (!IsCurrentPhysicalSonyDualSense(device) || !CanReuseHapticsConverterForTarget(device))
+            return false;
+        lock (feedbackCallbackAdmissionLock)
+        {
+            if (revision != Interlocked.Read(ref physicalControllerBindingRevision) ||
+                slot != Volatile.Read(ref lastInputDeviceIndex) ||
+                !ReferenceEquals(device, publishedPhysicalControllerTargetDevice) ||
+                !ReferenceEquals(device, ResolvePhysicalControllerTarget(slot)) ||
+                !SupportsRealtimeHaptics) return false;
+            ApproveHapticsConverterTarget(device);
+            return true;
+        }
+    }
+
     private void ApproveHapticsConverterTarget(DualSenseDevice verifiedTarget)
     {
         Volatile.Write(ref hapticsConverterTarget,

@@ -49,10 +49,13 @@ public sealed class LogPageLayoutTests
                 var actions = (WrapPanel)clearLogs.Parent;
                 Assert.AreSame(actions, captureHelp.Parent);
                 Assert.AreEqual(actions.Children.IndexOf(clearLogs) + 1, actions.Children.IndexOf(captureHelp));
-                CollectionAssert.AreEqual(new[] { "Start haptics capture", "Start haptics and Windows timing (administrator)",
-                    "Experimental low-latency Bluetooth haptics", "Bluetooth playback depth", "Benchmark grip latency",
-                    "Capture timed vibration pulses", "Export diagnostic ZIP", "Capture instructions" },
-                    captureHelp.ContextMenu.Items.OfType<MenuItem>().Select(item => (string)item.Header).ToArray());
+                var tools = captureHelp.ContextMenu.Items.OfType<MenuItem>().ToArray();
+                CollectionAssert.AreEqual(new[] { "Capture instructions", "Start haptics capture",
+                    "Capture timed vibration pulses", "Export diagnostic ZIP", "Advanced diagnostics" },
+                    tools.Select(item => (string)item.Header).ToArray());
+                CollectionAssert.AreEqual(new[] { "Start haptics and Windows timing (administrator)",
+                    "Experimental low-latency Bluetooth haptics", "Bluetooth playback depth", "Benchmark grip latency" },
+                    tools.Last().Items.OfType<MenuItem>().Select(item => (string)item.Header).ToArray());
                 foreach (string name in new[] { "openLogFolderBtn", "reportIssueBtn", "clearStoredLogsBtn", "copyLogBtn", "exportLogBtn", "clearLogBtn", "logVerboseCk", "logRetentionCombo", "viiperDebugLoggingCk", "viiperDebugHelpBtn", "controllerTimingCapture", "copyControllerTimingBtn" })
                 {
                     var element = (FrameworkElement)root.FindName(name);
@@ -101,6 +104,49 @@ public sealed class LogPageLayoutTests
             Assert.IsGreaterThan(first.Y + verbose.ActualHeight, wrapped.Y, "The timing checkbox should wrap.");
             Assert.AreEqual(first.X, wrapped.X, 0.1, "The wrapped checkbox should align with the first row.");
         });
+    }
+
+    [TestMethod]
+    public void PlaybackOptionsKeepTheSavedSelectionAndExposeEveryManualDepth()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var markup = PlaybackMenu();
+            var combo = (ComboBox)XamlReader.Parse(markup.ToString());
+            var settings = new PlaybackSettings();
+            combo.DataContext = settings;
+            combo.Measure(new Size(400, 50));
+            combo.Arrange(new Rect(0, 0, 400, 50));
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+            Assert.AreEqual("Auto", combo.SelectedValue);
+            string[] choices = { "Auto", "128", "96", "80", "64", "48", "32" };
+            CollectionAssert.AreEqual(choices, combo.Items.OfType<ComboBoxItem>().Select(i => (string)i.Tag).ToArray());
+            for (int i = 1; i < choices.Length; i++)
+            {
+                combo.SetCurrentValue(ComboBox.SelectedIndexProperty, i);
+                Assert.AreEqual(choices[i], settings.BluetoothPlaybackDepth);
+            }
+            combo.DataContext = new PlaybackSettings { BluetoothPlaybackDepth = "48" };
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+            Assert.AreEqual(5, combo.SelectedIndex);
+        });
+    }
+
+    private sealed class PlaybackSettings
+    {
+        public string BluetoothPlaybackDepth { get; set; } = "Auto";
+    }
+
+    private static XElement PlaybackMenu([CallerFilePath] string source = "")
+    {
+        string file = Path.Combine(Path.GetDirectoryName(source)!, "..", "DS4Windows", "DS4Forms", "MainWindow.xaml");
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        XElement combo = new(LocalizedSource.Load(file).Descendants()
+            .Single(element => (string)element.Attribute(x + "Name") == "bluetoothPlaybackDepthCombo"));
+        combo.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+        foreach (var attribute in combo.DescendantsAndSelf().Attributes())
+            if (attribute.Value.StartsWith("{lex:Loc ")) attribute.Value = LocalizedSource.Resolve(attribute.Value);
+        return combo;
     }
 
     private static DockPanel Load(string theme, [CallerFilePath] string source = "")

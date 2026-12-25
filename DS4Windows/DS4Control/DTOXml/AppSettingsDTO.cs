@@ -149,6 +149,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
             set => ExtraMotionPort = int.TryParse(value, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
         }
 
+        [XmlElement("BluetoothPlaybackDepth")]
+        public string BluetoothPlaybackDepthString
+        {
+            get => DS4Windows.InputDevices.DualSenseBluetoothPlayout.Format(BluetoothPlaybackDepth);
+            set => BluetoothPlaybackDepth = DS4Windows.InputDevices.DualSenseBluetoothPlayout.Parse(value);
+        }
+
+        [XmlIgnore]
+        public byte BluetoothPlaybackDepth { get; private set; }
+
         [XmlElement("SkipDelayedControllerMedia")]
         public string SkipDelayedControllerMediaString
         {
@@ -1081,6 +1091,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             MultiplayerSecond = source.multiplayerSecond;
             ExtraMotionServer = source.extraMotionServer;
             ExtraMotionPort = source.extraMotionPort;
+            BluetoothPlaybackDepth = source.bluetoothPlaybackDepth;
             SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
@@ -1223,6 +1234,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.multiplayerSecond = MultiplayerSecond;
             destination.extraMotionServer = ExtraMotionServer;
             destination.extraMotionPort = ExtraMotionPort;
+            destination.bluetoothPlaybackDepth = BluetoothPlaybackDepth;
             destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;

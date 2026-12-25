@@ -7285,4 +7285,18 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Мінімальний імпульс (мс)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Згасання (мс)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Перевірити слабкий удар</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Затримка Bluetooth на DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Автоматичний режим починає зі значення 64 і налаштовує звук та вібрацію для кожного DualSense або DualSense Edge. Менші значення скорочують затримку. У разі перебоїв збільште значення.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Авто</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Безпечно)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Збалансовано)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Оптимально)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Засоби запису ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Почати запис вібрації</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Зберегти запис вібрації</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Записати серію імпульсів вібрації</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Експорт діагностики в ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Розширена діагностика</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Вібрація</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Під’єднайте один DualSense або DualSense Edge і виберіть емуляцію DualSense або DualSense Edge. Почніть запис, грайте до 60 секунд і збережіть дані. Для перевірки імпульсів покладіть контролер на рівну поверхню. Перевірте ZIP перед надсиланням.</value></data>
 </root>

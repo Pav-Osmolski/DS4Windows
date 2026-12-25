@@ -7308,4 +7308,18 @@ Untuk backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Durasi pulsa minimum (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Waktu peluruhan (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji benturan lemah</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latensi Bluetooth DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mode otomatis dimulai dari 64 dan menyesuaikan audio serta getaran tiap DualSense atau DualSense Edge. Nilai rendah mengurangi jeda. Naikkan nilai jika pemutaran terputus-putus.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Otomatis</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Aman)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Seimbang)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Alat perekaman ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Mulai merekam getaran</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Simpan rekaman getaran</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Rekam pulsa getaran terjadwal</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Ekspor diagnostik ke ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostik lanjutan</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Getaran</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Hubungkan satu DualSense atau DualSense Edge dan pilih emulasi DualSense atau DualSense Edge. Mulai rekaman, mainkan hingga 60 detik, lalu simpan. Untuk uji pulsa, letakkan pengontrol di permukaan datar. Periksa ZIP sebelum membagikannya.</value></data>
 </root>

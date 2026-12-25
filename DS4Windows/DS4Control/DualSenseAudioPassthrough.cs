@@ -426,7 +426,7 @@ namespace DS4Windows
                 directSpeakerSourceResolver, generation));
         }
 
-        private void StartBluetoothWithRetry(int slot, DualSenseDevice device, byte speakerVolume,
+        private async Task StartBluetoothWithRetry(int slot, DualSenseDevice device, byte speakerVolume,
             DualSenseSpeakerCompression speakerCompression, byte speakerBassBoost,
             string requestedCaptureEndpointId, ControllerAudioEndpointKind endpointKind,
             ViiperOutDevice directSpeakerSource,
@@ -435,6 +435,7 @@ namespace DS4Windows
         {
             Exception lastError = null;
             bool prolongedWaitLogged = false;
+            var recovery = new BluetoothGripRecovery();
             for (int attempt = 0; ; attempt++)
             {
                 if (TryStartBluetoothOnce(slot, device, speakerVolume,
@@ -443,7 +444,13 @@ namespace DS4Windows
                     directSpeakerSource, directSpeakerSourceResolver,
                     generation, out lastError))
                 {
-                    return;
+                    // A newly attached gamepad can have a live 0x31 control
+                    // stream with no 0x36 media. Verify actual grip progress
+                    // independently of the speaker worker and log messages.
+                    if (!await WatchBluetoothGripAsync(slot, device, generation, recovery)
+                            .ConfigureAwait(false)) return;
+                    attempt = -1;
+                    continue;
                 }
 
                 lock (syncRoot)
@@ -466,8 +473,54 @@ namespace DS4Windows
                         true);
                 }
 
-                Thread.Sleep(prolongedWaitLogged ? 1000 :
-                    BluetoothStartRetryDelayMilliseconds);
+                await Task.Delay(prolongedWaitLogged ? 1000 :
+                    BluetoothStartRetryDelayMilliseconds).ConfigureAwait(false);
+            }
+        }
+
+        private async Task<bool> WatchBluetoothGripAsync(int slot, DualSenseDevice device,
+            int generation, BluetoothGripRecovery recovery)
+        {
+            DualSenseBluetoothSpeakerPassthrough playback;
+            lock (syncRoot)
+            {
+                if (disposed || generation != bluetoothStartGeneration[slot]) return false;
+                playback = bluetoothSlots[slot];
+            }
+            ViiperOutDevice source = playback?.DirectGripSource;
+            if (source == null) return false;
+
+            long received = source.RealtimeGripFramesRead;
+            long presented = device.BluetoothAudioPacerRealtimeHapticsPresentedCount;
+            while (true)
+            {
+                await Task.Delay(1000).ConfigureAwait(false);
+                lock (syncRoot)
+                {
+                    if (disposed || generation != bluetoothStartGeneration[slot] ||
+                        !ReferenceEquals(playback, bluetoothSlots[slot])) return false;
+                }
+
+                long current = source.RealtimeGripFramesRead;
+                long written = device.BluetoothAudioPacerRealtimeHapticsPresentedCount;
+                bool eligible = device.BluetoothPlaybackReady && device.EnableSpeakerOutput &&
+                    source.SupportsRealtimeHaptics && Global.EnableOutputDataToDS4[slot];
+                bool restart = recovery.Observe(eligible, current - received, written - presented);
+                received = current;
+                presented = written;
+                if (!restart) continue;
+
+                if (!source.TryRenewBluetoothGripTarget(slot, device)) continue;
+                lock (syncRoot)
+                {
+                    if (disposed || generation != bluetoothStartGeneration[slot] ||
+                        !ReferenceEquals(playback, bluetoothSlots[slot])) return false;
+                    if (written != device.BluetoothAudioPacerRealtimeHapticsPresentedCount) continue;
+                    bluetoothStartPending[slot] = true;
+                }
+                AppLogger.LogToGui($"DualSense Bluetooth haptics stalled on controller {slot + 1}. " +
+                    "VIIPER is supplying grip feedback. Restarting this controller's audio stream.", true);
+                return true;
             }
         }
 
@@ -520,6 +573,14 @@ namespace DS4Windows
                 {
                     lastError = new InvalidOperationException(
                         "The selected VIIPER controller audio endpoint is still enumerating or its direct stream is recovering.");
+                    return false;
+                }
+
+                // Allow each slot to resolve its endpoint while physical
+                // workers come online. Only media startup needs a live writer.
+                if (!device.BluetoothPlaybackReady)
+                {
+                    lastError = new InvalidOperationException("Waiting for the Bluetooth output worker.");
                     return false;
                 }
 

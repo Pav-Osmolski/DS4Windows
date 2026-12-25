@@ -7312,4 +7312,18 @@ backup için: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>En kısa darbe (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Sönüm süresi (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zayıf darbeyi dene</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth gecikmesi</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Otomatik mod 64 ile başlar ve her DualSense veya DualSense Edge için sesi ve titreşimi ayarlar. Düşük değerler gecikmeyi azaltır. Kesinti olursa değeri artırın.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Güvenli)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Dengeli)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (En iyi)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Kayıt araçları ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Titreşim kaydını başlat</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Titreşim kaydını kaydet</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zamanlanmış titreşim darbelerini kaydet</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Tanı verilerini ZIP olarak dışa aktar</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Gelişmiş tanılama</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Titreşim</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Tek bir DualSense veya DualSense Edge bağlayın ve DualSense veya DualSense Edge öykünmesini seçin. Kaydı başlatın, en fazla 60 saniye oynayın ve kaydedin. Darbe testi için kontrolcüyü düz bir yüzeye koyun. Paylaşmadan önce ZIP dosyasını kontrol edin.</value></data>
 </root>

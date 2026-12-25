@@ -7287,4 +7287,18 @@ Das Backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Mindestdauer (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Abklingzeit (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Schwachen Impuls testen</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense-Bluetooth-Latenz</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Die Automatik beginnt bei 64 und passt Audio und Haptik für jeden DualSense oder DualSense Edge an. Kleinere Werte verkürzen die Verzögerung. Bei Aussetzern den Wert erhöhen.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Sicher)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Ausgewogen)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Aufnahmewerkzeuge ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Haptikaufnahme starten</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Haptikaufnahme speichern</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zeitgesteuerte Vibrationsimpulse erfassen</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Diagnose-ZIP exportieren</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Erweiterte Diagnose</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptik</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Einen DualSense oder DualSense Edge verbinden und die Emulation für DualSense oder DualSense Edge wählen. Aufnahme starten, bis zu 60 Sekunden spielen und speichern. Für den Impulstest den Controller flach ablegen. ZIP-Datei vor der Weitergabe prüfen.</value></data>
 </root>

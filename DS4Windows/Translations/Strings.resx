@@ -9011,4 +9011,18 @@ X axis: {0}, Y axis: {1}</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimum pulse (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Fade-out (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Test a weak hit</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth latency</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Auto starts at 64 and adjusts audio and haptics for each DualSense or DualSense Edge. Lower values reduce delay. If playback breaks up, choose a higher value.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Safe)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Balanced)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Capture tools ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Start haptics capture</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Save haptics capture</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capture timed vibration pulses</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Export diagnostic ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Advanced diagnostics</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptics</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.</value></data>
 </root>

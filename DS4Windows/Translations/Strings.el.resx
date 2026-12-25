@@ -7314,4 +7314,18 @@ Example: whyme_DS4Windows</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Ελάχιστη διάρκεια παλμού (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Σβήσιμο (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Δοκιμή ασθενούς παλμού</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Καθυστέρηση Bluetooth του DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Η αυτόματη λειτουργία ξεκινά από το 64 και ρυθμίζει τον ήχο και την απτική ανάδραση για κάθε DualSense ή DualSense Edge. Οι μικρότερες τιμές μειώνουν την καθυστέρηση. Αυξήστε την τιμή αν υπάρχουν διακοπές.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Αυτόματο</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Ασφαλές)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Ισορροπημένο)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Βέλτιστο)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Εργαλεία καταγραφής ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Έναρξη καταγραφής δόνησης</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Αποθήκευση καταγραφής δόνησης</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Καταγραφή χρονισμένων παλμών δόνησης</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Εξαγωγή διαγνωστικών σε ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Σύνθετα διαγνωστικά</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Απτική ανάδραση</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Συνδέστε ένα DualSense ή DualSense Edge και επιλέξτε εξομοίωση DualSense ή DualSense Edge. Ξεκινήστε την καταγραφή, παίξτε έως 60 δευτερόλεπτα και αποθηκεύστε την. Για τη δοκιμή παλμών αφήστε το χειριστήριο σε επίπεδη επιφάνεια. Ελέγξτε το ZIP πριν το στείλετε.</value></data>
 </root>

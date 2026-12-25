@@ -7288,4 +7288,18 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>משך פעימה מזערי (מ״ש)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>דעיכה (מ״ש)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>בדיקת מכה חלשה</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>השהיית Bluetooth ב-DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>המצב האוטומטי מתחיל ב-64 ומתאים את השמע והרטט לכל בקר DualSense או DualSense Edge. ערכים נמוכים מקצרים את ההשהיה. במקרה של קטיעות יש להעלות את הערך.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>אוטומטי</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (בטוח)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (מאוזן)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (מיטבי)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>כלי לכידה ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>התחלת לכידת רטט</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>שמירת לכידת הרטט</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>לכידת פעימות רטט מתוזמנות</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>ייצוא נתוני אבחון ל-ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>אבחון מתקדם</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>רטט</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>יש לחבר בקר DualSense או DualSense Edge אחד ולבחור הדמיית DualSense או DualSense Edge. התחילו בלכידה, שחקו עד 60 שניות ושמרו. לבדיקת הפעימות הניחו את הבקר על משטח שטוח. בדקו את קובץ ה-ZIP לפני שיתופו.</value></data>
 </root>

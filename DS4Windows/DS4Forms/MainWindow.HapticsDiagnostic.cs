@@ -20,15 +20,15 @@ public partial class MainWindow
     private Task<string> windowsTraceSave;
 
     private readonly List<HapticsResult> diagnosticResults = new();
-    private byte selectedDepth = HapticsPlayout.Default;
+    private byte? selectedDepth;
     private bool benchmarking;
     private bool stopBenchmark;
 
     private void HapticsDepth_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem selected || !byte.TryParse(selected.Tag as string, out byte depth) ||
-            !HapticsPlayout.Valid(depth)) return;
-        selectedDepth = depth;
+        if (sender is not MenuItem selected) return;
+        selectedDepth = selected.Tag is string tag && byte.TryParse(tag, out byte depth) &&
+            DualSenseBluetoothPlayout.Valid(depth) ? depth : null;
         foreach (MenuItem item in hapticsDepthMenuItem.Items)
             item.IsChecked = item == selected;
     }
@@ -62,17 +62,17 @@ public partial class MainWindow
         Directory.CreateDirectory(diagnosticFolder);
         bool bt = device.getConnectionType() == ConnectionType.BT;
         bool experiment = !benchmarking && hapticsFastMenuItem.IsChecked && bt;
-        byte depth = bt ? benchmarkDepth ?? selectedDepth : HapticsPlayout.Default;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, depth);
+        byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced);
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
-        if (bt) mode += $"-depth{depth}";
+        if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);
         diagnosticRunPath = Path.Combine(diagnosticFolder,
             $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
         hapticsDepthMenuItem.IsEnabled = false;
         hapticsBenchMenuItem.IsEnabled = benchmarking;
         hapticsFastMenuItem.IsEnabled = false;
         hapticsExportMenuItem.IsEnabled = false;
-        hapticsTraceMenuItem.Header = "Save haptics capture";
+        hapticsTraceMenuItem.Header = UiText.Get("Save haptics capture");
         hapticsPulseMenuItem.IsEnabled = false;
         hapticsWindowsMenuItem.IsEnabled = false;
         windowsTraceSave = null;
@@ -253,7 +253,7 @@ public partial class MainWindow
             diagnosticResults.Add(result);
             string windowsStatus = await windowsSave;
             diagnosticRun = null;
-            hapticsTraceMenuItem.Header = "Start haptics capture";
+            hapticsTraceMenuItem.Header = UiText.Get("Start haptics capture");
             hapticsDepthMenuItem.IsEnabled = true;
             hapticsBenchMenuItem.IsEnabled = true;
             hapticsFastMenuItem.IsEnabled = true;

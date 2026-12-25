@@ -7456,4 +7456,18 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脉冲时间 (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出时间 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>测试轻微冲击</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 蓝牙延迟</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自动模式从 64 开始，分别调整每个 DualSense 或 DualSense Edge 的音频和触觉反馈。数值越低，延迟越小。如有中断，请调高数值。</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>自动</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (安全)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (均衡)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (最佳)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>捕获工具 ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>开始捕获触觉反馈</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>保存触觉反馈记录</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>捕获定时振动脉冲</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>导出诊断 ZIP 文件</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>高级诊断</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>触觉反馈</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>连接一个 DualSense 或 DualSense Edge，选择模拟 DualSense 或 DualSense Edge。开始捕获，游戏最多 60 秒，然后保存。测试脉冲时，请将手柄平放在平坦的表面上。分享前请检查 ZIP 文件。</value></data>
 </root>

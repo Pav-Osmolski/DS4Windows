@@ -11314,5 +11314,78 @@
     "files": [
       "DS4Windows/DS4Forms/BindingWindow.xaml.cs"
     ]
+  },
+  "UI_0286249762F7C943": {
+    "source": "Auto",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_CB2804B6DEB47F6A": {
+    "source": "128 (Safe)",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_1494C97D1F42BCED": {
+    "source": "64 (Balanced)",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_E5DC309F950C2B27": {
+    "source": "48 (Optimal)",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_4A1C91F28ED61B90": {
+    "source": "Capture tools ▾",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_CF2A2F722C8BA8AA": {
+    "source": "Start haptics capture",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml",
+      "DS4Windows/DS4Forms/MainWindow.HapticsDiagnostic.cs"
+    ]
+  },
+  "UI_C753E227FD329204": {
+    "source": "Save haptics capture",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.HapticsDiagnostic.cs"
+    ]
+  },
+  "UI_C179563BCBDC7724": {
+    "source": "Capture timed vibration pulses",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_C45960A5D7E878D6": {
+    "source": "Export diagnostic ZIP",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_6A0CC066D819E111": {
+    "source": "Advanced diagnostics",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml"
+    ]
+  },
+  "UI_FD4705A30CB44582": {
+    "source": "Haptics",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml.cs"
+    ]
+  },
+  "UI_C4A0F4A48F694244": {
+    "source": "Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.",
+    "files": [
+      "DS4Windows/DS4Forms/MainWindow.xaml.cs"
+    ]
   }
 }

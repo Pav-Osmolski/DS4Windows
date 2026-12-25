@@ -77,6 +77,19 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => Global.ExtraMotionPort = value;
         }
 
+        public string BluetoothPlaybackDepth
+        {
+            get => DS4Windows.InputDevices.DualSenseBluetoothPlayout.Format(Global.BluetoothPlaybackDepth);
+            set
+            {
+                if (value == null) return;
+                byte depth = DS4Windows.InputDevices.DualSenseBluetoothPlayout.Parse(value);
+                if (depth == Global.BluetoothPlaybackDepth) return;
+                Global.BluetoothPlaybackDepth = depth;
+                Global.Save();
+            }
+        }
+
         public bool SkipDelayedControllerMedia
         {
             get => Global.SkipDelayedControllerMedia;

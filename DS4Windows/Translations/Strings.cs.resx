@@ -7285,4 +7285,18 @@ Zálohování : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimální délka impulzu (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Doznívání (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Vyzkoušet slabý impulz</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latence Bluetooth u DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Automatický režim začíná na 64 a upravuje zvuk a haptiku zvlášť pro každý DualSense nebo DualSense Edge. Nižší hodnoty zkracují zpoždění. Při výpadcích hodnotu zvyšte.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Automaticky</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Bezpečné)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Vyvážené)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimální)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Nástroje záznamu ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Spustit záznam haptiky</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Uložit záznam haptiky</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zaznamenat časované vibrační impulzy</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exportovat diagnostiku do ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Pokročilá diagnostika</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptika</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Připojte jeden DualSense nebo DualSense Edge a vyberte emulaci DualSense nebo DualSense Edge. Spusťte záznam, hrajte nejvýše 60 sekund a záznam uložte. Pro test impulzů položte ovladač na rovný povrch. Před sdílením zkontrolujte soubor ZIP.</value></data>
 </root>

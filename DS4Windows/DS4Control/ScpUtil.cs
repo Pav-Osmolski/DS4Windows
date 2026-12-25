@@ -1875,6 +1875,12 @@ namespace DS4Windows
         internal static OutContType RuntimeOutput(int slot) =>
             Program.rootHub?.ResolveOutput(slot, OutContType[slot]) ?? OutContType[slot].Normalize();
 
+        public static byte BluetoothPlaybackDepth
+        {
+            get => m_Config.bluetoothPlaybackDepth;
+            set => m_Config.bluetoothPlaybackDepth = InputDevices.DualSenseBluetoothPlayout.Normalize(value);
+        }
+
         public static bool SkipDelayedControllerMedia
         {
             get => m_Config.skipDelayedControllerMedia;
@@ -5262,6 +5268,7 @@ namespace DS4Windows
         public OutContType multiplayerSecond = OutContType.None;
         public bool extraMotionServer = false;
         public int extraMotionPort = 26761;
+        public volatile byte bluetoothPlaybackDepth;
         public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
@@ -9943,6 +9950,8 @@ namespace DS4Windows
                     multiplayerSecond = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerSecond")?.InnerText);
                     extraMotionServer = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionServer")?.InnerText, out bool extra) && extra;
                     extraMotionPort = int.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionPort")?.InnerText, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
+                    bluetoothPlaybackDepth = InputDevices.DualSenseBluetoothPlayout.Parse(
+                        m_Xdoc.SelectSingleNode("/Profile/BluetoothPlaybackDepth")?.InnerText);
                     skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
@@ -10381,6 +10390,10 @@ namespace DS4Windows
             xmlExtraMotionPort.InnerText = extraMotionPort.ToString();
             rootElement.AppendChild(xmlExtraMotionPort);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
+            XmlNode xmlPlaybackDepth = m_Xdoc.CreateElement("BluetoothPlaybackDepth");
+            xmlPlaybackDepth.InnerText = InputDevices.DualSenseBluetoothPlayout.Format(bluetoothPlaybackDepth);
+            rootElement.AppendChild(xmlPlaybackDepth);
+
             XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
             xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
             rootElement.AppendChild(xmlSkipDelayedMedia);

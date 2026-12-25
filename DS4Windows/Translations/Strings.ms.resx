@@ -7312,4 +7312,18 @@ Sokongan : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Denyutan minimum (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Tempoh reda (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji hentakan lemah</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Kependaman Bluetooth DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mod automatik bermula pada 64 dan melaraskan audio dan getaran setiap DualSense atau DualSense Edge. Nilai rendah mengurangkan kelewatan. Naikkan nilai jika main balik terputus-putus.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Selamat)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Seimbang)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimum)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Alat rakaman ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Mulakan rakaman getaran</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Simpan rakaman getaran</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Rakam denyutan getaran bermasa</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Eksport diagnostik sebagai ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostik lanjutan</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Getaran</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sambungkan satu DualSense atau DualSense Edge dan pilih emulasi DualSense atau DualSense Edge. Mulakan rakaman, main sehingga 60 saat dan simpan. Untuk ujian denyutan, letakkan pengawal pada permukaan rata. Semak fail ZIP sebelum berkongsi.</value></data>
 </root>

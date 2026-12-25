@@ -698,6 +698,9 @@ namespace DS4Windows.InputDevices
         public double HelperMaximumNativeSubmissionMilliseconds =>
             Interlocked.Read(ref helperMaximumNativeSubmissionTicks) * 1000.0 /
             Stopwatch.Frequency;
+        internal void SetPlaybackPolicy(byte depth, bool skipDelayed) =>
+            realtimeHaptics.SetPlaybackPolicy(depth, skipDelayed);
+
         internal void SelectDiagnosticPlayout(long window, byte depth) =>
             realtimeHaptics.SelectPlayout(window, depth);
 
@@ -7486,7 +7489,7 @@ namespace DS4Windows.InputDevices
         internal const int ControllerStateReportLength = 78;
         internal const int ControllerStatePayloadLength = 47;
         internal const int ControllerStateSourceOffset = 13;
-        private const byte NativeAudioBufferLength = HapticsPlayout.Default;
+        private const byte NativeAudioBufferLength = DualSenseBluetoothPlayout.Safe;
         private bool initialized;
         private bool mediaPacketSequenceInitialized;
         private byte nextReportSequence;
@@ -7545,7 +7548,7 @@ namespace DS4Windows.InputDevices
         private static void ApplyPlayoutHeader(byte[] report, byte depth)
         {
             report.AsSpan(5, 4).Fill(NativeAudioBufferLength);
-            report[9] = HapticsPlayout.Valid(depth) ? depth : NativeAudioBufferLength;
+            report[9] = DualSenseBluetoothPlayout.Valid(depth) ? depth : NativeAudioBufferLength;
         }
 
         internal void PrepareNativeAudio(byte[] report, byte depth = NativeAudioBufferLength)

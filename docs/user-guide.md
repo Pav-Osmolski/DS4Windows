@@ -587,6 +587,23 @@ Use [Swipe profiles](swipe-profiles.md) to limit profile cycling. For double
 input, configure HidHide and check overlapping Steam Input mappings.
 Run at Startup and Start Minimized are separate choices.
 
+### DualSense Bluetooth playback
+
+In the #164 diagnostics build, open **Settings > Controllers** to choose how
+much feedback your DualSense or DualSense Edge buffers over Bluetooth.
+This preference applies across profiles. USB playback and button input timing
+are unchanged. The numbers are controller settings, not milliseconds.
+
+Leave **Auto** selected to let each connected controller adjust independently.
+It starts at **64 (Balanced)**. After 30 seconds of stable playback it can
+step down to **48 (Optimal)**. Repeated low buffer readings move it up a step
+at a time, as far as **128 (Safe)**. It waits longer before trying a lower
+value again. Switching profiles does not save a learned value into the profile.
+
+For a fixed setting, choose **128 (Safe)**, **96**, **80**, **64 (Balanced)**,
+**48 (Optimal)** or **32**. Try a higher value if effects break up. **32**
+offers the least buffering and requires a stable connection. Auto never picks 32.
+
 ### Notification-area menu
 
 Right-click the DS4Windows icon in the Windows notification area to select a
@@ -744,9 +761,20 @@ it does not upload a log or create a report automatically.
 
 **VIIPER debug logging** captures the backend's own diagnostic text separately
 from DS4Windows verbose logging. Enable it, fully exit both applications, then
-reopen DS4Windows normally. Use **Capture instructions** for the steps and
+reopen DS4Windows normally. Use **Capture instructions** (under **Capture tools**
+in the #164 diagnostics build) for the steps and
 **Open log folder** to find `viiper-debug.log`. Turn it off and restart both
 after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
+
+For native DualSense haptics in the #164 diagnostics build, connect one
+DualSense or DualSense Edge and select DualSense or DualSense Edge emulation.
+Under **Log > Capture tools**, choose **Start haptics capture**, play for up
+to 60 seconds and choose **Save haptics capture**. To measure vibration onset,
+rest the controller on a flat surface and choose **Capture timed vibration pulses**
+separately. The result measures virtual audio to detected motion. It excludes
+the time a game takes to respond to a button press. Review the contents of
+**Export diagnostic ZIP** before sharing. Leave advanced tools at their defaults
+unless you are running a specific comparison.
 
 For an input-delay comparison, turn on **Controller timing diagnostics** in
 **Log**, **Device Options** or **Settings > Updates & tools > Diagnostics**, reproduce the

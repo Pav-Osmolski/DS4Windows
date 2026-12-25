@@ -2067,6 +2067,9 @@ Suspend support not enabled.", true);
         private void ViiperDebugHelpBtn_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(this,
+                global::DS4Windows.UiText.Get("Haptics") + "\n" +
+                global::DS4Windows.UiText.Get("Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.") +
+                "\n\nVIIPER\n" +
                 global::DS4Windows.UiText.Get("1. Enable VIIPER debug logging on this page.\n\n") +
                 global::DS4Windows.UiText.Get("2. Fully exit DS4Windows and VIIPER. If VIIPER has no tray icon and remains running, ") +
                 "end viiper.exe in Task Manager. " +
@@ -2077,7 +2080,7 @@ Suspend support not enabled.", true);
                 global::DS4Windows.UiText.Get("Changing it does not interrupt the current session.\n\n") +
                 global::DS4Windows.UiText.Get("Installed copies may ask for Windows permission to start the diagnostic session. ") +
                 global::DS4Windows.UiText.Get("The startup task is unchanged. Raw packet logging stays off."),
-                global::DS4Windows.UiText.Get("Capture VIIPER diagnostics"), MessageBoxButton.OK, MessageBoxImage.Information);
+                global::DS4Windows.UiText.Get("Capture instructions"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void ReportIssueBtn_Click(object sender, RoutedEventArgs e)

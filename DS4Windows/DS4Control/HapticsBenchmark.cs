@@ -11,11 +11,10 @@ namespace DS4Windows;
 
 internal static class HapticsPlayout
 {
-    internal const byte Default = 128;
-    internal static bool Valid(byte depth) => depth is Default or 96 or 80 or 64 or 48 or 32;
+    private const byte Safe = DualSenseBluetoothPlayout.Safe;
     // Repeat the baseline last to expose warmup, drift or a latched setting.
     internal static byte[] Sweep(bool bluetooth) =>
-        bluetooth ? [Default, 96, 80, 64, 48, 32, Default] : [Default];
+        bluetooth ? [Safe, 96, 80, 64, 48, 32, Safe] : [Safe];
 
     internal static void WriteReport(string folder, IEnumerable<HapticsResult> runs)
     {
@@ -27,15 +26,16 @@ internal static class HapticsPlayout
     }
 }
 
-internal readonly record struct HapticsCounters(long Rejected, long Speaker, long Mic, long MicDrops)
+internal readonly record struct HapticsCounters(long Rejected, long Speaker, long Mic, long MicDrops, long Retired = 0)
 {
     internal static HapticsCounters Read(DualSenseDevice device, bool bt) => bt
         ? new(device.BluetoothRejectedInputFrames, device.BluetoothSpeakerFramesDropped,
-            device.BluetoothMicrophoneFramesReceived, device.BluetoothMicrophoneFrameDrops)
+            device.BluetoothMicrophoneFramesReceived, device.BluetoothMicrophoneFrameDrops,
+            device.BluetoothAudioPacerRealtimeHapticsRetiredBlocks)
         : new(device.UsbRejectedInputFrames, 0, 0, 0);
 
     internal HapticsCounters Since(HapticsCounters start) => new(Rejected - start.Rejected,
-        Speaker - start.Speaker, Mic - start.Mic, MicDrops - start.MicDrops);
+        Speaker - start.Speaker, Mic - start.Mic, MicDrops - start.MicDrops, Retired - start.Retired);
 }
 
 internal sealed record HapticsResult(string Csv, string Details, string Summary, bool StopSweep);
@@ -134,7 +134,9 @@ internal sealed partial class HapticsTimingTrace
         int emptySamples = buffer.Count(r => r.A == 0);
         var media = headers.Where(h => h.A == 0x36).ToArray();
         string observed = !bt ? "" : media.Length == 0 ? "none" : string.Join("/", headers.Select(h => h.B).Distinct());
-        bool mismatch = bt && (media.Length == 0 || headers.Any(h => h.B != depth));
+        bool mismatch = bt && (media.Length == 0 || headers.Any(h => depth == DualSenseBluetoothPlayout.Auto
+            ? h.B is not (48 or 64 or 80 or 96 or 128) : h.B != depth));
+        string requested = DualSenseBluetoothPlayout.Format(depth);
         if (probes.Length > 0)
             details.AppendLine("Estimates from the first active virtual audio callback to sustained acceleration. Keep the controller still.");
         for (int i = 0; i < probes.Length; i++)
@@ -183,7 +185,7 @@ internal sealed partial class HapticsTimingTrace
         int bypassed = Get(Stage.RearQueue).Sum(x => x.B);
         bool stop = failed || mismatch || errors > 0 || lostEvents > 0 || counters.MicDrops != 0 ||
             counters.Speaker != 0 || rejects != 0;
-        bool review = gaps + breaks + pressure > 0 || counters.Rejected != 0 || emptySamples != 0 ||
+        bool review = counters.Retired != 0 || gaps + breaks + pressure > 0 || counters.Rejected != 0 || emptySamples != 0 ||
             queueAge.Any(ms => ms > DualSenseRealtimeHapticsSharedRing.RecoveryTargetMilliseconds) ||
             handoffs.Any(ms => ms > DualSenseRealtimeHapticsSharedRing.RecoveryTargetMilliseconds);
         string assessment = failed ? "playback failed" : mismatch ? "unverified depth" :
@@ -192,7 +194,7 @@ internal sealed partial class HapticsTimingTrace
             review ? "review timing" : probes.Length == 0 ? "manual capture" : "measured";
         double worst = times.Count == 0 ? double.NaN : times.Max();
         string median = Number(Median(times));
-        string csv = string.Join(",", name, bt ? "Bluetooth" : "USB", bt ? depth.ToString() : "",
+        string csv = string.Join(",", name, bt ? "Bluetooth" : "USB", bt ? requested : "",
             observed, probes.Length, times.Count, median, Number(worst), Number(worst - times.DefaultIfEmpty().Min()),
             Number(Median(handoffs)), Number(Median(residuals)), bt ? Number(maxGap) : "", gaps, breaks,
             errors, pressure, rejects, bypassed, counters.Rejected, counters.Speaker, counters.Mic, counters.MicDrops, lostEvents,
@@ -201,13 +203,16 @@ internal sealed partial class HapticsTimingTrace
         details.AppendLine($"Transport checks: {assessment}. HID failures {errors}, rejected grip blocks {rejects}, dropped trace rows {lostEvents}.");
         if (bt)
         {
-            details.AppendLine($"Requested byte 9: {depth}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
+            details.AppendLine($"Requested byte 9: {requested}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
             if (rearArrival.Count > 0)
                 details.AppendLine($"Virtual endpoint to first active VIIPER grip block, median {Number(Median(rearArrival))} ms.");
             if (queueAge.Length > 0)
                 details.AppendLine($"Grip queue age at presentation, median {Number(Median(queueAge))} ms, max {Number(queueAge.Max())} ms.");
             if (buffer.Length > 0)
                 details.AppendLine($"Controller buffer indicator, median {Number(bufferMedian)}, zero samples {emptySamples}. Its units are unconfirmed.");
+            details.AppendLine(counters.Retired >= 0
+                ? $"Grip blocks retired before playback: {counters.Retired}."
+                : "Grip queue counters reset during capture.");
             details.AppendLine($"Speaker drops: {counters.Speaker}. Microphone frames: {counters.Mic}. Microphone drops: {counters.MicDrops}.");
         }
         details.AppendLine("Transport counters cannot prove radio delivery or audible quality. Check speaker, microphone, triggers, rumble and LEDs separately.");

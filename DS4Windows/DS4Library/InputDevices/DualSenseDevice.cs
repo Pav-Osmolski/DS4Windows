@@ -1625,6 +1625,7 @@ namespace DS4Windows.InputDevices
                     hapticsSynchronized, outputState);
                 if (written)
                 {
+                    Volatile.Write(ref lastBluetoothSpeakerFrameQpc, Stopwatch.GetTimestamp());
                     // The active/idle decision is serialized by this transport
                     // lock, so publish/refresh the clock lease only after the
                     // report was actually accepted. A failed later frame keeps
@@ -2271,8 +2272,19 @@ namespace DS4Windows.InputDevices
             bluetoothAudioRecoveryWorkerIdle.WaitOne();
         }
 
+        // Profile setup can request the carrier before StartUpdate. Worker
+        // startup retires the preceding transport and invalidates its claims.
+        internal bool BluetoothPlaybackReady =>
+            conType == ConnectionType.BT && !IsDisconnecting && !IsRemoving &&
+            Volatile.Read(ref physicalWorkerStartTransitioning) == 0 &&
+            Volatile.Read(ref physicalOutputGeneration) > 0 &&
+            Volatile.Read(ref bluetoothOutputTransportStopping) == 0 &&
+            Volatile.Read(ref physicalOutputStopRequested) == 0 &&
+            physicalOutputThread?.IsAlive == true;
+
+        private long lastBluetoothSpeakerFrameQpc;
         private long diagnosticPlayoutWindow;
-        private byte diagnosticPlayoutDepth = HapticsPlayout.Default;
+        private byte diagnosticPlayoutDepth = DualSenseBluetoothPlayout.Safe;
 
         internal void SelectDiagnosticPlayout(long window, byte depth)
         {
@@ -2300,6 +2312,7 @@ namespace DS4Windows.InputDevices
             {
                 if (physicalOutputStateMailbox.ReadLatest().EffectiveAudioMode is { } mode)
                     pacer.SetDerivedAudioMode(mode);
+                pacer.SetPlaybackPolicy(Global.BluetoothPlaybackDepth, Global.SkipDelayedControllerMedia);
                 pacer.SelectDiagnosticPlayout(diagnosticPlayoutWindow, diagnosticPlayoutDepth);
                 pacer.NativeCommandCapacityAvailable += OnNativeCommandCapacityAvailable;
             }
@@ -2524,7 +2537,7 @@ namespace DS4Windows.InputDevices
         }
 
         private bool TryUpdateBluetoothAudioPacerMediaBuffer(byte level,
-            long observationQpc)
+            long observationQpc, byte playbackDepth)
         {
             if (!TryClaimBluetoothAudioPacer(
                     out DualSenseBluetoothAudioPacer pacer, out _))
@@ -2537,6 +2550,7 @@ namespace DS4Windows.InputDevices
 
             try
             {
+                pacer.SetPlaybackPolicy(playbackDepth, Global.SkipDelayedControllerMedia);
                 double cadenceRatio = bluetoothMediaBufferServo.Update(level,
                     observationQpc, observationQpc);
                 Interlocked.Exchange(ref bluetoothMediaBufferCadenceRatioBits,
@@ -4592,6 +4606,7 @@ namespace DS4Windows.InputDevices
 
         private void BluetoothObservationLoop(long generation)
         {
+            var playback = new DualSenseBluetoothPlayout(Stopwatch.Frequency);
             long consumedVersion = 0;
             long consumedMicrophoneVersion = 0;
             while (Volatile.Read(ref bluetoothObservationStopRequested) == 0 &&
@@ -4694,6 +4709,15 @@ namespace DS4Windows.InputDevices
                             bluetoothControllerClock.Ratio : 1.0);
                 }
 
+                // Only learn while the physical media clock is producing frames.
+                // Manual comparisons must not teach Auto about another depth.
+                long mediaAge = arrivalQpc - Volatile.Read(ref lastBluetoothSpeakerFrameQpc);
+                long forcedWindow = Volatile.Read(ref diagnosticPlayoutWindow);
+                bool measuringOverride = forcedWindow != 0 && HapticsTimingTrace.Active?.Window == forcedWindow;
+                byte playbackDepth = playback.Observe(Global.BluetoothPlaybackDepth,
+                    !measuringOverride && mediaAge >= -Stopwatch.Frequency / 20 &&
+                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer);
+
                 long previousBufferPublish = Volatile.Read(
                     ref bluetoothLastMediaBufferPublishQpc);
                 if (arrivalQpc - previousBufferPublish >=
@@ -4704,7 +4728,7 @@ namespace DS4Windows.InputDevices
                         previousBufferPublish) == previousBufferPublish)
                 {
                     TryUpdateBluetoothAudioPacerMediaBuffer(mediaBuffer,
-                        arrivalQpc);
+                        arrivalQpc, playbackDepth);
                 }
             }
         }

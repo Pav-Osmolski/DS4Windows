@@ -42,6 +42,10 @@ namespace DS4Windows.InputDevices
         // presentation time, so a queued controller command cannot restore
         // HID-only mode after Audio Haptics has started.
         private const long DerivedAudioModeOffset = 64;
+        // Reserved bytes in the v5 header, owned by the parent. The child
+        // process has no app settings and must not read its own Global state.
+        private const long PlaybackDepthOffset = 65;
+        private const long SkipDelayedOffset = 66;
         private const long ExperimentWindowOffset = 72;
         private const long PlayoutWindowOffset = 80;
         private const int HeaderLength = 88;
@@ -161,6 +165,19 @@ namespace DS4Windows.InputDevices
                 return (int)Math.Min(capacity, depth);
             }
         }
+        internal void SetPlaybackPolicy(byte depth, bool skipDelayed)
+        {
+            view.Write(PlaybackDepthOffset, DualSenseBluetoothPlayout.Initial(depth));
+            view.Write(SkipDelayedOffset, skipDelayed ? (byte)1 : (byte)0);
+        }
+
+        // A rear block spans ~10.7 ms. Recover after ~8 blocks of backlog
+        // and retain the newest ~3. This queue never carries HID commands.
+        private long LatencyLimit => view.ReadByte(SkipDelayedOffset) != 0
+            ? Stopwatch.Frequency * 80 / 1000 : MaximumLatencyTicks;
+        private long RecoveryLimit => view.ReadByte(SkipDelayedOffset) != 0
+            ? Stopwatch.Frequency * 32 / 1000 : RecoveryTargetTicks;
+
         // One atomic, writer-local capture token. Outside the matching trace
         // (including timeout, crash or reconnect) use the normal wire format.
         internal void SelectPlayout(long window, byte depth) =>
@@ -168,11 +185,15 @@ namespace DS4Windows.InputDevices
 
         internal byte PlayoutDepth(long window)
         {
-            if (window <= 0) return HapticsPlayout.Default;
-            long selection = view.ReadInt64(PlayoutWindowOffset);
-            byte depth = (byte)selection;
-            return (selection >> 8) == window && HapticsPlayout.Valid(depth)
-                ? depth : HapticsPlayout.Default;
+            if (window > 0)
+            {
+                long selection = view.ReadInt64(PlayoutWindowOffset);
+                byte depth = (byte)selection;
+                if ((selection >> 8) == window && DualSenseBluetoothPlayout.Valid(depth))
+                    return depth;
+            }
+            byte configured = view.ReadByte(PlaybackDepthOffset);
+            return DualSenseBluetoothPlayout.Valid(configured) ? configured : DualSenseBluetoothPlayout.Safe;
         }
 
         internal AudioHapticsMode? DerivedAudioMode
@@ -265,7 +286,7 @@ namespace DS4Windows.InputDevices
                         view.Write(ProducerWaitMaximumTicksOffset, Math.Max(
                             view.ReadInt64(ProducerWaitMaximumTicksOffset),
                             now - waitStarted));
-                    if (waitStarted != 0 && now - waitStarted > MaximumLatencyTicks)
+                    if (waitStarted != 0 && now - waitStarted > LatencyLimit)
                     {
                         view.Write(RejectedOldInputOffset,
                             view.ReadInt64(RejectedOldInputOffset) + 1);
@@ -364,7 +385,7 @@ namespace DS4Windows.InputDevices
                 if (preparedEnqueuedQpc > 0)
                     maximumQueueAgeTicks = Math.Max(maximumQueueAgeTicks,
                         Math.Max(0, nowQpc - preparedEnqueuedQpc));
-                if (!IsTooOld(nowQpc, preparedEnqueuedQpc, MaximumLatencyTicks) &&
+                if (!IsTooOld(nowQpc, preparedEnqueuedQpc, LatencyLimit) &&
                     !IsExpired(nowQpc, preparedExpiryQpc))
                     return true;
                 BeginRecovery();
@@ -426,10 +447,10 @@ namespace DS4Windows.InputDevices
                         maximumQueueAgeTicks,
                         Math.Max(0, nowQpc - queuedAt));
                 }
-                if (IsTooOld(nowQpc, queuedAt, MaximumLatencyTicks) ||
+                if (IsTooOld(nowQpc, queuedAt, LatencyLimit) ||
                     IsExpired(nowQpc, expiry))
                     BeginRecovery();
-                if (recovering && (IsTooOld(nowQpc, queuedAt, RecoveryTargetTicks) ||
+                if (recovering && (IsTooOld(nowQpc, queuedAt, RecoveryLimit) ||
                     IsExpired(nowQpc, expiry)))
                 {
                     Retire(readSequence);

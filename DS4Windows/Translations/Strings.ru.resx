@@ -7326,4 +7326,18 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Минимальный импульс (мс)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Затухание (мс)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Проверить слабый удар</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Задержка Bluetooth на DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Автоматический режим начинает со значения 64 и настраивает звук и вибрацию для каждого DualSense или DualSense Edge. Меньшие значения сокращают задержку. При перебоях увеличьте значение.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Авто</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Безопасно)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Баланс)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Оптимально)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Инструменты записи ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Начать запись вибрации</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Сохранить запись вибрации</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Записать серию импульсов вибрации</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Экспорт диагностики в ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Расширенная диагностика</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Вибрация</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Подключите один DualSense или DualSense Edge и выберите эмуляцию DualSense или DualSense Edge. Начните запись, играйте до 60 секунд и сохраните данные. Для проверки импульсов положите контроллер на ровную поверхность. Проверьте ZIP перед отправкой.</value></data>
 </root>

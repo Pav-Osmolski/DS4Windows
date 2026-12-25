@@ -729,6 +729,9 @@ namespace DS4Windows
             }
         }
 
+        internal ViiperOutDevice DirectGripSource =>
+            directSpeakerSource?.SupportsRealtimeHaptics == true ? directSpeakerSource : null;
+
         public bool Matches(DualSenseDevice candidateDevice, byte candidateVolume,
             DualSenseSpeakerCompression candidateCompression, byte candidateBassBoost,
             string candidateSourceEndpointId,

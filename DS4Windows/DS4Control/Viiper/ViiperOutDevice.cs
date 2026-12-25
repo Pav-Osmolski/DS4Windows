@@ -245,6 +245,9 @@ namespace DS4Windows
         // One-shot transport diagnostics identify the persistent VIIPER
         // stream that receives native media without adding periodic logging
         // or allocations to the realtime path.
+        private long realtimeGripFramesRead;
+        internal long RealtimeGripFramesRead => Interlocked.Read(ref realtimeGripFramesRead);
+
         private long feedbackFramesRead;
         private ViiperFeedbackPathDiagnostics feedbackPathDiagnostics;
         private long feedbackAtomicFramesRead;
@@ -6598,6 +6601,7 @@ namespace DS4Windows
                                     DualSenseCombinedBluetoothReportOffset] ==
                                     0x36)
                             {
+                                Interlocked.Increment(ref realtimeGripFramesRead);
                                 // This is a complete 512-frame rear-channel
                                 // generation, not ordinary control or speaker
                                 // work. Apply it on the framed reader boundary

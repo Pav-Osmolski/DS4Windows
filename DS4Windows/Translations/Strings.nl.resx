@@ -7317,4 +7317,18 @@ De backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimale pulsduur (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Uitdooftijd (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zwakke tik testen</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Bluetooth-vertraging van DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>De automatische stand begint bij 64 en past geluid en trillingen aan per DualSense of DualSense Edge. Lagere waarden beperken de vertraging. Kies een hogere waarde bij onderbrekingen.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Veilig)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Gebalanceerd)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimaal)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Opnametools ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Trillingsopname starten</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Trillingsopname opslaan</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Getimede trillingspulsen opnemen</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Diagnose als ZIP exporteren</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Geavanceerde diagnose</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Trillingen</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sluit één DualSense of DualSense Edge aan en kies DualSense- of DualSense Edge-emulatie. Start de opname, speel maximaal 60 seconden en sla op. Leg de controller voor de pulstest op een vlak oppervlak. Controleer het ZIP-bestand voordat je het deelt.</value></data>
 </root>

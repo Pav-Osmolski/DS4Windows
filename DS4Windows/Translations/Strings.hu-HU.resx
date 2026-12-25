@@ -7286,4 +7286,18 @@ A háttérben: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Legrövidebb impulzus (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Lecsengés (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Gyenge ütés tesztelése</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth-késleltetés</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Az automatikus mód 64-ről indul, és minden DualSense vagy DualSense Edge esetén külön állítja a hangot és a rezgést. Kisebb értékkel csökken a késés. Akadozás esetén növeld az értéket.</value></data>
+  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Automatikus</value></data>
+  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Biztonságos)</value></data>
+  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Kiegyensúlyozott)</value></data>
+  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimális)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Rögzítési eszközök ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Rezgésrögzítés indítása</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Rezgésrögzítés mentése</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Időzített rezgésimpulzusok rögzítése</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Diagnosztika exportálása ZIP-be</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Speciális diagnosztika</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Rezgés</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Csatlakoztass egy DualSense vagy DualSense Edge vezérlőt, majd válaszd a DualSense vagy DualSense Edge emulációt. Indítsd el a rögzítést, játssz legfeljebb 60 másodpercig, majd mentsd a felvételt. Az impulzusteszthez tedd a vezérlőt sík felületre. Megosztás előtt ellenőrizd a ZIP-fájlt.</value></data>
 </root>
