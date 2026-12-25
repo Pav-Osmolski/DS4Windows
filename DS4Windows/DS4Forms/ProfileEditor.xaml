@@ -667,6 +667,10 @@
 
             <TabItem x:Name="axisConfigTab" Header="{lex:Loc AxisConfig}" Tag="Sticks, triggers, dead zones, curves, and motion axes">
                 <TabItem.Resources>
+                    <DataTemplate x:Key="AxisCurveLabelTemplate">
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="3,0,0,0" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ForegroundColor}"/>
+                    </DataTemplate>
                     <Thickness x:Key="spaceMargin" Bottom="10"/>
                     <Style x:Key="gridRowHeight" TargetType="{x:Type RowDefinition}">
                         <Setter Property="Height" Value="30"/>
@@ -819,9 +823,8 @@
                                                                 <Button x:Name="lsCustomEditorBtn" Content="..." Tag="LS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                                                 <TextBox Text="{Binding LSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
                                                             </DockPanel>
-                                                            <CheckBox IsChecked="{Binding LSHighPrecisionCustomCurve}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10">
-                                                                <TextBlock Text="{lex:Loc Strings:HighPrecisionCustomCurve}" TextWrapping="Wrap"/>
-                                                            </CheckBox>
+                                                            <CheckBox IsChecked="{Binding LSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
+                                                                      ContentTemplate="{DynamicResource AxisCurveLabelTemplate}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10"/>
                                                         </StackPanel>
                                                         <Label Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
@@ -830,7 +833,7 @@
                                                         </StackPanel>
                                                         <Label Content="{lex:Loc Rotation}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
-                                                            <TextBlock Text="Ãƒâ€šÃ‚Â°" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                             <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSRotation}" Minimum="-180" Maximum="180" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
                                                                 <xctk:IntegerUpDown.ToolTip>
                                                                     <TextBlock TextWrapping="Wrap" Text="{lex:Loc StickRotationTooltip}">
@@ -983,7 +986,7 @@
                                                     </DockPanel>
                                                     <Label Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
-                                                        <TextBlock Text="Ãƒâ€šÃ‚Â°" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                         <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <StackPanel x:Name="lsFlickCalibrationPanel" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,6">
@@ -1125,9 +1128,8 @@
                                                                 <Button x:Name="rsCustomEditorBtn" Content="..." Tag="RS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                                                 <TextBox Text="{Binding RSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
                                                             </DockPanel>
-                                                            <CheckBox IsChecked="{Binding RSHighPrecisionCustomCurve}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10">
-                                                                <TextBlock Text="{lex:Loc Strings:HighPrecisionCustomCurve}" TextWrapping="Wrap"/>
-                                                            </CheckBox>
+                                                            <CheckBox IsChecked="{Binding RSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
+                                                                      ContentTemplate="{DynamicResource AxisCurveLabelTemplate}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10"/>
                                                         </StackPanel>
                                                         <Label Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
@@ -1136,7 +1138,7 @@
                                                         </StackPanel>
                                                         <Label Content="{lex:Loc Strings:UI_3E18A50849B7F25C}" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
-                                                            <TextBlock Text="Ãƒâ€šÃ‚Â°" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                             <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSRotation}" Minimum="-180" Maximum="180" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
                                                                 <xctk:IntegerUpDown.ToolTip>
                                                                     <TextBlock TextWrapping="Wrap" Text="{lex:Loc StickRotationTooltip}">
@@ -1289,7 +1291,7 @@
                                                     </DockPanel>
                                                     <Label Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
-                                                        <TextBlock Text="Ãƒâ€šÃ‚Â°" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                         <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <StackPanel x:Name="rsFlickCalibrationPanel" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,6">
@@ -1695,7 +1697,7 @@
                                     </xctk:IntegerUpDown>
                                 </WrapPanel>
                                 <TextBlock Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,0,0,4">
-                                    <Run Text="{lex:Loc OutputMode}"/><Run Text=" ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ "/><Run Text="{lex:Loc Controls}"/>
+                                    <Run Text="{lex:Loc OutputMode}"/><Run Text=" &#x2192; "/><Run Text="{lex:Loc Controls}"/>
                                 </TextBlock>
                                 <TextBlock Text="{lex:Loc TouchpadSwipeDistanceHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0"/>
                             </StackPanel>
@@ -1743,7 +1745,7 @@
                                             <Grid Margin="0,0,0,12" VerticalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="TouchpadAdvancedLabels"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Label Content="{lex:Loc Strings:UI_57B5E2FC1BBA18BB}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                 </StackPanel><xctk:DoubleUpDown x:Name="touchMouseRotationUD" Grid.Column="1" d:IsHidden="True" MinWidth="80" Minimum="-180" Maximum="180" Increment="1" FormatString="F0" Value="{Binding TouchRelMouseRotation,FallbackValue='0'}" ToolTip="{lex:Loc TouchpadRotationTooltip}" Margin="0" MinHeight="34" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" Text="Ãƒâ€šÃ‚Â°" FontSize="18" Margin="3,0,0,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="&#x00B0;" FontSize="18" Margin="3,0,0,0" VerticalAlignment="Center"/>
                                             </Grid>
                                             <Grid Margin="0,0,0,12" VerticalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="TouchpadAdvancedLabels"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Label Content="{lex:Loc Strings:UI_9787E7155CD818BF}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -1907,7 +1909,7 @@
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Label Content="{lex:Loc Strings:UI_57B5E2FC1BBA18BB}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                 <xctk:DoubleUpDown d:IsHidden="True" MinWidth="80" Minimum="-180" Maximum="180" Increment="1" FormatString="F0" Value="{Binding TouchMouseStickRotation,FallbackValue='0'}" ToolTip="{lex:Loc TouchpadRotationTooltip}" Margin="8,0,0,0" MinHeight="34" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Ãƒâ€šÃ‚Â°" FontSize="18" Margin="3,0,0,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="&#x00B0;" FontSize="18" Margin="3,0,0,0" VerticalAlignment="Center"/>
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <CheckBox Content="{lex:Loc Strings:UI_FC2EB1950B887C1D}" IsChecked="{Binding TouchMouseStickInvertX}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
