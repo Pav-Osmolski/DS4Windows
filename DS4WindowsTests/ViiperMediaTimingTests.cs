@@ -135,9 +135,60 @@ public class ViiperMediaTimingTests
     }
 
     [TestMethod]
-    public void TimingTrailerIsCoveredByCrcBeforeDiscard()
+    public void DetailedTimingRequiresExplicitAdvertisementAndValidTrailer()
+    {
+        using var metadata = JsonDocument.Parse("""{"localMediaIO":"media-qpc-io-v1"}""");
+        using var legacy = JsonDocument.Parse("""{"localMediaTiming":"media-qpc-v1"}""");
+        Assert.IsTrue(ViiperMediaTiming.AdvertisesIO(metadata.RootElement));
+        Assert.IsFalse(ViiperMediaTiming.AdvertisesIO(legacy.RootElement));
+        Assert.IsFalse(ViiperMediaTiming.AdvertisesIO(default));
+        byte[] trailer = new byte[28];
+        int length = 27;
+        Assert.ThrowsExactly<IOException>(() => ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+        length = trailer.Length;
+        Assert.IsNull(ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+        Assert.AreEqual(16, length);
+        length = trailer.Length;
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(20), 1);
+        Assert.AreEqual(new ViiperWriteTiming(0, 0, 0), ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(16), uint.MaxValue);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(20), 14);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(24), 20646);
+        length = trailer.Length;
+        Assert.AreEqual(new ViiperWriteTiming(uint.MaxValue, 13, 20646),
+            ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(24), uint.MaxValue);
+        length = trailer.Length;
+        Assert.IsNull(ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+    }
+
+    [TestMethod]
+    public void TraceJoinsThePrecedingWriteByWireIdEvenAcrossCommands()
+    {
+        var trace = new HapticsTimingTrace(100, 16);
+        long tick = System.Diagnostics.Stopwatch.Frequency / 1000;
+        var timing = new ViiperMediaTiming(25, 4500, false, true)
+        {
+            Read = new ViiperReadTiming(10005, tick, 3 * tick, 4 * tick, 5 * tick, 700),
+            PreviousWrite = new ViiperWriteTiming(10001, 8, 160)
+        };
+        Assert.IsFalse(trace.ObserveViiperAge(5 * tick, 0, 0x84, timing, 77, true));
+        trace.Stop(6 * tick);
+        using var rows = new StringWriter();
+        trace.Write(rows);
+        string csv = rows.ToString();
+        StringAssert.Contains(csv, ",ViiperSocketRead,1,10005,2000,1000,1000,77,");
+        StringAssert.Contains(csv, ",ViiperSocketWrite,1,10001,8,160,0,77,");
+        StringAssert.Contains(csv, ",ViiperReadPause,1,700,0,0,0,77,");
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void TimingTrailerIsCoveredByCrcBeforeDiscard(bool detailed)
     {
         byte[] payload = MakeFrame(0x87, 1, 2);
+        if (detailed) Array.Resize(ref payload, payload.Length + 12);
         byte[] wire = new byte[16 + payload.Length];
         "VPCM"u8.CopyTo(wire);
         wire[4] = 5;
@@ -150,7 +201,7 @@ public class ViiperMediaTimingTests
         using var memory = new MemoryStream(wire);
         using var stream = new ViiperDeviceStream(memory, memory,
             new ViiperVirtualDeviceLifetime(2, "test", 2, (_, _) => { }, (_, _) => { },
-                _ => { }, () => { }), ViiperHapticsConverter.SonyBluetooth) { TimedMedia = true };
+                _ => { }, () => { }), ViiperHapticsConverter.SonyBluetooth) { TimedMedia = true, MediaIO = detailed };
         var error = Assert.ThrowsExactly<IOException>(() =>
             stream.ReadFeedbackFrame(5, out _, new byte[4096], out _));
         StringAssert.Contains(error.Message, "CRC");

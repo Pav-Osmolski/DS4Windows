@@ -220,7 +220,7 @@ internal sealed partial class HapticsTimingTrace
                     if (lane.Length == 0) continue;
                     string label = kind == 0x84 ? "grip" : "speaker";
                     details.AppendLine($"VIIPER {label} blocks {lane.Length}. Median queue wait {Median(lane.Select(r => (double)r.B)):F0} us, " +
-                        $"median write to read {Median(lane.Select(r => (double)r.C)):F0} us. " +
+                        $"median preparation start to validated read {Median(lane.Select(r => (double)r.C)):F0} us. " +
                         $"Oldest block {Number(lane.Max(r => ((double)r.B + r.C) / 1000))} ms. " +
                         $"Would skip {lane.Count(r => r.D == 1)}, skipped {lane.Count(r => r.D == 2)}, " +
                         $"kept after suspension {lane.Count(r => r.D == 3)}.");

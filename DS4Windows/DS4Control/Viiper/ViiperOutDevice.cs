@@ -11333,7 +11333,8 @@ namespace DS4Windows
                 if (genericJoystick) WaitForGenericJoystickConfiguration(bus.BusId, device.DevId, genericJoystickNeutral, genericJoystickInstanceId);
                 return OpenStream(bus.BusId, device.DevId, usbipPort,
                     hapticsConverter: hapticsConverter,
-                    timedMedia: ViiperMediaTiming.Advertised(device.DeviceSpecific, hapticsConverter));
+                    timedMedia: ViiperMediaTiming.Advertised(device.DeviceSpecific, hapticsConverter),
+                    mediaIO: ViiperMediaTiming.AdvertisesIO(device.DeviceSpecific));
             }
             catch
             {
@@ -11520,7 +11521,7 @@ namespace DS4Windows
             int usbipPort,
             ViiperVirtualDeviceLifetime deviceLifetime = null,
             string hapticsConverter = ViiperHapticsConverter.Legacy,
-            bool timedMedia = false)
+            bool timedMedia = false, bool mediaIO = false)
         {
             XboxOneAuthorizedRegistrationV1 registration =
                 deviceLifetime?.XboxOneRegistration;
@@ -11542,7 +11543,7 @@ namespace DS4Windows
                 bool timed = registration == null && supportsDelayedMediaPolicy &&
                     ViiperMediaTiming.Request(timedMedia, tcp.Client.RemoteEndPoint, skipDelayed);
                 if (timed)
-                    command += " " + ViiperMediaTiming.Option;
+                    command += " " + (mediaIO ? ViiperMediaTiming.DetailedOption : ViiperMediaTiming.Option);
                 else if (registration == null && supportsDelayedMediaPolicy && !skipDelayed)
                     command += PreserveQueuedMediaOption;
                 byte[] request = Encoding.UTF8.GetBytes(command + "\0");
@@ -11550,7 +11551,7 @@ namespace DS4Windows
                 deviceLifetime ??= new ViiperVirtualDeviceLifetime(busId,
                     devId, usbipPort, RemoveDevice);
                 result = new ViiperDeviceStream(tcp, stream, deviceLifetime, hapticsConverter)
-                    { TimedMedia = timed };
+                    { TimedMedia = timed, MediaIO = timed && mediaIO };
                 if (registration != null)
                 {
                     result.EnableXboxOneBroker();
@@ -12995,6 +12996,7 @@ namespace DS4Windows
 
         internal string HapticsConverter { get; }
         internal bool TimedMedia { get; init; }
+        internal bool MediaIO { get; init; }
         private ulong discardMediaBeforeUs;
 
         public string DevId => deviceLifetime.DevId;
@@ -13442,27 +13444,36 @@ namespace DS4Windows
         internal int ReadFeedbackFrame(byte expectedVersion, out byte frameType,
             byte[] payloadBuffer, out ViiperMediaTiming timing)
         {
-            int length = ReadFrame(expectedVersion, out frameType, payloadBuffer);
+            bool measure = MediaIO && HapticsTimingTrace.Active != null;
+            int length = ReadFrameCore(expectedVersion, out frameType, payloadBuffer, measure, out var read);
             timing = default;
             if (TimedMedia && frameType is 0x86 or 0x87)
             {
                 ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now);
+                var previous = MediaIO ? ViiperMediaTiming.ReadPreviousWrite(payloadBuffer, ref length) : null;
                 timing = ViiperMediaTiming.Decode(ref frameType, payloadBuffer, ref length, now,
-                    ref discardMediaBeforeUs);
+                    ref discardMediaBeforeUs) with { Read = read, PreviousWrite = previous };
             }
             return length;
         }
 
         public int ReadFrame(byte expectedVersion, out byte frameType,
-            byte[] payloadBuffer)
+            byte[] payloadBuffer) => ReadFrameCore(expectedVersion, out frameType, payloadBuffer, false, out _);
+
+        private int ReadFrameCore(byte expectedVersion, out byte frameType,
+            byte[] payloadBuffer, bool measure, out ViiperReadTiming read)
         {
+            read = default;
             if (payloadBuffer == null)
             {
                 throw new ArgumentNullException(nameof(payloadBuffer));
             }
 
             byte[] header = incomingFrameHeader;
+            long gc = measure ? GC.GetTotalPauseDuration().Ticks : 0;
+            long start = measure ? Stopwatch.GetTimestamp() : 0;
             ReadExactly(header, 0, header.Length);
+            long headerDone = measure ? Stopwatch.GetTimestamp() : 0;
             if (header[0] != FrameMagic0 || header[1] != FrameMagic1 ||
                 header[2] != FrameMagic2 || header[3] != FrameMagic3 ||
                 header[4] != expectedVersion)
@@ -13478,6 +13489,7 @@ namespace DS4Windows
                     $"VIIPER framed payload length {payloadLength} exceeds the receive buffer.");
             }
             ReadExactly(payloadBuffer, 0, payloadLength);
+            long bodyDone = measure ? Stopwatch.GetTimestamp() : 0;
 
             uint sequence = (uint)(header[8] | header[9] << 8 |
                 header[10] << 16 | header[11] << 24);
@@ -13499,6 +13511,9 @@ namespace DS4Windows
             }
 
             frameType = header[5];
+            if (measure)
+                read = new(sequence, start, headerDone, bodyDone, Stopwatch.GetTimestamp(),
+                    (int)Math.Clamp((GC.GetTotalPauseDuration().Ticks - gc) / 10, 0L, int.MaxValue));
             return payloadLength;
         }
 

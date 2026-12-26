@@ -36,7 +36,7 @@ internal sealed partial class HapticsTimingTrace
         ControllerMotion, BluetoothControllerBuffer, BluetoothPresented, BluetoothBackpressure,
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
         ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten, RearQueue, ProbeFailure, MediaHeader, GripOutput,
-        ViiperMediaAge, ViiperCommandWait,
+        ViiperMediaAge, ViiperCommandWait, ViiperSocketRead, ViiperSocketWrite, ViiperReadPause,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -114,6 +114,21 @@ internal sealed partial class HapticsTimingTrace
             }
             Append(new Row(timestamp, Stage.ViiperMediaAge, slot + 1, kind, timing.QueueUs,
                 timing.TransportUs, action, sequence, 0));
+            var read = timing.Read;
+            if (read.Start != 0 && IsInWindow(read.Validated))
+            {
+                // A write can complete before or after the matching read.
+                // Use the wire sequence to join it, never the next row's date.
+                Append(new Row(read.Validated, Stage.ViiperSocketRead, slot + 1, unchecked((int)read.Frame),
+                    ViiperReadTiming.Us(read.Start, read.Header), ViiperReadTiming.Us(read.Header, read.Body),
+                    ViiperReadTiming.Us(read.Body, read.Validated), sequence, read.Start));
+                if (timing.PreviousWrite is { } write)
+                    Append(new Row(read.Validated, Stage.ViiperSocketWrite, slot + 1, unchecked((int)write.Frame),
+                        write.PrepareUs, write.WriteUs, 0, sequence, 0));
+                if (read.PauseUs != 0)
+                    Append(new Row(read.Validated, Stage.ViiperReadPause, slot + 1, read.PauseUs,
+                        0, 0, 0, sequence, read.Start));
+            }
             return action == 2;
         }
     }
@@ -275,7 +290,10 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
-        file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=write start to read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
+        file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
+        file.WriteLine("# ViiperSocketRead: A=wire sequence, B=header wait us (includes idle), C=payload read us, D=validation us, related_ms=read start, ms=validation end.");
+        file.WriteLine("# ViiperSocketWrite: preceding timed packet, join by controller and A=wire sequence, B=preparation us, C=socket write us. Timestamp and sequence belong to the carrying packet.");
+        file.WriteLine("# ViiperReadPause: A=process GC pause increment us across read. A pending read can overlap normal idle time.");
         file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
         file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");
