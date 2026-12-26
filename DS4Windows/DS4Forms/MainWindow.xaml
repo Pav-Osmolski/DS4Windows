@@ -1586,7 +1586,7 @@
                             </TextBlock>
                         </StackPanel>
                     </Border>
-                    <Grid x:Name="logFooter" DockPanel.Dock="Bottom" Margin="4,8">
+                    <Grid x:Name="logFooter" DockPanel.Dock="Bottom" Margin="0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -1608,21 +1608,25 @@
                                    ToolTip="{lex:Loc Strings:UI_B2384A767464BFDE}" />
                     </Grid>
                     <ListView x:Name="logListView" DockPanel.Dock="Top" ItemsSource="{Binding LogItems}" MouseDoubleClick="LogListView_MouseDoubleClick" Margin="0"
+                              Style="{DynamicResource LogListStyle}"
                               ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True"
                               VirtualizingPanel.VirtualizationMode="Recycling">
                         <ListView.View>
                             <GridView AllowsColumnReorder="False">
-                                <GridViewColumn Header="{lex:Loc Strings:UI_33B93476CF597A33}" Width="150">
+                                <GridViewColumn Width="180">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="{lex:Loc Strings:UI_33B93476CF597A33}" BorderThickness="0,0,1,0" />
+                                    </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
+                                            <TextBlock Margin="4,0" Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Header="{lex:Loc Strings:UI_CEC3A9B89B2E3913}" Width="800">
+                                <GridViewColumn Header="{lex:Loc Strings:UI_CEC3A9B89B2E3913}" Width="Auto">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding Path=Message}"/>
+                                            <TextBlock Margin="4,0" Text="{Binding Path=Message}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

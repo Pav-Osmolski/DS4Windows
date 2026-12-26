@@ -190,6 +190,21 @@
         </Style.Triggers>
     </Style>
 
+    <ControlTemplate x:Key="CompactScrollThumbTemplate" TargetType="Thumb">
+        <Grid Background="Transparent">
+            <Border x:Name="Grip" Margin="{TemplateBinding Padding}" CornerRadius="4"
+                    Background="{DynamicResource MutedForegroundColor}" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Grip" Property="Background" Value="{DynamicResource ForegroundColor}" />
+            </Trigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="Grip" Property="Background" Value="{DynamicResource AccentColor}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style x:Key="CompactVerticalScrollBarStyle" TargetType="ScrollBar">
         <Setter Property="Orientation" Value="Vertical" />
         <Setter Property="MinWidth" Value="0" />
@@ -214,23 +229,7 @@
                                 <RepeatButton Style="{StaticResource CompactScrollButtonStyle}" Command="{x:Static ScrollBar.PageUpCommand}" />
                             </Track.DecreaseRepeatButton>
                             <Track.Thumb>
-                                <Thumb Style="{x:Null}">
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Grid Background="Transparent">
-                                                <Border x:Name="Grip" Margin="4,0" CornerRadius="4" Background="{DynamicResource MutedForegroundColor}" />
-                                            </Grid>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Grip" Property="Background" Value="{DynamicResource ForegroundColor}" />
-                                                </Trigger>
-                                                <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="Grip" Property="Background" Value="{DynamicResource AccentColor}" />
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
+                                <Thumb Style="{x:Null}" Padding="4,0" Template="{StaticResource CompactScrollThumbTemplate}" />
                             </Track.Thumb>
                             <Track.IncreaseRepeatButton>
                                 <RepeatButton Style="{StaticResource CompactScrollButtonStyle}" Command="{x:Static ScrollBar.PageDownCommand}" />
@@ -242,6 +241,181 @@
                                   StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         </RepeatButton>
                     </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CompactHorizontalScrollBarStyle" TargetType="ScrollBar">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="24" />
+                        </Grid.ColumnDefinitions>
+                        <RepeatButton x:Name="PART_LineLeftButton" Style="{StaticResource CompactScrollButtonStyle}"
+                                      Command="{x:Static ScrollBar.LineLeftCommand}">
+                            <Path Data="M 6,1 L 1,6 6,11" Stroke="{DynamicResource ForegroundColor}"
+                                  StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </RepeatButton>
+                        <Track x:Name="PART_Track" Grid.Column="1" Orientation="Horizontal">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource CompactScrollButtonStyle}" Command="{x:Static ScrollBar.PageLeftCommand}" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Style="{x:Null}" Padding="0,4" Template="{StaticResource CompactScrollThumbTemplate}" />
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource CompactScrollButtonStyle}" Command="{x:Static ScrollBar.PageRightCommand}" />
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                        <RepeatButton x:Name="PART_LineRightButton" Grid.Column="2" Style="{StaticResource CompactScrollButtonStyle}"
+                                      Command="{x:Static ScrollBar.LineRightCommand}">
+                            <Path Data="M 1,1 L 6,6 1,11" Stroke="{DynamicResource ForegroundColor}"
+                                  StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </RepeatButton>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The log owns its frame and the header underline. Column resize handles
+         and scrollbar buttons must never draw a second copy of either edge. -->
+    <Style x:Key="LogColumnHeaderStyle" TargetType="GridViewColumnHeader">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridViewColumnHeader">
+                    <Grid Background="{TemplateBinding Background}" ClipToBounds="True">
+                        <ContentPresenter Margin="10,4" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                        <Thumb x:Name="PART_HeaderGripper" Width="8" HorizontalAlignment="Right"
+                               BorderThickness="{TemplateBinding BorderThickness}"
+                               Style="{x:Null}" Cursor="SizeWE" Focusable="False">
+                            <Thumb.Template>
+                                <ControlTemplate TargetType="Thumb">
+                                    <Border x:Name="Divider" Background="Transparent"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            BorderBrush="{DynamicResource BorderColor}" />
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Divider" Property="BorderThickness" Value="0,0,1,0" />
+                                            <Setter TargetName="Divider" Property="BorderBrush" Value="{DynamicResource AccentColor}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
+            </Trigger>
+            <Trigger Property="Role" Value="Padding">
+                <Setter Property="Template">
+                    <Setter.Value><ControlTemplate TargetType="GridViewColumnHeader"><Grid /></ControlTemplate></Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="LogScrollTemplate" TargetType="ScrollViewer">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DockPanel>
+                <Border x:Name="LogHeader" DockPanel.Dock="Top" Background="{DynamicResource RaisedBackgroundColor}"
+                        BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
+                    <ScrollViewer x:Name="PART_HeaderScrollViewer" Style="{x:Null}" Focusable="False"
+                                  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                        <GridViewHeaderRowPresenter
+                            Columns="{Binding TemplatedParent.View.Columns, RelativeSource={RelativeSource TemplatedParent}}"
+                            AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource LogColumnHeaderStyle}" />
+                    </ScrollViewer>
+                </Border>
+                <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                        CanContentScroll="{TemplateBinding CanContentScroll}" />
+            </DockPanel>
+
+            <!-- Each separator spans the corner when both bars are present. -->
+            <Border Grid.Column="1" Grid.RowSpan="2" HorizontalAlignment="Left" Width="1"
+                    Background="{DynamicResource BorderColor}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Margin="1,0,0,0"
+                       Style="{StaticResource CompactVerticalScrollBarStyle}"
+                       Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+                       Value="{TemplateBinding VerticalOffset}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+            <Border Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Top" Height="1"
+                    Background="{DynamicResource BorderColor}" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" />
+            <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="1" Margin="0,1,0,0"
+                       Style="{StaticResource CompactHorizontalScrollBarStyle}"
+                       Maximum="{TemplateBinding ScrollableWidth}" ViewportSize="{TemplateBinding ViewportWidth}"
+                       Value="{TemplateBinding HorizontalOffset}" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" />
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="LogListStyle" TargetType="ListView">
+        <Setter Property="Background" Value="{DynamicResource BackgroundColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="MinHeight" Value="24" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListViewItem">
+                                <Border Background="{TemplateBinding Background}">
+                                    <GridViewRowPresenter VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource RaisedBackgroundColor}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListView">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                        <ScrollViewer x:Name="PART_ScrollViewer" Template="{StaticResource LogScrollTemplate}" Style="{x:Null}"
+                                      CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}"
+                                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" PanningMode="Both">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

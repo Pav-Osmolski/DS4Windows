@@ -25,6 +25,7 @@ namespace DS4WinWPF.DS4Forms
             // Observe WPF's dispatcher-owned view, not the producer collection.
             ((INotifyCollectionChanged)view.Items).CollectionChanged += ItemsChanged;
             view.IsVisibleChanged += VisibilityChanged;
+            view.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(ViewportChanged));
         }
 
         private void ItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -64,6 +65,28 @@ namespace DS4WinWPF.DS4Forms
             // Collection views may lag behind their source. Use the same view
             // for count and item, and resolve the tail only when this runs.
             scrollIntoView(view.Items[view.Items.Count - 1]);
+            RefreshMessageWidth();
+        }
+
+        private void ViewportChanged(object sender, ScrollChangedEventArgs e)
+        {
+            // Scrolling back into history can realize a different set of rows.
+            // Changes to horizontal extent must not trigger another layout.
+            if (e.VerticalChange != 0 && e.ExtentHeightChange == 0 && isVisible())
+                RefreshMessageWidth();
+        }
+
+        private void RefreshMessageWidth()
+        {
+            // GridView freezes Auto at the first measured rows. Re-measure only
+            // the realized rows on a visible batch or vertical scroll.
+            // Resizing the column manually gives it a fixed width, which we respect.
+            if (view.View is GridView { Columns.Count: 2 } grid && double.IsNaN(grid.Columns[1].Width))
+            {
+                GridViewColumn data = grid.Columns[1];
+                data.Width = data.ActualWidth;
+                data.Width = double.NaN;
+            }
         }
 
         public void Dispose()
@@ -73,6 +96,7 @@ namespace DS4WinWPF.DS4Forms
             disposed = true;
             ((INotifyCollectionChanged)view.Items).CollectionChanged -= ItemsChanged;
             view.IsVisibleChanged -= VisibilityChanged;
+            view.RemoveHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(ViewportChanged));
             pendingScroll?.Abort();
             pendingScroll = null;
         }

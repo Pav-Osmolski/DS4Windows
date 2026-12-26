@@ -95,10 +95,7 @@ public sealed class LogViewVirtualizationTests
         markup.Attribute("ItemsSource")?.Remove();
         markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
         var list = (ListView)XamlReader.Parse(LocalizedSource.Markup(markup));
-        list.Resources.MergedDictionaries.Add(new ResourceDictionary
-        {
-            Source = new Uri($"/DS4Windows;component/DS4Forms/Themes/{themeName}.xaml", UriKind.Relative)
-        });
+        list.Resources.MergedDictionaries.Add(LogPageLayoutTests.LogResources(themeName));
         return list;
     }
 
