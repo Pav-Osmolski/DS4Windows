@@ -2,6 +2,7 @@ using System;
 using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace DS4WinWPF.DS4Forms
@@ -26,6 +27,7 @@ namespace DS4WinWPF.DS4Forms
             ((INotifyCollectionChanged)view.Items).CollectionChanged += ItemsChanged;
             view.IsVisibleChanged += VisibilityChanged;
             view.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(ViewportChanged));
+            if (view.IsVisible) FitTimeColumn();
         }
 
         private void ItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -37,7 +39,28 @@ namespace DS4WinWPF.DS4Forms
 
         private void VisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
+            if (view.IsVisible) FitTimeColumn();
             RequestScroll();
+        }
+
+        private void FitTimeColumn()
+        {
+            if (view.View is not GridView { Columns.Count: 2 } grid || !double.IsNaN(grid.Columns[0].Width))
+                return;
+
+            // Match the cell's {0:G} binding. Reserve two digits for the date and hour,
+            // and whichever day period is wider, even when the first entry is shorter.
+            var culture = view.Language.GetSpecificCulture();
+            var face = new Typeface(view.FontFamily, view.FontStyle, view.FontWeight, view.FontStretch);
+            double dpi = VisualTreeHelper.GetDpi(view).PixelsPerDip;
+            double Measure(int hour) => new FormattedText(
+                new DateTime(2088, 12, 28, hour, 58, 58).ToString("G", culture),
+                culture, view.FlowDirection, face, view.FontSize, Brushes.Black,
+                null, TextOptions.GetTextFormattingMode(view), dpi).WidthIncludingTrailingWhitespace;
+
+            // GridViewRowPresenter adds 6 per side and the TextBlock adds another 4.
+            const double inset = 6 + 4;
+            grid.Columns[0].Width = Math.Ceiling(Math.Max(Measure(10), Measure(22))) + 2 * inset;
         }
 
         internal void RequestScroll()

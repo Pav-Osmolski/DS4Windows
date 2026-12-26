@@ -32,6 +32,7 @@ public sealed class LogPageLayoutTests
             {
                 DockPanel root = Load(theme);
                 var list = (ListView)root.FindName("logListView");
+                using var scroller = new LogViewAutoScroller(list);
                 using var host = HostLog(root, width, 480);
                 list.ItemsSource = Enumerable.Range(0, 40).Select(i => new LogItem
                 {
@@ -76,6 +77,60 @@ public sealed class LogPageLayoutTests
         };
         HeadlessWpfDispatcher.Invoke(thread);
         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    [TestMethod]
+    [DataRow("DarkTheme", "en-US", 12d)]
+    [DataRow("DefaultTheme", "en-US", 12d)]
+    [DataRow("DarkTheme", "de-DE", 14d)]
+    [DataRow("DefaultTheme", "en-US", 16d)]
+    public void TimeColumnFitsTheWidestTimestampWithoutShiftingOrUndoingAResize(string theme, string language, double size)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            DockPanel root = Load(theme);
+            root.Language = XmlLanguage.GetLanguage(language);
+            TextElement.SetFontSize(root, size);
+            var list = (ListView)root.FindName("logListView");
+            using var scroller = new LogViewAutoScroller(list);
+            list.Items.Add(new LogItem { Datetime = new DateTime(2026, 1, 1, 7, 45, 44), Message = "Starting" });
+            using var host = HostLog(root, 760, 480);
+            void Layout()
+            {
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+            }
+            Layout();
+            var time = ((GridView)list.View).Columns[0];
+            double initial = time.ActualWidth;
+            double widest = 0;
+            foreach (int hour in new[] { 7, 10, 19, 22 })
+            {
+                var item = new LogItem { Datetime = new DateTime(2026, 12, 26, hour, 45, 44), Message = "Connected" };
+                list.Items.Add(item);
+                Layout();
+                Assert.AreEqual(initial, time.ActualWidth, 0.01);
+                // Measure the real timestamp template without a width constraint.
+                var cell = (TextBlock)time.CellTemplate.LoadContent();
+                cell.Language = list.Language;
+                cell.FontFamily = list.FontFamily;
+                cell.FontSize = list.FontSize;
+                cell.DataContext = item;
+                ((Canvas)host.RootVisual).Children.Add(cell);
+                Layout();
+                Assert.IsFalse(string.IsNullOrEmpty(cell.Text));
+                widest = Math.Max(widest, cell.DesiredSize.Width);
+            }
+            // The row presenter adds 6 units either side of the cell's own margins.
+            Assert.IsTrue(initial >= widest + 11 && initial <= widest + 14,
+                $"Time uses {initial} for a {widest} cell plus 12 units of presenter padding.");
+            SaveLayout(root, $"Time-{theme}-{language}-{size}");
+            time.Width = initial + 25;
+            list.Visibility = Visibility.Collapsed;
+            list.Visibility = Visibility.Visible;
+            Layout();
+            Assert.AreEqual(initial + 25, time.ActualWidth, 0.01);
+        });
     }
 
     [TestMethod]
