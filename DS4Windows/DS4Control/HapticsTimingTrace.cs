@@ -37,6 +37,7 @@ internal sealed partial class HapticsTimingTrace
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
         ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten, RearQueue, ProbeFailure, MediaHeader, GripOutput,
         ViiperMediaAge, ViiperCommandWait, ViiperSocketRead, ViiperSocketWrite, ViiperReadPause,
+        BluetoothLoopback,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -290,6 +291,7 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
+        file.WriteLine("# BluetoothLoopback: A=source frames consumed (0=carrier), B=buffered frames, C=recent PCM, D=admitted, related_ms=frame preparation.");
         file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
         file.WriteLine("# ViiperSocketRead: A=wire sequence, B=header wait us (includes idle), C=payload read us, D=validation us, related_ms=read start, ms=validation end.");
         file.WriteLine("# ViiperSocketWrite: preceding timed packet, join by controller and A=wire sequence, B=preparation us, C=socket write us. Timestamp and sequence belong to the carrying packet.");

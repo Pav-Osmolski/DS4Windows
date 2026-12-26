@@ -659,7 +659,21 @@ namespace DS4Windows.InputDevices
             }
         }
 
-        public int QueuedFrames => OutstandingReportCount;
+        // Control reports share admission and ACK ordering with media, but
+        // cannot carry a grip block. They must not consume the speaker lead.
+        public int QueuedFrames
+        {
+            get
+            {
+                lock (stateLock)
+                {
+                    int frames = 0;
+                    foreach (var report in outstandingReports)
+                        frames += report.Value;
+                    return frames;
+                }
+            }
+        }
         public long AcknowledgedReports => Interlocked.Read(ref acknowledgedReports);
         public long RejectedReports => Interlocked.Read(ref rejectedReports);
         public long PresentedReports => Interlocked.Read(ref presentedReports);
@@ -1209,7 +1223,7 @@ namespace DS4Windows.InputDevices
                     hapticsExpiryQpc, report, command.Payload.Buffer);
                 if (refreshLightbar)
                     command.Payload.Buffer[QueuedReportPayloadLength] = 1;
-                outstandingReports.Add(reportId, 0);
+                outstandingReports.Add(reportId, IsSpeakerAudioReport(report) ? (byte)1 : (byte)0);
                 if (!outboundCommands.TryEnqueue(command))
                 {
                     ReleaseOutboundCommandLocked(command);

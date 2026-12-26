@@ -1572,6 +1572,123 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void LoopbackKeepsGripReportsMovingWhileWaitingForPartialSpeakerAudio(bool headset)
+        {
+            // Run the actual producer and encoder with no audio endpoint or HID.
+            // The fixture leaves each report pending until we acknowledge it.
+            var device = CreateBluetoothDevice();
+            using var pacer = new QueueOnlyPacerFixture();
+            SetFieldValue(BluetoothAudioPacerField, device, pacer.Owner);
+            device.HeadsetOnlyAudio = headset;
+            device.EnableSpeakerOutput = true;
+            Assert.IsTrue(device.EnsureBluetoothCombinedOutputTransport());
+            using var source = new DualSenseBluetoothSpeakerPassthrough(device, 0,
+                DualSenseSpeakerCompression.Off, 0, string.Empty, ControllerAudioEndpointKind.Any);
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            FieldInfo Field(string name) => source.GetType().GetField(name, flags);
+            void Append(int frames)
+            {
+                var samples = new float[frames * 2];
+                Array.Fill(samples, 0.2f);
+                source.GetType().GetMethod("AppendCaptureSamples", flags)
+                    .Invoke(source, new object[] { samples, samples.Length });
+            }
+
+            Assert.IsTrue(device.ActivateBluetoothSpeakerSession((long)Field("speakerSessionId").GetValue(source)));
+            Field("opusEncoder").SetValue(source, DualSenseBluetoothSpeakerPassthrough.CreateSpeakerOpusEncoder());
+            typeof(DualSenseBluetoothAudioPacer).GetField("presentedReports", flags)
+                .SetValue(pacer.Owner, (long)DualSenseBluetoothAudioPacer.NativePrimeReportCount);
+            var lastPcm = Field("lastSourcePcmTimestamp");
+            Exception failure = null;
+            var thread = new Thread(() =>
+            {
+                try { source.GetType().GetMethod("StreamLoop", flags).Invoke(source, null); }
+                catch (Exception ex) { failure = ex; }
+            }) { IsBackground = true };
+            Field("worker").SetValue(source, thread);
+
+            var sent = Field("framesSent");
+            var silent = Field("silentFramesSent");
+            DualSenseBluetoothAudioPacer.OutboundCommand Next(int number, int silenceCount)
+            {
+                // Keep the source inside its freshness lease. The previous
+                // producer waited indefinitely for the rest of the packet.
+                Assert.IsTrue(SpinWait.SpinUntil(() =>
+                {
+                    lastPcm.SetValue(source, Stopwatch.GetTimestamp());
+                    return ((long)sent.GetValue(source) >= number &&
+                        (long)silent.GetValue(source) >= silenceCount) || !thread.IsAlive;
+                }, 3000), "The speaker callback blocked the shared transport.");
+                Assert.IsNull(failure);
+                Assert.AreEqual((long)number, (long)sent.GetValue(source));
+                Assert.AreEqual((long)silenceCount, (long)silent.GetValue(source));
+                Assert.AreEqual(1, device.PendingBluetoothSpeakerFrames);
+                var command = GetQueuedCommands(pacer.Owner).Last();
+                byte[] report = GetQueuedReport(command);
+                Assert.IsTrue(DualSenseBluetoothAudioPacer.IsSpeakerAudioReport(report));
+                Assert.AreEqual(headset, DualSenseBluetoothAudioPacer.IsHeadsetAudioReport(report));
+                Assert.IsTrue(report.AsSpan(144, 200).ContainsAnyExcept((byte)0));
+                return command;
+            }
+
+            void Present(DualSenseBluetoothAudioPacer.OutboundCommand command)
+            {
+                byte[] ack = new byte[sizeof(byte) + 19 * sizeof(long)];
+                BinaryPrimitives.WriteInt64LittleEndian(ack, command.ReportId);
+                ack[sizeof(long)] = (byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented;
+                typeof(DualSenseBluetoothAudioPacer).GetMethod("ProcessAcknowledgement", flags)
+                    .Invoke(pacer.Owner, new object[] { ack });
+            }
+
+            try
+            {
+                Append(240);
+                thread.Start();
+                var first = Next(1, 1);
+                Assert.AreEqual(240, (int)Field("captureRingBufferedFrames").GetValue(source));
+                Append(720);
+                Present(first);
+                var resumed = Next(2, 1);
+                int remainder = (int)Field("captureRingBufferedFrames").GetValue(source);
+                Assert.IsTrue(remainder > 0 && remainder < 512);
+                // Five consecutive active blocks were lost on the reported jump.
+                // Keep them in order across a complete speaker callback gap.
+                using var grip = DualSenseRealtimeHapticsSharedRing.CreateOwner(
+                    "DS4Windows.Tests.Loopback." + Guid.NewGuid().ToString("N"), capacity: 8);
+                grip.AcceptGeneration(1, false);
+                grip.SetPlaybackPolicy(64, true);
+                var payload = new byte[DualSenseBluetoothAudioPacer.ReportLength];
+                long start = Stopwatch.GetTimestamp();
+                for (int i = 0; i < 5; ++i)
+                {
+                    long now = start + i * Stopwatch.Frequency / 100;
+                    payload[0] = (byte)(i + 8);
+                    Assert.IsTrue(grip.Publish(payload, 0, 1, long.MaxValue, now));
+                    Present(resumed);
+                    resumed = Next(3 + i, 2 + i);
+                    var report = GetQueuedReport(resumed);
+                    Assert.IsTrue(grip.PrepareForPresentation(report, now));
+                    Assert.AreEqual(payload[0], report[DualSenseBluetoothAudioPacer.RealtimeHapticsDataOffset]);
+                    grip.CommitPrepared();
+                }
+                Assert.AreEqual(0L, grip.RetiredBlocks);
+                Assert.AreEqual(remainder, (int)Field("captureRingBufferedFrames").GetValue(source));
+                Append(512);
+                Present(resumed);
+                Next(8, 6);
+            }
+            finally
+            {
+                source.Dispose();
+                SetFieldValue(BluetoothAudioPacerField, device, null);
+            }
+            Assert.IsFalse(thread.IsAlive);
+            Assert.IsNull(failure);
+        }
+
+        [TestMethod]
         public void BlockedControlCompletionCannotBePassedBySpeakerAdmission()
         {
             DualSenseDevice device = CreateBluetoothDevice();
@@ -1602,6 +1719,9 @@ namespace DS4WindowsTests
                     "The ordered control report was not admitted.");
                 Assert.IsFalse(control.IsCompleted,
                     "The fixture must hold only the completion consumer.");
+                Assert.AreEqual(1, pacer.Owner.OutstandingReportCount);
+                Assert.AreEqual(0, device.PendingBluetoothSpeakerFrames,
+                    "Pending controller state cannot carry the next grip block.");
 
                 Task<bool> speaker = Task.Run(() =>
                     device.SetBluetoothSpeakerAudioFrame(
@@ -1610,6 +1730,8 @@ namespace DS4WindowsTests
                     "Speaker admission waited behind control completion.");
                 Assert.IsTrue(speaker.Result);
 
+                Assert.AreEqual(2, pacer.Owner.OutstandingReportCount);
+                Assert.AreEqual(1, device.PendingBluetoothSpeakerFrames);
                 GetFirstTwoQueuedReports(pacer.Owner,
                     out DualSenseBluetoothAudioPacer.OutboundCommand first,
                     out DualSenseBluetoothAudioPacer.OutboundCommand second);
@@ -1631,6 +1753,7 @@ namespace DS4WindowsTests
                 Assert.IsFalse(control.Result,
                     "A lifecycle-cleared control report was reported presented.");
                 Assert.AreEqual(0, pacer.Owner.OutstandingReportCount);
+                Assert.AreEqual(0, device.PendingBluetoothSpeakerFrames);
                 Assert.AreEqual((byte)2, GetFieldValue<byte>(
                     SpeakerReportSequenceField, device),
                     "Accepted reports were rolled back after lifecycle completion.");
