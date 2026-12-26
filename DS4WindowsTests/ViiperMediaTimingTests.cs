@@ -11,6 +11,17 @@ public class ViiperMediaTimingTests
     private static readonly ViiperMediaTiming Stale = new(150, 142000, true, true);
 
     [TestMethod]
+    public void LongRunningReaderStartsOptimizedBeforeHandlingLiveFeedback()
+    {
+        // Wall-clock assertions cannot distinguish a tier switch from a busy CI host.
+        var reader = typeof(ViiperOutDevice).GetMethod("FeedbackReadLoop",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        Assert.IsNotNull(reader);
+        Assert.IsTrue(reader.MethodImplementationFlags.HasFlag(
+            System.Reflection.MethodImplAttributes.AggressiveOptimization));
+    }
+
+    [TestMethod]
     public void TimingIsPassiveByDefaultAndStopsAtTheCaptureBoundary()
     {
         var passive = new HapticsTimingTrace(100, 16);

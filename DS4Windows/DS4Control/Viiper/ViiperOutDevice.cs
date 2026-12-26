@@ -15,6 +15,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -1223,6 +1224,10 @@ namespace DS4Windows
                         : $"{status.DisplayText}. Use Settings > Components to install or repair VIIPER and usbip-win2.");
             }
 
+            // Prepare the shared reader before the device can deliver feedback.
+            // This compiles the method without invoking it or opening a stream.
+            RuntimeHelpers.PrepareDelegate(
+                (Action<int, ViiperDeviceStream, long, XboxOnePhysicalFeedbackSession>)FeedbackReadLoop);
             playbackProtection = gamepadOnly ? null : WindowsPlaybackProtection.BeforeVirtualDeviceCreation();
             try { deviceStream = CreateDeviceStreamWithServerFallback(); }
             catch
@@ -6403,6 +6408,10 @@ namespace DS4Windows
             }
         }
 
+        // One invocation lasts for the entire stream. Tier promotion on the
+        // reader thread stalled packet 10,000 for ~27 ms on .NET 10 (#164).
+        // Optimise this loop up front without changing tiering for the app.
+        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         private void FeedbackReadLoop(int feedbackLength,
             ViiperDeviceStream stream, long readStreamGeneration,
             XboxOnePhysicalFeedbackSession physicalFeedbackSession)
