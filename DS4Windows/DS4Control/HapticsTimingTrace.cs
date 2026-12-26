@@ -15,7 +15,7 @@ namespace DS4Windows;
 internal sealed partial class HapticsTimingTrace
 {
     internal const int DurationSeconds = 60;
-    private const int MaximumRows = 131072;
+    private const int MaximumRows = 163840;
     private static HapticsTimingTrace current;
     private readonly object gate = new();
     private readonly Row[] rows;
@@ -36,14 +36,20 @@ internal sealed partial class HapticsTimingTrace
         ControllerMotion, BluetoothControllerBuffer, BluetoothPresented, BluetoothBackpressure,
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
         ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten, RearQueue, ProbeFailure, MediaHeader, GripOutput,
+        ViiperMediaAge, ViiperCommandWait,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
         int A, int B, int C, int D, long Sequence, long RelatedTimestamp, int Pid = 0, int Thread = 0);
 
-    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows)
+    private readonly int viiperRecoverySlot;
+    private long? gripStall, speakerStall;
+    private bool recoverySuspended;
+
+    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows, int viiperRecoverySlot = -1)
     {
         this.startedAt = startedAt;
+        this.viiperRecoverySlot = viiperRecoverySlot;
         expiresAt = startedAt + Stopwatch.Frequency * DurationSeconds;
         rows = new Row[capacity];
     }
@@ -63,9 +69,9 @@ internal sealed partial class HapticsTimingTrace
     internal long Window => bridgeCursor >= 0 ? startedAt : 0;
     internal bool ExperimentEnabled => experimentalSlot >= 0;
 
-    internal static HapticsTimingTrace Start(int experimentalSlot = -1)
+    internal static HapticsTimingTrace Start(int experimentalSlot = -1, int viiperRecoverySlot = -1)
     {
-        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp());
+        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp(), viiperRecoverySlot: viiperRecoverySlot);
         if (Interlocked.CompareExchange(ref current, trace, null) != null)
             throw new InvalidOperationException("Save the previous capture first.");
         trace.bridgeCursor = HapticsTimingBridge.Begin(trace.startedAt, trace.expiresAt);
@@ -80,6 +86,35 @@ internal sealed partial class HapticsTimingTrace
         {
             if (IsInWindow(timestamp))
                 Append(new Row(timestamp, stage, slot + 1, a, b, c, d, sequence, relatedTimestamp));
+        }
+    }
+
+    // The paired experiment may act only inside a live, explicitly selected
+    // capture. A persistent delay in either lane returns both to observation.
+    internal bool ObserveViiperAge(long timestamp, int slot, byte kind, in ViiperMediaTiming timing,
+        long sequence, bool skipDelayed)
+    {
+        if (!timing.Measured || kind is not (0x83 or 0x84) ||
+            (uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return false;
+        lock (gate)
+        {
+            if (!IsInWindow(timestamp)) return false;
+            int action = timing.Expired ? 1 : 0;
+            if (slot == viiperRecoverySlot && skipDelayed)
+            {
+                ref long? first = ref (kind == 0x84 ? ref gripStall : ref speakerStall);
+                if (!timing.Expired) first = null;
+                else
+                {
+                    first ??= timestamp;
+                    if (timestamp - first.Value >= Stopwatch.Frequency / 10 || count >= rows.Length)
+                        recoverySuspended = true;
+                    action = recoverySuspended ? 3 : 2;
+                }
+            }
+            Append(new Row(timestamp, Stage.ViiperMediaAge, slot + 1, kind, timing.QueueUs,
+                timing.TransportUs, action, sequence, 0));
+            return action == 2;
         }
     }
 
@@ -240,6 +275,8 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
+        file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=write start to read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
+        file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
         file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");
         file.WriteLine("ms,stage,controller,a,b,c,d,sequence,related_ms,pid,tid");

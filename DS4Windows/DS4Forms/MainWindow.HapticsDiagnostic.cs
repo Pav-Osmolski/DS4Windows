@@ -63,14 +63,18 @@ public partial class MainWindow
         bool bt = device.getConnectionType() == ConnectionType.BT;
         bool experiment = !benchmarking && hapticsFastMenuItem.IsChecked && bt;
         byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced);
+        bool recovery = !benchmarking && hapticsRecoveryMenuItem.IsChecked && bt &&
+            Global.SkipDelayedControllerMedia;
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery);
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
+        if (recovery) mode += "-recovery";
         if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);
         diagnosticRunPath = Path.Combine(diagnosticFolder,
             $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
         hapticsDepthMenuItem.IsEnabled = false;
         hapticsBenchMenuItem.IsEnabled = benchmarking;
         hapticsFastMenuItem.IsEnabled = false;
+        hapticsRecoveryMenuItem.IsEnabled = false;
         hapticsExportMenuItem.IsEnabled = false;
         hapticsTraceMenuItem.Header = UiText.Get("Save haptics capture");
         hapticsPulseMenuItem.IsEnabled = false;
@@ -257,6 +261,7 @@ public partial class MainWindow
             hapticsDepthMenuItem.IsEnabled = true;
             hapticsBenchMenuItem.IsEnabled = true;
             hapticsFastMenuItem.IsEnabled = true;
+            hapticsRecoveryMenuItem.IsEnabled = true;
             hapticsPulseMenuItem.IsEnabled = true;
             hapticsWindowsMenuItem.IsEnabled = true;
             hapticsExportMenuItem.IsEnabled = true;

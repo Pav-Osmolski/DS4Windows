@@ -179,7 +179,7 @@ namespace DS4Windows
         private const int DualSenseExtendedFeedbackLength = DualSenseBluetoothHapticsReportOffset + DualSenseBluetoothHapticsReportLength;
         private const int DualSenseCombinedBluetoothReportLength = 398;
         private const int DualSenseCombinedBluetoothReportOffset = DualSenseNativeOutputReportOffset + DualSenseNativeOutputReportLength;
-        private const int DualSenseCombinedExtendedFeedbackLength = DualSenseCombinedBluetoothReportOffset + DualSenseCombinedBluetoothReportLength;
+        internal const int DualSenseCombinedExtendedFeedbackLength = DualSenseCombinedBluetoothReportOffset + DualSenseCombinedBluetoothReportLength;
         internal const int DualSenseAtomicFeedbackLength =
             DualSenseCombinedExtendedFeedbackLength;
         private const int DualSenseMicrophoneOpusFrameLength = 71;
@@ -225,8 +225,8 @@ namespace DS4Windows
         private const int MicrophoneInterfaceCompatibilityPollMilliseconds =
             1000;
         // Virtual speaker formats have different proven buffering contracts.
-        // V5 bounds DualSense latency with an eight-carrier newest-wins
-        // FIFO and never rejects a carrier based on wall-clock age. A paused
+        // After stream admission, V5 bounds DualSense latency with an eight-carrier
+        // newest-wins FIFO. The FIFO never ages out admitted media. A paused
         // consumer therefore resumes from the live eight-frame window instead
         // of turning a scheduling pause into an artificial silence interval.
         // DualShock 4 keeps its separate historical reserve. A 4 KiB slot
@@ -6473,9 +6473,9 @@ namespace DS4Windows
                     }
                     else if (activeStreamSupportsDirectSpeaker)
                     {
-                        int payloadLength = stream.ReadFrame(
+                        int payloadLength = stream.ReadFeedbackFrame(
                             activeStreamFrameVersion, out byte frameType,
-                            framedPayload);
+                            framedPayload, out ViiperMediaTiming mediaTiming);
                         // A microphone/media boundary is not another copy of
                         // a native state command, even if that command is
                         // still waiting in the independent control lane.
@@ -6483,6 +6483,10 @@ namespace DS4Windows
                             feedbackDispatchBuffer.InvalidateNativeRepeat();
                         long frameNumber = Interlocked.Increment(
                             ref feedbackFramesRead);
+                        if (mediaTiming.Measured && HapticsTimingTrace.Active is { } capture &&
+                            capture.ObserveViiperAge(Stopwatch.GetTimestamp(), Volatile.Read(ref lastInputDeviceIndex),
+                                frameType, mediaTiming, frameNumber, Global.SkipDelayedControllerMedia))
+                            continue;
                         if (Interlocked.CompareExchange(
                                 ref feedbackFirstFrameLogged, 1, 0) == 0)
                         {
@@ -6938,8 +6942,12 @@ namespace DS4Windows
             finally
             {
                 if (waitStarted != 0)
-                    RecordMaximum(ref feedbackNativeAdmissionMaximumWaitTicks,
-                        Stopwatch.GetTimestamp() - waitStarted);
+                {
+                    long ended = Stopwatch.GetTimestamp();
+                    RecordMaximum(ref feedbackNativeAdmissionMaximumWaitTicks, ended - waitStarted);
+                    HapticsTimingTrace.Active?.Record(ended, HapticsTimingTrace.Stage.ViiperCommandWait,
+                        deviceIndex, relatedTimestamp: waitStarted);
+                }
             }
         }
 
@@ -11324,7 +11332,8 @@ namespace DS4Windows
                     $"{bus.BusId}-{device.DevId}");
                 if (genericJoystick) WaitForGenericJoystickConfiguration(bus.BusId, device.DevId, genericJoystickNeutral, genericJoystickInstanceId);
                 return OpenStream(bus.BusId, device.DevId, usbipPort,
-                    hapticsConverter: hapticsConverter);
+                    hapticsConverter: hapticsConverter,
+                    timedMedia: ViiperMediaTiming.Advertised(device.DeviceSpecific, hapticsConverter));
             }
             catch
             {
@@ -11510,7 +11519,8 @@ namespace DS4Windows
         private ViiperDeviceStream OpenStream(uint busId, string devId,
             int usbipPort,
             ViiperVirtualDeviceLifetime deviceLifetime = null,
-            string hapticsConverter = ViiperHapticsConverter.Legacy)
+            string hapticsConverter = ViiperHapticsConverter.Legacy,
+            bool timedMedia = false)
         {
             XboxOneAuthorizedRegistrationV1 registration =
                 deviceLifetime?.XboxOneRegistration;
@@ -11528,14 +11538,19 @@ namespace DS4Windows
                 stream = authenticate(tcp.GetStream());
                 string command = registration == null ? $"bus/{busId}/{devId}" :
                     registration.StreamPath + " " + registration.SerializeRemovalRequest();
-                if (registration == null && supportsDelayedMediaPolicy &&
-                    !Global.SkipDelayedControllerMedia)
+                bool skipDelayed = Global.SkipDelayedControllerMedia;
+                bool timed = registration == null && supportsDelayedMediaPolicy &&
+                    ViiperMediaTiming.Request(timedMedia, tcp.Client.RemoteEndPoint, skipDelayed);
+                if (timed)
+                    command += " " + ViiperMediaTiming.Option;
+                else if (registration == null && supportsDelayedMediaPolicy && !skipDelayed)
                     command += PreserveQueuedMediaOption;
                 byte[] request = Encoding.UTF8.GetBytes(command + "\0");
                 stream.Write(request, 0, request.Length);
                 deviceLifetime ??= new ViiperVirtualDeviceLifetime(busId,
                     devId, usbipPort, RemoveDevice);
-                result = new ViiperDeviceStream(tcp, stream, deviceLifetime, hapticsConverter);
+                result = new ViiperDeviceStream(tcp, stream, deviceLifetime, hapticsConverter)
+                    { TimedMedia = timed };
                 if (registration != null)
                 {
                     result.EnableXboxOneBroker();
@@ -12979,6 +12994,8 @@ namespace DS4Windows
         public uint BusId => deviceLifetime.BusId;
 
         internal string HapticsConverter { get; }
+        internal bool TimedMedia { get; init; }
+        private ulong discardMediaBeforeUs;
 
         public string DevId => deviceLifetime.DevId;
 
@@ -13420,6 +13437,20 @@ namespace DS4Windows
 
             frameType = header[5];
             return payload;
+        }
+
+        internal int ReadFeedbackFrame(byte expectedVersion, out byte frameType,
+            byte[] payloadBuffer, out ViiperMediaTiming timing)
+        {
+            int length = ReadFrame(expectedVersion, out frameType, payloadBuffer);
+            timing = default;
+            if (TimedMedia && frameType is 0x86 or 0x87)
+            {
+                ControllerFeedbackClock.TryGetTimestampMicroseconds(out ulong now);
+                timing = ViiperMediaTiming.Decode(ref frameType, payloadBuffer, ref length, now,
+                    ref discardMediaBeforeUs);
+            }
+            return length;
         }
 
         public int ReadFrame(byte expectedVersion, out byte frameType,

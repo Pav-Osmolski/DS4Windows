@@ -1,0 +1,55 @@
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Net;
+using System.Text.Json;
+
+namespace DS4Windows;
+
+// Opt-in v5 variant for two replaceable DualSense media lanes on this PC.
+// Control, microphone events and the input path keep their original format.
+internal readonly record struct ViiperMediaTiming(int QueueUs, int TransportUs, bool Expired, bool Measured)
+{
+    internal const string Option = "media-qpc-v1";
+    internal const ulong MaximumAgeUs = 100_000;
+    // After a confirmed stall keep the most recent three grip blocks.
+    // This is a one-time cutoff, independent of controller playback depth.
+    private const ulong RecoveryWindowUs = 32_000;
+    private const int StereoPcmBytes = 480 * 2 * sizeof(short);
+
+    internal static bool Advertised(JsonElement device, string converter) =>
+        converter == ViiperHapticsConverter.SonyBluetooth &&
+        device.ValueKind == JsonValueKind.Object &&
+        device.TryGetProperty("localMediaTiming", out JsonElement timing) &&
+        timing.ValueKind == JsonValueKind.String && timing.GetString() == Option;
+
+    internal static bool Request(bool advertised, EndPoint remote, bool skipDelayed) =>
+        advertised && skipDelayed && remote is IPEndPoint peer && IPAddress.IsLoopback(peer.Address)
+        && ControllerFeedbackClock.TryGetTimestampMicroseconds(out _);
+
+    // Call after CRC and sequence verification. A missing host clock preserves
+    // the media. Never infer a frame's age from socket size or arrival bursts.
+    internal static ViiperMediaTiming Decode(ref byte type, byte[] frame, ref int length, ulong now,
+        ref ulong discardBeforeUs)
+    {
+        const int trailerLength = 16;
+        if (type is not (0x86 or 0x87)) return default;
+        if (length < trailerLength || length > frame.Length)
+            throw new IOException("VIIPER timed media has no complete timing trailer.");
+        length -= trailerLength;
+        type = type == 0x86 ? (byte)0x83 : (byte)0x84;
+        if (type == 0x84 ? length != ViiperOutDevice.DualSenseCombinedExtendedFeedbackLength :
+            !ViiperOutDevice.TryGetAtomicAudioHapticsLayout(frame, length,
+                out _, out _, out _, out int pcm) || pcm != StereoPcmBytes)
+            throw new IOException("Invalid VIIPER timed DualSense media layout.");
+        ulong queued = BinaryPrimitives.ReadUInt64LittleEndian(frame.AsSpan(length));
+        ulong sent = BinaryPrimitives.ReadUInt64LittleEndian(frame.AsSpan(length + 8));
+        if (queued == 0 || sent < queued || now < sent) return default;
+        // Only blocks already old at the moment of detection can be skipped.
+        // Do not require future frames to beat the recovery window.
+        if (now - queued >= MaximumAgeUs)
+            discardBeforeUs = now - RecoveryWindowUs;
+        return new((int)Math.Min(sent - queued, int.MaxValue),
+            (int)Math.Min(now - sent, int.MaxValue), queued < discardBeforeUs, true);
+    }
+}

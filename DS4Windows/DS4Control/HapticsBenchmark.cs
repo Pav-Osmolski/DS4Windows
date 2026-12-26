@@ -183,9 +183,12 @@ internal sealed partial class HapticsTimingTrace
         int pressure = Get(Stage.BluetoothBackpressure).Length;
         int rejects = Get(Stage.BluetoothRearPublished).Count(x => x.D == 0);
         int bypassed = Get(Stage.RearQueue).Sum(x => x.B);
+        var ages = Get(Stage.ViiperMediaAge);
+        var waits = Get(Stage.ViiperCommandWait);
+        bool recoveryAborted = ages.Any(r => r.D == 3);
         bool stop = failed || mismatch || errors > 0 || lostEvents > 0 || counters.MicDrops != 0 ||
             counters.Speaker != 0 || rejects != 0;
-        bool review = counters.Retired != 0 || gaps + breaks + pressure > 0 || counters.Rejected != 0 || emptySamples != 0 ||
+        bool review = ages.Any(r => r.D != 0) || counters.Retired != 0 || gaps + breaks + pressure > 0 || counters.Rejected != 0 || emptySamples != 0 ||
             queueAge.Any(ms => ms > DualSenseRealtimeHapticsSharedRing.RecoveryTargetMilliseconds) ||
             handoffs.Any(ms => ms > DualSenseRealtimeHapticsSharedRing.RecoveryTargetMilliseconds);
         string assessment = failed ? "playback failed" : mismatch ? "unverified depth" :
@@ -201,8 +204,30 @@ internal sealed partial class HapticsTimingTrace
             Number(Median(rearArrival)), Number(Median(queueAge)), queueAge.Length > 0 ? Number(queueAge.Max()) : "",
             Number(bufferMedian), buffer.Length > 0 ? emptySamples.ToString(CultureInfo.InvariantCulture) : "", assessment);
         details.AppendLine($"Transport checks: {assessment}. HID failures {errors}, rejected grip blocks {rejects}, dropped trace rows {lostEvents}.");
+        if (waits.Length > 0)
+            details.AppendLine($"The reader waited for native command space {waits.Length} times. Longest wait {Number(waits.Max(r => Delta(r.Timestamp, r.RelatedTimestamp)))} ms.");
         if (bt)
         {
+            if (ages.Length == 0)
+                details.AppendLine("No VIIPER media timestamps received. Backlog recovery was inactive.");
+            else
+            {
+                details.AppendLine(viiperRecoverySlot >= 0 ? "VIIPER backlog recovery test enabled." :
+                    "VIIPER timing recorded without changing playback.");
+                foreach (int kind in new[] { 0x84, 0x83 })
+                {
+                    var lane = ages.Where(r => r.A == kind).ToArray();
+                    if (lane.Length == 0) continue;
+                    string label = kind == 0x84 ? "grip" : "speaker";
+                    details.AppendLine($"VIIPER {label} blocks {lane.Length}. Median queue wait {Median(lane.Select(r => (double)r.B)):F0} us, " +
+                        $"median write to read {Median(lane.Select(r => (double)r.C)):F0} us. " +
+                        $"Oldest block {Number(lane.Max(r => ((double)r.B + r.C) / 1000))} ms. " +
+                        $"Would skip {lane.Count(r => r.D == 1)}, skipped {lane.Count(r => r.D == 2)}, " +
+                        $"kept after suspension {lane.Count(r => r.D == 3)}.");
+                }
+                if (recoveryAborted)
+                    details.AppendLine("Recovery suspended for the rest of the capture to avoid prolonged silence.");
+            }
             details.AppendLine($"Requested byte 9: {requested}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
             if (rearArrival.Count > 0)
                 details.AppendLine($"Virtual endpoint to first active VIIPER grip block, median {Number(Median(rearArrival))} ms.");
