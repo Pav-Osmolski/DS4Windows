@@ -467,6 +467,12 @@ response. This applies to ordinary game motor feedback. Native DualSense
 haptics, Nintendo HD rumble, adaptive triggers and battery alerts use separate
 paths. A game using native haptics can feel different from the test pulse.
 
+With **DualShock 4** output, a short hit and its stop can arrive together.
+If **Minimum pulse** or **Fade-out** is enabled, DS4Windows keeps the
+recent hit for each motor so the timing settings can take effect. Start
+with an **80 ms** minimum if you feel long vibrations but miss brief ones.
+If only the editor test works, [check the game's feedback](troubleshooting.md#the-rumble-test-works-but-the-game-is-silent).
+
 ### DualShock 3 output pressure
 
 Choose **DualShock 3** as the emulated controller. Open **Axis Config >

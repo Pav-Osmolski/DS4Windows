@@ -9,15 +9,17 @@ internal sealed class ViiperFeedbackPathDiagnostics
 {
     private long controls, speaker, atomic, rear, microphone, other;
     private long nonzeroMotorRequests, nonzeroRearRequests, nonzeroSpeakerPackets;
+    private long nonzeroMotorSubmissions;
     private long lastGame, lastMedia, lastLog;
-    internal bool Observe(bool verbose, byte type, long now, ReadOnlySpan<byte> payload = default, bool dualSense = false)
+    internal bool Observe(bool verbose, byte type, long now, ReadOnlySpan<byte> payload = default,
+        ViiperVirtualDeviceType? output = null)
     {
         if (!verbose) return false;
         // Inspect known source formats only; these are requests, not proof of
         // physical delivery. Never scan encoded Opus bytes as actuator samples.
         if (type == 0x82 && ContainsNonzero(payload)) Interlocked.Increment(ref nonzeroSpeakerPackets);
-        if (dualSense && type == 0x81 && payload.Length >= 76 && payload[28] == 0x02 &&
-            (payload[29] & 0x03) != 0 && (payload[31] != 0 || payload[32] != 0))
+        bool dualSense = output is ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge;
+        if (type == 0x81 && HasMotorRequest(output, payload))
             Interlocked.Increment(ref nonzeroMotorRequests);
         if (dualSense && type == 0x84 && payload.Length == 474 && payload[76] == 0x36 &&
             payload[152] == 0x92 && payload[153] == 64 && ContainsNonzero(payload.Slice(154, 64)))
@@ -33,6 +35,26 @@ internal sealed class ViiperFeedbackPathDiagnostics
         }
         return TrySchedule(now);
     }
+
+    private static bool HasMotorRequest(ViiperVirtualDeviceType? output, ReadOnlySpan<byte> data) =>
+        output switch
+        {
+            ViiperVirtualDeviceType.Xbox360 or ViiperVirtualDeviceType.DualShock3 =>
+                data.Length == 2 && (data[0] | data[1]) != 0,
+            ViiperVirtualDeviceType.DualShock4 => data.Length == 7 && (data[0] | data[1]) != 0,
+            ViiperVirtualDeviceType.GameCube => data.Length == 34 && data[32] == 4 && data[0] != 0,
+            ViiperVirtualDeviceType.XboxOne => ControllerFeedbackFrame.TryReadFrom(data, out var frame) &&
+                frame.Command == ControllerFeedbackCommand.Apply && (frame.BodyLow | frame.BodyHigh) != 0,
+            // The compact formats lack an embedded native report. In
+            // extended frames those bytes may be cached alongside a new LED
+            // or audio command, so use the native report's motor flags.
+            ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge =>
+                data.Length is 6 or 28 ? (data[0] | data[1]) != 0 :
+                data.Length >= 76 && data[28] == 2 && (data[29] & 3) != 0 && (data[31] | data[32]) != 0,
+            _ => false
+        };
+
+    internal void ObserveMotorSubmission() => Interlocked.Increment(ref nonzeroMotorSubmissions);
     internal bool TrySchedule(long now)
     {
         long previous = Interlocked.Read(ref lastLog);
@@ -40,7 +62,7 @@ internal sealed class ViiperFeedbackPathDiagnostics
             Interlocked.CompareExchange(ref lastLog, now, previous) == previous;
     }
     internal string Format(long now) => FormattableString.Invariant(
-        $"verboseObservations: controlFrames={Interlocked.Read(ref controls)} speakerFrames={Interlocked.Read(ref speaker)} atomicFrames={Interlocked.Read(ref atomic)} rearHapticsFrames={Interlocked.Read(ref rear)} microphoneStateFrames={Interlocked.Read(ref microphone)} otherFrames={Interlocked.Read(ref other)} nonzeroMotorRequests={Interlocked.Read(ref nonzeroMotorRequests)} nonzeroRearRequests={Interlocked.Read(ref nonzeroRearRequests)} nonzeroSpeakerPackets={Interlocked.Read(ref nonzeroSpeakerPackets)} lastControlAgeMs={Age(now, Interlocked.Read(ref lastGame)):F0} lastMediaAgeMs={Age(now, Interlocked.Read(ref lastMedia)):F0}");
+        $"verboseObservations: controlFrames={Interlocked.Read(ref controls)} speakerFrames={Interlocked.Read(ref speaker)} atomicFrames={Interlocked.Read(ref atomic)} rearHapticsFrames={Interlocked.Read(ref rear)} microphoneStateFrames={Interlocked.Read(ref microphone)} otherFrames={Interlocked.Read(ref other)} nonzeroMotorRequests={Interlocked.Read(ref nonzeroMotorRequests)} nonzeroMotorSubmissions={Interlocked.Read(ref nonzeroMotorSubmissions)} nonzeroRearRequests={Interlocked.Read(ref nonzeroRearRequests)} nonzeroSpeakerPackets={Interlocked.Read(ref nonzeroSpeakerPackets)} lastControlAgeMs={Age(now, Interlocked.Read(ref lastGame)):F0} lastMediaAgeMs={Age(now, Interlocked.Read(ref lastMedia)):F0}");
     private static bool ContainsNonzero(ReadOnlySpan<byte> bytes)
     {
         foreach (byte value in bytes) if (value != 0) return true;

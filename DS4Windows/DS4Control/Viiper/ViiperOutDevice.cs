@@ -4420,11 +4420,12 @@ namespace DS4Windows
                     bool dequeued = nativeCommand || feedbackDispatchBuffer
                         .TryDequeueOrderedControl(payload, out length,
                             out streamItemGeneration, out targetDeviceIndex);
+                    PendingDs4Rumble pendingRumble = default;
                     if (!dequeued)
                     {
                         dequeued = feedbackDispatchBuffer.TryTakeControl(
                             payload, out length, out streamItemGeneration,
-                            out targetDeviceIndex);
+                            out targetDeviceIndex, out pendingRumble);
                     }
 
                     if (!dequeued)
@@ -4437,7 +4438,7 @@ namespace DS4Windows
 
                     bool consumed = DispatchFeedbackControl(payload, length,
                         streamItemGeneration, targetDeviceIndex, generation,
-                        nativeOutputScratch, nativeContext);
+                        nativeOutputScratch, nativeContext, pendingRumble);
                     if (nativeCommand)
                     {
                         if (consumed)
@@ -4466,7 +4467,8 @@ namespace DS4Windows
         private bool DispatchFeedbackControl(byte[] payload, int length,
             long streamItemGeneration, int targetDeviceIndex,
             long dispatchGeneration, byte[] nativeOutputScratch,
-            ViiperNativeCommandContext nativeContext = default)
+            ViiperNativeCommandContext nativeContext = default,
+            PendingDs4Rumble pendingRumble = default)
         {
             if (!TryBeginFeedbackDispatchCallback(dispatchGeneration,
                     streamItemGeneration, targetDeviceIndex,
@@ -4486,9 +4488,10 @@ namespace DS4Windows
                             nativeContext, nativeOutputScratch)) return false;
                     }
                     else
-                        ApplyFeedback(payload, length, targetDeviceIndex,
+                        ApplyFeedbackCore(payload, length, targetDeviceIndex,
                             freshNativeOutput: true, nativeOutputScratch,
-                            nativeOutputStreamGeneration: streamItemGeneration);
+                            nativeOutputStreamGeneration: streamItemGeneration,
+                            pendingRumble);
                     Interlocked.Increment(ref feedbackControlDelivered);
                     return true;
                 }
@@ -6249,7 +6252,7 @@ namespace DS4Windows
                 diagnostics = Interlocked.CompareExchange(ref feedbackPathDiagnostics, created, null) ?? created;
             }
             long now = Stopwatch.GetTimestamp();
-            if (!(frameType.HasValue ? diagnostics.Observe(true, frameType.Value, now, payload, IsDualSenseType()) : diagnostics.TrySchedule(now))) return;
+            if (!(frameType.HasValue ? diagnostics.Observe(true, frameType.Value, now, payload, viiperType) : diagnostics.TrySchedule(now))) return;
             var snapshot = (Owner: this, Diagnostics: diagnostics, Generation: Volatile.Read(ref streamGeneration));
             ThreadPool.QueueUserWorkItem(static data =>
             {
@@ -6261,9 +6264,14 @@ namespace DS4Windows
                 int index = Volatile.Read(ref owner.lastInputDeviceIndex);
                 string outputEnabled = index >= 0 && index < Global.EnableOutputDataToDS4.Length
                     ? Global.EnableOutputDataToDS4[index].ToString() : "unbound";
+                string rumble = "";
+                var controllers = Program.rootHub?.DS4Controllers;
+                if (controllers != null && index >= 0 && index < controllers.Length &&
+                    controllers[index] is { } pad && Global.RumbleResponse[index] is { } settings)
+                    rumble = $" physical={pad.DeviceType}/{pad.ConnectionType} rumbleBoost={Global.getRumbleBoost(index)}% weakBoost={settings.Lift}% minimumMs={settings.MinimumMs} fadeMs={settings.FadeMs} controlCoalesced={owner.feedbackDispatchBuffer.ControlCoalesced}";
                 AppLogger.LogToGui($"VIIPER feedback path ({owner.viiperType}, controller {Volatile.Read(ref owner.lastInputDeviceIndex) + 1}, stream {data.Generation}): " +
                     data.Diagnostics.Format(Stopwatch.GetTimestamp()) +
-                    $" outputDataEnabled={outputEnabled}" +
+                    $" outputDataEnabled={outputEnabled}{rumble}" +
                     $" controlCallbacksDelivered={Interlocked.Read(ref owner.feedbackControlDelivered)} speakerCallbacksDelivered={Interlocked.Read(ref owner.feedbackSpeakerDelivered)} controlStale={Interlocked.Read(ref owner.feedbackControlStale)} controlCallbackFailures={Interlocked.Read(ref owner.feedbackControlCallbackFailures)} speakerCallbackFailures={Interlocked.Read(ref owner.feedbackSpeakerCallbackFailures)}. " +
                     "0x85 is microphone-interface status, not game haptics. Callback delivery is not physical actuator acknowledgement; ages of -1 mean not observed while verbose was enabled.", false);
                 }
@@ -6479,6 +6487,10 @@ namespace DS4Windows
                             throw new IOException(
                                 "DS4Windows rejected an overlapping or invalid canonical Xbox One feedback value; the one-shot persona was retired.");
                         }
+                        // Classify canonical Xbox frames as control, never as
+                        // Sony's 0x83 audio. Enqueue the time-sensitive ACK work first.
+                        ObserveFeedbackPath(ViiperStreamFrameOutputState,
+                            framedPayload.AsSpan(0, payloadLength));
                     }
                     else if (activeStreamSupportsDirectSpeaker)
                     {
@@ -6531,7 +6543,8 @@ namespace DS4Windows
                                     feedbackDispatchBuffer.QueueControl(
                                         framedPayload, payloadLength,
                                         readStreamGeneration,
-                                        targetDeviceIndex);
+                                        targetDeviceIndex, CapturePendingDs4Rumble(
+                                            framedPayload, payloadLength, targetDeviceIndex));
                                 if (queued)
                                 {
                                     feedbackControlSignal.Set();
@@ -7006,7 +7019,13 @@ namespace DS4Windows
             int expectedDeviceIndex = -1,
             bool freshNativeOutput = true,
             byte[] nativeOutputScratch = null,
-            long nativeOutputStreamGeneration = 0)
+            long nativeOutputStreamGeneration = 0) =>
+            ApplyFeedbackCore(feedback, feedbackLength, expectedDeviceIndex,
+                freshNativeOutput, nativeOutputScratch, nativeOutputStreamGeneration, default);
+
+        internal void ApplyFeedbackCore(byte[] feedback, int feedbackLength,
+            int expectedDeviceIndex, bool freshNativeOutput, byte[] nativeOutputScratch,
+            long nativeOutputStreamGeneration, in PendingDs4Rumble pendingRumble)
         {
             // Edge profile-preview/extension commands authorize data beyond
             // the common 48-byte native prefix carried by older V5 brokers.
@@ -7127,7 +7146,8 @@ namespace DS4Windows
                 case ViiperVirtualDeviceType.DualShock4:
                     if (feedbackLength >= 7)
                     {
-                        SetGameRumble(device, feedback[1], feedback[0], deviceIndex);
+                        SetGameRumble(device, feedback[1], feedback[0], deviceIndex,
+                            pending: pendingRumble);
                         ApplyGameRumbleTriggerVibration(device, deviceIndex,
                             feedback[0], feedback[1]);
                         if (ShouldApplyGameLightbar(deviceIndex))

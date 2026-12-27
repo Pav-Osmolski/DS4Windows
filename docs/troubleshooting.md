@@ -169,6 +169,28 @@ To navigate the overlay with a virtual controller, use **Profile Editor → Adva
 
 Check ordinary input first. Confirm the game supports the selected output and feedback feature, then relaunch it if you changed emulation. Test game-authored trigger effects with local **Trigger Lab** overrides off. Compare native game haptics and **Audio Haptics** separately. [Controller audio](controller-audio.md) · [Hardware and connection limits](controller-compatibility.md)
 
+### The rumble test works but the game is silent
+
+**Test a weak hit** sends a local pulse to your controller. The game sends
+its effects through the emulated controller. Check vibration in the game,
+**Send game feedback to physical controller** in the active profile and
+rumble strength. Reconnect after changing feedback settings and launch
+the game again with the same emulated controller.
+
+For a comparison, set the three [Rumble response](profile-editor.md#rumble-response)
+controls to zero. Repeat a known in-game effect, then try just **Minimum
+pulse** at **80 ms**. If the problem persists, enable **Verbose logging**,
+repeat the effect several times over at least 35 seconds and turn logging
+off again. Include the controller model, USB or Bluetooth, emulated
+controller, game, profile and approximate time of the effect in your report.
+
+In the log, compare successive feedback summaries. `nonzeroMotorRequests`
+counts recognised motor requests from the virtual controller.
+`nonzeroMotorSubmissions` counts nonzero ordinary rumble commands passed
+on for strength adjustment. A timed release can send several commands
+for one request. Neither counter confirms physical vibration. Native
+audio haptics and trigger effects use separate paths.
+
 ### Game audio goes silent when the virtual controller appears
 
 Use **Sound settings** in the header to restore your usual Windows playback device. In **Overview → Output levels & processing**, **Windows audio output** shows the current selection. If you want sound through the controller, enable **Stream audio to controller** and check its source and routing.
