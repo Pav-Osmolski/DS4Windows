@@ -7010,6 +7010,18 @@ Le backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initialisation de {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows est arrêté</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Sélectionnez « {0} » en bas à droite pour utiliser vos manettes via DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Détection Bluetooth des manettes Switch 2</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Rechercher les manettes Switch 2 Pro, Joy-Con 2 et GameCube. Arrêtez puis démarrez DS4Windows pour appliquer la modification.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>La détection Bluetooth des manettes Switch 2 est désactivée dans les options des périphériques.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Le Bluetooth est désactivé. Activez-le pour lancer la détection.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Prise en charge de la manette GameCube</value>
   </data>

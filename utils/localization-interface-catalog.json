@@ -11387,5 +11387,17 @@
     "files": [
       "DS4Windows/DS4Forms/MainWindow.xaml.cs"
     ]
+  },
+  "UI_3292E2870861036F": {
+    "source": "Switch 2 Bluetooth discovery is disabled in Device Options.",
+    "files": [
+      "DS4Windows/DS4Forms/ViewModels/Switch2BluetoothDiscoveryPresentation.cs"
+    ]
+  },
+  "UI_EDAFEC601CE0FDBD": {
+    "source": "Bluetooth is off. Turn it on to start discovery.",
+    "files": [
+      "DS4Windows/DS4Forms/ViewModels/Switch2BluetoothDiscoveryPresentation.cs"
+    ]
   }
 }

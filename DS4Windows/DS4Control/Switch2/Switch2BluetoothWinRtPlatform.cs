@@ -21,6 +21,7 @@ using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.Advertisement;
 using Windows.Devices.Bluetooth.GenericAttributeProfile;
 using Windows.Storage.Streams;
+using Windows.Devices.Radios;
 
 namespace DS4Windows.Switch2;
 
@@ -33,12 +34,60 @@ namespace DS4Windows.Switch2;
 internal sealed class Switch2BluetoothWinRtPlatform :
     ISwitch2BluetoothWindowsPlatform
 {
+    internal static bool IsRadioOff(RadioState state) =>
+        state is RadioState.Off or RadioState.Disabled;
+
     internal static async ValueTask<byte[]> GetDefaultHostAddressAsync(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, Action<bool> reportPowerWait)
     {
         BluetoothAdapter adapter = await BluetoothAdapter.GetDefaultAsync().
             AsTask(cancellationToken).ConfigureAwait(false);
-        ulong address = adapter?.BluetoothAddress ?? 0;
+        if (adapter == null || !adapter.IsLowEnergySupported || !adapter.IsCentralRoleSupported)
+            return null;
+
+        // An adapter can still have an address while the Windows switch is
+        // off. Do not request radio access, change its state, or poll for it.
+        Radio radio;
+        try
+        {
+            radio = await adapter.GetRadioAsync().AsTask(cancellationToken).ConfigureAwait(false);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Some desktops permit BLE scanning but not reading radio state.
+            radio = null;
+        }
+
+        if (radio != null && IsRadioOff(radio.State))
+        {
+            var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            void OnChanged(Radio sender, object _)
+            {
+                try
+                {
+                    if (sender.State == RadioState.On)
+                        ready.TrySetResult();
+                }
+                catch (Exception ex) { ready.TrySetException(ex); }
+            }
+
+            reportPowerWait(true);
+            radio.StateChanged += OnChanged;
+            try
+            {
+                OnChanged(radio, null); // Cover power-on during handler registration.
+                await ready.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+            }
+            finally { radio.StateChanged -= OnChanged; }
+            cancellationToken.ThrowIfCancellationRequested();
+            reportPowerWait(false);
+            // A replacement adapter may now be the default.
+            adapter = await BluetoothAdapter.GetDefaultAsync().AsTask(cancellationToken).ConfigureAwait(false);
+            if (adapter == null || !adapter.IsLowEnergySupported || !adapter.IsCentralRoleSupported)
+                return null;
+        }
+
+        ulong address = adapter.BluetoothAddress;
         if (address == 0 || (address & 0xFFFF000000000000UL) != 0)
         {
             return null;

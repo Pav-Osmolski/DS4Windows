@@ -7010,6 +7010,18 @@ Varmuuskopiointi : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Alustetaan laitetta {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows on pysäytetty</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Valitse oikeasta alakulmasta {0}, jos haluat käyttää ohjaimia DS4Windowsin kautta.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 -ohjainten Bluetooth-haku</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Etsi Switch 2 Pro-, Joy-Con 2- ja GameCube-ohjaimia. Ota muutos käyttöön pysäyttämällä ja käynnistämällä DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Switch 2 -ohjainten Bluetooth-haku on poistettu käytöstä laiteasetuksissa.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth ei ole käytössä. Ota se käyttöön aloittaaksesi haun.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube-ohjaimen tuki</value>
   </data>

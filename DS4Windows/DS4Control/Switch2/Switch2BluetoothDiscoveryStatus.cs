@@ -18,6 +18,8 @@ internal enum Switch2BluetoothDiscoveryState : byte
     Interrupted,
     Stopping,
     CleanupFailed,
+    Disabled,
+    WaitingForRadio,
 }
 
 /// <summary>
@@ -54,6 +56,16 @@ internal sealed class Switch2BluetoothDiscoveryStartupState
         var starting = new Switch2BluetoothDiscoveryStatus(Switch2BluetoothDiscoveryState.Starting);
         Volatile.Write(ref current, starting);
         return starting;
+    }
+
+    // Stop and a subsequent Start own distinct attempts. A late power event
+    // must never replace the status of a newer service generation.
+    internal void ReportPowerWait(ref Switch2BluetoothDiscoveryStatus attempt, bool waiting)
+    {
+        var next = new Switch2BluetoothDiscoveryStatus(waiting ?
+            Switch2BluetoothDiscoveryState.WaitingForRadio : Switch2BluetoothDiscoveryState.Starting);
+        if (ReferenceEquals(Interlocked.CompareExchange(ref current, next, attempt), attempt))
+            attempt = next;
     }
 
     internal bool TryComplete(Switch2BluetoothDiscoveryStatus exactStarting,

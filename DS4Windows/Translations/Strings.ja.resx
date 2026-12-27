@@ -6987,6 +6987,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} を初期化しています…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows は停止しています</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>DS4Windows でコントローラーを使うには、右下の「{0}」を選択してください。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 の Bluetooth 検出</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Switch 2 Pro、Joy-Con 2、GameCube コントローラーを検索します。適用するには DS4Windows を停止してから開始してください。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>デバイスオプションで Switch 2 の Bluetooth 検出が無効になっています。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth がオフです。オンにすると検出が始まります。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube コントローラーのサポート</value>
   </data>

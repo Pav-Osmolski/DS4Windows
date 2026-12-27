@@ -6983,6 +6983,18 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Ініціалізація пристрою {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows зупинено</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Виберіть «{0}» у правому нижньому куті, щоб користуватися контролерами через DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Пошук Switch 2 через Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Шукати контролери Switch 2 Pro, Joy-Con 2 і GameCube. Щоб застосувати зміни, зупиніть і запустіть DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Пошук Switch 2 через Bluetooth вимкнено в параметрах пристроїв.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth вимкнено. Увімкніть його, щоб почати пошук.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Підтримка контролера GameCube</value>
   </data>

@@ -6988,6 +6988,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Đang khởi tạo {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows đã dừng</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Chọn {0} ở góc dưới bên phải để sử dụng tay cầm qua DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Tìm Switch 2 qua Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Tìm tay cầm Switch 2 Pro, Joy-Con 2 và GameCube. Dừng và khởi động lại DS4Windows để áp dụng.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Tính năng tìm Switch 2 qua Bluetooth đã tắt trong tùy chọn thiết bị.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth đang tắt. Hãy bật để bắt đầu tìm kiếm.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Hỗ trợ tay cầm GameCube</value>
   </data>

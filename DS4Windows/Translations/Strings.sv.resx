@@ -6986,6 +6986,18 @@ och backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initierar {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows har stoppats</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Välj {0} längst ned till höger för att använda handkontroller via DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Sök efter Switch 2 via Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Sök efter Switch 2 Pro-, Joy-Con 2- och GameCube-kontroller. Stoppa och starta DS4Windows för att tillämpa ändringen.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Bluetooth-sökning efter Switch 2 är avstängd i enhetsalternativen.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth är avstängt. Slå på det för att börja söka.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Stöd för GameCube-handkontroll</value>
   </data>

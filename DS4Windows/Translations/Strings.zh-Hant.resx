@@ -6993,6 +6993,18 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>正在初始化 {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows 已停止</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>選取右下角的「{0}」，即可透過 DS4Windows 使用控制器。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>透過藍牙探索 Switch 2 控制器</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>搜尋 Switch 2 Pro、Joy-Con 2 和 GameCube 控制器。請停止並重新啟動 DS4Windows 以套用變更。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>已在裝置選項中停用 Switch 2 藍牙探索。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>藍牙已關閉。開啟藍牙即可開始搜尋。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>支援 GameCube 控制器</value>
   </data>

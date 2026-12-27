@@ -45,6 +45,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         public bool EnableJoyCon { get => serviceDeviceOpts.JoyConDeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.JoyCon, value); }
 
         public bool EnableDS3 { get => serviceDeviceOpts.DS3DeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.DualShock3, value); }
+        public bool EnableSwitch2BluetoothDiscovery
+        {
+            get => serviceDeviceOpts.Switch2BluetoothDiscoveryEnabled;
+            set => serviceDeviceOpts.Switch2BluetoothDiscoveryEnabled = value;
+        }
+
         public bool EnableGameCube { get => serviceDeviceOpts.GameCubeDeviceOpts.Enabled; set => serviceDeviceOpts.SetManualSupport(ControllerSupportFamily.GameCube, value); }
 
         public event PropertyChangedEventHandler PropertyChanged;

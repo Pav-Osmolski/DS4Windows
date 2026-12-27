@@ -7010,6 +7010,18 @@ Sokongan : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Memulakan {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows dihentikan</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Pilih {0} di penjuru kanan bawah untuk menggunakan pengawal melalui DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Pengesanan Switch 2 melalui Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Cari pengawal Switch 2 Pro, Joy-Con 2 dan GameCube. Hentikan dan mulakan semula DS4Windows untuk menggunakan perubahan.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Pengesanan Switch 2 melalui Bluetooth dilumpuhkan dalam Pilihan Peranti.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth dimatikan. Hidupkan untuk memulakan pengesanan.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Sokongan alat kawalan GameCube</value>
   </data>

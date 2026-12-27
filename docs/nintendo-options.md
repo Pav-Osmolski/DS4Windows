@@ -10,6 +10,19 @@ add an optical sensor, motion sensor or headset port to a different physical pad
 
 ## Connect and pair
 
+On first launch, **Choose your controllers** includes **Switch 2 Bluetooth
+discovery**. This setting searches for Switch 2 Pro, Joy-Con 2 and Switch 2
+GameCube controllers over Bluetooth. It starts on by default, including after
+an upgrade. If you only use USB or other controllers, you can turn it off
+before choosing **Continue**.
+
+You can change it later in **Settings → Controllers → Device Options**, then
+select **Stop** and **Start**. **Automatically enable controller support** respects
+your choice. USB discovery, original Switch controller support and emulated
+outputs stay available.
+If Windows Bluetooth is off at startup, discovery waits until you turn it on.
+DS4Windows never switches the radio on for you.
+
 For Switch 2 Pro and the official wireless GameCube Controller for Switch 2, use USB or **Settings → Controllers** Bluetooth discovery and
 association. Joy-Con 2 uses that Bluetooth setup. Hold the controller's sync
 button until its lights flash, refresh discovery, select it and choose

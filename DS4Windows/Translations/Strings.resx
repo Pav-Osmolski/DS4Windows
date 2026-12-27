@@ -650,6 +650,18 @@ Disabled:
   <data name="ControllerSupportJoyCon" xml:space="preserve">
     <value>Joy-Con Support</value>
   </data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 Bluetooth discovery</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Look for Switch 2 Pro, Joy-Con 2 and GameCube controllers. Stop and start DS4Windows to apply.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Switch 2 Bluetooth discovery is disabled in Device Options.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth is off. Turn it on to start discovery.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube Support</value>
   </data>

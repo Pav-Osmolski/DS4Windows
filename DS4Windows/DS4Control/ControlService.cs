@@ -2533,6 +2533,13 @@ namespace DS4Windows
         {
             switch2BluetoothStartupCancellation?.Cancel();
             switch2BluetoothStartupCancellation?.Dispose();
+            switch2BluetoothStartupCancellation = null;
+            if (!deviceOptions.Switch2BluetoothDiscoveryEnabled)
+            {
+                switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);
+                return;
+            }
+
             var cancellation = new CancellationTokenSource();
             switch2BluetoothStartupCancellation = cancellation;
             Switch2BluetoothDiscoveryStatus starting = switch2BluetoothDiscoveryStartupState.Begin();
@@ -2548,7 +2555,8 @@ namespace DS4Windows
             try
             {
                 byte[] hostAddress = await Switch2BluetoothWinRtPlatform.
-                    GetDefaultHostAddressAsync(exactCancellation.Token).
+                    GetDefaultHostAddressAsync(exactCancellation.Token, waiting =>
+                        switch2BluetoothDiscoveryStartupState.ReportPowerWait(ref exactStartingStatus, waiting)).
                     ConfigureAwait(false);
                 if (exactCancellation.IsCancellationRequested)
                     return;
@@ -2556,7 +2564,7 @@ namespace DS4Windows
                 {
                     switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
                         Switch2BluetoothDiscoveryState.Unavailable);
-                    StartupDiag("Switch 2 Bluetooth discovery unavailable because Windows reported no default Bluetooth adapter");
+                    StartupDiag("Switch 2 Bluetooth discovery unavailable because Windows reported no usable Bluetooth LE adapter");
                     return;
                 }
 
@@ -2591,8 +2599,10 @@ namespace DS4Windows
             }
             catch (Exception exception)
             {
-                switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
-                    Switch2BluetoothDiscoveryState.StartFailed);
+                if (exactCancellation.IsCancellationRequested ||
+                    !switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
+                        Switch2BluetoothDiscoveryState.StartFailed))
+                    return;
                 StartupDiag($"Switch 2 Bluetooth discovery startup failed: {exception.GetType().Name}");
                 LogDebug("Switch 2 Bluetooth discovery could not start.", true);
             }

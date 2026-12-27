@@ -7154,6 +7154,18 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>正在初始化 {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows 已停止</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>选择右下角的“{0}”，即可通过 DS4Windows 使用控制器。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>通过蓝牙发现 Switch 2 控制器</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>搜索 Switch 2 Pro、Joy-Con 2 和 GameCube 控制器。请停止并重新启动 DS4Windows 以应用更改。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>已在设备选项中禁用 Switch 2 蓝牙发现。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>蓝牙已关闭。开启蓝牙即可开始搜索。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>支持 GameCube 手柄</value>
   </data>

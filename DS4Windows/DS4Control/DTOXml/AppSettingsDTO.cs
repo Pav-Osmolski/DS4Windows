@@ -1179,6 +1179,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             DeviceOptions = new InputDeviceOptions()
             {
                 AutomaticallyEnableControllerSupport = source.deviceOptions.AutomaticallyEnableControllerSupport,
+                Switch2BluetoothDiscoveryEnabled = source.deviceOptions.Switch2BluetoothDiscoveryEnabled,
                 BluetoothIdleShutdown = source.deviceOptions.BluetoothIdleShutdown,
                 ManuallyDisabledSupport = source.deviceOptions.ManuallyDisabledSupport,
                 DS4SupportSettings = new DS4SupportSettingsGroup()
@@ -1339,6 +1340,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
             destination.deviceOptions.DS4DeviceOpts.Enabled = DeviceOptions.DS4SupportSettings.Enabled;
             destination.deviceOptions.AutomaticallyEnableControllerSupport = DeviceOptions.AutomaticallyEnableControllerSupport;
+            destination.deviceOptions.Switch2BluetoothDiscoveryEnabled = DeviceOptions.Switch2BluetoothDiscoveryEnabled;
             destination.deviceOptions.BluetoothIdleShutdown = DeviceOptions.BluetoothIdleShutdown;
             destination.deviceOptions.ManuallyDisabledSupport = DeviceOptions.ManuallyDisabledSupport < 0
                 ? (int)DeviceOptions.GetLegacyExplicitOptOuts()
@@ -1402,6 +1404,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
     public class InputDeviceOptions
     {
         public bool AutomaticallyEnableControllerSupport { get; set; }
+        public bool Switch2BluetoothDiscoveryEnabled { get; set; } = true;
 
         internal BluetoothIdleShutdownPreference BluetoothIdleShutdown { get; set; } = new();
 

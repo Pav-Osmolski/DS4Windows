@@ -6985,6 +6985,18 @@ Das Backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} wird initialisiert…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows ist angehalten</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Wähle unten rechts „{0}“, um deine Controller über DS4Windows zu verwenden.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 über Bluetooth suchen</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Nach Controllern für Switch 2 Pro, Joy-Con 2 und GameCube suchen. Zum Übernehmen DS4Windows stoppen und starten.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Die Bluetooth-Suche für Switch 2 ist in den Geräteoptionen deaktiviert.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth ist ausgeschaltet. Schalte es ein, um die Suche zu starten.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube-Controller unterstützen</value>
   </data>

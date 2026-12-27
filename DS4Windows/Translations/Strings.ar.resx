@@ -6991,6 +6991,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>جارٍ تهيئة {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows متوقف</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>حدد {0} في الزاوية السفلية اليمنى لاستخدام وحدات التحكم عبر DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>اكتشاف أجهزة Switch 2 عبر Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>ابحث عن وحدات تحكم Switch 2 Pro وJoy-Con 2 وGameCube. أوقف DS4Windows ثم شغّله لتطبيق التغيير.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>تم تعطيل اكتشاف أجهزة Switch 2 عبر Bluetooth في خيارات الأجهزة.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>تم إيقاف Bluetooth. شغّله لبدء الاكتشاف.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>دعم وحدة تحكم GameCube</value>
   </data>

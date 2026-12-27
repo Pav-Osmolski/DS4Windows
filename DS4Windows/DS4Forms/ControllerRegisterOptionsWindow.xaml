@@ -157,6 +157,8 @@
                                   Style="{StaticResource DeviceOptionsToggle}" />
                         <CheckBox Content="{lex:Loc ControllerSupportJoyCon}" IsChecked="{Binding EnableJoyCon}" ToolTip="{lex:Loc ControllerSupportJoyConTip}"
                                   Style="{StaticResource DeviceOptionsToggle}" />
+                        <CheckBox Content="{lex:Loc Switch2BluetoothDiscovery}" IsChecked="{Binding EnableSwitch2BluetoothDiscovery}"
+                                  ToolTip="{lex:Loc Switch2BluetoothDiscoveryTip}" Style="{StaticResource DeviceOptionsToggle}" />
                         <CheckBox Content="{lex:Loc ControllerSupportGameCube}" IsChecked="{Binding EnableGameCube}" ToolTip="{lex:Loc ControllerSupportGameCubeTip}"
                                   Style="{StaticResource DeviceOptionsToggle}" />
 

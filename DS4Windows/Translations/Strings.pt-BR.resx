@@ -7015,6 +7015,18 @@ Backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicializando {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>O DS4Windows está parado</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Selecione '{0}' no canto inferior direito para usar seus controles pelo DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Detecção de Switch 2 por Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Procurar controles Switch 2 Pro, Joy-Con 2 e GameCube. Pare e inicie o DS4Windows para aplicar a alteração.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>A detecção de Switch 2 por Bluetooth está desativada nas opções do dispositivo.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>O Bluetooth está desligado. Ligue-o para iniciar a busca.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Suporte a GameCube</value>
   </data>

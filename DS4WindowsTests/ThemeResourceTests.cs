@@ -626,7 +626,8 @@ namespace DS4WindowsTests
                     if (useDarkTheme) application.Resources.MergedDictionaries.Add(dark);
                     var loggingSettings = (DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel)System.Runtime.CompilerServices.RuntimeHelpers
                         .GetUninitializedObject(typeof(DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel));
-                    var devices = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
+                    var options = new DS4Windows.ControlServiceDeviceOptions();
+                    var devices = new ControllerRegisterOptionsWindow(options, service, loggingSettings);
                     var detectedDevice = new DeviceOptionsTestController();
                     var pads = Enumerable.Range(0, 8).Select(_ =>
                         new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
@@ -661,7 +662,8 @@ namespace DS4WindowsTests
                         Assert.IsInstanceOfType<TextBlock>(supportOptions.Children[supportOptions.Children.IndexOf(autoSupport) - 1]);
                         var dsHidMiniHelp = (TextBlock)devices.FindName("dsHidMiniHelp");
                         Assert.AreEqual(Visibility.Visible, dsHidMiniHelp.Visibility);
-                        var firstLaunchOptions = new DS4Windows.ControlServiceDeviceOptions();
+                        var initialStore = new DS4Windows.BackingStore();
+                        var firstLaunchOptions = initialStore.deviceOptions;
                         var firstLaunch = new ControllerRegisterOptionsWindow(firstLaunchOptions, service, firstLaunch: true);
                         bool previousMoonlight = DS4Windows.Global.UseMoonlight;
                         try
@@ -688,10 +690,35 @@ namespace DS4WindowsTests
                             firstLaunchMoonlight.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)!previousMoonlight);
                             firstLaunchMoonlight.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
                             Assert.AreEqual(!previousMoonlight, DS4Windows.Global.UseMoonlight);
+                            var firstLaunchDiscovery = ((StackPanel)firstLaunchCard.Child).Children.OfType<CheckBox>()
+                                .Single(box => box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path ==
+                                    "EnableSwitch2BluetoothDiscovery");
+                            Assert.AreEqual(Visibility.Visible, firstLaunchDiscovery.Visibility);
+                            Assert.IsTrue(firstLaunchDiscovery.IsChecked == true);
+                            firstLaunchDiscovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)false);
+                            firstLaunchDiscovery.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
+                            Assert.IsFalse(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
                             var firstLaunchAutoSupport = (CheckBox)firstLaunch.FindName("autoEnableControllerSupportCheckBox");
                             firstLaunchAutoSupport.IsChecked = true;
                             firstLaunchAutoSupport.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
                             Assert.IsTrue(firstLaunchOptions.AutomaticallyEnableControllerSupport);
+                            Assert.IsFalse(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
+
+                            // The first-run prompt is saved before the normal Device Options
+                            // window exists. Rebind from a fresh store just as on next launch.
+                            var saved = new DS4WinWPF.DS4Control.DTOXml.AppSettingsDTO();
+                            saved.MapFrom(initialStore);
+                            var restored = new DS4Windows.BackingStore();
+                            saved.MapTo(restored);
+                            var reopenedOptions = new ControllerRegisterOptionsWindow(restored.deviceOptions, service, loggingSettings);
+                            try
+                            {
+                                var card = (Border)reopenedOptions.FindName("controllerSupportCard");
+                                var restoredDiscovery = ((StackPanel)card.Child).Children.OfType<CheckBox>()
+                                    .Single(box => Equals(box.Content, firstLaunchDiscovery.Content));
+                                Assert.IsTrue(restoredDiscovery.IsChecked == false);
+                            }
+                            finally { reopenedOptions.Close(); }
                         }
                         finally
                         {
@@ -726,7 +753,17 @@ namespace DS4WindowsTests
                             "The default window size must include the controller and diagnostics options without scrolling.");
                         var optionCheckBoxes = ThemeConsistencyValidation.Visuals((FrameworkElement)devices.Content)
                             .OfType<CheckBox>().Where(checkBox => checkBox.Visibility == Visibility.Visible).ToArray();
-                        Assert.HasCount(11, optionCheckBoxes);
+                        Assert.HasCount(12, optionCheckBoxes);
+                        var discovery = optionCheckBoxes.Single(box =>
+                            box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path == "EnableSwitch2BluetoothDiscovery");
+                        Assert.AreEqual("Switch 2 Bluetooth discovery", discovery.Content);
+                        Assert.IsTrue(discovery.IsChecked == true);
+                        foreach (bool enabled in new[] { false, true })
+                        {
+                            discovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)enabled);
+                            discovery.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
+                            Assert.AreEqual(enabled, options.Switch2BluetoothDiscoveryEnabled);
+                        }
                         foreach (var checkBox in optionCheckBoxes)
                             Assert.IsFalse(string.IsNullOrWhiteSpace(checkBox.ToolTip?.ToString()),
                                 $"Device Options checkbox '{checkBox.Content}' must have a tooltip.");
