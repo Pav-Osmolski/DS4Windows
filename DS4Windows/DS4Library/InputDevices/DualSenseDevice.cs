@@ -1118,6 +1118,14 @@ namespace DS4Windows.InputDevices
         }
         internal bool BluetoothAudioLifecycleTransitioning =>
             Volatile.Read(ref bluetoothAudioLifecycleTransitioning) != 0;
+        internal long BluetoothSpeakerDeadlineQpc
+        {
+            get
+            {
+                lock (bluetoothAudioPacerLock)
+                    return bluetoothAudioPacer?.NextSpeakerDeadlineQpc ?? 0;
+            }
+        }
         public long BluetoothAudioPacerPresentedReports
         {
             get
@@ -3966,10 +3974,14 @@ namespace DS4Windows.InputDevices
                 // same pending state. Compare each side with its most recent
                 // unclaimed command; never fold a real transition or other lane.
                 ReadOnlySpan<byte> prepared = new(report, offset, USB_OUTPUT_CHANGE_LENGTH);
-                if (ConnectionType == ConnectionType.USB && physicalOutputCommandCount > 1 &&
+                bool bluetooth = ConnectionType == ConnectionType.BT;
+                if (physicalOutputCommandCount > 1 &&
                     ReferenceEquals(repeatContext.Command.Target, this) && repeatContext.Producer != null &&
-                    DualSensePendingTriggerState.IsEligible(original) &&
-                    DualSensePendingTriggerState.IsEligible(prepared))
+                    (bluetooth
+                        ? DualSensePendingTriggerState.IsBluetoothState(original) &&
+                          DualSensePendingTriggerState.IsBluetoothState(prepared)
+                        : ConnectionType == ConnectionType.USB && DualSensePendingTriggerState.IsEligible(original) &&
+                          DualSensePendingTriggerState.IsEligible(prepared)))
                 {
                     byte underlayRemaining = (byte)(original[1] & 0x0C);
                     byte preparedRemaining = (byte)(prepared[1] & 0x0C);
@@ -3984,11 +3996,13 @@ namespace DS4Windows.InputDevices
                             prior.Command.BindingRevision != repeatContext.Command.BindingRevision ||
                             prior.Command.ProfileRevision != repeatContext.Command.ProfileRevision ||
                             prior.Command.PendingBoundaryRevision != repeatContext.Command.PendingBoundaryRevision ||
-                            prior.Command.RepeatBoundaryRevision != repeatContext.Command.RepeatBoundaryRevision ||
+                            (prior.Command.RepeatBoundaryRevision != repeatContext.Command.RepeatBoundaryRevision &&
+                                !(bluetooth && prior.Command.TriggerBoundaryRevision.HasValue &&
+                                  prior.Command.TriggerBoundaryRevision == repeatContext.Command.TriggerBoundaryRevision)) ||
                             physicalOutputRepeatLocalGenerations[index] != localGeneration ||
                             physicalOutputTriggerLabMasks[index] != preparedTriggerLabValidity ||
-                            !DualSensePendingTriggerState.MatchPrevious(original, physicalOutputUnderlaySlots[index], ref underlayRemaining) ||
-                            !DualSensePendingTriggerState.MatchPrevious(prepared, physicalOutputCommandSlots[index], ref preparedRemaining)) break;
+                            !DualSensePendingTriggerState.MatchPrevious(original, physicalOutputUnderlaySlots[index], ref underlayRemaining, bluetooth) ||
+                            !DualSensePendingTriggerState.MatchPrevious(prepared, physicalOutputCommandSlots[index], ref preparedRemaining, bluetooth)) break;
                         if (underlayRemaining != 0 || preparedRemaining != 0) continue;
                         nativeOutputRevision = physicalOutputCommandRevisions[pendingTailIndex];
                         nativeFeedbackDiagnostics.SuppressPendingRepeat();
@@ -5637,6 +5651,8 @@ namespace DS4Windows.InputDevices
 
                     if (HapticsTimingTrace.Active is { } motionTrace)
                     {
+                        if (conType == ConnectionType.BT)
+                            motionTrace.ObserveStick(physicalReadObservedAt, DeviceSlotNumber, cState.LX, cState.LY);
                         motionTrace.Record(physicalReadObservedAt, HapticsTimingTrace.Stage.ControllerMotion,
                             DeviceSlotNumber, BinaryPrimitives.ReadInt16LittleEndian(accel),
                             BinaryPrimitives.ReadInt16LittleEndian(accel.AsSpan(2)),

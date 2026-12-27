@@ -244,6 +244,48 @@ public sealed class DualSenseBluetoothNativeRateBudgetTests
         Assert.AreEqual((32, 0, 0, 0L), fixture.NativeOwnershipSnapshot());
     }
 
+    [TestMethod]
+    public void PendingHidWritesLeaveRoomForSpeakerFramesAndTheFinalStop()
+    {
+        using var fixture = new Fixture(realtimeCapacity: 32, writeSlotCount: 32);
+        var media = new FiniteMedia(fixture, 16);
+        var commands = Enumerable.Range(0, 32).Select(i => Command(i, stop: i == 31)).ToArray();
+        using var recording = new Recording(fixture);
+        fixture.Native.HoldAll = true;
+        foreach (var command in commands) fixture.ReceiveNativeCommand(command);
+        media.Refill();
+        fixture.StartAcknowledgements();
+        fixture.StartIdle();
+        try
+        {
+            // Withhold every completion for longer than the observed 211 ms.
+            // Without prioritisation, 32 writes fill the ring before all 16
+            // finite media frames are accepted and the missing frames stall.
+            Assert.IsTrue(SpinWait.SpinUntil(() =>
+                fixture.Native.Reports.Count(r => r[0] == 0x36) == 16, 2500));
+            Thread.Sleep(220);
+        }
+        finally { fixture.Native.ReleaseAll(); }
+        Assert.IsTrue(SpinWait.SpinUntil(() => fixture.NativeOwnershipSnapshot().Admissions == 0, 3000));
+        fixture.Stop();
+        var writes = recording.Snapshot().Select(w => w.Report).ToArray();
+        media.AssertPresented(writes);
+        var ordered = writes.Where(HasTriggerCommand).ToArray();
+        Assert.AreEqual(commands.Length, ordered.Length);
+        for (int i = 0; i < commands.Length; i++) AssertCommand(commands[i], ordered[i]);
+        Assert.IsTrue(ordered.Any(r => r[0] == 0x36));
+    }
+
+    [TestMethod]
+    public void StandaloneBudgetAppliesOnlyToRecentMixedTraffic()
+    {
+        long at = Stopwatch.Frequency;
+        Assert.IsTrue(DualSenseBluetoothRealtimeWriter.HasStandaloneRoom(32, 0, at));
+        Assert.IsTrue(DualSenseBluetoothRealtimeWriter.HasStandaloneRoom(3, at, at));
+        Assert.IsFalse(DualSenseBluetoothRealtimeWriter.HasStandaloneRoom(4, at, at));
+        Assert.IsTrue(DualSenseBluetoothRealtimeWriter.HasStandaloneRoom(4, at, at + Stopwatch.Frequency * 32 / 1000));
+    }
+
     private static void WaitForSourceDeadline(long deadline)
     {
         while (Stopwatch.GetTimestamp() < deadline)

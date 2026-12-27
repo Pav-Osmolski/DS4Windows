@@ -14,6 +14,7 @@ internal readonly record struct ViiperReadTiming(uint Frame, long Start, long He
 }
 
 internal readonly record struct ViiperWriteTiming(uint Frame, int PrepareUs, int WriteUs);
+internal readonly record struct ViiperControlWindow(uint Frame, int Count, int LeadUs, int WriteUs);
 
 // Opt-in v5 variant for two replaceable DualSense media lanes on this PC.
 // Control, microphone events and the input path keep their original format.
@@ -21,8 +22,10 @@ internal readonly record struct ViiperMediaTiming(int QueueUs, int TransportUs, 
 {
     internal const string Option = "media-qpc-v1";
     internal const string DetailedOption = "media-qpc-io-v1";
+    internal const string MixedOption = "media-qpc-mixed-v1";
     internal ViiperReadTiming Read { get; init; }
     internal ViiperWriteTiming? PreviousWrite { get; init; }
+    internal ViiperControlWindow? ControlWindow { get; init; }
     internal const ulong MaximumAgeUs = 100_000;
     // After a confirmed stall keep the most recent three grip blocks.
     // This is a one-time cutoff, independent of controller playback depth.
@@ -43,6 +46,25 @@ internal readonly record struct ViiperMediaTiming(int QueueUs, int TransportUs, 
         device.ValueKind == JsonValueKind.Object &&
         device.TryGetProperty("localMediaIO", out JsonElement io) &&
         io.ValueKind == JsonValueKind.String && io.GetString() == DetailedOption;
+
+    internal static bool AdvertisesMixedIO(JsonElement device) =>
+        AdvertisesIO(device) && device.TryGetProperty("localMixedIO", out JsonElement mixed) &&
+        mixed.ValueKind == JsonValueKind.String && mixed.GetString() == MixedOption;
+
+    // Only the negotiated mixed variant appends the slowest intervening
+    // native write to a timed media packet. Control packets never change.
+    internal static ViiperControlWindow? ReadControlWindow(byte[] frame, ref int length)
+    {
+        if (length < 28 + 16 || length > frame.Length)
+            throw new IOException("Incomplete VIIPER control timing trailer.");
+        length -= 16;
+        ReadOnlySpan<byte> data = frame.AsSpan(length, 16);
+        int count = BinaryPrimitives.ReadInt32LittleEndian(data);
+        int lead = BinaryPrimitives.ReadInt32LittleEndian(data[8..]);
+        int write = BinaryPrimitives.ReadInt32LittleEndian(data[12..]);
+        if (count <= 0 || write < 0 || lead < write) return null;
+        return new(BinaryPrimitives.ReadUInt32LittleEndian(data[4..]), count, lead, write);
+    }
 
     // The broker can only report the preceding timed write once it has
     // completed. Native commands may come between the two media frames.

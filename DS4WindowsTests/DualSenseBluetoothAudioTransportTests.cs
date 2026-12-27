@@ -1635,7 +1635,7 @@ namespace DS4WindowsTests
 
             void Present(DualSenseBluetoothAudioPacer.OutboundCommand command)
             {
-                byte[] ack = new byte[sizeof(byte) + 19 * sizeof(long)];
+                byte[] ack = new byte[DualSenseBluetoothAudioPacer.ReportAcknowledgementBytes];
                 BinaryPrimitives.WriteInt64LittleEndian(ack, command.ReportId);
                 ack[sizeof(long)] = (byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented;
                 typeof(DualSenseBluetoothAudioPacer).GetMethod("ProcessAcknowledgement", flags)
@@ -1828,7 +1828,7 @@ namespace DS4WindowsTests
                         "Release the startup animation and reapply RGB.");
                     CollectionAssert.AreEqual(new byte[] { 12, 34, 56 }, CopyRange(report, 57, 3));
 
-                    byte[] ack = new byte[sizeof(byte) + 19 * sizeof(long)];
+                    byte[] ack = new byte[DualSenseBluetoothAudioPacer.ReportAcknowledgementBytes];
                     BinaryPrimitives.WriteInt64LittleEndian(ack, command.ReportId);
                     ack[sizeof(long)] = (byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented;
                     typeof(DualSenseBluetoothAudioPacer).GetMethod("ProcessAcknowledgement",

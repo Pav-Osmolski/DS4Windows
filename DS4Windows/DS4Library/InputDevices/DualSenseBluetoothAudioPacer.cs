@@ -172,7 +172,10 @@ namespace DS4Windows.InputDevices
         }
 
         private const string HelperArgument = "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 18;
+        private const int ProtocolVersion = 19;
+        // Report ID, disposition, presentation QPC, 17 writer metrics and
+        // the next media deadline from the helper's own presentation clock.
+        internal const int ReportAcknowledgementBytes = sizeof(byte) + 20 * sizeof(long);
         private const int PipeConnectTimeoutMilliseconds = 5000;
         private const int HelperReadyTimeoutMilliseconds = 5000;
         private const int HelperStopTimeoutMilliseconds = 3000;
@@ -556,6 +559,8 @@ namespace DS4Windows.InputDevices
             new long[OutboundCommandCapacity];
         private readonly Dictionary<long, byte> outstandingReports =
             new Dictionary<long, byte>(HostReservoirCapacity);
+        private long nextSpeakerDeadlineQpc;
+        internal long NextSpeakerDeadlineQpc => Interlocked.Read(ref nextSpeakerDeadlineQpc);
         private readonly DualSenseNativeCommandCredits nativeCommandCredits =
             new DualSenseNativeCommandCredits(NativeCommandCapacity);
         private readonly byte[] latestAdmittedNativeState = new byte[
@@ -2313,10 +2318,8 @@ namespace DS4Windows.InputDevices
         private void ProcessAcknowledgementCore(byte[] payload,
             int payloadLength)
         {
-            const int writerMetricCount = 17;
             int metricOffset = sizeof(long) + sizeof(byte) + sizeof(long);
-            if (payloadLength != metricOffset +
-                writerMetricCount * sizeof(long) || payload == null ||
+            if (payloadLength != ReportAcknowledgementBytes || payload == null ||
                 payload.Length < payloadLength)
             {
                 throw new InvalidDataException("Invalid pacer acknowledgement length.");
@@ -2399,9 +2402,20 @@ namespace DS4Windows.InputDevices
 
             lock (stateLock)
             {
-                if (!outstandingReports.Remove(reportId))
+                if (!outstandingReports.Remove(reportId, out byte speaker))
                 {
                     return;
+                }
+
+                // Publish before releasing the speaker credit. Interleaved
+                // control ACKs must never replace the media clock.
+                if (speaker != 0)
+                {
+                    long deadline = BinaryPrimitives.ReadInt64LittleEndian(
+                        payload.AsSpan(payloadLength - sizeof(long), sizeof(long)));
+                    Interlocked.Exchange(ref nextSpeakerDeadlineQpc,
+                        disposition == AcknowledgementDisposition.Presented &&
+                        presentedTimestamp > 0 && deadline > presentedTimestamp ? deadline : 0);
                 }
 
                 controlReportCompletions.Complete(reportId, disposition);
@@ -3080,6 +3094,8 @@ namespace DS4Windows.InputDevices
                 Math.Max(1, Stopwatch.Frequency / 200);
             private readonly long nativeCommandIntervalQpc;
             private bool nativeCommandCreditAvailable = true;
+            private bool nativeStandaloneRoom = true;
+            private bool CanSendStandaloneNative => nativeCommandCreditAvailable && nativeStandaloneRoom;
             private long PendingControllerStateIntervalQpc => nativeCommands.Count != 0
                 ? nativeCommandIntervalQpc : ControllerStateIntervalQpc;
 
@@ -3118,15 +3134,17 @@ namespace DS4Windows.InputDevices
                 public readonly long ReportId;
                 public readonly AcknowledgementDisposition Disposition;
                 public readonly long PresentedTimestamp;
+                public readonly long NextMediaDeadlineQpc;
                 public readonly int NativeGeneration;
 
                 public QueuedAcknowledgement(long reportId,
                     AcknowledgementDisposition disposition,
-                    long presentedTimestamp, int nativeGeneration = 0)
+                    long presentedTimestamp, int nativeGeneration = 0, long nextMediaDeadlineQpc = 0)
                 {
                     ReportId = reportId;
                     Disposition = disposition;
                     PresentedTimestamp = presentedTimestamp;
+                    NextMediaDeadlineQpc = nextMediaDeadlineQpc;
                     NativeGeneration = nativeGeneration;
                 }
             }
@@ -3971,14 +3989,14 @@ namespace DS4Windows.InputDevices
                 // return without an IPC/data notification. Retain the normal
                 // 1 ms Busy retry instead of sleeping the full rear deadline.
                 if (rearHapticsDeferralDeadlineQpc > nowQpc && nativeCommands.Count != 0 &&
-                    !nativeCommandCreditAvailable && PendingStateReportsAhead <= 0)
+                    !CanSendStandaloneNative && PendingStateReportsAhead <= 0)
                     return Math.Min(mediaDeadline, nowQpc + Math.Max(1, Stopwatch.Frequency / 1000));
                 // An overdue media slot wins even if a control deadline is
                 // older. Selecting that older deadline would repeatedly return
                 // to the loop whose due-media priority then rejects the control,
                 // leaving both queues live but permanently unable to progress.
                 if (mediaDeadline <= nowQpc || nativeCommands.Count == 0 ||
-                    !nativeCommandCreditAvailable || PendingStateReportsAhead > 0)
+                    !CanSendStandaloneNative || PendingStateReportsAhead > 0)
                     return mediaDeadline;
                 long controlDeadline = lastControllerStateSubmissionQpc == 0 ? nowQpc :
                     lastControllerStateSubmissionQpc + nativeCommandIntervalQpc;
@@ -4027,7 +4045,8 @@ namespace DS4Windows.InputDevices
                         // Completion polling is physical I/O and must remain
                         // outside stateLock. The write rechecks credit
                         // atomically; a busy native lane never blocks media.
-                        bool nativeCreditAvailable = writer.CanSubmitNativeCommand(out bool nativeCreditFault);
+                        bool nativeCreditAvailable = writer.CanSubmitNativeCommand(
+                            out bool nativeCreditFault, out bool standaloneRoom);
                         if (nativeCreditFault)
                         {
                             stopRequested.Set();
@@ -4046,6 +4065,9 @@ namespace DS4Windows.InputDevices
                         lock (stateLock)
                         {
                             nativeCommandCreditAvailable = nativeCreditAvailable;
+                            // The next media report may still carry the FIFO head.
+                            // This gate only limits *additional* HID submissions.
+                            nativeStandaloneRoom = standaloneRoom;
                             long nowQpc = Stopwatch.GetTimestamp();
                             microphoneStatusReady =
                                 pendingMicrophoneStatus >= 0 &&
@@ -4059,7 +4081,7 @@ namespace DS4Windows.InputDevices
                                 !microphoneStatusReady && HasPendingControllerState &&
                                 !nativeMediaCanConsumeControllerState &&
                                 PendingStateReportsAhead <= 0 &&
-                                (nativeCommands.Count == 0 || nativeCommandCreditAvailable) &&
+                                (nativeCommands.Count == 0 || CanSendStandaloneNative) &&
                                 (lastControllerStateSubmissionQpc == 0 ||
                                     nowQpc -
                                         lastControllerStateSubmissionQpc >=
@@ -4074,7 +4096,7 @@ namespace DS4Windows.InputDevices
                                 idleWaitMilliseconds = Math.Clamp(
                                     (int)Math.Ceiling(remainingQpc * 1000.0 /
                                         Stopwatch.Frequency), 1, 1000);
-                                if (nativeCommands.Count != 0 && nativeCommandCreditAvailable &&
+                                if (nativeCommands.Count != 0 && CanSendStandaloneNative &&
                                     !nativeMediaCanConsumeControllerState && PendingStateReportsAhead <= 0 &&
                                     remainingQpc > 0)
                                     idleControlDeadlineQpc = nowQpc + remainingQpc;
@@ -4166,7 +4188,7 @@ namespace DS4Windows.InputDevices
                                         nativeTransportScheduler,
                                         nativeTransportStartupBurstReportsRemaining, nowQpc) &&
                                     PendingStateReportsAhead <= 0 &&
-                                    (nativeCommands.Count == 0 || nativeCommandCreditAvailable) &&
+                                    (nativeCommands.Count == 0 || CanSendStandaloneNative) &&
                                     (lastControllerStateSubmissionQpc == 0 ||
                                         nowQpc -
                                             lastControllerStateSubmissionQpc >=
@@ -5194,7 +5216,8 @@ namespace DS4Windows.InputDevices
                         }
 
                         QueueAcknowledgement(itemId, disposition,
-                            controlOnly ? 0 : presentedAt);
+                            controlOnly ? 0 : presentedAt,
+                            advanceV5Scheduler ? nativeTransportScheduler.NextDeadlineQpc : 0);
                         if (pairedItem != null)
                         {
                             QueueAcknowledgement(pairedItemId,
@@ -5589,10 +5612,10 @@ namespace DS4Windows.InputDevices
 
             private void QueueAcknowledgement(long reportId,
                 AcknowledgementDisposition disposition,
-                long presentedTimestamp = 0)
+                long presentedTimestamp = 0, long nextMediaDeadlineQpc = 0)
             {
                 if (!acknowledgements.TryEnqueue(new QueuedAcknowledgement(
-                    reportId, disposition, presentedTimestamp)))
+                    reportId, disposition, presentedTimestamp, nextMediaDeadlineQpc: nextMediaDeadlineQpc)))
                 {
                     // Continuing without an acknowledgement would permanently
                     // consume a parent-side reservoir credit. Fail closed.
@@ -5608,10 +5631,7 @@ namespace DS4Windows.InputDevices
             {
                 using global::DS4Windows.MultimediaThreadRegistration mmcss =
                     global::DS4Windows.MultimediaThreadRegistration.EnterProAudio();
-                const int writerMetricCount = 17;
-                byte[] payload = new byte[
-                    sizeof(long) + sizeof(byte) + sizeof(long) +
-                    writerMetricCount * sizeof(long)];
+                byte[] payload = new byte[ReportAcknowledgementBytes];
                 byte[] nativePayload = new byte[sizeof(long) + sizeof(int) + sizeof(byte)];
                 try
                 {
@@ -5713,6 +5733,9 @@ namespace DS4Windows.InputDevices
                         BinaryPrimitives.WriteInt64LittleEndian(
                             payload.AsSpan(metricOffset, sizeof(long)),
                             realtimeHaptics.PresentedCount);
+                        BinaryPrimitives.WriteInt64LittleEndian(
+                            payload.AsSpan(metricOffset + sizeof(long), sizeof(long)),
+                            acknowledgement.NextMediaDeadlineQpc);
                         lock (pipeWriteLock)
                         {
                             WriteFrame(responsePipe,

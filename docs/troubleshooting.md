@@ -191,6 +191,21 @@ on for strength adjustment. A timed release can send several commands
 for one request. Neither counter confirms physical vibration. Native
 audio haptics and trigger effects use separate paths.
 
+If a game vibrates with no profile but goes quiet with an active profile,
+check which controller the game sees. With no virtual output, it may have
+used the physical controller directly. Exit the game, select the profile,
+check that the game sees just the intended controller, then relaunch.
+Compare **DualShock 4** and **Xbox 360** emulation with the same scene.
+Keep the connection, Steam Input and hiding settings the same between runs.
+A game that only sends vibration to Xbox output may display Xbox button prompts.
+
+Some paired diagnostic builds also show `ds4Usb(deviceLifetime)` for virtual
+DualShock 4 output. Compare changes during the same connection.
+`motorOn` counts valid, nonzero motor commands from Windows and `admittedOn`
+counts those accepted by VIIPER. A lighting report with no motor flag cannot
+start a hit. Increasing boost cannot restore a missing request. If the log
+says `ds4Usb=unavailable`, the USB counters are unknown.
+
 ### Game audio goes silent when the virtual controller appears
 
 Use **Sound settings** in the header to restore your usual Windows playback device. In **Overview → Output levels & processing**, **Windows audio output** shows the current selection. If you want sound through the controller, enable **Stream audio to controller** and check its source and routing.

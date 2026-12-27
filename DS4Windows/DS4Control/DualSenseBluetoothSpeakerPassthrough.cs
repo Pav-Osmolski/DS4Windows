@@ -431,6 +431,8 @@ namespace DS4Windows
         // prebuffer duplicated that protection and made game audio feel late.
         internal const int InitialBufferMs = 20;
         internal const int TargetBufferMs = 20;
+        // Leave room for wake-up jitter, the encoder and the helper pipe.
+        internal const int LoopbackSendGuardMs = 5;
         // Per-app/system loopback is a live monitor, not a recording. If the
         // host is paused, WASAPI can deliver the missed PCM in a later burst.
         // Replaying that history makes A/V latency grow forever, so cross the
@@ -1417,6 +1419,47 @@ namespace DS4Windows
                 RealtimeCaptureRetainFrames - incomingFrames);
             return Math.Max(0, bufferedFrames -
                 desiredBufferedBeforeAppend);
+        }
+
+        internal static int LoopbackWaitMilliseconds(int available, long now, long deadline, long frequency)
+        {
+            // A 480-frame callback can be just short of the ~512-frame
+            // resampler pull. Never wait on an empty or complete block.
+            if (available < FrameSamples || available >= SourcePullFrames ||
+                now <= 0 || deadline <= now || frequency <= 0)
+                return 0;
+            // The native clock sends 15 reports in 16 ten-millisecond ticks.
+            // Reject a stale or unrelated deadline beyond its longest slot.
+            double remainingMs = (deadline - now) * 1000.0 / frequency;
+            return remainingMs > 21 ? 0 : Math.Max(0, (int)remainingMs - LoopbackSendGuardMs);
+        }
+
+        private void WaitForLoopbackPacket()
+        {
+            int before = GetCaptureBufferedFrames();
+            if (before < FrameSamples || before >= SourcePullFrames) return;
+            long deadline = device.BluetoothSpeakerDeadlineQpc;
+            long start = Stopwatch.GetTimestamp();
+            int budget = LoopbackWaitMilliseconds(before, start, deadline, Stopwatch.Frequency);
+            if (budget == 0 || !HasRecentSourcePcm(start) || !IsCapturePrimed()) return;
+
+            // Only the loopback producer waits, outside both locks. A stale
+            // event can wake us immediately. Recheck against the SAME absolute
+            // deadline so a missing callback cannot delay the grip stream.
+            int after;
+            long end;
+            do
+            {
+                captureFramesAvailable.WaitOne(budget);
+                after = GetCaptureBufferedFrames();
+                end = Stopwatch.GetTimestamp();
+                budget = LoopbackWaitMilliseconds(after, end, deadline, Stopwatch.Frequency);
+            }
+            while (budget > 0 && !stopping && !device.BluetoothAudioLifecycleTransitioning);
+
+            HapticsTimingTrace.Active?.Record(end, HapticsTimingTrace.Stage.LoopbackWait,
+                device.DeviceSlotNumber, before, after, ViiperReadTiming.Us(start, end),
+                ViiperReadTiming.Us(end, deadline), relatedTimestamp: start);
         }
 
         private bool TryFillOutputFrame(out int consumedSourceFrames)
@@ -2594,9 +2637,18 @@ namespace DS4Windows
                         continue;
                     }
 
+                    if (pacedLoopback && audioSegmentActive && !fadeInAfterCaptureUnderrun)
+                    {
+                        WaitForLoopbackPacket();
+                        if (stopping || device.BluetoothAudioLifecycleTransitioning ||
+                            Volatile.Read(ref pacerLifecycleGateSource) != 0)
+                            continue;
+                    }
                     Array.Clear(frame, 0, frame.Length);
                     bool wasAudioSegmentActive = audioSegmentActive;
                     bool captured = TryFillOutputFrame(out int consumedSourceFrames);
+                    HapticsTimingTrace speakerTrace = pacedLoopback ? HapticsTimingTrace.Active : null;
+                    int inputPeak = speakerTrace == null || !captured ? 0 : HapticsTimingTrace.SpeakerPeak(frame);
                     bool captureUnderrun = !captured;
                     if (captureUnderrun && (!pacedLoopback ||
                         (wasAudioSegmentActive && !fadeInAfterCaptureUnderrun)))
@@ -2678,12 +2730,18 @@ namespace DS4Windows
                         // ring. Fade the speaker to silence for this report only.
                         // The writer still attaches the next live grip waveform.
                         preOpusPcmTrace?.Write(frame, frame.Length);
+                        long encodeStart = speakerTrace == null ? 0 : Stopwatch.GetTimestamp();
                         if (EncodeCurrentFrame())
                         {
                             submittedFrameThisTick = SendEncodedFrame();
                             if (pacedLoopback)
                             {
-                                HapticsTimingTrace.Active?.Record(Stopwatch.GetTimestamp(),
+                                long admittedAt = Stopwatch.GetTimestamp();
+                                speakerTrace?.Record(admittedAt, HapticsTimingTrace.Stage.SpeakerEncoded,
+                                    device.DeviceSlotNumber, inputPeak, HapticsTimingTrace.SpeakerPeak(frame),
+                                    unchecked((int)HapticsTimingTrace.RearFingerprint(opusFrame.AsSpan(0, OpusBytes))),
+                                    submittedFrameThisTick ? 1 : 0, frameTimestamp, encodeStart);
+                                speakerTrace?.Record(admittedAt,
                                     HapticsTimingTrace.Stage.BluetoothLoopback, device.DeviceSlotNumber,
                                     consumedSourceFrames, GetCaptureBufferedFrames(),
                                     rawAudioIsFresh ? 1 : 0, submittedFrameThisTick ? 1 : 0,

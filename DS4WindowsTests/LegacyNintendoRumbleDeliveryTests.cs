@@ -245,6 +245,9 @@ public sealed class LegacyNintendoRumbleDeliveryTests
     [DataRow(2)]
     [DataRow(3)]
     [DataRow(4)]
+    // Keep runtime tier changes outside the strict allocation window.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
+        System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
     public void WarmInputPublicationAndNativeAdmissionAllocateNothing(int kind)
     {
         using var target = new Target(kind);

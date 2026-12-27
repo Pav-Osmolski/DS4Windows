@@ -13,6 +13,64 @@ namespace DS4Windows.Tests;
 public sealed class HapticsTimingTraceTests
 {
     [TestMethod]
+    [DataRow("PBZ", true)]
+    [DataRow("Returnal-Win64-Shipping", true)]
+    [DataRow("Deathloop", true)]
+    [DataRow("DEATHLOOP", true)]
+    [DataRow("DeathloopLauncher", false)]
+    [DataRow("explorer", false)]
+    public void GameSamplingRecognisesOnlySupportedGameNames(string name, bool expected) =>
+        Assert.AreEqual(expected, HapticsSystemTelemetry.IsKnownGame(name));
+
+    [TestMethod]
+    [DataRow(0x36, 142, 0x93)]
+    [DataRow(0x36, 142, 0x96)]
+    [DataRow(0x35, 11, 0x93)]
+    [DataRow(0x35, 76, 0x96)]
+    public void SpeakerIdentityExcludesControlAndGripData(int reportId, int offset, int target)
+    {
+        byte[] report = new byte[398];
+        report[0] = (byte)reportId;
+        report[3] = (byte)(offset == 76 ? 6 : 7);
+        if (offset == 76) { report[10] = 0x92; report[11] = 64; }
+        report[offset] = (byte)target;
+        report[offset + 1] = 200;
+        report[offset + 201] = 42;
+        Assert.IsTrue(HapticsTimingTrace.TrySpeakerPacket(report, out int id, out int dest));
+        Assert.AreEqual(target, dest);
+        Assert.AreEqual(unchecked((int)HapticsTimingTrace.RearFingerprint(report.AsSpan(offset + 2, 200))), id);
+        report[1]++;
+        Assert.IsTrue(HapticsTimingTrace.TrySpeakerPacket(report, out int same, out _));
+        Assert.AreEqual(id, same);
+        report[offset + 201]++;
+        Assert.IsTrue(HapticsTimingTrace.TrySpeakerPacket(report, out int changed, out _));
+        Assert.AreNotEqual(id, changed);
+        Assert.IsFalse(HapticsTimingTrace.TrySpeakerPacket(report.AsSpan(0, offset + 201), out _, out _));
+        report[offset + 1]--;
+        Assert.IsFalse(HapticsTimingTrace.TrySpeakerPacket(report, out _, out _));
+    }
+
+    [TestMethod]
+    public void SpeakerLevelsAndStickActivityAreBounded()
+    {
+        Assert.AreEqual(0, HapticsTimingTrace.SpeakerPeak([0, 0]));
+        Assert.AreEqual(32767, HapticsTimingTrace.SpeakerPeak([0.4f, -1.7f]));
+        Assert.AreEqual(16384, HapticsTimingTrace.SpeakerPeak([-0.5f, 0.24f]));
+        Assert.AreEqual(-1, HapticsTimingTrace.SpeakerPeak([float.NaN]));
+        long tick = Stopwatch.Frequency / 1000;
+        var trace = new HapticsTimingTrace(tick, 10);
+        trace.ObserveStick(2 * tick, 0, 128, 127);
+        trace.ObserveStick(3 * tick, 0, 255, 128);
+        trace.ObserveStick(23 * tick, 0, 210, 150);
+        trace.Stop(30 * tick);
+        using var rows = new StringWriter();
+        trace.Write(rows);
+        StringAssert.Contains(rows.ToString(), ",LeftStick,1,128,127,");
+        StringAssert.Contains(rows.ToString(), ",LeftStick,1,210,150,");
+        Assert.IsFalse(rows.ToString().Contains(",LeftStick,1,255,128,"));
+    }
+
+    [TestMethod]
     public void ReturnalCircleEdgesHaveIndependentPhysicalAndVirtualTimestamps()
     {
         var trace = new HapticsTimingTrace(100, capacity: 8);

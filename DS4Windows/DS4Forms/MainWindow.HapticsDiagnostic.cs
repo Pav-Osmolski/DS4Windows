@@ -65,7 +65,7 @@ public partial class MainWindow
         byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
         bool recovery = !benchmarking && hapticsRecoveryMenuItem.IsChecked && bt &&
             Global.SkipDelayedControllerMedia;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery);
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery, output);
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
         if (recovery) mode += "-recovery";
         if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);

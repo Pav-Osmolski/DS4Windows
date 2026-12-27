@@ -10,12 +10,14 @@ using NAudio.Wave;
 
 namespace DS4Windows;
 
-// Temporary diagnostics for issue #164. Only numeric observations and one
-// explicitly identified controller button are retained. Audio never leaves the callbacks.
+// Temporary diagnostics for issue #164. Only numeric observations and
+// selected controls are retained. No audio samples or encoded packets are saved.
 internal sealed partial class HapticsTimingTrace
 {
     internal const int DurationSeconds = 60;
-    private const int MaximumRows = 163840;
+    // Allow for both 1 kHz input traces, mixed socket events and loopback.
+    private const int MaximumRows = 262144;
+    private readonly long[] nextStickSample = new long[ControlService.MAX_DS4_CONTROLLER_COUNT];
     private static HapticsTimingTrace current;
     private readonly object gate = new();
     private readonly Row[] rows;
@@ -37,7 +39,9 @@ internal sealed partial class HapticsTimingTrace
         HidSubmit, HidComplete, ProbeSource, VirtualEndpoint, SystemPressure, GameCpu, BrokerCpu,
         ControllerMode, SystemCpu, GamePages, PhysicalCircle, VirtualCircleWritten, RearQueue, ProbeFailure, MediaHeader, GripOutput,
         ViiperMediaAge, ViiperCommandWait, ViiperSocketRead, ViiperSocketWrite, ViiperReadPause,
-        BluetoothLoopback,
+        BluetoothLoopback, ViiperControlRead, ViiperControlWrite, SpeakerEncoded,
+        SpeakerOutput, AudioControl, LeftStick, GameWindowThread, LoopbackWait, NativeCarrier, ViiperPlayback,
+        PlaybackSession, PlaybackRecovery,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -126,12 +130,73 @@ internal sealed partial class HapticsTimingTrace
                 if (timing.PreviousWrite is { } write)
                     Append(new Row(read.Validated, Stage.ViiperSocketWrite, slot + 1, unchecked((int)write.Frame),
                         write.PrepareUs, write.WriteUs, 0, sequence, 0));
+                if (timing.ControlWindow is { } commands)
+                    Append(new Row(read.Validated, Stage.ViiperControlWrite, slot + 1, unchecked((int)commands.Frame),
+                        commands.Count, commands.LeadUs, commands.WriteUs, sequence, 0));
                 if (read.PauseUs != 0)
                     Append(new Row(read.Validated, Stage.ViiperReadPause, slot + 1, read.PauseUs,
                         0, 0, 0, sequence, read.Start));
             }
             return action == 2;
         }
+    }
+
+    internal void ObserveControlRead(int slot, in ViiperReadTiming read, long sequence)
+    {
+        if (read.Start == 0 || (uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return;
+        Record(read.Validated, Stage.ViiperControlRead, slot, unchecked((int)read.Frame),
+            ViiperReadTiming.Us(read.Start, read.Header), ViiperReadTiming.Us(read.Header, read.Body),
+            ViiperReadTiming.Us(read.Body, read.Validated), sequence, read.Start);
+        if (read.PauseUs != 0)
+            Record(read.Validated, Stage.ViiperReadPause, slot, read.PauseUs,
+                sequence: sequence, relatedTimestamp: read.Start);
+    }
+
+    internal void ObserveStick(long timestamp, int slot, byte x, byte y)
+    {
+        if ((uint)slot >= nextStickSample.Length || timestamp < Volatile.Read(ref nextStickSample[slot])) return;
+        Volatile.Write(ref nextStickSample[slot], timestamp + Stopwatch.Frequency / 50);
+        Record(timestamp, Stage.LeftStick, slot, x, y);
+    }
+
+    internal static int SpeakerPeak(ReadOnlySpan<float> samples)
+    {
+        float peak = 0;
+        foreach (float sample in samples) peak = Math.Max(peak, Math.Abs(sample));
+        return float.IsFinite(peak) ? (int)Math.Round(Math.Min(peak, 1f) * 32767) : -1;
+    }
+
+    internal static bool TrySpeakerPacket(ReadOnlySpan<byte> report, out int id, out int target)
+    {
+        id = target = 0;
+        if (report.Length < 13) return false;
+        int offset;
+        if (report[0] == 0x36) offset = 142;
+        else if (report[0] == 0x35)
+        {
+            offset = report[3] == 6 ? 10 : 11;
+            if (report[offset] == 0x92 && report[offset + 1] == 64) offset += 66;
+        }
+        else return false;
+        if (report.Length < offset + 202 || report[offset] is not (0x93 or 0x96) || report[offset + 1] != 200)
+            return false;
+        id = unchecked((int)RearFingerprint(report.Slice(offset + 2, 200)));
+        target = report[offset];
+        return true;
+    }
+
+    internal static void ObserveOutput(long window, long start, long operation, ReadOnlySpan<byte> report)
+    {
+        if (report.IsEmpty) return;
+        if (TrySpeakerPacket(report, out int id, out int target))
+            HapticsTimingBridge.Record(window, start, Stage.SpeakerOutput, operation,
+                id, target, report[0], report[3] == 6 ? report[9] : report[10]);
+        int state = report[0] switch { 0x31 => 3, 0x36 => 13, _ => -1 };
+        if (state < 0 || report.Length < state + 38) return;
+        HapticsTimingBridge.Record(window, start, Stage.AudioControl, operation,
+            report[0], report[state] | (report[state + 1] << 8),
+            report[state + 5] | (report[state + 4] << 8),
+            report[state + 7] | (report[state + 37] << 8) | (report[state + 9] << 16));
     }
 
     internal void ObserveButton(bool virt, int slot, bool pressed, long timestamp, int bluetooth = 0,
@@ -247,6 +312,46 @@ internal sealed partial class HapticsTimingTrace
         }
     }
 
+    // Called on the save worker after sealing the capture. Import only
+    // numeric, bounded events from the same negotiated host clock.
+    internal string ImportPlayback(int slot, Func<System.Text.Json.JsonElement> read)
+    {
+        if (!stopped || read == null) return "No paired playback history.";
+        try
+        {
+            var snapshot = read();
+            var playback = ViiperPlaybackHistory.Read(snapshot, startedAt, endedAt);
+            foreach (var e in playback.Events)
+                Append(new Row(e.Timestamp, Stage.ViiperPlayback, slot + 1, e.Kind, e.GapUs, 0, 0, e.Generation, 0));
+            return playback.Summary;
+        }
+        catch (Exception ex)
+        {
+            // An unavailable/restarting broker must never prevent saving the trace.
+            return $"Playback history unavailable ({ex.GetType().Name}).";
+        }
+    }
+
+    internal string PlaybackSessionSummary(int slot)
+    {
+        var source = sealedEvents ?? rows.Take(count).ToList();
+        var captures = source.Where(row => row.Controller == slot + 1 &&
+                row.Stage is Stage.PlaybackSession or Stage.PlaybackRecovery).ToList();
+        if (captures.Count == 0) return "No playback session observations.";
+        var gamePids = source
+            .Where(row => row.Stage == Stage.GameCpu).Select(row => row.Sequence).ToHashSet();
+        var clients = captures.Where(row => row.Stage == Stage.PlaybackSession && row.A > 0 &&
+                row.B == (int)PlaybackSessions.Kind.Active)
+            .GroupBy(row => row.A).OrderByDescending(g => g.Count()).Take(8)
+            .Select(g => $"PID {g.Key}{(gamePids.Contains(g.Key) ? " (game)" : g.Key == Environment.ProcessId ? " (DS4Windows)" : "")}={g.Count()}");
+        var decisions = captures.Where(row => row.Stage == Stage.PlaybackRecovery)
+            .GroupBy(row => (row.A, row.B)).Take(12)
+            .Select(g => $"{(VirtualPlaybackMonitor.Action)g.Key.B}" +
+                (g.Key.A > 0 ? $" PID {g.Key.A}" : "") + (g.Count() > 1 ? $" x{g.Count()}" : ""));
+        return $"Virtual playback session starts observed: {string.Join(", ", clients.DefaultIfEmpty("none"))}. " +
+            $"Recovery ({VirtualPlaybackMonitor.Configured}): {string.Join(", ", decisions.DefaultIfEmpty("none"))}.";
+    }
+
     internal void Save(string path)
     {
         Stop(Stopwatch.GetTimestamp());
@@ -287,15 +392,27 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# BT presentation/backpressure: A=report ID, B=wire sequence, C=reservoir depth, D=fault, sequence=rear fingerprint when recognizable. HID submit: A=report ID, B=wire sequence, C=accepted, D=pending, related_ms=WriteFile return. HID complete: A=status (0=failed/short, 1=completed), B=bytes. Join HID events by PID and sequence.");
         file.WriteLine("# SystemPressure: A=RAM used %, B=available MiB, C=commit used MiB, D=commit limit MiB. SystemCpu: A=CPU busy, B=DPC, C=interrupt percent x100, D=pages read/sec.");
         file.WriteLine("# GameCpu/BrokerCpu: A=cores busy x100, B=working set MiB, C=private MiB, D=threads, sequence=PID. GamePages: A=process page faults total, B/C=read/write MiB.");
+        file.WriteLine("# GameWindowThread: A=foreground window thread ID, B=System.Diagnostics.ThreadState, C=ThreadWaitReason when waiting (-1 otherwise), sequence=PID. This may differ from the render thread.");
+        file.WriteLine("# LoopbackWait: A/B=source frames before/after waiting, C=elapsed us, D=remaining us to scheduled send (0 if overdue), related_ms=wait start.");
         file.WriteLine("# ProbeSource: A=burst index, B=sample rate, C=frames, sequence=sample offset. VirtualEndpoint: A/B=rear peaks, C=frames, D=first active sample frame.");
         file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
         file.WriteLine("# BluetoothLoopback: A=source frames consumed (0=carrier), B=buffered frames, C=recent PCM, D=admitted, related_ms=frame preparation.");
+        file.WriteLine("# SpeakerEncoded: A/B=source/processed peaks (0-32767), C=Opus fingerprint, D=admitted. Sequence is the source frame QPC. related_ms=encode start.");
+        file.WriteLine("# SpeakerOutput: A=Opus fingerprint, B=destination, C=report, D=counter. Match repeated packets in order. Sequence joins HidSubmit by PID.");
+        file.WriteLine("# AudioControl: A=report, B=flags 0/1, C=speaker/headphone level, D=route/gain/power (low byte first, gated by flags). Sequence joins HidSubmit by PID.");
+        file.WriteLine("# LeftStick: A/B=raw X/Y sampled at most 50 times per second.");
+        file.WriteLine("# ViiperControlRead: same units as ViiperSocketRead for native commands.");
+        file.WriteLine("# ViiperControlWrite: A=slowest control wire sequence, B=count since previous timed media, C=us from that write start to media preparation, D=write us. Sequence joins carrying ViiperMediaAge.");
         file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
         file.WriteLine("# ViiperSocketRead: A=wire sequence, B=header wait us (includes idle), C=payload read us, D=validation us, related_ms=read start, ms=validation end.");
         file.WriteLine("# ViiperSocketWrite: preceding timed packet, join by controller and A=wire sequence, B=preparation us, C=socket write us. Timestamp and sequence belong to the carrying packet.");
         file.WriteLine("# ViiperReadPause: A=process GC pause increment us across read. A pending read can overlap normal idle time.");
+        file.WriteLine("# ViiperPlayback: A=1 start/reselect, 2 stop, 3 pipe reset, 4 first transfer, 5 transfer gap >=40ms. B=gap us. Sequence=media generation.");
+        file.WriteLine("# PlaybackSession: A=PID, B=0 initial, 1 active, 2 inactive, 3 expired, 4 disconnected, 5 exclusive, 6 removed, 7 observation error. C=session, D=USB/IP port.");
+        file.WriteLine("# PlaybackRecovery: A=PID, B=0 watching, 1 confirmed, 2 holding, 3 quiet, 4 timeout, 5 exclusive, 6 process exit, 7 failure, 8 retired, 9 unavailable. C=client cycles, D=VIIPER streak, mode or error. Sequence=port.");
+        file.WriteLine("# NativeCarrier: A=HID report id (49 standalone, 54 combined), B=pending writes, C=standalone threshold. Sequence joins HidSubmit.");
         file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
         file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");

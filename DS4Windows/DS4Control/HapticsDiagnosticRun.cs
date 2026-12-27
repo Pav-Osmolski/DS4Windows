@@ -31,13 +31,15 @@ internal sealed class HapticsDiagnosticRun
     private readonly bool bluetooth;
     private readonly byte requestedDepth;
     private readonly HapticsCounters before;
+    private readonly Func<System.Text.Json.JsonElement> readPlayback;
     internal HapticsResult Result { get; private set; }
 
     internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment,
-        byte? depth = null, bool viiperRecovery = false)
+        byte? depth = null, bool viiperRecovery = false, ViiperOutDevice output = null)
     {
         if (depth is byte forced && !DualSenseBluetoothPlayout.Valid(forced)) throw new ArgumentOutOfRangeException(nameof(depth));
         controller = device;
+        readPlayback = output?.BindPlaybackDiagnostics();
         bluetooth = device.getConnectionType() == ConnectionType.BT;
         requestedDepth = bluetooth ? depth ?? Global.BluetoothPlaybackDepth : DualSenseBluetoothPlayout.Safe;
         before = HapticsCounters.Read(device, bluetooth);
@@ -52,7 +54,15 @@ internal sealed class HapticsDiagnosticRun
             device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
             initialBattery, virtualPort >= 0 ? 1 : 0);
-        observations = Task.WhenAll(Task.Run(ObserveSystemAsync), Task.Run(ObserveEndpointAsync));
+        // When troubleshooting real playback, a second loopback client can
+        // change the Windows mix. This opt-in affects only the observer.
+        if (VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off ||
+            bluetooth && Environment.GetEnvironmentVariable("DS4W_164_PASSIVE_PLAYBACK") == "1")
+        {
+            endpointStatus = "Passive playback test. Extra virtual endpoint loopback disabled.";
+            observations = Task.Run(ObserveSystemAsync);
+        }
+        else observations = Task.WhenAll(Task.Run(ObserveSystemAsync), Task.Run(ObserveEndpointAsync));
     }
 
     private async Task ObserveSystemAsync()
@@ -195,6 +205,7 @@ internal sealed class HapticsDiagnosticRun
         catch (Exception error) { endpointStatus += " " + Failure("Observation", error); }
         await Task.Run(() =>
         {
+            string playback = Trace.ImportPlayback(slot, readPlayback);
             Trace.Save(path);
             Result = Trace.Analyze(Path.GetFileNameWithoutExtension(path), bluetooth, requestedDepth,
                 HapticsCounters.Read(controller, bluetooth).Since(before),
@@ -206,10 +217,10 @@ internal sealed class HapticsDiagnosticRun
                 $"Virtual endpoint: {endpointStatus}\n" +
                 $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
                 $"Probe: {probeStatus}. Format: {probeFormat}.\n" +
-                Result.Details +
+                playback + "\n" + Trace.PlaybackSessionSummary(slot) + "\n" + Result.Details +
                 $"Bundled VIIPER {ViiperSetupManager.SupportedViiperReleaseTag}\n" +
                 $"Bluetooth adapters (model | driver | date):\n{HapticsSystemTelemetry.DescribeBluetoothDrivers()}\n" +
-                "Game process sampling covers the foreground Phantom Blade Zero and Returnal processes. Negative metrics are unavailable.\n" +
+                "Game process sampling covers Phantom Blade Zero, DEATHLOOP and Returnal in the foreground. Negative metrics are unavailable.\n" +
                 "HID completion is the observed Windows completion, not physical vibration or a radio acknowledgment.\n" +
                 "Numeric signal levels, motion and timing only. The optional external phone recording is separate.\n");
         }).ConfigureAwait(false);

@@ -9,6 +9,50 @@ namespace DS4WindowsTests
     public class DualSenseBluetoothSpeakerLifecyclePolicyTests
     {
         [TestMethod]
+        [DataRow(505, 19747, 14)]
+        [DataRow(501, 19759, 14)]
+        [DataRow(495, 19298, 14)]
+        [DataRow(505, 19660, 14)]
+        [DataRow(508, 19589, 14)]
+        [DataRow(480, 9000, 4)]
+        [DataRow(479, 19000, 0)]
+        [DataRow(0, 19000, 0)]
+        [DataRow(512, 19000, 0)]
+        [DataRow(516, 19000, 0)]
+        [DataRow(500, 5000, 0)]
+        [DataRow(500, 0, 0)]
+        [DataRow(500, -100, 0)]
+        [DataRow(500, 22000, 0)]
+        public void LoopbackWaitUsesOnlySpareTimeForNearCompletePackets(int frames, int remainingUs, int expected)
+        {
+            const long now = 1000000;
+            Assert.AreEqual(expected, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
+                frames, now, now + remainingUs * 10L, 10000000));
+        }
+
+        [TestMethod]
+        public void LateCallbackFitsLongSlotWithoutMovingGripsOrAccumulatingDelay()
+        {
+            const long hz = 1000000;
+            var clock = new DualSenseV5NativePresentationScheduler(hz);
+            clock.Start(hz);
+            for (int i = 0; i < 300; i++)
+            {
+                long sent = clock.NextDeadlineQpc;
+                long deadline = clock.AdvanceAfterSend(sent);
+                long start = sent + 600;
+                int budget = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(495, start, deadline, hz);
+                Assert.AreEqual(i % 15 == 14 ? 14 : 4, budget);
+                Assert.IsTrue(start + budget * 1000L <= deadline - 5000);
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
+                    495, start + budget * 1000L, deadline, hz), "A duplicate wake must not renew the wait.");
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
+                    495 + 480, start + 1000, deadline, hz), "New audio should be consumed immediately.");
+            }
+            Assert.AreEqual(hz + 3200000, clock.NextDeadlineQpc);
+        }
+
+        [TestMethod]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "MSTEST0032", Justification = "Intentional protocol/default contract assertion; changing the pinned constant must fail this test.")]
         public void VirtualAudioEndpointGetsAFullEnumerationWindow()
         {

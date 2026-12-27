@@ -16,7 +16,8 @@ namespace DS4Windows
 {
     internal readonly record struct ViiperNativeCommandContext(
         object Target, long BindingRevision, long ProfileRevision,
-        long PendingBoundaryRevision, long RepeatBoundaryRevision = 0);
+        long PendingBoundaryRevision, long RepeatBoundaryRevision = 0,
+        long? TriggerBoundaryRevision = null);
 
     // Eligibility metadata only. This never turns translated Nintendo feedback
     // into a raw Sony command or changes its existing real-time age/overflow policy.
@@ -93,6 +94,7 @@ namespace DS4Windows
         private long controlAdmissionRevision;
         private long pendingBoundaryRevision;
         private long nativeRepeatBoundaryRevision;
+        private long nativeTriggerBoundaryRevision;
         private long repeatableNativeTailRevision;
 
         internal ViiperFeedbackDispatchBuffer(int speakerCapacity,
@@ -607,12 +609,21 @@ namespace DS4Windows
             orderedControlNintendoLastReceiptTimestamps[index] != 0 ?
                 orderedControlNintendoLastReceiptTimestamps[index] : orderedControlEnqueueTimestamps[index];
 
-        internal void InvalidateNativeRepeat()
+        // A V5 front/rear sample carries no fresh native command. It still fences
+        // normal repeats. Bluetooth can share only unclaimed absolute trigger
+        // state across those samples, never across a microphone/lifecycle event.
+        internal (long Repeat, long Trigger) NativeBoundaries
+        {
+            get { lock (syncRoot) return (nativeRepeatBoundaryRevision, nativeTriggerBoundaryRevision); }
+        }
+
+        internal void InvalidateNativeRepeat(bool mediaSample = false)
         {
             lock (syncRoot)
             {
                 repeatableNativeTailRevision = 0;
                 nativeRepeatBoundaryRevision++;
+                if (!mediaSample) nativeTriggerBoundaryRevision++;
             }
         }
 

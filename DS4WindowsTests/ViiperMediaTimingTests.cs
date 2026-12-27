@@ -174,6 +174,35 @@ public class ViiperMediaTimingTests
     }
 
     [TestMethod]
+    public void MixedTimingRequiresBothCapabilitiesAndKeepsLegacyPayloadIntact()
+    {
+        using var valid = JsonDocument.Parse("""{"localMediaIO":"media-qpc-io-v1","localMixedIO":"media-qpc-mixed-v1"}""");
+        using var legacy = JsonDocument.Parse("""{"localMediaIO":"media-qpc-io-v1"}""");
+        using var invalid = JsonDocument.Parse("""{"localMixedIO":"media-qpc-mixed-v1"}""");
+        Assert.IsTrue(ViiperMediaTiming.AdvertisesMixedIO(valid.RootElement));
+        Assert.IsFalse(ViiperMediaTiming.AdvertisesMixedIO(legacy.RootElement));
+        Assert.IsFalse(ViiperMediaTiming.AdvertisesMixedIO(invalid.RootElement));
+        byte[] trailer = new byte[44];
+        int length = 43;
+        Assert.ThrowsExactly<IOException>(() => ViiperMediaTiming.ReadControlWindow(trailer, ref length));
+        length = trailer.Length;
+        Assert.IsNull(ViiperMediaTiming.ReadControlWindow(trailer, ref length));
+        Assert.AreEqual(28, length);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(28), 3);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(32), uint.MaxValue);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(36), 24000);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(40), 23400);
+        length = trailer.Length;
+        Assert.AreEqual(new ViiperControlWindow(uint.MaxValue, 3, 24000, 23400),
+            ViiperMediaTiming.ReadControlWindow(trailer, ref length));
+        Assert.IsNull(ViiperMediaTiming.ReadPreviousWrite(trailer, ref length));
+        Assert.AreEqual(16, length);
+        BinaryPrimitives.WriteUInt32LittleEndian(trailer.AsSpan(36), 20);
+        length = trailer.Length;
+        Assert.IsNull(ViiperMediaTiming.ReadControlWindow(trailer, ref length));
+    }
+
+    [TestMethod]
     public void TraceJoinsThePrecedingWriteByWireIdEvenAcrossCommands()
     {
         var trace = new HapticsTimingTrace(100, 16);
@@ -181,8 +210,10 @@ public class ViiperMediaTimingTests
         var timing = new ViiperMediaTiming(25, 4500, false, true)
         {
             Read = new ViiperReadTiming(10005, tick, 3 * tick, 4 * tick, 5 * tick, 700),
-            PreviousWrite = new ViiperWriteTiming(10001, 8, 160)
+            PreviousWrite = new ViiperWriteTiming(10001, 8, 160),
+            ControlWindow = new ViiperControlWindow(10003, 3, 2200, 700)
         };
+        trace.ObserveControlRead(0, new ViiperReadTiming(10003, tick, 2 * tick, 2 * tick, 2 * tick, 0), 75);
         Assert.IsFalse(trace.ObserveViiperAge(5 * tick, 0, 0x84, timing, 77, true));
         trace.Stop(6 * tick);
         using var rows = new StringWriter();
@@ -190,6 +221,8 @@ public class ViiperMediaTimingTests
         string csv = rows.ToString();
         StringAssert.Contains(csv, ",ViiperSocketRead,1,10005,2000,1000,1000,77,");
         StringAssert.Contains(csv, ",ViiperSocketWrite,1,10001,8,160,0,77,");
+        StringAssert.Contains(csv, ",ViiperControlWrite,1,10003,3,2200,700,77,");
+        StringAssert.Contains(csv, ",ViiperControlRead,1,10003,1000,0,0,75,");
         StringAssert.Contains(csv, ",ViiperReadPause,1,700,0,0,0,77,");
     }
 

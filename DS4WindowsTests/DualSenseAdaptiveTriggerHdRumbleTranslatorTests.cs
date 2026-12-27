@@ -128,6 +128,10 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        // Compile this measurement loop before warm-up. Switching tiers in the
+        // counter window can charge a runtime allocation to the translator.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
+            System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
         public void TranslationAllocatesNothingAfterWarmup()
         {
             byte[] effect = new byte[11];

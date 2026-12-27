@@ -166,6 +166,9 @@ namespace DS4Windows.Tests
         }
 
         [TestMethod]
+        // Compile the measuring loop before warm-up. A tier switch in the
+        // middle of the counter window can charge the harness to the ledger.
+        [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.AggressiveOptimization)]
         public void HotReservationAcknowledgementAndRollbackAllocateZeroWithPositiveControl()
         {
             var credits = new DualSenseNativeCommandCredits(4);

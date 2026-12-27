@@ -289,11 +289,12 @@ public class DualSenseBluetoothNativeOrderingTests
     public void ActualHelperAcknowledgementLoopKeepsNativeAndMediaWireContractsDistinct()
     {
         using var fixture = new Fixture();
-        fixture.QueueSpeakerReports(8);
+        const int total = DualSenseBluetoothAudioPacer.NativePrimeReportCount + 2;
+        fixture.QueueSpeakerReports(total);
         fixture.ReceiveNativeCommand(Rumble(91, 173));
         fixture.StartAcknowledgements();
         fixture.StartIdle();
-        WaitAndStop(fixture, 8);
+        WaitAndStop(fixture, total);
         byte[] response = fixture.ResponseBytes();
         int offset = 0, nativeCount = 0, mediaCount = 0;
         while (offset < response.Length)
@@ -316,14 +317,20 @@ public class DualSenseBluetoothNativeOrderingTests
             {
                 Assert.AreEqual((byte)0x81, kind);
                 mediaCount++;
-                Assert.AreEqual(153, length);
+                Assert.AreEqual(161, length);
                 Assert.AreEqual((long)mediaCount, BinaryPrimitives.ReadInt64LittleEndian(payload));
                 Assert.AreEqual((byte)DualSenseBluetoothAudioPacer.AcknowledgementDisposition.Presented, payload[8]);
+                long presented = BinaryPrimitives.ReadInt64LittleEndian(payload.Slice(9));
+                long deadline = BinaryPrimitives.ReadInt64LittleEndian(payload.Slice(length - sizeof(long)));
+                if (mediaCount <= DualSenseBluetoothAudioPacer.NativePrimeReportCount)
+                    Assert.AreEqual(0L, deadline, "Do not defer startup media.");
+                else
+                    Assert.IsTrue(deadline > presented, "The helper must send the actual next deadline.");
             }
             offset += length;
         }
         Assert.AreEqual(1, nativeCount);
-        Assert.AreEqual(8, mediaCount);
+        Assert.AreEqual(total, mediaCount);
     }
 
     [TestMethod]

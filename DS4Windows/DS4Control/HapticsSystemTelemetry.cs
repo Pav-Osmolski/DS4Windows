@@ -47,13 +47,13 @@ internal sealed class HapticsSystemTelemetry : IDisposable
                 trace.Record(timestamp, HapticsTimingTrace.Stage.SystemCpu, slot,
                     Sample(0, 100), Sample(1, 100), Sample(2, 100), Sample(3, 1));
 
-            _ = GetWindowThreadProcessId(GetForegroundWindow(), out uint foreground);
+            uint windowThread = GetWindowThreadProcessId(GetForegroundWindow(), out uint foreground);
             if (foreground > 0 && foreground != (uint)Environment.ProcessId)
             {
                 try
                 {
                     using Process game = Process.GetProcessById((int)foreground);
-                    if (IsKnownGame(game.ProcessName)) SampleProcess(game, true, timestamp, slot, trace);
+                    if (IsKnownGame(game.ProcessName)) SampleProcess(game, true, timestamp, slot, trace, windowThread);
                 }
                 catch (Exception error) when (error is InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception) { }
             }
@@ -67,11 +67,13 @@ internal sealed class HapticsSystemTelemetry : IDisposable
 
     internal static bool IsKnownGame(string name) =>
         name.Equals("PBZ", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("Deathloop", StringComparison.OrdinalIgnoreCase) ||
         name.Contains("ProjectPBZ", StringComparison.OrdinalIgnoreCase) ||
         name.Contains("PhantomBladeZero", StringComparison.OrdinalIgnoreCase) ||
         name.StartsWith("Returnal", StringComparison.OrdinalIgnoreCase);
 
-    private void SampleProcess(Process process, bool game, long timestamp, int slot, HapticsTimingTrace trace)
+    private void SampleProcess(Process process, bool game, long timestamp, int slot, HapticsTimingTrace trace,
+        uint windowThread = 0)
     {
         try
         {
@@ -90,6 +92,20 @@ internal sealed class HapticsSystemTelemetry : IDisposable
                 trace.Record(timestamp, HapticsTimingTrace.Stage.GamePages, slot, unchecked((int)counters.Faults),
                     ioAvailable ? MiB(io.ReadBytes) : -1, ioAvailable ? MiB(io.WriteBytes) : -1,
                     sequence: process.Id);
+            }
+            // Reuse the same process snapshot. The window owner need not be
+            // the render thread. A wait sample alone cannot prove a hang.
+            if (game && windowThread != 0)
+            {
+                foreach (ProcessThread thread in process.Threads)
+                {
+                    if ((uint)thread.Id != windowThread) continue;
+                    var state = thread.ThreadState;
+                    int wait = state == System.Diagnostics.ThreadState.Wait ? (int)thread.WaitReason : -1;
+                    trace.Record(timestamp, HapticsTimingTrace.Stage.GameWindowThread, slot,
+                        thread.Id, (int)state, wait, sequence: process.Id);
+                    break;
+                }
             }
         }
         catch (Exception error) when (error is InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception) { }

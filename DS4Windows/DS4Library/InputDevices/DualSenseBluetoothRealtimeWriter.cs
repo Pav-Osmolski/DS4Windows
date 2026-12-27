@@ -149,6 +149,15 @@ namespace DS4Windows.InputDevices
         private readonly int physicalWriteLength;
         private readonly int audioInFlightLimit;
         private readonly int nativeCommandInFlightLimit;
+        private long lastMediaSubmission;
+        // On a mixed V5 link, filling the entire 32-slot ring with separate
+        // commands can delay audio by hundreds of ms. Keep burst room for
+        // controls but defer extra standalone writes to a media carrier.
+        internal const int MixedStandaloneThreshold = 4;
+        internal static bool HasStandaloneRoom(int pending, long lastMedia, long now) =>
+            pending < MixedStandaloneThreshold || lastMedia == 0 ||
+            now - lastMedia >= Stopwatch.Frequency * 32 / 1000; // three 512-frame blocks
+
         private int nextSlot;
         private bool operationInFlight;
         private bool nativeCommandTransportFault;
@@ -533,8 +542,12 @@ namespace DS4Windows.InputDevices
         /// an exact Windows I/O completion boundary, not a controller actuator
         /// acknowledgement. Media keeps its independent bounded slot ring.
         /// </summary>
-        public bool CanSubmitNativeCommand(out bool transportFault)
+        public bool CanSubmitNativeCommand(out bool transportFault) =>
+            CanSubmitNativeCommand(out transportFault, out _);
+
+        internal bool CanSubmitNativeCommand(out bool transportFault, out bool standaloneRoom)
         {
+            standaloneRoom = true;
             if (!TryBeginOperation(out long generation, out transportFault))
                 return false;
             try
@@ -545,7 +558,8 @@ namespace DS4Windows.InputDevices
                 // With no native I/O outstanding the credit is already known.
                 // Do not poll unrelated media completions here: the ordinary
                 // writer owns that observation at its existing admission point.
-                if (!nativePending)
+                if (!nativePending && (lastMediaSubmission == 0 ||
+                    CountPendingSlots() < MixedStandaloneThreshold))
                     return IsOperationCurrent(generation, out transportFault);
                 if (!ObserveCompletedWrites())
                 {
@@ -556,6 +570,8 @@ namespace DS4Windows.InputDevices
                 {
                     if (IsNativeCommandCreditExhaustedLocked())
                         return false;
+                    standaloneRoom = HasStandaloneRoom(CountPendingSlots(), lastMediaSubmission,
+                        Stopwatch.GetTimestamp());
                 }
                 return IsOperationCurrent(generation, out transportFault);
             }
@@ -670,7 +686,8 @@ namespace DS4Windows.InputDevices
                     }
                 }
 
-                RecordAudioPendingBeforeSubmission(CountPendingSlots());
+                int pendingBeforeWrite = CountPendingSlots();
+                RecordAudioPendingBeforeSubmission(pendingBeforeWrite);
                 Array.Clear(slot.Buffer, 0, slot.Buffer.Length);
                 Buffer.BlockCopy(report, 0, slot.Buffer, 0, report.Length);
                 ResetEvent(slot.EventHandle);
@@ -690,6 +707,14 @@ namespace DS4Windows.InputDevices
                         HapticsTimingTrace.Stage.HidSubmit, slot.TraceOperation, report[0],
                         report.Length > 1 ? report[1] >> 4 : -1, submitted ? 1 : 0, pending ? 1 : 0,
                         related: nativeSubmissionReturned);
+                if (submitted && report[0] == 0x36)
+                    lastMediaSubmission = nativeSubmissionStarted;
+                if (slot.TraceWindow != 0 && submitted && nativeCommand)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.NativeCarrier, slot.TraceOperation, report[0],
+                        pendingBeforeWrite, MixedStandaloneThreshold, 0);
+                if (slot.TraceWindow != 0 && submitted)
+                    HapticsTimingTrace.ObserveOutput(slot.TraceWindow, nativeSubmissionStarted, slot.TraceOperation, report);
                 if (slot.TraceWindow != 0 && submitted && report.Length > 10 &&
                     report[0] is 0x36 or 0x32)
                     HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,

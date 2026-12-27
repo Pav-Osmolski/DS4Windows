@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Text.Json;
 using System.Threading;
 
 namespace DS4Windows;
@@ -53,6 +54,31 @@ internal sealed class ViiperFeedbackPathDiagnostics
                 data.Length >= 76 && data[28] == 2 && (data[29] & 3) != 0 && (data[31] | data[32]) != 0,
             _ => false
         };
+
+    internal static bool HasDs4Counters(JsonElement details) =>
+        details.ValueKind == JsonValueKind.Object && details.TryGetProperty("ds4Output", out var counters) &&
+        counters.ValueKind == JsonValueKind.Object;
+
+    internal static string FormatDs4Counters(JsonElement details)
+    {
+        const string unavailable = " ds4Usb=unavailable";
+        if (!HasDs4Counters(details)) return unavailable;
+        var counters = details.GetProperty("ds4Output");
+        bool Read(string name, out ulong value)
+        {
+            value = 0;
+            return counters.TryGetProperty(name, out var property) &&
+                property.ValueKind == JsonValueKind.Number && property.TryGetUInt64(out value);
+        }
+        if (!Read("motorOn", out ulong on) || !Read("motorOff", out ulong off) ||
+            !Read("other", out ulong other) || !Read("unflagged", out ulong ignored) ||
+            !Read("invalid", out ulong invalid) || !Read("rejected", out ulong rejected) ||
+            !Read("admittedOn", out ulong accepted) || accepted > on || ignored > other)
+            return unavailable;
+
+        return FormattableString.Invariant(
+            $" ds4Usb(deviceLifetime): motorOn={on} admittedOn={accepted} motorOff={off} other={other} unflagged={ignored} invalid={invalid} rejected={rejected}");
+    }
 
     internal void ObserveMotorSubmission() => Interlocked.Increment(ref nonzeroMotorSubmissions);
     internal bool TrySchedule(long now)

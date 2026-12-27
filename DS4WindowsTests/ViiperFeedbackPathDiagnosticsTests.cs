@@ -7,6 +7,24 @@ namespace DS4WindowsTests;
 public class ViiperFeedbackPathDiagnosticsTests
 {
     [TestMethod]
+    public void Ds4CountersDistinguishLightUpdatesFromHostRumbleAndMissingTelemetry()
+    {
+        const string report = """{"ds4Output":{"motorOn":2,"motorOff":1,"other":6,"unflagged":3,"invalid":0,"rejected":1,"admittedOn":1}}""";
+        using var json = System.Text.Json.JsonDocument.Parse(report);
+        Assert.IsTrue(ViiperFeedbackPathDiagnostics.HasDs4Counters(json.RootElement));
+        Assert.AreEqual(" ds4Usb(deviceLifetime): motorOn=2 admittedOn=1 motorOff=1 other=6 unflagged=3 invalid=0 rejected=1",
+            ViiperFeedbackPathDiagnostics.FormatDs4Counters(json.RootElement));
+        Assert.IsFalse(ViiperFeedbackPathDiagnostics.HasDs4Counters(default));
+        foreach (var raw in new[] { "null", "{}", """{"ds4Output":null}""", """{"ds4Output":{}}""",
+            report.Replace(":2", ":-1"), report.Replace(":2", ":0"), report.Replace(":3", ":7"),
+            report.Replace(":2", ":true") })
+        {
+            using var missing = System.Text.Json.JsonDocument.Parse(raw);
+            Assert.AreEqual(" ds4Usb=unavailable", ViiperFeedbackPathDiagnostics.FormatDs4Counters(missing.RootElement));
+        }
+    }
+
+    [TestMethod]
     public void DisabledVerboseDoesNotCollectOrSchedule()
     {
         var diagnostics = new ViiperFeedbackPathDiagnostics();
