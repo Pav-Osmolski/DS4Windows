@@ -758,7 +758,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Khu vực Anti-Dead</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Theo trục</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -791,7 +791,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Tải Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Linear</value>
+    <value>Tuyến tính</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Sản Xuất</value>
@@ -812,7 +812,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>hình vuông</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radial</value>
+    <value>Theo bán kính</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>nhạy cảm</value>
@@ -1331,7 +1331,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Tùy chỉnh</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Hỗ trợ Virtual Controller</value>
@@ -7304,4 +7304,26 @@ Backup : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Chẩn đoán nâng cao</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Phản hồi xúc giác</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Kết nối một DualSense hoặc DualSense Edge và chọn giả lập DualSense hoặc DualSense Edge. Bắt đầu ghi, chơi tối đa 60 giây rồi lưu. Để kiểm tra xung rung, hãy đặt tay cầm trên mặt phẳng. Kiểm tra tệp ZIP trước khi chia sẻ.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Hỗ trợ dọc</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Bỏ qua lệch ngang nhỏ khi đẩy cần lên hoặc xuống quá nửa hành trình. Hãy thử 20% khi đẩy hết cỡ. Đặt 0% để tắt.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Chọn phản hồi của cần. Tuyến tính giữ nguyên phản hồi hiện tại.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Chọn Tùy chỉnh để sửa bốn giá trị hoặc mở trình sửa đường cong.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Chọn Tùy chỉnh để tính trực tiếp đường cong với độ chính xác cao hơn.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Tăng tầm với theo đường chéo. Giá trị cao giữ quỹ đạo tròn hơn.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Lọc chuyển động bật ngược khi thả cần. Đặt khoảng cách tối thiểu đi qua tâm.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Đặt khoảng thời gian phát hiện bật ngược bằng mili giây.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Theo bán kính dùng một vùng chết chung. Theo trục cho phép chỉnh riêng X và Y.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Bỏ qua chuyển động nhỏ gần tâm để tránh trôi cần.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Đặt hành trình để đạt đầu ra tối đa.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Chỉnh chuyển động dọc độc lập với chuyển động ngang.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Nhân chuyển động của cần với hệ số này. Giá trị 1 giữ nguyên chuyển động.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Tăng tốc con trỏ khi đẩy nhanh cần ra xa tâm.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Đặt hành trình để đạt gia tốc tối đa.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Đặt hành trình để bắt đầu tăng tốc.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Đặt thời gian để tốc độ tăng thêm giảm về mức ban đầu.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Đặt hệ số tốc độ khi bắt đầu tăng tốc.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Khớp một vòng quay với độ nhạy chuột trong trò chơi.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Đặt hành trình cần để bắt đầu xoay nhanh.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Đặt thời gian xoay nhanh.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Bỏ qua thay đổi góc nhỏ khi xoay.</value></data>
 </root>

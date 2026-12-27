@@ -9025,4 +9025,26 @@ X axis: {0}, Y axis: {1}</value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Advanced diagnostics</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptics</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Vertical assist</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Ignore small sideways movements past halfway up or down. Try 20% at full tilt. 0% turns this off.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Choose how stick travel affects output. Linear keeps the current response.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Select Custom to edit the four values or open the curve editor.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Select Custom to calculate the curve directly for finer control.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Extend diagonal reach. Higher values keep more of the movement circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filter sudden reversals when you let go. Set the minimum distance across the centre.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Set how far back to check for a reversal, in milliseconds.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial uses one dead zone. Axial lets you adjust X and Y separately.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignore movement near the centre to prevent drift.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Set how far to move the stick to reach maximum output.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Scale up and down movement independently of left and right.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiply stick movement. A value of 1 keeps it unchanged.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Increase pointer speed when you move the stick outwards quickly.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Set the travel needed for maximum acceleration.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Set the travel needed to start acceleration.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Set how long the extra speed takes to fade.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Set the speed multiplier when acceleration begins.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Match a full turn to the mouse sensitivity in your game.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Set how far to push the stick to start a flick.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Set how long a flick turn takes.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignore small changes in angle while turning.</value></data>
 </root>

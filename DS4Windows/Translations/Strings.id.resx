@@ -776,7 +776,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Zona Anti-Maut</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>axial</value>
+    <value>Aksial</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Konfigurasi</value>
@@ -809,7 +809,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>Klik Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linear</value>
+    <value>Linear</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max hasil</value>
@@ -830,7 +830,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>kuadratik</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>radiasi</value>
+    <value>Radial</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensitivitas</value>
@@ -1349,7 +1349,7 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Customnya</value>
+    <value>Kustom</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Dukungan Virtual Controller</value>
@@ -7322,4 +7322,26 @@ Untuk backup: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostik lanjutan</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Getaran</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Hubungkan satu DualSense atau DualSense Edge dan pilih emulasi DualSense atau DualSense Edge. Mulai rekaman, mainkan hingga 60 detik, lalu simpan. Untuk uji pulsa, letakkan pengontrol di permukaan datar. Periksa ZIP sebelum membagikannya.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Bantuan vertikal</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Abaikan gerakan kecil ke samping setelah stik melewati separuh jarak ke atas atau bawah. Coba 20% saat dimiringkan penuh. 0% menonaktifkan bantuan.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Pilih respons stik. Linear mempertahankan respons saat ini.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Pilih Kustom untuk mengubah empat nilai atau membuka editor kurva.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Pilih Kustom untuk menghitung kurva secara langsung dengan lebih presisi.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Perluas jangkauan diagonal. Nilai tinggi membuat gerakan lebih melingkar.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Saring pantulan saat stik dilepas. Atur jarak minimum melintasi titik tengah.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Atur rentang waktu deteksi pantulan dalam milidetik.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial menggunakan satu zona mati. Aksial memungkinkan pengaturan X dan Y secara terpisah.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Abaikan gerakan kecil di dekat titik tengah untuk mencegah pergeseran.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Atur jarak gerak stik untuk mencapai keluaran maksimum.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Sesuaikan gerakan vertikal secara terpisah dari gerakan horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Kalikan gerakan stik. Nilai 1 tidak mengubah gerakan.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Percepat penunjuk saat stik digerakkan cepat menjauhi pusat.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Atur jarak untuk mencapai percepatan maksimum.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Atur jarak untuk memulai percepatan.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Atur durasi peluruhan kecepatan tambahan.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Atur pengali kecepatan saat percepatan dimulai.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Sesuaikan satu putaran penuh dengan sensitivitas mouse dalam gim.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Atur jarak gerak stik untuk memulai putaran cepat.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Atur durasi putaran cepat.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan kecil sudut saat berputar.</value></data>
 </root>

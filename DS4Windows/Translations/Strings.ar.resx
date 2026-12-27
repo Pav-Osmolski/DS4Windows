@@ -761,7 +761,7 @@
     <value>منطقة الموت</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>محوري</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -794,7 +794,7 @@
     <value>فوركس Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>خطية</value>
+    <value>خطي</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>ماكس الناتج</value>
@@ -815,7 +815,7 @@
     <value>الكراسي</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>الراديو</value>
+    <value>شعاعي</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>حساسية</value>
@@ -1334,7 +1334,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>كود</value>
+    <value>مخصص</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>دعم التحكم الافتراضي</value>
@@ -7307,4 +7307,26 @@ Backup : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>تشخيص متقدم</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>الاهتزاز</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>وصّل وحدة DualSense أو DualSense Edge واحدة واختر محاكاة DualSense أو DualSense Edge. ابدأ التسجيل والعب لمدة تصل إلى 60 ثانية ثم احفظ التسجيل. ضع وحدة التحكم على سطح مستوٍ لاختبار النبضات. راجع ملف ZIP قبل مشاركته.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>مساعدة رأسية</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>بعد تجاوز نصف المسافة لأعلى أو لأسفل، تُتجاهل الانحرافات الجانبية الصغيرة. جرّب 20% عند الإمالة الكاملة. القيمة 0% توقف المساعدة.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>اختر استجابة العصا. يحتفظ المنحنى الخطي بالاستجابة الحالية.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>اختر «مخصص» لتغيير القيم الأربع أو فتح محرر المنحنى.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>اختر «مخصص» لحساب المنحنى مباشرة بدقة أكبر.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>وسّع النطاق القطري. تحافظ القيم الأعلى على شكل أقرب إلى الدائرة.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>رشّح الارتداد عند ترك العصا. حدّد أقصر مسافة عبر المركز.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>حدّد فترة رصد الارتداد بالمللي ثانية.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>يستخدم الوضع الشعاعي منطقة ميتة واحدة. يتيح الوضع المحوري ضبط X وY بشكل مستقل.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>تجاهل الحركات الصغيرة قرب المركز لمنع الانجراف.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>حدّد مسافة تحريك العصا للوصول إلى أقصى خرج.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>اضبط الحركة الرأسية بشكل مستقل عن الحركة الأفقية.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>اضرب حركة العصا في هذا المعامل. القيمة 1 تبقي الحركة كما هي.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>سرّع المؤشر عند تحريك العصا بسرعة بعيدًا عن المركز.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>حدّد المسافة اللازمة لأقصى تسارع.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>حدّد المسافة اللازمة لبدء التسارع.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>حدّد وقت تلاشي السرعة الإضافية.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>اضبط معامل السرعة عند بدء التسارع.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>طابق دورة كاملة مع حساسية الفأرة في اللعبة.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>حدّد مسافة تحريك العصا لبدء دوران سريع.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>حدّد مدة الدوران السريع.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>تجاهل التغيرات الطفيفة في الزاوية أثناء الدوران.</value></data>
 </root>

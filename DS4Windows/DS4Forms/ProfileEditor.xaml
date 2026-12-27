@@ -714,8 +714,8 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_6C7F193C6960DF3F}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                         <TextBlock Text="{lex:Loc Strings:UI_9D86621DF1EA91EA}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                            <Label Content="{lex:Loc OutputMode}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                            <ComboBox MinWidth="160" SelectedIndex="{Binding LSOutputIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center">
+                                            <Label ToolTip="{lex:Loc Strings:UI_9D86621DF1EA91EA}" Content="{lex:Loc OutputMode}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                            <ComboBox ToolTip="{lex:Loc Strings:UI_9D86621DF1EA91EA}" MinWidth="160" SelectedIndex="{Binding LSOutputIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center">
                                                 <ComboBoxItem Content="{lex:Loc None}"/>
                                                 <ComboBoxItem Content="{lex:Loc Controls}"/>
                                                 <ComboBoxItem Content="{lex:Loc FlickStick}"/>
@@ -736,8 +736,8 @@
                                                             <ColumnDefinition Width="Auto" SharedSizeGroup="DeadZoneLabel"/>
                                                             <ColumnDefinition Width="*"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <Label Content="{lex:Loc DeadZoneType}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Left" MinWidth="160" SelectedIndex="{Binding LSDeadTypeIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="0" MinHeight="34" VerticalAlignment="Center">
+                                                        <Label ToolTip="{lex:Loc Strings:StickZonesHint}" Content="{lex:Loc DeadZoneType}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                        <ComboBox ToolTip="{lex:Loc Strings:StickZonesHint}" Grid.Column="1" HorizontalAlignment="Left" MinWidth="160" SelectedIndex="{Binding LSDeadTypeIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="0" MinHeight="34" VerticalAlignment="Center">
                                                             <ComboBoxItem Content="{lex:Loc Radial}"/>
                                                             <ComboBoxItem Content="{lex:Loc Axial}"/>
                                                         </ComboBox>
@@ -757,18 +757,18 @@
                                                                     <RowDefinition Height="Auto"/>
                                                                     <RowDefinition Height="Auto"/>
                                                                 </Grid.RowDefinitions>
-                                                                <Label Content="{lex:Loc DeadZone}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSDeadZone,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MaxZone}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMaxZone}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc AntiDeadZone}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeadHint}" Content="{lex:Loc DeadZone}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeadHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSDeadZone,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMaxZoneHint}" Content="{lex:Loc MaxZone}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickMaxZoneHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMaxZone}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:AntiDeadzoneTooltip}" Content="{lex:Loc AntiDeadZone}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSAntiDeadZone}" FormatString="F2" Grid.Row="2" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
                                                                     <xctk:DoubleUpDown.ToolTip>
                                                                         <TextBlock TextWrapping="Wrap" Text="{lex:Loc AntiDeadzoneTooltip}">
                                                                             </TextBlock>
                                                                     </xctk:DoubleUpDown.ToolTip>
                                                                 </xctk:DoubleUpDown>
-                                                                <Label Content="{lex:Loc MaxOutput}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMaxOutputTooltip}" Content="{lex:Loc MaxOutput}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                                     <CheckBox Content="{lex:Loc Strings:UI_CFDA1755FFB11565}" VerticalAlignment="Center" IsChecked="{Binding LSMaxOutputForce}" ToolTip="{lex:Loc StickMaxOutputForceTooltip}" DockPanel.Dock="Right" Margin="8,0,0,10" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                                     <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMaxOutput}" FormatString="F2" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" MinHeight="34" VerticalAlignment="Center">
@@ -778,10 +778,10 @@
                                                                         </xctk:DoubleUpDown.ToolTip>
                                                                     </xctk:DoubleUpDown>
                                                                 </DockPanel>
-                                                                <Label Content="{lex:Loc VerticalScale}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSVerticalScale}" FormatString="F2" Grid.Row="4" Grid.Column="1" Maximum="4.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc Sensitivity}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSSens}" Grid.Row="5" Grid.Column="1" Maximum="5.0" Minimum="0.1" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickVerticalHint}" Content="{lex:Loc VerticalScale}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickVerticalHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSVerticalScale}" FormatString="F2" Grid.Row="4" Grid.Column="1" Maximum="4.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickSensitivityHint}" Content="{lex:Loc Sensitivity}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSensitivityHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSSens}" Grid.Row="5" Grid.Column="1" Maximum="5.0" Minimum="0.1" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             </Grid>
                                                         </TabItem>
                                                         <TabItem Header="{lex:Loc Axial}" Visibility="Collapsed">
@@ -807,9 +807,10 @@
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
                                                         </Grid.RowDefinitions>
-                                                        <Label Content="{lex:Loc OutputCurve}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                        <ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding LSOutputCurveIndex}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
+                                                        <Label ToolTip="{lex:Loc Strings:StickCurveHint}" Content="{lex:Loc OutputCurve}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <ComboBox ToolTip="{lex:Loc Strings:StickCurveHint}" Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding LSOutputCurveIndex}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
                                                             <ComboBoxItem Content="{lex:Loc Linear}"/>
                                                             <ComboBoxItem Content="{lex:Loc EnhancedPrecision}"/>
                                                             <ComboBoxItem Content="{lex:Loc Quadratic}"/>
@@ -820,18 +821,18 @@
                                                         </ComboBox>
                                                         <StackPanel Grid.Row="1" Grid.Column="1" IsEnabled="{Binding LSCustomCurveSelected}">
                                                             <DockPanel>
-                                                                <Button x:Name="lsCustomEditorBtn" Content="..." Tag="LS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
-                                                                <TextBox Text="{Binding LSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
+                                                                <Button ToolTip="{lex:Loc Strings:StickCustomHint}" x:Name="lsCustomEditorBtn" Content="..." Tag="LS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
+                                                                <TextBox ToolTip="{lex:Loc Strings:StickCustomHint}" Text="{Binding LSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
                                                             </DockPanel>
-                                                            <CheckBox IsChecked="{Binding LSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickPrecisionHint}" IsChecked="{Binding LSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
                                                                       ContentTemplate="{DynamicResource AxisCurveLabelTemplate}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10"/>
                                                         </StackPanel>
-                                                        <Label Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSquareHint}" Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSSquareRoundness,FallbackValue=5}" Minimum="0.0" Maximum="1000.0" Increment="1.0" IsEnabled="{Binding LSSquareStick}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                            <CheckBox IsChecked="{Binding LSSquareStick}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
+                                                            <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSquareHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSSquareRoundness,FallbackValue=5}" Minimum="0.0" Maximum="1000.0" Increment="1.0" IsEnabled="{Binding LSSquareStick}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickSquareHint}" IsChecked="{Binding LSSquareStick}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                         </StackPanel>
-                                                        <Label Content="{lex:Loc Rotation}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickRotationTooltip}" Content="{lex:Loc Rotation}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                             <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                             <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSRotation}" Minimum="-180" Maximum="180" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
@@ -841,7 +842,7 @@
                                                                 </xctk:IntegerUpDown.ToolTip>
                                                             </xctk:IntegerUpDown>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc Fuzz}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickFuzzTooltip}" Content="{lex:Loc Fuzz}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="4" Grid.Column="1">
                                                             <TextBlock Text="{lex:Loc Strings:UI_C981A30C0E7B420B}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                             <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFuzz}" Minimum="0" Maximum="100" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
@@ -851,16 +852,24 @@
                                                                 </xctk:IntegerUpDown.ToolTip>
                                                             </xctk:IntegerUpDown>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc AntiSnapback}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSnapHint}" Content="{lex:Loc AntiSnapback}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSAntiSnapbackDelta, FallbackValue=135}" Minimum="0.0" Maximum="256.0" Increment="1.0" IsEnabled="{Binding LSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSnapHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSAntiSnapbackDelta, FallbackValue=135}" Minimum="0.0" Maximum="256.0" Increment="1.0" IsEnabled="{Binding LSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{lex:Loc Strings:UI_C981A30C0E7B420B}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                            <CheckBox IsChecked="{Binding LSAntiSnapback}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickSnapHint}" IsChecked="{Binding LSAntiSnapback}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                         </StackPanel>
-                                                        <Label Content="{lex:Loc AntiSnapbackTiming}" ContentStringFormat="{}{0}:" Grid.Row="6" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSnapTimeHint}" Content="{lex:Loc AntiSnapbackTiming}" ContentStringFormat="{}{0}:" Grid.Row="6" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSAntiSnapbackTimeout}" Minimum="0" Maximum="1000" Increment="1" IsEnabled="{Binding LSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:IntegerUpDown ToolTip="{lex:Loc Strings:StickSnapTimeHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding LSAntiSnapbackTimeout}" Minimum="0" Maximum="1000" Increment="1" IsEnabled="{Binding LSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             <TextBlock Text="ms" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <Label Content="{lex:Loc Strings:VerticalAssist}" ContentStringFormat="{}{0}:" Target="{Binding ElementName=lsVerticalAssist}"
+                                                               ToolTip="{lex:Loc Strings:VerticalAssistHint}" Grid.Row="7" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                            <xctk:IntegerUpDown x:Name="lsVerticalAssist" Width="100" Value="{Binding LSVerticalAssist}" Minimum="0" Maximum="50" Increment="5"
+                                                                                ToolTip="{lex:Loc Strings:VerticalAssistHint}" AutomationProperties.Name="{lex:Loc Strings:VerticalAssist}"
+                                                                                Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="%" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                         </StackPanel>
                                                     </Grid>
                                                 </StackPanel>
@@ -904,15 +913,15 @@
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
                                                         </Grid.RowDefinitions>
-                                                        <Label Content="{lex:Loc XAxisOffset}" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Content="{lex:Loc XAxisOffset}" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1">
-                                                            <xctk:SByteUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LeftStickDriftXAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:SByteUpDown ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LeftStickDriftXAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc YAxisOffset}" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Content="{lex:Loc YAxisOffset}" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="1" Grid.Column="1">
-                                                            <xctk:SByteUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LeftStickDriftYAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:SByteUpDown ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LeftStickDriftYAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                         </DockPanel>
-                                                        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{lex:Loc AutomaticallyRecalibrateStick}" Click="CalibrateStick_OnClick" Tag="0" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left"/>
+                                                        <Button ToolTip="{lex:Loc Strings:UI_6C5B615F82B23A7A}" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{lex:Loc AutomaticallyRecalibrateStick}" Click="CalibrateStick_OnClick" Tag="0" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left"/>
                                                     </Grid>
                                                 </StackPanel>
                                             </Border>
@@ -923,7 +932,7 @@
                                                     <StackPanel Orientation="Vertical">
                                                         <DockPanel LastChildFill="False" HorizontalAlignment="Left">
                                                             <Label Content="{lex:Loc Enabled}" ContentStringFormat="{}{0}:" DockPanel.Dock="Left" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                            <CheckBox IsChecked="{Binding LSDeltaAccelEnabled}" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickDeltaHint}" IsChecked="{Binding LSDeltaAccelEnabled}" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                                         </DockPanel>
                                                         <Expander IsExpanded="{Binding LSDeltaAccelEnabled,Mode=OneTime}" Header="{lex:Loc Strings:UI_74A883A037BC227F}">
                                                             <Grid IsEnabled="{Binding LSDeltaAccelEnabled}">
@@ -938,19 +947,19 @@
                                                                     <RowDefinition Height="Auto"/>
                                                                     <RowDefinition Height="Auto"/>
                                                                 </Grid.RowDefinitions>
-                                                                <Label Content="{lex:Loc Multiplier}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMultiplier}" Minimum="0.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="0" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MaxTravel}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMaxTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="1" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MinTravel}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMinTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="2" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc EasingDuration}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaHint}" Content="{lex:Loc Multiplier}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMultiplier}" Minimum="0.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="0" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaMaxHint}" Content="{lex:Loc MaxTravel}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaMaxHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMaxTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="1" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaMinHint}" Content="{lex:Loc MinTravel}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaMinHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMinTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="2" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickEasingHint}" Content="{lex:Loc EasingDuration}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                                     <TextBlock Text="{lex:Loc Strings:UI_ADD93534EEB46380}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaEasingDuration}" Minimum="0.0" Maximum="600.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickEasingHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaEasingDuration}" Minimum="0.0" Maximum="600.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                                 </DockPanel>
-                                                                <Label Content="{lex:Loc MinFactor}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMinFactor}" Minimum="1.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="4" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMinFactorHint}" Content="{lex:Loc MinFactor}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickMinFactorHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding LSDeltaMinFactor}" Minimum="1.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="4" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
                                                             </Grid>
                                                         </Expander>
                                                     </StackPanel>
@@ -975,19 +984,19 @@
                                                         <RowDefinition Height="Auto"/>
                                                         <RowDefinition Height="Auto"/>
                                                     </Grid.RowDefinitions>
-                                                    <Label Content="{lex:Loc RealWorldCalibration}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickRWC,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="200.0" Minimum="1.0" Increment="1.0" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc FlickThreshold}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc FlickTime}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickTurnHint}" Content="{lex:Loc RealWorldCalibration}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickTurnHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickRWC,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="200.0" Minimum="1.0" Increment="1.0" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickFlickThresholdHint}" Content="{lex:Loc FlickThreshold}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickFlickThresholdHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickFlickTimeHint}" Content="{lex:Loc FlickTime}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="2" Grid.Column="1">
                                                         <TextBlock Text="{lex:Loc Strings:UI_0C8145A166AC78CC}" DockPanel.Dock="Right" Margin="{StaticResource spaceMargin}"/>
-                                                        <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickTime,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="10.0" Minimum="0.01" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                        <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickFlickTimeHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSFlickTime,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="10.0" Minimum="0.01" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
-                                                    <Label Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickAngleHint}" Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                         <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                        <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                        <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickAngleHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding LSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <StackPanel x:Name="lsFlickCalibrationPanel" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,6">
                                                         <StackPanel.Style>
@@ -1019,8 +1028,8 @@
                                         <TextBlock Text="{lex:Loc Strings:UI_8B3F3BE53C67AF24}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
                                         <TextBlock Text="{lex:Loc Strings:UI_9D86621DF1EA91EA}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
-                                            <Label Content="{lex:Loc OutputMode}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                            <ComboBox MinWidth="160" SelectedIndex="{Binding RSOutputIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center">
+                                            <Label ToolTip="{lex:Loc Strings:UI_9D86621DF1EA91EA}" Content="{lex:Loc OutputMode}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                            <ComboBox ToolTip="{lex:Loc Strings:UI_9D86621DF1EA91EA}" MinWidth="160" SelectedIndex="{Binding RSOutputIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="10,0,0,0" MinHeight="34" VerticalAlignment="Center">
                                                 <ComboBoxItem Content="{lex:Loc None}"/>
                                                 <ComboBoxItem Content="{lex:Loc Controls}"/>
                                                 <ComboBoxItem Content="{lex:Loc FlickStick}"/>
@@ -1041,8 +1050,8 @@
                                                             <ColumnDefinition Width="Auto" SharedSizeGroup="DeadZoneLabel"/>
                                                             <ColumnDefinition Width="*"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <Label Content="{lex:Loc DeadZoneType}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Left" MinWidth="160" SelectedIndex="{Binding RSDeadTypeIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="0" MinHeight="34" VerticalAlignment="Center">
+                                                        <Label ToolTip="{lex:Loc Strings:StickZonesHint}" Content="{lex:Loc DeadZoneType}" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                        <ComboBox ToolTip="{lex:Loc Strings:StickZonesHint}" Grid.Column="1" HorizontalAlignment="Left" MinWidth="160" SelectedIndex="{Binding RSDeadTypeIndex,FallbackValue='0'}" VerticalContentAlignment="Center" Margin="0" MinHeight="34" VerticalAlignment="Center">
                                                             <ComboBoxItem Content="{lex:Loc Radial}"/>
                                                             <ComboBoxItem Content="{lex:Loc Axial}"/>
                                                         </ComboBox>
@@ -1062,18 +1071,18 @@
                                                                     <RowDefinition Height="Auto"/>
                                                                     <RowDefinition Height="Auto"/>
                                                                 </Grid.RowDefinitions>
-                                                                <Label Content="{lex:Loc DeadZone}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSDeadZone,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MaxZone}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMaxZone}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc AntiDeadZone}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeadHint}" Content="{lex:Loc DeadZone}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeadHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSDeadZone,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMaxZoneHint}" Content="{lex:Loc MaxZone}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickMaxZoneHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMaxZone}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:AntiDeadzoneTooltip}" Content="{lex:Loc AntiDeadZone}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSAntiDeadZone}" FormatString="F2" Grid.Row="2" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
                                                                     <xctk:DoubleUpDown.ToolTip>
                                                                         <TextBlock TextWrapping="Wrap" Text="{lex:Loc AntiDeadzoneTooltip}">
                                                                             </TextBlock>
                                                                     </xctk:DoubleUpDown.ToolTip>
                                                                 </xctk:DoubleUpDown>
-                                                                <Label Content="{lex:Loc MaxOutput}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMaxOutputTooltip}" Content="{lex:Loc MaxOutput}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                                     <CheckBox Content="{lex:Loc Strings:UI_CFDA1755FFB11565}" IsChecked="{Binding RSMaxOutputForce}" VerticalAlignment="Center" DockPanel.Dock="Right" ToolTip="{lex:Loc StickMaxOutputForceTooltip}" Margin="8,0,0,10" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                                     <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMaxOutput}" FormatString="F2" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" MinHeight="34" VerticalAlignment="Center">
@@ -1083,10 +1092,10 @@
                                                                         </xctk:DoubleUpDown.ToolTip>
                                                                     </xctk:DoubleUpDown>
                                                                 </DockPanel>
-                                                                <Label Content="{lex:Loc VerticalScale}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSVerticalScale}" FormatString="F2" Grid.Row="4" Grid.Column="1" Maximum="4.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc Sensitivity}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSSens}" Grid.Row="5" Grid.Column="1" Maximum="5.0" Minimum="0.1" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickVerticalHint}" Content="{lex:Loc VerticalScale}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickVerticalHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSVerticalScale}" FormatString="F2" Grid.Row="4" Grid.Column="1" Maximum="4.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickSensitivityHint}" Content="{lex:Loc Sensitivity}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSensitivityHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSSens}" Grid.Row="5" Grid.Column="1" Maximum="5.0" Minimum="0.1" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             </Grid>
                                                         </TabItem>
                                                         <TabItem Header="{lex:Loc Axial}" Visibility="Collapsed">
@@ -1112,9 +1121,10 @@
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
                                                         </Grid.RowDefinitions>
-                                                        <Label Content="{lex:Loc OutputCurve}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                        <ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding RSOutputCurveIndex}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
+                                                        <Label ToolTip="{lex:Loc Strings:StickCurveHint}" Content="{lex:Loc OutputCurve}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <ComboBox ToolTip="{lex:Loc Strings:StickCurveHint}" Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding RSOutputCurveIndex}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center" MinWidth="140">
                                                             <ComboBoxItem Content="{lex:Loc Linear}"/>
                                                             <ComboBoxItem Content="{lex:Loc EnhancedPrecision}"/>
                                                             <ComboBoxItem Content="{lex:Loc Quadratic}"/>
@@ -1125,16 +1135,16 @@
                                                         </ComboBox>
                                                         <StackPanel Grid.Row="1" Grid.Column="1" IsEnabled="{Binding RSCustomCurveSelected}">
                                                             <DockPanel>
-                                                                <Button x:Name="rsCustomEditorBtn" Content="..." Tag="RS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
-                                                                <TextBox Text="{Binding RSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
+                                                                <Button ToolTip="{lex:Loc Strings:StickCustomHint}" x:Name="rsCustomEditorBtn" Content="..." Tag="RS" Width="34" DockPanel.Dock="Right" Click="CustomEditorBtn_Click" Margin="{StaticResource spaceMargin}" MinHeight="34" Padding="4" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
+                                                                <TextBox ToolTip="{lex:Loc Strings:StickCustomHint}" Text="{Binding RSCustomCurve,UpdateSourceTrigger=LostFocus,FallbackValue='0.00, 0.00, 1.00, 1.00'}" DockPanel.Dock="Left" Margin="{StaticResource spaceMargin}"/>
                                                             </DockPanel>
-                                                            <CheckBox IsChecked="{Binding RSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickPrecisionHint}" IsChecked="{Binding RSHighPrecisionCustomCurve}" Content="{lex:Loc Strings:HighPrecisionCustomCurve}"
                                                                       ContentTemplate="{DynamicResource AxisCurveLabelTemplate}" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" Margin="0,0,0,10"/>
                                                         </StackPanel>
-                                                        <Label Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSquareHint}" Content="{lex:Loc SquareStick}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSSquareRoundness,FallbackValue=5}" Minimum="0.0" Maximum="1000.0" Increment="1.0" IsEnabled="{Binding RSSquareStick}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                            <CheckBox IsChecked="{Binding RSSquareStick}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
+                                                            <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSquareHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSSquareRoundness,FallbackValue=5}" Minimum="0.0" Maximum="1000.0" Increment="1.0" IsEnabled="{Binding RSSquareStick}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickSquareHint}" IsChecked="{Binding RSSquareStick}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                         </StackPanel>
                                                         <Label Content="{lex:Loc Strings:UI_3E18A50849B7F25C}" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
@@ -1146,7 +1156,7 @@
                                                                 </xctk:IntegerUpDown.ToolTip>
                                                             </xctk:IntegerUpDown>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc Fuzz}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickFuzzTooltip}" Content="{lex:Loc Fuzz}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="4" Grid.Column="1">
                                                             <TextBlock Text="{lex:Loc Strings:UI_C981A30C0E7B420B}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                             <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFuzz}" Minimum="0" Maximum="100" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center">
@@ -1156,16 +1166,24 @@
                                                                 </xctk:IntegerUpDown.ToolTip>
                                                             </xctk:IntegerUpDown>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc AntiSnapback}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSnapHint}" Content="{lex:Loc AntiSnapback}" ContentStringFormat="{}{0}:" Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSAntiSnapbackDelta, FallbackValue=135}" Minimum="0.0" Maximum="256.0" Increment="1.0" IsEnabled="{Binding RSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickSnapHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSAntiSnapbackDelta, FallbackValue=135}" Minimum="0.0" Maximum="256.0" Increment="1.0" IsEnabled="{Binding RSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{lex:Loc Strings:UI_C981A30C0E7B420B}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                            <CheckBox IsChecked="{Binding RSAntiSnapback}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickSnapHint}" IsChecked="{Binding RSAntiSnapback}" Margin="8,0,0,10" VerticalAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}" VerticalContentAlignment="Center"/>
                                                         </StackPanel>
-                                                        <Label Content="{lex:Loc AntiSnapbackTiming}" ContentStringFormat="{}{0}:" Grid.Row="6" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickSnapTimeHint}" Content="{lex:Loc AntiSnapbackTiming}" ContentStringFormat="{}{0}:" Grid.Row="6" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                         <StackPanel Orientation="Horizontal" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center">
-                                                            <xctk:IntegerUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSAntiSnapbackTimeout}" Minimum="0" Maximum="1000" Increment="1" IsEnabled="{Binding RSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:IntegerUpDown ToolTip="{lex:Loc Strings:StickSnapTimeHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F1" Value="{Binding RSAntiSnapbackTimeout}" Minimum="0" Maximum="1000" Increment="1" IsEnabled="{Binding RSAntiSnapback}" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                             <TextBlock Text="ms" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <Label Content="{lex:Loc Strings:VerticalAssist}" ContentStringFormat="{}{0}:" Target="{Binding ElementName=rsVerticalAssist}"
+                                                               ToolTip="{lex:Loc Strings:VerticalAssistHint}" Grid.Row="7" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                        <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                            <xctk:IntegerUpDown x:Name="rsVerticalAssist" Width="100" Value="{Binding RSVerticalAssist}" Minimum="0" Maximum="50" Increment="5"
+                                                                                ToolTip="{lex:Loc Strings:VerticalAssistHint}" AutomationProperties.Name="{lex:Loc Strings:VerticalAssist}"
+                                                                                Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="%" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
                                                         </StackPanel>
                                                     </Grid>
                                                 </StackPanel>
@@ -1209,15 +1227,15 @@
                                                             <RowDefinition Height="Auto"/>
                                                             <RowDefinition Height="Auto"/>
                                                         </Grid.RowDefinitions>
-                                                        <Label Content="{lex:Loc XAxisOffset}" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Content="{lex:Loc XAxisOffset}" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1">
-                                                            <xctk:SByteUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RightStickDriftXAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:SByteUpDown ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RightStickDriftXAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                         </DockPanel>
-                                                        <Label Content="{lex:Loc YAxisOffset}" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
+                                                        <Label ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Content="{lex:Loc YAxisOffset}" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,4,12,10"/>
                                                         <DockPanel HorizontalAlignment="Left" Grid.Row="1" Grid.Column="1">
-                                                            <xctk:SByteUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RightStickDriftYAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                            <xctk:SByteUpDown ToolTip="{lex:Loc Strings:StickCalibrationDescription}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RightStickDriftYAxis,UpdateSourceTrigger=LostFocus}" Maximum="127" Minimum="-127" Increment="1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                         </DockPanel>
-                                                        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{lex:Loc AutomaticallyRecalibrateStick}" Click="CalibrateStick_OnClick" Tag="1" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left"/>
+                                                        <Button ToolTip="{lex:Loc Strings:UI_6C5B615F82B23A7A}" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{lex:Loc AutomaticallyRecalibrateStick}" Click="CalibrateStick_OnClick" Tag="1" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" HorizontalAlignment="Left"/>
                                                     </Grid>
                                                 </StackPanel>
                                             </Border>
@@ -1228,7 +1246,7 @@
                                                     <StackPanel Orientation="Vertical">
                                                         <DockPanel LastChildFill="False" HorizontalAlignment="Left">
                                                             <Label Content="{lex:Loc Enabled}" ContentStringFormat="{}{0}:" DockPanel.Dock="Left" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                            <CheckBox IsChecked="{Binding RSDeltaAccelEnabled}" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                                            <CheckBox ToolTip="{lex:Loc Strings:StickDeltaHint}" IsChecked="{Binding RSDeltaAccelEnabled}" Margin="{StaticResource spaceMargin}" DockPanel.Dock="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                                         </DockPanel>
                                                         <Expander IsExpanded="{Binding RSDeltaAccelEnabled,Mode=OneTime}" Header="{lex:Loc Strings:UI_74A883A037BC227F}">
                                                             <Grid IsEnabled="{Binding RSDeltaAccelEnabled}">
@@ -1243,19 +1261,19 @@
                                                                     <RowDefinition Height="Auto"/>
                                                                     <RowDefinition Height="Auto"/>
                                                                 </Grid.RowDefinitions>
-                                                                <Label Content="{lex:Loc Multiplier}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMultiplier}" Minimum="0.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="0" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MaxTravel}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMaxTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="1" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc MinTravel}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMinTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="2" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
-                                                                <Label Content="{lex:Loc EasingDuration}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaHint}" Content="{lex:Loc Multiplier}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMultiplier}" Minimum="0.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="0" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaMaxHint}" Content="{lex:Loc MaxTravel}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaMaxHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMaxTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="1" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickDeltaMinHint}" Content="{lex:Loc MinTravel}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickDeltaMinHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMinTravel}" Minimum="0.0" Maximum="1.0" Increment="0.05" Margin="{StaticResource spaceMargin}" Grid.Row="2" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickEasingHint}" Content="{lex:Loc EasingDuration}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                                 <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                                     <TextBlock Text="{lex:Loc Strings:UI_ADD93534EEB46380}" DockPanel.Dock="Right" FontSize="10" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaEasingDuration}" Minimum="0.0" Maximum="600.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickEasingHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaEasingDuration}" Minimum="0.0" Maximum="600.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                                 </DockPanel>
-                                                                <Label Content="{lex:Loc MinFactor}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                                <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMinFactor}" Minimum="1.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="4" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
+                                                                <Label ToolTip="{lex:Loc Strings:StickMinFactorHint}" Content="{lex:Loc MinFactor}" ContentStringFormat="{}{0}:" Grid.Row="4" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                                <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickMinFactorHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" FormatString="F2" Value="{Binding RSDeltaMinFactor}" Minimum="1.0" Maximum="10.0" Increment="0.1" Margin="{StaticResource spaceMargin}" Grid.Row="4" Grid.Column="1" MinHeight="34" VerticalAlignment="Center"/>
                                                             </Grid>
                                                         </Expander>
                                                     </StackPanel>
@@ -1280,19 +1298,19 @@
                                                         <RowDefinition Height="Auto"/>
                                                         <RowDefinition Height="Auto"/>
                                                     </Grid.RowDefinitions>
-                                                    <Label Content="{lex:Loc RealWorldCalibration}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickRWC,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="200.0" Minimum="1.0" Increment="1.0" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc FlickThreshold}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
-                                                    <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
-                                                    <Label Content="{lex:Loc FlickTime}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickTurnHint}" Content="{lex:Loc RealWorldCalibration}" ContentStringFormat="{}{0}:" Grid.Row="0" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickTurnHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickRWC,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="0" Grid.Column="1" Maximum="200.0" Minimum="1.0" Increment="1.0" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickFlickThresholdHint}" Content="{lex:Loc FlickThreshold}" ContentStringFormat="{}{0}:" Grid.Row="1" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickFlickThresholdHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Grid.Row="1" Grid.Column="1" Maximum="1.0" Minimum="0.0" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickFlickTimeHint}" Content="{lex:Loc FlickTime}" ContentStringFormat="{}{0}:" Grid.Row="2" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="2" Grid.Column="1">
                                                         <TextBlock Text="{lex:Loc Strings:UI_0C8145A166AC78CC}" DockPanel.Dock="Right" Margin="{StaticResource spaceMargin}"/>
-                                                        <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickTime,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="10.0" Minimum="0.01" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                        <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickFlickTimeHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSFlickTime,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="10.0" Minimum="0.01" Increment="0.1" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
-                                                    <Label Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                                                    <Label ToolTip="{lex:Loc Strings:StickAngleHint}" Content="{lex:Loc MinAngleThreshold}" ContentStringFormat="{}{0}:" Grid.Row="3" Grid.Column="0" Padding="0" VerticalAlignment="Center" Margin="0,0,12,10"/>
                                                     <DockPanel HorizontalAlignment="Left" Grid.Row="3" Grid.Column="1">
                                                         <TextBlock Text="&#x00B0;" DockPanel.Dock="Right" FontSize="18" Margin="3,0,0,10" VerticalAlignment="Center"/>
-                                                        <xctk:DoubleUpDown Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
+                                                        <xctk:DoubleUpDown ToolTip="{lex:Loc Strings:StickAngleHint}" Width="100" HorizontalAlignment="Left" d:IsHidden="True" Value="{Binding RSMinAngleThreshold,UpdateSourceTrigger=LostFocus}" FormatString="F2" Maximum="180.0" Minimum="0.0" Increment="0.5" Margin="{StaticResource spaceMargin}" MinHeight="34" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <StackPanel x:Name="rsFlickCalibrationPanel" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,6">
                                                         <StackPanel.Style>

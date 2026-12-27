@@ -1326,7 +1326,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>zákazník</value>
+    <value>Vlastní</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Podpora virtuálního ovladače</value>
@@ -7299,4 +7299,26 @@ Zálohování : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Pokročilá diagnostika</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptika</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Připojte jeden DualSense nebo DualSense Edge a vyberte emulaci DualSense nebo DualSense Edge. Spusťte záznam, hrajte nejvýše 60 sekund a záznam uložte. Pro test impulzů položte ovladač na rovný povrch. Před sdílením zkontrolujte soubor ZIP.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Pomoc ve svislém směru</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Za polovinou dráhy nahoru nebo dolů ignoruje malé pohyby do stran. Zkuste 20% při plném vychýlení. Hodnota 0% pomoc vypne.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Vyberte odezvu páčky. Lineární křivka zachová aktuální odezvu.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Vyberte Vlastní pro změnu čtyř hodnot nebo otevření editoru křivky.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Volba Vlastní umožní přesnější přímý výpočet křivky.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Zvětší dosah úhlopříčně. Vyšší hodnoty lépe zachovají kruhový tvar.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Potlačí odskok po uvolnění páčky. Nastavte minimální vzdálenost přes střed.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Nastavte dobu detekce odskoku v milisekundách.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiální zóna je společná. Axiální umožňuje nastavit X a Y zvlášť.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignoruje pohyby u středu, aby páčka nedriftovala.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Nastavte vychýlení pro maximální výstup.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Upravte svislý pohyb nezávisle na vodorovném.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Násobek pohybu páčky. Hodnota 1 pohyb nezmění.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Zrychlí ukazatel při rychlém pohybu páčky od středu.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Nastavte vychýlení pro nejvyšší zrychlení.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Nastavte vychýlení pro začátek zrychlení.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Nastavte dobu poklesu zvýšené rychlosti.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Nastavte násobek rychlosti na začátku zrychlení.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Přizpůsobte celou otočku citlivosti myši ve hře.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Nastavte vychýlení pro rychlou otočku.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Nastavte délku rychlé otočky.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignoruje drobné změny úhlu při otáčení.</value></data>
 </root>

@@ -12,6 +12,34 @@ namespace DS4Windows;
 
 internal static class DS4StickProfileTransform
 {
+    // Measure travel after rotation and calibration. A curve, square stick or
+    // anti-deadzone must not change how far the player has to push to turn.
+    internal static double VerticalAssistScale(int percent,
+        in DS4MappedStickAxis x, in DS4MappedStickAxis y)
+    {
+        if (percent == 0) return 1;
+        double dy = y.ProfileCoordinate - 128;
+        double vertical = Math.Abs(dy) / (dy < 0 ? 128 : 127);
+        if (vertical <= 0.5) return 1;
+
+        double dx = x.ProfileCoordinate - 128;
+        double horizontal = Math.Abs(dx) / (dx < 0 ? 128 : 127);
+        double threshold = (2 * vertical - 1) * (percent / 100.0);
+        if (horizontal <= threshold) return 0;
+        if (horizontal >= 2 * threshold) return 1;
+
+        // Ease back to the original X response. The 50% cap ensures that
+        // genuine diagonals are always outside the transition.
+        double t = (horizontal - threshold) / threshold;
+        return t * t * (3 - 2 * t);
+    }
+
+    internal static void ApplyVerticalAssist(ref DS4MappedStickAxis x, double scale)
+    {
+        if (scale == 1) return;
+        Store(ref x, 128 + (x.ProfileCoordinate - 128) * scale, x.IsHighResolution, round: true);
+    }
+
     internal static void ApplyDeadzoneAndOuter(StickDeadZoneInfo mod,
         ref DS4MappedStickAxis x, ref DS4MappedStickAxis y, ref byte outer)
     {

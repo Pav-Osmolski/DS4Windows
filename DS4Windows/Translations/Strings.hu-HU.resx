@@ -754,7 +754,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Anti-halott zóna</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axiális</value>
+    <value>Tengelyenkénti</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axiális konfiguráció</value>
@@ -787,7 +787,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Kattintson ide</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>lineáris</value>
+    <value>Lineáris</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max kimenet</value>
@@ -808,7 +808,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>négyszög</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Rádió</value>
+    <value>Sugárirányú</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>érzékenység</value>
@@ -1327,7 +1327,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Személyi</value>
+    <value>Egyéni</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuális vezérlő támogatás</value>
@@ -7300,4 +7300,26 @@ A háttérben: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Speciális diagnosztika</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Rezgés</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Csatlakoztass egy DualSense vagy DualSense Edge vezérlőt, majd válaszd a DualSense vagy DualSense Edge emulációt. Indítsd el a rögzítést, játssz legfeljebb 60 másodpercig, majd mentsd a felvételt. Az impulzusteszthez tedd a vezérlőt sík felületre. Megosztás előtt ellenőrizd a ZIP-fájlt.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Függőleges rásegítés</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Félig felfelé vagy lefelé kitérítve a kar már kiszűri az apró oldalmozgásokat. Teljes kitérésnél próbáld ki a 20% értéket. A 0% kikapcsolja.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Válaszd ki a kar válaszát. A lineáris görbe megtartja a jelenlegi választ.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>A négy érték módosításához vagy a görbeszerkesztő megnyitásához válaszd az Egyéni lehetőséget.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Az Egyéni beállítással közvetlenül és pontosabban számítható ki a görbe.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Növeli az átlós tartományt. A nagyobb érték jobban megőrzi a köralakot.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Kiszűri a kar visszacsapódását elengedéskor. Add meg a középponton át megtett legkisebb távolságot.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Add meg a visszacsapódás észlelési idejét ezredmásodpercben.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>A sugárirányú holtzóna közös. A tengelyenkénti módban az X és az Y külön állítható.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Kiszűri a középpont körüli apró mozgásokat a sodródás ellen.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Add meg a maximális kimenethez szükséges kitérést.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Állítsd a függőleges mozgást a vízszintestől függetlenül.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>A kar mozgásának szorzója. Az 1 változatlanul hagyja a mozgást.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>A kar gyors kifelé mozgatásakor felgyorsítja a mutatót.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Add meg a legnagyobb gyorsításhoz szükséges kitérést.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Add meg a gyorsítás kezdőpontját.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Állítsd be a többletsebesség lecsengési idejét.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Add meg a kezdő sebességszorzót.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Igazítsd a teljes fordulatot a játék egérérzékenységéhez.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Add meg a gyors fordulathoz szükséges kitérést.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Add meg a gyors fordulat időtartamát.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Figyelmen kívül hagyja az apró szögváltozásokat forduláskor.</value></data>
 </root>

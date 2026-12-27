@@ -753,7 +753,7 @@
     <value>Антитерористична зона</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>аксіальний</value>
+    <value>Осьова</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -786,7 +786,7 @@
     <value>Флік Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>лінійний</value>
+    <value>Лінійна</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Макс Вихід</value>
@@ -807,7 +807,7 @@
     <value>Квадрати</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Радикальна</value>
+    <value>Радіальна</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>чутливість</value>
@@ -1326,7 +1326,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Власна</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Віртуальний контролер підтримки</value>
@@ -7299,4 +7299,26 @@
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Розширена діагностика</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Вібрація</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Під’єднайте один DualSense або DualSense Edge і виберіть емуляцію DualSense або DualSense Edge. Почніть запис, грайте до 60 секунд і збережіть дані. Для перевірки імпульсів покладіть контролер на рівну поверхню. Перевірте ZIP перед надсиланням.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Допомога по вертикалі</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Після половини ходу вгору чи вниз невеликі відхилення вбік ігноруються. Спробуйте 20% за повного нахилу. 0% вимикає допомогу.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Виберіть відгук стіка. Лінійна крива зберігає поточний відгук.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Виберіть «Власна», щоб змінити чотири значення або відкрити редактор кривої.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Виберіть «Власна» для точнішого прямого обчислення кривої.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Збільшує діапазон по діагоналі. Що вище значення, то ближча форма до кола.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Приглушує відскок після відпускання стіка. Укажіть мінімальну відстань через центр.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Укажіть інтервал виявлення відскоку в мілісекундах.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Радіальна мертва зона спільна. Осьова дає змогу налаштувати X і Y окремо.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ігнорує рухи поблизу центру, щоб запобігти дрейфу.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Укажіть відхилення для максимального вихідного сигналу.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Налаштуйте рух по вертикалі незалежно від горизонтального.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Множник руху стіка. Значення 1 залишає рух без змін.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Прискорює вказівник, коли стік швидко рухається від центру.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Укажіть відхилення для максимального прискорення.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Укажіть відхилення для початку прискорення.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Укажіть час згасання додаткової швидкості.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Укажіть множник швидкості на початку прискорення.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Узгодьте повний оберт із чутливістю миші в грі.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Укажіть відхилення для швидкого повороту.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Укажіть тривалість швидкого повороту.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ігнорує незначні зміни кута під час повороту.</value></data>
 </root>

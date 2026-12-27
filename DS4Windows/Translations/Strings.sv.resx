@@ -756,7 +756,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Anti-död zon</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>axial</value>
+    <value>Axelvis</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -789,7 +789,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linjär</value>
+    <value>Linjär</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max utgång</value>
@@ -810,7 +810,7 @@ Exempel: whyme_DS4Windows</value>
     <value>kvadratiska</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radial</value>
+    <value>Radiell</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>känslighet</value>
@@ -1329,7 +1329,7 @@ Exempel: whyme_DS4Windows</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom är</value>
+    <value>Anpassad</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuell kontrollersupport</value>
@@ -7302,4 +7302,26 @@ och backup: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Avancerad diagnostik</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptik</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Anslut en enda DualSense eller DualSense Edge och välj emulering av DualSense eller DualSense Edge. Starta inspelningen, spela i upp till 60 sekunder och spara. Lägg handkontrollen på en plan yta för pulstestet. Kontrollera ZIP-filen innan du delar den.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Vertikal hjälp</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Efter halva utslaget uppåt eller nedåt ignoreras små sidorörelser. Prova 20% vid fullt utslag. 0% stänger av hjälpen.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Välj hur spaken reagerar. Linjär behåller nuvarande respons.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Välj Anpassad för att ändra de fyra värdena eller öppna kurvredigeraren.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Välj Anpassad för att beräkna kurvan direkt med högre precision.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Öka räckvidden diagonalt. Högre värden bevarar mer av cirkelformen.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtrera rekyl när spaken släpps. Ange minsta avstånd genom mitten.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ange tidsfönstret för att upptäcka rekyl i millisekunder.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiell använder en dödzon. Med Axelvis kan X och Y ställas in separat.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignorera små rörelser nära mitten för att undvika drift.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ange utslaget för maximal utsignal.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Justera vertikal rörelse oberoende av horisontell rörelse.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplicera spakrörelsen. Värdet 1 lämnar den oförändrad.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Öka pekarhastigheten när spaken förs snabbt utåt.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ange utslaget för maximal acceleration.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ange utslaget där accelerationen börjar.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ange hur snabbt extrahastigheten avtar.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ange hastighetsfaktorn när accelerationen börjar.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Anpassa ett helt varv till spelets muskänslighet.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ange utslaget för en snabb vändning.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ange hur lång tid en snabb vändning tar.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignorera små vinkeländringar under vändningen.</value></data>
 </root>

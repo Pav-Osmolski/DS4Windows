@@ -762,7 +762,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>反死區</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>軸心</value>
+    <value>軸向</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>軸承配置</value>
@@ -816,7 +816,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>四角形</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>放射線</value>
+    <value>徑向</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>敏感性</value>
@@ -1335,7 +1335,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>客服</value>
+    <value>自訂</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>虛擬控制器支援</value>
@@ -7309,4 +7309,26 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>進階診斷</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>觸覺回饋</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>連接一個 DualSense 或 DualSense Edge，選擇模擬 DualSense 或 DualSense Edge。開始擷取，遊玩最多 60 秒後儲存。測試脈衝時，請將控制器放在平坦的表面上。分享前請檢查 ZIP 檔。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>垂直輔助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>向上或向下推過一半後忽略輕微的橫向偏移。建議先將推到底時的門檻設為 20%。設為 0% 可關閉。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>選擇搖桿的反應方式。線性保留目前的反應。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>選擇「自訂」即可變更四個值或開啟曲線編輯器。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>選擇「自訂」即可直接計算曲線，提高精準度。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>擴大斜向範圍。數值越大，軌跡越接近圓形。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>過濾放開搖桿時的回彈。設定穿過中心的最小距離。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>設定回彈偵測的時間範圍（毫秒）。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>徑向使用單一死區。軸向可分別調整 X 軸和 Y 軸。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>忽略中心附近的微小移動，防止飄移。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>設定達到最大輸出所需的行程。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>獨立調整上下移動的幅度，不影響左右移動。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>將搖桿位移乘以此值。設為 1 保持不變。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>快速向外推搖桿時加快游標移動。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>設定達到最大加速度所需的行程。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>設定開始加速所需的行程。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>設定額外速度逐漸消失所需的時間。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>設定開始加速時的速度倍率。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>依遊戲中的滑鼠靈敏度校準轉一整圈的距離。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>設定觸發快速轉向所需的行程。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>設定快速轉向所需的時間。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>轉向時忽略細微的角度變化。</value></data>
 </root>

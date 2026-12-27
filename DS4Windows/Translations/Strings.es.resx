@@ -789,7 +789,7 @@
     <value>¡Flicky Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linealidad</value>
+    <value>Lineal</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Producción</value>
@@ -810,7 +810,7 @@
     <value>cuadrados</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radiales</value>
+    <value>Radial</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensibilidad</value>
@@ -1329,7 +1329,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Condiciones</value>
+    <value>Personalizada</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Soporte de controladores virtuales</value>
@@ -7302,4 +7302,26 @@ El backup: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnóstico avanzado</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Respuesta háptica</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Conecta un solo DualSense o DualSense Edge y elige la emulación DualSense o DualSense Edge. Inicia la captura, juega hasta 60 segundos y guarda los datos. Para probar los pulsos, deja el mando en una superficie plana. Revisa el ZIP antes de compartirlo.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Asistencia vertical</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Al pasar de la mitad del recorrido hacia arriba o abajo, se ignoran pequeños desvíos laterales. Prueba con un 20% en el límite. Un 0% desactiva la ayuda.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Elige la respuesta del stick. La curva lineal conserva la respuesta actual.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Elige Personalizada para cambiar los cuatro valores o abrir el editor de curvas.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Elige Personalizada para calcular la curva directamente con mayor precisión.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Amplía el alcance diagonal. Los valores altos conservan mejor la forma circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtra los rebotes al soltar el stick. Ajusta la distancia mínima al cruzar el centro.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ajusta el intervalo de detección de rebotes en milisegundos.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial usa una zona muerta común. Axial permite ajustar X e Y por separado.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignora pequeños movimientos cerca del centro para evitar la deriva.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ajusta el recorrido necesario para alcanzar la salida máxima.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ajusta el movimiento vertical independientemente del horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplica el movimiento del stick. Con 1 se mantiene igual.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Acelera el puntero al alejar el stick rápidamente del centro.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ajusta el recorrido para alcanzar la aceleración máxima.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ajusta el recorrido necesario para iniciar la aceleración.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ajusta el tiempo que tarda en desaparecer la velocidad extra.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ajusta el multiplicador de velocidad al empezar a acelerar.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Adapta una vuelta completa a la sensibilidad del ratón en el juego.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ajusta cuánto debes mover el stick para iniciar un giro rápido.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ajusta la duración del giro rápido.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignora pequeños cambios de ángulo durante el giro.</value></data>
 </root>

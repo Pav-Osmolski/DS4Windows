@@ -6014,6 +6014,8 @@ namespace DS4Windows
                 rootElement.AppendChild(xmlColor);
                 rootElement.AppendChild(m_Xdoc.CreateElement("LSHighPrecisionCustomCurve")).InnerText = lsModInfo[device].highPrecisionCustomCurve.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RSHighPrecisionCustomCurve")).InnerText = rsModInfo[device].highPrecisionCustomCurve.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("LSVerticalAssist")).InnerText = lsModInfo[device].VerticalAssist.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RSVerticalAssist")).InnerText = rsModInfo[device].VerticalAssist.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleLift")).InnerText = rumbleResponse[device].Lift.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleMinimumMs")).InnerText = rumbleResponse[device].MinimumMs.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleFadeMs")).InnerText = rumbleResponse[device].FadeMs.ToString();
@@ -7273,6 +7275,10 @@ namespace DS4Windows
                 lsModInfo[device].highPrecisionCustomCurve = readLSHighPrecisionCustomCurve;
                 bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RSHighPrecisionCustomCurve")?.InnerText, out bool readRSHighPrecisionCustomCurve);
                 rsModInfo[device].highPrecisionCustomCurve = readRSHighPrecisionCustomCurve;
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/LSVerticalAssist")?.InnerText, out int leftAssist);
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RSVerticalAssist")?.InnerText, out int rightAssist);
+                lsModInfo[device].VerticalAssist = leftAssist;
+                rsModInfo[device].VerticalAssist = rightAssist;
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleLift")?.InnerText, out int readRumbleLift);
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleMinimumMs")?.InnerText, out int readRumbleMinimumMs);
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleFadeMs")?.InnerText, out int readRumbleFadeMs);

@@ -780,7 +780,7 @@ Liikuntarajoitteinen:
     <value>Kuolleiden vastainen alue</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Aktiivinen</value>
+    <value>Akselikohtainen</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis konfig</value>
@@ -834,7 +834,7 @@ Liikuntarajoitteinen:
     <value>neliö</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>säteilevä</value>
+    <value>Säteittäinen</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>herkkyys</value>
@@ -1353,7 +1353,7 @@ Liikuntarajoitteinen:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Kustannukset</value>
+    <value>Mukautettu</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuaalisen ohjaimen tuki</value>
@@ -7326,4 +7326,26 @@ Varmuuskopiointi : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Laajennettu diagnostiikka</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Tuntopalaute</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Yhdistä yksi DualSense tai DualSense Edge ja valitse DualSense- tai DualSense Edge -emulointi. Aloita tallennus, pelaa enintään 60 sekuntia ja tallenna. Aseta ohjain tasaiselle alustalle pulssitestiä varten. Tarkista ZIP-tiedosto ennen jakamista.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Pystysuunnan tuki</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Ohita pienet sivuliikkeet, kun sauva on yli puolivälissä ylös tai alas. Kokeile 20% ääriasennossa. 0% poistaa tuen käytöstä.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Valitse sauvan vaste. Lineaarinen säilyttää nykyisen vasteen.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Valitse Mukautettu, jos haluat muokata neljää arvoa tai avata käyräeditorin.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Valitse Mukautettu tarkempaa suoraa käyrän laskentaa varten.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Laajenna viistosuuntien ulottuvuutta. Suuremmat arvot säilyttävät ympyrän muodon paremmin.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Suodata sauvan heilahdus vapautettaessa. Aseta vähimmäismatka keskipisteen läpi.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Aseta heilahduksen tunnistusaika millisekunteina.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Säteittäinen käyttää yhtä kuollutta aluetta. Akselikohtainen sallii erilliset X- ja Y-säädöt.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ohita pienet liikkeet lähellä keskustaa tahattoman liikkeen estämiseksi.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Aseta suurimpaan vasteeseen tarvittava liike.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Säädä pystyliikettä erillään vaakaliikkeestä.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Kerro sauvan liike tällä arvolla. Arvo 1 säilyttää liikkeen ennallaan.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Nopeuta osoitinta, kun siirrät sauvaa nopeasti ulospäin.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Aseta enimmäiskiihtyvyyteen tarvittava liike.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Aseta kiihdytyksen aloituskohta.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Aseta lisänopeuden hiipumisaika.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Aseta nopeuskerroin kiihdytyksen alussa.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Sovita täysi kierros pelin hiiriherkkyyteen.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Aseta nopean käännöksen käynnistävä sauvan liike.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Aseta nopean käännöksen kesto.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ohita pienet kulmamuutokset käännöksen aikana.</value></data>
 </root>

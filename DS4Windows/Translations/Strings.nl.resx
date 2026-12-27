@@ -1358,7 +1358,7 @@ Uitgeschakeld:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Aangepast</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtual Controller ondersteuning</value>
@@ -7331,4 +7331,26 @@ De backup: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Geavanceerde diagnose</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Trillingen</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sluit één DualSense of DualSense Edge aan en kies DualSense- of DualSense Edge-emulatie. Start de opname, speel maximaal 60 seconden en sla op. Leg de controller voor de pulstest op een vlak oppervlak. Controleer het ZIP-bestand voordat je het deelt.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Verticale hulp</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Na de halve uitslag omhoog of omlaag worden kleine zijwaartse bewegingen genegeerd. Probeer 20% bij volle uitslag. 0% schakelt de hulp uit.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Kies hoe de stick reageert. Lineair behoudt de huidige respons.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Kies Aangepast om de vier waarden te wijzigen of de curve te bewerken.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Kies Aangepast om de curve direct en nauwkeuriger te berekenen.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Vergroot het diagonale bereik. Hogere waarden houden de beweging ronder.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filter terugslag bij het loslaten. Stel de minimale afstand door het midden in.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Stel het tijdvenster voor terugslag in milliseconden in.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiaal gebruikt één dode zone. Met Axiaal stel je X en Y afzonderlijk in.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Negeer kleine bewegingen rond het midden om drift te voorkomen.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Stel de uitslag voor maximale uitvoer in.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Pas de verticale beweging los van de horizontale beweging aan.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Vermenigvuldig de stickbeweging. Bij 1 blijft deze gelijk.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Versnel de aanwijzer als je de stick snel naar buiten beweegt.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Stel de uitslag voor maximale versnelling in.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Stel de uitslag in waarbij versnelling begint.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Stel in hoe snel de extra snelheid afneemt.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Stel de snelheidsfactor bij het begin van de versnelling in.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Stem een volledige draai af op de muisgevoeligheid in het spel.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Stel de uitslag voor een snelle draai in.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Stel de duur van een snelle draai in.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Negeer kleine hoekveranderingen tijdens het draaien.</value></data>
 </root>

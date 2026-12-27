@@ -1157,7 +1157,7 @@
     <value>程序文件夹</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>圆形</value>
+    <value>径向</value>
   </data>
   <data name="ReadingsControl.BatteryZero" xml:space="preserve">
     <value>电池电量：0%</value>
@@ -1496,7 +1496,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>客服</value>
+    <value>自定义</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>虚拟控制器支持</value>
@@ -7470,4 +7470,26 @@
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>高级诊断</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>触觉反馈</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>连接一个 DualSense 或 DualSense Edge，选择模拟 DualSense 或 DualSense Edge。开始捕获，游戏最多 60 秒，然后保存。测试脉冲时，请将手柄平放在平坦的表面上。分享前请检查 ZIP 文件。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>垂直辅助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>向上或向下推过一半后忽略轻微的横向偏移。建议先将推到底时的阈值设为 20%。设为 0% 可关闭。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>选择摇杆的响应方式。线性保留当前响应。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>选择“自定义”后可更改四个值或打开曲线编辑器。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>选择“自定义”后可直接计算曲线，提高精度。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>扩大斜向范围。数值越大，轨迹越接近圆形。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>过滤松开摇杆时的回弹。设置穿过中心的最小距离。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>设置回弹检测的时间范围（毫秒）。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>径向使用一个死区。轴向可单独调整 X 轴和 Y 轴。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>忽略中心附近的微小移动，防止漂移。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>设置达到最大输出所需的行程。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>独立调整上下移动的幅度，不影响左右移动。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>将摇杆位移乘以此值。设为 1 保持不变。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>快速向外推摇杆时加快指针移动。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>设置达到最大加速度所需的行程。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>设置开始加速所需的行程。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>设置额外速度逐渐消失所需的时间。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>设置开始加速时的速度倍率。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>根据游戏中的鼠标灵敏度校准转一整圈的距离。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>设置触发快速转向所需的行程。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>设置快速转向所需的时间。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>转向时忽略细微的角度变化。</value></data>
 </root>

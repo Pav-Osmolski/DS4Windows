@@ -1356,7 +1356,7 @@ Para configurar via Bluetooth (opcional): mantenha pressionados os botões PS e 
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Personalizado</value>
+    <value>Personalizada</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Suporte a Controles Virtuais</value>
@@ -7331,4 +7331,26 @@ Backup: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnóstico avançado</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Resposta tátil</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Conecte apenas um DualSense ou DualSense Edge e escolha a emulação DualSense ou DualSense Edge. Inicie a captura, jogue por até 60 segundos e salve. Para testar os pulsos, coloque o controle em uma superfície plana. Confira o ZIP antes de compartilhar.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Assistência vertical</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Depois de passar de metade do curso para cima ou para baixo, ignora pequenos desvios laterais. Experimente 20% no limite. 0% desativa a ajuda.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Escolha a resposta do analógico. A curva linear mantém a resposta atual.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Escolha Personalizada para alterar os quatro valores ou abrir o editor de curvas.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Escolha Personalizada para calcular diretamente a curva com mais precisão.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Amplie o alcance diagonal. Valores altos preservam melhor a forma circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtre o recuo ao soltar o analógico. Defina a distância mínima ao cruzar o centro.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Defina o intervalo de detecção do recuo em milissegundos.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial usa uma zona morta comum. Axial permite ajustar X e Y separadamente.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignore movimentos perto do centro para evitar desvios.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Defina o curso necessário para alcançar a saída máxima.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ajuste o movimento vertical independentemente do horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplique o movimento do analógico. O valor 1 mantém o movimento original.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Acelere o cursor ao afastar rapidamente o analógico do centro.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Defina o curso para alcançar a aceleração máxima.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Defina o curso necessário para iniciar a aceleração.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Defina quanto tempo a velocidade extra leva para desaparecer.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Defina o multiplicador de velocidade no início da aceleração.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Ajuste uma volta completa à sensibilidade do mouse no jogo.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Defina o curso para iniciar uma rotação rápida.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Defina a duração da rotação rápida.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignore pequenas mudanças de ângulo durante a rotação.</value></data>
 </root>

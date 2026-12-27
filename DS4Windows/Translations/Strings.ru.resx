@@ -694,7 +694,7 @@
     <value>Флик стик</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Линейный</value>
+    <value>Линейная</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Максимальный выход</value>
@@ -715,7 +715,7 @@
     <value>Квадратный</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Радиация</value>
+    <value>Радиальная</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Чувствительность</value>
@@ -1367,7 +1367,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Костюм</value>
+    <value>Пользовательская</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Поддержка виртуальных контроллеров</value>
@@ -7340,4 +7340,26 @@
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Расширенная диагностика</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Вибрация</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Подключите один DualSense или DualSense Edge и выберите эмуляцию DualSense или DualSense Edge. Начните запись, играйте до 60 секунд и сохраните данные. Для проверки импульсов положите контроллер на ровную поверхность. Проверьте ZIP перед отправкой.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Помощь по вертикали</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>После половины хода вверх или вниз небольшие отклонения вбок игнорируются. Начните с 20% при полном наклоне. 0% отключает помощь.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Выберите отклик стика. Линейная кривая сохраняет текущий отклик.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Выберите «Пользовательская», чтобы изменить четыре значения или открыть редактор кривой.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Выберите «Пользовательская» для более точного прямого расчёта кривой.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Расширяет диапазон по диагонали. Чем выше значение, тем ближе форма к кругу.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Подавляет отскок при отпускании стика. Задайте минимальное расстояние через центр.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Задайте интервал обнаружения отскока в миллисекундах.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Радиальная мёртвая зона общая. Осевая позволяет настроить X и Y отдельно.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Игнорирует движения вблизи центра, чтобы предотвратить дрейф.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Задайте отклонение для максимального выхода.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Настройте вертикальное движение независимо от горизонтального.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Множитель движения стика. При 1 движение не меняется.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Ускоряет указатель при резком движении стика от центра.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Задайте отклонение для максимального ускорения.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Задайте отклонение для начала ускорения.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Задайте время спада дополнительной скорости.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Задайте множитель скорости в начале ускорения.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Согласуйте полный оборот с чувствительностью мыши в игре.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Задайте отклонение для быстрого поворота.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Задайте длительность быстрого поворота.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Игнорирует небольшие изменения угла при повороте.</value></data>
 </root>

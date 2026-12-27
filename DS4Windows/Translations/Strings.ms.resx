@@ -780,7 +780,7 @@ Dilumpuhkan:
     <value>Kawasan Anti-Maut</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Paksi</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Konfigurasi</value>
@@ -834,7 +834,7 @@ Dilumpuhkan:
     <value>kuadratik</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>radiasi</value>
+    <value>Jejari</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensitiviti</value>
@@ -1353,7 +1353,7 @@ Dilumpuhkan:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Tersuai</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Sokongan kawalan virtual</value>
@@ -7326,4 +7326,26 @@ Sokongan : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostik lanjutan</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Getaran</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sambungkan satu DualSense atau DualSense Edge dan pilih emulasi DualSense atau DualSense Edge. Mulakan rakaman, main sehingga 60 saat dan simpan. Untuk ujian denyutan, letakkan pengawal pada permukaan rata. Semak fail ZIP sebelum berkongsi.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Bantuan menegak</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Abaikan gerakan kecil ke sisi selepas kayu bedik melepasi separuh julat ke atas atau bawah. Cuba 20% pada kecondongan penuh. 0% mematikan bantuan.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Pilih tindak balas kayu bedik. Linear mengekalkan tindak balas semasa.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Pilih Tersuai untuk mengubah empat nilai atau membuka penyunting lengkung.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Pilih Tersuai untuk mengira lengkung secara langsung dengan lebih tepat.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Luaskan julat pepenjuru. Nilai tinggi mengekalkan bentuk yang lebih bulat.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Tapis lantunan apabila kayu bedik dilepaskan. Tetapkan jarak minimum merentasi pusat.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Tetapkan tempoh pengesanan lantunan dalam milisaat.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Jejari menggunakan satu zon mati. Paksi membolehkan X dan Y dilaraskan berasingan.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Abaikan gerakan kecil berhampiran pusat untuk mengelakkan hanyutan.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Tetapkan jarak untuk mencapai output maksimum.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Laraskan gerakan menegak secara berasingan daripada gerakan mendatar.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Gandakan gerakan kayu bedik. Nilai 1 mengekalkan gerakan asal.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Lajukan penuding apabila kayu bedik digerakkan pantas menjauhi pusat.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Tetapkan jarak untuk pecutan maksimum.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Tetapkan jarak untuk memulakan pecutan.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Tetapkan tempoh sehingga kelajuan tambahan hilang.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Tetapkan pengganda kelajuan pada awal pecutan.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Padankan satu pusingan penuh dengan kepekaan tetikus dalam permainan.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Tetapkan jarak kayu bedik untuk memulakan pusingan pantas.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Tetapkan tempoh pusingan pantas.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan sudut kecil semasa berpusing.</value></data>
 </root>

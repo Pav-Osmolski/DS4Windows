@@ -886,6 +886,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
         public bool LSHighPrecisionCustomCurve { get; set; }
         public bool RSHighPrecisionCustomCurve { get; set; }
+        public int LSVerticalAssist { get; set; }
+        public int RSVerticalAssist { get; set; }
         public int RumbleLift { get; set; }
         public int RumbleMinimumMs { get; set; }
         public int RumbleFadeMs { get; set; }
@@ -2527,6 +2529,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
                     source.ds4settings[deviceIndex]);
             LSHighPrecisionCustomCurve = source.lsModInfo[deviceIndex].highPrecisionCustomCurve;
             RSHighPrecisionCustomCurve = source.rsModInfo[deviceIndex].highPrecisionCustomCurve;
+            LSVerticalAssist = source.lsModInfo[deviceIndex].VerticalAssist;
+            RSVerticalAssist = source.rsModInfo[deviceIndex].VerticalAssist;
             RumbleLift = source.rumbleResponse[deviceIndex].Lift;
             RumbleMinimumMs = source.rumbleResponse[deviceIndex].MinimumMs;
             RumbleFadeMs = source.rumbleResponse[deviceIndex].FadeMs;
@@ -3358,6 +3362,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
             destination.lsModInfo[deviceIndex].highPrecisionCustomCurve = LSHighPrecisionCustomCurve;
             destination.rsModInfo[deviceIndex].highPrecisionCustomCurve = RSHighPrecisionCustomCurve;
+            destination.lsModInfo[deviceIndex].VerticalAssist = LSVerticalAssist;
+            destination.rsModInfo[deviceIndex].VerticalAssist = RSVerticalAssist;
             destination.rumbleResponse[deviceIndex] = new RumbleResponseSettings(RumbleLift, RumbleMinimumMs, RumbleFadeMs);
             destination.rumble[deviceIndex] = RumbleBoost;
             destination.rumbleAutostopTime[deviceIndex] = RumbleAutostopTime;

@@ -756,7 +756,7 @@
     <value>アンチデッドゾーン</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>軸別</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Configについて</value>
@@ -789,7 +789,7 @@
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>ラインナップ</value>
+    <value>リニア</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>マックス出力</value>
@@ -810,7 +810,7 @@
     <value>四角形</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>ラジオ</value>
+    <value>放射状</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>敏感性</value>
@@ -1329,7 +1329,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>コード</value>
+    <value>カスタム</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>仮想コントローラーサポート</value>
@@ -7303,4 +7303,26 @@ Backup : </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>高度な診断</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>振動</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>DualSense または DualSense Edge を 1 台接続し、DualSense または DualSense Edge のエミュレーションを選択します。記録を開始し、最大 60 秒プレイして保存します。パルステストではコントローラーを平らな面に置いてください。共有前に ZIP の内容を確認してください。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>上下入力補助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>上下に半分以上倒すと、わずかな左右のずれを無視します。最大まで倒したときの値はまず 20% をお試しください。0% で無効になります。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>スティックの反応を選びます。リニアは現在の反応を維持します。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>カスタムを選ぶと、4 つの値の変更やカーブエディターの使用ができます。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>カスタムを選ぶと、カーブを直接計算して精度を上げられます。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>斜め方向の範囲を広げます。値が高いほど円形に近づきます。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>スティックを離したときの跳ね返りを抑えます。中心を横切る最小距離を設定します。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>跳ね返りを検出する時間幅をミリ秒で設定します。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>放射状は共通のデッドゾーンを使います。軸別では X と Y を個別に調整できます。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>中心付近の小さな動きを無視してドリフトを防ぎます。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>最大出力に必要な倒し幅を設定します。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>左右の動きとは別に上下の倍率を調整します。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>スティックの移動量に掛ける倍率です。1 で元のままです。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>素早く外側に倒すとポインターを加速します。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>最大加速に必要な倒し幅を設定します。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>加速を始める倒し幅を設定します。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>加速の効果が消えるまでの時間を設定します。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>加速開始時の速度倍率を設定します。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>ゲームのマウス感度に合わせて 1 回転分の移動量を調整します。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>フリックを開始する倒し幅を設定します。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>フリックで回転する時間を設定します。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>回転中の小さな角度変化を無視します。</value></data>
 </root>

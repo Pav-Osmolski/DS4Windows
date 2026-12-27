@@ -705,6 +705,18 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             set => Global.UseDs3PitchRollSim[device] = value;
         }
 
+        public int LSVerticalAssist
+        {
+            get => Global.LSModInfo[device].VerticalAssist;
+            set => Global.LSModInfo[device].VerticalAssist = value;
+        }
+
+        public int RSVerticalAssist
+        {
+            get => Global.RSModInfo[device].VerticalAssist;
+            set => Global.RSModInfo[device].VerticalAssist = value;
+        }
+
         public bool LSHighPrecisionCustomCurve
         {
             get => Global.LSModInfo[device].highPrecisionCustomCurve;

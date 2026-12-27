@@ -239,6 +239,28 @@ available with all the usual readings together.
 | Delta acceleration | Optional response to changes in stick movement; tune only after the basic response works |
 | Flick stick | Configure turn calibration, threshold and timing for a mouse-look game |
 
+### Vertical assist
+
+If your character turns when you press up or down to attack, open **Axis Config**
+and choose **Left stick** or **Right stick**. With **Output Mode** set to
+**Controls**, find **Vertical assist** under **Response curve and shaping**.
+Try **20%** on the stick you use for movement and save your profile. The sticks
+are independent. **0%** (the default) turns the assist off.
+
+At 20%, the first half of vertical travel feels the same. Three quarters of
+the way up or down, the stick ignores up to 10% sideways movement. At the top
+or bottom it ignores up to 20%. Beyond that range horizontal movement returns
+gradually. Full diagonals and vertical output are preserved.
+
+Turn on **Show controller readings** and compare input and output as you move
+the stick up, down and diagonally. If you still turn accidentally, raise the
+setting by 5 percentage points. Lower it if intentional turns feel too slow.
+Unlike increasing the horizontal dead zone, this leaves ordinary left and
+right movement around the centre alone.
+
+Hover over a setting for help, even when it is greyed out. You can switch
+this help on or off in **Settings → Appearance → Show tooltips**.
+
 ### Custom stick curves
 
 Under **Axis Config**, select **Left stick** or **Right stick**. In

@@ -183,6 +183,8 @@ public sealed class ProfilePersistenceTests
             Directory.CreateDirectory(Path.Combine(directory, "Profiles"));
             var source = new BackingStore();
             source.rsModInfo[slot].highPrecisionCustomCurve = true;
+            source.lsModInfo[slot].VerticalAssist = 20;
+            source.rsModInfo[slot].VerticalAssist = 35;
             source.rumbleResponse[slot] = new RumbleResponseSettings(40, 90, 65);
             Assert.IsTrue(legacy ? source.SaveProfileOld(slot, "Response") : source.SaveProfileNew(slot, "Response"));
             string path = Path.Combine(directory, "Profiles", "Response.xml");
@@ -190,12 +192,14 @@ public sealed class ProfilePersistenceTests
             {
                 var xml = XDocument.Load(path);
                 foreach (var key in new[] { "LSHighPrecisionCustomCurve", "RSHighPrecisionCustomCurve",
+                    "LSVerticalAssist", "RSVerticalAssist",
                     "RumbleLift", "RumbleMinimumMs", "RumbleFadeMs" })
                     xml.Root.Element(key).Remove();
                 xml.Save(path);
             }
             var target = new BackingStore();
             target.lsModInfo[slot].highPrecisionCustomCurve = true;
+            target.lsModInfo[slot].VerticalAssist = target.rsModInfo[slot].VerticalAssist = 50;
             target.rumbleResponse[slot] = new RumbleResponseSettings(100, 200, 200);
             var service = (ControlService)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
             Assert.IsTrue(legacy
@@ -203,6 +207,8 @@ public sealed class ProfilePersistenceTests
                 : target.LoadProfileNew(slot, false, service, path, xinputChange: false, postLoad: false));
             Assert.IsFalse(target.lsModInfo[slot].highPrecisionCustomCurve);
             Assert.AreEqual(!missing, target.rsModInfo[slot].highPrecisionCustomCurve);
+            Assert.AreEqual(missing ? 0 : 20, target.lsModInfo[slot].VerticalAssist);
+            Assert.AreEqual(missing ? 0 : 35, target.rsModInfo[slot].VerticalAssist);
             Assert.AreEqual(missing ? RumbleResponseSettings.Off : source.rumbleResponse[slot], target.rumbleResponse[slot]);
         }
         finally

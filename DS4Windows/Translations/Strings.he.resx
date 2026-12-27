@@ -756,7 +756,7 @@
     <value>אזור המתים</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>לפי ציר</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>אקסס Config</value>
@@ -789,7 +789,7 @@
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>ליניארי</value>
+    <value>ליניארית</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>מקס יציאה</value>
@@ -810,7 +810,7 @@
     <value>קווטר</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>רדיאל</value>
+    <value>רדיאלית</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>רגישות</value>
@@ -1329,7 +1329,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>קובץ</value>
+    <value>מותאמת אישית</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>תמיכה ב- Virtual Controller</value>
@@ -7302,4 +7302,26 @@
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>אבחון מתקדם</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>רטט</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>יש לחבר בקר DualSense או DualSense Edge אחד ולבחור הדמיית DualSense או DualSense Edge. התחילו בלכידה, שחקו עד 60 שניות ושמרו. לבדיקת הפעימות הניחו את הבקר על משטח שטוח. בדקו את קובץ ה-ZIP לפני שיתופו.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>סיוע אנכי</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>מעבר למחצית הטווח למעלה או למטה, הסיוע מסנן סטיות קלות לצדדים. כדאי לנסות 20% בהטיה מלאה. ערך של 0% מכבה את הסיוע.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>בחירת תגובת המוט. עקומה ליניארית שומרת על התגובה הנוכחית.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>בחירה בעקומה מותאמת אישית מאפשרת לערוך את ארבעת הערכים או לפתוח את עורך העקומה.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>בחירה בעקומה מותאמת אישית מאפשרת חישוב ישיר ומדויק יותר של העקומה.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>הרחבת הטווח האלכסוני. ערכים גבוהים יותר שומרים על צורה עגולה יותר.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>סינון קפיצה לאחור בשחרור המוט. קביעת המרחק המזערי דרך המרכז.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>משך הזמן לזיהוי קפיצה לאחור באלפיות שנייה.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>במצב רדיאלי יש אזור מת משותף. במצב לפי ציר אפשר לכוון את X ואת Y בנפרד.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>התעלמות מתנועות קטנות ליד המרכז למניעת סחיפה.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לפלט מרבי.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>כיוון התנועה האנכית בנפרד מהתנועה האופקית.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>מכפיל תנועת המוט. ערך של 1 משאיר את התנועה ללא שינוי.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>האצת הסמן כשהמוט מתרחק במהירות מהמרכז.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>מידת ההטיה הנדרשת להאצה מרבית.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לתחילת ההאצה.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>משך הזמן עד לדעיכת המהירות הנוספת.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>מכפיל המהירות בתחילת ההאצה.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>התאמת סיבוב מלא לרגישות העכבר במשחק.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לתחילת סיבוב מהיר.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>משך הסיבוב המהיר.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>התעלמות משינויים קטנים בזווית בזמן הסיבוב.</value></data>
 </root>

@@ -780,7 +780,7 @@ Devre Dışı:
     <value>Ölümsüz Bölge</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Eksenel</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config Hakkında</value>
@@ -813,7 +813,7 @@ Devre Dışı:
     <value>Flick Stick Hakkında</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Lineer</value>
+    <value>Doğrusal</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Çıkış</value>
@@ -834,7 +834,7 @@ Devre Dışı:
     <value>Kvadratik</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radikal</value>
+    <value>Radyal</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Hassasiyet</value>
@@ -1353,7 +1353,7 @@ Devre Dışı:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom Hakkında</value>
+    <value>Özel</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtual Controller Desteği</value>
@@ -7326,4 +7326,26 @@ backup için: </value>
   <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Gelişmiş tanılama</value></data>
   <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Titreşim</value></data>
   <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Tek bir DualSense veya DualSense Edge bağlayın ve DualSense veya DualSense Edge öykünmesini seçin. Kaydı başlatın, en fazla 60 saniye oynayın ve kaydedin. Darbe testi için kontrolcüyü düz bir yüzeye koyun. Paylaşmadan önce ZIP dosyasını kontrol edin.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Dikey destek</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Yukarı veya aşağı hareketin yarısından sonra küçük yan sapmaları yok sayar. Tam eğimde 20% deneyin. 0% desteği kapatır.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Çubuğun tepkisini seçin. Doğrusal eğri mevcut tepkiyi korur.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Dört değeri değiştirmek veya eğri düzenleyicisini açmak için Özel’i seçin.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Eğriyi daha hassas biçimde doğrudan hesaplamak için Özel’i seçin.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Çapraz erişimi artırın. Yüksek değerler dairesel şekli daha iyi korur.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Çubuğu bırakınca oluşan geri sekmeyi süzün. Merkezden geçen hareketin en kısa mesafesini ayarlayın.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Geri sekme algılama aralığını milisaniye olarak ayarlayın.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radyal tek bir ölü bölge kullanır. Eksenel, X ve Y eksenlerini ayrı ayarlamanızı sağlar.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Kaymayı önlemek için merkeze yakın küçük hareketleri yok sayın.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>En yüksek çıkış için gereken mesafeyi ayarlayın.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Dikey hareketi yatay hareketten bağımsız ayarlayın.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Çubuk hareketini bu değerle çarpın. 1 hareketi değiştirmez.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Çubuğu hızla dışa ittiğinizde işaretçiyi hızlandırın.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>En yüksek ivme için gereken mesafeyi ayarlayın.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Hızlanmayı başlatan mesafeyi ayarlayın.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ek hızın ne kadar sürede kaybolacağını ayarlayın.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Hızlanma başlangıcındaki hız çarpanını ayarlayın.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Tam turu oyundaki fare hassasiyetine uyarlayın.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Hızlı dönüşü başlatan çubuk mesafesini ayarlayın.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Hızlı dönüş süresini ayarlayın.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Dönerken küçük açı değişikliklerini yok sayın.</value></data>
 </root>
