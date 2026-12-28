@@ -2291,6 +2291,10 @@ namespace DS4Windows.InputDevices
             physicalOutputThread?.IsAlive == true;
 
         private long lastBluetoothSpeakerFrameQpc;
+        private long lastBluetoothAudibleQpc, lastBluetoothGripQpc;
+
+        internal void NoteBluetoothSpeakerAudio(long timestamp) =>
+            Volatile.Write(ref lastBluetoothAudibleQpc, timestamp);
         private long diagnosticPlayoutWindow;
         private byte diagnosticPlayoutDepth = DualSenseBluetoothPlayout.Safe;
 
@@ -2875,9 +2879,11 @@ namespace DS4Windows.InputDevices
                             bluetoothRealtimeHapticsPublicationReport,
                             PersistentBluetoothHapticsExpiryQpc,
                             trace?.ExperimentWindow(DeviceSlotNumber) ?? 0);
+                        ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);
+                        if (updated && rear.ContainsAnyExcept((byte)0))
+                            Volatile.Write(ref lastBluetoothGripQpc, Stopwatch.GetTimestamp());
                         if (trace != null)
                         {
-                            ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);
                             trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.BluetoothRearPublished,
                                 DeviceSlotNumber, HapticsTimingTrace.RearBytePeak(rear),
                                 b: unchecked((int)HapticsTimingTrace.RearFingerprint(rear)), d: updated ? 1 : 0,
@@ -4728,9 +4734,18 @@ namespace DS4Windows.InputDevices
                 long mediaAge = arrivalQpc - Volatile.Read(ref lastBluetoothSpeakerFrameQpc);
                 long forcedWindow = Volatile.Read(ref diagnosticPlayoutWindow);
                 bool measuringOverride = forcedWindow != 0 && HapticsTimingTrace.Active?.Window == forcedWindow;
-                byte playbackDepth = playback.Observe(Global.BluetoothPlaybackDepth,
+                byte activity = playback.Activity(arrivalQpc, Volatile.Read(ref lastBluetoothAudibleQpc),
+                    Volatile.Read(ref lastBluetoothGripQpc));
+                byte previousDepth = playback.Effective;
+                bool wasDeferred = playback.ReductionDeferred;
+                byte requested = Global.BluetoothPlaybackDepth;
+                byte playbackDepth = playback.Observe(requested,
                     !measuringOverride && mediaAge >= -Stopwatch.Frequency / 20 &&
-                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer);
+                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer, activity);
+                if (playbackDepth != previousDepth || playback.ReductionDeferred != wasDeferred)
+                    HapticsTimingTrace.Active?.Record(arrivalQpc, HapticsTimingTrace.Stage.PlayoutDecision,
+                        DeviceSlotNumber, previousDepth, playbackDepth, activity,
+                        playback.ReductionDeferred ? 1 : 0, sequence: requested);
 
                 long previousBufferPublish = Volatile.Read(
                     ref bluetoothLastMediaBufferPublishQpc);

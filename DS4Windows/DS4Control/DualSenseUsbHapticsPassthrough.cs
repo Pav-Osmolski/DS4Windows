@@ -377,7 +377,7 @@ internal sealed class DualSenseUsbHapticsPassthrough
     internal static bool SamePhysicalContainer(Guid controller, Guid endpoint) =>
         controller != Guid.Empty && controller != HidHideDeviceIdentity.SystemContainerId && controller == endpoint;
 
-    private sealed class LoopbackCapture : WasapiCapture
+    internal sealed class LoopbackCapture : WasapiCapture
     {
         internal LoopbackCapture(MMDevice device) : base(device, true, 10) { }
         protected override AudioClientStreamFlags GetAudioClientStreamFlags() =>

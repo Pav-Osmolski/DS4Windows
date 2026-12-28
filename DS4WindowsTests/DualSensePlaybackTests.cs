@@ -44,12 +44,50 @@ public sealed class DualSensePlaybackTests
     {
         internal readonly DualSenseBluetoothPlayout Policy = new(1000);
         internal long Now = 1;
-        internal byte Feed(int seconds, byte level, byte value = 0, bool playing = true)
+        internal byte Feed(int seconds, byte level, byte value = 0, bool playing = true, byte activity = 0)
         {
             long end = Now + seconds * 1000;
-            for (; Now < end; Now += 2) Policy.Observe(value, playing, Now, level);
+            for (; Now < end; Now += 2) Policy.Observe(value, playing, Now, level, activity);
             return Policy.Effective;
         }
+    }
+
+    [TestMethod]
+    [DataRow(1)]
+    [DataRow(2)]
+    [DataRow(3)]
+    public void AutoWaitsForAQuietWindowToReduceButReactsToPressure(int mask)
+    {
+        var c = new Connection();
+        byte active = (byte)mask;
+        Assert.AreEqual((byte)64, c.Feed(40, 60, activity: active));
+        Assert.IsTrue(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)80, c.Feed(3, 0, activity: active));
+        Assert.IsFalse(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)80, c.Feed(95, 86, activity: active));
+        Assert.IsTrue(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)64, c.Feed(2, 86));
+        Assert.IsFalse(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)64, c.Feed(31, 66, activity: active));
+        Assert.AreEqual((byte)32, c.Feed(1, 60, value: 32, activity: active));
+        Assert.IsFalse(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)64, c.Feed(1, 60, playing: false));
+    }
+
+    [TestMethod]
+    public void AutoTracksSpeakerAndGripActivityIndependentlyAcrossObservationSkew()
+    {
+        var p = new DualSenseBluetoothPlayout(1000);
+        Assert.AreEqual((byte)0, p.Activity(1, 0, 0));
+        Assert.AreEqual((byte)1, p.Activity(1000, 501, 500));
+        Assert.AreEqual((byte)2, p.Activity(1000, 500, 1005));
+        Assert.AreEqual((byte)3, p.Activity(1000, 999, 1000));
+        Assert.AreEqual((byte)0, p.Activity(1500, 999, 1000));
+        var c = new Connection();
+        c.Feed(32, 60, activity: 1);
+        c.Now += 400;
+        Assert.AreEqual((byte)64, c.Feed(2, 60));
+        Assert.IsFalse(c.Policy.ReductionDeferred);
     }
 
     [TestMethod]

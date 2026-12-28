@@ -248,7 +248,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             selectedController?.BatteryState ?? "--";
 
         public OverviewBatteryIndicator SelectedControllerBatteryIndicator =>
-            new(selectedController?.Device?.Battery ?? -1);
+            selectedController?.BatteryIndicator ?? new(-1);
 
         public string SelectedControllerStartupTitle =>
             selectedControllerStartupStatus.Title;

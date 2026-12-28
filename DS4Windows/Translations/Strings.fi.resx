@@ -7360,4 +7360,5 @@ Varmuuskopiointi : </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Aseta nopean käännöksen käynnistävä sauvan liike.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Aseta nopean käännöksen kesto.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ohita pienet kulmamuutokset käännöksen aikana.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Valitse, mitä tapahtuu, kun kallistat ohjainta ylös, alas, vasemmalle tai oikealle.</value></data>
 </root>

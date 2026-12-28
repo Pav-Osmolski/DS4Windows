@@ -7335,4 +7335,5 @@ Das Backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Lege den Ausschlag für eine schnelle Drehung fest.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Bestimme die Dauer der schnellen Drehung.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignoriere kleine Winkeländerungen beim Drehen.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Lege fest, was passiert, wenn du den Controller nach oben, unten, links oder rechts neigst.</value></data>
 </root>

@@ -484,44 +484,10 @@
                                         </StackPanel>
                                     </Border>
                                 </Popup>
-                                <StackPanel x:Name="overviewBatteryRow" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0"
-                                            Background="Transparent" ToolTip="{lex:Loc Strings:OverviewBatteryHelp}">
-                                    <Viewbox Width="20" Height="{Binding FontSize, ElementName=overviewBatteryText}"
-                                             Margin="0,0,6,0" VerticalAlignment="Center" FlowDirection="LeftToRight">
-                                        <Grid Width="23" Height="14">
-                                            <Border x:Name="overviewBatteryFill" Width="14" Height="8" CornerRadius="1"
-                                                    Margin="3,3,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                                <Border.RenderTransform>
-                                                    <ScaleTransform ScaleX="{Binding SelectedControllerBatteryIndicator.Fill, FallbackValue=0}" />
-                                                </Border.RenderTransform>
-                                                <Border.Style>
-                                                    <Style TargetType="Border">
-                                                        <Setter Property="Background" Value="{DynamicResource SuccessColor}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding SelectedControllerBatteryIndicator.IsLow}" Value="True">
-                                                                <Setter Property="Background" Value="{DynamicResource WarningColor}" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding SelectedControllerBatteryIndicator.IsCritical}" Value="True">
-                                                                <Setter Property="Background" Value="{DynamicResource DangerColor}" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Border.Style>
-                                            </Border>
-                                            <Path Stroke="{DynamicResource MutedForegroundColor}" StrokeThickness="1.3"
-                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                  Data="M 3,1 H 17 Q 19,1 19,3 V 11 Q 19,13 17,13 H 3 Q 1,13 1,11 V 3 Q 1,1 3,1 Z M 22,5 V 9" />
-                                        </Grid>
-                                    </Viewbox>
-                                    <Grid VerticalAlignment="Center">
-                                        <!-- Reserve the longest percentage without depending on the current value. -->
-                                        <TextBlock Text="100%+" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"
-                                                   Visibility="Hidden" IsHitTestVisible="False" />
-                                        <TextBlock x:Name="overviewBatteryText" Text="{Binding SelectedControllerBattery}"
-                                                   FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"
-                                                   Foreground="{DynamicResource SuccessColor}" />
-                                    </Grid>
-                                </StackPanel>
+                                <local:ControllerBattery x:Name="overviewBatteryRow" Margin="12,0,0,0"
+                                                         Indicator="{Binding SelectedControllerBatteryIndicator}"
+                                                         DisplayText="{Binding SelectedControllerBattery}"
+                                                         Background="Transparent" ToolTip="{lex:Loc Strings:OverviewBatteryHelp}" />
                             </StackPanel>
                         </Grid>
                         <DockPanel Margin="0,12,0,0">
@@ -1126,14 +1092,6 @@
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE70F;" />
                     <TextBlock Text="{lex:Loc Strings:UI_936A2401794924E0}" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-            <Button Visibility="{Binding Layout.ShowButtonMappingAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}"
-                    Padding="10,5" MinHeight="32" AutomationProperties.Name="{lex:Loc Strings:UI_028927CC41EA641C}"
-                    Style="{StaticResource BridgeSecondaryButtonStyle}" Click="OpenQuickEditor_Click" Tag="1" IsEnabled="{Binding HasSelectedProfile}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE765;" />
-                    <TextBlock Text="{lex:Loc Strings:UI_028927CC41EA641C}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
             <Button Visibility="{Binding Layout.ShowSpecialActionsAction, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}"

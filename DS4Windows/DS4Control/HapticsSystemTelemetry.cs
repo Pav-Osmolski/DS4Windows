@@ -65,6 +65,12 @@ internal sealed class HapticsSystemTelemetry : IDisposable
         }
     }
 
+    internal static int ForegroundPid()
+    {
+        GetWindowThreadProcessId(GetForegroundWindow(), out uint foreground);
+        return (int)foreground;
+    }
+
     internal static bool IsKnownGame(string name) =>
         name.Equals("PBZ", StringComparison.OrdinalIgnoreCase) ||
         name.Equals("Deathloop", StringComparison.OrdinalIgnoreCase) ||

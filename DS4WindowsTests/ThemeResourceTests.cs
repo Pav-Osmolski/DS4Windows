@@ -300,7 +300,7 @@ namespace DS4WindowsTests
                             mode.SelectedIndex = 1;
                             ThemeConsistencyValidation.Layout(content, 640, 600);
                             Assert.IsTrue(distance.IsEnabled, "Controls mode must enable the distance field.");
-                            ValidateDs3Smoothing(editor);
+                            ValidateGyroSettings(editor);
                             ValidateAxisReadingsPreference(editor);
                         }
                     }
@@ -459,7 +459,7 @@ namespace DS4WindowsTests
             }
         }
 
-        private static void ValidateDs3Smoothing(ProfileEditor editor)
+        private static void ValidateGyroSettings(ProfileEditor editor)
         {
             const int slot = DS4Windows.Global.TEST_PROFILE_INDEX;
             var gyro = (DeferredProfilePage)editor.FindName("gyroPage");
@@ -469,6 +469,14 @@ namespace DS4WindowsTests
             gyro.Ready = true;
             gyro.EnsureContent();
             var page = (FrameworkElement)gyro.Content;
+            var firstRow = (StackPanel)((Button)page.FindName("gyroZNBtn")).Parent;
+            var tiltContent = (StackPanel)firstRow.Parent;
+            int first = tiltContent.Children.IndexOf(firstRow);
+            Assert.IsTrue(first >= 2, "Tilt actions needs a heading and description.");
+            var description = (TextBlock)tiltContent.Children[first - 1];
+            Assert.AreEqual(TextWrapping.Wrap, description.TextWrapping);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(description.Text));
+            Assert.IsFalse(description.Text.Contains("GyroTiltActionsDescription"));
             var estimate = (CheckBox)page.FindName("ds3EstimateMotion");
             var slider = (Slider)page.FindName("ds3SmoothingSlider");
             var adaptive = (CheckBox)page.FindName("ds3AdaptiveSmoothing");
@@ -959,7 +967,7 @@ namespace DS4WindowsTests
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
                     ValidatePresetDialog(application);
                     ValidateDriverSetupDialog(application);
-                    new ContextualHeaderTests().ValidateControllerCardHeight();
+                    new ContextualHeaderTests { TestContext = TestContext }.ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
                     Assert.AreEqual(Visibility.Collapsed, banner.Visibility);
                     banner.Show("Gyro calibration started.", ActionConfirmationKind.Status);

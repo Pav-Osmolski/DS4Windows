@@ -136,7 +136,7 @@ public sealed class HapticsTimingTraceTests
     }
 
     [TestMethod]
-    public void AtomicFeedbackReportsRearPeakAndSpeakerLengthOnly()
+    public void AtomicFeedbackReportsIndependentRearAndFrontPeaksAndFrameCount()
     {
         var packet = new byte[476 + 480 * 4];
         BinaryPrimitives.WriteUInt16LittleEndian(packet, 474);
@@ -152,7 +152,8 @@ public sealed class HapticsTimingTraceTests
         trace.Stop(107);
 
         string[] lines = ToLines(trace);
-        Assert.AreEqual("ViiperAtomicMedia,1,128,0,480,1,21,", WithoutTimestamp(lines[^2]));
+        // 0xffff in the stereo tail is signed PCM -1, independent of the rear peak.
+        Assert.AreEqual("ViiperAtomicMedia,1,128,1,480,1,21,", WithoutTimestamp(lines[^2]));
         int fingerprint = unchecked((int)HapticsTimingTrace.RearFingerprint(packet.AsSpan(156, 64)));
         Assert.AreEqual($"ViiperRear,1,128,{fingerprint},64,0,22,", WithoutTimestamp(lines[^1]));
     }

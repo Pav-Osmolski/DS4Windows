@@ -7334,4 +7334,5 @@ A háttérben: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Add meg a gyors fordulathoz szükséges kitérést.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Add meg a gyors fordulat időtartamát.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Figyelmen kívül hagyja az apró szögváltozásokat forduláskor.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Válaszd ki, mi történjen, amikor a kontrollert felfelé, lefelé, balra vagy jobbra döntöd.</value></data>
 </root>

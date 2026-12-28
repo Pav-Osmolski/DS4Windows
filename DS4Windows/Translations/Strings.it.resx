@@ -7334,4 +7334,5 @@ Il backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Imposta la corsa per avviare una rotazione rapida.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Imposta la durata della rotazione rapida.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignora piccole variazioni di angolo durante la rotazione.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Scegli cosa succede quando inclini il controller verso l’alto, il basso, a sinistra o a destra.</value></data>
 </root>

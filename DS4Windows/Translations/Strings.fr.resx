@@ -7360,4 +7360,5 @@ Le backup : </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Réglez la course du stick qui déclenche une rotation rapide.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Réglez la durée de la rotation rapide.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignorez les petites variations d’angle pendant la rotation.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choisissez ce qui se passe lorsque vous inclinez la manette vers le haut, le bas, la gauche ou la droite.</value></data>
 </root>

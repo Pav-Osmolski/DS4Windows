@@ -16,7 +16,7 @@ adaptive triggers to your physical controller.
 | DualSense / DualSense Edge | USB or Bluetooth | Touchpad, gyro, lighting, audio, advanced haptics and adaptive triggers |
 | Switch Pro | USB or Bluetooth | Mapping, motion and Nintendo feedback/settings |
 | Original Joy-Con | Bluetooth; standalone or a same-generation left/right pair | Holding styles, motion and Nintendo feedback; no Joy-Con 2 optical mouse sensor |
-| Switch 2 Pro | USB or DS4Windows Bluetooth discovery/association | Nintendo motion/feedback; headset support over USB |
+| Switch 2 Pro | USB (REV_0101 and REV_0201) or DS4Windows Bluetooth discovery/association | Nintendo motion/feedback; headset support over USB |
 | GameCube Controller for Switch 2 | USB or DS4Windows Bluetooth discovery/association | Analog L/R travel and independent clicks, C stick, button mapping and single-motor rumble. Gyroscope and accelerometer over Bluetooth and USB, with hardware validation pending. |
 | Joy-Con 2 | DS4Windows Bluetooth discovery/association; standalone or a same-generation pair | Optical mouse, motion, dual Joy-Con aiming and Nintendo feedback |
 | Supported Moonlight/Sunshine virtual input | Enable admission on the Sunshine host | Mapping of supported virtual HID identities; not arbitrary virtual devices |
@@ -25,6 +25,8 @@ These are supported families, not a guarantee for every third-party clone,
 Bluetooth adapter or game. Device Options are under **Settings → Controllers**.
 See [Nintendo setup](nintendo-options.md) and [Moonlight/Sunshine](moonlight-support.md)
 for their distinct connection procedures.
+
+If Windows detects a wired Switch 2 Pro but DS4Windows does not, check **Device Manager → Properties → Details → Hardware Ids** for `VID_057E&PID_2069`. DS4Windows recognises `REV_0101` and `REV_0201` with the matching HID and WinUSB interfaces. The virtual Switch 2 Pro uses `REV_0200` and is excluded from physical input discovery. If the Log page reports another revision, please include it in your issue. You can omit serial numbers and device paths.
 
 ## Third-party DualShock 4 controllers
 

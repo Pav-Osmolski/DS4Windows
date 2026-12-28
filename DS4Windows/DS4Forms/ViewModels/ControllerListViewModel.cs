@@ -422,6 +422,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler BatteryStateChanged;
+        public OverviewBatteryIndicator BatteryIndicator => new(device.Battery);
+        public event EventHandler BatteryIndicatorChanged
+        {
+            add => BatteryStateChanged += value;
+            remove => BatteryStateChanged -= value;
+        }
 
         public bool HasControllerArtwork => UiCapabilities.HasControllerArtwork;
 

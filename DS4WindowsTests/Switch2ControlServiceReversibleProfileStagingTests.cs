@@ -496,6 +496,10 @@ public sealed class Switch2ControlServiceReversibleProfileStagingTests
     }
 
     [TestMethod]
+    // Optimise this measuring loop up front. Tiered JIT replacement at
+    // iteration 10,000 can charge 24 bytes to the test thread mid-sample.
+    // The dispatch implementation itself runs with its normal JIT policy.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
     public void ExactDispatchAddsNoManagedAllocationOrReportWrapper()
     {
         var probe = new AllocationPipelineProbe();

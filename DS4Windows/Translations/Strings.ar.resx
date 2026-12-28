@@ -7341,4 +7341,5 @@ Backup : </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>حدّد مسافة تحريك العصا لبدء دوران سريع.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>حدّد مدة الدوران السريع.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>تجاهل التغيرات الطفيفة في الزاوية أثناء الدوران.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>اختر ما يحدث عند إمالة وحدة التحكم لأعلى أو لأسفل أو لليسار أو لليمين.</value></data>
 </root>

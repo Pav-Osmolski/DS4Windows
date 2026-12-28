@@ -114,6 +114,15 @@ namespace DS4Windows
             return claim;
         }
 
+        // Read-only snapshot for a virtual restart. Taking a new claim would
+        // invalidate an in-flight connection and could disturb another device.
+        internal bool HasLiveBinding(TDevice device)
+        {
+            lock (syncRoot)
+                return acceptingConnections && device != null &&
+                    bindings.TryGetValue(device, out var binding) && binding.InstanceIds.Count > 0;
+        }
+
         public bool IsCurrent(HidHideConnectionClaim<TDevice> claim)
         {
             lock (syncRoot)

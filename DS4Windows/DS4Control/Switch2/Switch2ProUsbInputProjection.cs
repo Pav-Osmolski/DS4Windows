@@ -46,11 +46,12 @@ public enum Switch2FirmwareEvidence : byte
 public enum Switch2ProUsbProtocolRevision : byte
 {
     Common05Bcd0201 = 1,
+    Common05Bcd0101 = 2,
 }
 
 /// <summary>
-/// Exact, source-pinned identity gate for the only Pro Controller 2 USB input
-/// revision currently validated by project-owned passive evidence.
+/// Exact Pro Controller 2 USB identity. Keep the observed device revision
+/// distinct from the common report layout and unknown firmware version.
 /// </summary>
 public readonly struct Switch2ProUsbProtocolIdentity
 {
@@ -194,16 +195,17 @@ public static class Switch2ProUsbInputProjection
     public static bool TryResolveIdentity(ushort vendorId, ushort productId,
         ushort bcdDevice, out Switch2ProUsbProtocolIdentity identity)
     {
-        if (vendorId != NintendoUsbVendorId ||
-            productId != ProController2ProductId ||
-            bcdDevice != AuditedBcdDevice)
+        if (!Switch2InputProtocolIdentity.TryCreateProController2Usb(vendorId, productId,
+                bcdDevice, out var input))
         {
             identity = default;
             return false;
         }
 
         identity = new Switch2ProUsbProtocolIdentity(vendorId, productId,
-            bcdDevice, Switch2ProUsbProtocolRevision.Common05Bcd0201);
+            bcdDevice, input.ProtocolRevision == Switch2InputProtocolRevision.ProUsbCommon05Bcd0101
+                ? Switch2ProUsbProtocolRevision.Common05Bcd0101
+                : Switch2ProUsbProtocolRevision.Common05Bcd0201);
         return true;
     }
 
@@ -212,11 +214,8 @@ public static class Switch2ProUsbInputProjection
         out Switch2ProUsbCanonicalInputFrame frame,
         out Switch2ProUsbProjectionFailure failure)
     {
-        if (identity.ProtocolRevision !=
-                Switch2ProUsbProtocolRevision.Common05Bcd0201 ||
-            identity.VendorId != NintendoUsbVendorId ||
-            identity.ProductId != ProController2ProductId ||
-            identity.BcdDevice != AuditedBcdDevice ||
+        if (!TryResolveIdentity(identity.VendorId, identity.ProductId, identity.BcdDevice, out var expected) ||
+            identity.ProtocolRevision != expected.ProtocolRevision ||
             identity.Model != Switch2ControllerModel.ProController2 ||
             identity.FirmwareEvidence !=
                 Switch2FirmwareEvidence.UnknownNotQueried)

@@ -9059,4 +9059,5 @@ X axis: {0}, Y axis: {1}</value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Set how far to push the stick to start a flick.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Set how long a flick turn takes.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignore small changes in angle while turning.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choose what happens when you tilt the controller up, down, left or right.</value></data>
 </root>

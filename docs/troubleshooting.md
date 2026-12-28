@@ -116,6 +116,27 @@ Open **Event Viewer → Applications and Services Logs → Microsoft → Windows
 3. In **Settings > Updates & tools > Controller tester**, move one stick at a time. Check **XInput** for the Xbox outputs and **Windows HID** for the others. An existing Xbox controller can already occupy an XInput position.
 4. If the extra pads respond in Windows, relaunch the game with them connected. Check its input settings for manual bindings and whether Steam Input is converting the additional pads back to Xbox controllers.
 
+## Game freezes after a virtual controller reconnect
+
+A game that was open while DS4Windows was stopped may still have access to the
+physical controller after hiding resumes. In the #164 diagnostics build, a
+banner can warn when the foreground game repeatedly restarts controller audio
+and its feedback commands stall while audio data continues to arrive.
+
+1. Save your progress and pause. Leave DS4Windows running.
+2. If HidHide and **Keep controllers hidden between reconnects** were already
+   active, reconnect the physical controller once. For Bluetooth, hold PS until
+   the controller switches off, wait five seconds and press PS. For USB, unplug
+   the cable and reconnect it.
+3. If hiding was off or the game still stalls, close the game. Enable the two
+   hiding options in **Prevent double input**, stop and start DS4Windows if
+   needed to apply the settings, then reopen the game after the controller is ready.
+
+These steps keep native haptics available. **Restart** in the footer replaces
+only the virtual controller and cannot revoke access a game already has to the
+physical pad. Use it instead of Stop and Start when you need a fresh virtual
+controller during play.
+
 ## Duplicate input or unexpected keyboard/mouse output
 
 For double input, configure HidHide so DS4Windows can read the physical controller and the game sees the virtual one. Check whether Steam Input or another mapper is also remapping the virtual controller. If the issue is stray keyboard or mouse input, check the game and desktop layouts in Steam and the active DS4Windows mappings. [HidHide lifecycle](hidhide-device-lifecycle.md) · [Mouse-click troubleshooting](troubleshooting-mouse-clicks.md)

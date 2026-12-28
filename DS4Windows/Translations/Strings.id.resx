@@ -7356,4 +7356,5 @@ Untuk backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Atur jarak gerak stik untuk memulai putaran cepat.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Atur durasi putaran cepat.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan kecil sudut saat berputar.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan saat pengontrol dimiringkan ke atas, bawah, kiri, atau kanan.</value></data>
 </root>

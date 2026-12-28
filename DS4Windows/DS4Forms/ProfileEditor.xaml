@@ -2065,6 +2065,7 @@
                                     <Border Style="{DynamicResource BridgeCardStyle}">
                                         <StackPanel>
                                             <TextBlock Text="{lex:Loc Strings:UI_EF30DF1615C04900}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                            <TextBlock Text="{lex:Loc Strings:GyroTiltActionsDescription}" TextWrapping="Wrap" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <Button x:Name="gyroZNBtn" Content="{lex:Loc Strings:UI_96B1532CFEA81FE3}" MinWidth="100" Tag="{Binding TiltUp, Source={StaticResource controlIndexCheck}}" Click="TiltControlsButton_Click" MinHeight="34" Padding="12,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"/>
                                                 <Label x:Name="gyroZNLb" Content="{Binding MappingName,FallbackValue=Unassigned}" Padding="0" VerticalAlignment="Center" Margin="12,0,12,0"/>

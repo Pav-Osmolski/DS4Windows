@@ -3580,6 +3580,7 @@ public sealed partial class Switch2RuntimeInputDevice : DS4Device
     {
         Switch2Transport.Usb => revision is
             Switch2InputProtocolRevision.ProUsbCommon05Bcd0201 or
+            Switch2InputProtocolRevision.ProUsbCommon05Bcd0101 or
             Switch2InputProtocolRevision.GameCubeUsbCommon05Bcd0101,
         Switch2Transport.BluetoothLe => revision ==
             Switch2InputProtocolRevision.BluetoothLeCommon05V1,

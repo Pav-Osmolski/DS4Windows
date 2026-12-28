@@ -7338,4 +7338,5 @@ Backup : </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Đặt hành trình cần để bắt đầu xoay nhanh.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Đặt thời gian xoay nhanh.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Bỏ qua thay đổi góc nhỏ khi xoay.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Chọn hành động khi bạn nghiêng tay cầm lên, xuống, sang trái hoặc sang phải.</value></data>
 </root>

@@ -5,7 +5,7 @@ namespace DS4WinWPF.DS4Forms;
 
 internal enum BannerTopic
 {
-    Recovery, Output, Hiding, AutoProfile, Calibration, Audio, Support, Capacity, Component, Confirmation
+    Recovery, Output, Hiding, AutoProfile, Calibration, Audio, Support, Capacity, Component, Confirmation, Playback
 }
 
 internal readonly record struct BannerKey(BannerTopic Topic, int Slot = -1);
@@ -94,7 +94,7 @@ internal sealed class BannerManager
                 continue;
             }
             if (!allowNavigation && notice.Key.Topic is BannerTopic.Output or BannerTopic.Hiding
-                or BannerTopic.AutoProfile or BannerTopic.Capacity or BannerTopic.Component or BannerTopic.Recovery)
+                or BannerTopic.AutoProfile or BannerTopic.Capacity or BannerTopic.Component or BannerTopic.Recovery or BannerTopic.Playback)
                 continue;
             if (next == null || notice.Priority < next.Priority ||
                 (notice.Priority == next.Priority && notice.Sequence < next.Sequence))

@@ -25,6 +25,17 @@ public sealed class Switch2RawStickCalibrationCollectorTests
     }
 
     [TestMethod]
+    public void ProRevision0101KeepsRawStickCalibration()
+    {
+        var f = new Fixture(revision: 0x0101);
+        Rotate(f);
+        FinishCenter(f, 2100, 2000);
+        Assert.IsTrue(f.Collector.TryGetResult(out var result));
+        Assert.AreEqual((ushort)2100, result.NeutralX);
+        Assert.AreEqual((ushort)2000, result.NeutralY);
+    }
+
+    [TestMethod]
     [DataRow(Switch2ControllerModel.ProController2, true, Switch2StickSide.Left)]
     [DataRow(Switch2ControllerModel.ProController2, true, Switch2StickSide.Right)]
     [DataRow(Switch2ControllerModel.ProController2, false, Switch2StickSide.Left)]
@@ -226,7 +237,7 @@ public sealed class Switch2RawStickCalibrationCollectorTests
         private long timestamp;
 
         internal Fixture(Switch2ControllerModel model = Switch2ControllerModel.ProController2,
-            bool usb = true, Switch2StickSide side = Switch2StickSide.Left, ulong generation = 1, bool basic = false)
+            bool usb = true, Switch2StickSide side = Switch2StickSide.Left, ulong generation = 1, bool basic = false, ushort revision = 0x0201)
         {
             this.usb = usb; this.side = side; this.basic = basic;
             Guid characteristic = !basic ? Switch2InputCodec.Common05CharacteristicUuid : model switch
@@ -236,7 +247,7 @@ public sealed class Switch2RawStickCalibrationCollectorTests
                 _ => Switch2InputCodec.ProController2_09CharacteristicUuid,
             };
             Switch2InputProtocolIdentity identity;
-            bool valid = usb ? Switch2InputProtocolIdentity.TryCreateProController2Usb(0x057E, 0x2069, 0x0201, out identity) :
+            bool valid = usb ? Switch2InputProtocolIdentity.TryCreateProController2Usb(0x057E, 0x2069, revision, out identity) :
                 Switch2InputProtocolIdentity.TryCreateBluetoothLe(Switch2InputCodec.ServiceUuid,
                     characteristic, Switch2GattProperty.Read | Switch2GattProperty.Notify,
                     model, out identity);

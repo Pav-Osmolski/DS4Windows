@@ -7336,4 +7336,5 @@ O backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Defina o curso para iniciar uma rotação rápida.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Defina a duração da rotação rápida.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignore pequenas mudanças de ângulo durante a rotação.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Escolha o que acontece ao inclinar o comando para cima, para baixo, para a esquerda ou para a direita.</value></data>
 </root>

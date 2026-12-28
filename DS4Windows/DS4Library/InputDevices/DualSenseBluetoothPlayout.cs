@@ -30,6 +30,16 @@ internal sealed class DualSenseBluetoothPlayout
         this.frequency = frequency;
     }
 
+    // A smaller request can briefly empty the pad's buffer. Wait for a
+    // half-second gap in both real speaker and grip activity. Silent carrier
+    // packets still train Auto. Pressure and explicit selections take priority.
+    internal bool ReductionDeferred { get; private set; }
+    internal byte Activity(long now, long speaker, long grips)
+    {
+        bool Recent(long at) => at > 0 && (at >= now || now - at < frequency / 2);
+        return (byte)((Recent(speaker) ? 1 : 0) | (Recent(grips) ? 2 : 0));
+    }
+
     private void ClearBucket(long now)
     {
         start = now;
@@ -40,7 +50,7 @@ internal sealed class DualSenseBluetoothPlayout
 
     // Use the existing observation worker, never the input callback. Ignore
     // idle control reports, discontinuities and isolated zero readings.
-    internal byte Observe(byte requested, bool playing, long now, byte level)
+    internal byte Observe(byte requested, bool playing, long now, byte level, byte activity = 0)
     {
         requested = Normalize(requested);
         if (selection != requested || !playing || now <= 0 ||
@@ -48,6 +58,7 @@ internal sealed class DualSenseBluetoothPlayout
         {
             if (selection != requested || last == 0 || !playing)
                 Effective = Initial(requested);
+            ReductionDeferred = false;
             selection = requested;
             stableSeconds = pressureHistory = holdSeconds = 0;
             ClearBucket(now);
@@ -70,6 +81,7 @@ internal sealed class DualSenseBluetoothPlayout
         if (holdSeconds > 0) holdSeconds--;
         stableSeconds = enough && lowSamples <= 1 && !pressure && holdSeconds == 0
             ? Math.Min(stableSeconds + 1, 30) : 0;
+        ReductionDeferred = false;
         if (pressure && pressureHistory > 1)
         {
             Effective = Effective switch { 48 => Balanced, Balanced => 80, 80 => 96, _ => Safe };
@@ -78,8 +90,12 @@ internal sealed class DualSenseBluetoothPlayout
         }
         else if (stableSeconds == 30 && Effective > 48)
         {
-            Effective = Effective switch { Safe => 96, 96 => 80, 80 => Balanced, _ => 48 };
-            stableSeconds = pressureHistory = 0;
+            ReductionDeferred = activity != 0;
+            if (!ReductionDeferred)
+            {
+                Effective = Effective switch { Safe => 96, 96 => 80, 80 => Balanced, _ => 48 };
+                stableSeconds = pressureHistory = 0;
+            }
         }
         ClearBucket(now);
         Sample(level, now);

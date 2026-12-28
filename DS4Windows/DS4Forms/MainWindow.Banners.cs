@@ -43,6 +43,7 @@ public partial class MainWindow
         {
             var device = running ? service.DS4Controllers[slot] : null;
             if (device?.IsRemoving == true) device = null;
+            RefreshPlaybackWarning(slot, device == null ? null : service.outputDevices[slot] as ViiperOutDevice);
             var output = new BannerKey(BannerTopic.Output, slot);
             var hiding = new BannerKey(BannerTopic.Hiding, slot);
             var problem = device == null ? null : service.OutputProblem(slot, device);
@@ -82,6 +83,38 @@ public partial class MainWindow
 
         // A profile being edited locks navigation. Keep unresolved requests queued.
         banners.Refresh(mainWinVM.ProfileEditorMode != true);
+    }
+
+    private void RefreshPlaybackWarning(int slot, ViiperOutDevice pad)
+    {
+        var key = new BannerKey(BannerTopic.Playback, slot);
+        int pid = pad?.PlaybackInterruptedPid ?? 0;
+        if (pid <= 0 && pad?.IsGamepadOnly != true) { banners.Clear(key); return; }
+        var identity = (pad, pid);
+        if (banners.Matches(key, identity)) return;
+        if (pad.IsGamepadOnly)
+        {
+            banners.Set(key, identity, new($"Controller {slot + 1} is in an input-only test. Stop and start again to restore virtual audio.",
+                ActionConfirmationKind.Status));
+            return;
+        }
+        banners.Set(key, identity, new($"Controller {slot + 1} audio keeps restarting. Pause the game and reconnect the physical controller with DS4Windows running.",
+            ActionConfirmationKind.Status, "Recovery options", () =>
+            {
+                if (pad.PlaybackInterruptedPid != pid) return;
+                if (System.Windows.MessageBox.Show(this,
+                    "Keep DS4Windows running. Stop can expose the physical pad to the game. Restart only replaces the virtual controller.\n\n" +
+                    "With HidHide and Keep controllers hidden between reconnects enabled, pause and reconnect the physical controller once. On Bluetooth, hold PS until the controller turns off, wait five seconds, then press PS. On USB, unplug and reconnect the cable. This keeps native haptics available.\n\n" +
+                    "If hiding is off or the game still stalls, save your progress and reopen the game after DS4Windows has connected.\n\n" +
+                    "If the problem keeps happening, you can try one connection without virtual audio, microphone or audio-based vibration. Your profile and Windows audio settings stay unchanged.\n\n" +
+                    "Queue this input-only test? Close the game, then press Stop and Start within five minutes with the same controller connected. Reopen the game after the test banner appears.",
+                    "Controller playback", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Information,
+                    System.Windows.MessageBoxResult.No) != System.Windows.MessageBoxResult.Yes) return;
+                bool queued = App.rootHub.QueuePlaybackTrial(slot, pad, pid);
+                banners.Notify(BannerTopic.Confirmation, new(queued ?
+                    "Test queued. Close the game, then press Stop and Start." :
+                    "The controller or game changed. No test was queued.", ActionConfirmationKind.Status));
+            }));
     }
 
     private void OpenComponents()

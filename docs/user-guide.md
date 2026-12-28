@@ -55,6 +55,9 @@ Edit active profile, Lightbar and Disconnect become available when you select
 a controller that supports those actions.
 
 Use **Customize** to show or hide the Overview footer and choose its buttons.
+**Edit active profile** opens the profile on **Button Mapping**. The separate
+Button Mapping shortcut has been removed. If you previously hid Edit active
+profile, you can enable it in **Customize** whenever you need it.
 Enable **Gyro Calibration** there to calibrate the selected controller from the
 footer. Set it on a stable surface and keep it still. The result appears at the
 top of the window and in the log.
@@ -67,14 +70,26 @@ The footer shows service state and the connected-controller count. Expand its
 activity area to read the complete message and use **Open log** for more detail.
 **Hotkeys** and **About** have separate shortcuts beside **Stop**.
 
+In the #164 diagnostics build, **Restart** appears beside **Stop** for a
+selected controller with its own active virtual output and managed HidHide
+protection. Pause your game first. Restart disconnects the virtual controller
+briefly and creates a new one in the same output slot. DS4Windows keeps the
+physical controller connected and its hiding rules in place. Other controllers
+stay connected. **Stop** and exiting DS4Windows still retire virtual devices
+and release the hiding rules managed by this session.
+
+If the game already opened the physical controller, use the
+[physical reconnect steps](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
+
 ![Overview with expanded footer activity details](images/site/overview-log-footer-expanded.webp)
 
 ## Controllers
 
 ![Connected controllers and profile controls](images/site/controllers.webp)
 
-The Controllers page shows connected devices, battery, connection and selected
-profile. Use the profile selector to choose a saved profile, and Edit to change
+The Controllers page shows each connected device, its connection and selected
+profile. The battery icon and percentage match Overview. A plus sign indicates
+charging. Use the profile selector to choose a saved profile, and Edit to change
 it. Link a profile to the controller ID when you want that device to reuse it.
 Temporary changes and wireless disconnect controls apply to the selected device.
 

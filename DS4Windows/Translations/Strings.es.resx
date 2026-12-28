@@ -7336,4 +7336,5 @@ El backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ajusta cuánto debes mover el stick para iniciar un giro rápido.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Ajusta la duración del giro rápido.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignora pequeños cambios de ángulo durante el giro.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Elige qué ocurre al inclinar el mando hacia arriba, abajo, la izquierda o la derecha.</value></data>
 </root>

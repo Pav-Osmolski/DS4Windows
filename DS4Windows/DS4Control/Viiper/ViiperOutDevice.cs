@@ -976,7 +976,7 @@ namespace DS4Windows
 
         // Slot registrations can outlive the transport's terminal teardown.
         internal bool CanAdoptUnboundOutput(int deviceIndex) =>
-            !writerStopRequested && !HasRuntimeFault &&
+            !gamepadOnly && !writerStopRequested && !HasRuntimeFault &&
             !RequiresPhysicalControllerAtCreation(outputType) &&
             CanReuseForPhysicalController(deviceIndex);
 
@@ -1044,7 +1044,7 @@ namespace DS4Windows
         internal Func<JsonElement> BindPlaybackDiagnostics()
         {
             var stream = Volatile.Read(ref deviceStream);
-            if (stream?.MixedIO != true) return null;
+            if (stream == null || !(stream.MixedIO || stream.PlaybackDiagnostics)) return null;
             long generation = Interlocked.Read(ref streamGeneration);
             bool Current() => generation == Interlocked.Read(ref streamGeneration) &&
                 ReferenceEquals(stream, Volatile.Read(ref deviceStream));
@@ -1190,6 +1190,7 @@ namespace DS4Windows
         private WindowsPlaybackProtection.Lease playbackProtection;
         private bool audioEndpointNamesEnabled;
         private VirtualPlaybackMonitor playbackMonitor;
+        internal int PlaybackInterruptedPid => Volatile.Read(ref playbackMonitor)?.AffectedPid ?? 0;
 
         // Called with audioEndpointNamesGate held, never on a report callback.
         private void RefreshPlaybackMonitor(ViiperDeviceStream stream, int slot)
@@ -1200,7 +1201,7 @@ namespace DS4Windows
             var mode = VirtualPlaybackMonitor.Configured;
             if (mode == VirtualPlaybackMonitor.Mode.Off || !audioEndpointNamesEnabled ||
                 !IsRuntimeConnected || stream == null ||
-                !PlaybackRestartPolicy.Eligible(stream.MixedIO, audioOnlySidecar, gamepadOnly,
+                !PlaybackRestartPolicy.Eligible(stream.MixedIO || stream.PlaybackDiagnostics, audioOnlySidecar, gamepadOnly,
                     outputType, stream.UsbipPort, slot)) return;
 
             long generation = Interlocked.Read(ref streamGeneration);
@@ -1208,8 +1209,10 @@ namespace DS4Windows
                 ReferenceEquals(stream, Volatile.Read(ref deviceStream)) &&
                 generation == Interlocked.Read(ref streamGeneration) &&
                 slot == Volatile.Read(ref lastInputDeviceIndex);
-            playbackMonitor = new VirtualPlaybackMonitor(stream.UsbipPort, slot, mode,
-                Current, BindPlaybackDiagnostics());
+            var pad = ResolvePhysicalControllerTarget(slot);
+            playbackMonitor = new VirtualPlaybackMonitor(stream.UsbipPort, slot,
+                stream.MixedIO ? mode : VirtualPlaybackMonitor.Mode.Observe,
+                Current, BindPlaybackDiagnostics(), pad);
         }
 
         private void RefreshAudioEndpointNames()
@@ -2079,9 +2082,15 @@ namespace DS4Windows
             int physicalIndex = Volatile.Read(ref lastInputDeviceIndex);
             DualSenseDevice target = ResolvePhysicalControllerTarget(physicalIndex);
             bool requestSony = WantsSonyBluetoothHaptics(target);
+            // The physical USB path must retain its normal converter and
+            // ordinary v5 framing. Ask only for passive, out-of-band counters.
+            bool wiredDiagnostics = !requestSony && !gamepadOnly && !audioOnlySidecar &&
+                IsDualSenseType() && target?.ConnectionType == ConnectionType.USB &&
+                VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off;
             ViiperDeviceStream stream = OpenRawInputV5StreamWithFallback(
                 name => client.CreateDeviceAndOpenStream(name,
-                    deviceSpecific: requestSony ? new ViiperHapticsConverter.CreateOptions() : null,
+                    deviceSpecific: requestSony ? new ViiperHapticsConverter.CreateOptions() :
+                        wiredDiagnostics ? new { playbackDiagnostics = true } : null,
                     requestSonyBluetoothHaptics: requestSony),
                 rawInputDeviceName, eventDeviceName, legacyDeviceName,
                 supportsMicrophoneInterfaceEvents,
@@ -6583,10 +6592,6 @@ namespace DS4Windows
                         }
                         long frameNumber = Interlocked.Increment(
                             ref feedbackFramesRead);
-                        if (stream.MixedIO && frameType == ViiperStreamFrameOutputState &&
-                            HapticsTimingTrace.Active is { } controlTrace)
-                            controlTrace.ObserveControlRead(Volatile.Read(ref lastInputDeviceIndex),
-                                mediaTiming.Read, frameNumber);
                         if (mediaTiming.Measured && HapticsTimingTrace.Active is { } capture &&
                             capture.ObserveViiperAge(Stopwatch.GetTimestamp(), Volatile.Read(ref lastInputDeviceIndex),
                                 frameType, mediaTiming, frameNumber, Global.SkipDelayedControllerMedia))
@@ -6605,6 +6610,14 @@ namespace DS4Windows
                             break;
                         }
 
+                        if (stream.MixedIO || stream.PlaybackDiagnostics)
+                        {
+                            if (frameType == ViiperStreamFrameOutputState ||
+                                stream.PlaybackDiagnostics && frameType is 0x83 or 0x84)
+                                HapticsTimingTrace.Active?.ObserveControlRead(Volatile.Read(ref lastInputDeviceIndex),
+                                    mediaTiming.Read, frameNumber, frameType != ViiperStreamFrameOutputState);
+                            Volatile.Read(ref playbackMonitor)?.Feedback.Observe(frameType, mediaTiming);
+                        }
                         if (IsDualSenseType() && HapticsTimingTrace.Active is { } hapticsTrace)
                             hapticsTrace.ObserveViiper(Volatile.Read(ref lastInputDeviceIndex), frameType,
                                 framedPayload.AsSpan(0, payloadLength), Stopwatch.GetTimestamp(),
@@ -11449,6 +11462,9 @@ namespace DS4Windows
                     timedMedia: ViiperMediaTiming.Advertised(device.DeviceSpecific, hapticsConverter),
                     mediaIO: ViiperMediaTiming.AdvertisesIO(device.DeviceSpecific),
                     mixedIO: ViiperMediaTiming.AdvertisesMixedIO(device.DeviceSpecific),
+                    playbackDiagnostics: device.DeviceSpecific.ValueKind == JsonValueKind.Object &&
+                        device.DeviceSpecific.TryGetProperty("playbackDiagnostics", out var passive) &&
+                        passive.ValueKind == JsonValueKind.True,
                     ds4OutputDiagnostics: ViiperFeedbackPathDiagnostics.HasDs4Counters(device.DeviceSpecific));
             }
             catch
@@ -11643,7 +11659,7 @@ namespace DS4Windows
             ViiperVirtualDeviceLifetime deviceLifetime = null,
             string hapticsConverter = ViiperHapticsConverter.Legacy,
             bool timedMedia = false, bool mediaIO = false, bool mixedIO = false,
-            bool ds4OutputDiagnostics = false)
+            bool ds4OutputDiagnostics = false, bool playbackDiagnostics = false)
         {
             XboxOneAuthorizedRegistrationV1 registration =
                 deviceLifetime?.XboxOneRegistration;
@@ -11676,6 +11692,7 @@ namespace DS4Windows
                 result = new ViiperDeviceStream(tcp, stream, deviceLifetime, hapticsConverter)
                 {
                     TimedMedia = timed, MediaIO = timed && mediaIO, MixedIO = timed && mediaIO && mixedIO,
+                    PlaybackDiagnostics = playbackDiagnostics,
                     Ds4OutputDiagnostics = ds4OutputDiagnostics
                 };
                 if (registration != null)
@@ -13124,6 +13141,7 @@ namespace DS4Windows
         internal bool TimedMedia { get; init; }
         internal bool MediaIO { get; init; }
         internal bool MixedIO { get; init; }
+        internal bool PlaybackDiagnostics { get; init; }
         internal bool Ds4OutputDiagnostics { get; init; }
         private ulong discardMediaBeforeUs;
 
@@ -13572,7 +13590,7 @@ namespace DS4Windows
         internal int ReadFeedbackFrame(byte expectedVersion, out byte frameType,
             byte[] payloadBuffer, out ViiperMediaTiming timing)
         {
-            bool measure = MediaIO && HapticsTimingTrace.Active != null;
+            bool measure = (MediaIO || PlaybackDiagnostics) && HapticsTimingTrace.Active != null;
             int length = ReadFrameCore(expectedVersion, out frameType, payloadBuffer, measure, out var read);
             timing = new ViiperMediaTiming { Read = read };
             if (TimedMedia && frameType is 0x86 or 0x87)

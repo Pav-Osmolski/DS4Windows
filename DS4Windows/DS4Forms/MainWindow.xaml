@@ -157,16 +157,19 @@
                                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                                         <Border x:Name="controllerCardBattery" Background="{DynamicResource CardBackgroundColor}"
                                                 BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                                                CornerRadius="3" Padding="10,4" VerticalAlignment="Top"
+                                                CornerRadius="3" Padding="5,4" VerticalAlignment="Top"
+                                                Width="{Binding ActualWidth, ElementName=controllerCardInfoButton}"
                                                 Height="{Binding ActualHeight, ElementName=controllerCardInfoButton}">
-                                            <Border.RenderTransform>
-                                                <TranslateTransform Y="0.5" />
-                                            </Border.RenderTransform>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
-                                                <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource SuccessColor}" />
-                                            </StackPanel>
+                                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}"
+                                                               VerticalAlignment="Center" />
+                                                    <local:ControllerBattery x:Name="controllerCardBatteryValue" Margin="4,0,0,0"
+                                                                             Indicator="{Binding BatteryIndicator, Mode=OneWay}"
+                                                                             DisplayText="{Binding BatteryState, Mode=OneWay}"/>
+                                                </StackPanel>
+                                            </Viewbox>
                                         </Border>
                                         <Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}"
                                                 ToolTip="{lex:Loc Strings:ControllerInfoHelp}" HorizontalAlignment="Right"

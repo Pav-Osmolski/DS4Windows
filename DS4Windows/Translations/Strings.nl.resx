@@ -7365,4 +7365,5 @@ De backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Stel de uitslag voor een snelle draai in.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Stel de duur van een snelle draai in.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Negeer kleine hoekveranderingen tijdens het draaien.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kies wat er gebeurt als je de controller omhoog, omlaag, naar links of naar rechts kantelt.</value></data>
 </root>

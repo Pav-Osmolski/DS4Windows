@@ -7337,4 +7337,5 @@ i backup: </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ustaw wychylenie wyzwalające szybki obrót.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Ustaw czas trwania szybkiego obrotu.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignoruj drobne zmiany kąta podczas obracania.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Wybierz, co się stanie, gdy przechylisz kontroler w górę, w dół, w lewo lub w prawo.</value></data>
 </root>

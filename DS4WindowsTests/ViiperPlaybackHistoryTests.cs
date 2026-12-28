@@ -25,6 +25,61 @@ public class ViiperPlaybackHistoryTests
     }
 
     [TestMethod]
+    public void ControlWindowsAreOptionalBoundedAndWhollyInsideTheSession()
+    {
+        using var doc = JsonDocument.Parse("""
+            {"speakerEvents":[[1500000,1,42,0]],"speakerControlWindows":[
+             [999999,1010000,1,0,90,120],[1100000,1350000,2,2,0,15],
+             [1200000,1440000,53,49,128,372],[1500000,1700000,3,4,1,1],
+             [1500000,1600000,1,1,-3,0],[1520000,1630000,2,1,1,"invalid"],
+             [1600000,1790000,1,0,2147483648,0],[1800000,2000001,8,1,8,10]]}
+            """);
+        long hz = Stopwatch.Frequency;
+        var history = ViiperPlaybackHistory.Read(doc.RootElement, hz, hz * 2);
+        Assert.AreEqual(1, history.Events.Count);
+        Assert.AreEqual(1, history.Controls.Count);
+        Assert.AreEqual(new ViiperPlaybackHistory.ControlWindow(hz * 12 / 10, hz * 144 / 100,
+            53, 49, 128, 372), history.Controls[0]);
+        var trace = new HapticsTimingTrace(hz, 16);
+        trace.Stop(2 * hz);
+        trace.ImportPlayback(0, () => doc.RootElement);
+        using var text = new StringWriter();
+        trace.Write(text);
+        StringAssert.Contains(text.ToString(), ",ViiperControlWindow,1,53,49,128,372,");
+        Assert.AreEqual(0, ViiperPlaybackHistory.Read(JsonSerializer.SerializeToElement(new
+        {
+            speakerEvents = Array.Empty<int[]>(),
+            speakerControlWindows = Enumerable.Repeat(new[] { 1200000, 1200010, 1, 1, 3, 4 }, 257)
+        }), hz, hz * 2).Controls.Count);
+    }
+
+    [TestMethod]
+    [DataRow("[[9,9],[1200000,1345000]]", true)]
+    [DataRow("[[9,9],[1100000,1345000]]", false)]
+    [DataRow("[[9,9],[1200000,1440001]]", false)]
+    [DataRow("[[9,9],[1200000,null]]", false)]
+    [DataRow("[[1200000,1345000]]", false)]
+    public void ControlPeakTimesMatchOriginalRowsWithoutInvalidatingLegacyData(string peaks, bool valid)
+    {
+        using var doc = JsonDocument.Parse($$"""
+            {"speakerEvents":[],"speakerControlWindows":[[1,2,1,0,1,2],[1200000,1440000,3,2,145,272]],
+             "speakerControlPeaks":{{peaks}}}
+            """);
+        long hz = Stopwatch.Frequency;
+        var window = ViiperPlaybackHistory.Read(doc.RootElement, hz, hz * 2).Controls.Single();
+        Assert.AreEqual(145, window.QueueUs);
+        Assert.AreEqual(valid ? hz * 12 / 10 : 0, window.QueuePeakAt);
+        Assert.AreEqual(valid ? hz * 1345 / 1000 : 0, window.WritePeakAt);
+        var trace = new HapticsTimingTrace(hz, 16);
+        trace.Stop(2 * hz);
+        trace.ImportPlayback(0, () => doc.RootElement);
+        using var text = new StringWriter();
+        trace.Write(text);
+        Assert.AreEqual(valid, text.ToString().Contains(",ViiperControlPeak,1,1,145,"));
+        Assert.AreEqual(valid, text.ToString().Contains(",ViiperControlPeak,1,2,272,"));
+    }
+
+    [TestMethod]
     public void MissingOrMalformedBrokerDataDoesNotPreventSaving()
     {
         long now = Stopwatch.GetTimestamp();

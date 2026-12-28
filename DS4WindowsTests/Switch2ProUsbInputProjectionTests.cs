@@ -81,7 +81,9 @@ public class Switch2ProUsbInputProjectionTests
 
     [TestMethod]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "MSTEST0032", Justification = "Intentional protocol/default contract assertion; changing the pinned constant must fail this test.")]
-    public void CanonicalProjectionMapsOnlyPinnedProButtonsAndRetainsUnknownBits()
+    [DataRow(0x0101, Switch2ProUsbProtocolRevision.Common05Bcd0101)]
+    [DataRow(0x0201, Switch2ProUsbProtocolRevision.Common05Bcd0201)]
+    public void CanonicalProjectionMapsOnlyPinnedProButtonsAndRetainsUnknownBits(int revision, Switch2ProUsbProtocolRevision protocol)
     {
         const uint rawButtons = uint.MaxValue;
         const Switch2ProButton allKnownButtons =
@@ -102,15 +104,15 @@ public class Switch2ProUsbInputProjectionTests
             BuildUsbPacket(counter: 7, buttons: rawButtons,
                 leftX: 0, leftY: 0xFFF, rightX: 0x321, rightY: 0xCBA),
             firmware: "unknown", ticks: 123456));
-        Switch2ProUsbProtocolIdentity identity = ResolveIdentity();
+        Switch2ProUsbProtocolIdentity identity = ResolveIdentity((ushort)revision);
 
         Assert.IsTrue(Switch2ProUsbInputProjection.TryProject(replayEvent,
             identity, out var frame, out var failure), failure.ToString());
-        Assert.AreEqual(Switch2ProUsbProtocolRevision.Common05Bcd0201,
+        Assert.AreEqual(protocol,
             frame.ProtocolRevision);
         Assert.AreEqual((ushort)0x057E, frame.UsbVendorId);
         Assert.AreEqual((ushort)0x2069, frame.UsbProductId);
-        Assert.AreEqual((ushort)0x0201, frame.UsbBcdDevice);
+        Assert.AreEqual((ushort)revision, frame.UsbBcdDevice);
         Assert.AreEqual(Switch2FirmwareEvidence.UnknownNotQueried,
             frame.FirmwareEvidence);
         Assert.AreEqual(rawButtons, frame.RawButtonBits);
@@ -142,6 +144,11 @@ public class Switch2ProUsbInputProjectionTests
         Assert.IsFalse(Switch2ProUsbInputProjection.TryResolveIdentity(
             0x057E, 0x2069, 0x0200, out _));
         Switch2ProUsbProtocolIdentity identity = ResolveIdentity();
+
+        var mismatch = new Switch2ProUsbProtocolIdentity(0x057E, 0x2069, 0x0101,
+            Switch2ProUsbProtocolRevision.Common05Bcd0201);
+        Assert.IsFalse(Switch2ProUsbInputProjection.TryProject(default, mismatch, out _, out var reason));
+        Assert.AreEqual(Switch2ProUsbProjectionFailure.UnrecognizedUsbIdentity, reason);
 
         Switch2ReplayEvent firmwareSpecific = ReplayOne(CreateUsbFixture(
             BuildUsbPacket(1, 0, 1, 2, 3, 4), firmware: "fw-2.0"));
@@ -266,12 +273,12 @@ public class Switch2ProUsbInputProjectionTests
         }
     }
 
-    private static Switch2ProUsbProtocolIdentity ResolveIdentity()
+    private static Switch2ProUsbProtocolIdentity ResolveIdentity(ushort revision = Switch2ProUsbInputProjection.AuditedBcdDevice)
     {
         Assert.IsTrue(Switch2ProUsbInputProjection.TryResolveIdentity(
             Switch2ProUsbInputProjection.NintendoUsbVendorId,
             Switch2ProUsbInputProjection.ProController2ProductId,
-            Switch2ProUsbInputProjection.AuditedBcdDevice,
+            revision,
             out var identity));
         return identity;
     }

@@ -161,6 +161,7 @@ namespace DS4WinWPF.DS4Forms
             {
                 mainWinVM.RefreshRuntimeState(App.rootHub);
                 RefreshBanners();
+                RefreshRestartTarget();
                 RefreshSwitch2JoyConManualRows();
                 RefreshDSXUdpStatus();
             };
@@ -201,6 +202,7 @@ namespace DS4WinWPF.DS4Forms
             logListView.DataContext = logvm;
             footerControl.HotkeysRequested += (_, _) => ShowAbout(true);
             footerControl.AboutRequested += (_, _) => ShowAbout(false);
+            footerControl.RestartRequested += RestartOutput_Click;
             footerControl.ServiceToggleRequested += (_, _) => ChangeService();
             footerControl.LogRequested += (_, _) => mainTabCon.SelectedItem = logTab;
             footerControl.UpdateService(App.rootHub.running);
@@ -1368,6 +1370,45 @@ Suspend support not enabled.", true);
             About aboutWin = new About(hotkeys);
             aboutWin.Owner = this;
             aboutWin.ShowDialog();
+        }
+
+        private void RefreshRestartTarget()
+        {
+            var selected = mainWinVM.SelectedController;
+            footerControl.UpdateRestart(selected != null &&
+                App.rootHub?.RestartTarget(selected.DevIndex, selected.Device) != null ? selected.DevIndex : -1);
+        }
+
+        private async void RestartOutput_Click(object sender, EventArgs e)
+        {
+            if (!StartStopBtn.IsEnabled || componentActionRunning || controllerStartupChecking) return;
+            var service = App.rootHub;
+            var selected = mainWinVM.SelectedController;
+            if (service == null || selected == null) return;
+            int slot = selected.DevIndex;
+            var device = selected.Device;
+            var output = service.RestartTarget(slot, device);
+            if (output == null) { RefreshRestartTarget(); return; }
+
+            StartStopBtn.IsEnabled = false;
+            try
+            {
+                bool ready = await Task.Run(() => service.RestartOutput(slot, device, output));
+                if (ready)
+                    ShowActionMessage($"Virtual controller {slot + 1} restarted. The physical controller stayed hidden.", ActionConfirmationKind.Success);
+                else
+                    ShowActionMessage($"Could not restart virtual controller {slot + 1}. Check the controller and Log before retrying.", ActionConfirmationKind.Failure);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.LogToGui($"Controller {slot + 1} virtual restart failed: {ex.Message}", true);
+                ShowActionMessage("Virtual controller restart failed. Check Log for details.", ActionConfirmationKind.Failure);
+            }
+            finally
+            {
+                StartStopBtn.IsEnabled = true;
+                RefreshRestartTarget();
+            }
         }
 
         public async void ChangeService()

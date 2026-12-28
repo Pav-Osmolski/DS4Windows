@@ -7333,4 +7333,5 @@ Zálohování : </value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Nastavte vychýlení pro rychlou otočku.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Nastavte délku rychlé otočky.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignoruje drobné změny úhlu při otáčení.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Vyberte, co se stane při naklonění ovladače nahoru, dolů, doleva nebo doprava.</value></data>
 </root>

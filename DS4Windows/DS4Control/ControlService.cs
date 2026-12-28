@@ -2214,10 +2214,33 @@ namespace DS4Windows
             }
         }
 
+        private PlaybackTrial queuedPlaybackTrial, startingPlaybackTrial;
+
+        internal bool QueuePlaybackTrial(int slot, ViiperOutDevice source, int pid)
+        {
+            if (!running || inServiceTask || pid <= 0 || source?.PlaybackInterruptedPid != pid ||
+                !ReferenceEquals(outputDevices[slot], source) ||
+                DS4Controllers[slot] is not InputDevices.DualSenseDevice pad || !pad.isValidSerial())
+                return false;
+            Interlocked.Exchange(ref queuedPlaybackTrial,
+                new PlaybackTrial(slot, pad.MacAddress, source.OutputType, pid, Stopwatch.GetTimestamp()));
+            return true;
+        }
+
         private OutputDevice EstablishOutDevice(int index, OutContType contType)
         {
             contType = contType.Normalize();
             StartupDiag($"EstablishOutDevice begin index={index} contType={contType}");
+            var trial = Volatile.Read(ref startingPlaybackTrial);
+            if (index >= 0 && trial?.Slot == index &&
+                DS4Controllers[index] is InputDevices.DualSenseDevice pad &&
+                trial.Matches(index, pad.MacAddress, contType, Stopwatch.GetTimestamp(), trial.GameExited()) &&
+                ReferenceEquals(Interlocked.CompareExchange(ref startingPlaybackTrial, null, trial), trial))
+            {
+                LogDebug($"Controller {index + 1}: starting one input-only test without virtual audio or native audio haptics.");
+                return new ViiperOutDevice(contType, contType == OutContType.ViiperDualSense ?
+                    ViiperVirtualDeviceType.DualSense : ViiperVirtualDeviceType.DualSenseEdge, gamepadOnly: true);
+            }
             OutputDevice temp = outputslotMan.AllocateController(contType);
             StartupDiag($"EstablishOutDevice end index={index} contType={contType} result={temp?.GetType().Name ?? "null"}");
             return temp;
@@ -2498,7 +2521,9 @@ namespace DS4Windows
                 {
                     routing = new MultiplayerRouting(Global.MultiplayerEnabled,
                         Global.MultiplayerFirst, Global.MultiplayerSecond);
-                    return StartCore(showlog);
+                    Volatile.Write(ref startingPlaybackTrial, Interlocked.Exchange(ref queuedPlaybackTrial, null));
+                    try { return StartCore(showlog); }
+                    finally { Volatile.Write(ref startingPlaybackTrial, null); }
                 }
                 finally
                 {
@@ -4265,6 +4290,7 @@ namespace DS4Windows
                 // audible speaker streaming and the Audio Haptics feature.
                 dualSenseUsbHaptics.Update(ind, dualsense,
                     getEnableOutputDataToDS4(ind) &&
+                    playStationFeatureOutput?.IsGamepadOnly != true &&
                     playStationFeatureOutput?.IsAudioOnlySidecar != true &&
                     (playStationFeatureOutputType.Normalize() == OutContType.ViiperDualSense ||
                      playStationFeatureOutputType.Normalize() == OutContType.ViiperDualSenseEdge),
@@ -5181,7 +5207,7 @@ namespace DS4Windows
             bool virtualFailed = virtualRequired &&
                 ((attemptMatches && outputAttempt.Failed) || viiperOutput?.HasRuntimeFault == true);
 
-            bool advancedHapticsRequired = virtualRequired &&
+            bool advancedHapticsRequired = virtualRequired && viiperOutput?.IsGamepadOnly != true &&
                 (desiredType == OutContType.ViiperDualSense ||
                     desiredType == OutContType.ViiperDualSenseEdge);
             ViiperOutDevice advancedHapticsOutput =

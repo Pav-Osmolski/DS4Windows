@@ -22,7 +22,6 @@ public sealed record OverviewLayoutPreferences
     public bool ShowAudioHaptics { get; init; }
     public bool ShowGyro { get; init; }
     public bool ShowControllerReadings { get; init; }
-    public bool ShowButtonMappingAction { get; init; }
     public bool ShowSpecialActionsAction { get; init; }
     public bool ShowAxisConfigAction { get; init; }
     public bool ShowQuickProfileHeading { get; init; } = true;

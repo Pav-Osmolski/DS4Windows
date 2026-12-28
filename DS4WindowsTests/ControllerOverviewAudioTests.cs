@@ -266,13 +266,14 @@ public sealed class ControllerOverviewAudioTests
         {
             ShowGyro = true,
             ShowControllerReadings = true,
-            ShowButtonMappingAction = true,
             ShowSpecialActionsAction = true,
             ShowAxisConfigAction = true
         };
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
         Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
-        Assert.AreEqual(originalButtons.Count + 3,
+        Assert.IsFalse(footer.Children.OfType<Button>().Any(button => button.Tag as string == "1"));
+        Assert.IsNull(new OverviewHeaderActionsControl().FindName("showButtonMappingAction"));
+        Assert.AreEqual(originalButtons.Count + 2,
             footer.Children.OfType<Button>().Count(button => button.Visibility == Visibility.Visible));
         foreach (var (button, size) in originalButtons)
             Assert.AreEqual(size, button.RenderSize);
@@ -544,7 +545,7 @@ public sealed class ControllerOverviewAudioTests
             openInputTip.Invoke(themedOverview, new object[] { null, null });
             Assert.AreEqual(Visibility.Visible, inputGap.Visibility);
             StringAssert.Contains(inputGap.Text, "100");
-            var fill = (Border)themedOverview.FindName("overviewBatteryFill");
+            var fill = (Border)((ControllerBattery)themedOverview.FindName("overviewBatteryRow")).FindName("batteryFill");
             foreach (var (percent, brush) in new[]
             {
                 (100, "SuccessColor"), (50, "SuccessColor"), (25, "SuccessColor"),
@@ -1105,7 +1106,7 @@ public sealed class ControllerOverviewAudioTests
         var badge = (FrameworkElement)overview.FindName("controllerStatusButton");
         var card = (FrameworkElement)overview.FindName("overviewControllerCard");
         var battery = (FrameworkElement)overview.FindName("overviewBatteryRow");
-        var batteryText = (TextBlock)overview.FindName("overviewBatteryText");
+        var batteryText = (TextBlock)battery.FindName("batteryText");
         Rect Bounds(FrameworkElement e) => new(e.TranslatePoint(new Point(), overview), e.RenderSize);
         void Flush()
         {

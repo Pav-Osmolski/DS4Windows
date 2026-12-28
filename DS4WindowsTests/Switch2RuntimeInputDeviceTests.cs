@@ -11,9 +11,10 @@ namespace DS4WindowsTests;
 public class Switch2RuntimeInputDeviceTests
 {
     [TestMethod]
-    [DataRow(Switch2Transport.Usb)]
-    [DataRow(Switch2Transport.BluetoothLe)]
-    public void BatteryAlertsConsumeRealSwitch2ProTelemetryAsBands(Switch2Transport transport)
+    [DataRow(Switch2Transport.Usb, 0x0101)]
+    [DataRow(Switch2Transport.Usb, 0x0201)]
+    [DataRow(Switch2Transport.BluetoothLe, 0)]
+    public void BatteryAlertsConsumeRealSwitch2ProTelemetryAsBands(Switch2Transport transport, int revision)
     {
         var device = CreateProDevice(99001, 99002, transport);
         device.StartUpdate();
@@ -21,10 +22,10 @@ public class Switch2RuntimeInputDeviceTests
         {
             Assert.IsFalse(BatteryAlertService.Read(device).Reliable);
             Assert.IsTrue(device.TryPublishPro(CreateProFrame(99001, 99002, 0,
-                bluetoothLe: transport == Switch2Transport.BluetoothLe, batteryVoltageMillivolts: 3000)));
+                bluetoothLe: transport == Switch2Transport.BluetoothLe, usbRevision: (ushort)revision, batteryVoltageMillivolts: 3000)));
             AssertBandAlert(device, "low", true);
             Assert.IsTrue(device.TryPublishPro(CreateProFrame(99001, 99002, 0, counter: 2, timestamp: 2,
-                bluetoothLe: transport == Switch2Transport.BluetoothLe, batteryVoltageMillivolts: 3400)));
+                bluetoothLe: transport == Switch2Transport.BluetoothLe, usbRevision: (ushort)revision, batteryVoltageMillivolts: 3400)));
             AssertBandAlert(device, "high", false);
         }
         finally { device.StopUpdate(); }
@@ -824,7 +825,9 @@ public class Switch2RuntimeInputDeviceTests
     }
 
     [TestMethod]
-    public void ProjectedMotionUsesExistingGyroMappingSeamBeforeReport()
+    [DataRow(0x0101)]
+    [DataRow(0x0201)]
+    public void ProjectedMotionUsesExistingGyroMappingSeamBeforeReport(int revision)
     {
         Switch2RuntimeInputDevice pro = CreateProDevice(821, 822);
         Assert.IsTrue(pro.PrimaryDevice);
@@ -856,7 +859,7 @@ public class Switch2RuntimeInputDeviceTests
         };
         pro.StartUpdate();
 
-        Assert.IsTrue(pro.TryPublishPro(CreateProFrame(821, 822, 0,
+        Assert.IsTrue(pro.TryPublishPro(CreateProFrame(821, 822, 0, usbRevision: (ushort)revision,
             timestamp: 100_000,
             accelerometer: new Switch2Vector3Raw(0, 4096, 0),
             gyroscope: new Switch2Vector3Raw(100, 200, 300))));
@@ -866,7 +869,7 @@ public class Switch2RuntimeInputDeviceTests
         Assert.AreNotEqual(default, firstTimestamp);
         Assert.AreSame(firstAxis, pro.getCurrentStateRef().Motion);
 
-        Assert.IsTrue(pro.TryPublishPro(CreateProFrame(821, 822, 0,
+        Assert.IsTrue(pro.TryPublishPro(CreateProFrame(821, 822, 0, usbRevision: (ushort)revision,
             counter: 2, timestamp: 120_000,
             accelerometer: new Switch2Vector3Raw(0, 4096, 0),
             gyroscope: new Switch2Vector3Raw(200, 300, 400))));
@@ -2245,7 +2248,7 @@ public class Switch2RuntimeInputDeviceTests
         ushort batteryCurrentRaw = 0, byte batteryOpaque23Raw = 0,
         Switch2Vector3Raw accelerometer = default,
         Switch2Vector3Raw gyroscope = default,
-        Switch2Vector3Raw magnetometer = default)
+        Switch2Vector3Raw magnetometer = default, ushort usbRevision = 0x0201)
     {
         Switch2InputProtocolIdentity identity;
         if (bluetoothLe)
@@ -2262,8 +2265,7 @@ public class Switch2RuntimeInputDeviceTests
                 TryCreateProController2Usb(
                     Switch2InputProtocolIdentity.NintendoUsbVendorId,
                     Switch2InputProtocolIdentity.ProController2UsbProductId,
-                    Switch2InputProtocolIdentity.
-                        AuditedProController2UsbBcdDevice, out identity));
+                    usbRevision, out identity));
         }
         Assert.IsTrue(Switch2InputSessionDescriptor.TryCreate(identity,
             deviceGeneration, transportGeneration, 10_000_000,

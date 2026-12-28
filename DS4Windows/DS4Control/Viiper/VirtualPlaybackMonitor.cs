@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using DS4Windows.InputDevices;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
@@ -14,11 +15,12 @@ namespace DS4Windows;
 internal sealed class VirtualPlaybackMonitor : IDisposable
 {
     internal enum Mode { Off, Observe, Auto }
-    internal enum Action { Watching, Confirmed, Holding, Quiet, Timeout, Exclusive, OwnerExited, Failed, Retired, Unavailable }
+    internal enum Action { Watching, Confirmed, Holding, Quiet, Timeout, Exclusive, OwnerExited, Failed, Retired, Unavailable, Interrupted, ApplicationBurst = 14 }
     internal static Mode Configured => Environment.GetEnvironmentVariable("DS4W_164_PLAYBACK_RECOVERY") switch
     {
         "observe" => Mode.Observe,
         "auto" => Mode.Auto,
+        "prime" => Mode.Observe, // Older launchers now get passive observation.
         _ => Mode.Off
     };
 
@@ -27,17 +29,26 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
     private readonly Func<bool> current;
     private readonly Func<JsonElement> read;
     private readonly CancellationTokenSource stop = new();
+    private readonly long started = Stopwatch.GetTimestamp();
+    private readonly DualSenseDevice device;
+    private int affected;
+    private long foundAt;
+    private int firstLookupError;
+    internal PlaybackFeedback Feedback { get; } = new();
+    internal int AffectedPid => IsCurrent ? Volatile.Read(ref affected) : 0;
     internal Task Completion { get; }
     private static long Now => PlaybackRestartPolicy.Microseconds(Stopwatch.GetTimestamp());
     private bool Live => !stop.IsCancellationRequested && current();
 
-    internal VirtualPlaybackMonitor(int port, int slot, Mode mode, Func<bool> current, Func<JsonElement> read)
+    internal VirtualPlaybackMonitor(int port, int slot, Mode mode, Func<bool> current, Func<JsonElement> read,
+        DualSenseDevice device = null)
     {
         this.port = port;
         this.slot = slot;
         this.mode = mode;
         this.current = current;
         this.read = read;
+        this.device = device;
         Completion = Task.Factory.StartNew(Watch, CancellationToken.None,
             TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
@@ -61,14 +72,17 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 using var endpoint = DualSenseUsbHapticsPassthrough.FindVirtualEndpoint(devices, port);
                 if (endpoint != null && Live)
                 {
+                    if (foundAt == 0) foundAt = Stopwatch.GetTimestamp();
                     try { WatchEndpoint(devices, endpoint); }
                     catch (System.Runtime.InteropServices.COMException error)
                     {
                         // Device arrival can precede the Windows session manager.
+                        if (firstLookupError == 0) firstLookupError = error.HResult;
                         Report(Action.Unavailable, detail: error.HResult);
                     }
                 }
-                if (stop.Token.WaitHandle.WaitOne(1000)) return;
+                bool early = mode == Mode.Observe && Stopwatch.GetElapsedTime(started) < TimeSpan.FromSeconds(4);
+                if (stop.Token.WaitHandle.WaitOne(early ? 50 : 1000)) return;
             }
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
@@ -93,6 +107,10 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
         SilentPlayback hold = null;
         Process process = null;
         HapticsTimingTrace observed = null;
+        PlaybackRouteObserver routes = null;
+        PlaybackInterruption incident = null;
+        Process affectedGame = null;
+        long readyAt = Stopwatch.GetTimestamp();
 
         void Release(Action reason)
         {
@@ -112,9 +130,16 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 var trace = HapticsTimingTrace.Active;
                 if (!ReferenceEquals(trace, observed))
                 {
+                    routes?.Dispose();
+                    routes = trace == null ? null : new PlaybackRouteObserver(slot, port, device, started);
                     observed = trace;
                     Report(Action.Watching, detail: (int)mode);
                     if (hold != null) Report(Action.Holding, owner);
+                    trace?.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.PlaybackOpen, slot,
+                        device?.ConnectionType == ConnectionType.USB ? 1 : 0,
+                        (int)Stopwatch.GetElapsedTime(started, foundAt).TotalMicroseconds,
+                        (int)Stopwatch.GetElapsedTime(foundAt, readyAt).TotalMicroseconds,
+                        firstLookupError, port, readyAt);
                 }
 
                 if (sessions.TryRead(out var change, 100, stop.Token) && Live)
@@ -123,9 +148,12 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                     HapticsTimingTrace.Active?.Record(change.At, HapticsTimingTrace.Stage.PlaybackSession,
                         slot, change.Pid, (int)change.State, change.Session, port);
                     if (change.State == PlaybackSessions.Kind.Removed) return;
+                    if (change.Pid != Environment.ProcessId)
+                        incident?.State(change.Pid, change.Session, change.State, PlaybackRestartPolicy.Microseconds(change.At));
                     if (change.State is PlaybackSessions.Kind.Exclusive or PlaybackSessions.Kind.Error)
                     {
                         Release(change.State == PlaybackSessions.Kind.Exclusive ? Action.Exclusive : Action.Failed);
+                        incident = null;
                         clients.Clear();
                         blockedUntil = Now + PlaybackRestartPolicy.QuietUs;
                     }
@@ -139,6 +167,12 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                         if (policy != null && policy.Candidate(Now))
                         {
                             lastCandidate = at;
+                            // Windows can cycle game sessions without reselecting the USB
+                            // interface. Keep the VIIPER streak as independent evidence.
+                            if (affectedGame == null && at >= blockedUntil &&
+                                PlaybackInterruption.TryArm(ref incident, policy, change.Pid, change.Session, at))
+                                Report(Action.ApplicationBurst, change.Pid, policy.Cycles);
+
                             if (!attempted && hold == null && at >= nextQuery && at >= blockedUntil)
                             {
                                 // Only query after a burst, on this worker. The bound snapshot
@@ -185,6 +219,44 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 long now = Now;
                 if (now < nextHealthCheck) continue;
                 nextHealthCheck = now + 100_000;
+                if (routes != null)
+                {
+                    try { routes.Poll(devices, sessions, trace, now); }
+                    catch (Exception)
+                    {
+                        routes.Dispose();
+                        routes = null;
+                        Report(Action.Unavailable);
+                    }
+                }
+                if (affectedGame != null && affectedGame.HasExited)
+                {
+                    Volatile.Write(ref affected, 0);
+                    affectedGame.Dispose();
+                    affectedGame = null;
+                }
+                if (incident?.Expired(now) == true) incident = null;
+                if (incident != null && incident.Check(now, HapticsSystemTelemetry.ForegroundPid(), Feedback))
+                {
+                    Process candidate = null;
+                    try
+                    {
+                        candidate = Process.GetProcessById(incident.Pid);
+                        if (candidate.Id != Environment.ProcessId &&
+                            (device?.ConnectionType != ConnectionType.USB || PlaybackInterruption.FreshUsb(read(), Now)) &&
+                            !candidate.HasExited && Live && Feedback.Interrupted(Now) &&
+                            HapticsSystemTelemetry.ForegroundPid() == incident.Pid)
+                        {
+                            affectedGame = candidate;
+                            candidate = null;
+                            Volatile.Write(ref affected, incident.Pid);
+                            Report(Action.Interrupted, incident.Pid, clients[incident.Pid].Cycles);
+                        }
+                    }
+                    catch (Exception error) { Report(Action.Unavailable, detail: error.HResult); }
+                    finally { candidate?.Dispose(); }
+                    incident = null;
+                }
                 if (hold != null)
                 {
                     if (!hold.Playing) Release(Action.Failed);
@@ -197,12 +269,15 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 {
                     attempted = false;
                     // Reclaim history after many different games have exited.
-                    if (clients.Count >= 128) clients.Clear();
+                    if (clients.Count >= 128 && incident == null) clients.Clear();
                 }
             }
         }
         finally
         {
+            Volatile.Write(ref affected, 0);
+            affectedGame?.Dispose();
+            routes?.Dispose();
             Release(Action.Retired);
             process?.Dispose();
         }

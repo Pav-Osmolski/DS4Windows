@@ -77,6 +77,9 @@
                     <Button x:Name="aboutButton" Style="{StaticResource FooterButton}" Margin="0,0,8,0" Click="About_Click">
                         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" VerticalAlignment="Center"/><AccessText Text="{lex:Loc Strings:UI_579B0A6B1024EA0B}"/></StackPanel>
                     </Button>
+                    <Button x:Name="restartButton" Content="Restart" Style="{StaticResource FooterButton}" MinWidth="76" Margin="0,0,8,0"
+                            Visibility="Collapsed" Background="{DynamicResource RaisedBackgroundColor}" BorderBrush="{DynamicResource BorderColor}"
+                            IsEnabled="{Binding IsEnabled, ElementName=serviceButton}" Click="Restart_Click" />
                     <Button x:Name="serviceButton" Content="{lex:Loc StartText}" Style="{StaticResource FooterButton}" MinWidth="76"
                             Background="{DynamicResource RaisedBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" Click="ToggleService_Click" />
                 </StackPanel>

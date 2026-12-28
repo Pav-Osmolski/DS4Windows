@@ -42,6 +42,9 @@ internal sealed partial class HapticsTimingTrace
         BluetoothLoopback, ViiperControlRead, ViiperControlWrite, SpeakerEncoded,
         SpeakerOutput, AudioControl, LeftStick, GameWindowThread, LoopbackWait, NativeCarrier, ViiperPlayback,
         PlaybackSession, PlaybackRecovery,
+        ViiperUsbLevels, ViiperSentLevel, PlaybackMeter, PlaybackRoute, MainPlaybackSession,
+        PhysicalPlaybackSession, PlaybackOpen, ViiperControlWindow, LoopbackReserve,
+        LoopbackArrival, LoopbackRead, PlayoutDecision, ViiperControlPeak,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -141,10 +144,10 @@ internal sealed partial class HapticsTimingTrace
         }
     }
 
-    internal void ObserveControlRead(int slot, in ViiperReadTiming read, long sequence)
+    internal void ObserveControlRead(int slot, in ViiperReadTiming read, long sequence, bool media = false)
     {
         if (read.Start == 0 || (uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return;
-        Record(read.Validated, Stage.ViiperControlRead, slot, unchecked((int)read.Frame),
+        Record(read.Validated, media ? Stage.ViiperSocketRead : Stage.ViiperControlRead, slot, unchecked((int)read.Frame),
             ViiperReadTiming.Us(read.Start, read.Header), ViiperReadTiming.Us(read.Header, read.Body),
             ViiperReadTiming.Us(read.Body, read.Validated), sequence, read.Start);
         if (read.PauseUs != 0)
@@ -239,16 +242,23 @@ internal sealed partial class HapticsTimingTrace
             Record(timestamp, Stage.ViiperRear, slot, RearBytePeak(rear),
                 unchecked((int)RearFingerprint(rear)), 64, source, sequence);
         }
-        else if (type == 0x83 && payload.Length > 476 &&
+        else if (type == 0x83 && payload.Length >= 480 && (payload.Length - 476) % 4 == 0 &&
                  BinaryPrimitives.ReadUInt16LittleEndian(payload) == 474)
         {
-            // This lane has speaker PCM after the feedback template. Only the
-            // packet boundary and optional rear block in the template are read.
+            // The template can contain non-zero control data even during silence.
             ReadOnlySpan<byte> feedback = payload.Slice(2, 474);
             int rear = IsRearFrame(feedback) ? RearBytePeak(feedback.Slice(154, 64)) : -1;
-            Record(timestamp, Stage.ViiperAtomicMedia, slot, rear, 0,
+            Record(timestamp, Stage.ViiperAtomicMedia, slot, rear, PcmPeak(payload.Slice(476)),
                 (payload.Length - 476) / 4, source, sequence);
         }
+    }
+
+    internal static int PcmPeak(ReadOnlySpan<byte> pcm)
+    {
+        int peak = 0;
+        for (int i = 0; i + 1 < pcm.Length; i += 2)
+            peak = Math.Max(peak, Math.Abs((int)BinaryPrimitives.ReadInt16LittleEndian(pcm.Slice(i))));
+        return peak;
     }
 
     private static bool IsRearFrame(ReadOnlySpan<byte> feedback) =>
@@ -323,6 +333,21 @@ internal sealed partial class HapticsTimingTrace
             var playback = ViiperPlaybackHistory.Read(snapshot, startedAt, endedAt);
             foreach (var e in playback.Events)
                 Append(new Row(e.Timestamp, Stage.ViiperPlayback, slot + 1, e.Kind, e.GapUs, 0, 0, e.Generation, 0));
+            foreach (var window in playback.Controls)
+            {
+                Append(new Row(window.End, Stage.ViiperControlWindow, slot + 1,
+                    window.Writes, window.Ordered, window.QueueUs, window.WriteUs, 0, window.Start));
+                if (window.QueuePeakAt > 0 && window.WritePeakAt > 0)
+                {
+                    Append(new Row(window.QueuePeakAt, Stage.ViiperControlPeak, slot + 1,
+                        1, window.QueueUs, 0, 0, 0, window.Start));
+                    Append(new Row(window.WritePeakAt, Stage.ViiperControlPeak, slot + 1,
+                        2, window.WriteUs, 0, 0, 0, window.Start));
+                }
+            }
+            foreach (var level in playback.Levels)
+                Append(new Row(level.At, level.Count == 0 ? Stage.ViiperSentLevel : Stage.ViiperUsbLevels,
+                    slot + 1, level.Front, level.Rear, level.Count, 0, level.Id, level.Start));
             return playback.Summary;
         }
         catch (Exception ex)
@@ -398,12 +423,18 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
-        file.WriteLine("# BluetoothLoopback: A=source frames consumed (0=carrier), B=buffered frames, C=recent PCM, D=admitted, related_ms=frame preparation.");
+        file.WriteLine("# BluetoothLoopback: A=source frames consumed (0=carrier), B=buffered frames, C=recent PCM, D=admitted, sequence=interpolated frames added for a short read, related_ms=frame preparation.");
         file.WriteLine("# SpeakerEncoded: A/B=source/processed peaks (0-32767), C=Opus fingerprint, D=admitted. Sequence is the source frame QPC. related_ms=encode start.");
         file.WriteLine("# SpeakerOutput: A=Opus fingerprint, B=destination, C=report, D=counter. Match repeated packets in order. Sequence joins HidSubmit by PID.");
         file.WriteLine("# AudioControl: A=report, B=flags 0/1, C=speaker/headphone level, D=route/gain/power (low byte first, gated by flags). Sequence joins HidSubmit by PID.");
         file.WriteLine("# LeftStick: A/B=raw X/Y sampled at most 50 times per second.");
         file.WriteLine("# ViiperControlRead: same units as ViiperSocketRead for native commands.");
+        file.WriteLine("# ViiperControlWindow: A=total control writes, B=ordered writes, C=max queue us, D=max socket write us. related_ms to ms spans a completed VIIPER window under 250 ms.");
+        file.WriteLine("# LoopbackArrival: A=queued before append, B=incoming, C=queued after append, D=discarded frames including input truncation. Timestamp under the ring lock.");
+        file.WriteLine("# LoopbackRead: A/B=locked queue before/after read, C=consumed, D=interpolated frames, A-B-C=trimmed before read, sequence=us to next scheduled send (0 if absent or overdue).");
+        file.WriteLine("# PlayoutDecision: A/B=previous/new depth, C=recent activity (1 speaker, 2 grips), D=Auto reduction deferred, sequence=selection (0 Auto). See MediaHeader for actual output.");
+        file.WriteLine("# ViiperControlPeak: completion of window maximum, A=1 queue or 2 socket write, B=duration us, related_ms=window start.");
+        file.WriteLine("# LoopbackReserve: A=queued source frames, B=nominal reserve, C=rate trim (ppm), D=actual WDL request. Only during protective trim.");
         file.WriteLine("# ViiperControlWrite: A=slowest control wire sequence, B=count since previous timed media, C=us from that write start to media preparation, D=write us. Sequence joins carrying ViiperMediaAge.");
         file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
         file.WriteLine("# ViiperSocketRead: A=wire sequence, B=header wait us (includes idle), C=payload read us, D=validation us, related_ms=read start, ms=validation end.");
@@ -411,7 +442,12 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# ViiperReadPause: A=process GC pause increment us across read. A pending read can overlap normal idle time.");
         file.WriteLine("# ViiperPlayback: A=1 start/reselect, 2 stop, 3 pipe reset, 4 first transfer, 5 transfer gap >=40ms. B=gap us. Sequence=media generation.");
         file.WriteLine("# PlaybackSession: A=PID, B=0 initial, 1 active, 2 inactive, 3 expired, 4 disconnected, 5 exclusive, 6 removed, 7 observation error. C=session, D=USB/IP port.");
-        file.WriteLine("# PlaybackRecovery: A=PID, B=0 watching, 1 confirmed, 2 holding, 3 quiet, 4 timeout, 5 exclusive, 6 process exit, 7 failure, 8 retired, 9 unavailable. C=client cycles, D=VIIPER streak, mode or error. Sequence=port.");
+        file.WriteLine("# ViiperUsbLevels: A=front, B=rear absolute PCM16 peaks before gain. C=transfers, sequence=generation. related_ms to ms bounds each of the last 128 buckets (up to 250 ms).");
+        file.WriteLine("# ViiperSentLevel: A=front PCM16 peak on successful send, sequence=unsigned wire frame (last 64). Match ViiperSocketRead A then its sequence to ViiperAtomicMedia B=received front peak.");
+        file.WriteLine("# MainPlaybackSession and PhysicalPlaybackSession: same fields as PlaybackSession for the Windows output and physical USB pad. PlaybackMeter: A=PID, B=0 main, 1 virtual, 2 physical, C=peak per 10000 (-1 unavailable), D=active session count (-1 endpoint unavailable), sequence=port.");
+        file.WriteLine("# PlaybackOpen: A=1 USB, 0 Bluetooth. B=monitor to endpoint us, C=endpoint to sessions us, D=first session lookup HRESULT (0 none), sequence=port, related=session-ready time.");
+        file.WriteLine("# PlaybackRecovery: 14 rapid Windows playback cycles (observation only), 1 matching VIIPER interface cycles, 10 corroborated interruption.");
+        file.WriteLine("# PlaybackRoute: A=0 unavailable, 1 default, 2 selected output. B=port, C=elapsed ms from monitor start. PlaybackRecovery: A=PID, B=0 watching, 1 confirmed, 2 holding, 3 quiet, 4 timeout, 5 exclusive, 6 process exit, 7 failure, 8 retired, 9 unavailable, 10 sustained restarts with feedback stall. C=client cycles, D=VIIPER streak, mode or error. Sequence=port.");
         file.WriteLine("# NativeCarrier: A=HID report id (49 standalone, 54 combined), B=pending writes, C=standalone threshold. Sequence joins HidSubmit.");
         file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");

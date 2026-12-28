@@ -7343,4 +7343,5 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>設定觸發快速轉向所需的行程。</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>設定快速轉向所需的時間。</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>轉向時忽略細微的角度變化。</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>選擇向上、向下、向左或向右傾斜控制器時要執行的動作。</value></data>
 </root>

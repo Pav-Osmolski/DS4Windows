@@ -299,6 +299,90 @@ public sealed class OutputSlotAtomicBindingTests
         }
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void RestartReplacesOnlySelectedOutputWithPhysicalClaimIntact(bool permanent)
+    {
+        var registry = new HidHideManagedDeviceRegistry<object>();
+        var pad = new object();
+        var claim = registry.BeginConnection(pad, [@"HID\A"]);
+        registry.CompleteConnection(claim, [@"HID\A"], []);
+        var old = new FakeOutput();
+        var other = new FakeOutput();
+        bool hiddenAtConnect = false;
+        var replacement = new FakeOutput { OnConnect = () =>
+            hiddenAtConnect = old.DisconnectCount == 1 && registry.IsCurrent(claim) };
+        var manager = new OutputSlotManager(null, _ => replacement);
+        var bound = new OutputDevice[2];
+        var record = manager.DeferredPlugin(old, 1, "Pad", bound, OutContType.ViiperX360);
+        if (permanent) record.CurrentReserveStatus = OutSlotDevice.ReserveStatus.Permanent;
+        manager.DeferredPlugin(other, 0, "Other", bound, OutContType.ViiperX360);
+        try
+        {
+            Assert.IsFalse(manager.TryRestartBoundOutput(old, 0, bound, () => true));
+            Assert.IsFalse(manager.TryRestartBoundOutput(old, 1, bound, () => false));
+            Assert.AreEqual(0, old.DisconnectCount);
+            Assert.IsTrue(manager.TryRestartBoundOutput(old, 1, bound, () => registry.HasLiveBinding(pad)));
+            Assert.IsTrue(hiddenAtConnect);
+            Assert.AreSame(replacement, record.OutputDevice);
+            Assert.AreEqual("Pad", record.InputDisplayString);
+            Assert.AreEqual(permanent, record.CurrentReserveStatus == OutSlotDevice.ReserveStatus.Permanent);
+            Assert.AreSame(replacement, bound[1]);
+            Assert.AreSame(other, bound[0]);
+            Assert.AreEqual(0, other.DisconnectCount);
+            Assert.AreEqual(1, old.FeedbackClearCount);
+            Assert.IsTrue(manager.IsExactBoundOutput(replacement, 1));
+            Assert.IsFalse(manager.TryRestartBoundOutput(old, 1, bound, () => true));
+            Assert.IsTrue(registry.IsCurrent(claim));
+        }
+        finally { manager.Stop(true); }
+        registry.CloseLifecycle();
+        Assert.IsFalse(registry.HasLiveBinding(pad));
+        Assert.AreEqual(1, replacement.DisconnectCount);
+        Assert.AreEqual(1, other.DisconnectCount);
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void RestartDropsFailedOrSupersededReplacement(bool throwOnConnect)
+    {
+        bool current = true;
+        var replacement = new FakeOutput { OnConnect = () =>
+        {
+            if (throwOnConnect) throw new IOException("Connect failed");
+            current = false;
+        }};
+        var manager = new OutputSlotManager(null, _ => replacement);
+        var bound = new OutputDevice[1];
+        var old = new FakeOutput();
+        var record = manager.DeferredPlugin(old, 0, "Pad", bound, OutContType.ViiperX360);
+        Assert.IsFalse(manager.TryRestartBoundOutput(old, 0, bound, () => current));
+        Assert.IsNull(bound[0]);
+        Assert.IsNull(record.OutputDevice);
+        Assert.AreEqual(1, old.DisconnectCount);
+        Assert.AreEqual(1, replacement.DisconnectCount);
+        Assert.AreEqual(0, manager.NumAttachedDevices);
+    }
+
+    [TestMethod]
+    public void FailedRestartTeardownRemainsOwnedUntilStopCanRetry()
+    {
+        var old = new FakeOutput { OnDisconnect = () => throw new IOException("Disconnect failed") };
+        var replacement = new FakeOutput();
+        var manager = new OutputSlotManager(null, _ => replacement);
+        var bound = new OutputDevice[1];
+        manager.DeferredPlugin(old, 0, "Pad", bound, OutContType.ViiperX360);
+        Assert.ThrowsExactly<IOException>(() => manager.TryRestartBoundOutput(old, 0, bound, () => true));
+        Assert.AreEqual(0, replacement.ConnectCount);
+        Assert.IsTrue(manager.IsExactBoundOutput(old, 0));
+        old.OnDisconnect = null;
+        manager.Stop(true);
+        Assert.AreEqual(2, old.DisconnectCount);
+        Assert.AreEqual(0, manager.NumAttachedDevices);
+    }
+
     private sealed class FakeOutput : OutputDevice
     {
         internal int ConnectCount { get; private set; }
@@ -309,7 +393,8 @@ public sealed class OutputSlotAtomicBindingTests
         internal Action OnFeedbackClear { get; set; }
         internal Action OnConnect { get; set; }
         public override void Connect() { ConnectCount++; OnConnect?.Invoke(); connected = true; }
-        public override void Disconnect() { DisconnectCount++; connected = false; }
+        internal Action OnDisconnect { get; set; }
+        public override void Disconnect() { DisconnectCount++; OnDisconnect?.Invoke(); connected = false; }
         public override string GetDeviceType() => OutContType.ViiperX360.ToString();
         public override void ConvertandSendReport(DS4State state, int device) { }
         public override void ResetState(bool submit = true) { ResetCount++; OnReset?.Invoke(); }

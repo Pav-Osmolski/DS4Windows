@@ -450,6 +450,9 @@ public sealed class Switch2ControlServiceSlotRegistrationParticipantTests
     }
 
     [TestMethod]
+    // Keep tiered JIT replacement of this 20,000-iteration measuring
+    // loop outside the allocation sample, as in the profile staging probe.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
     public void ExactRegularDispatchPathAllocatesNoManagedMemory()
     {
         Fixture fixture = CreateFixture(26, 116);

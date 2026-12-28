@@ -20,6 +20,9 @@ internal sealed class ViiperFeedbackPathDiagnostics
         // physical delivery. Never scan encoded Opus bytes as actuator samples.
         if (type == 0x82 && ContainsNonzero(payload)) Interlocked.Increment(ref nonzeroSpeakerPackets);
         bool dualSense = output is ViiperVirtualDeviceType.DualSense or ViiperVirtualDeviceType.DualSenseEdge;
+        if (dualSense && type == 0x83 && payload.Length == 476 + 480 * 4 &&
+            payload[0] == 0xda && payload[1] == 1 && ContainsNonzero(payload.Slice(476)))
+            Interlocked.Increment(ref nonzeroSpeakerPackets);
         if (type == 0x81 && HasMotorRequest(output, payload))
             Interlocked.Increment(ref nonzeroMotorRequests);
         if (dualSense && type == 0x84 && payload.Length == 474 && payload[76] == 0x36 &&

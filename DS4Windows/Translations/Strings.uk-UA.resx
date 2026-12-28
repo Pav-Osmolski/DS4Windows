@@ -7333,4 +7333,5 @@
   <data name="StickFlickThresholdHint" xml:space="preserve"><value>Укажіть відхилення для швидкого повороту.</value></data>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Укажіть тривалість швидкого повороту.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ігнорує незначні зміни кута під час повороту.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Виберіть дії під час нахилу контролера вгору, вниз, ліворуч або праворуч.</value></data>
 </root>

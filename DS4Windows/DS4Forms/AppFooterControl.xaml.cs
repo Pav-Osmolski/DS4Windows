@@ -11,7 +11,7 @@ public partial class AppFooterControl : UserControl
     private bool running, warning;
     private string attentionMessage;
     private int controllerCount;
-    public event EventHandler HotkeysRequested, AboutRequested, ServiceToggleRequested, LogRequested;
+    public event EventHandler HotkeysRequested, AboutRequested, ServiceToggleRequested, RestartRequested, LogRequested;
     internal Button ServiceButton => serviceButton;
     internal bool IsActivityExpanded
     {
@@ -30,11 +30,26 @@ public partial class AppFooterControl : UserControl
     internal void UpdateService(bool value)
     {
         running = value;
+        if (!running) UpdateRestart(-1);
         serviceButton.Content = running ? Translations.Strings.StopText : Translations.Strings.StartText;
         serviceButton.SetResourceReference(BackgroundProperty, running ? "RaisedBackgroundColor" : "AccentColor");
         serviceButton.SetResourceReference(ForegroundProperty, running ? "ForegroundColor" : "AccentForegroundColor");
         UpdateSummary();
     }
+
+    private int restartSlot = -1;
+
+    internal void UpdateRestart(int slot)
+    {
+        if (slot == restartSlot) return;
+        restartSlot = slot;
+        restartButton.Visibility = slot < 0 ? Visibility.Collapsed : Visibility.Visible;
+        if (slot < 0) return;
+        restartButton.ToolTip = $"Recreate virtual controller {slot + 1} while keeping the physical controller hidden. Pause first. The game will briefly lose the virtual controller.";
+        System.Windows.Automation.AutomationProperties.SetName(restartButton, $"Restart virtual controller {slot + 1}");
+    }
+
+    private void Restart_Click(object sender, RoutedEventArgs e) => RestartRequested?.Invoke(this, EventArgs.Empty);
 
     internal void UpdateControllerCount(int value)
     {

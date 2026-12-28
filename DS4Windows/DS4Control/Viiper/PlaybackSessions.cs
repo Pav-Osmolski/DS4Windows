@@ -88,6 +88,27 @@ internal sealed class PlaybackSessions : IDisposable
         return true;
     }
 
+    // Query only the selected game's sessions. An active but silent session
+    // is different both from no session and from a failed meter read.
+    internal (int Peak, int Active) Measure(int pid)
+    {
+        int peak = -1, active = 0;
+        foreach (var item in subscriptions.Values)
+        {
+            if (item.Events.Pid != pid) continue;
+            try
+            {
+                if (item.Session.State != AudioSessionState.AudioSessionStateActive) continue;
+                active++;
+                float sample = item.Session.AudioMeterInformation.MasterPeakValue;
+                if (float.IsFinite(sample))
+                    peak = Math.Max(peak, (int)Math.Round(Math.Clamp(sample, 0f, 1f) * 10000));
+            }
+            catch (Exception) { } // Session can expire during the read.
+        }
+        return (peak, active);
+    }
+
     private void Remove(int number)
     {
         if (!subscriptions.Remove(number, out var item)) return;
@@ -107,6 +128,7 @@ internal sealed class PlaybackSessions : IDisposable
 
     private sealed class Listener(PlaybackSessions owner, int session, int pid) : IAudioSessionEventsHandler
     {
+        internal int Pid => pid;
         private void Emit(Kind kind) =>
             owner.Enqueue(new(Stopwatch.GetTimestamp(), session, pid, kind));
 
