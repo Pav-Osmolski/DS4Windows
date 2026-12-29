@@ -48,7 +48,7 @@ internal sealed partial class HapticsTimingTrace
         ViiperUsbLevels, ViiperSentLevel, PlaybackMeter, PlaybackRoute, MainPlaybackSession,
         PhysicalPlaybackSession, PlaybackOpen, ViiperControlWindow, LoopbackReserve,
         LoopbackArrival, LoopbackRead, PlayoutDecision, ViiperControlPeak,
-        ViiperControlBurst, MediaPressure, MediaReservation,
+        ViiperControlBurst, MediaPressure, MediaReservation, PacerSpan, PacerWitness,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -446,6 +446,9 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# PlayoutDecision: A/B=previous/new depth, C=recent activity (1 speaker, 2 grips), D=Auto reduction deferred, sequence=selection (0 Auto). See MediaHeader for actual output.");
         file.WriteLine("# ViiperControlBurst: A=peak completed control writes in trailing 10667 us (64 means 64+), timestamp=first peak, related_ms=window start.");
         file.WriteLine("# MediaPressure: sequence=0x36 operation, A=pending HID writes, B=pending native carriers, C=oldest pending age us, D=media priority enabled.");
+        file.WriteLine("# PacerSpan: isolated helper intervals >=4 ms. related_ms=start, ms=end. A=phase, B=elapsed us, C=planned us (-1 if unspecified), D=helper-wide GC pause delta us.");
+        file.WriteLine("# Pacer phase: " + string.Join(", ", Enum.GetValues<InputDevices.DualSensePacerTiming.Phase>().Select(p => $"{(int)p}={p}")));
+        file.WriteLine("# PacerWitness: command receiver during a slow presenter interval. related_ms=phase start. A=message kind, B=phase age us, C=oldest media event (1 signalled, 0 pending, -1 absent, -2 unavailable), D=pending writes. Sequence joins HidSubmit by PID. Samples bound signal time, not radio delivery.");
         file.WriteLine("# MediaReservation: A=native queue length, related_ms=reserved V5 deadline. At most one decision per deadline.");
         if (ObservingReturn)
             file.WriteLine($"# Temporary Bluetooth depth expires at {DurationSeconds * 1000} ms. Compare actual MediaHeader rows before and after this boundary.");

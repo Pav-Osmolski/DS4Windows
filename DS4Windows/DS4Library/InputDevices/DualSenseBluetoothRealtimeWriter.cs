@@ -902,6 +902,42 @@ namespace DS4Windows.InputDevices
             nativeIo.Cancel(deviceHandle, overlapped);
         }
 
+        // Called only by the helper's command receiver. A zero-time peek at a
+        // manual-reset event cannot consume the writer's completion. Never wait
+        // for its lock or call GetOverlappedResult from this observer.
+        internal (long Operation, int Signal, int Pending) SamplePendingMedia(long window)
+        {
+            if (!Monitor.TryEnter(syncRoot)) return (0, -2, -1);
+            try
+            {
+                if (disposed || nativeResourcesReleased) return (0, -2, -1);
+                WriteSlot oldest = null;
+                int pending = 0;
+                foreach (WriteSlot slot in slots)
+                {
+                    if (!slot.Pending) continue;
+                    pending++;
+                    if (slot.TraceWindow == window && slot.TraceOperation != 0 &&
+                        slot.Buffer[0] == 0x36 &&
+                        (oldest == null || slot.TraceSubmitQpc < oldest.TraceSubmitQpc))
+                        oldest = slot;
+                }
+
+                if (oldest == null) return (0, -1, pending);
+                int state = WaitForSingleObject(oldest.EventHandle, 0) switch
+                {
+                    WAIT_OBJECT_0 => 1,
+                    WAIT_TIMEOUT => 0,
+                    _ => -2
+                };
+                return (oldest.TraceOperation, state, pending);
+            }
+            finally
+            {
+                Monitor.Exit(syncRoot);
+            }
+        }
+
         // Same single-writer snapshot as pendingBeforeWrite. Never poll
         // completions or block the transport just to collect diagnostics.
         private void RecordMediaPressure(WriteSlot current, int pending, long now)

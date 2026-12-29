@@ -110,6 +110,58 @@ internal sealed partial class HapticsTimingTrace
         return (double.NaN, "no sustained motion detected");
     }
 
+    // Compare adjacent speaker submissions from the same helper only. A
+    // completion is observed when the writer polls, potentially long after
+    // Windows signalled its event. Do not attribute a gap to the driver.
+    private void DescribeWriterGap(StringBuilder details, List<Row> events)
+    {
+        Row previous = default, left = default, right = default;
+        foreach (Row row in events)
+        {
+            if (row.Stage != Stage.SpeakerOutput) continue;
+            if (previous.Pid == row.Pid && row.Pid != 0 &&
+                row.Timestamp - previous.Timestamp > right.Timestamp - left.Timestamp)
+                (left, right) = (previous, row);
+            previous = row;
+        }
+        if (Delta(right.Timestamp, left.Timestamp) <= 20.5) return;
+
+        int submissions = 0, arrivals = 0, discarded = 0, witnesses = 0, signalled = 0;
+        long longest = 0;
+        Row span = default;
+        foreach (Row row in events)
+        {
+            if (row.Pid != right.Pid) continue;
+            if (row.Stage == Stage.PacerSpan)
+            {
+                long overlap = Math.Min(row.Timestamp, right.Timestamp) -
+                    Math.Max(row.RelatedTimestamp, left.Timestamp);
+                if (overlap > longest) (longest, span) = (overlap, row);
+            }
+            if (row.Timestamp <= left.Timestamp || row.Timestamp >= right.Timestamp) continue;
+            if (row.Stage == Stage.HidSubmit) submissions++;
+            if (row.Stage == Stage.PacerWitness)
+            {
+                witnesses++;
+                if (row.C == 1) signalled++;
+            }
+        }
+        // These counters belong to the main process. Captures can include
+        // several controllers, so report their scope explicitly.
+        foreach (Row row in events)
+        {
+            if (row.Timestamp <= left.Timestamp || row.Timestamp >= right.Timestamp) continue;
+            if (row.Stage == Stage.ViiperAtomicMedia) arrivals++;
+            if (row.Stage == Stage.LoopbackArrival) discarded += row.D;
+        }
+        details.AppendLine($"Longest Bluetooth speaker interval began at {Number(Delta(left.Timestamp, startedAt))} ms and lasted {Number(Delta(right.Timestamp, left.Timestamp))} ms. " +
+            $"Other HID submissions from this helper {submissions}. Command samples {witnesses}, including {signalled} with a signalled media write.");
+        if (longest > 0)
+            details.AppendLine($"Largest overlapping helper phase {(DualSensePacerTiming.Phase)span.A} covered {Number(Delta(longest, 0))} ms. " +
+                $"Helper GC pause time during the full phase {span.D} us.");
+        details.AppendLine($"Across the capture during this interval, VIIPER supplied {arrivals} combined packets and the loopback input queue discarded {discarded} frames.");
+    }
+
     internal string ProbeSummary() => Analyze("test", false, 128, default, false).Details;
 
     internal HapticsResult Analyze(string name, bool bt, byte depth, HapticsCounters counters, bool failed)
@@ -229,6 +281,7 @@ internal sealed partial class HapticsTimingTrace
                     details.AppendLine("Recovery suspended for the rest of the capture to avoid prolonged silence.");
             }
             details.AppendLine($"Requested byte 9: {requested}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
+            DescribeWriterGap(details, events);
             if (rearArrival.Count > 0)
                 details.AppendLine($"Virtual endpoint to first active VIIPER grip block, median {Number(Median(rearArrival))} ms.");
             if (queueAge.Length > 0)

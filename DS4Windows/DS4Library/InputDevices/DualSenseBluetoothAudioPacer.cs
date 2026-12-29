@@ -1,3 +1,5 @@
+using Microsoft.Win32.SafeHandles;
+using Phase = DS4Windows.InputDevices.DualSensePacerTiming.Phase;
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -3156,6 +3158,7 @@ namespace DS4Windows.InputDevices
             private readonly DualSenseBluetoothRealtimeWriter writer;
             private readonly DualSenseBluetoothAudioPacerPhysicalWriteBoundary
                 physicalWriteBoundary;
+            private readonly DualSensePacerTiming timing = new();
             private readonly int parentProcessId;
             private readonly EventWaitHandle inputArrivalSignal;
             private readonly MemoryMappedViewAccessor inputClockView;
@@ -3450,6 +3453,7 @@ namespace DS4Windows.InputDevices
                         int payloadLength = ReadFrameInto(commandPipe,
                             commandHeader, commandPayload,
                             out MessageKind kind);
+                        timing.ObserveCommand(writer, (int)kind);
                         switch (kind)
                         {
                             case MessageKind.QueueReport:
@@ -4027,6 +4031,10 @@ namespace DS4Windows.InputDevices
 
             private void PacerLoop()
             {
+                // Keep one wait-only handle for the lifetime of the presenter. A wake
+                // often follows each speaker report. Reopening a Process at that rate
+                // allocates and does process housekeeping on the audio thread.
+                using SafeProcessHandle parent = OpenParentForWait(parentProcessId);
                 timeBeginPeriod(1);
                 using global::DS4Windows.MultimediaThreadRegistration mmcss =
                     global::DS4Windows.MultimediaThreadRegistration.
@@ -4058,11 +4066,13 @@ namespace DS4Windows.InputDevices
                 {
                     while (!stopRequested.WaitOne(0))
                     {
+                        timing.BeginIteration();
                         ApplyPendingLifecycleResets(
                             ref appliedLifecycleResetRevision,
                             ref appliedWriterClockResetRevision);
                         if (rearHapticsDeferralDeadlineQpc != 0)
                             UpdateRearHapticsDeferral(Stopwatch.GetTimestamp());
+                        timing.Mark(Phase.CompletionProbe);
                         BeforeNativeCommandCreditProbeTestHook?.Invoke();
                         // Completion polling is physical I/O and must remain
                         // outside stateLock. The write rechecks credit
@@ -4084,8 +4094,10 @@ namespace DS4Windows.InputDevices
                         bool nativeTransportStartupBurstPresentation;
                         int idleWaitMilliseconds = 1000;
                         long idleControlDeadlineQpc = 0;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Select);
                             nativeCommandCreditAvailable = nativeCreditAvailable;
                             // The next media report may still carry the FIFO head.
                             // This gate only limits *additional* HID submissions.
@@ -4175,10 +4187,17 @@ namespace DS4Windows.InputDevices
                         if (!canPresent)
                         {
                             if (idleControlDeadlineQpc != 0)
+                            {
+                                timing.Mark(Phase.ControlDeadline, idleControlDeadlineQpc);
                                 WaitForNativeDeadline(timer, idleControlDeadlineQpc, mediaWaits);
+                            }
                             else
+                            {
+                                timing.Mark(Phase.ReservoirWait);
                                 reservoirChanged.WaitOne(idleWaitMilliseconds);
-                            if (!IsExpectedParentAlive(parentProcessId))
+                            }
+                            timing.Mark(Phase.ParentCheck);
+                            if (!ParentIsRunning(parent))
                             {
                                 stopRequested.Set();
                             }
@@ -4198,8 +4217,10 @@ namespace DS4Windows.InputDevices
                             bool claimedNative = false;
                             long claimedRevision = 0;
                             long nowQpc = 0;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.Prepare);
                                 nowQpc = Stopwatch.GetTimestamp();
                                 bool stillReady =
                                     lifecycleResetRevision ==
@@ -4256,9 +4277,11 @@ namespace DS4Windows.InputDevices
                                     controllerStateWire,
                                     controllerStateTemplateSnapshot,
                                     controllerStateReport);
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     controllerStateReport, claimedNative,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 if (accepted)
                                 {
                                     physicalOutputSequence.
@@ -4345,8 +4368,10 @@ namespace DS4Windows.InputDevices
                             bool claimed = false;
                             int claimedStatus = -1;
                             long claimedRevision = 0;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.Prepare);
                                 if (lifecycleResetRevision !=
                                         appliedLifecycleResetRevision ||
                                     pendingMicrophoneStatus < 0 ||
@@ -4382,9 +4407,11 @@ namespace DS4Windows.InputDevices
                                     microphoneTemplateSnapshot,
                                     microphoneStatusReport,
                                     realtimeHaptics.PlayoutDepthAt(Stopwatch.GetTimestamp()));
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     microphoneStatusReport,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 if (accepted)
                                 {
                                     physicalOutputSequence.
@@ -4440,6 +4467,7 @@ namespace DS4Windows.InputDevices
                         if (rearHapticsDeferralDeadlineQpc != 0)
                         {
                             long wakeDeadline;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                                 wakeDeadline = SelectV5PresentationWakeDeadlineLocked(
                                     Stopwatch.GetTimestamp(), rearHapticsDeferralDeadlineQpc);
@@ -4447,6 +4475,7 @@ namespace DS4Windows.InputDevices
                             // tick has been consumed. Data/control/lifecycle
                             // notifications all return through full readiness
                             // validation, without renewing this deadline.
+                            timing.Mark(Phase.RearDeadline, wakeDeadline);
                             WaitForNativeDeadline(timer, wakeDeadline, rearWaits);
                             continue;
                         }
@@ -4483,8 +4512,10 @@ namespace DS4Windows.InputDevices
                                 }
                                 long mediaDeadline = nativeTransportScheduler.NextDeadlineQpc;
                                 long wakeDeadline = mediaDeadline;
+                                timing.Mark(Phase.StateLock);
                                 lock (stateLock)
                                 {
+                                    timing.Mark(Phase.Prepare);
                                     // Wake for an earlier ordered control slot,
                                     // without moving or consuming the media clock.
                                     // New commands/clear/mic transitions also wake
@@ -4494,9 +4525,11 @@ namespace DS4Windows.InputDevices
                                 }
                                 if (wakeDeadline < mediaDeadline)
                                 {
+                                    timing.Mark(Phase.ControlDeadline, wakeDeadline);
                                     WaitForNativeDeadline(timer, wakeDeadline, mediaWaits);
                                     continue;
                                 }
+                                timing.Mark(Phase.MediaDeadline, mediaDeadline);
                                 if (!WaitUntil(timer, mediaDeadline, stopRequested, mediaWaits))
                                 {
                                     continue;
@@ -4608,8 +4641,10 @@ namespace DS4Windows.InputDevices
                         BeforeRealtimeHapticsAvailabilityProbeTestHook?.Invoke();
 
                         bool mayDeferRear;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             mayDeferRear = useV5PresentationCadence && useNativeAudioTransport &&
                                 !UsePairedAudioReports && !nativeTransportStartupBurstPresentation &&
                                 !primeRequired && lifecycleResetRevision == appliedLifecycleResetRevision &&
@@ -4625,13 +4660,16 @@ namespace DS4Windows.InputDevices
                         // if it is busy they spend/drop that new audio
                         // generation rather than delaying or bursting it.
                         bool audioWriteAtHead;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             audioWriteAtHead = !primeRequired &&
                                 reservoir.TryPeek(out QueuedReport creditReport) &&
                                 IsSpeakerAudioReport(creditReport.Report);
                         }
 
+                        timing.Mark(Phase.WriteCredit);
                         if (audioWriteAtHead &&
                             ShouldWaitForPhysicalWriteCredit(
                                 useMeasuredTransportAudioTransport,
@@ -4678,8 +4716,10 @@ namespace DS4Windows.InputDevices
                         bool settingsRumbleMayYieldToPcm = false;
                         long settingsRumbleMediaWatermark = 0;
                         bool pcmTakesOverSettingsRumble = false;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             if (lifecycleResetRevision !=
                                 appliedLifecycleResetRevision)
                             {
@@ -4967,9 +5007,11 @@ namespace DS4Windows.InputDevices
                                 // for 0x32 completion breaks that FIFO.
                                 if (!controlOnly)
                                     BeforeMediaPhysicalWriteTestHook?.Invoke();
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, physicalReport, nativeStatePiggybacked,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 if (!accepted)
                                     TracePresentation(physicalReport, presentedAt, reservoir.Count, transportFault, false);
                                 if (accepted)
@@ -4983,9 +5025,11 @@ namespace DS4Windows.InputDevices
                                 physicalOutputSequence.PreparePairedAudio(
                                     item.Report, pairedItem.Report,
                                     pairedAudioReport);
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, pairedAudioReport,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 TracePresentation(pairedAudioReport, presentedAt, reservoir.Count, transportFault, accepted);
                                 if (accepted)
                                 {
@@ -5044,8 +5088,10 @@ namespace DS4Windows.InputDevices
                                     AcknowledgementDisposition.Rejected;
                             pairedDisposition = disposition;
 
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.FinalizeWrite);
                                 claimedLifecycleStillCurrent =
                                     lifecycleResetRevision ==
                                         claimedLifecycleResetRevision &&
@@ -5095,8 +5141,10 @@ namespace DS4Windows.InputDevices
                             }
                         }
 
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.FinalizeWrite);
                             claimedLifecycleStillCurrent =
                                 lifecycleResetRevision ==
                                     claimedLifecycleResetRevision &&
@@ -5237,6 +5285,7 @@ namespace DS4Windows.InputDevices
                                 microphoneSlotSequence);
                         }
 
+                        timing.Mark(Phase.Acknowledge);
                         QueueAcknowledgement(itemId, disposition,
                             controlOnly ? 0 : presentedAt,
                             advanceV5Scheduler ? nativeTransportScheduler.NextDeadlineQpc : 0);
@@ -6211,6 +6260,18 @@ namespace DS4Windows.InputDevices
                 }
             }
         }
+
+        internal static SafeProcessHandle OpenParentForWait(int processId) =>
+            OpenProcess(0x00100000 /* SYNCHRONIZE */, false, processId);
+
+        internal static bool ParentIsRunning(SafeProcessHandle parent) =>
+            !parent.IsInvalid && WaitForParent(parent, 0) == 258 /* WAIT_TIMEOUT */;
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern SafeProcessHandle OpenProcess(uint access, bool inherit, int processId);
+
+        [DllImport("kernel32.dll", EntryPoint = "WaitForSingleObject")]
+        private static extern uint WaitForParent(SafeProcessHandle handle, uint milliseconds);
 
         private const uint CreateWaitableTimerHighResolution = 0x00000002;
         private const uint TimerAccess = 0x00000002 | 0x00100000;
