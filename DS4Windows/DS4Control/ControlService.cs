@@ -4240,6 +4240,10 @@ namespace DS4Windows
                         audioOnlySidecar: playStationFeatureOutput?.IsAudioOnlySidecar == true);
                 bool mediaCarrierEnabled = speakerEnabled ||
                     silentHapticsCarrier;
+                // A silent haptics carrier also enables the hardware media
+                // path. Only a configured speaker or headset needs the audio floor.
+                if (dualsense.ConnectionType == ConnectionType.BT)
+                    dualsense.SetBluetoothAudioStreaming(speakerEnabled);
                 string speakerCaptureEndpointId =
                     GetControllerSpeakerCaptureEndpointId(ind);
                 bool headsetOnlyAudio = speakerEnabled &&

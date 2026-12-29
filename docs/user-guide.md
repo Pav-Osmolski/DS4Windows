@@ -610,10 +610,14 @@ This preference applies across profiles. USB playback and button input timing
 are unchanged. The numbers are controller settings, not milliseconds.
 
 Leave **Auto** selected to let each connected controller adjust independently.
-It starts at **64 (Balanced)**. After 30 seconds of stable playback it can
-step down to **48 (Optimal)**. Repeated low buffer readings move it up a step
-at a time, as far as **128 (Safe)**. It waits longer before trying a lower
-value again. Switching profiles does not save a learned value into the profile.
+It starts at **64 (Balanced)** and stays at 64 or higher while audio streaming
+to the controller speaker or headset is enabled, even when you pause a game
+or mute the sound. With haptics alone, Auto can step down to **48 (Optimal)**
+after 30 seconds of stable playback and a quiet moment.
+
+Repeated low buffer readings move Auto up a step at a time, as far as
+**128 (Safe)**. It waits longer before trying a lower value again.
+Switching profiles does not save a learned value into the profile.
 
 For a fixed setting, choose **128 (Safe)**, **96**, **80**, **64 (Balanced)**,
 **48 (Optimal)** or **32**. Try a higher value if effects break up. **32**

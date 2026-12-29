@@ -2292,6 +2292,33 @@ namespace DS4Windows.InputDevices
 
         private long lastBluetoothSpeakerFrameQpc;
         private long lastBluetoothAudibleQpc, lastBluetoothGripQpc;
+        private volatile bool bluetoothAudioStreaming;
+        private byte bluetoothAutoDepth = DualSenseBluetoothPlayout.Balanced;
+
+        internal void SetBluetoothAudioStreaming(bool enabled)
+        {
+            lock (bluetoothAudioPacerLock)
+            {
+                if (bluetoothAudioStreaming == enabled) return;
+                bluetoothAudioStreaming = enabled;
+                // An existing haptics-only pacer may already be sending 48.
+                // Raise it before the new route can publish its first frame.
+                if (enabled && bluetoothAudioPacer != null)
+                    PublishBluetoothDepthLocked(bluetoothAudioPacer, bluetoothAutoDepth);
+            }
+        }
+
+        private void PublishBluetoothDepthLocked(DualSenseBluetoothAudioPacer pacer, byte observed)
+        {
+            // A profile change can race the 50 ms observation publication.
+            // Recheck the route here without touching the input or HID writer threads.
+            byte requested = Global.BluetoothPlaybackDepth;
+            bluetoothAutoDepth = requested == DualSenseBluetoothPlayout.Auto
+                ? Math.Max(observed, DualSenseBluetoothPlayout.Minimum(bluetoothAudioStreaming))
+                : DualSenseBluetoothPlayout.Balanced;
+            pacer.SetPlaybackPolicy(requested == DualSenseBluetoothPlayout.Auto ? bluetoothAutoDepth : requested,
+                Global.SkipDelayedControllerMedia);
+        }
 
         internal void NoteBluetoothSpeakerAudio(long timestamp) =>
             Volatile.Write(ref lastBluetoothAudibleQpc, timestamp);
@@ -2324,7 +2351,7 @@ namespace DS4Windows.InputDevices
             {
                 if (physicalOutputStateMailbox.ReadLatest().EffectiveAudioMode is { } mode)
                     pacer.SetDerivedAudioMode(mode);
-                pacer.SetPlaybackPolicy(Global.BluetoothPlaybackDepth, Global.SkipDelayedControllerMedia);
+                PublishBluetoothDepthLocked(pacer, DualSenseBluetoothPlayout.Balanced);
                 pacer.SelectDiagnosticPlayout(diagnosticPlayoutWindow, diagnosticPlayoutDepth);
                 pacer.NativeCommandCapacityAvailable += OnNativeCommandCapacityAvailable;
             }
@@ -2562,7 +2589,8 @@ namespace DS4Windows.InputDevices
 
             try
             {
-                pacer.SetPlaybackPolicy(playbackDepth, Global.SkipDelayedControllerMedia);
+                lock (bluetoothAudioPacerLock)
+                    PublishBluetoothDepthLocked(pacer, playbackDepth);
                 double cadenceRatio = bluetoothMediaBufferServo.Update(level,
                     observationQpc, observationQpc);
                 Interlocked.Exchange(ref bluetoothMediaBufferCadenceRatioBits,
@@ -4742,7 +4770,8 @@ namespace DS4Windows.InputDevices
                 byte requested = Global.BluetoothPlaybackDepth;
                 byte playbackDepth = playback.Observe(requested,
                     !measuringOverride && mediaAge >= -Stopwatch.Frequency / 20 &&
-                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer, activity);
+                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer, activity,
+                    bluetoothAudioStreaming);
                 if (playbackDepth != previousDepth || playback.ReductionDeferred != wasDeferred)
                     HapticsTimingTrace.Active?.Record(arrivalQpc, HapticsTimingTrace.Stage.PlayoutDecision,
                         DeviceSlotNumber, previousDepth, playbackDepth, activity,

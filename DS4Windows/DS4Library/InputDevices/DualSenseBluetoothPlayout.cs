@@ -20,7 +20,7 @@ internal sealed class DualSenseBluetoothPlayout
     private readonly long frequency;
     private long start, last, lowStart;
     private int samples, lowSamples, consecutiveLow, stableSeconds, pressureHistory, holdSeconds;
-    private bool sustainedLow;
+    private bool sustainedLow, wasStreaming;
     private byte selection = Auto;
     internal byte Effective { get; private set; } = Balanced;
 
@@ -31,8 +31,8 @@ internal sealed class DualSenseBluetoothPlayout
     }
 
     // A smaller request can briefly empty the pad's buffer. Wait for a
-    // half-second gap in both real speaker and grip activity. Silent carrier
-    // packets still train Auto. Pressure and explicit selections take priority.
+    // half-second gap in both real speaker and grip activity. A paused stream
+    // can be quiet for much longer, so its minimum follows the configured route.
     internal bool ReductionDeferred { get; private set; }
     internal byte Activity(long now, long speaker, long grips)
     {
@@ -50,9 +50,22 @@ internal sealed class DualSenseBluetoothPlayout
 
     // Use the existing observation worker, never the input callback. Ignore
     // idle control reports, discontinuities and isolated zero readings.
-    internal byte Observe(byte requested, bool playing, long now, byte level, byte activity = 0)
+    internal static byte Minimum(bool streamingAudio) => streamingAudio ? Balanced : (byte)48;
+
+    internal byte Observe(byte requested, bool playing, long now, byte level, byte activity = 0,
+        bool streamingAudio = false)
     {
         requested = Normalize(requested);
+        if (streamingAudio != wasStreaming)
+        {
+            // Keep pressure history and any extra protection. Do not bank
+            // quiet streaming time towards a later haptics-only reduction.
+            wasStreaming = streamingAudio;
+            stableSeconds = 0;
+            ReductionDeferred = false;
+            ClearBucket(now);
+            if (requested == Auto) Effective = Math.Max(Effective, Minimum(streamingAudio));
+        }
         if (selection != requested || !playing || now <= 0 ||
             last == 0 || now <= last || now - last > frequency / 4)
         {
@@ -88,7 +101,7 @@ internal sealed class DualSenseBluetoothPlayout
             pressureHistory = stableSeconds = 0;
             holdSeconds = 60;
         }
-        else if (stableSeconds == 30 && Effective > 48)
+        else if (stableSeconds == 30 && Effective > Minimum(streamingAudio))
         {
             ReductionDeferred = activity != 0;
             if (!ReductionDeferred)

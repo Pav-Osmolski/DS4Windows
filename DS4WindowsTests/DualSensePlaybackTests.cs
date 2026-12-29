@@ -44,11 +44,59 @@ public sealed class DualSensePlaybackTests
     {
         internal readonly DualSenseBluetoothPlayout Policy = new(1000);
         internal long Now = 1;
-        internal byte Feed(int seconds, byte level, byte value = 0, bool playing = true, byte activity = 0)
+        internal byte Feed(int seconds, byte level, byte value = 0, bool playing = true, byte activity = 0,
+            bool streaming = false)
         {
             long end = Now + seconds * 1000;
-            for (; Now < end; Now += 2) Policy.Observe(value, playing, Now, level, activity);
+            for (; Now < end; Now += 2) Policy.Observe(value, playing, Now, level, activity, streaming);
             return Policy.Effective;
+        }
+    }
+
+    [TestMethod]
+    public void StreamingAutoHoldsBalancedAcrossSilenceClockGapsAndResume()
+    {
+        var c = new Connection();
+        Assert.AreEqual((byte)48, c.Feed(35, 58));
+        Assert.AreEqual((byte)64, c.Policy.Observe(0, true, c.Now++, 54, streamingAudio: true));
+        Assert.AreEqual((byte)64, c.Feed(120, 65, streaming: true));
+        Assert.IsFalse(c.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)64, c.Feed(5, 62, activity: 3, streaming: true));
+        c.Now += 15000;
+        Assert.AreEqual((byte)64, c.Feed(60, 63, streaming: true));
+        Assert.AreEqual((byte)64, c.Feed(1, 0, playing: false, streaming: true));
+        Assert.AreEqual((byte)64, c.Feed(45, 60, streaming: true));
+        Assert.AreEqual((byte)64, c.Feed(30, 60));
+        Assert.AreEqual((byte)48, c.Feed(1, 60));
+    }
+
+    [TestMethod]
+    public void StreamingMinimumPreservesStrongerProtectionAndPerDeviceLearning()
+    {
+        var speaker = new Connection();
+        var grips = new Connection();
+        Assert.AreEqual((byte)80, speaker.Feed(3, 0));
+        Assert.AreEqual((byte)80, speaker.Feed(1, 90, streaming: true));
+        Assert.AreEqual((byte)96, speaker.Feed(3, 0, streaming: true));
+        Assert.AreEqual((byte)128, speaker.Feed(3, 0, streaming: true));
+        Assert.AreEqual((byte)128, speaker.Feed(102, 120, activity: 1, streaming: true));
+        Assert.IsTrue(speaker.Policy.ReductionDeferred);
+        Assert.AreEqual((byte)64, speaker.Feed(160, 70, streaming: true));
+        Assert.AreEqual((byte)48, grips.Feed(160, 70));
+        Assert.AreEqual((byte)80, speaker.Feed(3, 0, streaming: true));
+        Assert.AreEqual((byte)48, grips.Policy.Effective);
+    }
+
+    [TestMethod]
+    public void FixedValuesIgnoreTheStreamingMinimumAndAutoStartsAtBalanced()
+    {
+        var c = new Connection();
+        foreach (byte depth in new byte[] { 128, 96, 80, 64, 48, 32 })
+        {
+            Assert.AreEqual(depth, c.Feed(2, 70, depth));
+            Assert.AreEqual(depth, c.Feed(60, 70, depth, streaming: true));
+            Assert.AreEqual(depth, c.Feed(3, 0, depth, activity: 3, streaming: true));
+            Assert.AreEqual((byte)64, c.Feed(1, 62, streaming: true));
         }
     }
 

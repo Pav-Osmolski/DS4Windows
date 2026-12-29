@@ -21,6 +21,42 @@ namespace DS4Windows.Tests;
 public sealed class DualSenseBluetoothNativeBackpressureTests
 {
     [TestMethod]
+    [DataRow(0, 48, 64)]
+    [DataRow(0, 80, 80)]
+    [DataRow(32, 32, 32)]
+    [DataRow(48, 48, 48)]
+    public void StreamingRoutePublishesImmediatelyAndRejectsStaleReductions(int setting, int observed, int expected)
+    {
+        byte saved = Global.BluetoothPlaybackDepth;
+        try
+        {
+            Global.BluetoothPlaybackDepth = (byte)setting;
+            using Fixture fixture = new();
+            var ring = Get<DualSenseRealtimeHapticsSharedRing>(fixture.Pacer, "realtimeHaptics");
+            using var writer = DualSenseRealtimeHapticsSharedRing.OpenConsumer(ring.MapName,
+                ring.SpaceAvailableName, ring.StopRequestedName, ring.Capacity);
+            void Publish() => Invoke(fixture.Device, "TryUpdateBluetoothAudioPacerMediaBuffer",
+                (byte)60, Stopwatch.GetTimestamp(), (byte)observed);
+            Publish();
+            Assert.AreEqual((byte)observed, writer.PlayoutDepth(0));
+            fixture.Device.SetBluetoothAudioStreaming(true);
+            Assert.AreEqual((byte)expected, writer.PlayoutDepth(0));
+            Publish();
+            Assert.AreEqual((byte)expected, writer.PlayoutDepth(0));
+            fixture.Device.SelectDiagnosticPlayout(123, 32);
+            Assert.AreEqual((byte)32, writer.PlayoutDepth(123));
+            Assert.AreEqual((byte)expected, writer.PlayoutDepth(0));
+            fixture.Device.SetBluetoothAudioStreaming(false);
+            Publish();
+            Assert.AreEqual((byte)observed, writer.PlayoutDepth(0));
+        }
+        finally
+        {
+            Global.BluetoothPlaybackDepth = saved;
+        }
+    }
+
+    [TestMethod]
     public void DerivedAudioModeReachesTheWriterEvenWithAFullNativeQueue()
     {
         using Fixture fixture = new();
