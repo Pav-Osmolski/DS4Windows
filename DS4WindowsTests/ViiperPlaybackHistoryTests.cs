@@ -14,7 +14,7 @@ public class ViiperPlaybackHistoryTests
             {"speakerEvents":[], "speakerUsbRequestCount":1099,"speakerUsbReselections":8,
              "speakerUsbRequests":[[999999,1,0],[1000000,4,0],[1100000,1,2],[1100001,1,2],
                 [1200000,2,3],[1400000,3,3],[2000000,5,3],[2000001,1,4],
-                [1000001,1,"private"],[1000001,6,1],[1000001,1,-2],[9223372036854775807,1,1]]}
+                [1000001,1,"untrusted-usb-string"],[1000001,6,1],[1000001,1,-2],[9223372036854775807,1,1]]}
             """);
         long hz = Stopwatch.Frequency;
         var result = ViiperPlaybackHistory.Read(doc.RootElement, hz, 2 * hz);
@@ -28,7 +28,7 @@ public class ViiperPlaybackHistoryTests
         using var csv = new StringWriter();
         trace.Write(csv);
         StringAssert.Contains(csv.ToString(), ",ViiperUsbRequest,1,2,0,0,0,3,");
-        Assert.IsFalse(csv.ToString().Contains("private"));
+        Assert.IsFalse(csv.ToString().Contains("untrusted-usb-string"));
     }
 
     [TestMethod]
