@@ -4926,6 +4926,7 @@ namespace DS4Windows
                                         written, sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp);
                                     hapticsTrace.ObserveButton(true, traceSlot, (inputClaim.State.Buttons & 0x40) != 0,
                                         written, sequence: inputClaim.PublicationId, relatedTimestamp: inputClaim.QueuedTimestamp, circle: true);
+                                    hapticsTrace.ObserveVirtualPad(written, traceSlot, inputClaim.State);
                                 }
                             }
                             else if (xbox360Claim)
@@ -14328,6 +14329,11 @@ namespace DS4Windows
                 buttons |= 0x0002;
             return buttons;
         }
+
+        // For capture comparisons, use the hardware click rather than the mapped click.
+        internal static uint PhysicalDualSenseControls(DS4State state) =>
+            (BuildDualSenseButtons(state, false) & ~0x00020000u) |
+            (state.TouchButton ? 0x00020000u : 0) | BuildDPadBits(state);
 
         private static uint BuildDualSenseButtons(DS4State state, bool hasMappedClick)
         {

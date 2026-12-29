@@ -49,6 +49,7 @@ internal sealed partial class HapticsTimingTrace
         PhysicalPlaybackSession, PlaybackOpen, ViiperControlWindow, LoopbackReserve,
         LoopbackArrival, LoopbackRead, PlayoutDecision, ViiperControlPeak,
         ViiperControlBurst, MediaPressure, MediaReservation, PacerSpan, PacerWitness, StartupReserve,
+        PhysicalPad, VirtualPadWritten, TouchMouse, ViiperUsbRequest,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -325,6 +326,7 @@ internal sealed partial class HapticsTimingTrace
         {
             if (stopped) return;
             endedAt = Math.Min(timestamp, expiresAt);
+            FlushInputWindows();
             Volatile.Write(ref stopped, true);
             if (bridgeCursor >= 0) HapticsTimingBridge.End(startedAt);
         }
@@ -341,6 +343,8 @@ internal sealed partial class HapticsTimingTrace
             var playback = ViiperPlaybackHistory.Read(snapshot, startedAt, endedAt);
             foreach (var e in playback.Events)
                 Append(new Row(e.Timestamp, Stage.ViiperPlayback, slot + 1, e.Kind, e.GapUs, 0, 0, e.Generation, 0));
+            foreach (var req in playback.UsbRequests)
+                Append(new Row(req.Timestamp, Stage.ViiperUsbRequest, slot + 1, req.Kind, 0, 0, 0, req.Generation, 0));
             foreach (var window in playback.Controls)
             {
                 Append(new Row(window.End, Stage.ViiperControlWindow, slot + 1,
@@ -471,7 +475,11 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# NativeCarrier: A=HID report id (49 standalone, 54 combined), B=pending writes, C=standalone threshold. Sequence joins HidSubmit.");
         file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
-        file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP endpoint assigned.");
+        file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP audio endpoint assigned, C=1 gamepad-only test.");
+        file.WriteLine("# ViiperUsbRequest: A=host request (1=start, 2=stop, 3=clear halt, 4=configuration, 5=disconnect), sequence=generation.");
+        file.WriteLine("# PhysicalPad/VirtualPadWritten: 20 ms windows, ms=first report, related_ms=last. A=reports, B=changed controls, C=changes excluding stick centre +/-12 and triggers below 8. Excludes sensors, clocks and touch coordinates. Virtual means written to VIIPER.");
+        file.WriteLine("# D=activity flags seen (1 buttons/D-pad, 2 sticks, 4 triggers, 8 touch, 16 near-neutral offset). sequence=touch mode (-1 virtual, 0 none, 1 mouse, 2 controls, 3 mouse joystick, 4 absolute mouse, 5 passthru).");
+        file.WriteLine("# TouchMouse: 20 ms windows, ms=first dispatch, related_ms=last. A=relative, B=absolute move calls to mouse handler. Does not prove game receipt.");
         file.WriteLine("ms,stage,controller,a,b,c,d,sequence,related_ms,pid,tid");
         foreach (Row row in combined)
         {

@@ -6285,6 +6285,7 @@ namespace DS4Windows
                     int bluetooth = device.ConnectionType == ConnectionType.BT ? 1 : 0;
                     hapticsTrace.ObserveButton(false, ind, cState.Cross, observed, bluetooth);
                     hapticsTrace.ObserveButton(false, ind, cState.Circle, observed, bluetooth, circle: true);
+                    hapticsTrace.ObservePhysicalPad(observed, ind, cState, Global.TouchOutMode[ind]);
                 }
 
                 device.Debouncer.ApplyProfile(Global.DebouncingMs[ind], Global.ButtonDebounceOverrides[ind]);
