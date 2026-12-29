@@ -707,8 +707,8 @@
                         </Grid.RowDefinitions>
                         <ContentControl x:Name="axisReadingsHost" Visibility="Collapsed" Margin="0,0,12,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
                         <Grid Grid.Column="1">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis0Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,10">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis0Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,10">
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_6C7F193C6960DF3F}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1021,8 +1021,8 @@
                                 </TabControl>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis1Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,10">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis1Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,10">
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_8B3F3BE53C67AF24}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1335,8 +1335,8 @@
                                 </TabControl>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis2Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,10">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis2Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,10">
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_D2109788EC34B5E3}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1406,8 +1406,8 @@
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis3Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,10">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAxis3Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,10">
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_958CAB00DD11AF81}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1473,9 +1473,9 @@
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer x:Name="ds3PressureScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                        <ScrollViewer x:Name="ds3PressureScroll" Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                       Visibility="{Binding IsChecked, ElementName=profileAxis4Nav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,0">
+                            <StackPanel>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:DS3PressureButtonsTitle}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1509,8 +1509,8 @@
                 <local:DeferredProfilePage x:Name="lightbarPage" Tag="lightbar" Materializing="LightbarPage_Materializing">
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
-<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="0,0,12,8">
+<ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,0,8">
                         <Border Style="{DynamicResource BridgeCardStyle}">
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_2662516540CEB851}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -1680,8 +1680,8 @@
                 <local:DeferredProfilePage x:Name="touchpadPage" Tag="touchpad" Materializing="TouchpadPage_Materializing">
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
-<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="0,0,12,8">
+<ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,0,8">
                         <Border Style="{DynamicResource BridgeCardStyle}">
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_AB5F0B40940FF047}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -2013,8 +2013,8 @@
                 <local:DeferredProfilePage x:Name="gyroPage" Tag="gyro" Materializing="GyroPage_Materializing">
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
-<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="0,0,12,8">
+<ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,0,8">
                         <Border Style="{DynamicResource BridgeCardStyle}">
                             <StackPanel>
                                 <TextBlock Text="{lex:Loc Strings:UI_8BCE57405DB54A38}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
@@ -2523,8 +2523,6 @@
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
                             <local:AudioHapticsControl x:Name="profileAudioHapticsControl"
-                                HorizontalAlignment="Left"
-                                Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Converter={StaticResource ShellViewportWidth}, ConverterParameter=318}"
                                            SettingsChanged="ProfileAudioHapticsControl_SettingsChanged" />
                         </DataTemplate>
                     </local:DeferredProfilePage.PageTemplate>
@@ -2536,8 +2534,6 @@
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
                             <local:TriggerLabControl x:Name="profileTriggerLabControl"
-                                HorizontalAlignment="Left"
-                                Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Converter={StaticResource ShellViewportWidth}, ConverterParameter=318}"
                                          SettingsChanged="ProfileTriggerLabControl_SettingsChanged" />
                         </DataTemplate>
                     </local:DeferredProfilePage.PageTemplate>
@@ -2548,9 +2544,9 @@
                 <local:DeferredProfilePage x:Name="nintendoPage" Tag="nintendo" Materializing="NintendoPage_Materializing">
                     <local:DeferredProfilePage.PageTemplate>
                         <DataTemplate>
-<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <Border Margin="4" Padding="16" Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="6">
+                        <Border Margin="0,0,0,4" Padding="16" Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="6">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -2566,7 +2562,7 @@
                                 <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Opacity="0.78" Text="{lex:Loc Strings:UI_FA1002D0C10C5465}"/>
                             </StackPanel>
                         </Border>
-                        <StackPanel x:Name="switch2SettingsPanel" Margin="8,8,8,0" HorizontalAlignment="Stretch" Visibility="{Binding ShowSwitch2Controls, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel x:Name="switch2SettingsPanel" HorizontalAlignment="Stretch" Visibility="{Binding ShowSwitch2Controls, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel.Resources>
                                 <Style x:Key="Switch2SettingsCardStyle" TargetType="Border">
                                     <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}"/>
@@ -3488,8 +3484,8 @@
                         <RadioButton Content="{lex:Loc Strings:UI_639A40E82B9A96F0}" GroupName="ProfileAdvancedCategory" Style="{DynamicResource BridgeSettingsCategoryStyle}" IsChecked="False" x:Name="profileAdvancedConnectionNav" ToolTip="{lex:Loc Strings:UI_1BB65CE01C169723}" />
                     </WrapPanel>
                     <Grid Grid.Row="1">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedOutputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,8">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedOutputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,8">
                                 <TextBlock Text="{lex:Loc Strings:UI_A515680B15783021}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
@@ -3610,8 +3606,8 @@
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedFeedbackNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,8">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedFeedbackNav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,8">
                                 <TextBlock Text="{lex:Loc Strings:UI_3F33CB8FFADB96A1}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
@@ -3714,8 +3710,8 @@
                                 </StackPanel>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedAudioNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <Grid Margin="0,0,12,8">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedAudioNav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid Margin="0,0,0,8">
                                 <StackPanel Visibility="{Binding ShowPlayStationControllerSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <local:AudioDeviceNotice x:Name="advancedAudioNotice" />
                                     <StackPanel Visibility="{Binding ShowControllerAudioSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -3956,8 +3952,8 @@
                                 </StackPanel>
                             </Grid>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedInputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,8">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedInputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,8">
                                 <TextBlock Text="{lex:Loc Strings:UI_934FBA0B1F994893}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
@@ -4068,8 +4064,8 @@
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedConnectionNav, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="0,0,12,8">
+                        <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedConnectionNav, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,0,0,8">
                                 <TextBlock Text="{lex:Loc Strings:UI_1BB65CE01C169723}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>

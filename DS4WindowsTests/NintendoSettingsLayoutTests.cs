@@ -73,6 +73,10 @@ public class NintendoSettingsLayoutTests
                 foreach (ComboBox combo in Logical(editor).OfType<ComboBox>().Where(c => c.Items.Count > 0)) combo.SelectedIndex = 0;
                 Layout(editor, width, 840);
                 CheckWidth(editor, width);
+                var scroll = editor.Children.OfType<ScrollViewer>().Single();
+                ThemeConsistencyValidation.AssertPageEdges(scroll);
+                Assert.AreEqual(scroll.ViewportWidth,
+                    ((StackPanel)editor.FindName("switch2SettingsPanel")).ActualWidth, 0.5);
                 var dynamicFeel = (CheckBox)editor.FindName("Switch2XboxImpulseDynamicFrequencyCheckBox");
                 var feedback = (Expander)editor.FindName("switch2FeedbackCard");
                 var fixedFeel = Logical(feedback).OfType<TextBlock>().Single(t => t.Text == "Fixed rumble feel:");

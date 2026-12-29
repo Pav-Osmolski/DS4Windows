@@ -9,7 +9,6 @@ using System.Windows.Threading;
 using System.Xml.Linq;
 using DS4Windows;
 using DS4WinWPF.DS4Forms;
-using DS4WinWPF.DS4Forms.Converters;
 
 namespace DS4WindowsTests;
 
@@ -18,12 +17,10 @@ internal static class ThemeConsistencyValidation
     internal static void Validate(Application application, string directory, List<string> renderedFiles)
     {
         var original = application.Resources.MergedDictionaries.ToArray();
-        object converter = application.Resources["ShellViewportWidth"];
         var settings = Global.store.triggerLabSettings[8];
         try
         {
             application.Resources.MergedDictionaries.Clear();
-            application.Resources["ShellViewportWidth"] = new ShellViewportWidthConverter();
             var dark = Dictionary("DarkTheme");
             application.Resources.MergedDictionaries.Add(dark);
             application.Resources.MergedDictionaries.Add(Dictionary("BridgeShellStyles"));
@@ -32,8 +29,6 @@ internal static class ThemeConsistencyValidation
             // controls and styles alive while switching to Light and back.
             var lab = new TriggerLabControl();
             lab.SetDevice(8);
-            lab.ClearValue(FrameworkElement.WidthProperty);
-            lab.HorizontalAlignment = HorizontalAlignment.Stretch;
             lab.SetResourceReference(Control.ForegroundProperty, "ForegroundColor");
             var toolbar = Extract("MainWindow", "profOptsToolbar");
             var auto = new StackPanel { Orientation = Orientation.Horizontal };
@@ -92,8 +87,6 @@ internal static class ThemeConsistencyValidation
             Global.store.triggerLabSettings[8] = settings;
             application.Resources.MergedDictionaries.Clear();
             foreach (var item in original) application.Resources.MergedDictionaries.Add(item);
-            if (converter == null) application.Resources.Remove("ShellViewportWidth");
-            else application.Resources["ShellViewportWidth"] = converter;
         }
     }
 
@@ -132,12 +125,23 @@ internal static class ThemeConsistencyValidation
         var audio = new AudioHapticsControl();
         var audioScroll = (ScrollViewer)audio.FindName("audioHapticsScroll");
         CheckScroller(audio, audioScroll, (FrameworkElement)audioScroll.Content);
+        var triggerLab = new TriggerLabControl();
+        var triggerScroll = (ScrollViewer)triggerLab.FindName("triggerLabScroll");
+        CheckScroller(triggerLab, triggerScroll, (FrameworkElement)triggerScroll.Content);
         CheckScroller(profilesHost, profiles, (FrameworkElement)profiles.Content);
+
+        var autoProfiles = new AutoProfiles(new DS4WinWPF.AutoProfileHolder(false));
+        var sidebar = (ScrollViewer)autoProfiles.FindName("sidebarScrollViewer");
+        CheckScroller(autoProfiles, sidebar, (FrameworkElement)sidebar.Content);
+        var editor = (Border)sidebar.Parent;
+        Assert.AreEqual(0d, editor.TranslatePoint(new Point(), autoProfiles).Y, 0.1, $"{theme} Auto Profiles top");
+        Assert.AreEqual(autoProfiles.ActualWidth, editor.TranslatePoint(new Point(editor.ActualWidth, 0), autoProfiles).X,
+            0.1, $"{theme} Auto Profiles right");
 
         var slots = new OutputSlotManagerControl();
         Layout(slots, 1100, 780);
         foreach (FrameworkElement item in ((Grid)slots.Content).Children)
-            CheckEdges(slots, item, slots.ActualWidth);
+            CheckEdges(slots, item, slots.ActualWidth, theme);
 
         void CheckScroller(FrameworkElement host, ScrollViewer scroll, FrameworkElement content)
         {
@@ -148,19 +152,28 @@ internal static class ThemeConsistencyValidation
                 bool overflow = height == 160;
                 Assert.AreEqual(overflow ? Visibility.Visible : Visibility.Collapsed,
                     scroll.ComputedVerticalScrollBarVisibility, $"{theme} {scroll.Name} at {height}");
-                var bar = (FrameworkElement)scroll.Template.FindName("PART_VerticalScrollBar", scroll);
-                double right = overflow ? bar.TranslatePoint(new Point(), scroll).X - 8 : scroll.ActualWidth;
-                CheckEdges(scroll, content, right);
+                AssertPageEdges(scroll, content, theme);
             }
         }
+    }
 
-        void CheckEdges(FrameworkElement page, FrameworkElement content, double right)
+    internal static void AssertPageEdges(ScrollViewer scroll, FrameworkElement content = null, string theme = null)
+    {
+        double right = scroll.ActualWidth;
+        if (scroll.ComputedVerticalScrollBarVisibility == Visibility.Visible)
         {
-            string context = $"{theme} {page.GetType().Name} {page.Name} {content.Name} at {page.ActualHeight}";
-            double left = content.TranslatePoint(new Point(), page).X;
-            Assert.AreEqual(0, left, 0.1, context);
-            Assert.AreEqual(right, left + content.ActualWidth, 0.1, context);
+            var bar = (FrameworkElement)scroll.Template.FindName("PART_VerticalScrollBar", scroll);
+            right = bar.TranslatePoint(new Point(), scroll).X - 8;
         }
+        CheckEdges(scroll, content ?? (FrameworkElement)scroll.Content, right, theme);
+    }
+
+    private static void CheckEdges(FrameworkElement page, FrameworkElement content, double right, string theme)
+    {
+        string context = $"{theme} {page.GetType().Name} {page.Name} {content.Name} at {page.ActualHeight}";
+        double left = content.TranslatePoint(new Point(), page).X;
+        Assert.AreEqual(0, left, 0.1, context);
+        Assert.AreEqual(right, left + content.ActualWidth, 0.1, context);
     }
 
     internal static void ValidateAudioHapticsTopEdge()

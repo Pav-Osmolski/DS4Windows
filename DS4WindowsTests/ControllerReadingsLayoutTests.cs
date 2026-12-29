@@ -138,6 +138,7 @@ public sealed class ControllerReadingsLayoutTests
                     root.Measure(new Size(width, 740));
                     root.Arrange(new Rect(0, 0, width, 740));
                     root.UpdateLayout();
+                    ThemeConsistencyValidation.AssertPageEdges(scroll);
                     if (end) scroll.ScrollToEnd();
                     Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                     root.UpdateLayout();

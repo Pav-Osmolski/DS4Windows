@@ -39,6 +39,7 @@ public sealed class ProfileAdvancedLayoutTests
                     var visible = pages.Children.OfType<ScrollViewer>().Where(page => page.Visibility == Visibility.Visible).ToArray();
                     Assert.AreEqual(1, visible.Length);
                     ScrollViewer page = visible[0];
+                    ThemeConsistencyValidation.AssertPageEdges(page);
                     foreach (Expander expander in Visuals(page).OfType<Expander>().ToArray()) expander.IsExpanded = true;
                     Layout(root, width);
                     if (category.Name is "profileAdvancedInputNav" or "profileAdvancedAudioNav")
@@ -86,7 +87,7 @@ public sealed class ProfileAdvancedLayoutTests
                         foreach (var group in form)
                         {
                             var card = (Border)group.Parent;
-                            Assert.AreEqual(page.ViewportWidth - 12, card.ActualWidth, 0.5);
+                            Assert.AreEqual(page.ViewportWidth, card.ActualWidth, 0.5);
                             Assert.AreEqual(Math.Min(card.ActualWidth - 38, 722), ((FrameworkElement)group.Content).ActualWidth, 0.5);
                         }
                         Assert.AreEqual(source.TranslatePoint(new Point(), root).X, usbSpeaker.TranslatePoint(new Point(), root).X, 0.1);
@@ -128,6 +129,18 @@ public sealed class ProfileAdvancedLayoutTests
         };
         HeadlessWpfDispatcher.Invoke(thread);
         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    [TestMethod]
+    public void EmbeddedFeaturePagesFollowTheirHostInsteadOfTheWindowWidth()
+    {
+        var source = LocalizedSource.Load(SourcePath());
+        foreach (string name in new[] { "AudioHapticsControl", "TriggerLabControl" })
+        {
+            var control = source.Descendants().Single(e => e.Name.LocalName == name);
+            Assert.IsNull(control.Attribute("Width"), name);
+            Assert.AreEqual("Stretch", (string)control.Attribute("HorizontalAlignment") ?? "Stretch", name);
+        }
     }
 
     private static void AssertFieldLabelColours(Grid root, ScrollViewer page)
