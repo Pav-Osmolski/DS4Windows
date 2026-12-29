@@ -281,6 +281,15 @@ internal sealed partial class HapticsTimingTrace
                     details.AppendLine("Recovery suspended for the rest of the capture to avoid prolonged silence.");
             }
             details.AppendLine($"Requested byte 9: {requested}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
+            var reserve = Get(Stage.StartupReserve);
+            if (reserve.Length > 0)
+            {
+                var last = reserve[^1];
+                details.AppendLine($"Initial Bluetooth reserve: {(DualSenseStartupReserve.State)last.A}. " +
+                    $"Trigger reading {(last.C < 0 ? "none" : last.C.ToString(CultureInfo.InvariantCulture))}.");
+                if (last.D > 0)
+                    details.AppendLine($"Requested +0.1% for {last.D} ms (up to {last.D / 1000.0:F1} ms of extra reserve).");
+            }
             DescribeWriterGap(details, events);
             if (rearArrival.Count > 0)
                 details.AppendLine($"Virtual endpoint to first active VIIPER grip block, median {Number(Median(rearArrival))} ms.");

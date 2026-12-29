@@ -36,7 +36,7 @@ public sealed class DualSenseBluetoothNativeBackpressureTests
             using var writer = DualSenseRealtimeHapticsSharedRing.OpenConsumer(ring.MapName,
                 ring.SpaceAvailableName, ring.StopRequestedName, ring.Capacity);
             void Publish() => Invoke(fixture.Device, "TryUpdateBluetoothAudioPacerMediaBuffer",
-                (byte)60, Stopwatch.GetTimestamp(), (byte)observed);
+                (byte)60, Stopwatch.GetTimestamp(), (byte)observed, 0L, 0L);
             Publish();
             Assert.AreEqual((byte)observed, writer.PlayoutDepth(0));
             fixture.Device.SetBluetoothAudioStreaming(true);

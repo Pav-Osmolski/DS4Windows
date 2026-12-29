@@ -48,7 +48,7 @@ internal sealed partial class HapticsTimingTrace
         ViiperUsbLevels, ViiperSentLevel, PlaybackMeter, PlaybackRoute, MainPlaybackSession,
         PhysicalPlaybackSession, PlaybackOpen, ViiperControlWindow, LoopbackReserve,
         LoopbackArrival, LoopbackRead, PlayoutDecision, ViiperControlPeak,
-        ViiperControlBurst, MediaPressure, MediaReservation, PacerSpan, PacerWitness,
+        ViiperControlBurst, MediaPressure, MediaReservation, PacerSpan, PacerWitness, StartupReserve,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -443,6 +443,7 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# ViiperControlWindow: A=total control writes, B=ordered writes, C=max queue us, D=max socket write us. related_ms to ms spans a completed VIIPER window under 250 ms.");
         file.WriteLine("# LoopbackArrival: A=queued before append, B=incoming, C=queued after append, D=discarded frames including input truncation. Timestamp under the ring lock.");
         file.WriteLine("# LoopbackRead: A/B=locked queue before/after read, C=consumed, D=interpolated frames, A-B-C=trimmed before read, sequence=us to next scheduled send (0 if absent or overdue).");
+        file.WriteLine("# StartupReserve: A=state (0 waiting, 1 measuring, 2 filling, 3 recovered, 4 limit, 5 cancelled, 6 normal), B=last median, C=trigger level (-1 none), D=fill request duration in ms, sequence=rate request published.");
         file.WriteLine("# PlayoutDecision: A/B=previous/new depth, C=recent activity (1 speaker, 2 grips), D=Auto reduction deferred, sequence=selection (0 Auto). See MediaHeader for actual output.");
         file.WriteLine("# ViiperControlBurst: A=peak completed control writes in trailing 10667 us (64 means 64+), timestamp=first peak, related_ms=window start.");
         file.WriteLine("# MediaPressure: sequence=0x36 operation, A=pending HID writes, B=pending native carriers, C=oldest pending age us, D=media priority enabled.");

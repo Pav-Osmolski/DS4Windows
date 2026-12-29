@@ -779,7 +779,7 @@ namespace DS4Windows
                     $"Could not initialize the DualSense combined Bluetooth transport: {device.LastBluetoothHapticsWriteStatus}");
             }
 
-            if (!device.ActivateBluetoothSpeakerSession(speakerSessionId))
+            if (!device.ActivateBluetoothSpeakerSession(speakerSessionId, directSpeakerSource == null))
             {
                 throw new InvalidOperationException(
                     "Could not activate the DualSense Bluetooth speaker session.");

@@ -9,7 +9,7 @@ namespace DS4WindowsTests
     {
         private const string HelperArgument =
             "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 19;
+        private const int ProtocolVersion = 20;
 
         private static readonly MethodInfo TryParseHelperArgumentsMethod =
             typeof(DualSenseBluetoothAudioPacer).GetMethod(
@@ -143,6 +143,14 @@ namespace DS4WindowsTests
                 sizeof(long) + sizeof(int) + sizeof(long) +
                     DualSenseBluetoothAudioPacer.ReportLength,
                 "The native game command must not regress to the smaller queued-report buffer contract.");
+        }
+
+        [TestMethod]
+        public void RejectsHelperBeforeStartupReserveDeadline()
+        {
+            Guid token = Guid.NewGuid();
+            Assert.IsFalse(TryParseHello(BuildCurrentHello(19, token), token, out string error));
+            StringAssert.Contains(error, "Unsupported pacer protocol version 19");
         }
 
         [TestMethod]

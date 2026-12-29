@@ -175,7 +175,9 @@ namespace DS4Windows.InputDevices
         }
 
         private const string HelperArgument = "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 19;
+        // v20 includes a short QPC lease for the startup rate correction.
+        private const int ProtocolVersion = 20;
+        private const int MediaBufferPayloadLength = sizeof(long) * 3 + sizeof(byte);
         // Report ID, disposition, presentation QPC, 17 writer metrics and
         // the next media deadline from the helper's own presentation clock.
         internal const int ReportAcknowledgementBytes = sizeof(byte) + 20 * sizeof(long);
@@ -1564,7 +1566,7 @@ namespace DS4Windows.InputDevices
         /// coalesced so the HID input thread never waits for pacer IPC.
         /// </summary>
         public bool UpdateControllerMediaBuffer(byte level,
-            long observationQpc, double cadenceRatio)
+            long observationQpc, double cadenceRatio, long reserveUntil = 0)
         {
             if (!IsRunning || observationQpc <= 0 ||
                 !double.IsFinite(cadenceRatio) ||
@@ -1576,9 +1578,8 @@ namespace DS4Windows.InputDevices
 
             lock (stateLock)
             {
-                const int payloadLength = sizeof(long) * 2 + sizeof(byte);
                 if (!TryCreateOutboundCommandLocked(
-                    MessageKind.UpdateControllerMediaBuffer, payloadLength,
+                    MessageKind.UpdateControllerMediaBuffer, MediaBufferPayloadLength,
                     out OutboundCommand command))
                 {
                     return false;
@@ -1591,6 +1592,8 @@ namespace DS4Windows.InputDevices
                     command.Payload.Buffer.AsSpan(sizeof(long) + sizeof(byte),
                         sizeof(long)),
                     BitConverter.DoubleToInt64Bits(cadenceRatio));
+                BinaryPrimitives.WriteInt64LittleEndian(
+                    command.Payload.Buffer.AsSpan(MediaBufferPayloadLength - sizeof(long)), reserveUntil);
                 if (!outboundCommands.TryReplaceNewestOrEnqueue(
                     IsControllerMediaBufferCommand, command,
                     out OutboundCommand replaced, out bool didReplace))
@@ -3276,6 +3279,7 @@ namespace DS4Windows.InputDevices
                 BitConverter.DoubleToInt64Bits(1.0);
             private long inputArrivalQpc;
             private long lastMicrophoneFrameVersion;
+            private long startupReserveUntilQpc;
             private long controllerMediaBufferObservationQpc;
             private int controllerMediaBufferLevel = -1;
             private long mediaBufferCadenceRatioBits =
@@ -3670,6 +3674,7 @@ namespace DS4Windows.InputDevices
                     Volatile.Write(ref controllerMediaBufferLevel, -1);
                     Interlocked.Exchange(
                         ref controllerMediaBufferObservationQpc, 0);
+                    Volatile.Write(ref startupReserveUntilQpc, 0);
                     Interlocked.Exchange(ref mediaBufferCadenceRatioBits,
                         BitConverter.DoubleToInt64Bits(1.0));
                     lifecycleHapticsGeneration = hapticsGeneration;
@@ -3728,7 +3733,7 @@ namespace DS4Windows.InputDevices
             private void ReceiveControllerMediaBuffer(byte[] payload,
                 int payloadLength)
             {
-                if (payloadLength != sizeof(long) * 2 + sizeof(byte))
+                if (payloadLength != MediaBufferPayloadLength)
                 {
                     throw new InvalidDataException(
                         "Invalid DualSense controller-media-buffer payload.");
@@ -3753,6 +3758,12 @@ namespace DS4Windows.InputDevices
                         "Invalid DualSense controller-media-buffer cadence ratio.");
                 }
 
+                long reserveUntil = BinaryPrimitives.ReadInt64LittleEndian(
+                    payload.AsSpan(MediaBufferPayloadLength - sizeof(long)));
+                if (reserveUntil != 0 && (reserveUntil <= observationQpc ||
+                    reserveUntil - observationQpc > Stopwatch.Frequency / 5))
+                    throw new InvalidDataException("Invalid Bluetooth startup reserve deadline.");
+                Volatile.Write(ref startupReserveUntilQpc, reserveUntil);
                 Volatile.Write(ref controllerMediaBufferLevel,
                     payload[sizeof(long)]);
                 Interlocked.Exchange(ref controllerMediaBufferObservationQpc,
@@ -4500,6 +4511,10 @@ namespace DS4Windows.InputDevices
                                     Interlocked.Read(ref cadenceRatioBits));
                             if (useV5PresentationCadence)
                             {
+                                long reserveUntil = Volatile.Read(ref startupReserveUntilQpc);
+                                if (reserveUntil > 0)
+                                    controllerClockRatio = DualSenseStartupReserve.Rate(
+                                        controllerClockRatio, Stopwatch.GetTimestamp(), reserveUntil);
                                 nativeTransportScheduler.SetRateRatio(Math.Clamp(
                                     controllerClockRatio,
                                     DualSenseV5NativePresentationScheduler.

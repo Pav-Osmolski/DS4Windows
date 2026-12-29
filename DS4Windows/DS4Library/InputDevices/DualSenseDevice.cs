@@ -521,11 +521,17 @@ namespace DS4Windows.InputDevices
         internal double DualSenseMediaBufferCadenceRatio =>
             BitConverter.Int64BitsToDouble(Interlocked.Read(
                 ref bluetoothMediaBufferCadenceRatioBits));
+        private long startupReserveUntilQpc;
+        private long bluetoothLoopbackSession;
+        private bool bluetoothSpeakerUsesLoopback;
+        private long startupReserveSession;
+
         internal double DualSenseBluetoothPresentationClockRatio =>
-            Math.Clamp(DualSenseControllerClockStable ?
-                DualSenseControllerClockRatio : 1.0,
-                DualSenseBluetoothAudioPacerScheduler.MinimumRateRatio,
-                DualSenseBluetoothAudioPacerScheduler.MaximumRateRatio);
+            DualSenseStartupReserve.Rate(
+                DualSenseControllerClockStable ? DualSenseControllerClockRatio : 1.0,
+                Stopwatch.GetTimestamp(), bluetoothAudioStreaming &&
+                Volatile.Read(ref startupReserveSession) == Volatile.Read(ref bluetoothLoopbackSession)
+                    ? Volatile.Read(ref startupReserveUntilQpc) : 0);
         private bool outputDirty = false;
         private DS4HapticState previousHapticState = new DS4HapticState();
         private long preparedLocalRumbleGeneration;
@@ -1644,6 +1650,8 @@ namespace DS4Windows.InputDevices
                     if (speakerSession != 0)
                     {
                         bluetoothActiveSpeakerGeneration = speakerGeneration;
+                        if (bluetoothSpeakerUsesLoopback)
+                            Volatile.Write(ref bluetoothLoopbackSession, speakerSession);
                     }
                 }
 
@@ -1659,7 +1667,7 @@ namespace DS4Windows.InputDevices
                 ref bluetoothSpeakerSessionCounter) : session;
         }
 
-        internal bool ActivateBluetoothSpeakerSession(long speakerSession)
+        internal bool ActivateBluetoothSpeakerSession(long speakerSession, bool loopback = false)
         {
             if (speakerSession == 0)
             {
@@ -1675,6 +1683,9 @@ namespace DS4Windows.InputDevices
                 }
 
                 bluetoothActiveSpeakerSession = speakerSession;
+                bluetoothSpeakerUsesLoopback = loopback;
+                Volatile.Write(ref startupReserveUntilQpc, 0);
+                Volatile.Write(ref bluetoothLoopbackSession, 0);
                 bluetoothActiveSpeakerGeneration = 0;
                 return true;
             }
@@ -1769,6 +1780,8 @@ namespace DS4Windows.InputDevices
                 }
 
                 bluetoothActiveSpeakerGeneration = 0;
+                Volatile.Write(ref startupReserveUntilQpc, 0);
+                Volatile.Write(ref bluetoothLoopbackSession, 0);
                 clear = true;
             }
             if (clear)
@@ -2301,6 +2314,7 @@ namespace DS4Windows.InputDevices
             {
                 if (bluetoothAudioStreaming == enabled) return;
                 bluetoothAudioStreaming = enabled;
+                if (!enabled) Volatile.Write(ref startupReserveUntilQpc, 0);
                 // An existing haptics-only pacer may already be sending 48.
                 // Raise it before the new route can publish its first frame.
                 if (enabled && bluetoothAudioPacer != null)
@@ -2576,7 +2590,7 @@ namespace DS4Windows.InputDevices
         }
 
         private bool TryUpdateBluetoothAudioPacerMediaBuffer(byte level,
-            long observationQpc, byte playbackDepth)
+            long observationQpc, byte playbackDepth, long reserveUntil, long loopbackSession)
         {
             if (!TryClaimBluetoothAudioPacer(
                     out DualSenseBluetoothAudioPacer pacer, out _))
@@ -2595,8 +2609,13 @@ namespace DS4Windows.InputDevices
                     observationQpc, observationQpc);
                 Interlocked.Exchange(ref bluetoothMediaBufferCadenceRatioBits,
                     BitConverter.DoubleToInt64Bits(cadenceRatio));
-                return pacer.UpdateControllerMediaBuffer(level,
-                    observationQpc, cadenceRatio);
+                if (!bluetoothAudioStreaming || loopbackSession != Volatile.Read(ref bluetoothLoopbackSession))
+                    reserveUntil = 0;
+                if (!pacer.UpdateControllerMediaBuffer(level, observationQpc, cadenceRatio, reserveUntil))
+                    return false;
+                Volatile.Write(ref startupReserveSession, loopbackSession);
+                Volatile.Write(ref startupReserveUntilQpc, reserveUntil);
+                return true;
             }
             finally
             {
@@ -4655,6 +4674,8 @@ namespace DS4Windows.InputDevices
         private void BluetoothObservationLoop(long generation)
         {
             var playback = new DualSenseBluetoothPlayout(Stopwatch.Frequency);
+            var reserve = BluetoothDeliveryDiagnostics.StartupReserve
+                ? new DualSenseStartupReserve(Stopwatch.Frequency) : null;
             long consumedVersion = 0;
             long consumedMicrophoneVersion = 0;
             while (Volatile.Read(ref bluetoothObservationStopRequested) == 0 &&
@@ -4777,6 +4798,13 @@ namespace DS4Windows.InputDevices
                         DeviceSlotNumber, previousDepth, playbackDepth, activity,
                         playback.ReductionDeferred ? 1 : 0, sequence: requested);
 
+                long loopbackSession = Volatile.Read(ref bluetoothLoopbackSession);
+                long reserveUntil = reserve?.Observe(arrivalQpc, loopbackSession,
+                    requested == DualSenseBluetoothPlayout.Auto && playbackDepth == DualSenseBluetoothPlayout.Balanced &&
+                    bluetoothAudioStreaming && !measuringOverride && (activity & 2) == 0 &&
+                    mediaAge >= -Stopwatch.Frequency / 20 && mediaAge < Stopwatch.Frequency / 4,
+                    mediaBuffer) ?? 0;
+
                 long previousBufferPublish = Volatile.Read(
                     ref bluetoothLastMediaBufferPublishQpc);
                 if (arrivalQpc - previousBufferPublish >=
@@ -4786,8 +4814,12 @@ namespace DS4Windows.InputDevices
                         ref bluetoothLastMediaBufferPublishQpc, arrivalQpc,
                         previousBufferPublish) == previousBufferPublish)
                 {
-                    TryUpdateBluetoothAudioPacerMediaBuffer(mediaBuffer,
-                        arrivalQpc, playbackDepth);
+                    bool published = TryUpdateBluetoothAudioPacerMediaBuffer(mediaBuffer,
+                        arrivalQpc, playbackDepth, reserveUntil, loopbackSession);
+                    if (reserve != null)
+                        HapticsTimingTrace.Active?.Record(arrivalQpc, HapticsTimingTrace.Stage.StartupReserve,
+                            DeviceSlotNumber, (int)reserve.Status, reserve.Median, reserve.TriggerLevel,
+                            reserve.FillMilliseconds, sequence: published && reserveUntil > 0 ? 1 : 0);
                 }
             }
         }

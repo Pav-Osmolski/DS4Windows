@@ -12,6 +12,9 @@ internal static class BluetoothDeliveryDiagnostics
     internal static readonly bool ReserveMedia =
         Environment.GetEnvironmentVariable("DS4W_164_RESERVE_MEDIA") == "1";
 
+    internal static readonly bool StartupReserve =
+        Environment.GetEnvironmentVariable("DS4W_164_STARTUP_RESERVE") == "1";
+
     // At most 1.5 ms of a 10.67 ms block. Only reserve a real, ready V5
     // carrier. A missing or deferred media block must never hold up controls.
     internal static readonly long GuardTicks = Math.Max(1, Stopwatch.Frequency * 3 / 2000);
