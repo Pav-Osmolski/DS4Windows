@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 tag=sys.argv[1]
 p=Path(__file__).resolve().parent
-assert re.fullmatch(r'(?:pbz|self)[a-z0-9-]+',tag)
+assert re.fullmatch(r'(?:pbz|deathloop|self)[a-z0-9-]+',tag)
 def load(suffix):
     with open(p/(tag+'-'+suffix+'.csv'),encoding='utf-8-sig') as f:return list(csv.DictReader(f))
 log=(p/(tag+'.txt')).read_text()

@@ -23,6 +23,8 @@ static DWORD pid=0;
 static atomic<DWORD> render(0),audio(0);
 static atomic<bool> quit(false);
 static bool test=false;
+#include <future>
+#include "MovementTiming.h"
 static map<uintptr_t,pair<size_t,string>> mods;
 static FILE* out=nullptr;
 static FILE* chains=nullptr;
@@ -240,9 +242,11 @@ int wmain(int argc,wchar_t** argv){
  test=(_wcsicmp(path,exe.c_str())==0);
  if(!test){
   WCHAR expected[2048]={};
-  DWORD size=GetEnvironmentVariableW(L"DS4W_PBZ_PATH",expected,2048);
+
   const wchar_t* name=wcsrchr(path,L'\\');
-  if(!size || size>=2048 || !name || _wcsicmp(name+1,L"PBZ.exe") || _wcsicmp(path,expected)){
+  bool deathloop=name && !_wcsicmp(name+1,L"DEATHLOOP.exe");
+  DWORD size=GetEnvironmentVariableW(deathloop?L"DS4W_DEATHLOOP_PATH":L"DS4W_PBZ_PATH",expected,2048);
+  if(!size || size>=2048 || !name || (!deathloop && _wcsicmp(name+1,L"PBZ.exe")) || _wcsicmp(path,expected)){
    printf("Target not matched\n");
    return 6;
   }
@@ -252,7 +256,10 @@ int wmain(int argc,wchar_t** argv){
  _wfopen_s(&frames,(tag+L"-stacks.csv").c_str(),L"wx");
  _wfopen_s(&chains,(tag+L"-waits.csv").c_str(),L"wx");
  _wfopen_s(&results,(tag+L"-audio.csv").c_str(),L"wx");
- if(!out||!frames||!chains||!results)return 7;
+ FILE* movement=nullptr;
+ _wfopen_s(&movement,(tag+L"-movement.csv").c_str(),L"wx");
+ if(!out||!frames||!chains||!results||!movement)return 7;
+ fprintf(movement,"qpc,end_qpc,event,count\n");
  fprintf(results,"qpc,tid,stack,event,client,endpoint,fields\n");
  fprintf(out,"qpc,tid,kind,id,opcode,operation,stack,audio,description\n");
  fprintf(frames,"id,modules\n");fprintf(chains,"qpc,role,tid,error,cycle,depth,cost,chain\n");
@@ -282,6 +289,17 @@ int wmain(int argc,wchar_t** argv){
  DWORD mainTid=0;
  EnumWindows(findWindow,reinterpret_cast<LPARAM>(&mainTid));
  HWCT wct=OpenThreadWaitChainSession(0,nullptr);
+ atomic<bool> done(false);
+ promise<DWORD> registered;
+ auto status=registered.get_future();
+ thread mouse([&](){
+  MovementTiming observer(movement,pid,hz());
+  bool ok=observer.open();
+  registered.set_value(ok?0:std::max<DWORD>(GetLastError(),1));
+  if(ok)observer.run(done);
+ });
+ auto error=status.get();
+ if(error)printf("Raw Input unavailable %lu\n",error);
  long long start=tick(),freq=hz();
  printf("ready pid=%lu tid=%lu qpc=%lld hz=%lld count=%zu test=%d\n",pid,mainTid,start,freq,mods.size(),test?1:0);fflush(stdout);
  if(test){
@@ -300,6 +318,9 @@ int wmain(int argc,wchar_t** argv){
   if(GetFileAttributesW((tag+L".finish").c_str())!=INVALID_FILE_ATTRIBUTES)break;
   Sleep(320);
  }
+ done=true;
+ mouse.join();
+ fclose(movement);
  if(wct)CloseThreadWaitChainSession(wct);
  ULONG stop=ControlTraceW(session,nullptr,&cfg,EVENT_TRACE_CONTROL_STOP);
  if(stop)CloseTrace(reader);
