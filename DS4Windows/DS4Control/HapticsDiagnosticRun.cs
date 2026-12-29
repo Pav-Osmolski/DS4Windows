@@ -41,12 +41,15 @@ internal sealed class HapticsDiagnosticRun
     {
         if (depth is byte forced && !DualSenseBluetoothPlayout.Valid(forced)) throw new ArgumentOutOfRangeException(nameof(depth));
         controller = device;
-        readPlayback = output?.BindPlaybackDiagnostics();
+        bool gamepadOnly = output?.IsGamepadOnly == true;
+        readPlayback = gamepadOnly ? null : output?.BindPlaybackDiagnostics();
         bluetooth = device.getConnectionType() == ConnectionType.BT;
         requestedDepth = bluetooth ? depth ?? Global.BluetoothPlaybackDepth : DualSenseBluetoothPlayout.Safe;
         before = HapticsCounters.Read(device, bluetooth);
         this.slot = slot;
-        this.virtualPort = virtualPort;
+        // A gamepad still has a USB/IP port, but there is no audio interface
+        // to probe there. Keep input and system timing available for comparison.
+        this.virtualPort = gamepadOnly ? -1 : virtualPort;
         model = device.HapticsDiagnosticIdentity;
         connection = device.getConnectionType().ToString();
         initialBattery = device.Battery;
@@ -57,10 +60,15 @@ internal sealed class HapticsDiagnosticRun
         if (bluetooth && depth.HasValue)
             device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
-            initialBattery, virtualPort >= 0 ? 1 : 0);
+            initialBattery, this.virtualPort >= 0 ? 1 : 0, gamepadOnly ? 1 : 0);
         // When troubleshooting real playback, a second loopback client can
         // change the Windows mix. This opt-in affects only the observer.
-        if (VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off ||
+        if (gamepadOnly)
+        {
+            endpointStatus = "Gamepad-only test. No virtual playback, microphone or audio-based vibration.";
+            observations = Task.Run(ObserveSystemAsync);
+        }
+        else if (VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off ||
             bluetooth && Environment.GetEnvironmentVariable("DS4W_164_PASSIVE_PLAYBACK") == "1")
         {
             endpointStatus = "Passive playback test. Extra virtual endpoint loopback disabled.";

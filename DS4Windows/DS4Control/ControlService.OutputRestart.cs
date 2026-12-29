@@ -21,7 +21,7 @@ public partial class ControlService
     {
         if ((uint)slot >= CURRENT_DS4_CONTROLLER_LIMIT ||
             outputDevices[slot] is not ViiperOutDevice { IsRuntimeConnected: true,
-                IsGamepadOnly: false, IsAudioOnlySidecar: false } output ||
+                CanRestartWithSameInterfaces: true } output ||
             !CanKeepInput(slot, source, output.OutputType)) return null;
         // A joined input can publish the same output in two slots.
         for (int i = 0; i < outputDevices.Length; i++)

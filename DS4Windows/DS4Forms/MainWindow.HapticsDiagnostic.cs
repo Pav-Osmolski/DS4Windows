@@ -58,6 +58,11 @@ public partial class MainWindow
             logActionStatus.Text = "Set Emulated controller to DualSense for the capture.";
             return false;
         }
+        if (pulse && output.IsGamepadOnly)
+        {
+            logActionStatus.Text = "Pulse tests require virtual audio. Choose Start haptics capture to record gameplay timing.";
+            return false;
+        }
         diagnosticFolder ??= Path.Combine(App.LogDirectory, $"Haptics-164-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
         Directory.CreateDirectory(diagnosticFolder);
         bool bt = device.getConnectionType() == ConnectionType.BT;
@@ -70,6 +75,7 @@ public partial class MainWindow
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
         if (recovery) mode += "-recovery";
         if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);
+        if (output.IsGamepadOnly) mode += "-gamepad-only";
         diagnosticRunPath = Path.Combine(diagnosticFolder,
             $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
         hapticsDepthMenuItem.IsEnabled = false;

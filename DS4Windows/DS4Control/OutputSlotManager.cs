@@ -73,6 +73,7 @@ namespace DS4Windows
         private readonly Action<IReadOnlyCollection<string>>
             virtualSonyRegisteredCallback;
         private readonly Func<OutContType, OutputDevice> outputFactory;
+        private readonly bool gamepadOnlySession;
 
         public bool RunningQueue { get => queuedTasks > 0; }
         public OutSlotDevice[] OutputSlots { get => outputSlots; }
@@ -87,16 +88,18 @@ namespace DS4Windows
 
         public OutputSlotManager(
             Action<IReadOnlyCollection<string>> virtualSonyRegisteredCallback = null)
-            : this(virtualSonyRegisteredCallback, null)
+            : this(virtualSonyRegisteredCallback, null,
+                Environment.GetEnvironmentVariable("DS4W_164_GAMEPAD_ONLY"))
         {
         }
 
         internal OutputSlotManager(
             Action<IReadOnlyCollection<string>> virtualSonyRegisteredCallback,
-            Func<OutContType, OutputDevice> outputFactory)
+            Func<OutContType, OutputDevice> outputFactory, string gamepadOnlyDiagnostic = null)
         {
             this.virtualSonyRegisteredCallback = virtualSonyRegisteredCallback;
             this.outputFactory = outputFactory;
+            gamepadOnlySession = gamepadOnlyDiagnostic == "1";
             outputSlots = new OutSlotDevice[ControlService.CURRENT_DS4_CONTROLLER_LIMIT];
             for (int i = 0; i < ControlService.CURRENT_DS4_CONTROLLER_LIMIT; i++)
             {
@@ -153,12 +156,8 @@ namespace DS4Windows
                         ViiperVirtualDeviceType.DualShock4);
                     break;
                 case OutContType.ViiperDualSense:
-                    outputDevice = new ViiperOutDevice(contType,
-                        ViiperVirtualDeviceType.DualSense);
-                    break;
                 case OutContType.ViiperDualSenseEdge:
-                    outputDevice = new ViiperOutDevice(contType,
-                        ViiperVirtualDeviceType.DualSenseEdge);
+                    outputDevice = ViiperOutDevice.CreateDualSenseOutput(contType, gamepadOnlySession);
                     break;
                 case OutContType.ViiperSwitch2Pro:
                     outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.Switch2Pro);
@@ -290,6 +289,8 @@ namespace DS4Windows
                 }
                 ControlService.StartupDiag($"OutputSlotManager.Connect begin slot={slot + 1} type={contType} output={outputDevice.GetType().Name}");
                 outputDevice.Connect();
+                if (outputDevice is ViiperOutDevice { IsGamepadOnlySession: true })
+                    AppLogger.LogToGui($"Output slot #{slot + 1} connected as a virtual {contType.ToDisplayName()} gamepad without an audio interface for this test session.", false);
                 ControlService.StartupDiag($"OutputSlotManager.Connect end slot={slot + 1} type={contType}");
             }
             catch (Win32Exception e)

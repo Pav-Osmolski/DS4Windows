@@ -94,8 +94,10 @@ public partial class MainWindow
         if (banners.Matches(key, identity)) return;
         if (pad.IsGamepadOnly)
         {
-            banners.Set(key, identity, new($"Controller {slot + 1} is in an input-only test. Stop and start again to restore virtual audio.",
-                ActionConfirmationKind.Status));
+            string message = pad.IsGamepadOnlySession
+                ? $"Controller {slot + 1} is testing gamepad input without virtual audio. Exit and use the regular launcher to restore it."
+                : $"Controller {slot + 1} is in an input-only test. Stop and start again to restore virtual audio.";
+            banners.Set(key, identity, new(message, ActionConfirmationKind.Status));
             return;
         }
         banners.Set(key, identity, new($"Controller {slot + 1} audio keeps restarting. Pause the game and reconnect the physical controller with DS4Windows running.",
