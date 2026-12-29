@@ -20,6 +20,12 @@ namespace DS4WindowsTests;
 [TestClass]
 public sealed class LogPageLayoutTests
 {
+    private static readonly string[] PlaybackLabels =
+    {
+        "Auto (Recommended)", "128 (Maximum buffer)", "96 (Larger buffer)", "80 (If audio skips)",
+        "64 (Balanced)", "48 (Low latency)", "32 (Minimum buffer)"
+    };
+
     [TestMethod]
     [DataRow("DarkTheme", 600d)]
     [DataRow("DefaultTheme", 600d)]
@@ -64,6 +70,9 @@ public sealed class LogPageLayoutTests
                     "Experimental low-latency Bluetooth haptics", "Test VIIPER backlog recovery",
                     "Bluetooth playback depth", "Benchmark grip latency" },
                     tools.Last().Items.OfType<MenuItem>().Select(item => (string)item.Header).ToArray());
+                var depths = tools.Last().Items.OfType<MenuItem>().Single(item => item.Name == "hapticsDepthMenuItem");
+                CollectionAssert.AreEqual(PlaybackLabels.Skip(1).ToArray(),
+                    depths.Items.OfType<MenuItem>().Skip(1).Select(item => (string)item.Header).ToArray());
                 foreach (string name in new[] { "openLogFolderBtn", "reportIssueBtn", "clearStoredLogsBtn", "copyLogBtn", "exportLogBtn", "clearLogBtn", "logVerboseCk", "logRetentionCombo", "viiperDebugLoggingCk", "viiperDebugHelpBtn", "controllerTimingCapture", "copyControllerTimingBtn" })
                 {
                     var element = (FrameworkElement)root.FindName(name);
@@ -402,6 +411,8 @@ public sealed class LogPageLayoutTests
             combo.Arrange(new Rect(0, 0, 400, 50));
             Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
             Assert.AreEqual("Auto", combo.SelectedValue);
+            CollectionAssert.AreEqual(PlaybackLabels, combo.Items.OfType<ComboBoxItem>()
+                .Select(item => (string)item.Content).ToArray());
             string[] choices = { "Auto", "128", "96", "80", "64", "48", "32" };
             CollectionAssert.AreEqual(choices, combo.Items.OfType<ComboBoxItem>().Select(i => (string)i.Tag).ToArray());
             for (int i = 1; i < choices.Length; i++)

@@ -7321,11 +7321,14 @@ Untuk backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Waktu peluruhan (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji benturan lemah</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latensi Bluetooth DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mode otomatis dimulai dari 64 dan menyesuaikan audio serta getaran tiap DualSense atau DualSense Edge. Nilai rendah mengurangi jeda. Naikkan nilai jika pemutaran terputus-putus.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Otomatis</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Aman)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Seimbang)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mode otomatis menyesuaikan nilai untuk setiap DualSense atau DualSense Edge secara terpisah. Saat audio dialirkan, nilainya tetap 64 atau lebih, bahkan saat game dijeda. Jika audio tersendat, coba 80. Nilai yang lebih rendah mengurangi latensi, tetapi dapat menyebabkan audio terputus-putus.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Otomatis (disarankan)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Buffer maksimum)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Buffer lebih besar)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Jika audio tersendat)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Seimbang)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Latensi rendah)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Buffer minimum)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Alat perekaman ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Mulai merekam getaran</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Simpan rekaman getaran</value></data>

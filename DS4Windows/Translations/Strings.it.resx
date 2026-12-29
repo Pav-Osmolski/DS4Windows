@@ -7299,11 +7299,14 @@ Il backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Dissolvenza (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Prova un colpo debole</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latenza Bluetooth DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>La modalità automatica parte da 64 e regola audio e feedback aptico per ogni DualSense o DualSense Edge. Valori più bassi riducono il ritardo. In caso di interruzioni, aumenta il valore.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Sicuro)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Bilanciato)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Ottimale)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>La modalità automatica regola il valore per ogni DualSense o DualSense Edge separatamente. Durante lo streaming audio il valore resta almeno a 64, anche in pausa. Se l’audio salta, prova 80. Valori più bassi riducono il ritardo, ma possono causare interruzioni.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (consigliato)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Buffer massimo)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Buffer più ampio)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Se l’audio salta)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Bilanciato)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Bassa latenza)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Buffer minimo)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Strumenti di acquisizione ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Avvia acquisizione aptica</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Salva acquisizione aptica</value></data>

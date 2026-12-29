@@ -7303,11 +7303,14 @@ Backup : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Thời gian giảm dần (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Thử va chạm nhẹ</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Độ trễ Bluetooth của DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Chế độ tự động bắt đầu ở 64 và điều chỉnh âm thanh, phản hồi xúc giác cho từng DualSense hoặc DualSense Edge. Giá trị thấp giúp giảm độ trễ. Hãy tăng giá trị nếu bị gián đoạn.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Tự động</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (An toàn)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Cân bằng)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Tối ưu)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Chế độ tự động điều chỉnh giá trị riêng cho từng tay cầm DualSense hoặc DualSense Edge. Khi truyền âm thanh, giá trị luôn từ 64 trở lên, kể cả khi tạm dừng trò chơi. Nếu âm thanh bị ngắt, hãy thử 80. Giá trị thấp hơn giúp giảm độ trễ nhưng có thể làm âm thanh bị gián đoạn.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Tự động (khuyên dùng)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Bộ đệm tối đa)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Bộ đệm lớn hơn)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Khi âm thanh bị ngắt)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Cân bằng)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Độ trễ thấp)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Bộ đệm tối thiểu)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Công cụ ghi ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Bắt đầu ghi phản hồi xúc giác</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Lưu bản ghi phản hồi xúc giác</value></data>

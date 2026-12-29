@@ -7301,11 +7301,14 @@ och backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Uttoning (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Testa en svag stöt</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Bluetooth-fördröjning för DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Autoläget börjar på 64 och anpassar ljud och haptik för varje DualSense eller DualSense Edge. Lägre värden minskar fördröjningen. Höj värdet vid avbrott.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Säkert)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Balanserat)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimalt)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Autoläget justerar värdet separat för varje DualSense eller DualSense Edge. När ljud strömmas är värdet minst 64, även när spelet är pausat. Prova 80 om ljudet hackar. Lägre värden minskar fördröjningen men kan orsaka ljudavbrott.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (rekommenderas)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Största buffert)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Större buffert)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Om ljudet hackar)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanserat)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Låg fördröjning)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minsta buffert)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Inspelningsverktyg ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Starta haptikinspelning</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Spara haptikinspelning</value></data>

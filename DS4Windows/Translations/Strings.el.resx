@@ -7327,11 +7327,14 @@ Example: whyme_DS4Windows</value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Σβήσιμο (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Δοκιμή ασθενούς παλμού</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Καθυστέρηση Bluetooth του DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Η αυτόματη λειτουργία ξεκινά από το 64 και ρυθμίζει τον ήχο και την απτική ανάδραση για κάθε DualSense ή DualSense Edge. Οι μικρότερες τιμές μειώνουν την καθυστέρηση. Αυξήστε την τιμή αν υπάρχουν διακοπές.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Αυτόματο</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Ασφαλές)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Ισορροπημένο)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Βέλτιστο)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Η αυτόματη λειτουργία ρυθμίζει την τιμή ξεχωριστά για κάθε χειριστήριο DualSense ή DualSense Edge. Κατά τη μετάδοση ήχου η τιμή παραμένει τουλάχιστον 64, ακόμα και σε παύση. Αν ο ήχος κόβεται, δοκιμάστε την τιμή 80. Οι χαμηλότερες τιμές μειώνουν την καθυστέρηση, αλλά μπορεί να προκαλέσουν διακοπές.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Αυτόματο (προτείνεται)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Μέγιστη ενδιάμεση μνήμη)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Μεγαλύτερη ενδιάμεση μνήμη)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Αν κόβεται ο ήχος)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Ισορροπημένο)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Μικρή καθυστέρηση)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ελάχιστη ενδιάμεση μνήμη)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Εργαλεία καταγραφής ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Έναρξη καταγραφής δόνησης</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Αποθήκευση καταγραφής δόνησης</value></data>

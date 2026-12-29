@@ -7301,11 +7301,14 @@ O backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Atenuação (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Testar impacto fraco</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latência Bluetooth do DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>O modo automático começa em 64 e ajusta o áudio e a resposta háptica de cada DualSense ou DualSense Edge. Valores baixos reduzem o atraso. Se houver cortes, aumente o valor.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Seguro)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Equilibrado)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Ideal)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>O modo automático ajusta o valor de cada DualSense ou DualSense Edge em separado. Durante a transmissão de áudio, o valor mantém-se em 64 ou mais, mesmo com o jogo em pausa. Se o som falhar, experimente 80. Valores mais baixos reduzem o atraso, mas podem causar cortes.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (recomendado)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Memória intermédia máxima)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Mais memória intermédia)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Se o som falhar)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Equilibrado)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Baixa latência)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Memória intermédia mínima)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Ferramentas de captura ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Iniciar captura háptica</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Guardar captura háptica</value></data>

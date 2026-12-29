@@ -7302,11 +7302,14 @@ i backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Wygaszanie (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Sprawdź słabe uderzenie</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Opóźnienie Bluetooth w DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Tryb automatyczny zaczyna od 64 i dostosowuje dźwięk oraz haptykę dla każdego kontrolera DualSense lub DualSense Edge. Niższe wartości zmniejszają opóźnienie. W razie przerw zwiększ wartość.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Bezpieczne)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Zrównoważone)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optymalne)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Tryb automatyczny dobiera wartość osobno dla każdego kontrolera DualSense lub DualSense Edge. Podczas przesyłania dźwięku wartość nie spada poniżej 64, nawet po wstrzymaniu gry. Jeśli dźwięk przerywa, wypróbuj 80. Niższe wartości zmniejszają opóźnienie, ale mogą powodować przerwy w dźwięku.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (zalecane)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maksymalny bufor)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Większy bufor)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Gdy dźwięk przerywa)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Zrównoważone)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Małe opóźnienie)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minimalny bufor)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Narzędzia rejestrowania ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Rozpocznij rejestrowanie haptyki</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Zapisz dane haptyczne</value></data>

@@ -609,19 +609,19 @@ much feedback your DualSense or DualSense Edge buffers over Bluetooth.
 This preference applies across profiles. USB playback and button input timing
 are unchanged. The numbers are controller settings, not milliseconds.
 
-Leave **Auto** selected to let each connected controller adjust independently.
-It starts at **64 (Balanced)** and stays at 64 or higher while audio streaming
-to the controller speaker or headset is enabled, even when you pause a game
-or mute the sound. With haptics alone, Auto can step down to **48 (Optimal)**
-after 30 seconds of stable playback and a quiet moment.
+Start with **Auto (Recommended)**. Each controller starts at **64 (Balanced)**.
+Auto stays at 64 or higher while streaming audio to the controller speaker or
+headset, even when you pause a game or mute the sound. With haptics alone,
+Auto can step down to **48 (Low latency)** after 30 seconds of stable playback
+and a quiet moment.
 
-Repeated low buffer readings move Auto up a step at a time, as far as
-**128 (Safe)**. It waits longer before trying a lower value again.
-Switching profiles does not save a learned value into the profile.
+If the controller audio skips, try **80 (If audio skips)**. For more buffering,
+try **96 (Larger buffer)** or **128 (Maximum buffer)**. Higher values can add
+delay. **32 (Minimum buffer)** is the most sensitive to interruptions.
 
-For a fixed setting, choose **128 (Safe)**, **96**, **80**, **64 (Balanced)**,
-**48 (Optimal)** or **32**. Try a higher value if effects break up. **32**
-offers the least buffering and requires a stable connection. Auto never picks 32.
+Auto can raise the buffer as far as 128 after repeated low readings. It waits
+longer before trying a lower value again and never selects 32. Switching
+profiles does not save a learned value into the profile.
 
 ### Notification-area menu
 

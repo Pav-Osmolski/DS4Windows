@@ -7469,11 +7469,14 @@
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出时间 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>测试轻微冲击</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 蓝牙延迟</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自动模式从 64 开始，分别调整每个 DualSense 或 DualSense Edge 的音频和触觉反馈。数值越低，延迟越小。如有中断，请调高数值。</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>自动</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (安全)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (均衡)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (最佳)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自动模式会为每个 DualSense 或 DualSense Edge 控制器单独调整数值。传输音频时，即使暂停游戏，数值也会保持在 64 或以上。如果声音断断续续，请尝试 80。较低的数值可减少延迟，但可能导致声音中断。</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自动 (推荐)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (最大缓冲区)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (较大缓冲区)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (声音断续时)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (均衡)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低延迟)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (最小缓冲区)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>捕获工具 ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>开始捕获触觉反馈</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>保存触觉反馈记录</value></data>

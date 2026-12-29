@@ -9024,11 +9024,14 @@ X axis: {0}, Y axis: {1}</value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Fade-out (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Test a weak hit</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth latency</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Auto starts at 64 and adjusts audio and haptics for each DualSense or DualSense Edge. Lower values reduce delay. If playback breaks up, choose a higher value.</value></data>
-  <data name="UI_0286249762F7C943" xml:space="preserve"><value>Auto</value></data>
-  <data name="UI_CB2804B6DEB47F6A" xml:space="preserve"><value>128 (Safe)</value></data>
-  <data name="UI_1494C97D1F42BCED" xml:space="preserve"><value>64 (Balanced)</value></data>
-  <data name="UI_E5DC309F950C2B27" xml:space="preserve"><value>48 (Optimal)</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Auto adjusts each DualSense or DualSense Edge separately. It stays at 64 or above while streaming audio, even when paused. If audio skips, try 80. Lower values reduce delay but can cause dropouts.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (Recommended)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximum buffer)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Larger buffer)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (If audio skips)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanced)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Low latency)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minimum buffer)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Capture tools ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Start haptics capture</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Save haptics capture</value></data>

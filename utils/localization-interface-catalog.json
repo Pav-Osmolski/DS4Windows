@@ -11315,30 +11315,6 @@
       "DS4Windows/DS4Forms/BindingWindow.xaml.cs"
     ]
   },
-  "UI_0286249762F7C943": {
-    "source": "Auto",
-    "files": [
-      "DS4Windows/DS4Forms/MainWindow.xaml"
-    ]
-  },
-  "UI_CB2804B6DEB47F6A": {
-    "source": "128 (Safe)",
-    "files": [
-      "DS4Windows/DS4Forms/MainWindow.xaml"
-    ]
-  },
-  "UI_1494C97D1F42BCED": {
-    "source": "64 (Balanced)",
-    "files": [
-      "DS4Windows/DS4Forms/MainWindow.xaml"
-    ]
-  },
-  "UI_E5DC309F950C2B27": {
-    "source": "48 (Optimal)",
-    "files": [
-      "DS4Windows/DS4Forms/MainWindow.xaml"
-    ]
-  },
   "UI_4A1C91F28ED61B90": {
     "source": "Capture tools ▾",
     "files": [

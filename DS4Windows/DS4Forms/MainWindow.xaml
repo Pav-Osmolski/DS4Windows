@@ -1036,18 +1036,18 @@
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:BluetoothPlaybackTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:BluetoothPlaybackHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
-                                        <ComboBox x:Name="bluetoothPlaybackDepthCombo" Width="240" MinHeight="34" HorizontalAlignment="Left"
+                                        <ComboBox x:Name="bluetoothPlaybackDepthCombo" MinWidth="240" MinHeight="34" HorizontalAlignment="Left"
                                                   SelectedValuePath="Tag" SelectedValue="{Binding BluetoothPlaybackDepth, Mode=TwoWay}"
                                                   AutomationProperties.Name="{lex:Loc Strings:BluetoothPlaybackTitle}"
                                                   AutomationProperties.HelpText="{lex:Loc Strings:BluetoothPlaybackHint}"
                                                   ToolTip="{lex:Loc Strings:BluetoothPlaybackHint}">
-                                            <ComboBoxItem Tag="Auto" Content="{lex:Loc Strings:UI_0286249762F7C943}" />
-                                            <ComboBoxItem Tag="128" Content="{lex:Loc Strings:UI_CB2804B6DEB47F6A}" />
-                                            <ComboBoxItem Tag="96" Content="96" />
-                                            <ComboBoxItem Tag="80" Content="80" />
-                                            <ComboBoxItem Tag="64" Content="{lex:Loc Strings:UI_1494C97D1F42BCED}" />
-                                            <ComboBoxItem Tag="48" Content="{lex:Loc Strings:UI_E5DC309F950C2B27}" />
-                                            <ComboBoxItem Tag="32" Content="32" />
+                                            <ComboBoxItem Tag="Auto" Content="{lex:Loc Strings:BluetoothPlaybackAuto}" />
+                                            <ComboBoxItem Tag="128" Content="{lex:Loc Strings:BluetoothPlayback128}" />
+                                            <ComboBoxItem Tag="96" Content="{lex:Loc Strings:BluetoothPlayback96}" />
+                                            <ComboBoxItem Tag="80" Content="{lex:Loc Strings:BluetoothPlayback80}" />
+                                            <ComboBoxItem Tag="64" Content="{lex:Loc Strings:BluetoothPlayback64}" />
+                                            <ComboBoxItem Tag="48" Content="{lex:Loc Strings:BluetoothPlayback48}" />
+                                            <ComboBoxItem Tag="32" Content="{lex:Loc Strings:BluetoothPlayback32}" />
                                         </ComboBox>
                                     </StackPanel>
                                 </Border>
@@ -1542,12 +1542,12 @@
                                                 <MenuItem x:Name="hapticsDepthMenuItem" Header="Bluetooth playback depth"
                                                     ToolTip="Only while capturing. Changes the requested controller buffer. Smaller values may cause audio dropouts.">
                                                     <MenuItem Header="Use Settings → Controllers" IsCheckable="True" IsChecked="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="{lex:Loc Strings:UI_CB2804B6DEB47F6A}" Tag="128" IsCheckable="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="96" Tag="96" IsCheckable="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="80" Tag="80" IsCheckable="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="{lex:Loc Strings:UI_1494C97D1F42BCED}" Tag="64" IsCheckable="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="{lex:Loc Strings:UI_E5DC309F950C2B27}" Tag="48" IsCheckable="True" Click="HapticsDepth_Click" />
-                                                    <MenuItem Header="32" Tag="32" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback128}" Tag="128" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback96}" Tag="96" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback80}" Tag="80" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback64}" Tag="64" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback48}" Tag="48" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback32}" Tag="32" IsCheckable="True" Click="HapticsDepth_Click" />
                                                 </MenuItem>
                                                 <MenuItem x:Name="hapticsBenchMenuItem" Header="Benchmark grip latency" Click="HapticsBench_Click"
                                                     ToolTip="Leave one controller on a table. Runs three pulses per depth, repeats the baseline and saves comparison.csv. USB uses a single baseline." />
