@@ -8675,6 +8675,8 @@ X axis: {0}, Y axis: {1}</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Forward controller microphone to Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows is forwarding this controller’s microphone to Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Controller microphone forwarding is enabled but currently inactive.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Audio streaming to the controller is enabled.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>The DS4Windows microphone endpoint is open in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>For direct USB use, choose the physical DualSense microphone under Input in Windows Sound settings.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows uses four channels for USB DualSense audio. The front channels carry sound and the rear channels carry native haptics.</value></data>

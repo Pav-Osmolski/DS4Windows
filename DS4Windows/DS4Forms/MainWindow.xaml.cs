@@ -163,8 +163,7 @@ namespace DS4WinWPF.DS4Forms
                 if (conLvViewModel != null)
                 {
                     foreach (var card in conLvViewModel.GetControllerSnapshot())
-                        card.UpdateMicrophoneForwarding(
-                            App.rootHub?.IsControllerMicrophoneForwarding(card.DevIndex, card.Device) == true);
+                        card.RefreshAudioIndicators(App.rootHub);
                 }
                 RefreshBanners();
                 RefreshRestartTarget();
@@ -1574,6 +1573,7 @@ Suspend support not enabled.", true);
         private void MainWinVM_QuickProfileSettingChanged(object sender,
             QuickProfileSettingChangedEventArgs e)
         {
+            mainWinVM.SelectedController?.RefreshAudioIndicators(App.rootHub);
             overviewDirtyControllerIndices.Add(e.DeviceIndex);
             if (e.RequiresProfileReload)
             {

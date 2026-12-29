@@ -7050,6 +7050,8 @@
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Передавать звук с микрофона геймпада в Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows передаёт звук с микрофона этого контроллера в Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Передача звука с микрофона контроллера включена, но сейчас звук не передаётся.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Потоковая передача звука на контроллер включена.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Конечная точка микрофона DS4Windows открывается в Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Для прямого использования USB выберите физический микрофон DualSense в разделе Ввод в настройках звука Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows использует четыре канала для звука USB DualSense. Передние каналы несут звук, а задние каналы несут врожденные хаптики.</value></data>

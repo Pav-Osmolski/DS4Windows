@@ -7041,6 +7041,8 @@ De backup: </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Controllermicrofoon doorsturen naar Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows stuurt het microfoongeluid van deze controller door naar Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Het doorsturen van microfoongeluid van de controller is ingeschakeld, maar nu niet actief.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Audiostreaming naar de controller is ingeschakeld.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Het microfoonendpunt DS4Windows is geopend in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Voor direct USB-gebruik selecteert u de fysieke microfoon DualSense onder Invoer in Windows Geluidsinstellingen.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows maakt gebruik van vier kanalen voor USB DualSense audio. De voorkanalen dragen geluid en de achterkanalen dragen native haptics.</value></data>

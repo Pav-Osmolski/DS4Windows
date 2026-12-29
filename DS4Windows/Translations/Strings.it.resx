@@ -7010,6 +7010,8 @@ Il backup: </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Inoltra il microfono del controller a Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows sta inoltrando a Windows l’audio del microfono di questo controller.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>L’inoltro dell’audio del microfono del controller è abilitato, ma al momento non è attivo.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Lo streaming audio al controller è attivato.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Il punto finale del microfono DS4Windows è aperto in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Per l'uso diretto USB, selezionare il microfono fisico DualSense sotto Ingresso nelle impostazioni del suono Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows utilizza quattro canali per l'audio USB DualSense. I canali anteriori portano il suono e i canali posteriori portano l'aptico nativo.</value></data>

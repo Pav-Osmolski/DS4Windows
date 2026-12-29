@@ -141,6 +141,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 }
                 CompositeDeviceModel temp = new CompositeDeviceModel(device,
                     index, Global.ProfilePath[index], profileListHolder);
+                temp.RefreshAudioIndicators(controlService);
                 controllerDict.Add(index, temp);
                 device.Removal += Controller_Removal;
                 controllerCol.Add(temp);
@@ -529,14 +530,32 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 device.DeviceType is InputDeviceType.JoyConL or InputDeviceType.JoyConR ? fallback : Switch2JoyConHoldMode.Vertical;
         }
 
+        public bool MicrophoneEnabled { get; private set; }
         public bool MicrophoneForwarding { get; private set; }
+        public bool SpeakerStreaming { get; private set; }
+        public event EventHandler MicrophoneEnabledChanged;
         public event EventHandler MicrophoneForwardingChanged;
+        public event EventHandler SpeakerStreamingChanged;
 
-        internal void UpdateMicrophoneForwarding(bool active)
+        internal void RefreshAudioIndicators(ControlService service)
         {
-            if (MicrophoneForwarding == active) return;
-            MicrophoneForwarding = active;
-            MicrophoneForwardingChanged?.Invoke(this, EventArgs.Empty);
+            var state = service?.GetControllerAudioIndicators(DevIndex, Device) ?? default;
+            UpdateAudioIndicators(state.MicrophoneEnabled, state.MicrophoneForwarding, state.SpeakerStreaming);
+        }
+
+        internal void UpdateAudioIndicators(bool microphoneEnabled, bool microphoneForwarding, bool speakerStreaming)
+        {
+            microphoneForwarding &= microphoneEnabled;
+            bool enabledChanged = MicrophoneEnabled != microphoneEnabled;
+            bool forwardingChanged = MicrophoneForwarding != microphoneForwarding;
+            bool speakerChanged = SpeakerStreaming != speakerStreaming;
+
+            MicrophoneEnabled = microphoneEnabled;
+            MicrophoneForwarding = microphoneForwarding;
+            SpeakerStreaming = speakerStreaming;
+            if (enabledChanged) MicrophoneEnabledChanged?.Invoke(this, EventArgs.Empty);
+            if (forwardingChanged) MicrophoneForwardingChanged?.Invoke(this, EventArgs.Empty);
+            if (speakerChanged) SpeakerStreamingChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public ImageSource StatusSource

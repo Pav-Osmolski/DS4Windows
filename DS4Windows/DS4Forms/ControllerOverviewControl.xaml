@@ -410,12 +410,16 @@
                                 <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform"
                                        MaxHeight="50" RenderOptions.BitmapScalingMode="HighQuality" />
                             </Border>
+                            <Border x:Name="overviewSpeakerBadge" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    Margin="3,3,0,0" CornerRadius="9" Background="{DynamicResource RaisedBackgroundColor}"
+                                    Visibility="{Binding SelectedController.SpeakerStreaming, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                                <Image x:Name="overviewSpeakerIndicator" Width="16" Height="16" Style="{DynamicResource BridgeStreamingSpeakerStyle}" />
+                            </Border>
                             <Border x:Name="overviewMicrophoneBadge" HorizontalAlignment="Right" VerticalAlignment="Top"
                                     Margin="0,3,15,0" CornerRadius="9" Background="{DynamicResource RaisedBackgroundColor}"
-                                    Visibility="{Binding SelectedController.MicrophoneForwarding, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
-                                <Image x:Name="overviewMicrophoneIndicator" Style="{DynamicResource BridgeForwardingMicrophoneStyle}"
-                                       ToolTip="{lex:Loc Strings:ControllerMicrophoneForwarding}"
-                                       AutomationProperties.Name="{lex:Loc Strings:ControllerMicrophoneForwarding}" />
+                                    DataContext="{Binding SelectedController}"
+                                    Visibility="{Binding MicrophoneEnabled, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                                <Image x:Name="overviewMicrophoneIndicator" Width="16" Height="16" Style="{DynamicResource BridgeForwardingMicrophoneStyle}" />
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,0,12,0">
                                 <TextBlock Text="{Binding SelectedControllerNumber}" Style="{StaticResource OverviewEyebrowStyle}" />

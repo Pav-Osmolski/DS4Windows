@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:lex="http://wpflocalizeextension.codeplex.com"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xmlns:local="clr-namespace:DS4WinWPF.DS4Forms"
                     xmlns:theme="clr-namespace:DS4WinWPF.DS4Forms.Themes">
@@ -28,28 +29,61 @@
         </DrawingImage.Drawing>
     </DrawingImage>
 
-    <Style x:Key="BridgeForwardingMicrophoneStyle" TargetType="Image">
+    <Geometry x:Key="ControllerMicrophoneCapsule">M6.25,4.25 A2.75,2.75 0 0 1 11.75,4.25 V8 A2.75,2.75 0 0 1 6.25,8 Z</Geometry>
+    <Geometry x:Key="ControllerMicrophoneStand">M3.5,8 A5.5,5.5 0 0 0 14.5,8 M9,13.5 V16 M6.5,16 H11.5</Geometry>
+    <Pen x:Key="AudioIndicatorIdlePen" Brush="{DynamicResource MutedForegroundColor}" Thickness="1.5"
+         StartLineCap="Round" EndLineCap="Round" />
+    <Pen x:Key="AudioIndicatorActivePen" Brush="{DynamicResource SuccessColor}" Thickness="1.5"
+         StartLineCap="Round" EndLineCap="Round" />
+    <DrawingImage x:Key="ControllerMicrophoneIdleImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
+                <GeometryDrawing Geometry="{StaticResource ControllerMicrophoneCapsule}" Pen="{StaticResource AudioIndicatorIdlePen}" />
+                <GeometryDrawing Geometry="{StaticResource ControllerMicrophoneStand}" Pen="{StaticResource AudioIndicatorIdlePen}" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="ControllerMicrophoneActiveImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
+                <GeometryDrawing Geometry="{StaticResource ControllerMicrophoneCapsule}" Brush="{DynamicResource SuccessColor}" />
+                <GeometryDrawing Geometry="{StaticResource ControllerMicrophoneStand}" Pen="{StaticResource AudioIndicatorActivePen}" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="ControllerSpeakerImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
+                <GeometryDrawing Brush="{DynamicResource SuccessColor}" Geometry="M1,6.5 H4 L9,2.5 V15.5 L4,11.5 H1 Z" />
+                <GeometryDrawing Pen="{StaticResource AudioIndicatorActivePen}"
+                                 Geometry="M11.5,6 A4,4 0 0 1 11.5,12 M14,3.5 A7.5,7.5 0 0 1 14,14.5" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="BridgeAudioIndicatorStyle" TargetType="Image">
         <Setter Property="Width" Value="18" />
         <Setter Property="Height" Value="18" />
         <Setter Property="UseLayoutRounding" Value="True" />
-        <Setter Property="Source">
-            <Setter.Value>
-                <DrawingImage>
-                    <DrawingImage.Drawing>
-                        <DrawingGroup>
-                            <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
-                            <GeometryDrawing Brush="{DynamicResource SuccessColor}"
-                                             Geometry="M6.25,4.25 A2.75,2.75 0 0 1 11.75,4.25 V8 A2.75,2.75 0 0 1 6.25,8 Z" />
-                            <GeometryDrawing Geometry="M3.5,8 A5.5,5.5 0 0 0 14.5,8 M9,13.5 V16 M6.5,16 H11.5">
-                                <GeometryDrawing.Pen>
-                                    <Pen Brush="{DynamicResource SuccessColor}" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" />
-                                </GeometryDrawing.Pen>
-                            </GeometryDrawing>
-                        </DrawingGroup>
-                    </DrawingImage.Drawing>
-                </DrawingImage>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style x:Key="BridgeForwardingMicrophoneStyle" TargetType="Image" BasedOn="{StaticResource BridgeAudioIndicatorStyle}">
+        <Setter Property="Source" Value="{StaticResource ControllerMicrophoneIdleImage}" />
+        <Setter Property="ToolTip" Value="{lex:Loc Strings:ControllerMicrophoneEnabledIdle}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding MicrophoneForwarding}" Value="True">
+                <Setter Property="Source" Value="{StaticResource ControllerMicrophoneActiveImage}" />
+                <Setter Property="ToolTip" Value="{lex:Loc Strings:ControllerMicrophoneForwarding}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="BridgeStreamingSpeakerStyle" TargetType="Image" BasedOn="{StaticResource BridgeAudioIndicatorStyle}">
+        <Setter Property="Source" Value="{StaticResource ControllerSpeakerImage}" />
+        <Setter Property="ToolTip" Value="{lex:Loc Strings:ControllerSpeakerStreaming}" />
     </Style>
 
     <Style x:Key="BridgeCardStyle" TargetType="Border">

@@ -118,11 +118,12 @@
                                                         <ImageBrush ImageSource="{Binding StatusSource}" Stretch="Uniform" />
                                                     </Border.OpacityMask>
                                                 </Border>
-                                                <Image x:Name="controllerMicrophoneIndicator" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                <Image x:Name="controllerSpeakerIndicator" Margin="0,0,6,0"
+                                                       Style="{DynamicResource BridgeStreamingSpeakerStyle}"
+                                                       Visibility="{Binding SpeakerStreaming, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" />
+                                                <Image x:Name="controllerMicrophoneIndicator" Margin="0,0,6,0"
                                                        Style="{DynamicResource BridgeForwardingMicrophoneStyle}"
-                                                       Visibility="{Binding MicrophoneForwarding, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}"
-                                                       ToolTip="{lex:Loc Strings:ControllerMicrophoneForwarding}"
-                                                       AutomationProperties.Name="{lex:Loc Strings:ControllerMicrophoneForwarding}" />
+                                                       Visibility="{Binding MicrophoneEnabled, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" />
                                                 <Border x:Name="controllerAccessIcon" Width="13" Height="13" Margin="0,0,5,0"
                                                         Background="{DynamicResource MutedForegroundColor}" ToolTip="{Binding IsExclusiveText}">
                                                     <Border.OpacityMask>

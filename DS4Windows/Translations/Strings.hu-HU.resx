@@ -7010,6 +7010,8 @@ A háttérben: </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>A vezérlő mikrofonjának továbbítása a Windowsba</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>A DS4Windows továbbítja a vezérlő mikrofonjának hangját a Windowsnak.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>A vezérlő mikrofonhangjának továbbítása engedélyezve van, de jelenleg nem történik hangátvitel.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>A hang továbbítása a vezérlőre engedélyezve van.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>A DS4Windows mikrofon végpontja Windows formátumban nyílik meg.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>A közvetlen USB-használathoz válassza ki a fizikai DualSense mikrofont a Windows Hangbeállítások beállítása alatt.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>A Windows négy csatornát használ az USB DualSense hangzáshoz. Az első csatornák hangot hordoznak, a hátsó csatornák pedig natív haptikát hordoznak.</value></data>

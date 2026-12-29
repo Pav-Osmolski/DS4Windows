@@ -7032,6 +7032,8 @@ Untuk backup: </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Teruskan mikrofon pengontrol ke Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows sedang meneruskan audio mikrofon kontroler ini ke Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Penerusan audio mikrofon kontroler diaktifkan, tetapi saat ini tidak ada audio yang diteruskan.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Streaming audio ke kontroler diaktifkan.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Titik akhir mikrofon DS4Windows terbuka dalam Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Untuk penggunaan USB langsung, pilih mikrofon fisik DualSense di bawah Input dalam pengaturan suara Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows menggunakan empat saluran untuk audio USB DualSense. saluran depan membawa suara dan saluran belakang membawa haptik asli.</value></data>

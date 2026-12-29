@@ -7019,6 +7019,8 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>將控制器麥克風轉送至 Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows 正在將此控制器的麥克風音訊轉送至 Windows。</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>已啟用控制器麥克風音訊轉送，目前未轉送音訊。</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>已啟用串流音訊至控制器的功能。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows 麥克風終端在 Windows 中開啟。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>要直接使用 USB,請在 Windows 音訊設定中的輸入中選擇物理 DualSense 麥克風。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows 為 USB DualSense 音訊使用四個聲道。前兩個聲道傳輸聲音，後兩個聲道傳輸原生觸覺回饋。</value></data>

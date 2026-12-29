@@ -3921,22 +3921,35 @@ namespace DS4Windows
             }
         }
 
-        // A UI snapshot only. The normal sidecar lookup holds its lock across
-        // Connect/Disconnect, which must never block the UI's polling timer.
-        internal bool IsControllerMicrophoneForwarding(int index, DS4Device device)
+        internal bool IsControllerMicrophoneForwarding(int index, DS4Device device) =>
+            GetControllerAudioIndicators(index, device).MicrophoneForwarding;
+
+        // Indicator visibility follows this physical controller's profile toggles.
+        // Only the active microphone colour depends on current audio delivery.
+        internal (bool MicrophoneEnabled, bool MicrophoneForwarding, bool SpeakerStreaming)
+            GetControllerAudioIndicators(int index, DS4Device device)
         {
             if (!Volatile.Read(ref running) || (uint)index >= MAX_DS4_CONTROLLER_COUNT ||
                 device == null || !ReferenceEquals(Volatile.Read(ref DS4Controllers[index]), device) ||
-                device.IsRemoving || device.IsRemoved || device.IsDisconnecting ||
-                !Global.DualSenseEnableMicrophonePassthrough[index] ||
-                Global.DualSenseMicrophoneVolume[index] == 0)
-                return false;
+                device.IsRemoving || device.IsRemoved || device.IsDisconnecting)
+                return default;
 
-            var owner = Volatile.Read(ref outputDevices[index]) as ViiperOutDevice;
+            bool microphone = Global.DualSenseEnableMicrophonePassthrough[index] &&
+                (ControllerMicrophoneRoutePolicy.IsEligibleBluetoothSource(device) ||
+                 ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(device));
+            bool speaker = Global.DualSenseEnableSpeakerOutput[index] &&
+                ControllerAudioCapabilityPolicy.SupportsControllerAudio(device);
+            if (!microphone || Global.DualSenseMicrophoneVolume[index] == 0)
+                return (microphone, false, speaker);
+
+            // The regular sidecar lookup holds a lock across Connect/Disconnect.
+            // Keep the UI polling path independent of those operations.
+            var owner = outputDevices == null ? null : Volatile.Read(ref outputDevices[index]) as ViiperOutDevice;
             if (owner == null || !PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(owner.OutputType))
-                owner = Volatile.Read(ref playStationFeatureOutputDevices[index]);
+                owner = playStationFeatureOutputDevices == null ? null :
+                    Volatile.Read(ref playStationFeatureOutputDevices[index]);
 
-            return owner?.IsMicrophoneForwarding(index, device) == true;
+            return (microphone, owner?.IsMicrophoneForwarding(index, device) == true, speaker);
         }
 
         internal OutContType GetPlayStationFeatureOutputType(int index)

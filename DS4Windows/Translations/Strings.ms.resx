@@ -7036,6 +7036,8 @@ Sokongan : </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Majukan mikrofon pengawal ke Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows sedang menghantar audio mikrofon pengawal ini ke Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Penghantaran audio mikrofon pengawal diaktifkan, tetapi tiada audio dihantar buat masa ini.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Penstriman audio ke pengawal diaktifkan.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Titik akhir mikrofon DS4Windows dibuka dalam Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Untuk penggunaan USB langsung, pilih mikrofon fizikal DualSense di bawah Masukkan dalam tetapan bunyi Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows menggunakan empat saluran untuk audio USB DualSense. saluran depan membawa bunyi dan saluran belakang membawa haptik asli.</value></data>

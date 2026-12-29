@@ -90,6 +90,13 @@ internal static class FinalUiConsistencyValidation
                 }
                 var mic = ThemeConsistencyValidation.Visuals(card).OfType<Image>()
                     .Single(i => i.Name == "controllerMicrophoneIndicator");
+                var speaker = ThemeConsistencyValidation.Visuals(card).OfType<Image>()
+                    .Single(i => i.Name == "controllerSpeakerIndicator");
+                Assert.AreEqual(Visibility.Visible, speaker.Visibility);
+                Assert.IsInstanceOfType<DrawingImage>(speaker.Source);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(speaker)));
+                Assert.AreEqual(speaker.TranslatePoint(new Point(0, 9), card).Y,
+                    mic.TranslatePoint(new Point(0, 9), card).Y, .5);
                 Assert.AreEqual(Visibility.Visible, mic.Visibility);
                 Assert.IsInstanceOfType<DrawingImage>(mic.Source);
                 Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(mic)));
@@ -161,7 +168,7 @@ internal static class FinalUiConsistencyValidation
         list.ItemTemplate = (DataTemplate)XamlReader.Parse(LocalizedSource.Markup(markup));
         ScrollViewer.SetCanContentScroll(list, true); VirtualizingPanel.SetIsVirtualizing(list, false);
         list.Items.Add(new { PrimaryDevice = true, CanLinkProfile = true, LinkedProfile = false, SelectedIndex = 0,
-            ControllerDisplayName = "DualSense", IsExclusiveText = "HidHide Access", IdText = "DualSense", MicrophoneForwarding = true, StatusSource = app.FindResource("BridgeBluetoothImage"),
+            ControllerDisplayName = "DualSense", IsExclusiveText = "HidHide Access", IdText = "DualSense", MicrophoneEnabled = true, MicrophoneForwarding = true, SpeakerStreaming = true, StatusSource = app.FindResource("BridgeBluetoothImage"),
             ExclusiveSource = Global.RESOURCES_PREFIX + "/Icons/Actions/KeyDarkTheme.png", ProfileListCol = new[] { new { Name = "Windows Control" } }, LightColor = Brushes.Purple,
             BatteryState = "100%", HasControllerArtwork = false, SupportsSwitch2StandaloneHoldMode = false, SupportsSwitch2Identification = false,
             JoyConLinkAction = new { Visible = false } });

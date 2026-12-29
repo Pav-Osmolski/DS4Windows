@@ -7012,6 +7012,8 @@ O backup: </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Encaminhar o microfone do comando para o Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>O DS4Windows está a enviar o áudio do microfone deste comando para o Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>O encaminhamento do áudio do microfone do comando está ativado, mas de momento não está a ser enviado áudio.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>A transmissão de áudio para o comando está ativada.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>O ponto final do microfone DS4Windows está aberto em Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Para utilização direta por USB, selecione o microfone DualSense físico em Ingresso nas configurações de som Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows usa quatro canais para o áudio USB DualSense. Os canais dianteiros carregam som e os canais traseiros carregam haptica nativa.</value></data>

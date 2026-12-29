@@ -7014,6 +7014,8 @@ Backup : </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Chuyển âm thanh micrô của tay cầm sang Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows đang chuyển âm thanh từ micrô của tay cầm này đến Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Đã bật tính năng chuyển tiếp âm thanh từ micrô của tay cầm, nhưng hiện không có âm thanh nào được chuyển tiếp.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Đã bật tính năng truyền âm thanh đến tay cầm.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Điểm cuối micro DS4Windows được mở trong Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Để sử dụng USB trực tiếp, hãy chọn micro DualSense vật lý trong mục Nhập trong cài đặt âm thanh Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows sử dụng bốn kênh cho âm thanh USB DualSense. Các kênh phía trước mang âm thanh và các kênh phía sau mang haptics bản địa.</value></data>

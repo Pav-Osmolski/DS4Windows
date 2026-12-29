@@ -7009,6 +7009,8 @@
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Передавати звук із мікрофона контролера до Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows передає звук із мікрофона цього контролера до Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Передавання звуку з мікрофона контролера ввімкнено, але зараз звук не передається.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Потокове передавання звуку на контролер увімкнено.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Кінцева точка мікрофона DS4Windows відкривається в форматі Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Для прямого використання USB виберіть фізичний DualSense мікрофон під Введення в настройках звуку Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows використовує чотири канали для аудіо USB DualSense. Передні канали несуть звук, а задні канали несуть вроджені гаптики.</value></data>

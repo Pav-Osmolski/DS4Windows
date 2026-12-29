@@ -7009,6 +7009,8 @@ Zálohování : </value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Předávat mikrofon ovladače do Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows předává zvuk z mikrofonu tohoto ovladače do Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Předávání zvuku z mikrofonu ovladače je zapnuté, ale momentálně neprobíhá.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Streamování zvuku do ovladače je zapnuté.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Koncový bod mikrofonu DS4Windows je otevřen v Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Pro přímé použití USB vyberte fyzický mikrofon DualSense pod položkou Vstup v nastavení zvuku Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows používá čtyři kanály pro zvuk USB DualSense. Přední kanály přenášejí zvuk a zadní kanály přenášejí nativní haptiky.</value></data>
