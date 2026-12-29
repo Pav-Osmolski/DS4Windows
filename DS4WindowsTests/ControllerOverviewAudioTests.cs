@@ -524,20 +524,28 @@ public sealed class ControllerOverviewAudioTests
         var levels = (Border)overview.FindName("overviewLevelsCard");
         Assert.AreEqual(Visibility.Visible, badge.Visibility);
         Assert.IsTrue(levels.ActualWidth > 0);
+        var charge = new StackPanel { Orientation = Orientation.Horizontal };
+        foreach (var level in new[] { 9, 50, 100 })
+            charge.Children.Add(new ControllerBattery { Indicator = new(level, true), DisplayText = $"{level}%+",
+                Margin = new Thickness(0, 0, 8, 0) });
+        ThemeConsistencyValidation.Layout(charge, 260, 20);
         var preview = new DrawingVisual();
         using (var drawing = preview.RenderOpen())
         {
-            drawing.DrawRectangle((Brush)Application.Current.FindResource("CardBackgroundColor"), null, new Rect(0, 0, 390, 170));
+            drawing.DrawRectangle((Brush)Application.Current.FindResource("CardBackgroundColor"), null, new Rect(0, 0, 390, 154));
             void Draw(Visual visual, Rect rect, double x, double y)
             {
                 var brush = new VisualBrush(visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = rect };
                 drawing.DrawRectangle(brush, null, new Rect(x, y, rect.Width, rect.Height));
             }
             Draw((Visual)portrait.Parent, new Rect(0, 0, 104, 66), 8, 8);
-            Draw((Visual)connection.Parent, new Rect(0, 0, 185, 19), 128, 30);
-            Draw(levels, new Rect(0, 0, 374, 76), 8, 84);
+            var gallery = connection;
+            while (VisualTreeHelper.GetParent(gallery) is FrameworkElement parent) gallery = parent;
+            Draw(gallery, new Rect(connection.TranslatePoint(new Point(), gallery), new Size(185, 19)), 128, 15);
+            Draw(charge, new Rect(0, 0, 260, 20), 128, 48);
+            Draw(levels, new Rect(0, 0, 374, 62), 8, 84);
         }
-        var bitmap = new RenderTargetBitmap(780, 340, 192, 192, PixelFormats.Pbgra32);
+        var bitmap = new RenderTargetBitmap(780, 308, 192, 192, PixelFormats.Pbgra32);
         bitmap.Render(preview);
         var png = new PngBitmapEncoder();
         png.Frames.Add(BitmapFrame.Create(bitmap));
@@ -1241,6 +1249,8 @@ public sealed class ControllerOverviewAudioTests
             device.SetBattery(percent, charging);
             ((EventHandler)batteryChanged.GetValue(model))?.Invoke(model, EventArgs.Empty); Flush();
             Assert.AreEqual($"{percent}%{(charging ? "+" : "")}", batteryText.Text);
+            Assert.AreEqual(charging ? Visibility.Visible : Visibility.Collapsed,
+                ((Grid)((ControllerBattery)battery).FindName("chargingIndicator")).Visibility);
             Assert.AreEqual(badgeBounds, Bounds(badge), "Battery changes must not move the status badge.");
             Assert.AreEqual(batteryBounds, Bounds(battery), "Battery icon and row must remain anchored.");
             Assert.AreEqual(textBounds, Bounds(batteryText), "Reserve the same percentage area for every digit count and charging state.");

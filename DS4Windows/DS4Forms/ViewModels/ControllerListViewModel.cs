@@ -422,7 +422,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler BatteryStateChanged;
-        public OverviewBatteryIndicator BatteryIndicator => new(device.Battery);
+        public OverviewBatteryIndicator BatteryIndicator => new(device.Battery, device.Charging);
         public event EventHandler BatteryIndicatorChanged
         {
             add => BatteryStateChanged += value;

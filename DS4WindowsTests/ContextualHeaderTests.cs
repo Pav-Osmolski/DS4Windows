@@ -99,7 +99,7 @@ public class ContextualHeaderTests
             markup.SetAttributeValue(XNamespace.Xmlns + "local", local.NamespaceName);
             batteryElement.Name = local + "ControllerBattery";
             var card = (StackPanel)XamlReader.Parse(LocalizedSource.Markup(markup));
-            card.DataContext = new { BatteryState = "100%+", BatteryIndicator = new OverviewBatteryIndicator(100) };
+            card.DataContext = new { BatteryState = "100%+", BatteryIndicator = new OverviewBatteryIndicator(100, true) };
             var overview = new ControllerOverviewControl
             {
                 Height = 600,
@@ -128,10 +128,10 @@ public class ContextualHeaderTests
             foreach (var theme in Themes)
             {
                 host.Resources.MergedDictionaries[0] = AppThemeCatalog.Create(theme, highContrast: false);
-                foreach (string text in new[] { "0%", "8%", "20%", "62%", "100%", "100%+" })
+                foreach (string text in new[] { "0%", "8%", "20%", "62%", "100%", "0%+", "9%+", "50%+", "100%+" })
                 {
                     int level = int.Parse(text.TrimEnd('+', '%'));
-                    card.DataContext = new { BatteryState = text, BatteryIndicator = new OverviewBatteryIndicator(level) };
+                    card.DataContext = new { BatteryState = text, BatteryIndicator = new OverviewBatteryIndicator(level, text.EndsWith('+')) };
                     card.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.DataBind);
                     ThemeConsistencyValidation.Layout(host, 1100, 760);
                     if (level == 62 && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
@@ -145,6 +145,8 @@ public class ContextualHeaderTests
                     Assert.IsTrue(percent.TranslatePoint(new Point(percent.ActualWidth, 0), battery).X
                         <= battery.ActualWidth - battery.Padding.Right);
                     Assert.AreEqual(text, percent.Text);
+                    Assert.AreEqual(text.EndsWith('+') ? Visibility.Visible : Visibility.Collapsed,
+                        ((Grid)value.FindName("chargingIndicator")).Visibility);
                     Assert.AreEqual(level / 100d, ((ScaleTransform)fill.RenderTransform).ScaleX, .001);
                     Assert.IsTrue(label.TranslatePoint(new Point(label.ActualWidth, 0), battery).X <
                         icon.TranslatePoint(new Point(), battery).X);
