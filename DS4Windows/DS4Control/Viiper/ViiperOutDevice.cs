@@ -979,7 +979,7 @@ namespace DS4Windows
 
         // Slot registrations can outlive the transport's terminal teardown.
         internal bool CanAdoptUnboundOutput(int deviceIndex) =>
-            !gamepadOnly && !writerStopRequested && !HasRuntimeFault &&
+            (!gamepadOnly || IsGamepadOnlySession) && !writerStopRequested && !HasRuntimeFault &&
             !RequiresPhysicalControllerAtCreation(outputType) &&
             CanReuseForPhysicalController(deviceIndex);
 
