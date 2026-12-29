@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annulla</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Cerca aggiornamenti</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>La ricerca di aggiornamenti non è disponibile nel laboratorio portatile dei controller.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Controlla Aggiornamenti Ora</value>
   </data>
@@ -7343,5 +7349,6 @@ Il backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Scegli cosa succede quando inclini il controller verso l’alto, il basso, a sinistra o a destra.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Tavolozza del registro</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Il registro usa i colori a contrasto elevato</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Colori per ora, stato, avvisi e messaggi che richiedono attenzione. La scelta viene salvata per questo tema.</value></data>
 </root>

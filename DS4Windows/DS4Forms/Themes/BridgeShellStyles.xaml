@@ -476,7 +476,7 @@
                         </DataTrigger>
                         <DataTrigger Binding="{Binding RequiresAttention}" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource LogAttentionBrush}" />
-                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter Property="FontWeight" Value="{DynamicResource LogAttentionWeight}" />
                         </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Background" Value="{DynamicResource LogHoverBrush}" />
@@ -529,6 +529,20 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- The shell supplies the page inset. Only a visible scrollbar needs a gap. -->
+    <Style x:Key="BridgePageScrollViewerStyle" TargetType="ScrollViewer"
+           BasedOn="{StaticResource BridgeDropDownScrollViewerStyle}">
+        <Setter Property="CanContentScroll" Value="False" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="0" />
+        <Style.Triggers>
+            <Trigger Property="ComputedVerticalScrollBarVisibility" Value="Visible">
+                <Setter Property="Padding" Value="0,0,8,0" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="BridgeChoiceButtonStyle" TargetType="Button" BasedOn="{StaticResource BridgeSecondaryButtonStyle}">

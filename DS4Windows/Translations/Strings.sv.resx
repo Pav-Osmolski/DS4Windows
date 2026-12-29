@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Sök efter uppdateringar</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Det går inte att söka efter uppdateringar i det portabla handkontrollslabbet.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sök efter uppdateringar nu</value>
   </data>
@@ -7345,5 +7351,6 @@ och backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Välj vad som händer när du lutar handkontrollen uppåt, nedåt, åt vänster eller åt höger.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Färgpalett för loggen</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Loggen använder färger för hög kontrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Färger för tid, status, råd och meddelanden som kräver uppmärksamhet. Valet sparas för det här temat.</value></data>
 </root>

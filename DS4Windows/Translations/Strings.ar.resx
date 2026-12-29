@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>التحقق من وجود تحديثات</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>التحقق من التحديثات غير متاح في مختبر وحدات التحكم المحمول.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>التحقق من وجود تحديث الأن</value>
   </data>
@@ -7350,5 +7356,6 @@ Backup : </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>اختر ما يحدث عند إمالة وحدة التحكم لأعلى أو لأسفل أو لليسار أو لليمين.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>لوحة ألوان السجل</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>تتبع ألوان السجل إعدادات التباين العالي</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>قياسي</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>ألوان الوقت والحالة والتنبيهات والرسائل التي تتطلب الانتباه. يُحفظ اختيارك لهذا النسق.</value></data>
 </root>

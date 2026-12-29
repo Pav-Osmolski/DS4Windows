@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>可攜式控制器實驗室不支援檢查更新。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即檢查更新</value>
   </data>
@@ -7352,5 +7358,6 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>選擇向上、向下、向左或向右傾斜控制器時要執行的動作。</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>記錄配色</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>記錄使用高對比色彩</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>依序是時間、狀態、提示及需要注意的訊息的顏色。系統會為目前的佈景主題儲存你的選擇。</value></data>
 </root>

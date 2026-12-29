@@ -192,12 +192,14 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
-        public void LogPalettesRoundTripIndependentlyPerResolvedTheme()
+        [DataRow("Latte", "Mocha")]
+        [DataRow("Standard", "Standard")]
+        public void LogPalettesRoundTripIndependentlyPerResolvedTheme(string light, string dark)
         {
             var store = new BackingStore();
             var themes = new[] { AppThemeChoice.Light, AppThemeChoice.Dark, AppThemeChoice.Graphite,
                 AppThemeChoice.Paper, AppThemeChoice.Midnight };
-            string[] ids = { "Latte", "Mocha", "TokyoNight", "SolarizedLight", "Dracula" };
+            string[] ids = { light, dark, "TokyoNight", "SolarizedLight", "Dracula" };
             for (int i = 0; i < themes.Length; i++) store.logPalettes.Set(themes[i], ids[i]);
             var saved = new AppSettingsDTO();
             saved.MapFrom(store);

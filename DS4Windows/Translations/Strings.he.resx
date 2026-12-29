@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>ביטול</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>בדיקת עדכונים</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>בדיקת עדכונים אינה זמינה במעבדת הבקרים הניידת.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>בדוק עדכונים כעת</value>
   </data>
@@ -7345,5 +7351,6 @@
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>בחרו מה יקרה כשתטו את הבקר למעלה, למטה, שמאלה או ימינה.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>לוח צבעים ליומן</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>צבעי היומן מותאמים לניגודיות גבוהה</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>רגילה</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>צבעים לשעה, למצב, להודעות ולהתראות שדורשות תשומת לב. הבחירה נשמרת עבור ערכת נושא זו.</value></data>
 </root>

@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Naar updates zoeken</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Zoeken naar updates is niet beschikbaar in het draagbare controllerlab.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Updates ophalen</value>
   </data>
@@ -7374,5 +7380,6 @@ De backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kies wat er gebeurt als je de controller omhoog, omlaag, naar links of naar rechts kantelt.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Kleurenpalet voor logboek</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Het logboek gebruikt de kleuren voor hoog contrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standaard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Kleuren voor tijd, status, adviezen en berichten die aandacht vereisen. De keuze wordt voor dit thema opgeslagen.</value></data>
 </root>

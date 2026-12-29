@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Semak kemas kini</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Semakan kemas kini tidak tersedia dalam makmal pengawal mudah alih.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Kemaskini Sekarang</value>
   </data>
@@ -7369,5 +7375,6 @@ Sokongan : </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan apabila anda mencondongkan alat kawalan ke atas, bawah, kiri atau kanan.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikut tetapan kontras tinggi</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk masa, status, makluman dan mesej yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
 </root>

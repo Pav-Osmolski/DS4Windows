@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Mégse</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>A hordozható vezérlőlaborban nem lehet frissítéseket keresni.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Frissítés keresése most</value>
   </data>
@@ -7343,5 +7349,6 @@ A háttérben: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Válaszd ki, mi történjen, amikor a kontrollert felfelé, lefelé, balra vagy jobbra döntöd.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Napló színpalettája</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>A napló a kontrasztos megjelenítés színeit használja</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Normál</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Az idő, az állapot, a tájékoztatások és a figyelmet igénylő üzenetek színei. A választást a program ehhez a témához menti.</value></data>
 </root>

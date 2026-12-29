@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>A procura de atualizações não está disponível no laboratório portátil de comandos.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Verificar Atualizações Agora</value>
   </data>
@@ -7345,5 +7351,6 @@ O backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Escolha o que acontece ao inclinar o comando para cima, para baixo, para a esquerda ou para a direita.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta de cores do registo</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>O registo usa as cores de alto contraste</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Padrão</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Cores da hora, do estado, dos avisos e das mensagens que requerem atenção. A escolha é guardada para este tema.</value></data>
 </root>

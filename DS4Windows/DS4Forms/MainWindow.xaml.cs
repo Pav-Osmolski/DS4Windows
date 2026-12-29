@@ -63,6 +63,7 @@ namespace DS4WinWPF.DS4Forms
         private const int POWER_SUSPEND = 4;
 
         private MainWindowsViewModel mainWinVM;
+        private readonly ApplicationUpdateCommand updateCheck;
         private Button StartStopBtn => footerControl.ServiceButton;
         private ProfileList profileListHolder = new ProfileList();
         private ListCollectionView profilesCollectionView;
@@ -136,6 +137,9 @@ namespace DS4WinWPF.DS4Forms
         public MainWindow(ArgumentParser parser)
         {
             InitializeComponent();
+            updateCheck = new ApplicationUpdateCommand(
+                showResult => Task.Run(() => CheckForApplicationUpdate(showResult)), PortableLabContext.IsActive);
+            checkUpdatesBtn.Command = updateCheck;
             banners = new BannerManager(actionConfirmationBanner);
             if (PortableLabContext.IsActive) Title = global::DS4Windows.UiText.Get("DS4Windows — Portable controller lab");
             profileEditorReturnTabIndex = mainTabCon.Items.IndexOf(profilesTab);
@@ -323,7 +327,7 @@ namespace DS4WinWPF.DS4Forms
                 int checkwhen = Global.CheckWhen;
                 if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
                 {
-                    CheckForApplicationUpdate(showResult: false);
+                    Dispatcher.InvokeAsync(() => updateCheck.RunAsync(showResult: false));
                 }
 
             }, TaskScheduler.Default);
@@ -367,6 +371,11 @@ namespace DS4WinWPF.DS4Forms
             {
                 if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 var updaterWin = new UpdaterWindow(version);
+                if (UpdatePromptOwner is { IsVisible: true } owner)
+                {
+                    updaterWin.Owner = owner;
+                    updaterWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                }
                 updaterWin.ShowDialog();
                 result = updaterWin.Result;
             });
@@ -393,7 +402,7 @@ namespace DS4WinWPF.DS4Forms
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        MessageBox.Show(mainWinVM.LastUpdaterFailure ?? Properties.Resources.PleaseDownloadUpdater);
+                        MessageBox.Show(UpdatePromptOwner, mainWinVM.LastUpdaterFailure ?? Properties.Resources.PleaseDownloadUpdater);
                         if (mainWinVM.LastUpdaterFailure == null && !string.IsNullOrEmpty(newUpdaterVersion))
                         {
                             Util.StartProcessHelper(
@@ -1378,8 +1387,7 @@ Suspend support not enabled.", true);
 
         private void ShowAbout(bool hotkeys)
         {
-            About aboutWin = new About(hotkeys);
-            aboutWin.Owner = this;
+            var aboutWin = new About(hotkeys) { Owner = this, DataContext = updateCheck };
             aboutWin.ShowDialog();
         }
 
@@ -3744,11 +3752,9 @@ Suspend support not enabled.", true);
             }
         }
 
-        private void CheckUpdatesBtn_Click(object sender, RoutedEventArgs e)
-        {
-            if (PortableLabContext.IsActive) return;
-            _ = Task.Run(() => CheckForApplicationUpdate(showResult: true));
-        }
+        // The modal About window may open or close while the network request runs.
+        private Window UpdatePromptOwner =>
+            OwnedWindows.OfType<About>().FirstOrDefault(window => window.IsVisible) ?? (Window)this;
 
         private void CheckForApplicationUpdate(bool showResult)
         {
@@ -3762,7 +3768,7 @@ Suspend support not enabled.", true);
                     DisplayUpdaterWindow(releaseTag);
                 else if (showResult)
                 {
-                    Dispatcher.Invoke(() => MessageBox.Show(this, Properties.Resources.UpToDate,
+                    Dispatcher.Invoke(() => MessageBox.Show(UpdatePromptOwner, Properties.Resources.UpToDate,
                         UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Information));
                 }
             }
@@ -3773,7 +3779,7 @@ Suspend support not enabled.", true);
                 AppLogger.LogToGui(message, warning: true, temporary: false, requiresAttention: false);
                 if (showResult && !mainWindowClosed && !Dispatcher.HasShutdownStarted)
                 {
-                    Dispatcher.Invoke(() => MessageBox.Show(this, message,
+                    Dispatcher.Invoke(() => MessageBox.Show(UpdatePromptOwner, message,
                         UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Warning));
                 }
             }

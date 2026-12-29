@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>更新を確認</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>ポータブル コントローラー ラボでは更新を確認できません。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>今すぐ更新を確認</value>
   </data>
@@ -7346,5 +7352,6 @@ Backup : </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>コントローラーを上下左右に傾けたときの動作を方向ごとに設定します。</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>ログのカラーパレット</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>ログにはハイ コントラストの配色が適用されます</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>時刻、状態、お知らせ、注意が必要なメッセージの色です。選択はテーマごとに保存されます。</value></data>
 </root>

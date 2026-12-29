@@ -102,6 +102,12 @@
     <value>取消</value>
     <comment />
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>便携式控制器实验室不支持检查更新。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即检查更新</value>
     <comment />
@@ -7513,5 +7519,6 @@
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>选择向上、向下、向左或向右倾斜控制器时执行的操作。</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>日志配色方案</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>日志使用高对比度配色</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>标准</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>依次为时间、状态、提示和需要关注的消息的颜色。你的选择将针对当前主题保存。</value></data>
 </root>

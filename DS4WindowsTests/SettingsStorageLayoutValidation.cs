@@ -69,6 +69,7 @@ internal static class SettingsStorageLayoutValidation
                 var browser = new ProfileBrowserViews(list, header);
                 ((Button)content.FindName("profileIconBtn")).IsEnabled = true;
                 ProfileBrowserViews.CreatePicker((WrapPanel)content.FindName("profileViewChoices"), ProfileViewChoice.Tiles, browser.Apply);
+                ThemeConsistencyValidation.ValidatePageWidths(choice.ToString(), host, content);
                 ThemeConsistencyValidation.Layout(host, 1200, 820);
                 foreach (var button in ThemeConsistencyValidation.Visuals(content).OfType<Button>().Where(button => button.IsEnabled && button.Visibility == Visibility.Visible && button.ActualWidth > 0))
                     Assert.IsTrue(button.ActualHeight >= 20, button.Name + " must have a usable height.");

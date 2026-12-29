@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Anuluj</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Sprawdź aktualizacje</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>W przenośnym laboratorium kontrolerów nie można sprawdzać dostępności aktualizacji.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>
   </data>
@@ -7346,5 +7352,6 @@ i backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Wybierz, co się stanie, gdy przechylisz kontroler w górę, w dół, w lewo lub w prawo.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta kolorów dziennika</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Dziennik używa kolorów wysokiego kontrastu</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standardowa</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Kolory czasu, stanu, wskazówek i komunikatów wymagających uwagi. Wybór jest zapisywany dla bieżącego motywu.</value></data>
 </root>

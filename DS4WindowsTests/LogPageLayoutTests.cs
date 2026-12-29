@@ -312,7 +312,8 @@ public sealed class LogPageLayoutTests
             void Apply(AppThemeChoice target) => LogPalette.Configure(list, menu, target, preferences, () => saves++);
             Apply(choice);
             var items = menu.Items.Cast<MenuItem>().ToArray();
-            CollectionAssert.AreEqual(new[] { first, second, third },
+            string standardLabel = DS4WinWPF.Translations.Strings.ResourceManager.GetString("LogStandardPalette");
+            CollectionAssert.AreEqual(new[] { first, second, third, standardLabel },
                 items.Select(System.Windows.Automation.AutomationProperties.GetName).ToArray());
             Assert.IsTrue(items[0].IsChecked);
             var when = new DateTime(2026, 12, 29, 10, 18, 40);
@@ -322,8 +323,10 @@ public sealed class LogPageLayoutTests
             list.Items.Add(new LogItem { Datetime = when, Message = "Controller disconnected", Warning = true, RequiresAttention = true });
             list.SelectedIndex = 2;
             using var host = HostLog(root, 760, 540);
-            foreach (var item in items)
+            // Return to a coloured palette after Standard to exercise live font and colour changes.
+            foreach (var item in items.Append(items[2]))
             {
+                bool standard = (string)item.Tag == "Standard";
                 item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 root.UpdateLayout();
                 Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
@@ -336,7 +339,17 @@ public sealed class LogPageLayoutTests
                 {
                     var row = (ListViewItem)list.ItemContainerGenerator.ContainerFromIndex(i);
                     Assert.AreSame(list.FindResource(keys[i]), row.Foreground);
-                    Assert.AreEqual(i == 3 ? FontWeights.SemiBold : FontWeights.Normal, row.FontWeight);
+                    Assert.AreEqual(i == 3 && !standard ? FontWeights.SemiBold : FontWeights.Normal, row.FontWeight);
+                }
+                if (standard)
+                {
+                    foreach (string key in keys.Append("LogTimeBrush"))
+                        Assert.AreSame(list.FindResource("ForegroundColor"), list.FindResource(key));
+                    Assert.AreSame(list.FindResource("BackgroundColor"), list.Background);
+                    Assert.AreSame(list.FindResource("RaisedBackgroundColor"), list.FindResource("LogHoverBrush"));
+                    Assert.AreSame(list.FindResource("NavigationSelectionColor"), list.FindResource("LogSelectionBrush"));
+                    SaveLayout(root, $"Palette-Standard-{theme}");
+                    continue;
                 }
                 foreach (var key in keys.Append("LogTimeBrush"))
                 foreach (var surface in new[] { "LogBackgroundBrush", "LogHoverBrush", "LogSelectionBrush" })
@@ -344,7 +357,7 @@ public sealed class LogPageLayoutTests
                         ((SolidColorBrush)list.FindResource(surface)).Color) >= 4.5, $"{item.Tag}/{key}/{surface}");
                 SaveLayout(root, $"Palette-{item.Tag}");
             }
-            Assert.AreEqual(3, saves);
+            Assert.AreEqual(5, saves);
             Assert.AreEqual("Controller disconnected", ((LogItem)list.Items[3]).Message);
             Apply(AppThemeChoice.HighContrast);
             Assert.IsFalse(menu.IsEnabled);
@@ -352,7 +365,53 @@ public sealed class LogPageLayoutTests
             Assert.AreSame(list.FindResource("ForegroundColor"), list.FindResource("LogAttentionBrush"));
             Apply(choice);
             Assert.IsTrue(((MenuItem)menu.Items[2]).IsChecked);
-            Assert.AreEqual(3, saves);
+            Assert.AreEqual(5, saves);
+        });
+    }
+
+    [TestMethod]
+    public void StandardLogFollowsEachAppThemeAndKeepsOtherPaletteChoices()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var list = new ListView();
+            var menu = new MenuItem();
+            var preferences = new LogPaletteSettings();
+            int saves = 0;
+            void Apply(AppThemeChoice target)
+            {
+                list.Resources.MergedDictionaries.Clear();
+                list.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(target, highContrast: false));
+                LogPalette.Configure(list, menu, target, preferences, () => saves++);
+            }
+            MenuItem Selected() => menu.Items.Cast<MenuItem>().Single(item => item.IsChecked);
+
+            foreach (var theme in new[] { AppThemeChoice.Light, AppThemeChoice.Dark, AppThemeChoice.Graphite,
+                         AppThemeChoice.Midnight, AppThemeChoice.Paper })
+            {
+                Apply(theme);
+                var standard = menu.Items.Cast<MenuItem>().Single(item => (string)item.Tag == "Standard");
+                standard.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                standard.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Assert.AreEqual("Standard", preferences.Get(theme));
+                Apply(AppThemeChoice.HighContrast);
+                Assert.IsFalse(menu.IsEnabled);
+                Assert.AreEqual(0, menu.Items.Count);
+                Assert.AreEqual(FontWeights.SemiBold, list.Resources["LogAttentionWeight"]);
+                Apply(theme);
+                Assert.AreEqual("Standard", Selected().Tag);
+                Assert.AreSame(list.FindResource("BackgroundColor"), list.FindResource("LogBackgroundBrush"));
+                Assert.AreSame(list.FindResource("ForegroundColor"), list.FindResource("LogAttentionBrush"));
+                Assert.AreEqual(FontWeights.Normal, list.Resources["LogAttentionWeight"]);
+            }
+            Assert.AreEqual(5, saves);
+            Apply(AppThemeChoice.Dark);
+            ((MenuItem)menu.Items[1]).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Apply(AppThemeChoice.Midnight);
+            Assert.AreEqual("Standard", Selected().Tag);
+            Apply(AppThemeChoice.Dark);
+            Assert.AreEqual("Dracula", Selected().Tag);
+            Assert.AreEqual(6, saves);
         });
     }
 

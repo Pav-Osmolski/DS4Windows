@@ -6,12 +6,14 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using DS4Windows;
+using DS4WinWPF.Translations;
 
 namespace DS4WinWPF.DS4Forms.Themes;
 
 internal sealed record LogPalette(string Id, string Name, string Background, string Hover,
     string Selection, string Text, string Time, string Status, string Advisory, string Attention)
 {
+    private const string StandardId = "Standard";
     private static readonly LogPalette TokyoNight = new("TokyoNight", "Tokyo Night", "#1A1B26", "#24283B", "#33467C",
         "#C0CAF5", "#7AA2F7", "#7DCFFF", "#E0AF68", "#F7768E");
     private static readonly LogPalette Dracula = new("Dracula", "Dracula", "#282A36", "#323443", "#44475A",
@@ -45,10 +47,7 @@ internal sealed record LogPalette(string Id, string Name, string Background, str
         menu.IsEnabled = options.Count > 0;
         if (!menu.IsEnabled)
         {
-            list.Resources["LogBackgroundBrush"] = list.FindResource("BackgroundColor");
-            list.Resources["LogHoverBrush"] = list.FindResource("RaisedBackgroundColor");
-            list.Resources["LogSelectionBrush"] = list.FindResource("NavigationSelectionColor");
-            foreach (string key in TextKeys) list.Resources[key] = list.FindResource("ForegroundColor");
+            ApplyTheme(list, FontWeights.SemiBold);
             return;
         }
 
@@ -61,32 +60,51 @@ internal sealed record LogPalette(string Id, string Name, string Background, str
             AppThemeChoice.Dark or AppThemeChoice.Midnight => TokyoNight,
             _ => options[0]
         });
+        string selectedId = savedId == StandardId ? StandardId : selected.Id;
         foreach (var palette in options)
+            AddChoice(palette.Id, palette.Name, palette.Preview(), () => palette.Apply(list));
+
+        // An explicit Standard choice must survive a theme change. An absent
+        // preference still means the theme's recommended colour palette.
+        string standard = Strings.ResourceManager.GetString("LogStandardPalette");
+        AddChoice(StandardId, standard, standard, () => ApplyTheme(list, FontWeights.Normal));
+
+        void AddChoice(string id, string name, object header, Action apply)
         {
             var item = new MenuItem
             {
-                Header = palette.Preview(), Tag = palette.Id, IsCheckable = true,
-                IsChecked = selected == palette, StaysOpenOnClick = true
+                Header = header, Tag = id, IsCheckable = true,
+                IsChecked = selectedId == id, StaysOpenOnClick = true
             };
-            AutomationProperties.SetName(item, palette.Name);
+            AutomationProperties.SetName(item, name);
             item.Click += (_, _) =>
             {
                 foreach (MenuItem other in menu.Items) other.IsChecked = other == item;
-                if (settings.Get(theme) == palette.Id) return;
-                settings.Set(theme, palette.Id);
-                palette.Apply(list);
+                if (settings.Get(theme) == id) return;
+                settings.Set(theme, id);
+                apply();
                 save();
             };
             menu.Items.Add(item);
+            if (item.IsChecked) apply();
         }
-        selected.Apply(list);
     }
 
     private static readonly string[] TextKeys =
         { "LogTextBrush", "LogTimeBrush", "LogStatusBrush", "LogAdvisoryBrush", "LogAttentionBrush" };
 
+    private static void ApplyTheme(ListView list, FontWeight attentionWeight)
+    {
+        list.Resources["LogBackgroundBrush"] = list.FindResource("BackgroundColor");
+        list.Resources["LogHoverBrush"] = list.FindResource("RaisedBackgroundColor");
+        list.Resources["LogSelectionBrush"] = list.FindResource("NavigationSelectionColor");
+        list.Resources["LogAttentionWeight"] = attentionWeight;
+        foreach (string key in TextKeys) list.Resources[key] = list.FindResource("ForegroundColor");
+    }
+
     private void Apply(ListView list)
     {
+        list.Resources["LogAttentionWeight"] = FontWeights.SemiBold;
         var background = AppThemeCatalog.Brush(Background);
         var hover = AppThemeCatalog.Brush(Hover);
         var selection = AppThemeCatalog.Brush(Selection);

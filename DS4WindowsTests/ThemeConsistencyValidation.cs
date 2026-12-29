@@ -123,6 +123,46 @@ internal static class ThemeConsistencyValidation
         }
     }
 
+    internal static void ValidatePageWidths(string theme, FrameworkElement profilesHost, ScrollViewer profiles)
+    {
+        var overview = new ControllerOverviewControl { DataContext = ControllerOverviewAudioTests.JoystickOverviewModel() };
+        CheckScroller(overview, (ScrollViewer)overview.FindName("overviewScroll"),
+            (Border)overview.FindName("overviewControllerCard"));
+
+        var audio = new AudioHapticsControl();
+        var audioScroll = (ScrollViewer)audio.FindName("audioHapticsScroll");
+        CheckScroller(audio, audioScroll, (FrameworkElement)audioScroll.Content);
+        CheckScroller(profilesHost, profiles, (FrameworkElement)profiles.Content);
+
+        var slots = new OutputSlotManagerControl();
+        Layout(slots, 1100, 780);
+        foreach (FrameworkElement item in ((Grid)slots.Content).Children)
+            CheckEdges(slots, item, slots.ActualWidth);
+
+        void CheckScroller(FrameworkElement host, ScrollViewer scroll, FrameworkElement content)
+        {
+            // Check both transitions so a disappearing scrollbar cannot leave its gutter behind.
+            foreach (int height in new[] { 2200, 160, 2200 })
+            {
+                Layout(host, 1100, height);
+                bool overflow = height == 160;
+                Assert.AreEqual(overflow ? Visibility.Visible : Visibility.Collapsed,
+                    scroll.ComputedVerticalScrollBarVisibility, $"{theme} {scroll.Name} at {height}");
+                var bar = (FrameworkElement)scroll.Template.FindName("PART_VerticalScrollBar", scroll);
+                double right = overflow ? bar.TranslatePoint(new Point(), scroll).X - 8 : scroll.ActualWidth;
+                CheckEdges(scroll, content, right);
+            }
+        }
+
+        void CheckEdges(FrameworkElement page, FrameworkElement content, double right)
+        {
+            string context = $"{theme} {page.GetType().Name} {page.Name} {content.Name} at {page.ActualHeight}";
+            double left = content.TranslatePoint(new Point(), page).X;
+            Assert.AreEqual(0, left, 0.1, context);
+            Assert.AreEqual(right, left + content.ActualWidth, 0.1, context);
+        }
+    }
+
     internal static void ValidateAudioHapticsTopEdge()
     {
         var page = new AudioHapticsControl();

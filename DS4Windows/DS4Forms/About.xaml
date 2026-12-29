@@ -113,7 +113,24 @@
                         <Grid>
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                             <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
-                                <WrapPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/>
+                                <DockPanel>
+                                    <Button x:Name="aboutCheckUpdates" DockPanel.Dock="Right" VerticalAlignment="Top"
+                                            Command="{Binding}" Content="{lex:Loc Strings:CheckForUpdates}"
+                                            Margin="0,0,0,6" Padding="16,9" FontSize="13" KeyboardNavigation.TabIndex="2">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource AboutLinkButton}">
+                                                <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsPortableLab}" Value="True">
+                                                        <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+                                                        <Setter Property="ToolTip" Value="{lex:Loc Strings:UpdateCheckUnavailableInLab}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <WrapPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/>
+                                </DockPanel>
                             </Border>
                             <ContentPresenter Grid.Row="1" x:Name="PART_SelectedContentHost"
                                               ContentSource="SelectedContent" Margin="0,16,0,0"/>

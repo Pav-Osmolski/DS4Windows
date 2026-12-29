@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Rechercher des mises à jour</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>La recherche de mises à jour est indisponible dans le laboratoire portable de manettes.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Rechercher des mises à jour</value>
   </data>
@@ -7369,5 +7375,6 @@ Le backup : </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choisissez ce qui se passe lorsque vous inclinez la manette vers le haut, le bas, la gauche ou la droite.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Palette de couleurs du journal</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Le journal utilise les couleurs du contraste élevé</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Couleurs de l’heure, de l’état, des avis et des messages qui demandent votre attention. Le choix est enregistré pour ce thème.</value></data>
 </root>

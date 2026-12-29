@@ -97,6 +97,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Update checks are unavailable in the portable controller lab.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Check For Update Now</value>
   </data>
@@ -9068,5 +9074,6 @@ X axis: {0}, Y axis: {1}</value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choose what happens when you tilt the controller up, down, left or right.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Log colour palette</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Log colours follow high contrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Time, status, advisory and attention colours. Your choice is saved for this theme.</value></data>
 </root>

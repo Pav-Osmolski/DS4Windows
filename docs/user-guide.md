@@ -69,6 +69,9 @@ choices for the controller cards apply when a controller is selected.
 The footer shows service state and the connected-controller count. Expand its
 activity area to read the complete message and use **Open log** for more detail.
 **Hotkeys** and **About** have separate shortcuts beside **Stop**.
+Select **About > Check for Updates** to run the same check available under
+**Settings > Updates & tools > Updates**. In the portable controller lab,
+update checks are disabled.
 
 In the #164 diagnostics build, **Restart** appears beside **Stop** for a
 selected controller with its own active virtual output and managed HidHide
@@ -780,12 +783,15 @@ DS4Windows remembers your choice for each theme. Until you choose a palette,
 
 The three dark themes offer Tokyo Night, Dracula and Catppuccin Mocha.
 Light and Paper offer Catppuccin Latte, Rosé Pine Dawn and Solarized Light.
+Choose **Standard** on any of these themes to restore the original log appearance.
+Timestamps and messages use the app’s text colour and regular font weight.
 **Follow Windows** uses the current Light or Dark choice. High contrast keeps
 its own colours.
 
-The four swatches represent timestamps, temporary status messages, advisories
-and messages that need attention. The last group also appears in bold. Changing
-the palette leaves log files, copied text and exports unchanged.
+For colour palettes, the four swatches represent timestamps, temporary status
+messages, advisories and messages that need attention. The last group also
+appears in bold. Changing the palette leaves log files, copied text and exports
+unchanged.
 
 **Verbose logging** is available directly on the Log page and stays in sync
 with the existing Settings control. Enable it, restart DS4Windows to include

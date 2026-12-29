@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Vyhledat aktualizace</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>V přenosné laboratoři ovladačů nelze vyhledávat aktualizace.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Hledat aktualizace</value>
   </data>
@@ -7342,5 +7348,6 @@ Zálohování : </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Vyberte, co se stane při naklonění ovladače nahoru, dolů, doleva nebo doprava.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta barev protokolu</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Barvy protokolu respektují vysoký kontrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standardní</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Barvy času, stavu, upozornění a zpráv vyžadujících pozornost. Volba se uloží pro tento motiv.</value></data>
 </root>

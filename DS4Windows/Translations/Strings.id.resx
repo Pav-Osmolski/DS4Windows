@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Periksa pembaruan</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Pemeriksaan pembaruan tidak tersedia di lab pengontrol portabel.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Pembaruan Sekarang</value>
   </data>
@@ -7365,5 +7371,6 @@ Untuk backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan saat pengontrol dimiringkan ke atas, bawah, kiri, atau kanan.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikuti kontras tinggi</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standar</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk waktu, status, pemberitahuan, dan pesan yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
 </root>

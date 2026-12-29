@@ -375,10 +375,11 @@
         </Border>
 
         <ScrollViewer x:Name="overviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Style="{DynamicResource BridgePageScrollViewerStyle}"
                       AllowDrop="True" PreviewDragEnter="OverviewCards_DragOver" PreviewDragOver="OverviewCards_DragOver"
                       PreviewDragLeave="OverviewCards_DragLeave" PreviewDrop="OverviewCards_Drop"
                       Visibility="{Binding HasSelectedController, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <StackPanel Margin="0,0,8,2">
+            <StackPanel Margin="0,0,0,2">
                 <local:AudioDeviceNotice Slot="{Binding SelectedController.DevIndex, FallbackValue=-1}" />
                 <Border x:Name="overviewControllerCard" Style="{StaticResource OverviewCardStyle}" Margin="0,0,0,12">
                     <StackPanel>

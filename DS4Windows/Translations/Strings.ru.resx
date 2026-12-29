@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Проверка обновлений недоступна в портативной лаборатории контроллеров.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Проверка обновлений</value>
   </data>
@@ -7383,5 +7389,6 @@
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Выберите действия при наклоне контроллера вверх, вниз, влево или вправо.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Палитра журнала</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Журнал использует цвета высокой контрастности</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Стандартная</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Цвета времени, состояния, уведомлений и сообщений, требующих внимания. Выбор сохраняется для этой темы.</value></data>
 </root>

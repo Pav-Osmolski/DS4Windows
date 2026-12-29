@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Im portablen Controller-Labor ist die Suche nach Updates nicht verfügbar.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Jetzt nach Updates suchen</value>
   </data>
@@ -7344,5 +7350,6 @@ Das Backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Lege fest, was passiert, wenn du den Controller nach oben, unten, links oder rechts neigst.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Farbpalette für das Protokoll</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Das Protokoll verwendet die Kontrastfarben</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Farben für Uhrzeit, Status, Hinweise und wichtige Meldungen. Die Auswahl wird für dieses Design gespeichert.</value></data>
 </root>

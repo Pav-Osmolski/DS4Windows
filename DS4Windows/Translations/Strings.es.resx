@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>La búsqueda de actualizaciones no está disponible en el laboratorio portátil de mandos.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Buscar actualizaciones</value>
   </data>
@@ -7345,5 +7351,6 @@ El backup: </value>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Elige qué ocurre al inclinar el mando hacia arriba, abajo, la izquierda o la derecha.</value></data>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta de colores del registro</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>El registro usa los colores de alto contraste</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Estándar</value></data>
   <data name="LogPaletteLegend" xml:space="preserve"><value>Colores para la hora, el estado, los avisos y los mensajes que requieren atención. La selección se guarda para este tema.</value></data>
 </root>
