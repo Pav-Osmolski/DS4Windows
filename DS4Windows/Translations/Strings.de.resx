@@ -7010,6 +7010,7 @@ Das Backup: </value>
     <value>In der Liste bearbeiten</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Controller-Mikrofon an Windows weiterleiten</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows leitet das Mikrofonsignal dieses Controllers an Windows weiter.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Der Mikrofonendpunkt DS4Windows ist in Windows geöffnet.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Wählen Sie für die direkte USB-Nutzung das physische DualSense Mikrofon unter Eingabe in den Windows Sound-Einstellungen aus.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows verwendet vier Kanäle für USB DualSense Audio. Die vorderen Kanäle tragen Sound und die hinteren Kanäle tragen native Haptics.</value></data>

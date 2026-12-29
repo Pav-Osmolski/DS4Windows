@@ -160,6 +160,12 @@ namespace DS4WinWPF.DS4Forms
             overviewStatusRefreshTimer.Tick += (sender, e) =>
             {
                 mainWinVM.RefreshRuntimeState(App.rootHub);
+                if (conLvViewModel != null)
+                {
+                    foreach (var card in conLvViewModel.GetControllerSnapshot())
+                        card.UpdateMicrophoneForwarding(
+                            App.rootHub?.IsControllerMicrophoneForwarding(card.DevIndex, card.Device) == true);
+                }
                 RefreshBanners();
                 RefreshRestartTarget();
                 RefreshSwitch2JoyConManualRows();

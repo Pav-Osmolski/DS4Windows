@@ -7035,6 +7035,7 @@ Varmuuskopiointi : </value>
     <value>Muokkaa luettelossa</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Välitä peliohjaimen mikrofoniin tuleva ääni Windowsiin</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows välittää tämän ohjaimen mikrofonin äänen Windowsiin.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonin päätepiste DS4Windows on avoinna Windows -muodossa.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Suoraan USB-käyttöön valitse fyysinen DualSense mikrofoni Windows Äänen asetusten Sisääntulo -kohdassa.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows käyttää neljää kanavaa USB DualSense -ääniin. Edessä olevat kanavat sisältävät äänen ja takana olevat kanavat sisältävät alkuperäisen haptikon.</value></data>

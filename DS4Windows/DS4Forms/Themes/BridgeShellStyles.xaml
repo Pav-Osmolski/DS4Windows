@@ -14,6 +14,44 @@
 
     <BitmapImage x:Key="SidebarBrandIcon" UriSource="/DS4Windows;component/Resources/Branding/blue-tile.png" />
 
+    <!-- The connection mask is shared by the controller card and the smaller sidebar. -->
+    <DrawingImage x:Key="BridgeBluetoothImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
+                <GeometryDrawing Geometry="M4,4 L14,13 9,17 9,1 14,5 4,14">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="Black" Thickness="1.8" LineJoin="Round" StartLineCap="Round" EndLineCap="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="BridgeForwardingMicrophoneStyle" TargetType="Image">
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="Source">
+            <Setter.Value>
+                <DrawingImage>
+                    <DrawingImage.Drawing>
+                        <DrawingGroup>
+                            <GeometryDrawing Brush="Transparent" Geometry="M0,0 H18 V18 H0 Z" />
+                            <GeometryDrawing Brush="{DynamicResource SuccessColor}"
+                                             Geometry="M6.25,4.25 A2.75,2.75 0 0 1 11.75,4.25 V8 A2.75,2.75 0 0 1 6.25,8 Z" />
+                            <GeometryDrawing Geometry="M3.5,8 A5.5,5.5 0 0 0 14.5,8 M9,13.5 V16 M6.5,16 H11.5">
+                                <GeometryDrawing.Pen>
+                                    <Pen Brush="{DynamicResource SuccessColor}" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" />
+                                </GeometryDrawing.Pen>
+                            </GeometryDrawing>
+                        </DrawingGroup>
+                    </DrawingImage.Drawing>
+                </DrawingImage>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="BridgeCardStyle" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />

@@ -7011,6 +7011,7 @@ och backup: </value>
     <value>Redigera i listan</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Vidarebefordra handkontrollens mikrofon till Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows vidarebefordrar ljudet från den här handkontrollens mikrofon till Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonändpunkten DS4Windows är öppen i Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>För direkt USB-användning väljer du den fysiska DualSense mikrofonen under Inmatning i Windows Ljudinställningar.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows använder fyra kanaler för USB DualSense-ljud. De främre kanalerna bär ljud och de bakre kanalerna bär inbyggd haptik.</value></data>

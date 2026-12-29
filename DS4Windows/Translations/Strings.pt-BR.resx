@@ -7040,6 +7040,7 @@ Backup: </value>
     <value>Editar na Lista</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Encaminhar o microfone do controle para o Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>O DS4Windows está enviando o áudio do microfone deste controle para o Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>A entrada de microfone do DS4Windows está aberta no Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Para usar diretamente via USB, selecione o microfone físico do DualSense na seção Entrada das configurações de som do Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>O Windows usa quatro canais para o áudio USB do DualSense. Os canais frontais transmitem o som, e os traseiros, o feedback háptico nativo.</value></data>

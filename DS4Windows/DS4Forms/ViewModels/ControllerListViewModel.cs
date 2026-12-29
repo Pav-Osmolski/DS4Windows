@@ -529,13 +529,27 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 device.DeviceType is InputDeviceType.JoyConL or InputDeviceType.JoyConR ? fallback : Switch2JoyConHoldMode.Vertical;
         }
 
-        public string StatusSource
+        public bool MicrophoneForwarding { get; private set; }
+        public event EventHandler MicrophoneForwardingChanged;
+
+        internal void UpdateMicrophoneForwarding(bool active)
+        {
+            if (MicrophoneForwarding == active) return;
+            MicrophoneForwarding = active;
+            MicrophoneForwardingChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public ImageSource StatusSource
         {
             get
             {
-                string imgName = (string)App.Current.FindResource(device.ConnectionType == ConnectionType.USB ? "UsbImg" : "BtImg");
-                string source = $"{Global.RESOURCES_PREFIX}/{imgName}";
-                return source;
+                if (device.ConnectionType == ConnectionType.BT)
+                    return (DrawingImage)App.Current.FindResource("BridgeBluetoothImage");
+
+                string key = device.ConnectionType == ConnectionType.USB ? "UsbImg" : "BtImg";
+                string name = (string)App.Current.FindResource(key);
+                return new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri($"pack://application:,,,{Global.RESOURCES_PREFIX}/{name}"));
             }
         }
 

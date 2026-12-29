@@ -7035,6 +7035,7 @@ backup için: </value>
     <value>Listede düzenle</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Kumanda mikrofonunu Windows’a yönlendir</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows bu kontrolcünün mikrofon sesini Windows’a iletiyor.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonun DS4Windows son noktası Windows olarak açılır.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Doğrudan USB kullanımı için Windows Ses ayarlarında Giriş altında fiziksel DualSense mikrofonu seçin.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows USB DualSense ses için dört kanal kullanır. Ön kanallar ses taşıyor ve arka kanallar yerli haptikler taşıyor.</value></data>

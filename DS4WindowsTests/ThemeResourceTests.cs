@@ -1060,7 +1060,8 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
-            Assert.AreEqual(366, renderedFiles.Count);
+            // Includes microphone, connection and audio description previews for all six palettes.
+            Assert.AreEqual(372, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

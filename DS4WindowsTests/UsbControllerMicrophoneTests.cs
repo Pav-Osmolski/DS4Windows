@@ -195,6 +195,80 @@ public class UsbControllerMicrophoneTests
 
     [TestMethod]
     [DoNotParallelize]
+    [DataRow(InputDeviceType.DS4, 0x05C4)]
+    [DataRow(InputDeviceType.DS4, 0x09CC)]
+    [DataRow(InputDeviceType.DualSense, 0x0CE6)]
+    [DataRow(InputDeviceType.DualSense, 0x0DF2)]
+    public void UsbActivityFollowsLiveCaptureAndStopsOnRetirement(InputDeviceType type, int pid)
+    {
+        var previousHub = Program.rootHub;
+        bool enabled = Global.DualSenseEnableMicrophonePassthrough[0];
+        byte volume = Global.DualSenseMicrophoneVolume[0];
+        byte suppression = Global.DualSenseMicrophoneNoiseSuppression[0];
+        var source = new TestDevice(type, ConnectionType.USB, 0x054C, pid);
+        var owner = new ViiperOutDevice(OutContType.ViiperDualSense, ViiperVirtualDeviceType.DualSense);
+        var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+        hub.running = true;
+        hub.DS4Controllers = new DS4Device[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        hub.DS4Controllers[0] = source;
+        hub.outputDevices = new OutputDevice[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        hub.outputDevices[0] = owner;
+        // Stand in for WASAPI only. Use the real USB queue, writer and activity checks.
+        var bridge = (UsbControllerMicrophoneBridge)RuntimeHelpers.GetUninitializedObject(typeof(UsbControllerMicrophoneBridge));
+        const System.Reflection.BindingFlags fields = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        void Set(object obj, string name, object value) => obj.GetType().GetField(name, fields).SetValue(obj, value);
+        using var wire = new MemoryStream();
+        var lifetime = new ViiperVirtualDeviceLifetime(2, "1", 2,
+            (_, _) => { }, (_, _) => { }, _ => { }, () => { });
+        using var stream = new ViiperDeviceStream(wire, wire, lifetime);
+        bool Live() => hub.IsControllerMicrophoneForwarding(0, source);
+        try
+        {
+            Program.rootHub = hub;
+            Global.DualSenseEnableMicrophonePassthrough[0] = true;
+            Global.DualSenseMicrophoneVolume[0] = 255;
+            Global.DualSenseMicrophoneNoiseSuppression[0] = 0;
+            Set(owner, "connected", true);
+            Set(owner, "writerStopRequested", false);
+            Set(owner, "lastInputDeviceIndex", 0);
+            Set(owner, "activeStreamSupportsMicrophone", true);
+            Set(owner, "activeStreamUsesFramedProtocol", true);
+            Set(owner, "activeStreamFrameVersion", (byte)5);
+            Set(owner, "virtualMicrophoneInterfaceActive", 1);
+            Set(owner, "deviceStream", stream);
+            Set(bridge, "owner", owner);
+            Set(bridge, "<Source>k__BackingField", source);
+            Set(bridge, "status", (int)ControllerRuntimeLaneState.Ready);
+            Set(owner, "usbMicrophoneBridge", bridge);
+            // Silence from a live mic is still forwarding, unlike muted keepalives.
+            Assert.IsTrue(owner.TryQueueUsbMicrophonePcm(source, 0, owner.RuntimeFeedbackGeneration,
+                owner.UsbMicrophoneRouteGeneration, new short[480]));
+            Assert.IsFalse(Live(), "A queued packet alone is not proof of delivery");
+            Assert.IsTrue((bool)typeof(ViiperOutDevice).GetMethod("TryWritePreparedMicrophoneFromWriter", fields)
+                .Invoke(owner, new object[] { 0L }));
+            Assert.IsTrue(Live());
+            Set(bridge, "status", (int)ControllerRuntimeLaneState.Unavailable);
+            Assert.IsFalse(Live());
+            Set(bridge, "status", (int)ControllerRuntimeLaneState.Ready);
+            Set(bridge, "retired", true);
+            Assert.IsFalse(Live());
+            Set(bridge, "retired", false);
+            owner.ClearUsbMicrophonePending(source, 0, owner.RuntimeFeedbackGeneration, owner.UsbMicrophoneRouteGeneration);
+            Assert.IsFalse(Live());
+        }
+        finally
+        {
+            Set(owner, "connected", false);
+            Set(owner, "usbMicrophoneBridge", null);
+            Program.rootHub = previousHub;
+            Global.DualSenseEnableMicrophonePassthrough[0] = enabled;
+            Global.DualSenseMicrophoneVolume[0] = volume;
+            Global.DualSenseMicrophoneNoiseSuppression[0] = suppression;
+        }
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
     public void UsbMuteSilencesPackedPcmAndClearsOldPacketsOnUnmute()
     {
         var previousHub = Program.rootHub;

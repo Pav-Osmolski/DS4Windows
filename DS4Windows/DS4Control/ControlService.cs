@@ -3921,6 +3921,24 @@ namespace DS4Windows
             }
         }
 
+        // A UI snapshot only. The normal sidecar lookup holds its lock across
+        // Connect/Disconnect, which must never block the UI's polling timer.
+        internal bool IsControllerMicrophoneForwarding(int index, DS4Device device)
+        {
+            if (!Volatile.Read(ref running) || (uint)index >= MAX_DS4_CONTROLLER_COUNT ||
+                device == null || !ReferenceEquals(Volatile.Read(ref DS4Controllers[index]), device) ||
+                device.IsRemoving || device.IsRemoved || device.IsDisconnecting ||
+                !Global.DualSenseEnableMicrophonePassthrough[index] ||
+                Global.DualSenseMicrophoneVolume[index] == 0)
+                return false;
+
+            var owner = Volatile.Read(ref outputDevices[index]) as ViiperOutDevice;
+            if (owner == null || !PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(owner.OutputType))
+                owner = Volatile.Read(ref playStationFeatureOutputDevices[index]);
+
+            return owner?.IsMicrophoneForwarding(index, device) == true;
+        }
+
         internal OutContType GetPlayStationFeatureOutputType(int index)
         {
             return GetPlayStationFeatureOutput(index)?.OutputType ??

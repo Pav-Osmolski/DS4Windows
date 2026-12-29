@@ -7040,6 +7040,7 @@ De backup: </value>
     <value>Bewerken in de lijst</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Controllermicrofoon doorsturen naar Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows stuurt het microfoongeluid van deze controller door naar Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Het microfoonendpunt DS4Windows is geopend in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Voor direct USB-gebruik selecteert u de fysieke microfoon DualSense onder Invoer in Windows Geluidsinstellingen.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows maakt gebruik van vier kanalen voor USB DualSense audio. De voorkanalen dragen geluid en de achterkanalen dragen native haptics.</value></data>

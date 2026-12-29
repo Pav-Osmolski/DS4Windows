@@ -7179,6 +7179,7 @@
     <value>在列表中编辑</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>将手柄麦克风转发到 Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows 正在将此控制器的麦克风音频转发到 Windows。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows 麦克风终端在 Windows 中打开。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>要直接使用 USB,请在 Windows 音频设置中的输入中选择物理 DualSense 麦克风。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows 为 USB DualSense 音频使用四个声道。前两个声道传输声音，后两个声道传输原生触觉反馈。</value></data>

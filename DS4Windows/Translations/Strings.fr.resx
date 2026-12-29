@@ -7035,6 +7035,7 @@ Le backup : </value>
     <value>Modifier dans la liste</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Transférer le micro de la manette vers Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows transmet le son du microphone de cette manette à Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Le point final du microphone DS4Windows est ouvert en Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Pour une utilisation directe par USB, sélectionnez le microphone DualSense physique sous Entrée dans les paramètres de son Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows utilise quatre canaux pour l'audio USB DualSense. Les canaux avant portent du son et les canaux arrière portent des haptics natifs.</value></data>

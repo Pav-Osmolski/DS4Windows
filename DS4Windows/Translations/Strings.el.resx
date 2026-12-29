@@ -7037,6 +7037,7 @@ Example: whyme_DS4Windows</value>
     <value>Επεξεργασία στη λίστα</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Προώθηση μικροφώνου χειριστηρίου στα Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>Το DS4Windows προωθεί τον ήχο από το μικρόφωνο αυτού του χειριστηρίου στα Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Το σημείο τερματισμού του μικροφώνου DS4Windows είναι ανοιχτό σε Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Για άμεση χρήση USB, επιλέξτε το φυσικό μικρόφωνο DualSense στην ενότητα Εισαγωγή στις ρυθμίσεις ήχου Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Το Windows χρησιμοποιεί τέσσερα κανάλια για τον ήχο USB DualSense. Τα μπροστινά κανάλια μεταφέρουν ήχο και τα πίσω κανάλια μεταφέρουν εγγενή χαπτική.</value></data>

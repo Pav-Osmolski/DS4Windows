@@ -7016,6 +7016,7 @@ Backup : </value>
     <value>تحرير في القائمة</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>تمرير ميكروفون وحدة التحكم إلى Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>يمرّر DS4Windows صوت ميكروفون وحدة التحكم هذه إلى Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>يتم فتح نقطة نهاية ميكروفون DS4Windows في Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>للاستخدام المباشر لـ USB ، قم بتحديد ميكروفون DualSense المادي في إعدادات الصوت في Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>يستخدم Windows أربع قنوات لصوت DualSense عبر USB. تنقل القناتان الأماميتان الصوت، وتنقل القناتان الخلفيتان التأثيرات اللمسية الأصلية.</value></data>

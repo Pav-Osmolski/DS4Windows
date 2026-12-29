@@ -7012,6 +7012,7 @@ Backup : </value>
     <value>リストで編集</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>コントローラーのマイクを Windows に転送</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows はこのコントローラーのマイク音声を Windows に転送しています。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows マイクのエンドポイントは Windows で開きます。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>直接USBを使用するには、物理マイク DualSense を Windows 音声設定の入力で選択します。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows は、USB DualSense オーディオに 4 つのチャンネルを使用します。前面のチャンネルは音を持ち、後ろのチャンネルはネイティブなハプティックを持ちます。</value></data>

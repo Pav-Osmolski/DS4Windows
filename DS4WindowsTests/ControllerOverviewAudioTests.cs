@@ -507,6 +507,45 @@ public sealed class ControllerOverviewAudioTests
 
     // Called on the existing theme test's STA. There can be only one WPF
     // Application per process, so do not create a competing test app/window.
+    internal static void RenderMicrophoneIndicators(AppThemeChoice theme, FrameworkElement connection,
+        string directory, List<string> images)
+    {
+        var controller = new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.BT, sony: true);
+        var model = Model(controller, "Default");
+        model.SelectedController.UpdateMicrophoneForwarding(true);
+        var overview = new ControllerOverviewControl { DataContext = model };
+        overview.Layout = overview.Layout with { ShowLevels = true, ShowWindowsAudioOutput = true };
+        overview.SetResourceReference(Control.ForegroundProperty, "ForegroundColor");
+        ThemeConsistencyValidation.Layout(overview, 1100, 950);
+        overview.ApplyWindowsAudioOutput(new("Speakers (Focusrite USB Audio)", 0, -1));
+        overview.UpdateLayout();
+        var badge = (Border)overview.FindName("overviewMicrophoneBadge");
+        var portrait = (Border)overview.FindName("overviewControllerPortrait");
+        var levels = (Border)overview.FindName("overviewLevelsCard");
+        Assert.AreEqual(Visibility.Visible, badge.Visibility);
+        Assert.IsTrue(levels.ActualWidth > 0);
+        var preview = new DrawingVisual();
+        using (var drawing = preview.RenderOpen())
+        {
+            drawing.DrawRectangle((Brush)Application.Current.FindResource("CardBackgroundColor"), null, new Rect(0, 0, 390, 170));
+            void Draw(Visual visual, Rect rect, double x, double y)
+            {
+                var brush = new VisualBrush(visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = rect };
+                drawing.DrawRectangle(brush, null, new Rect(x, y, rect.Width, rect.Height));
+            }
+            Draw((Visual)portrait.Parent, new Rect(0, 0, 104, 66), 8, 8);
+            Draw((Visual)connection.Parent, new Rect(0, 0, 185, 19), 128, 30);
+            Draw(levels, new Rect(0, 0, 374, 76), 8, 84);
+        }
+        var bitmap = new RenderTargetBitmap(780, 340, 192, 192, PixelFormats.Pbgra32);
+        bitmap.Render(preview);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(bitmap));
+        string path = Path.Combine(directory, $"microphone-indicators-{theme}.png");
+        using (var stream = File.Create(path)) png.Save(stream);
+        images.Add(path);
+    }
+
     internal static void ValidateRenderedOverview(ControllerOverviewControl overview,
         string resultsDirectory, List<string> renderedFiles)
     {
@@ -534,6 +573,28 @@ public sealed class ControllerOverviewAudioTests
             };
             themedOverview.DataContext = Model(protectedController);
             ThemeConsistencyValidation.Layout(themedOverview, 1100, 950);
+            var portrait = (Border)themedOverview.FindName("overviewControllerPortrait");
+            var badge = (Border)themedOverview.FindName("overviewMicrophoneBadge");
+            var microphoneIcon = (Image)themedOverview.FindName("overviewMicrophoneIndicator");
+            var controller = ((MainWindowsViewModel)themedOverview.DataContext).SelectedController;
+            Assert.AreEqual(Visibility.Collapsed, badge.Visibility);
+            var originalSize = portrait.RenderSize;
+            controller.UpdateMicrophoneForwarding(true);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Visible, badge.Visibility);
+            Assert.IsInstanceOfType<DrawingImage>(microphoneIcon.Source);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(microphoneIcon)));
+            Assert.AreEqual(microphoneIcon.ToolTip, System.Windows.Automation.AutomationProperties.GetName(microphoneIcon));
+            Assert.AreEqual(originalSize, portrait.RenderSize);
+            var badgeOrigin = badge.TranslatePoint(new Point(), portrait);
+            Assert.AreEqual(3d, badgeOrigin.Y, 0.1);
+            Assert.AreEqual(3d, portrait.ActualWidth - badgeOrigin.X - badge.ActualWidth, 0.1);
+            controller.UpdateMicrophoneForwarding(false);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Collapsed, badge.Visibility);
+            Assert.IsInstanceOfType<DrawingImage>(Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.BT, sony: true))
+                .SelectedController.StatusSource);
+            Assert.IsInstanceOfType<BitmapImage>(controller.StatusSource);
             var inputGap = (TextBlock)themedOverview.FindName("overviewRecentInputGap");
             var openInputTip = typeof(ControllerOverviewControl).GetMethod("OverviewInputRate_ToolTipOpening",
                 BindingFlags.Instance | BindingFlags.NonPublic)!;
@@ -822,6 +883,12 @@ public sealed class ControllerOverviewAudioTests
             themedOverview.ApplyWindowsAudioOutput(new("Desktop headphones", 0, -1));
             themedOverview.UpdateLayout();
             var routeHelp = (TextBlock)themedOverview.FindName("windowsAudioRouteHelp");
+            var route = (TextBlock)themedOverview.FindName("windowsAudioOutputText");
+            var audioDescription = (TextBlock)themedOverview.FindName("controllerAudioDescription");
+            Assert.AreEqual(audioDescription.FontSize, route.FontSize);
+            Assert.AreEqual(audioDescription.Margin.Top, route.Margin.Top + ((FrameworkElement)route.Parent).Margin.Top);
+            Assert.AreEqual(11d, route.FontSize);
+            Assert.AreEqual(3d, route.Margin.Top);
             Assert.AreEqual(Visibility.Collapsed, routeHelp.Visibility);
             themedOverview.ApplyWindowsAudioOutput(new("DS4Windows Controller 1 Audio", 4, 0));
             themedOverview.Measure(new Size(1100, 950));

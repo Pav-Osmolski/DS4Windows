@@ -90,6 +90,13 @@
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
 
+        <Style x:Key="OverviewAudioDescriptionStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedForegroundColor}" />
+        </Style>
+
         <Style x:Key="OverviewSpeakerPanelStyle" TargetType="Grid">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="IsEnabled" Value="True" />
@@ -402,6 +409,13 @@
                                 </Border.Style>
                                 <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform"
                                        MaxHeight="50" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
+                            <Border x:Name="overviewMicrophoneBadge" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="0,3,15,0" CornerRadius="9" Background="{DynamicResource RaisedBackgroundColor}"
+                                    Visibility="{Binding SelectedController.MicrophoneForwarding, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                                <Image x:Name="overviewMicrophoneIndicator" Style="{DynamicResource BridgeForwardingMicrophoneStyle}"
+                                       ToolTip="{lex:Loc Strings:ControllerMicrophoneForwarding}"
+                                       AutomationProperties.Name="{lex:Loc Strings:ControllerMicrophoneForwarding}" />
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,0,12,0">
                                 <TextBlock Text="{Binding SelectedControllerNumber}" Style="{StaticResource OverviewEyebrowStyle}" />
@@ -755,11 +769,10 @@
                                         <TextBlock DockPanel.Dock="Left" Style="{StaticResource OverviewCardGlyphStyle}" Text="&#xE767;" />
                                         <TextBlock Text="{Binding SelectedController.ControllerAudioHeader}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     </DockPanel>
-                                    <TextBlock Grid.Row="1"
+                                    <TextBlock x:Name="controllerAudioDescription" Grid.Row="1"
                                                Text="{Binding SelectedController.ControllerAudioDescription}"
-                                               Margin="0,3,0,13" FontSize="11" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource MutedForegroundColor}" />
-                                    <StackPanel Grid.Row="2">
+                                               Style="{StaticResource OverviewAudioDescriptionStyle}" />
+                                    <StackPanel Grid.Row="2" Margin="0,13,0,0">
                                         <TextBlock Text="{lex:Loc Strings:OverviewDirectUsbSpeakerHelp}" Margin="0,0,0,10"
                                                    FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}"
                                                    Visibility="{Binding SelectedControllerShowsDirectUsbAudioHelp, Converter={StaticResource BooleanToVisibilityConverter}}" />
@@ -905,9 +918,9 @@
                                     <TextBlock DockPanel.Dock="Left" Style="{StaticResource OverviewCardGlyphStyle}" Text="&#xE9E9;" />
                                     <TextBlock Text="{lex:Loc Strings:OverviewLevelsProcessing}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
                                 </DockPanel>
-                                <StackPanel x:Name="windowsAudioRoute" Margin="0,13,0,0" Visibility="Collapsed">
-                                    <TextBlock x:Name="windowsAudioOutputText" TextWrapping="Wrap" Foreground="{DynamicResource MutedForegroundColor}" />
-                                    <TextBlock x:Name="windowsAudioRouteHelp" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"
+                                <StackPanel x:Name="windowsAudioRoute" Visibility="Collapsed">
+                                    <TextBlock x:Name="windowsAudioOutputText" Style="{StaticResource OverviewAudioDescriptionStyle}" />
+                                    <TextBlock x:Name="windowsAudioRouteHelp" Style="{StaticResource OverviewAudioDescriptionStyle}" Margin="0,4,0,0" Visibility="Collapsed"
                                                Foreground="{DynamicResource WarningColor}" />
                                 </StackPanel>
                                 <StackPanel>

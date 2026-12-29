@@ -7011,6 +7011,7 @@
     <value>עריכה ברשימה</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>העברת מיקרופון הבקר אל Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows מעביר את השמע מהמיקרופון של בקר זה אל Windows.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>נקודת הקצה של המיקרופון DS4Windows פתוחה ב Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>לשימוש ישיר ב-USB, בחר את המיקרופון הפיזי DualSense תחת כניסה בהגדרות הקול Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows משתמש בארבעה ערוצים עבור אודיו USB DualSense. הערוצים הקדמיים נושאים צליל והערוצים האחוריים נושאים אפקטיקה מקורית.</value></data>
