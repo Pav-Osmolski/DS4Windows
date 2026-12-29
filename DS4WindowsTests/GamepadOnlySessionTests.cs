@@ -47,6 +47,10 @@ public class GamepadOnlySessionTests
             Assert.IsFalse(PlaybackRestartPolicy.Eligible(true, false, output.IsGamepadOnly, type, 1, 0));
             Assert.IsTrue(output.CanRestartWithSameInterfaces);
             Assert.IsTrue(output.CanAdoptUnboundOutput(0));
+            Assert.IsFalse(output.CanProvideDirectSpeakerPcm);
+            Assert.AreEqual(DirectSpeakerRouteDecision.Loopback, DualSenseAudioPassthrough.DecideDirectSpeakerRoute(
+                null, output.CanProvideDirectSpeakerPcm, output.SupportsDirectSpeakerPcm,
+                DirectSpeakerEndpointOwnership.Unresolved));
             // The explicitly selected PC playback device still reaches the physical speaker.
             Assert.AreEqual(DirectSpeakerRouteDecision.Loopback, DualSenseAudioPassthrough.DecideDirectSpeakerRoute(
                 "Focusrite", output.CanProvideDirectSpeakerPcm, output.SupportsDirectSpeakerPcm,
@@ -73,6 +77,7 @@ public class GamepadOnlySessionTests
             Assert.IsFalse(output.IsGamepadOnlySession);
             Assert.IsFalse(output.IsGamepadOnly);
             Assert.IsTrue(output.NegotiatesHapticsConverter);
+            Assert.IsTrue(output.CanProvideDirectSpeakerPcm);
             Assert.IsTrue(output.CanRestartWithSameInterfaces);
         }
     }

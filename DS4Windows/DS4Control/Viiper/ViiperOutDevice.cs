@@ -1036,7 +1036,7 @@ namespace DS4Windows
         }
 
         internal bool CanProvideDirectSpeakerPcm =>
-            GetVirtualSpeakerPcmSampleRate(viiperType) > 0;
+            !IsGamepadOnlySession && GetVirtualSpeakerPcmSampleRate(viiperType) > 0;
 
         internal int DirectSpeakerPcmSampleRate =>
             SupportsDirectSpeakerPcm ?
