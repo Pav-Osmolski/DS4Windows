@@ -106,6 +106,39 @@ public class DualSenseBluetoothNativeCadenceTests
     }
 
     [TestMethod]
+    [DataRow(true, 0, true, false, true)]
+    [DataRow(true, -1, true, false, false)]
+    [DataRow(false, 0, true, false, false)]
+    [DataRow(true, 0, false, false, false)]
+    [DataRow(true, 0, true, true, false)]
+    public void MediaGuardReservesOnlyReadyCarrierWithoutLivelockOrClaim(
+        bool enabled, int offset, bool ready, bool deferred, bool expected)
+    {
+        using var fixture = new Fixture(nativeCommandRateHz: 500);
+        if (ready) fixture.QueueSpeakerReports(8);
+        fixture.ReceiveNativeCommand(Trigger(1));
+        object host = GetHost(fixture);
+        Type type = host.GetType();
+        type.GetField("primeRequired", Private).SetValue(host, false);
+        type.GetField("reserveMedia", Private).SetValue(host, enabled);
+        type.GetField("nativeCommandCreditAvailable", Private).SetValue(host, true);
+        var clock = new DualSenseV5NativePresentationScheduler(Stopwatch.Frequency);
+        clock.Start(Stopwatch.Frequency);
+        clock.AdvanceAfterSend(Stopwatch.Frequency);
+        long due = clock.NextDeadlineQpc;
+        long now = due - BluetoothDeliveryDiagnostics.GuardTicks + offset;
+        if (deferred) type.GetField("rearHapticsDeferralDeadlineQpc", Private).SetValue(host, due);
+        bool piggyback = (bool)type.GetMethod("MustPiggybackControllerStateLocked", Private)
+            .Invoke(host, new object[] { clock, 0, now });
+        long wake = (long)type.GetMethod("SelectV5PresentationWakeDeadlineLocked", Private)
+            .Invoke(host, new object[] { now, due });
+        Assert.AreEqual(expected, piggyback);
+        Assert.AreEqual(expected ? due : now, wake);
+        Assert.AreEqual(due, clock.NextDeadlineQpc);
+        Assert.AreEqual((31, 1, 1, 0L), fixture.NativeOwnershipSnapshot());
+    }
+
+    [TestMethod]
     [DataRow(200, 9, 6, true)]
     [DataRow(200, 10, 10, true)]
     [DataRow(200, 12, 10, true)]

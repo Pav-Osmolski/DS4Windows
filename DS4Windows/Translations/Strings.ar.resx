@@ -7342,4 +7342,7 @@ Backup : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>حدّد مدة الدوران السريع.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>تجاهل التغيرات الطفيفة في الزاوية أثناء الدوران.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>اختر ما يحدث عند إمالة وحدة التحكم لأعلى أو لأسفل أو لليسار أو لليمين.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>لوحة ألوان السجل</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>تتبع ألوان السجل إعدادات التباين العالي</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>ألوان الوقت والحالة والتنبيهات والرسائل التي تتطلب الانتباه. يُحفظ اختيارك لهذا النسق.</value></data>
 </root>

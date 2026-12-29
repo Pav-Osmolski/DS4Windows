@@ -12,7 +12,7 @@ namespace DS4Windows;
 internal sealed unsafe class HapticsTimingBridge
 {
     private const string MapVariable = "DS4W_HAPTICS164_MAP";
-    private const int Capacity = 1 << 17;
+    private const int Capacity = 1 << 18; // Include heavy native writes and the post-override tail.
     private const int HeaderBytes = 32;
     private static readonly int RowBytes = sizeof(Entry);
     private static readonly int MapBytes = HeaderBytes + Capacity * RowBytes;

@@ -7361,4 +7361,7 @@ Varmuuskopiointi : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Aseta nopean käännöksen kesto.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ohita pienet kulmamuutokset käännöksen aikana.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Valitse, mitä tapahtuu, kun kallistat ohjainta ylös, alas, vasemmalle tai oikealle.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Lokin väripaletti</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Loki käyttää suuren kontrastin värejä</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Ajan, tilan, ilmoitusten ja huomiota vaativien viestien värit. Valinta tallennetaan tälle teemalle.</value></data>
 </root>

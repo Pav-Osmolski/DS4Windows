@@ -49,7 +49,7 @@ namespace DS4Windows
         private ControllerSupportFamily manuallyDisabledSupport;
         internal volatile bool AutomaticallyEnableControllerSupport;
         // Switch 2 discovery is independent of the original Switch HID switches.
-        internal volatile bool Switch2BluetoothDiscoveryEnabled = true;
+        internal volatile bool Switch2BluetoothDiscoveryEnabled;
         internal volatile BluetoothIdleShutdownPreference BluetoothIdleShutdown = new();
         internal event Action<ControllerSupportFamily> SupportChanged;
 

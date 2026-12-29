@@ -200,6 +200,12 @@ namespace DS4WinWPF.DS4Forms
             logvm = new LogViewModel(App.rootHub);
             //logListView.ItemsSource = logvm.LogItems;
             logListView.DataContext = logvm;
+            if (Application.Current is App application)
+            {
+                RefreshLogPalette(application, EventArgs.Empty);
+                application.ThemeChanged += RefreshLogPalette;
+                Closed += (_, _) => application.ThemeChanged -= RefreshLogPalette;
+            }
             footerControl.HotkeysRequested += (_, _) => ShowAbout(true);
             footerControl.AboutRequested += (_, _) => ShowAbout(false);
             footerControl.RestartRequested += RestartOutput_Click;
@@ -2084,6 +2090,18 @@ Suspend support not enabled.", true);
             {
                 item.RequestDisconnect();
             }
+        }
+
+        private void RefreshLogPalette(object sender, EventArgs args)
+        {
+            if (TryFindResource("ResolvedAppTheme") is not AppThemeChoice theme) return;
+            logPaletteMenuItem.Header = Strings.ResourceManager.GetString(
+                theme == AppThemeChoice.HighContrast ? "LogContrastPalette" : "LogColourPalette");
+            Themes.LogPalette.Configure(logListView, logPaletteMenuItem, theme, Global.LogPalettes, () =>
+            {
+                if (!Global.Save())
+                    logActionStatus.Text = UiText.Get("DS4Windows settings could not be saved.");
+            });
         }
 
         private void CaptureToolsBtn_Click(object sender, RoutedEventArgs e)

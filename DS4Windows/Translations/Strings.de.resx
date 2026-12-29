@@ -7336,4 +7336,7 @@ Das Backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Bestimme die Dauer der schnellen Drehung.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignoriere kleine Winkeländerungen beim Drehen.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Lege fest, was passiert, wenn du den Controller nach oben, unten, links oder rechts neigst.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Farbpalette für das Protokoll</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Das Protokoll verwendet die Kontrastfarben</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Farben für Uhrzeit, Status, Hinweise und wichtige Meldungen. Die Auswahl wird für dieses Design gespeichert.</value></data>
 </root>

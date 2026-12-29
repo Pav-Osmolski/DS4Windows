@@ -7344,4 +7344,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>設定快速轉向所需的時間。</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>轉向時忽略細微的角度變化。</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>選擇向上、向下、向左或向右傾斜控制器時要執行的動作。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>記錄配色</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>記錄使用高對比色彩</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>依序是時間、狀態、提示及需要注意的訊息的顏色。系統會為目前的佈景主題儲存你的選擇。</value></data>
 </root>

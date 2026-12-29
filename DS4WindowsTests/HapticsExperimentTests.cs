@@ -124,6 +124,36 @@ public class HapticsExperimentTests
     }
 
     [TestMethod]
+    public void GameOverrideReturnsToCurrentSettingsWhileTraceKeepsRecording()
+    {
+        using var owner = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var writer = DualSenseRealtimeHapticsSharedRing.OpenConsumer(owner.MapName,
+            owner.SpaceAvailableName, owner.StopRequestedName, owner.Capacity);
+        long start = Stopwatch.Frequency;
+        long boundary = start + 60 * Stopwatch.Frequency;
+        var trace = new HapticsTimingTrace(start, 16, observeReturn: true);
+        Assert.AreEqual(68, trace.CaptureSeconds);
+        Assert.AreEqual(60, new HapticsTimingTrace(start, 1).CaptureSeconds);
+        owner.SetPlaybackPolicy(64, true);
+        owner.SelectPlayout(start, 80);
+        Assert.AreEqual((byte)64, writer.PlayoutDepth(start, start - 1));
+        Assert.AreEqual((byte)80, writer.PlayoutDepth(start, start));
+        Assert.AreEqual((byte)80, writer.PlayoutDepth(start, boundary - 1));
+        Assert.AreEqual((byte)64, writer.PlayoutDepth(start, boundary));
+        owner.SetPlaybackPolicy(96, false);
+        Assert.AreEqual((byte)96, writer.PlayoutDepth(start, boundary + 1));
+        Assert.AreEqual((byte)96, writer.PlayoutDepth(0, start + 1));
+        Assert.AreEqual((byte)96, writer.PlayoutDepth(start + 1, start + 2));
+        trace.Record(boundary, HapticsTimingTrace.Stage.BluetoothControllerBuffer, 0, 42);
+        trace.Record(boundary + 8 * Stopwatch.Frequency, HapticsTimingTrace.Stage.BluetoothControllerBuffer, 0, 43);
+        trace.Stop(boundary + 10 * Stopwatch.Frequency);
+        using var text = new System.IO.StringWriter();
+        trace.Write(text);
+        StringAssert.Contains(text.ToString(), ",BluetoothControllerBuffer,1,42,");
+        Assert.IsFalse(text.ToString().Contains(",BluetoothControllerBuffer,1,43,"));
+    }
+
+    [TestMethod]
     public void PlayoutIsLocalToOneWriterAndOneCapture()
     {
         using var sender = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);

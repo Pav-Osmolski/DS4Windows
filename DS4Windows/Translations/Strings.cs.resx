@@ -7334,4 +7334,7 @@ Zálohování : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Nastavte délku rychlé otočky.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignoruje drobné změny úhlu při otáčení.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Vyberte, co se stane při naklonění ovladače nahoru, dolů, doleva nebo doprava.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta barev protokolu</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Barvy protokolu respektují vysoký kontrast</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Barvy času, stavu, upozornění a zpráv vyžadujících pozornost. Volba se uloží pro tento motiv.</value></data>
 </root>

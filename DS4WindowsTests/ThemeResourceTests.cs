@@ -702,15 +702,15 @@ namespace DS4WindowsTests
                                 .Single(box => box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path ==
                                     "EnableSwitch2BluetoothDiscovery");
                             Assert.AreEqual(Visibility.Visible, firstLaunchDiscovery.Visibility);
-                            Assert.IsTrue(firstLaunchDiscovery.IsChecked == true);
-                            firstLaunchDiscovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)false);
+                            Assert.AreEqual(false, firstLaunchDiscovery.IsChecked);
+                            firstLaunchDiscovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)true);
                             firstLaunchDiscovery.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
-                            Assert.IsFalse(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
+                            Assert.IsTrue(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
                             var firstLaunchAutoSupport = (CheckBox)firstLaunch.FindName("autoEnableControllerSupportCheckBox");
                             firstLaunchAutoSupport.IsChecked = true;
                             firstLaunchAutoSupport.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
                             Assert.IsTrue(firstLaunchOptions.AutomaticallyEnableControllerSupport);
-                            Assert.IsFalse(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
+                            Assert.IsTrue(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
 
                             // The first-run prompt is saved before the normal Device Options
                             // window exists. Rebind from a fresh store just as on next launch.
@@ -718,13 +718,18 @@ namespace DS4WindowsTests
                             saved.MapFrom(initialStore);
                             var restored = new DS4Windows.BackingStore();
                             saved.MapTo(restored);
+                            Assert.IsTrue(restored.deviceOptions.Switch2BluetoothDiscoveryEnabled);
                             var reopenedOptions = new ControllerRegisterOptionsWindow(restored.deviceOptions, service, loggingSettings);
                             try
                             {
+                                // Allow the inherited view model to reach the two-way
+                                // bindings before checking the reloaded opt-in value.
+                                ThemeConsistencyValidation.Layout((FrameworkElement)reopenedOptions.Content,
+                                    reopenedOptions.Width, reopenedOptions.Height);
                                 var card = (Border)reopenedOptions.FindName("controllerSupportCard");
                                 var restoredDiscovery = ((StackPanel)card.Child).Children.OfType<CheckBox>()
                                     .Single(box => Equals(box.Content, firstLaunchDiscovery.Content));
-                                Assert.IsTrue(restoredDiscovery.IsChecked == false);
+                                Assert.AreEqual(true, restoredDiscovery.IsChecked);
                             }
                             finally { reopenedOptions.Close(); }
                         }
@@ -765,7 +770,7 @@ namespace DS4WindowsTests
                         var discovery = optionCheckBoxes.Single(box =>
                             box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path == "EnableSwitch2BluetoothDiscovery");
                         Assert.AreEqual("Switch 2 Bluetooth discovery", discovery.Content);
-                        Assert.IsTrue(discovery.IsChecked == true);
+                        Assert.AreEqual(false, discovery.IsChecked);
                         foreach (bool enabled in new[] { false, true })
                         {
                             discovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)enabled);

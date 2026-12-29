@@ -2559,6 +2559,12 @@ namespace DS4Windows
             switch2BluetoothStartupCancellation?.Cancel();
             switch2BluetoothStartupCancellation?.Dispose();
             switch2BluetoothStartupCancellation = null;
+            if (BluetoothDeliveryDiagnostics.SuppressDiscovery)
+            {
+                switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);
+                StartupDiag("Switch 2 Bluetooth discovery skipped for this diagnostic session. Saved options unchanged.");
+                return;
+            }
             if (!deviceOptions.Switch2BluetoothDiscoveryEnabled)
             {
                 switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);

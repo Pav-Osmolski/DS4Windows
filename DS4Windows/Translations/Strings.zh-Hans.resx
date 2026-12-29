@@ -7505,4 +7505,7 @@
   <data name="StickFlickTimeHint" xml:space="preserve"><value>设置快速转向所需的时间。</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>转向时忽略细微的角度变化。</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>选择向上、向下、向左或向右倾斜控制器时执行的操作。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>日志配色方案</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>日志使用高对比度配色</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>依次为时间、状态、提示和需要关注的消息的颜色。你的选择将针对当前主题保存。</value></data>
 </root>

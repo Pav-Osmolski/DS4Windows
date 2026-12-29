@@ -374,8 +374,8 @@
     </ControlTemplate>
 
     <Style x:Key="LogListStyle" TargetType="ListView">
-        <Setter Property="Background" Value="{DynamicResource BackgroundColor}" />
-        <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+        <Setter Property="Background" Value="{DynamicResource LogBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource LogTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="UseLayoutRounding" Value="True" />
@@ -395,11 +395,22 @@
                         </Setter.Value>
                     </Setter>
                     <Style.Triggers>
+                        <!-- Trust the event flags, independent of language and message text. -->
+                        <DataTrigger Binding="{Binding Temporary}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource LogStatusBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Warning}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource LogAdvisoryBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RequiresAttention}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource LogAttentionBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource RaisedBackgroundColor}" />
+                            <Setter Property="Background" Value="{DynamicResource LogHoverBrush}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource NavigationSelectionColor}" />
+                            <Setter Property="Background" Value="{DynamicResource LogSelectionBrush}" />
                         </Trigger>
                     </Style.Triggers>
                 </Style>

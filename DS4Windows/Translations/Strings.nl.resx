@@ -7366,4 +7366,7 @@ De backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Stel de duur van een snelle draai in.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Negeer kleine hoekveranderingen tijdens het draaien.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kies wat er gebeurt als je de controller omhoog, omlaag, naar links of naar rechts kantelt.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Kleurenpalet voor logboek</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Het logboek gebruikt de kleuren voor hoog contrast</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Kleuren voor tijd, status, adviezen en berichten die aandacht vereisen. De keuze wordt voor dit thema opgeslagen.</value></data>
 </root>

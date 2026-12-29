@@ -183,6 +183,13 @@ namespace DS4Windows.InputDevices
         internal void SelectPlayout(long window, byte depth) =>
             view.Write(PlayoutWindowOffset, unchecked((window << 8) | depth));
 
+        // Recording may outlive the override. Both clocks use the same QPC
+        // sample, including the exact first report after the 60-second mark.
+        internal byte PlayoutDepthAt(long at) => PlayoutDepth(HapticsTimingBridge.ActiveAt(at), at);
+
+        internal byte PlayoutDepth(long window, long at) =>
+            PlayoutDepth(BluetoothDeliveryDiagnostics.OverrideActive(window, at) ? window : 0);
+
         internal byte PlayoutDepth(long window)
         {
             if (window > 0)

@@ -7338,4 +7338,7 @@ Backup : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>フリックで回転する時間を設定します。</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>回転中の小さな角度変化を無視します。</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>コントローラーを上下左右に傾けたときの動作を方向ごとに設定します。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>ログのカラーパレット</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>ログにはハイ コントラストの配色が適用されます</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>時刻、状態、お知らせ、注意が必要なメッセージの色です。選択はテーマごとに保存されます。</value></data>
 </root>

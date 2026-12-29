@@ -12,6 +12,8 @@ using System.Windows.Threading;
 using System.Xml.Linq;
 using DS4WinWPF;
 using DS4WinWPF.DS4Forms;
+using DS4WinWPF.DS4Forms.Themes;
+using DS4Windows;
 
 namespace DS4WindowsTests;
 
@@ -55,7 +57,7 @@ public sealed class LogPageLayoutTests
                 Assert.AreSame(actions, captureHelp.Parent);
                 Assert.AreEqual(actions.Children.IndexOf(clearLogs) + 1, actions.Children.IndexOf(captureHelp));
                 var tools = captureHelp.ContextMenu.Items.OfType<MenuItem>().ToArray();
-                CollectionAssert.AreEqual(new[] { "Capture instructions", "Start haptics capture",
+                CollectionAssert.AreEqual(new[] { "Capture instructions", "Log colour palette", "Start haptics capture",
                     "Capture timed vibration pulses", "Export diagnostic ZIP", "Advanced diagnostics" },
                     tools.Select(item => (string)item.Header).ToArray());
                 CollectionAssert.AreEqual(new[] { "Start haptics and Windows timing (administrator)",
@@ -240,6 +242,67 @@ public sealed class LogPageLayoutTests
                 Assert.AreEqual(650d, data.ActualWidth, 0.1, "Preserve the user's column width.");
             }
             list.Items.Clear();
+        });
+    }
+
+    [TestMethod]
+    [DataRow("DarkTheme", AppThemeChoice.Dark, "Dracula", "Tokyo Night", "Catppuccin Mocha")]
+    [DataRow("DefaultTheme", AppThemeChoice.Light, "Catppuccin Latte", "Rosé Pine Dawn", "Solarized Light")]
+    public void PaletteChangesRecolourLiveRowsWithoutChangingLogData(
+        string theme, AppThemeChoice choice, string first, string second, string third)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            DockPanel root = Load(theme);
+            var list = (ListView)root.FindName("logListView");
+            var menu = ((Button)root.FindName("viiperDebugHelpBtn")).ContextMenu.Items
+                .OfType<MenuItem>().Single(item => item.Name == "logPaletteMenuItem");
+            var preferences = new LogPaletteSettings { Dark = "Latte", Light = "bad value" };
+            int saves = 0;
+            void Apply(AppThemeChoice target) => LogPalette.Configure(list, menu, target, preferences, () => saves++);
+            Apply(choice);
+            var items = menu.Items.Cast<MenuItem>().ToArray();
+            CollectionAssert.AreEqual(new[] { first, second, third },
+                items.Select(System.Windows.Automation.AutomationProperties.GetName).ToArray());
+            Assert.IsTrue(items[0].IsChecked);
+            var when = new DateTime(2026, 12, 29, 10, 18, 40);
+            list.Items.Add(new LogItem { Datetime = when, Message = "DS4Windows started" });
+            list.Items.Add(new LogItem { Datetime = when, Message = "Checking the controller", Temporary = true });
+            list.Items.Add(new LogItem { Datetime = when, Message = "Battery is low", Temporary = true, Warning = true });
+            list.Items.Add(new LogItem { Datetime = when, Message = "Controller disconnected", Warning = true, RequiresAttention = true });
+            list.SelectedIndex = 2;
+            using var host = HostLog(root, 760, 540);
+            foreach (var item in items)
+            {
+                item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                root.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+                Assert.AreEqual(1, items.Count(i => i.IsChecked));
+                Assert.IsTrue(item.IsChecked);
+                Assert.AreEqual(2, list.SelectedIndex);
+                var keys = new[] { "LogTextBrush", "LogStatusBrush", "LogAdvisoryBrush", "LogAttentionBrush" };
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    var row = (ListViewItem)list.ItemContainerGenerator.ContainerFromIndex(i);
+                    Assert.AreSame(list.FindResource(keys[i]), row.Foreground);
+                    Assert.AreEqual(i == 3 ? FontWeights.SemiBold : FontWeights.Normal, row.FontWeight);
+                }
+                foreach (var key in keys.Append("LogTimeBrush"))
+                foreach (var surface in new[] { "LogBackgroundBrush", "LogHoverBrush", "LogSelectionBrush" })
+                    Assert.IsTrue(AppThemeCatalog.Contrast(((SolidColorBrush)list.FindResource(key)).Color,
+                        ((SolidColorBrush)list.FindResource(surface)).Color) >= 4.5, $"{item.Tag}/{key}/{surface}");
+                SaveLayout(root, $"Palette-{item.Tag}");
+            }
+            Assert.AreEqual(3, saves);
+            Assert.AreEqual("Controller disconnected", ((LogItem)list.Items[3]).Message);
+            Apply(AppThemeChoice.HighContrast);
+            Assert.IsFalse(menu.IsEnabled);
+            Assert.AreEqual(0, menu.Items.Count);
+            Assert.AreSame(list.FindResource("ForegroundColor"), list.FindResource("LogAttentionBrush"));
+            Apply(choice);
+            Assert.IsTrue(((MenuItem)menu.Items[2]).IsChecked);
+            Assert.AreEqual(3, saves);
         });
     }
 

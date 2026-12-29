@@ -16,7 +16,10 @@ internal sealed partial class HapticsTimingTrace
 {
     internal const int DurationSeconds = 60;
     // Allow for both 1 kHz input traces, mixed socket events and loopback.
-    private const int MaximumRows = 262144;
+    private const int MaximumRows = 327680;
+    internal const int ReturnSeconds = 8;
+    internal int CaptureSeconds { get; }
+    internal bool ObservingReturn => CaptureSeconds > DurationSeconds;
     private readonly long[] nextStickSample = new long[ControlService.MAX_DS4_CONTROLLER_COUNT];
     private static HapticsTimingTrace current;
     private readonly object gate = new();
@@ -45,6 +48,7 @@ internal sealed partial class HapticsTimingTrace
         ViiperUsbLevels, ViiperSentLevel, PlaybackMeter, PlaybackRoute, MainPlaybackSession,
         PhysicalPlaybackSession, PlaybackOpen, ViiperControlWindow, LoopbackReserve,
         LoopbackArrival, LoopbackRead, PlayoutDecision, ViiperControlPeak,
+        ViiperControlBurst, MediaPressure, MediaReservation,
     }
 
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
@@ -54,11 +58,13 @@ internal sealed partial class HapticsTimingTrace
     private long? gripStall, speakerStall;
     private bool recoverySuspended;
 
-    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows, int viiperRecoverySlot = -1)
+    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows, int viiperRecoverySlot = -1,
+        bool observeReturn = false)
     {
         this.startedAt = startedAt;
         this.viiperRecoverySlot = viiperRecoverySlot;
-        expiresAt = startedAt + Stopwatch.Frequency * DurationSeconds;
+        CaptureSeconds = DurationSeconds + (observeReturn ? ReturnSeconds : 0);
+        expiresAt = startedAt + Stopwatch.Frequency * CaptureSeconds;
         rows = new Row[capacity];
     }
 
@@ -77,9 +83,11 @@ internal sealed partial class HapticsTimingTrace
     internal long Window => bridgeCursor >= 0 ? startedAt : 0;
     internal bool ExperimentEnabled => experimentalSlot >= 0;
 
-    internal static HapticsTimingTrace Start(int experimentalSlot = -1, int viiperRecoverySlot = -1)
+    internal static HapticsTimingTrace Start(int experimentalSlot = -1, int viiperRecoverySlot = -1,
+        bool observeReturn = false)
     {
-        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp(), viiperRecoverySlot: viiperRecoverySlot);
+        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp(), viiperRecoverySlot: viiperRecoverySlot,
+            observeReturn: observeReturn);
         if (Interlocked.CompareExchange(ref current, trace, null) != null)
             throw new InvalidOperationException("Save the previous capture first.");
         trace.bridgeCursor = HapticsTimingBridge.Begin(trace.startedAt, trace.expiresAt);
@@ -337,6 +345,9 @@ internal sealed partial class HapticsTimingTrace
             {
                 Append(new Row(window.End, Stage.ViiperControlWindow, slot + 1,
                     window.Writes, window.Ordered, window.QueueUs, window.WriteUs, 0, window.Start));
+                if (window.BurstAt > 0)
+                    Append(new Row(window.BurstAt, Stage.ViiperControlBurst, slot + 1,
+                        window.BurstCount, 0, 0, 0, 0, window.Start));
                 if (window.QueuePeakAt > 0 && window.WritePeakAt > 0)
                 {
                     Append(new Row(window.QueuePeakAt, Stage.ViiperControlPeak, slot + 1,
@@ -433,6 +444,11 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# LoopbackArrival: A=queued before append, B=incoming, C=queued after append, D=discarded frames including input truncation. Timestamp under the ring lock.");
         file.WriteLine("# LoopbackRead: A/B=locked queue before/after read, C=consumed, D=interpolated frames, A-B-C=trimmed before read, sequence=us to next scheduled send (0 if absent or overdue).");
         file.WriteLine("# PlayoutDecision: A/B=previous/new depth, C=recent activity (1 speaker, 2 grips), D=Auto reduction deferred, sequence=selection (0 Auto). See MediaHeader for actual output.");
+        file.WriteLine("# ViiperControlBurst: A=peak completed control writes in trailing 10667 us (64 means 64+), timestamp=first peak, related_ms=window start.");
+        file.WriteLine("# MediaPressure: sequence=0x36 operation, A=pending HID writes, B=pending native carriers, C=oldest pending age us, D=media priority enabled.");
+        file.WriteLine("# MediaReservation: A=native queue length, related_ms=reserved V5 deadline. At most one decision per deadline.");
+        if (ObservingReturn)
+            file.WriteLine($"# Temporary Bluetooth depth expires at {DurationSeconds * 1000} ms. Compare actual MediaHeader rows before and after this boundary.");
         file.WriteLine("# ViiperControlPeak: completion of window maximum, A=1 queue or 2 socket write, B=duration us, related_ms=window start.");
         file.WriteLine("# LoopbackReserve: A=queued source frames, B=nominal reserve, C=rate trim (ppm), D=actual WDL request. Only during protective trim.");
         file.WriteLine("# ViiperControlWrite: A=slowest control wire sequence, B=count since previous timed media, C=us from that write start to media preparation, D=write us. Sequence joins carrying ViiperMediaAge.");

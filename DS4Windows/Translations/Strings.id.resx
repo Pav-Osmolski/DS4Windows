@@ -7357,4 +7357,7 @@ Untuk backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Atur durasi putaran cepat.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan kecil sudut saat berputar.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan saat pengontrol dimiringkan ke atas, bawah, kiri, atau kanan.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikuti kontras tinggi</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk waktu, status, pemberitahuan, dan pesan yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
 </root>

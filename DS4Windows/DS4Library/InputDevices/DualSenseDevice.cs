@@ -4733,7 +4733,8 @@ namespace DS4Windows.InputDevices
                 // Manual comparisons must not teach Auto about another depth.
                 long mediaAge = arrivalQpc - Volatile.Read(ref lastBluetoothSpeakerFrameQpc);
                 long forcedWindow = Volatile.Read(ref diagnosticPlayoutWindow);
-                bool measuringOverride = forcedWindow != 0 && HapticsTimingTrace.Active?.Window == forcedWindow;
+                bool measuringOverride = BluetoothDeliveryDiagnostics.OverrideActive(forcedWindow, arrivalQpc) &&
+                    HapticsTimingTrace.Active?.Window == forcedWindow;
                 byte activity = playback.Activity(arrivalQpc, Volatile.Read(ref lastBluetoothAudibleQpc),
                     Volatile.Read(ref lastBluetoothGripQpc));
                 byte previousDepth = playback.Effective;

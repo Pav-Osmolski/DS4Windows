@@ -7334,4 +7334,7 @@
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Укажіть тривалість швидкого повороту.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ігнорує незначні зміни кута під час повороту.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Виберіть дії під час нахилу контролера вгору, вниз, ліворуч або праворуч.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Палітра кольорів журналу</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Журнал використовує кольори високої контрастності</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Кольори часу, стану, сповіщень і повідомлень, що потребують уваги. Вибір зберігається для цієї теми.</value></data>
 </root>

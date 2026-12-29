@@ -9060,4 +9060,7 @@ X axis: {0}, Y axis: {1}</value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Set how long a flick turn takes.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignore small changes in angle while turning.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choose what happens when you tilt the controller up, down, left or right.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Log colour palette</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Log colours follow high contrast</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Time, status, advisory and attention colours. Your choice is saved for this theme.</value></data>
 </root>

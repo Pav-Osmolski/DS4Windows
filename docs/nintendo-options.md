@@ -12,9 +12,9 @@ add an optical sensor, motion sensor or headset port to a different physical pad
 
 On first launch, **Choose your controllers** includes **Switch 2 Bluetooth
 discovery**. This setting searches for Switch 2 Pro, Joy-Con 2 and Switch 2
-GameCube controllers over Bluetooth. It starts on by default, including after
-an upgrade. If you only use USB or other controllers, you can turn it off
-before choosing **Continue**.
+GameCube controllers over Bluetooth. It starts off unless you have already
+saved a choice. Enable it before choosing **Continue** if you want to use
+one of these controllers wirelessly. Updates keep your saved choice.
 
 You can change it later in **Settings → Controllers → Device Options**, then
 select **Stop** and **Start**. **Automatically enable controller support** respects

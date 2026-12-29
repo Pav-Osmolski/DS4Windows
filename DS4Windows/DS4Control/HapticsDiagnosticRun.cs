@@ -27,6 +27,7 @@ internal sealed class HapticsDiagnosticRun
     private string probeStatus = "Game capture";
     private string probeFormat = "Unavailable";
 
+    private readonly string discoveryAtStart;
     private readonly DualSenseDevice controller;
     private readonly bool bluetooth;
     private readonly byte requestedDepth;
@@ -35,7 +36,8 @@ internal sealed class HapticsDiagnosticRun
     internal HapticsResult Result { get; private set; }
 
     internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment,
-        byte? depth = null, bool viiperRecovery = false, ViiperOutDevice output = null)
+        byte? depth = null, bool viiperRecovery = false, ViiperOutDevice output = null,
+        bool observeReturn = false, string discovery = "unknown")
     {
         if (depth is byte forced && !DualSenseBluetoothPlayout.Valid(forced)) throw new ArgumentOutOfRangeException(nameof(depth));
         controller = device;
@@ -48,8 +50,10 @@ internal sealed class HapticsDiagnosticRun
         model = device.HapticsDiagnosticIdentity;
         connection = device.getConnectionType().ToString();
         initialBattery = device.Battery;
+        discoveryAtStart = discovery;
         Trace = HapticsTimingTrace.Start(experiment && bluetooth ? slot : -1,
-            viiperRecovery && bluetooth && Global.SkipDelayedControllerMedia ? slot : -1);
+            viiperRecovery && bluetooth && Global.SkipDelayedControllerMedia ? slot : -1,
+            observeReturn && bluetooth && depth.HasValue);
         if (bluetooth && depth.HasValue)
             device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
@@ -214,6 +218,8 @@ internal sealed class HapticsDiagnosticRun
                 $"DS4Windows {typeof(HapticsDiagnosticRun).Assembly.GetName().Version}; preview issue #164\n" +
                 $"Windows {Environment.OSVersion.Version}; logical processors {Environment.ProcessorCount}\n" +
                 $"Physical controller {model}; transport {connection}; controller slot {slot + 1}; initial battery {initialBattery}%\n" +
+                $"Switch 2 discovery at start {discoveryAtStart}, suppressed for session {BluetoothDeliveryDiagnostics.SuppressDiscovery}. " +
+                $"Media priority {BluetoothDeliveryDiagnostics.ReserveMedia}. Observing return to settings {Trace.ObservingReturn}.\n" +
                 $"Virtual endpoint: {endpointStatus}\n" +
                 $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
                 $"Probe: {probeStatus}. Format: {probeFormat}.\n" +

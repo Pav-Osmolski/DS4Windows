@@ -49,7 +49,7 @@ public class ViiperPlaybackHistoryTests
         Assert.AreEqual(0, ViiperPlaybackHistory.Read(JsonSerializer.SerializeToElement(new
         {
             speakerEvents = Array.Empty<int[]>(),
-            speakerControlWindows = Enumerable.Repeat(new[] { 1200000, 1200010, 1, 1, 3, 4 }, 257)
+            speakerControlWindows = Enumerable.Repeat(new[] { 1200000, 1200010, 1, 1, 3, 4 }, 321)
         }), hz, hz * 2).Controls.Count);
     }
 
@@ -77,6 +77,33 @@ public class ViiperPlaybackHistoryTests
         trace.Write(text);
         Assert.AreEqual(valid, text.ToString().Contains(",ViiperControlPeak,1,1,145,"));
         Assert.AreEqual(valid, text.ToString().Contains(",ViiperControlPeak,1,2,272,"));
+    }
+
+    [TestMethod]
+    [DataRow("[[1,1],[1300000,5]]", 5)]
+    [DataRow("[[1,1],[1300000,64]]", 64)]
+    [DataRow("[[1,1],[1300000,65]]", 0)]
+    [DataRow("[[1,1],[1199999,2]]", 0)]
+    [DataRow("[[1,1],[1440001,2]]", 0)]
+    [DataRow("[[1,1],[1300000,null]]", 0)]
+    [DataRow("[[1300000,2]]", 0)]
+    public void RollingBurstMatchesUnfilteredBrokerRowAndIsOptional(string bursts, int expected)
+    {
+        using var doc = JsonDocument.Parse($$"""
+            {"speakerEvents":[],"speakerControlWindows":[[1,2,1,0,1,2],[1200000,1440000,3,2,145,272]],
+             "speakerControlBursts":{{bursts}}}
+            """);
+        long hz = Stopwatch.Frequency;
+        var window = ViiperPlaybackHistory.Read(doc.RootElement, hz, hz * 2).Controls.Single();
+        Assert.AreEqual(145, window.QueueUs);
+        Assert.AreEqual(expected, window.BurstCount);
+        Assert.AreEqual(expected == 0 ? 0L : hz * 13 / 10, window.BurstAt);
+        var trace = new HapticsTimingTrace(hz, 16);
+        trace.Stop(2 * hz);
+        trace.ImportPlayback(0, () => doc.RootElement);
+        using var text = new StringWriter();
+        trace.Write(text);
+        Assert.AreEqual(expected > 0, text.ToString().Contains($",ViiperControlBurst,1,{expected},"));
     }
 
     [TestMethod]

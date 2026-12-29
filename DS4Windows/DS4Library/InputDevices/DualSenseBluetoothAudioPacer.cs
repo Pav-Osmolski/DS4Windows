@@ -3956,6 +3956,9 @@ namespace DS4Windows.InputDevices
             // commands use their own faster bounded control lane between media
             // deadlines; otherwise even 100 Hz game output outgrows the 93.75 Hz
             // media clock. A due/startup media frame always gets first service.
+            private readonly bool reserveMedia = BluetoothDeliveryDiagnostics.ReserveMedia;
+            private long lastReservation;
+
             private bool MustPiggybackControllerStateLocked(
                 DualSenseV5NativePresentationScheduler mediaScheduler,
                 int startupReportsRemaining, long nowQpc)
@@ -3966,9 +3969,22 @@ namespace DS4Windows.InputDevices
                 // their own lane; local latest-state piggyback stays ordered.
                 if (nativeCommands.Count != 0 && rearHapticsDeferralDeadlineQpc > nowQpc)
                     return false;
-                return nativeCommands.Count == 0 || primeRequired ||
+                if (nativeCommands.Count == 0 || primeRequired ||
                     startupReportsRemaining > 0 || !mediaScheduler.IsStarted ||
-                    mediaScheduler.NextDeadlineQpc <= nowQpc;
+                    mediaScheduler.NextDeadlineQpc <= nowQpc) return true;
+
+                // Leave the oldest command in the FIFO for this imminent 0x36.
+                // The ordinary credit, ordering and microphone gates still apply.
+                long due = mediaScheduler.NextDeadlineQpc;
+                if (!reserveMedia || !CanSendStandaloneNative || PendingStateReportsAhead > 0 ||
+                    !BluetoothDeliveryDiagnostics.InGuard(nowQpc, due)) return false;
+                if (lastReservation != due)
+                {
+                    lastReservation = due;
+                    HapticsTimingBridge.Record(HapticsTimingBridge.ActiveAt(nowQpc), nowQpc,
+                        HapticsTimingTrace.Stage.MediaReservation, 0, nativeCommands.Count, related: due);
+                }
+                return true;
             }
 
             private bool TryDequeueReportForPresentationLocked(out QueuedReport report)
@@ -3998,6 +4014,12 @@ namespace DS4Windows.InputDevices
                 if (mediaDeadline <= nowQpc || nativeCommands.Count == 0 ||
                     !CanSendStandaloneNative || PendingStateReportsAhead > 0)
                     return mediaDeadline;
+                // Match the claim guard so a past control deadline cannot
+                // busy-loop while the next carrier is reserved. Rear deferral
+                // deadlines are retries, not promised speaker carriers.
+                if (reserveMedia && rearHapticsDeferralDeadlineQpc <= nowQpc &&
+                    BluetoothDeliveryDiagnostics.InGuard(nowQpc, mediaDeadline) &&
+                    CanQueuedSpeakerConsumeControllerStateLocked()) return mediaDeadline;
                 long controlDeadline = lastControllerStateSubmissionQpc == 0 ? nowQpc :
                     lastControllerStateSubmissionQpc + nativeCommandIntervalQpc;
                 return Math.Min(mediaDeadline, controlDeadline);
@@ -4359,7 +4381,7 @@ namespace DS4Windows.InputDevices
                                     claimedStatus != 0,
                                     microphoneTemplateSnapshot,
                                     microphoneStatusReport,
-                                    realtimeHaptics.PlayoutDepth(HapticsTimingBridge.ActiveAt(Stopwatch.GetTimestamp())));
+                                    realtimeHaptics.PlayoutDepthAt(Stopwatch.GetTimestamp()));
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     microphoneStatusReport,
                                     out transportFault);
@@ -4935,7 +4957,7 @@ namespace DS4Windows.InputDevices
                                     {
                                         physicalOutputSequence.
                                             PrepareNativeAudio(item.Report,
-                                                realtimeHaptics.PlayoutDepth(HapticsTimingBridge.ActiveAt(presentedAt)));
+                                                realtimeHaptics.PlayoutDepthAt(presentedAt));
                                     }
                                 }
                                 // V5 serializes 0x32 through the same

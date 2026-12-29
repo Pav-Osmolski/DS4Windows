@@ -682,6 +682,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
         public bool ShowTooltips { get; set; } = true;
         public double SidebarIconHue { get; set; }
+        public LogPaletteSettings LogPalettes { get; set; } = new();
         private string appAccent = "Theme";
         public string AppAccent
         {
@@ -1152,6 +1153,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             BatteryAlerts = source.batteryAlerts?.Clone() ?? new();
             AppTheme = source.useCurrentTheme;
             AppAccent = source.appAccent;
+            LogPalettes = source.logPalettes with { };
             UseOSCServer = source.useOSCServ;
             OSCServerPort = source.oscServPort;
             InterpretingOscMonitoring = source.interpretingOscMonitoring;
@@ -1298,6 +1300,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.batteryAlerts = BatteryAlerts?.Clone() ?? new();
             destination.useCurrentTheme = AppTheme;
             destination.appAccent = AppAccent;
+            destination.logPalettes = (LogPalettes ?? new()) with { };
             destination.useOSCServ = UseOSCServer;
             destination.oscServPort = OSCServerPort;
             destination.interpretingOscMonitoring = InterpretingOscMonitoring;
@@ -1404,7 +1407,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
     public class InputDeviceOptions
     {
         public bool AutomaticallyEnableControllerSupport { get; set; }
-        public bool Switch2BluetoothDiscoveryEnabled { get; set; } = true;
+        public bool Switch2BluetoothDiscoveryEnabled { get; set; }
 
         internal BluetoothIdleShutdownPreference BluetoothIdleShutdown { get; set; } = new();
 

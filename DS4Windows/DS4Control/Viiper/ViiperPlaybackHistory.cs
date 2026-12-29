@@ -13,7 +13,8 @@ internal sealed class ViiperPlaybackHistory
     internal readonly record struct Level(long At, long Start, long Id, int Front, int Rear, int Count);
     internal readonly List<Level> Levels = new();
     internal readonly record struct ControlWindow(long Start, long End, int Writes, int Ordered,
-        int QueueUs, int WriteUs, long QueuePeakAt = 0, long WritePeakAt = 0);
+        int QueueUs, int WriteUs, long QueuePeakAt = 0, long WritePeakAt = 0,
+        long BurstAt = 0, int BurstCount = 0);
     internal readonly List<ControlWindow> Controls = new();
     internal string Summary { get; private set; } = "Playback history unavailable or device changed.";
 
@@ -64,11 +65,13 @@ internal sealed class ViiperPlaybackHistory
     private void ReadControls(JsonElement snapshot, long start, long end)
     {
         if (!snapshot.TryGetProperty("speakerControlWindows", out var rows) ||
-            rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 256) return;
+            rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 320) return;
         // Older brokers supply only the six-field windows. Optional peak times
         // are indexed by the original (unfiltered) row number in the same snapshot.
         bool hasPeaks = snapshot.TryGetProperty("speakerControlPeaks", out var peaks) &&
             peaks.ValueKind == JsonValueKind.Array && peaks.GetArrayLength() == rows.GetArrayLength();
+        bool hasBursts = snapshot.TryGetProperty("speakerControlBursts", out var bursts) &&
+            bursts.ValueKind == JsonValueKind.Array && bursts.GetArrayLength() == rows.GetArrayLength();
         int index = -1;
         Span<long> v = stackalloc long[6];
         foreach (var row in rows.EnumerateArray())
@@ -99,7 +102,19 @@ internal sealed class ViiperPlaybackHistory
                     writeAt = Ticks(w);
                 }
             }
-            Controls.Add(new(first, last, (int)v[2], (int)v[3], (int)v[4], (int)v[5], queueAt, writeAt));
+            long burstAt = 0;
+            int burstCount = 0;
+            if (hasBursts && bursts[index] is { ValueKind: JsonValueKind.Array } burst &&
+                burst.GetArrayLength() == 2 && burst[0].ValueKind == JsonValueKind.Number &&
+                burst[1].ValueKind == JsonValueKind.Number && burst[0].TryGetInt64(out long at) &&
+                at >= v[0] && at <= v[1] && burst[1].TryGetInt32(out int count) && count is >= 1 and <= 64)
+            {
+                // A rolling maximum may include writes from the previous bucket.
+                burstAt = Ticks(at);
+                burstCount = count;
+            }
+            Controls.Add(new(first, last, (int)v[2], (int)v[3], (int)v[4], (int)v[5], queueAt, writeAt,
+                burstAt, burstCount));
         }
     }
 

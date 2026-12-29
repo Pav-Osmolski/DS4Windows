@@ -58,7 +58,7 @@ If Repair detects a Citrix USB Monitor conflict, it asks for permission to disab
 
 Playing with **five to eight controllers**? [Set up local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers) before starting the game. Check that the game supports that many local players and accepts controllers beyond the four XInput positions.
 
-For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2**, use USB or the Bluetooth discovery and association controls under **Settings → Controllers**. Pair **Joy-Con 2** through those controls too. In **Controllers**, use **Link/Unlink** or automatic pairing for opposite-side Joy-Cons of the same generation. Choose an upright or sideways orientation for a single Joy-Con. [Nintendo connection and pairing](nintendo-options.md#connect-and-pair)
+For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2**, use USB or enable **Switch 2 Bluetooth discovery** at first launch or in **Settings → Controllers → Device Options**. Discovery is off by default. Pair **Joy-Con 2** through the same Bluetooth controls. In **Controllers**, use **Link/Unlink** or automatic pairing for opposite-side Joy-Cons of the same generation. Choose an upright or sideways orientation for a single Joy-Con. [Nintendo connection and pairing](nintendo-options.md#connect-and-pair)
 
 To enable detected physical controller families as they connect, turn on **Automatically enable controller support** in **Settings → Controllers** or **Device Options**. It starts off, and families you manually disable stay disabled.
 

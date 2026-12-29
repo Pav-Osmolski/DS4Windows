@@ -7363,4 +7363,7 @@ Example: whyme_DS4Windows</value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Ορίστε τη διάρκεια της γρήγορης στροφής.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Αγνοήστε μικρές αλλαγές γωνίας κατά τη στροφή.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Επιλέξτε τι θα συμβαίνει όταν γέρνετε το χειριστήριο πάνω, κάτω, αριστερά ή δεξιά.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Παλέτα χρωμάτων καταγραφής</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Η καταγραφή ακολουθεί την υψηλή αντίθεση</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Χρώματα για ώρα, κατάσταση, υποδείξεις και μηνύματα που απαιτούν προσοχή. Η επιλογή αποθηκεύεται για αυτό το θέμα.</value></data>
 </root>

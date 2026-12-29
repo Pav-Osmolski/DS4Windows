@@ -7339,4 +7339,7 @@ Backup : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Đặt thời gian xoay nhanh.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Bỏ qua thay đổi góc nhỏ khi xoay.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Chọn hành động khi bạn nghiêng tay cầm lên, xuống, sang trái hoặc sang phải.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Bảng màu nhật ký</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Nhật ký dùng màu có độ tương phản cao</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Màu cho thời gian, trạng thái, thông báo và tin nhắn cần chú ý. Lựa chọn được lưu cho giao diện này.</value></data>
 </root>

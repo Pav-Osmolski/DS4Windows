@@ -7366,4 +7366,7 @@ Backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Defina a duração da rotação rápida.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignore pequenas mudanças de ângulo durante a rotação.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Escolha o que acontece ao inclinar o controle para cima, para baixo, para a esquerda ou para a direita.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta de cores do registro</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>O registro usa as cores de alto contraste</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Cores da hora, do estado, dos avisos e das mensagens que exigem atenção. A escolha é salva para este tema.</value></data>
 </root>

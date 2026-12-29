@@ -65,7 +65,8 @@ public partial class MainWindow
         byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
         bool recovery = !benchmarking && hapticsRecoveryMenuItem.IsChecked && bt &&
             Global.SkipDelayedControllerMedia;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery, output);
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery, output,
+            observeReturn: !pulse && !benchmarking, discovery: hub.GetSwitch2BluetoothDiscoveryStatus().State.ToString());
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
         if (recovery) mode += "-recovery";
         if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);
@@ -99,9 +100,11 @@ public partial class MainWindow
             windowsHapticsTrace = await HapticsWindowsTrace.StartAsync(Path.ChangeExtension(diagnosticRunPath, ".etl"));
             try { await windowsHapticsTrace.MarkAsync(System.Diagnostics.Stopwatch.GetTimestamp()); }
             catch (InvalidOperationException) { /* The CSV also stores the absolute QPC origin. */ }
-            logActionStatus.Text = "Windows timing and haptics are capturing. Return to the game, then save the run here.";
+            logActionStatus.Text = started.Trace.ObservingReturn
+                ? "Windows timing is running. The selected depth lasts 60 seconds. Keep playing for 8 more seconds, then save."
+                : "Windows timing and haptics are capturing. Return to the game, then save the run here.";
             hapticsTraceMenuItem.IsEnabled = true;
-            await Task.Delay(TimeSpan.FromSeconds(HapticsTimingTrace.DurationSeconds));
+            await Task.Delay(TimeSpan.FromSeconds(started.Trace.CaptureSeconds));
             if (ReferenceEquals(started, diagnosticRun))
             {
                 string status = await StopWindowsHapticsTraceAsync();
@@ -145,9 +148,11 @@ public partial class MainWindow
         {
             if (!StartHapticsDiagnostic(false)) return;
             var started = diagnosticRun;
-            logActionStatus.Text = (started.Trace.ExperimentEnabled ? "Experimental Bluetooth" : "Standard") +
-                " capture for up to 60 seconds. Return to the game, then save the capture here.";
-            await Task.Delay(TimeSpan.FromSeconds(HapticsTimingTrace.DurationSeconds));
+            logActionStatus.Text = started.Trace.ObservingReturn
+                ? "Capturing 60 seconds at the selected depth, then 8 seconds using Settings. Return to the game, then save here."
+                : (started.Trace.ExperimentEnabled ? "Experimental Bluetooth" : "Standard") +
+                  " capture for up to 60 seconds. Return to the game, then save the capture here.";
+            await Task.Delay(TimeSpan.FromSeconds(started.Trace.CaptureSeconds));
             if (ReferenceEquals(diagnosticRun, started))
                 logActionStatus.Text = "Capture ended. Choose Save haptics capture.";
         }

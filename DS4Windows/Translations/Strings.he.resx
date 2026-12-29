@@ -7337,4 +7337,7 @@
   <data name="StickFlickTimeHint" xml:space="preserve"><value>משך הסיבוב המהיר.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>התעלמות משינויים קטנים בזווית בזמן הסיבוב.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>בחרו מה יקרה כשתטו את הבקר למעלה, למטה, שמאלה או ימינה.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>לוח צבעים ליומן</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>צבעי היומן מותאמים לניגודיות גבוהה</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>צבעים לשעה, למצב, להודעות ולהתראות שדורשות תשומת לב. הבחירה נשמרת עבור ערכת נושא זו.</value></data>
 </root>

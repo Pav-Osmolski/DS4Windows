@@ -7337,4 +7337,7 @@ El backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Ajusta la duración del giro rápido.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignora pequeños cambios de ángulo durante el giro.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Elige qué ocurre al inclinar el mando hacia arriba, abajo, la izquierda o la derecha.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta de colores del registro</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>El registro usa los colores de alto contraste</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Colores para la hora, el estado, los avisos y los mensajes que requieren atención. La selección se guarda para este tema.</value></data>
 </root>

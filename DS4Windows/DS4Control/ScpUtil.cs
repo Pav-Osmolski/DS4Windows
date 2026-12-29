@@ -2371,6 +2371,8 @@ namespace DS4Windows
             set => m_Config.useCurrentTheme = DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Normalize(value);
         }
 
+        internal static LogPaletteSettings LogPalettes => m_Config.logPalettes;
+
         public static string AppAccent
         {
             get => DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.NormalizeAccent(m_Config.appAccent);
@@ -5384,6 +5386,7 @@ namespace DS4Windows
         public string customSteamFolder;
         public AppThemeChoice useCurrentTheme;
         public string appAccent = "Theme";
+        internal LogPaletteSettings logPalettes = new();
         public string fakeExeFileName = string.Empty;
         public string absDisplayEDID = string.Empty;
 

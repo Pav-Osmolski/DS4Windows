@@ -7361,4 +7361,7 @@ Sokongan : </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Tetapkan tempoh pusingan pantas.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan sudut kecil semasa berpusing.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan apabila anda mencondongkan alat kawalan ke atas, bawah, kiri atau kanan.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikut tetapan kontras tinggi</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk masa, status, makluman dan mesej yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
 </root>

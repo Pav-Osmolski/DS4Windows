@@ -7337,4 +7337,7 @@ och backup: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Ange hur lång tid en snabb vändning tar.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Ignorera små vinkeländringar under vändningen.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Välj vad som händer när du lutar handkontrollen uppåt, nedåt, åt vänster eller åt höger.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Färgpalett för loggen</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Loggen använder färger för hög kontrast</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Färger för tid, status, råd och meddelanden som kräver uppmärksamhet. Valet sparas för det här temat.</value></data>
 </root>

@@ -708,7 +708,11 @@ namespace DS4Windows.InputDevices
                         report.Length > 1 ? report[1] >> 4 : -1, submitted ? 1 : 0, pending ? 1 : 0,
                         related: nativeSubmissionReturned);
                 if (submitted && report[0] == 0x36)
+                {
                     lastMediaSubmission = nativeSubmissionStarted;
+                    if (slot.TraceWindow != 0)
+                        RecordMediaPressure(slot, pendingBeforeWrite, nativeSubmissionStarted);
+                }
                 if (slot.TraceWindow != 0 && submitted && nativeCommand)
                     HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
                         HapticsTimingTrace.Stage.NativeCarrier, slot.TraceOperation, report[0],
@@ -896,6 +900,23 @@ namespace DS4Windows.InputDevices
         {
             VerifyNoStateLockAtNativeBoundary();
             nativeIo.Cancel(deviceHandle, overlapped);
+        }
+
+        // Same single-writer snapshot as pendingBeforeWrite. Never poll
+        // completions or block the transport just to collect diagnostics.
+        private void RecordMediaPressure(WriteSlot current, int pending, long now)
+        {
+            int native = 0;
+            long oldest = now;
+            foreach (var candidate in slots)
+            {
+                if (!candidate.Pending) continue;
+                if (candidate.NativeCommand) native++;
+                oldest = Math.Min(oldest, candidate.SubmittedTimestamp);
+            }
+            int ageUs = (int)Math.Min(int.MaxValue, (now - oldest) * 1_000_000.0 / Stopwatch.Frequency);
+            HapticsTimingBridge.Record(current.TraceWindow, now, HapticsTimingTrace.Stage.MediaPressure,
+                current.TraceOperation, pending, native, ageUs, BluetoothDeliveryDiagnostics.ReserveMedia ? 1 : 0);
         }
 
         private int CountPendingSlots()

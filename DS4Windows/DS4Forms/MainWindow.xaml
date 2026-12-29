@@ -1524,6 +1524,9 @@
                                         <ContextMenu Placement="Bottom">
                                             <MenuItem Header="{lex:Loc Strings:UI_0F1E5C07276841E3}" Click="ViiperDebugHelpBtn_Click" />
                                             <Separator />
+                                            <MenuItem x:Name="logPaletteMenuItem" Header="{lex:Loc Strings:LogColourPalette}"
+                                                      ToolTip="{lex:Loc Strings:LogPaletteLegend}" />
+                                            <Separator />
                                             <MenuItem x:Name="hapticsTraceMenuItem" Header="{lex:Loc Strings:UI_CF2A2F722C8BA8AA}" Click="HapticsTraceBtn_Click" />
                                             <MenuItem x:Name="hapticsPulseMenuItem" Header="{lex:Loc Strings:UI_C179563BCBDC7724}" Click="HapticsPulseBtn_Click" />
                                             <MenuItem x:Name="hapticsExportMenuItem" Header="{lex:Loc Strings:UI_C45960A5D7E878D6}" Click="HapticsExportBtn_Click" IsEnabled="False" />
@@ -1622,7 +1625,7 @@
                                     </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Margin="4,0" Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
+                                            <TextBlock Margin="4,0" FontWeight="Normal" Foreground="{DynamicResource LogTimeBrush}" Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

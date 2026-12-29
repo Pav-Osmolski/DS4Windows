@@ -768,6 +768,16 @@ changing retention. Daily or 10 MB rotation can still split a long session.
 `startup_failure.log` is a separate report written when an unhandled error occurs.
 If startup has scrolled beyond the 1,000-entry limit, attach the saved log as well.
 
+Choose **Capture tools → Log colour palette** to change how the log looks.
+In Dark, Graphite or Midnight, choose Dracula, Tokyo Night or Catppuccin Mocha.
+In Light or Paper, choose Catppuccin Latte, Rosé Pine Dawn or Solarized Light.
+DS4Windows remembers your choice for each theme. **Follow Windows** uses the
+current Light or Dark choice. High contrast keeps its own colours.
+
+The four swatches represent timestamps, temporary status messages, advisories
+and messages that need attention. The last group also appears in bold. Changing
+the palette leaves log files, copied text and exports unchanged.
+
 **Verbose logging** is available directly on the Log page and stays in sync
 with the existing Settings control. Enable it, restart DS4Windows to include
 startup diagnostics, reproduce the problem, then turn it off after collecting
@@ -784,7 +794,10 @@ after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers
 For native DualSense haptics in the #164 diagnostics build, connect one
 DualSense or DualSense Edge and select DualSense or DualSense Edge emulation.
 Under **Log > Capture tools**, choose **Start haptics capture**, play for up
-to 60 seconds and choose **Save haptics capture**. To measure vibration onset,
+to 60 seconds and choose **Save haptics capture**. If you select a temporary
+Bluetooth playback depth in **Advanced diagnostics**, keep playing for eight
+more seconds. The capture includes the return to your saved setting at the
+60-second mark. Saving early ends the override immediately. To measure vibration onset,
 rest the controller on a flat surface and choose **Capture timed vibration pulses**
 separately. The result measures virtual audio to detected motion. It excludes
 the time a game takes to respond to a button press. Review the contents of

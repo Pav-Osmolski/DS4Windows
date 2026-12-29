@@ -7361,4 +7361,7 @@ backup için: </value>
   <data name="StickFlickTimeHint" xml:space="preserve"><value>Hızlı dönüş süresini ayarlayın.</value></data>
   <data name="StickAngleHint" xml:space="preserve"><value>Dönerken küçük açı değişikliklerini yok sayın.</value></data>
   <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kontrol cihazını yukarı, aşağı, sola veya sağa eğdiğinizde ne olacağını seçin.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Günlük renk paleti</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Günlük yüksek karşıtlık renklerini kullanır</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Saat, durum, bilgilendirme ve dikkat gerektiren iletilerin renkleri. Seçiminiz bu tema için kaydedilir.</value></data>
 </root>

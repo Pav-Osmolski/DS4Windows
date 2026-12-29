@@ -65,6 +65,9 @@ public class OutputSlotsLayoutTests
             {
                 Grid root = ProfileAdvancedLayoutTests.Load(theme, "OutputSlots");
                 var table = (DataGrid)root.FindName("currentOutDevLV");
+                // The standalone markup has no Loaded handler to reveal the
+                // grid once auto-fit settles. Render the real headers and rows.
+                table.Opacity = 1;
                 string[] properties = ["SlotNumber", "InputSlotDisplayString", "CurrentType", "DesiredType"];
                 for (int i = 0; i < properties.Length; i++) Assert.AreEqual(properties[i], ((Binding)((DataGridTextColumn)table.Columns[i]).Binding).Path.Path);
                 table.ItemsSource = Enumerable.Range(1, 8).Select(i => new { SlotNumber = i,
@@ -72,6 +75,34 @@ public class OutputSlotsLayoutTests
                     CurrentType = i == 1 ? "DualSense Edge" : "Empty", DesiredType = "Dynamic", BoundInput = i == 1 }).ToArray();
                 Layout(root, width);
                 Assert.AreEqual(8, table.Items.Count);
+                var headers = Visuals(table).OfType<System.Windows.Controls.Primitives.DataGridColumnHeader>()
+                    .Where(h => h.Column != null).OrderBy(h => h.Column.DisplayIndex).ToArray();
+                Assert.AreEqual(5, headers.Length);
+                Assert.AreEqual(1d, table.BorderThickness.Right);
+                for (int i = 0; i < headers.Length; i++)
+                    Assert.AreEqual(new Thickness(0, 0, i == 4 ? 0 : 1, 1), headers[i].BorderThickness);
+                if (width >= 900)
+                {
+                    // Measure the actual outer edge where Auto-fit puts the
+                    // final header against the grid frame, before manual resize.
+                    var corner = table.TranslatePoint(new Point(table.ActualWidth, 6), root);
+                    int right = (int)Math.Round(corner.X) - 1;
+                    var bitmap = new RenderTargetBitmap((int)width, 740, 96, 96, PixelFormats.Pbgra32);
+                    bitmap.Render(root);
+                    var pixels = new uint[3];
+                    bitmap.CopyPixels(new Int32Rect(right - 2, (int)corner.Y, 3, 1), pixels, 12, 0);
+                    string output = Environment.GetEnvironmentVariable("DS4W_LOG_LAYOUT_ARTIFACTS");
+                    if (!string.IsNullOrEmpty(output))
+                    {
+                        Directory.CreateDirectory(output);
+                        var encoder = new PngBitmapEncoder();
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        using var file = File.Create(Path.Combine(output, $"OutputSlots-Auto-{theme}.png"));
+                        encoder.Save(file);
+                    }
+                    Assert.AreEqual(pixels[0], pixels[1], "The last header must not draw a second right edge.");
+                    Assert.AreNotEqual(pixels[1], pixels[2], "The grid must retain its outer border.");
+                }
                 Assert.IsFalse(table.CanUserSortColumns, "Row order must continue to match output-manager slot indices.");
                 table.SelectedIndex = 0;
                 Assert.AreEqual(0, table.SelectedIndex);
