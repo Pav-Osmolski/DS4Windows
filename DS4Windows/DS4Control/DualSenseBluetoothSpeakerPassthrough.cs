@@ -1495,7 +1495,8 @@ namespace DS4Windows
             }
         }
 
-        internal static int LoopbackWaitMilliseconds(int available, long now, long deadline, long frequency)
+        internal static int LoopbackWaitMicroseconds(int available, long now, long deadline,
+            long frequency, bool precise)
         {
             // The producer signals in 480-frame batches. Even an empty
             // *live* ring may be one wake away from a usable stereo block.
@@ -1504,36 +1505,66 @@ namespace DS4Windows
                 return 0;
             // The native clock sends 15 reports in 16 ten-millisecond ticks.
             // Reject a stale or unrelated deadline beyond its longest slot.
-            double remainingMs = (deadline - now) * 1000.0 / frequency;
-            return remainingMs > 21 ? 0 : Math.Max(0, (int)remainingMs - LoopbackSendGuardMs);
+            double remainingUs = (deadline - now) * 1_000_000.0 / frequency;
+            if (remainingUs > 21_000) return 0;
+            int spareUs = Math.Max(0, (int)remainingUs - LoopbackSendGuardMs * 1000);
+            // Keep whole-ms waits interruptible as before. Only spend the last
+            // fraction when the resampler cannot already use the partial block.
+            if (spareUs < 1000 && precise && available < FrameSamples) return spareUs;
+            return spareUs / 1000 * 1000;
         }
 
-        private void WaitForLoopbackPacket()
+        // Borrow the stream thread's timer. Scheduling and waiting for capture
+        // happen serially on this thread. The stream still owns the native handle.
+        private sealed class LoopbackTimer : WaitHandle
+        {
+            private readonly IntPtr timer;
+            private readonly WaitHandle[] waits;
+
+            internal LoopbackTimer(IntPtr timer, WaitHandle framesAvailable)
+            {
+                this.timer = timer;
+                SafeWaitHandle = new Microsoft.Win32.SafeHandles.SafeWaitHandle(timer, ownsHandle: false);
+                waits = new WaitHandle[] { framesAvailable, this };
+            }
+
+            internal bool WaitForFrames(int remainingUs)
+            {
+                long dueTime = -10L * remainingUs;
+                return SetWaitableTimer(timer, ref dueTime, 0, IntPtr.Zero, IntPtr.Zero, false) &&
+                    WaitAny(waits) == 0;
+            }
+        }
+
+        private void WaitForLoopbackPacket(LoopbackTimer timer)
         {
             int before = GetCaptureBufferedFrames();
             if (before >= SourcePullFrames) return;
             long deadline = device.BluetoothSpeakerDeadlineQpc;
             long start = Stopwatch.GetTimestamp();
-            int budget = LoopbackWaitMilliseconds(before, start, deadline, Stopwatch.Frequency);
-            if (budget == 0 || !IsCapturePrimed() ||
-                !HasRecentSourcePcm(start, RealtimeCaptureLatencyCeilingMs)) return;
-
-            // Only the loopback producer waits, outside both locks. A stale
-            // event can wake us immediately. Recheck against the SAME absolute
-            // deadline so a missing callback cannot delay the grip stream.
-            int after;
-            long end;
-            do
+            int after = before;
+            long end = start;
+            // A stale signal must not renew the budget. Leave the full send
+            // guard in place even when a callback is just a fraction of a ms late.
+            while (!stopping && !device.BluetoothAudioLifecycleTransitioning &&
+                Volatile.Read(ref pacerLifecycleGateSource) == 0 && IsCapturePrimed() &&
+                HasRecentSourcePcm(end, RealtimeCaptureLatencyCeilingMs))
             {
-                captureFramesAvailable.WaitOne(budget);
+                int budgetUs = LoopbackWaitMicroseconds(after, Stopwatch.GetTimestamp(), deadline,
+                    Stopwatch.Frequency, timer != null);
+                if (budgetUs == 0) break;
+                bool tailExpired = false;
+                if (budgetUs >= 1000)
+                    captureFramesAvailable.WaitOne(budgetUs / 1000);
+                else
+                    tailExpired = !timer.WaitForFrames(budgetUs);
+
                 after = GetCaptureBufferedFrames();
                 end = Stopwatch.GetTimestamp();
-                budget = LoopbackWaitMilliseconds(after, end, deadline, Stopwatch.Frequency);
+                if (tailExpired || after >= SourcePullFrames) break;
             }
-            while (budget > 0 && !stopping && !device.BluetoothAudioLifecycleTransitioning &&
-                Volatile.Read(ref pacerLifecycleGateSource) == 0 && IsCapturePrimed() &&
-                HasRecentSourcePcm(end, RealtimeCaptureLatencyCeilingMs));
 
+            if (end == start) return;
             HapticsTimingTrace.Active?.Record(end, HapticsTimingTrace.Stage.LoopbackWait,
                 device.DeviceSlotNumber, before, after, ViiperReadTiming.Us(start, end),
                 ViiperReadTiming.Us(end, deadline), relatedTimestamp: start);
@@ -2536,10 +2567,12 @@ namespace DS4Windows
             Volatile.Write(ref mmcssHighPriority,
                 mmcss.IsActive && mmcss.Error == 0 ? 1 : 0);
             Volatile.Write(ref mmcssRegistrationError, mmcss.Error);
-            IntPtr highResolutionTimer = CreateHighResolutionTimer();
+            IntPtr highResolutionTimer = CreateHighResolutionTimer(out bool precise);
             long nextTick = Stopwatch.GetTimestamp();
             try
             {
+                using var loopbackTimer = precise && directSpeakerSource == null
+                    ? new LoopbackTimer(highResolutionTimer, captureFramesAvailable) : null;
                 nextTick = Stopwatch.GetTimestamp();
                 while (!stopping)
                 {
@@ -2782,7 +2815,7 @@ namespace DS4Windows
 
                     if (pacedLoopback && audioSegmentActive && !fadeInAfterCaptureUnderrun)
                     {
-                        WaitForLoopbackPacket();
+                        WaitForLoopbackPacket(loopbackTimer);
                         if (stopping || device.BluetoothAudioLifecycleTransitioning ||
                             Volatile.Read(ref pacerLifecycleGateSource) != 0)
                             continue;
@@ -3307,11 +3340,12 @@ namespace DS4Windows
             Thread.Sleep(Math.Max(1, (int)Math.Round(waitMs)));
         }
 
-        private static IntPtr CreateHighResolutionTimer()
+        private static IntPtr CreateHighResolutionTimer(out bool precise)
         {
             IntPtr timer = CreateWaitableTimerExW(IntPtr.Zero, null,
                 CreateWaitableTimerHighResolution, TimerAccess);
-            if (timer == IntPtr.Zero)
+            precise = timer != IntPtr.Zero;
+            if (!precise)
             {
                 timer = CreateWaitableTimerExW(IntPtr.Zero, null, 0, TimerAccess);
             }

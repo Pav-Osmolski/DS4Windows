@@ -33,8 +33,8 @@ namespace DS4WindowsTests
         public void LoopbackWaitUsesOnlySpareTimeForLivePartialPackets(int frames, int remainingUs, int expected)
         {
             const long now = 1000000;
-            Assert.AreEqual(expected, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-                frames, now, now + remainingUs * 10L, 10000000));
+            Assert.AreEqual(expected * 1000, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                frames, now, now + remainingUs * 10L, 10000000, precise: false));
         }
 
         [TestMethod]
@@ -51,15 +51,39 @@ namespace DS4WindowsTests
                 long sent = clock.NextDeadlineQpc;
                 long deadline = clock.AdvanceAfterSend(sent);
                 long start = sent + 600;
-                int budget = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(available, start, deadline, hz);
-                Assert.AreEqual(i % 15 == 14 ? 14 : 4, budget);
-                Assert.IsTrue(start + budget * 1000L <= deadline - 5000);
-                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-                    available, start + budget * 1000L, deadline, hz), "A duplicate wake must not renew the wait.");
-                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-                    available + 480, start + 1000, deadline, hz), "New audio should be consumed immediately.");
+                int budget = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(available, start, deadline, hz, precise: true);
+                Assert.AreEqual(i % 15 == 14 ? 14000 : 4000, budget);
+                Assert.IsTrue(start + budget <= deadline - 5000);
+                int tail = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available, start + budget, deadline, hz, precise: true);
+                Assert.AreEqual(available < 480 ? 400 : 0, tail);
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available, start + budget + tail, deadline, hz, precise: true), "A duplicate wake must not renew the wait.");
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available + 480, start + 1000, deadline, hz, precise: true), "New audio should be consumed immediately.");
             }
             Assert.AreEqual(hz + 3200000, clock.NextDeadlineQpc);
+        }
+
+        [TestMethod]
+        [DataRow(438, 5848, true, 848)]
+        [DataRow(352, 5826, true, 826)]
+        [DataRow(387, 5339, true, 339)]
+        [DataRow(438, 5848, false, 0)]
+        [DataRow(480, 5848, true, 0)]
+        [DataRow(479, 5001, true, 1)]
+        [DataRow(0, 5999, true, 999)]
+        [DataRow(438, 6000, true, 1000)]
+        [DataRow(438, 5000, true, 0)]
+        [DataRow(438, 4999, true, 0)]
+        [DataRow(438, 21001, true, 0)]
+        public void OnlyLiveShortagesUseTheFractionBeforeTheSendGuard(
+            int frames, int remainingUs, bool precise, int expectedUs)
+        {
+            const long now = 1_000_000;
+            long deadline = now + remainingUs * 10L;
+            Assert.AreEqual(expectedUs, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                frames, now, deadline, 10_000_000, precise));
         }
 
         [TestMethod]

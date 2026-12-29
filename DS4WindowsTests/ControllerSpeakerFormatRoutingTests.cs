@@ -162,6 +162,7 @@ public class ControllerSpeakerFormatRoutingTests
     }
 
     [TestMethod]
+    [DataRow(438)]
     [DataRow(465)]
     [DataRow(406)]
     [DataRow(278)]
@@ -179,13 +180,18 @@ public class ControllerSpeakerFormatRoutingTests
         Set(bridge, "audioSegmentActive", true);
         Set(bridge, "lastRawAudibleTimestamp", System.Diagnostics.Stopwatch.GetTimestamp());
         append(first, first.Length);
-        Assert.AreEqual(4, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-            partial, 10000, 19500, 1000000));
-        Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-            partial, 14100, 19500, 1000000));
+        // DEATHLOOP: 438 frames, then 480 more just 86 us after the
+        // whole-ms wait ended. Recheck a stale signal on the same deadline.
+        const long deadline = 19_500;
+        Assert.AreEqual(3_000, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+            partial, 10_625, deadline, 1_000_000, precise: true));
+        Assert.AreEqual(848, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+            partial, 13_652, deadline, 1_000_000, precise: true));
+        Assert.AreEqual(762, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+            partial, 13_738, deadline, 1_000_000, precise: true));
         append(next, next.Length);
-        Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMilliseconds(
-            partial + 480, 10145, 19500, 1000000));
+        Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+            partial + 480, 13_738, deadline, 1_000_000, precise: true));
         Assert.IsTrue(bridge.TryFillOutputFrame(true, out int used, out int interpolated));
         Assert.AreEqual(0, interpolated);
         Assert.AreEqual(partial + 480 - used, Get<int>(bridge, "captureRingBufferedFrames"));
