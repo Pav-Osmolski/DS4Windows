@@ -10,6 +10,7 @@ internal sealed class ViiperPlaybackHistory
 {
     internal readonly record struct Entry(long Timestamp, int Kind, int GapUs, long Generation);
     internal readonly List<Entry> Events = new();
+    internal readonly List<Entry> UsbRequests = new();
     internal readonly record struct Level(long At, long Start, long Id, int Front, int Rear, int Count);
     internal readonly List<Level> Levels = new();
     internal readonly record struct ControlWindow(long Start, long End, int Writes, int Ordered,
@@ -40,6 +41,9 @@ internal sealed class ViiperPlaybackHistory
             if (at >= start && at <= end)
                 result.Events.Add(new(at, kind, (int)Math.Min(gap, int.MaxValue), generation));
         }
+        // The USB request ring outlives the smaller playback event history. It is
+        // optional on older backends and separate from the PCM delivery events.
+        var usb = result.ReadUsbRequests(snapshot, start, end);
         result.ReadControls(snapshot, start, end);
         result.ReadLevels(snapshot, "speakerUsbLevels", true, start, end);
         result.ReadLevels(snapshot, "speakerSentLevels", false, start, end);
@@ -50,13 +54,44 @@ internal sealed class ViiperPlaybackHistory
             "ShortCycles", "RestartBursts", "RestartPeak", "RestartStreak", "RestartThreshold",
             "CreatedUs", "CallbackUs", "CallbackBindings", "SelectedUs", "FirstPCMUs", "FirstPCMBytes", "FirstAlt", "FirstGeneration",
             "StartsWithoutCallback", "TransfersWithoutCallback", "EmptySelections", "UnalignedTransfers",
-            "WireRate", "WireChannels", "WireBits" })
+            "WireRate", "WireChannels", "WireBits", "UsbRequestCount", "UsbReselections", "UsbConfigurationResets",
+            "UsbDisconnectResets", "UsbActivations", "UsbDeactivations" })
             if (snapshot.TryGetProperty("speaker" + key, out var value) &&
                 value.ValueKind == JsonValueKind.Number && value.TryGetUInt64(out var number))
                 totals.Add($"{key}={number}");
         result.Summary = $"VIIPER playback events in capture={result.Events.Count} (last {events.GetArrayLength()} available). " +
-            "Cumulative device and writer counters at save: " + string.Join(" ", totals);
+            usb + "Cumulative device and writer counters at save: " + string.Join(" ", totals);
         return result;
+    }
+
+    private string ReadUsbRequests(JsonElement snapshot, long start, long end)
+    {
+        if (!snapshot.TryGetProperty("speakerUsbRequests", out var rows))
+            return "No USB request history supplied. ";
+        if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 1024)
+            return "Invalid USB request history. ";
+
+        long first = -1;
+        int invalid = 0;
+        foreach (var row in rows.EnumerateArray())
+        {
+            if (row.ValueKind != JsonValueKind.Array || row.GetArrayLength() != 3 ||
+                row[0].ValueKind != JsonValueKind.Number || !row[0].TryGetInt64(out long us) ||
+                row[1].ValueKind != JsonValueKind.Number || !row[1].TryGetInt32(out int kind) || kind is < 1 or > 5 ||
+                row[2].ValueKind != JsonValueKind.Number || !row[2].TryGetInt64(out long generation) || generation < 0 ||
+                Ticks(us) < 0)
+            {
+                invalid++;
+                continue;
+            }
+            long at = Ticks(us);
+            if (first < 0) first = at;
+            if (at >= start && at <= end)
+                UsbRequests.Add(new(at, kind, 0, generation));
+        }
+        bool limited = rows.GetArrayLength() == 1024 && first > start;
+        return $"USB requests in capture={UsbRequests.Count}, invalid={invalid}. " +
+            (limited ? "Earlier USB requests may have rolled off. " : "");
     }
 
     private static long Ticks(long us) => us <= 0 || us / 1_000_000 >= long.MaxValue / Stopwatch.Frequency

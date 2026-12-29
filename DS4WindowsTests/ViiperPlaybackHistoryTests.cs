@@ -8,6 +8,47 @@ namespace DS4WindowsTests;
 public class ViiperPlaybackHistoryTests
 {
     [TestMethod]
+    public void UsbRequestsAreWindowedIndependentlyFromMediaAndRetainHostIntent()
+    {
+        using var doc = JsonDocument.Parse("""
+            {"speakerEvents":[], "speakerUsbRequestCount":1099,"speakerUsbReselections":8,
+             "speakerUsbRequests":[[999999,1,0],[1000000,4,0],[1100000,1,2],[1100001,1,2],
+                [1200000,2,3],[1400000,3,3],[2000000,5,3],[2000001,1,4],
+                [1000001,1,"private"],[1000001,6,1],[1000001,1,-2],[9223372036854775807,1,1]]}
+            """);
+        long hz = Stopwatch.Frequency;
+        var result = ViiperPlaybackHistory.Read(doc.RootElement, hz, 2 * hz);
+        Assert.AreEqual(0, result.Events.Count);
+        CollectionAssert.AreEqual(new[] { 4, 1, 1, 2, 3, 5 }, result.UsbRequests.Select(e => e.Kind).ToArray());
+        StringAssert.Contains(result.Summary, "invalid=4");
+        StringAssert.Contains(result.Summary, "UsbReselections=8");
+        var trace = new HapticsTimingTrace(hz, 16);
+        trace.Stop(2 * hz);
+        trace.ImportPlayback(0, () => doc.RootElement);
+        using var csv = new StringWriter();
+        trace.Write(csv);
+        StringAssert.Contains(csv.ToString(), ",ViiperUsbRequest,1,2,0,0,0,3,");
+        Assert.IsFalse(csv.ToString().Contains("private"));
+    }
+
+    [TestMethod]
+    public void TruncatedOrOversizedUsbHistoryDoesNotHidePlayback()
+    {
+        long hz = Stopwatch.Frequency;
+        foreach (int count in new[] { 1024, 1025 })
+        {
+            var result = ViiperPlaybackHistory.Read(JsonSerializer.SerializeToElement(new
+            {
+                speakerEvents = new[] { new[] { 1000000, 1, 1, 0 } },
+                speakerUsbRequests = Enumerable.Repeat(new[] { 1500000, 1, 1 }, count)
+            }), hz, 2 * hz);
+            Assert.AreEqual(1, result.Events.Count);
+            Assert.AreEqual(count == 1024 ? 1024 : 0, result.UsbRequests.Count);
+            StringAssert.Contains(result.Summary, count == 1024 ? "rolled off" : "Invalid USB");
+        }
+    }
+
+    [TestMethod]
     public void ImportUsesOnlyCurrentWindowAndOnlyWhitelistedValues()
     {
         using var doc = JsonDocument.Parse("""
