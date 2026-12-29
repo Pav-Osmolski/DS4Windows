@@ -12,24 +12,21 @@ namespace DS4WinWPF.DS4Forms.Themes;
 internal sealed record LogPalette(string Id, string Name, string Background, string Hover,
     string Selection, string Text, string Time, string Status, string Advisory, string Attention)
 {
-    private static readonly LogPalette[] Dark =
-    {
-        new("Dracula", "Dracula", "#282A36", "#323443", "#44475A",
-            "#F8F8F2", "#BD93F9", "#8BE9FD", "#FFB86C", "#FF5555"),
-        new("TokyoNight", "Tokyo Night", "#1A1B26", "#24283B", "#33467C",
-            "#C0CAF5", "#7AA2F7", "#7DCFFF", "#E0AF68", "#F7768E"),
-        new("Mocha", "Catppuccin Mocha", "#1E1E2E", "#29293D", "#45475A",
-            "#CDD6F4", "#B4BEFE", "#94E2D5", "#F9E2AF", "#F38BA8")
-    };
-    private static readonly LogPalette[] Light =
-    {
-        new("Latte", "Catppuccin Latte", "#EFF1F5", "#E6E9EF", "#CCD0DA",
-            "#4C4F69", "#7287FD", "#179299", "#DF8E1D", "#D20F39"),
-        new("RosePineDawn", "Rosé Pine Dawn", "#FAF4ED", "#F2E9E1", "#DFDAD9",
-            "#575279", "#907AA9", "#286983", "#EA9D34", "#B4637A"),
-        new("SolarizedLight", "Solarized Light", "#FDF6E3", "#EEE8D5", "#DDD6C1",
-            "#586E75", "#268BD2", "#2AA198", "#B58900", "#DC322F")
-    };
+    private static readonly LogPalette TokyoNight = new("TokyoNight", "Tokyo Night", "#1A1B26", "#24283B", "#33467C",
+        "#C0CAF5", "#7AA2F7", "#7DCFFF", "#E0AF68", "#F7768E");
+    private static readonly LogPalette Dracula = new("Dracula", "Dracula", "#282A36", "#323443", "#44475A",
+        "#F8F8F2", "#BD93F9", "#8BE9FD", "#FFB86C", "#FF5555");
+    private static readonly LogPalette Mocha = new("Mocha", "Catppuccin Mocha", "#1E1E2E", "#29293D", "#45475A",
+        "#CDD6F4", "#B4BEFE", "#94E2D5", "#F9E2AF", "#F38BA8");
+    private static readonly LogPalette Latte = new("Latte", "Catppuccin Latte", "#EFF1F5", "#E6E9EF", "#CCD0DA",
+        "#4C4F69", "#7287FD", "#179299", "#DF8E1D", "#D20F39");
+    private static readonly LogPalette RosePineDawn = new("RosePineDawn", "Rosé Pine Dawn", "#FAF4ED", "#F2E9E1", "#DFDAD9",
+        "#575279", "#907AA9", "#286983", "#EA9D34", "#B4637A");
+    private static readonly LogPalette SolarizedLight = new("SolarizedLight", "Solarized Light", "#FDF6E3", "#EEE8D5", "#DDD6C1",
+        "#586E75", "#268BD2", "#2AA198", "#B58900", "#DC322F");
+
+    private static readonly LogPalette[] Dark = { TokyoNight, Dracula, Mocha };
+    private static readonly LogPalette[] Light = { Latte, RosePineDawn, SolarizedLight };
 
     internal static IReadOnlyList<LogPalette> Choices(AppThemeChoice theme) => theme switch
     {
@@ -55,7 +52,15 @@ internal sealed record LogPalette(string Id, string Name, string Background, str
             return;
         }
 
-        var selected = options.FirstOrDefault(p => p.Id == settings.Get(theme)) ?? options[0];
+        var savedId = settings.Get(theme);
+        var selected = options.FirstOrDefault(p => p.Id == savedId) ?? (theme switch
+        {
+            AppThemeChoice.Graphite => Dracula,
+            AppThemeChoice.Paper => RosePineDawn,
+            AppThemeChoice.Light => Latte,
+            AppThemeChoice.Dark or AppThemeChoice.Midnight => TokyoNight,
+            _ => options[0]
+        });
         foreach (var palette in options)
         {
             var item = new MenuItem

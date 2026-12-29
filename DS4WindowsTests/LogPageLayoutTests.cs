@@ -246,7 +246,48 @@ public sealed class LogPageLayoutTests
     }
 
     [TestMethod]
-    [DataRow("DarkTheme", AppThemeChoice.Dark, "Dracula", "Tokyo Night", "Catppuccin Mocha")]
+    [DataRow(AppThemeChoice.Dark, "TokyoNight", "Dracula")]
+    [DataRow(AppThemeChoice.Midnight, "TokyoNight", "Mocha")]
+    [DataRow(AppThemeChoice.Graphite, "Dracula", "TokyoNight")]
+    [DataRow(AppThemeChoice.Light, "Latte", "RosePineDawn")]
+    [DataRow(AppThemeChoice.Paper, "RosePineDawn", "SolarizedLight")]
+    public void PaletteDefaultsRespectTheThemeAndSavedChoices(AppThemeChoice theme, string expected, string alternative)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var list = new ListView();
+            var menu = new MenuItem();
+            var preferences = new LogPaletteSettings();
+            int saves = 0;
+            void Apply(AppThemeChoice target) => LogPalette.Configure(list, menu, target, preferences, () => saves++);
+            void CheckPalette(string id)
+            {
+                var selected = menu.Items.Cast<MenuItem>().Single(item => item.IsChecked);
+                Assert.AreEqual(id, selected.Tag);
+                var palette = LogPalette.Choices(theme).Single(p => p.Id == id);
+                Assert.AreEqual(AppThemeCatalog.Brush(palette.Background).Color,
+                    ((SolidColorBrush)list.Resources["LogBackgroundBrush"]).Color);
+            }
+
+            Apply(theme);
+            CheckPalette(expected);
+            Assert.IsNull(preferences.Get(theme));
+            preferences.Set(theme, "unknown");
+            Apply(theme);
+            CheckPalette(expected);
+            Assert.AreEqual(0, saves);
+
+            menu.Items.Cast<MenuItem>().Single(item => (string)item.Tag == alternative)
+                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Apply(theme == AppThemeChoice.Dark ? AppThemeChoice.Light : AppThemeChoice.Dark);
+            Apply(theme);
+            CheckPalette(alternative);
+            Assert.AreEqual(1, saves);
+        });
+    }
+
+    [TestMethod]
+    [DataRow("DarkTheme", AppThemeChoice.Dark, "Tokyo Night", "Dracula", "Catppuccin Mocha")]
     [DataRow("DefaultTheme", AppThemeChoice.Light, "Catppuccin Latte", "Rosé Pine Dawn", "Solarized Light")]
     public void PaletteChangesRecolourLiveRowsWithoutChangingLogData(
         string theme, AppThemeChoice choice, string first, string second, string third)

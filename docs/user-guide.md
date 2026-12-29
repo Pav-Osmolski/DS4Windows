@@ -769,10 +769,14 @@ changing retention. Daily or 10 MB rotation can still split a long session.
 If startup has scrolled beyond the 1,000-entry limit, attach the saved log as well.
 
 Choose **Capture tools → Log colour palette** to change how the log looks.
-In Dark, Graphite or Midnight, choose Dracula, Tokyo Night or Catppuccin Mocha.
-In Light or Paper, choose Catppuccin Latte, Rosé Pine Dawn or Solarized Light.
-DS4Windows remembers your choice for each theme. **Follow Windows** uses the
-current Light or Dark choice. High contrast keeps its own colours.
+DS4Windows remembers your choice for each theme. Until you choose a palette,
+**Dark** and **Midnight** use Tokyo Night, **Graphite** uses Dracula,
+**Light** uses Catppuccin Latte and **Paper** uses Rosé Pine Dawn.
+
+The three dark themes offer Tokyo Night, Dracula and Catppuccin Mocha.
+Light and Paper offer Catppuccin Latte, Rosé Pine Dawn and Solarized Light.
+**Follow Windows** uses the current Light or Dark choice. High contrast keeps
+its own colours.
 
 The four swatches represent timestamps, temporary status messages, advisories
 and messages that need attention. The last group also appears in bold. Changing
