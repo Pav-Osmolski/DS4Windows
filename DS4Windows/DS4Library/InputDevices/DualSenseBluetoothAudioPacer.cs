@@ -8,6 +8,7 @@ using System.IO;
 using System.IO.MemoryMappedFiles;
 using System.IO.Pipes;
 using System.Runtime;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -3413,7 +3414,9 @@ namespace DS4Windows.InputDevices
                 for (int index = 0; index < NativeCommandCapacity; index++)
                     availableNativeCommands.TryEnqueue(new NativeStateCommand());
 
-                pacerThread = new Thread(PacerLoop)
+                ThreadStart present = PacerLoop;
+                RuntimeHelpers.PrepareDelegate(present);
+                pacerThread = new Thread(present)
                 {
                     IsBackground = true,
                     Name = "DualSense BT isolated audio pacer",
@@ -4029,6 +4032,10 @@ namespace DS4Windows.InputDevices
                 return Math.Min(mediaDeadline, controlDeadline);
             }
 
+            // Tiered on-stack replacement compiled this long-running loop on the
+            // writer thread after ~10,000 iterations, interrupting audio for ~78 ms.
+            // Compile the final version once, before the helper announces Ready.
+            [MethodImpl(MethodImplOptions.AggressiveOptimization)]
             private void PacerLoop()
             {
                 // Keep one wait-only handle for the lifetime of the presenter. A wake

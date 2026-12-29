@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using DS4Windows.InputDevices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Phase = DS4Windows.InputDevices.DualSensePacerTiming.Phase;
@@ -9,6 +10,16 @@ namespace DS4Windows.Tests;
 [DoNotParallelize]
 public class DualSensePacerTimingTests
 {
+    [TestMethod]
+    public void IsolatedWriterLoopBypassesTieredCompilation()
+    {
+        // A wall-clock assertion would also fail on a descheduled CI runner.
+        // Guard the runtime policy that prevents recompilation during playback.
+        var helper = typeof(DualSenseBluetoothAudioPacer).GetNestedType("HelperHost", BindingFlags.NonPublic);
+        var loop = helper.GetMethod("PacerLoop", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.IsTrue(loop.MethodImplementationFlags.HasFlag(MethodImplAttributes.AggressiveOptimization));
+    }
+
     [TestMethod]
     public void ParentChecksUseOneWaitHandleAndFailClosed()
     {
