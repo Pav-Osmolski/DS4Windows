@@ -7332,7 +7332,7 @@ Sokongan : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Jika audio tersekat)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Seimbang)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Latensi rendah)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Penimbal minimum)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Audio mungkin tersekat)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Alat rakaman ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Mulakan rakaman getaran</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Simpan rakaman getaran</value></data>

@@ -7305,7 +7305,7 @@ Zálohování : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Při výpadcích zvuku)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Vyvážené)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Nízká latence)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Nejmenší vyrovnávací paměť)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Zvuk může vypadávat)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Nástroje záznamu ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Spustit záznam haptiky</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Uložit záznam haptiky</value></data>

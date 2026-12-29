@@ -7309,7 +7309,7 @@ i backup: </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Gdy dźwięk przerywa)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Zrównoważone)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Małe opóźnienie)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minimalny bufor)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Dźwięk może przerywać)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Narzędzia rejestrowania ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Rozpocznij rejestrowanie haptyki</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Zapisz dane haptyczne</value></data>

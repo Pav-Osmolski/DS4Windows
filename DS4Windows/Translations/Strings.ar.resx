@@ -7313,7 +7313,7 @@ Backup : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (عند تقطّع الصوت)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (متوازن)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (تأخير منخفض)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (أدنى حجم للمخزن المؤقت)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (قد يتقطّع الصوت)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>أدوات التسجيل ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>بدء تسجيل الاهتزاز</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>حفظ تسجيل الاهتزاز</value></data>

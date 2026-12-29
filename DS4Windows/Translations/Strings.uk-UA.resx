@@ -7305,7 +7305,7 @@
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Якщо звук переривається)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Збалансовано)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Низька затримка)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Мінімальний буфер)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Звук може перериватися)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Засоби запису ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Почати запис вібрації</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Зберегти запис вібрації</value></data>

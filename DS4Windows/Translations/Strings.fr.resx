@@ -7332,7 +7332,7 @@ Le backup : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (En cas de coupures audio)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Équilibré)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Faible latence)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Tampon minimal)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Coupures audio possibles)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Outils de capture ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Démarrer la capture haptique</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Enregistrer la capture haptique</value></data>

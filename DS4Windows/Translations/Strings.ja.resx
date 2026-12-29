@@ -7309,7 +7309,7 @@ Backup : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (音が途切れる場合)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (バランス)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低遅延)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (バッファ最小)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (音が途切れることがあります)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>記録ツール ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>振動の記録を開始</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>振動の記録を保存</value></data>

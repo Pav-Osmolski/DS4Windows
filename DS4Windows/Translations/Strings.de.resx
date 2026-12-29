@@ -7307,7 +7307,7 @@ Das Backup: </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Bei Tonaussetzern)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Ausgewogen)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Geringe Latenz)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minimaler Puffer)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ton kann aussetzen)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Aufnahmewerkzeuge ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Haptikaufnahme starten</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Haptikaufnahme speichern</value></data>

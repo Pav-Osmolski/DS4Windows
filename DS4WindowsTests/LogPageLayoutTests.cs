@@ -23,7 +23,7 @@ public sealed class LogPageLayoutTests
     private static readonly string[] PlaybackLabels =
     {
         "Auto (Recommended)", "128 (Maximum buffer)", "96 (Larger buffer)", "80 (If audio skips)",
-        "64 (Balanced)", "48 (Low latency)", "32 (Minimum buffer)"
+        "64 (Balanced)", "48 (Low latency)", "32 (Audio may skip)"
     };
 
     [TestMethod]

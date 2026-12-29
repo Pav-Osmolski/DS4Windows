@@ -7315,7 +7315,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (聲音斷續時)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (平衡)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低延遲)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (最小緩衝區)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (聲音可能斷續)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>擷取工具 ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>開始擷取觸覺回饋</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>儲存觸覺回饋記錄</value></data>

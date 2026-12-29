@@ -7308,7 +7308,7 @@ och backup: </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Om ljudet hackar)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanserat)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Låg fördröjning)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minsta buffert)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ljudet kan hacka)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Inspelningsverktyg ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Starta haptikinspelning</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Spara haptikinspelning</value></data>

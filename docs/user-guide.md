@@ -617,7 +617,8 @@ and a quiet moment.
 
 If the controller audio skips, try **80 (If audio skips)**. For more buffering,
 try **96 (Larger buffer)** or **128 (Maximum buffer)**. Higher values can add
-delay. **32 (Minimum buffer)** is the most sensitive to interruptions.
+delay. **32 (Audio may skip)** uses the smallest buffer. If the controller
+speaker or headset cuts out at 32, switch back to **Auto (Recommended)**.
 
 Auto can raise the buffer as far as 128 after repeated low readings. It waits
 longer before trying a lower value again and never selects 32. Switching

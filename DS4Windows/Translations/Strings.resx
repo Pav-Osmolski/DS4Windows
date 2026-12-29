@@ -9031,7 +9031,7 @@ X axis: {0}, Y axis: {1}</value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (If audio skips)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanced)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Low latency)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Minimum buffer)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Audio may skip)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Capture tools ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Start haptics capture</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Save haptics capture</value></data>

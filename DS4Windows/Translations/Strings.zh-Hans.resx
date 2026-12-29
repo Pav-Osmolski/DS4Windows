@@ -7476,7 +7476,7 @@
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (声音断续时)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (均衡)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低延迟)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (最小缓冲区)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (声音可能断续)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>捕获工具 ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>开始捕获触觉反馈</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>保存触觉反馈记录</value></data>

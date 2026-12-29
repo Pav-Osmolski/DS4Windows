@@ -7306,7 +7306,7 @@ Il backup: </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Se l’audio salta)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Bilanciato)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Bassa latenza)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Buffer minimo)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (L’audio può saltare)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Strumenti di acquisizione ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Avvia acquisizione aptica</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Salva acquisizione aptica</value></data>

@@ -7332,7 +7332,7 @@ Varmuuskopiointi : </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Jos ääni pätkii)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Tasapainoinen)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Pieni viive)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Pienin puskuri)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ääni voi pätkiä)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Tallennustyökalut ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Aloita tuntopalautteen tallennus</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Tallenna tuntopalaute</value></data>

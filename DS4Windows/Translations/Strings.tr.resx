@@ -7332,7 +7332,7 @@ backup için: </value>
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Ses kesiliyorsa)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Dengeli)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Düşük gecikme)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (En küçük arabellek)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ses kesilebilir)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Kayıt araçları ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Titreşim kaydını başlat</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>Titreşim kaydını kaydet</value></data>

@@ -7308,7 +7308,7 @@
   <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (אם השמע נקטע)</value></data>
   <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (מאוזן)</value></data>
   <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (השהיה נמוכה)</value></data>
-  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (חוצץ מזערי)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (השמע עלול להיקטע)</value></data>
   <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>כלי לכידה ▾</value></data>
   <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>התחלת לכידת רטט</value></data>
   <data name="UI_C753E227FD329204" xml:space="preserve"><value>שמירת לכידת הרטט</value></data>
