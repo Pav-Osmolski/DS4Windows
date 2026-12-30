@@ -261,6 +261,8 @@ jobs:
           CGO_ENABLED: '0'
           GOTOOLCHAIN: local
         run: |
+          # A cached version from a tagged checkout changes the embedded Go module version.
+          $env:GOMODCACHE = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
           go -C .paired-viiper test -mod=readonly ./device/dualshock4 ./device/dualsense
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python ./utils/stage-paired-preview.py
