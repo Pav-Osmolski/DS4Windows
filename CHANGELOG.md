@@ -5,10 +5,14 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
-- **Prevent USB/IP application errors when restarting Windows.** DS4Windows stops launching USB/IP commands when Windows ends the session. Normal Stop, Restart and Exit still clean up virtual controllers. Thanks to [@2mg](https://github.com/2mg) for [reporting the restart error in #166](https://github.com/Pav-Osmolski/DS4Windows/issues/166#issuecomment-8186069298).
-- **Faster Log scrolling.** Highlighted messages draw without building a separate text element for every coloured section. All palettes, including Standard, avoid repeatedly resizing the Data column while scrolling. Copy and Export still use the original text.
-
 ## Released
+
+### [5.0.123](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.123) - 2026-12-30
+
+- **Prevent USB/IP application errors when restarting Windows.** DS4Windows stops launching USB/IP commands when Windows ends the session. Normal Stop, Restart and Exit still clean up virtual controllers. Thanks to [@2mg](https://github.com/2mg) for [reporting the restart error in #166](https://github.com/Pav-Osmolski/DS4Windows/issues/166#issuecomment-8186069298).
+- **Scroll through long logs more smoothly.** The Log page draws highlighted messages more efficiently and avoids repeatedly resizing the Data column as you scroll. All six colour palettes and Standard benefit. Copy Text and Export still use the original plain text.
+
+See [DS4Windows PR #255](https://github.com/Pav-Osmolski/DS4Windows/pull/255). This release bundles [VIIPER (DS4Windows fork) 0.1.26](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.26). Use the backend included with DS4Windows.
 
 ### [5.0.122](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.122) - 2026-12-30
 
