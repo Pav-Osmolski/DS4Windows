@@ -10,7 +10,7 @@ internal readonly record struct LogToken(int Start, int Length, LogSyntaxKind Ki
 
 internal static partial class LogSyntax
 {
-    // Limit the work and the number of WPF runs per row. The caller still displays
+    // Limit the work and the number of colour spans per row. The caller still displays
     // all text between and after these spans, including long exception details.
     private const int MaxCharacters = 8192;
     private const int MaxTokens = 128;

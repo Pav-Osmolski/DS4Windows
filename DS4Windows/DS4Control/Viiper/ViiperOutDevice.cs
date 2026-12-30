@@ -2204,7 +2204,8 @@ namespace DS4Windows
             {
                 return CreateDeviceStream();
             }
-            catch (IOException first) when (first is not ViiperAuthenticationRejectedException &&
+            catch (IOException first) when (!ViiperWindowsSession.Current.IsEnding &&
+                first is not ViiperAuthenticationRejectedException &&
                 first is not XboxOneManagementException { RetainedImportsDisabled: true })
             {
                 ViiperPrerequisiteStatus status = ViiperSetupManager.GetStatus(tryStartServer: true);
@@ -2214,7 +2215,7 @@ namespace DS4Windows
                 }
 
                 AppLogger.LogToGui($"VIIPER {viiperType} stream open failed once; server is available, retrying: {first.Message}", false);
-                Thread.Sleep(250);
+                if (ViiperWindowsSession.Current.Ending.WaitHandle.WaitOne(250)) throw;
                 return CreateDeviceStream();
             }
         }
@@ -5454,7 +5455,7 @@ namespace DS4Windows
         private bool TryRecoverStream(string reason, long failedStreamGeneration,
             byte[] packetToRetry = null)
         {
-            if (writerStopRequested || !connected)
+            if (writerStopRequested || !connected || ViiperWindowsSession.Current.IsEnding)
             {
                 return false;
             }
@@ -5551,7 +5552,7 @@ namespace DS4Windows
                     return false;
                 }
 
-                if (writerStopRequested || !connected)
+                if (writerStopRequested || !connected || ViiperWindowsSession.Current.IsEnding)
                 {
                     return false;
                 }
@@ -5594,7 +5595,7 @@ namespace DS4Windows
                 bool published = false;
                 lock (feedbackCallbackAdmissionLock)
                 {
-                    if (!writerStopRequested && connected &&
+                    if (!writerStopRequested && connected && !ViiperWindowsSession.Current.IsEnding &&
                         Volatile.Read(ref streamGeneration) ==
                             failedStreamGeneration &&
                         ReferenceEquals(Volatile.Read(ref deviceStream),
@@ -11729,16 +11730,18 @@ namespace DS4Windows
             XboxOneAuthorizedRegistrationV1 registration =
                 deviceLifetime?.XboxOneRegistration;
             TcpClient tcp = Connect(registration == null ?
-                StreamReceiveTimeoutMs : ApiReceiveTimeoutMs);
+                StreamReceiveTimeoutMs : ApiReceiveTimeoutMs, ViiperWindowsSession.Current.Ending);
             Stream stream = null;
             ViiperDeviceStream result = null;
             try
             {
-                using CancellationTokenSource startupDeadline = registration == null ?
-                    null : new CancellationTokenSource(ApiReceiveTimeoutMs);
-                using CancellationTokenRegistration cancellation = startupDeadline == null ?
-                    default : startupDeadline.Token.Register(
-                        static state => ((TcpClient)state).Dispose(), tcp);
+                // Interrupt a stalled handshake only until ownership passes to
+                // the stream. An established Xbox One reader must survive until Stop.
+                using var startupDeadline = CancellationTokenSource.CreateLinkedTokenSource(
+                    ViiperWindowsSession.Current.Ending);
+                if (registration != null) startupDeadline.CancelAfter(ApiReceiveTimeoutMs);
+                using var cancellation = startupDeadline.Token.Register(
+                    static state => ((TcpClient)state).Dispose(), tcp);
                 stream = authenticate(tcp.GetStream());
                 string command = registration == null ? $"bus/{busId}/{devId}" :
                     registration.StreamPath + " " + registration.SerializeRemovalRequest();
@@ -11760,14 +11763,12 @@ namespace DS4Windows
                     PlaybackDiagnostics = playbackDiagnostics,
                     Ds4OutputDiagnostics = ds4OutputDiagnostics
                 };
-                if (registration != null)
-                {
-                    result.EnableXboxOneBroker();
-                    cancellation.Dispose();
-                    if (startupDeadline.IsCancellationRequested)
-                        throw new IOException("Xbox One broker startup timed out.");
-                    tcp.ReceiveTimeout = StreamReceiveTimeoutMs;
-                }
+                if (registration != null) result.EnableXboxOneBroker();
+                cancellation.Dispose();
+                if (startupDeadline.IsCancellationRequested)
+                    throw new IOException(ViiperWindowsSession.Current.IsEnding ?
+                        "The Windows session is ending." : "Xbox One broker startup timed out.");
+                if (registration != null) tcp.ReceiveTimeout = StreamReceiveTimeoutMs;
                 return result;
             }
             catch
@@ -11824,6 +11825,9 @@ namespace DS4Windows
             // absolute deadline includes authentication, write, and the whole
             // response; partial reads never extend it. The live caller must
             // choose a budget compatible with the server's close/join limit.
+            // Retained output still needs its exact Stop/ACK during shutdown.
+            if (operation != XboxOneManagementOperation.RemovePersona && ViiperWindowsSession.Current.IsEnding)
+                throw new IOException("The Windows session is ending.");
             cancellationToken.ThrowIfCancellationRequested();
             using TcpClient tcp = Connect(receiveTimeoutMs, cancellationToken);
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -11907,6 +11911,7 @@ namespace DS4Windows
 
         private void TryRemoveDevice(uint busId, string devId)
         {
+            if (ViiperWindowsSession.Current.IsEnding) return;
             try
             {
                 SendRequestRaw($"bus/{busId}/remove", devId);
@@ -11918,6 +11923,7 @@ namespace DS4Windows
 
         private void TryRemoveBus(uint busId)
         {
+            if (ViiperWindowsSession.Current.IsEnding) return;
             try
             {
                 SendRequestRaw("bus/remove", busId.ToString());
@@ -11949,7 +11955,9 @@ namespace DS4Windows
         private string SendRequestRaw(string path, string payload = null,
             int receiveTimeout = ApiReceiveTimeoutMs)
         {
-            using TcpClient tcp = Connect(receiveTimeout);
+            var ending = ViiperWindowsSession.Current.Ending;
+            using TcpClient tcp = Connect(receiveTimeout, ending);
+            using var cancellation = ending.Register(static state => ((TcpClient)state).Dispose(), tcp);
             using Stream stream = authenticate(tcp.GetStream());
             string request = string.IsNullOrEmpty(payload) ? path : $"{path} {payload}";
             byte[] requestBytes = Encoding.UTF8.GetBytes(request + "\0");
@@ -12759,25 +12767,25 @@ namespace DS4Windows
 
             try
             {
-                using Process process = new Process
+                var startInfo = new ProcessStartInfo
                 {
-                    StartInfo = new ProcessStartInfo
-                    {
-                        FileName = usbipPath,
-                        UseShellExecute = false,
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        CreateNoWindow = true,
-                    },
+                    FileName = usbipPath,
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true,
                 };
-
                 foreach (string argument in arguments)
-                {
-                    process.StartInfo.ArgumentList.Add(argument);
-                }
+                    startInfo.ArgumentList.Add(argument);
 
-                process.Start();
-                if (!process.WaitForExit(4000))
+                var session = ViiperWindowsSession.Current;
+                using Process process = session.StartIfRunning(startInfo);
+                if (process == null)
+                {
+                    error = "Windows did not start usbip.exe.";
+                    return false;
+                }
+                if (!session.WaitForUsbipExit(process, 4000))
                 {
                     try
                     {
@@ -12787,7 +12795,7 @@ namespace DS4Windows
                     {
                     }
 
-                    error = "usbip.exe timed out.";
+                    error = session.IsEnding ? "The Windows session is ending." : "usbip.exe timed out.";
                     return false;
                 }
 
@@ -12897,6 +12905,7 @@ namespace DS4Windows
         private readonly Action<int> unregisterPort;
         private readonly Action<uint, string> removeDevice;
         private readonly Action detachStalePorts;
+        private readonly ViiperWindowsSession session;
         private readonly Func<XboxOneAuthorizedRegistrationV1, bool> removeXboxOne;
         private readonly TaskCompletionSource<bool> xboxOneCleanupDone;
         private int xboxOneCleanupThread;
@@ -12962,8 +12971,10 @@ namespace DS4Windows
             int usbipPort, Action<uint, string> removeDevice,
             Action<int, string> detachPort = null,
             Action<int> unregisterPort = null,
-            Action detachStalePorts = null)
+            Action detachStalePorts = null,
+            ViiperWindowsSession session = null)
         {
+            this.session = session ?? ViiperWindowsSession.Current;
             this.busId = busId;
             this.devId = devId ?? throw new ArgumentNullException(nameof(devId));
             this.usbipPort = usbipPort;
@@ -13061,9 +13072,13 @@ namespace DS4Windows
                 }
                 return;
             }
+            // Windows may already have stopped the broker and may reject
+            // child process initialization. Release local ownership even if
+            // session end races an ordinary detach. The next service start
+            // reconciles only proven DS4Windows imports before HID discovery.
             try
             {
-                if (ownedPort > 0)
+                if (ownedPort > 0 && !session.IsEnding)
                 {
                     detachPort?.Invoke(ownedPort,
                         "DS4Windows VIIPER device stopped");
@@ -13086,7 +13101,7 @@ namespace DS4Windows
 
             try
             {
-                removeDevice?.Invoke(busId, devId);
+                if (!session.IsEnding) removeDevice?.Invoke(busId, devId);
             }
             catch
             {
@@ -13094,7 +13109,7 @@ namespace DS4Windows
 
             try
             {
-                detachStalePorts?.Invoke();
+                if (!session.IsEnding) detachStalePorts?.Invoke();
             }
             catch
             {
