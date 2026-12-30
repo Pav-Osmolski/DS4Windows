@@ -29,6 +29,39 @@ public sealed class SettingsStorageTests
         Directory.Delete(resolved, true);
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void StartupCreatesOnlyTheSelectedFolderAndKeepsBothExistingCopies(bool portable)
+    {
+        var selected = portable ? SettingsFolder.Program : SettingsFolder.AppData;
+        string destination = storage.Root(selected);
+        string other = portable ? appData : program;
+        Directory.Delete(destination);
+        string original = Path.Combine(other, "Profiles.xml");
+        Put(other, "Profiles.xml");
+        byte[] before = File.ReadAllBytes(original);
+        Assert.IsTrue(storage.SelectForStartup(selected));
+        Assert.AreEqual(selected, storage.Selected);
+        string settings = Path.Combine(destination, "Profiles.xml");
+        Assert.IsTrue(File.Exists(settings));
+        File.WriteAllText(settings, "<Profile custom='saved' />");
+        Assert.IsFalse(storage.SelectForStartup(selected));
+        Assert.AreEqual("<Profile custom='saved' />", File.ReadAllText(settings));
+        CollectionAssert.AreEqual(before, File.ReadAllBytes(original));
+    }
+
+    [TestMethod]
+    public void StartupFailureKeepsThePreviousLocation()
+    {
+        storage.Remember(SettingsFolder.AppData);
+        Directory.Delete(program);
+        File.WriteAllText(program, "Occupied by a file");
+        Assert.ThrowsExactly<IOException>(() => storage.SelectForStartup(SettingsFolder.Program));
+        Assert.AreEqual(SettingsFolder.AppData, storage.Selected);
+        Assert.AreEqual("Occupied by a file", File.ReadAllText(program));
+    }
+
     private void Put(string directory, string relative, string text = "<DS4Windows><Name>Example</Name></DS4Windows>")
     {
         string path = Path.Combine(directory, relative);

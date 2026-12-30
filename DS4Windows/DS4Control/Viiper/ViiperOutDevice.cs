@@ -1225,6 +1225,7 @@ namespace DS4Windows
         private WindowsPlaybackProtection.Lease playbackProtection;
         private bool audioEndpointNamesEnabled;
         private VirtualPlaybackMonitor playbackMonitor;
+        internal BluetoothPlaybackCheck PlaybackCheck => Volatile.Read(ref playbackMonitor)?.PlaybackCheck;
         internal int PlaybackInterruptedPid => Volatile.Read(ref playbackMonitor)?.AffectedPid ?? 0;
 
         // Called with audioEndpointNamesGate held, never on a report callback.
@@ -1240,11 +1241,14 @@ namespace DS4Windows
                     outputType, stream.UsbipPort, slot)) return;
 
             long generation = Interlocked.Read(ref streamGeneration);
+            // A reconnect can reuse a slot and a permanently reserved output.
+            // A previous pad's observation must never authorise a disconnect.
+            var pad = ResolvePhysicalControllerTarget(slot);
             bool Current() => IsRuntimeConnected &&
                 ReferenceEquals(stream, Volatile.Read(ref deviceStream)) &&
                 generation == Interlocked.Read(ref streamGeneration) &&
-                slot == Volatile.Read(ref lastInputDeviceIndex);
-            var pad = ResolvePhysicalControllerTarget(slot);
+                slot == Volatile.Read(ref lastInputDeviceIndex) &&
+                ReferenceEquals(pad, ResolvePhysicalControllerTarget(slot));
             playbackMonitor = new VirtualPlaybackMonitor(stream.UsbipPort, slot,
                 stream.MixedIO ? mode : VirtualPlaybackMonitor.Mode.Observe,
                 Current, BindPlaybackDiagnostics(), pad);
@@ -6622,11 +6626,19 @@ namespace DS4Windows
                         ObserveFeedbackPath(ViiperStreamFrameOutputState,
                             framedPayload.AsSpan(0, payloadLength));
                     }
-                    else if (activeStreamSupportsDirectSpeaker)
+                    // Gamepad-only DualSense and Edge still receive framed V5
+                    // commands. A raw read would interpret the header as rumble.
+                    else if (activeStreamUsesFramedProtocol)
                     {
                         int payloadLength = stream.ReadFeedbackFrame(
                             activeStreamFrameVersion, out byte frameType,
                             framedPayload, out ViiperMediaTiming mediaTiming);
+                        if (gamepadOnly && IsDualSenseType() &&
+                            (frameType != ViiperStreamFrameOutputState ||
+                             payloadLength != DualSenseCombinedExtendedFeedbackLength))
+                        {
+                            throw new IOException("Unexpected VIIPER gamepad-only DualSense feedback frame.");
+                        }
                         if (frameType != ViiperStreamFrameOutputState)
                         {
                             bool sample = (frameType == ViiperStreamFrameAtomicAudioHaptics &&

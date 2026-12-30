@@ -459,7 +459,7 @@ you use it.
 | Output | Virtual controller type, disabling virtual output, DS4 trigger output and optional Game Bar compatibility |
 | Feedback | Game-to-controller feedback, rumble strength/auto-stop, [rumble response](#rumble-response), motor tests, impulse-trigger translation and DualSense conversion |
 | Audio | Controller speaker/headset routing, microphone processing and mute-button behaviour |
-| Input | Mouse mapping sensitivity/acceleration, touchpad toggle, debouncing, absolute mouse options and live readout selection |
+| Input | [Button priority](#button-priority), mouse mapping sensitivity/acceleration, touchpad toggle, debouncing, absolute mouse options and live readout selection |
 | Connection | Idle Bluetooth disconnect, DS4 Bluetooth polling preference and launching a program with the profile |
 
 Choose **Generic Joystick** under **Emulated controller** to configure axis
@@ -469,6 +469,27 @@ layout, trigger behaviour and numbered button assignments. See the
 Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
 to preview the motors at the profile's current rumble strength. Changes to the
 strength apply while a test is running.
+
+### Button priority
+
+If a game treats two overlapping presses as a special move, open **Advanced →
+Input → Button priority**. Enable it for this profile, choose two different
+physical buttons or triggers, then save. It is off by default.
+
+For example, choose **Cross** and **Circle**. Hold Circle, then press Cross.
+Only Circle reaches the mapping until you release it. If Cross is still down,
+it takes over immediately. A tap you already released is discarded. When both
+presses arrive in the same controller report, the first button listed wins.
+For L2 and R2, a press starts at 10% travel. The active trigger keeps its
+analogue range. The other trigger is held at zero while it waits.
+
+To trigger the special move deliberately, map another control such as **D-pad
+Up** to a macro that presses both buttons together. The rule applies to the
+physical pair before mapping, so the macro can still send both outputs.
+Controller Readings and hardware shortcuts still see the physical presses.
+Lightbar animations can also respond to a suppressed press. For older Xbox
+Game DVR actions, use a separate trigger because a handoff may not count as
+a new press.
 
 ### Rumble response
 

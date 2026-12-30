@@ -1219,6 +1219,30 @@ Example: whyme_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>ΠΡΟΓΡΑΜΜΑ ΦΑΛΕΡ</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Επιλέξτε θέση αποθήκευσης</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Αποθηκεύστε τα προφίλ και τις ρυθμίσεις για αυτόν τον λογαριασμό Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Αποθηκεύστε τα προφίλ και τις ρυθμίσεις στον φάκελο του DS4Windows για φορητή χρήση.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Και οι δύο φάκελοι περιέχουν ρυθμίσεις. Επιλέξτε ποιον θέλετε να χρησιμοποιήσετε. Ο άλλος φάκελος θα παραμείνει ανέπαφος.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Μπορείτε να αλλάξετε τη θέση αργότερα από το μενού Προφίλ → Ρυθμίσεις &amp; Προφίλ.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Συνιστάται</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Φάκελος προγράμματος</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>Το DS4Windows δεν μπορεί να αποθηκεύσει αρχεία σε αυτόν τον φάκελο.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Για όσους προτιμούν μια κανονική εγκατάσταση. Ρυθμίσεις αποθηκεύονται στο %appdata%\DS4Windows</value>
   </data>
@@ -7336,7 +7360,7 @@ Example: whyme_DS4Windows</value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Σβήσιμο (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Δοκιμή ασθενούς παλμού</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Καθυστέρηση Bluetooth του DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Η αυτόματη λειτουργία ρυθμίζει την τιμή ξεχωριστά για κάθε χειριστήριο DualSense ή DualSense Edge. Κατά τη μετάδοση ήχου η τιμή παραμένει τουλάχιστον 64, ακόμα και σε παύση. Αν ο ήχος κόβεται, δοκιμάστε την τιμή 80. Οι χαμηλότερες τιμές μειώνουν την καθυστέρηση, αλλά μπορεί να προκαλέσουν διακοπές.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Οι αριθμοί δείχνουν το επίπεδο της ενδιάμεσης μνήμης και δεν έχουν μονάδα μέτρησης. Οι χαμηλότερες τιμές μειώνουν την καθυστέρηση του ήχου και της δόνησης, αλλά μπορεί να προκαλέσουν διακοπές. Η αυτόματη λειτουργία ξεκινά από το 64 για κάθε χειριστήριο. Κατά τη μετάδοση ήχου η τιμή παραμένει τουλάχιστον 64, ακόμα και σε παύση. Αν ο ήχος κόβεται, δοκιμάστε το 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Αυτόματο (προτείνεται)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Μέγιστη ενδιάμεση μνήμη)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Μεγαλύτερη ενδιάμεση μνήμη)</value></data>
@@ -7378,5 +7402,11 @@ Example: whyme_DS4Windows</value>
   <data name="LogColourPalette" xml:space="preserve"><value>Παλέτα χρωμάτων καταγραφής</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Η καταγραφή ακολουθεί την υψηλή αντίθεση</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Τυπική</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Χρώματα για ώρα, κατάσταση, υποδείξεις και μηνύματα που απαιτούν προσοχή. Η επιλογή αποθηκεύεται για αυτό το θέμα.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Τα δείγματα δείχνουν τα χρώματα για ώρα, κατάσταση, υποδείξεις και σημαντικά μηνύματα. Οι παλέτες τονίζουν και ονόματα και τιμές. Η επιλογή «Τυπική», το αντιγραμμένο κείμενο και τα αρχεία καταγραφής δεν έχουν επισήμανση.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Προτεραιότητα κουμπιών</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Όταν κρατάτε και τα δύο κουμπιά, είναι ενεργό μόνο εκείνο που πατήσατε πρώτο. Αφήστε το για να χρησιμοποιήσετε το άλλο. Σε ταυτόχρονο πάτημα προηγείται το πρώτο κουμπί παρακάτω.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Ενεργοποίηση προτεραιότητας κουμπιών για αυτό το προφίλ</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Πρώτο κουμπί</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Δεύτερο κουμπί</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Ισχύει μόνο για φυσικά πατήματα. Οι μακροεντολές που ενεργοποιούνται από άλλα κουμπιά δεν επηρεάζονται.</value></data>
 </root>

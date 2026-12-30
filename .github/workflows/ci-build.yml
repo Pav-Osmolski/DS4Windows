@@ -198,7 +198,7 @@ jobs:
     env:
       # Only manual portable previews on the paired diagnostics branch use the companion.
       PAIRED_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'Pav-Osmolski/DS4Windows' && github.ref == 'refs/heads/diagnostics/issue-164-paired' && inputs.package == 'portable' }}
-      PAIRED_COMMIT: 552915bba76c433252a8f7bf4a6f940dfdafd078
+      PAIRED_COMMIT: 52144dd362eadd772675d7cb3020bb083e297dd6
     strategy:
       fail-fast: false
       matrix:

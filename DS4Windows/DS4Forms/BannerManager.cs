@@ -63,6 +63,15 @@ internal sealed class BannerManager
 
     internal void Clear(BannerKey key) => pending.Remove(key);
 
+    // A click acknowledges its notice before the asynchronous action runs.
+    // Only offer a retry for the incident that initiated the failed action.
+    internal void Retry(BannerKey key, object identity)
+    {
+        if (!pending.TryGetValue(key, out var notice) || !Equals(notice.Identity, identity)) return;
+        notice.Acknowledged = false;
+        Refresh(canNavigate);
+    }
+
     internal void Notify(BannerTopic topic, BannerContent content)
     {
         Set(new(topic), new object(), content);

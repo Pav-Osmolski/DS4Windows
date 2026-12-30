@@ -17,6 +17,60 @@ namespace DS4WindowsTests
     {
         public TestContext TestContext { get; set; }
 
+        private static void ValidateSaveLocationDialog(Application application, string directory, List<string> files)
+        {
+            var palettes = application.Resources.MergedDictionaries;
+            ResourceDictionary original = palettes[0];
+            var temp = System.IO.Directory.CreateTempSubdirectory("ds4w-picker-");
+            try
+            {
+                var storage = new DS4Windows.SettingsStorage(
+                    System.IO.Path.Combine(temp.FullName, "Portable", new string('x', 100)),
+                    System.IO.Path.Combine(temp.FullName, "Roaming", "DS4Windows"),
+                    System.IO.Path.Combine(temp.FullName, "Preference"));
+                foreach (var theme in Enum.GetValues<DS4Windows.AppThemeChoice>())
+                {
+                    palettes[0] = DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Create(theme, highContrast: false);
+                    bool multiple = theme != DS4Windows.AppThemeChoice.Light;
+                    var dialog = new SaveWhere(multiple, storage);
+                    try
+                    {
+                        var scroll = (ScrollViewer)dialog.Content;
+                        var account = (Button)dialog.FindName("appdataBtn");
+                        var portable = (Button)dialog.FindName("progFolderBtn");
+                        var help = (TextBlock)dialog.FindName("existingHelp");
+                        Assert.AreEqual(SizeToContent.Height, dialog.SizeToContent);
+                        Assert.AreEqual(multiple ? Visibility.Visible : Visibility.Collapsed, help.Visibility);
+                        Assert.IsTrue(((Button)dialog.FindName("cancelBtn")).IsCancel);
+                        ThemeConsistencyValidation.Layout(scroll, 540, 510);
+                        Assert.AreEqual(0, scroll.ScrollableHeight, 0.1);
+                        Assert.AreEqual(account.ActualWidth, portable.ActualWidth, 0.1);
+                        Assert.AreEqual("AppData", System.Windows.Automation.AutomationProperties.GetName(account));
+                        Assert.IsTrue(ThemeConsistencyValidation.Visuals(portable).OfType<TextBlock>()
+                            .Any(text => text.Text == storage.Root(DS4Windows.SettingsFolder.Program) &&
+                                         text.TextWrapping == TextWrapping.Wrap));
+                        if (directory != null)
+                        {
+                            string path = System.IO.Path.Combine(directory, $"SaveLocation-{theme}.png");
+                            ThemeConsistencyValidation.Save(scroll, path, 540, 510, dialog.Background);
+                            files.Add(path);
+                        }
+                        ThemeConsistencyValidation.Layout(scroll, 320, 210);
+                        Assert.IsTrue(scroll.ScrollableHeight > 0);
+                        Assert.AreEqual(0, scroll.ScrollableWidth, 0.1);
+                        Assert.IsFalse(dialog.ChoiceMade);
+                    }
+                    finally { dialog.Close(); }
+                }
+                Assert.IsFalse(temp.EnumerateFileSystemInfos().Any(), "Previewing choices must leave both folders untouched.");
+            }
+            finally
+            {
+                palettes[0] = original;
+                temp.Delete();
+            }
+        }
+
         private static void ValidateDriverSetupDialog(Application application)
         {
             var palettes = application.Resources.MergedDictionaries;
@@ -971,6 +1025,7 @@ namespace DS4WindowsTests
                         "InverseBoolConverter"]);
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
                     ValidatePresetDialog(application);
+                    ValidateSaveLocationDialog(application, resultsDirectory, renderedFiles);
                     ValidateDriverSetupDialog(application);
                     new ContextualHeaderTests { TestContext = TestContext }.ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
@@ -1050,7 +1105,7 @@ namespace DS4WindowsTests
                     failure = ex;
                 }
             };
-            // This matrix constructs many editor pages and exports 363 PNGs.
+            // This matrix constructs many editor pages and exports their previews.
             // Keep a bounded deadline without imposing a single-interaction
             // budget on the entire render/export workload.
             HeadlessWpfDispatcher.Invoke(thread, timeout: TimeSpan.FromSeconds(90));
@@ -1061,7 +1116,8 @@ namespace DS4WindowsTests
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
             // Includes microphone, connection and audio description previews for all six palettes.
-            Assert.AreEqual(372, renderedFiles.Count);
+            // The startup picker adds a preview for each theme, including Follow Windows.
+            Assert.AreEqual(372 + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

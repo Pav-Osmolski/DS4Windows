@@ -7,8 +7,8 @@ devices or starting a capture while the game is already frozen.
 
 | Mode | Setup |
 | --- | --- |
-| virtual | Start-Media-Priority.cmd with a virtual DualSense or Edge and Focusrite50 on Auto |
-| gamepad | Exit both apps and the game, use Start-Media-Priority-Gamepad-Only.cmd, then relaunch the game. No virtual audio, mic or native audio haptics. Explicit PC speaker streaming is still available. |
+| virtual | Launch DS4Windows.exe normally with a virtual DualSense or Edge and Auto. Keep the same streaming profile for comparisons. |
+| gamepad | Exit both apps and the game, set DS4W_164_GAMEPAD_ONLY=1 for the test process only and start DS4Windows.exe, then relaunch the game. No virtual audio, mic or native audio haptics. Explicit PC speaker streaming is still available. |
 | native | Close the game, exit both apps, connect a physical DualSense over USB and relaunch the game. Keep your usual Windows output. The physical controller playback device must be enabled. |
 
 For each mode, move with the stick first. Release it and move the PC mouse.
@@ -27,7 +27,7 @@ The observer terminates automatically. Stop-InputComparison ends a run earlier.
 
 ~~~powershell
 . .\InputComparison.ps1
-Start-InputComparison -GamePath 'E:\Games\Phantom Blade Zero\platform\steam\PBZ.exe' -Mode virtual -Tag pbz-virtual-01 -Duration 45
+Start-InputComparison -GamePath 'C:\Path\To\PBZ.exe' -Mode virtual -Tag pbz-virtual-01 -Duration 45
 Stop-InputComparison -Tag pbz-virtual-01
 ~~~
 

@@ -1190,6 +1190,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programové složky</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Vyberte umístění pro ukládání</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Ukládejte profily a nastavení pro tento uživatelský účet ve Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Ukládejte profily a nastavení do složky DS4Windows, abyste mohli aplikaci snadno přenášet.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Obě složky obsahují nastavení. Vyberte, kterou chcete používat. Druhá složka zůstane beze změny.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Umístění můžete později změnit v části Profily → Nastavení a profily.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Doporučeno</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Složka programu</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows nemůže do této složky ukládat soubory.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Pro ty, kteří dávají přednost běžné instalaci. Nastavení uloženo na %appdata%\DS4Windows</value>
   </data>
@@ -7307,7 +7331,7 @@ Zálohování : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Doznívání (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Vyzkoušet slabý impulz</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latence Bluetooth u DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Automatický režim nastavuje hodnotu pro každý ovladač DualSense nebo DualSense Edge zvlášť. Při přenosu zvuku zůstává hodnota alespoň 64 i při pozastavení hry. Pokud zvuk vypadává, zkuste 80. Nižší hodnoty zkracují zpoždění, ale mohou způsobit výpadky.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Čísla označují úroveň vyrovnávací paměti a nemají jednotku. Nižší hodnoty zkracují zpoždění zvuku a vibrací, ale mohou způsobit výpadky. Automatický režim začíná u každého ovladače na hodnotě 64. Při přenosu zvuku neklesne pod 64 ani při pozastavení hry. Pokud zvuk vypadává, zkuste 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automaticky (doporučeno)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Největší vyrovnávací paměť)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Větší vyrovnávací paměť)</value></data>
@@ -7349,5 +7373,11 @@ Zálohování : </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta barev protokolu</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Barvy protokolu respektují vysoký kontrast</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standardní</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Barvy času, stavu, upozornění a zpráv vyžadujících pozornost. Volba se uloží pro tento motiv.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Vzorky ukazují barvy času, stavu, upozornění a důležitých zpráv. Palety zvýrazňují i názvy a hodnoty. U volby Standardní, v kopírovaném textu a v souborech protokolu se barvy nepoužívají.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorita tlačítek</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Při držení obou tlačítek je aktivní jen to, které jste stiskli dříve. Po jeho uvolnění se aktivuje druhé. Při současném stisku má přednost první tlačítko níže.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Zapnout prioritu tlačítek pro tento profil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>První tlačítko</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Druhé tlačítko</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Platí jen pro fyzické stisky. Makra spuštěná jinými tlačítky zůstanou beze změny.</value></data>
 </root>

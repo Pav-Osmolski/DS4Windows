@@ -88,6 +88,24 @@ internal sealed class PlaybackSessions : IDisposable
         return true;
     }
 
+    internal bool HasClient(int pid)
+    {
+        foreach (var item in subscriptions.Values)
+            if (item.Events.Pid == pid) return true;
+        return false;
+    }
+
+    internal bool IsPlaying(int pid)
+    {
+        foreach (var item in subscriptions.Values)
+        {
+            if (item.Events.Pid != pid) continue;
+            try { if (item.Session.State == AudioSessionState.AudioSessionStateActive) return true; }
+            catch (Exception) { } // The session may be retiring.
+        }
+        return false;
+    }
+
     // Query only the selected game's sessions. An active but silent session
     // is different both from no session and from a failed meter read.
     internal (int Peak, int Active) Measure(int pid)

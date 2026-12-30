@@ -88,6 +88,31 @@ public partial class MainWindow
     private void RefreshPlaybackWarning(int slot, ViiperOutDevice pad)
     {
         var key = new BannerKey(BannerTopic.Playback, slot);
+        if (pad?.PlaybackCheck is { Duplicate: { } evidence } check)
+        {
+            var service = App.rootHub;
+            var source = service.DS4Controllers[slot];
+            bool canDisconnect = service.CanReconnectForPlayback(slot, source, pad, evidence);
+            var conflict = (pad, source, check, evidence, canDisconnect);
+            if (banners.Matches(key, conflict)) return;
+            var content = DuplicateControllerNotice(slot, canDisconnect,
+                async () =>
+                {
+                    var result = await service.RequestPlaybackReconnectAsync(slot, source, pad, evidence);
+                    if (Dispatcher.HasShutdownStarted) return;
+                    if (result != PlaybackReconnectResult.Accepted && !banners.Matches(key, conflict)) return;
+                    banners.Notify(BannerTopic.Confirmation, ReconnectConfirmation(result));
+                    if (result is PlaybackReconnectResult.Failed or PlaybackReconnectResult.Unverified)
+                        banners.Retry(key, conflict);
+                }, () =>
+                {
+                    mainTabCon.SelectedItem = settingsTab;
+                    settingsSearchTextBox.Clear();
+                    ComponentHidingSettings_Click(this, null);
+                });
+            banners.Set(key, conflict, content, 500);
+            return;
+        }
         int pid = pad?.PlaybackInterruptedPid ?? 0;
         if (pid <= 0 && pad?.IsGamepadOnly != true) { banners.Clear(key); return; }
         var identity = (pad, pid);
@@ -118,6 +143,29 @@ public partial class MainWindow
                     "The controller or game changed. No test was queued.", ActionConfirmationKind.Status));
             }));
     }
+
+    internal static BannerContent ReconnectConfirmation(PlaybackReconnectResult result) => result switch
+    {
+        PlaybackReconnectResult.Accepted => new(
+            "Once the controller turns off, wait five seconds and press PS. Leave DS4Windows running.",
+            ActionConfirmationKind.Success),
+        PlaybackReconnectResult.NotObserved => new(
+            "The game’s connection to the physical controller was no longer detected. The controller stayed connected.",
+            ActionConfirmationKind.Success),
+        PlaybackReconnectResult.Changed => new(
+            "The game or controller changed. DS4Windows cancelled the disconnect.", ActionConfirmationKind.Failure),
+        PlaybackReconnectResult.Unverified => new(
+            "Could not verify the game’s controller access. The controller stayed connected. You can try again.",
+            ActionConfirmationKind.Failure),
+        _ => new("Could not disconnect the controller. Check its connection and try again.", ActionConfirmationKind.Failure)
+    };
+
+    internal static BannerContent DuplicateControllerNotice(int slot, bool canDisconnect,
+        Action disconnect, Action options) => canDisconnect
+        ? new($"The game opened physical controller {slot + 1}. Pause and disconnect here. Once the controller turns off, wait five seconds and press PS. Keep DS4Windows running.",
+            ActionConfirmationKind.Status, "Disconnect controller", disconnect)
+        : new($"The game still has physical controller {slot + 1} open. Check your HidHide settings before reconnecting.",
+            ActionConfirmationKind.Status, "Prevent double input", options);
 
     private void OpenComponents()
     {

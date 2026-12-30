@@ -610,7 +610,9 @@ Run at Startup and Start Minimized are separate choices.
 In the #164 diagnostics build, open **Settings > Controllers** to choose how
 much feedback your DualSense or DualSense Edge buffers over Bluetooth.
 This preference applies across profiles. USB playback and button input timing
-are unchanged. The numbers are controller settings, not milliseconds.
+are unchanged. The numbers are unitless buffer levels. Choosing **64** asks
+the controller to use that level. It doesn’t mean a 64 ms delay. Lower levels
+can make audio and vibration feel more immediate but increase the risk of skips.
 
 Start with **Auto (Recommended)**. Each controller starts at **64 (Balanced)**.
 Auto stays at 64 or higher while streaming audio to the controller speaker or
@@ -790,8 +792,12 @@ its own colours.
 
 For colour palettes, the four swatches represent timestamps, temporary status
 messages, advisories and messages that need attention. The last group also
-appears in bold. Changing the palette leaves log files, copied text and exports
-unchanged.
+appears in bold. All six palettes also highlight individual parts of a message.
+For example, in `queueGapMaxMs=144.17 retained=True` the parameter names,
+number and Boolean value have separate colours. You can also pick out controller
+names, status words, quoted strings, file paths, variables and comments.
+Choose **Standard** for plain text. **Copy Text**, **Export** and the log files
+always contain the original text without colour formatting.
 
 **Verbose logging** is available directly on the Log page and stays in sync
 with the existing Settings control. Enable it, restart DS4Windows to include
@@ -808,8 +814,11 @@ after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers
 
 For native DualSense haptics in the #164 diagnostics build, connect one
 DualSense or DualSense Edge and select DualSense or DualSense Edge emulation.
-Under **Log > Capture tools**, choose **Start haptics capture**, play for up
-to 60 seconds and choose **Save haptics capture**. If you select a temporary
+For [Bluetooth latency settings](controller-audio.md#dualsense-bluetooth-latency),
+start with **Auto**. Under **Log > Capture tools**, choose **Start haptics
+capture**, play for up to 60 seconds and choose **Save haptics capture**.
+Gameplay captures observe the existing playback sessions without opening
+another audio stream. If you select a temporary
 Bluetooth playback depth in **Advanced diagnostics**, keep playing for eight
 more seconds. The capture includes the return to your saved setting at the
 60-second mark. Saving early ends the override immediately. To measure vibration onset,

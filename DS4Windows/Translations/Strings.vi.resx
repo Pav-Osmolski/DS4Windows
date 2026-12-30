@@ -1195,6 +1195,30 @@ Changes to this option takes effect at the gamepad connection time.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Chương trình Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Chọn nơi lưu</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Lưu hồ sơ và cài đặt cho tài khoản Windows này.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Lưu hồ sơ và cài đặt trong thư mục DS4Windows để có thể mang theo khi di chuyển ứng dụng.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Cả hai thư mục đều chứa cài đặt. Hãy chọn thư mục bạn muốn dùng. Thư mục còn lại sẽ được giữ nguyên.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Bạn có thể thay đổi nơi lưu sau này trong mục Thiết lập → Cài đặt &amp; Profiles.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Khuyên dùng</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Thư mục chương trình</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows không thể lưu tệp vào thư mục này.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Đối với những người thích cài đặt thường xuyên. cài đặt được lưu tại %appdata%\DS4Windows</value>
   </data>
@@ -7312,7 +7336,7 @@ Backup : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Thời gian giảm dần (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Thử va chạm nhẹ</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Độ trễ Bluetooth của DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Chế độ tự động điều chỉnh giá trị riêng cho từng tay cầm DualSense hoặc DualSense Edge. Khi truyền âm thanh, giá trị luôn từ 64 trở lên, kể cả khi tạm dừng trò chơi. Nếu âm thanh bị ngắt, hãy thử 80. Giá trị thấp hơn giúp giảm độ trễ nhưng có thể làm âm thanh bị gián đoạn.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Các số này biểu thị mức bộ đệm và không có đơn vị đo. Mức thấp hơn giúp giảm độ trễ của âm thanh và rung, nhưng có thể gây gián đoạn. Chế độ tự động bắt đầu ở mức 64 cho từng tay cầm và duy trì mức 64 trở lên khi truyền âm thanh, kể cả khi tạm dừng trò chơi. Nếu âm thanh bị ngắt quãng, hãy thử mức 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Tự động (khuyên dùng)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Bộ đệm tối đa)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Bộ đệm lớn hơn)</value></data>
@@ -7354,5 +7378,11 @@ Backup : </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Bảng màu nhật ký</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Nhật ký dùng màu có độ tương phản cao</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Tiêu chuẩn</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Màu cho thời gian, trạng thái, thông báo và tin nhắn cần chú ý. Lựa chọn được lưu cho giao diện này.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Các mẫu màu lần lượt biểu thị thời gian, trạng thái, thông báo và tin nhắn cần chú ý. Bảng màu cũng tô sáng tên và giá trị. Chế độ Tiêu chuẩn, văn bản đã sao chép và tệp nhật ký không dùng màu tô sáng.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Ưu tiên nút</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Khi giữ cả hai nút, chỉ nút được nhấn trước có hiệu lực. Thả nút đó để dùng nút còn lại. Nếu nhấn đồng thời, nút thứ nhất bên dưới được ưu tiên.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Bật ưu tiên nút cho hồ sơ này</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Nút thứ nhất</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Nút thứ hai</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Chỉ áp dụng khi nhấn nút vật lý. Các macro được kích hoạt bằng nút khác không bị ảnh hưởng.</value></data>
 </root>

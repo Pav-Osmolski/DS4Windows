@@ -25,6 +25,11 @@ internal static class LocalizedSource
     // test dispatcher. The compiled-control tests exercise the actual provider.
     internal static string Markup(XElement element)
     {
+        // LINQ to XML stores each element's namespace independently of the xmlns declaration.
+        // Qualify custom controls as well as the markup extensions for loose XAML.
+        XNamespace themes = "clr-namespace:DS4WinWPF.DS4Forms.Themes";
+        foreach (var control in element.DescendantsAndSelf().Where(e => e.Name.Namespace == themes))
+            control.Name = XName.Get(control.Name.LocalName, themes.NamespaceName + ";assembly=DS4Windows");
         foreach (var attribute in element.DescendantsAndSelf().Attributes().ToArray())
         {
             if (attribute.IsNamespaceDeclaration && attribute.Value == "clr-namespace:DS4WinWPF.DS4Forms.Themes")

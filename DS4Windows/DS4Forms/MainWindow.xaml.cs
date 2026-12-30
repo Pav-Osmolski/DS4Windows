@@ -2533,6 +2533,8 @@ Suspend support not enabled.", true);
             {
                 case Util.WM_DEVICECHANGE:
                 {
+                    if (wParam.ToInt32() is HotplugRecoveryPolicy.DeviceArrival or HotplugRecoveryPolicy.DeviceNodesChanged)
+                        Program.rootHub?.QueueEarlyBluetoothHiding();
                     if (Global.runHotPlug)
                     {
                         Int32 Type = wParam.ToInt32();

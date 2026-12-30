@@ -1192,6 +1192,30 @@ Beispiel: whyme_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programm Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Speicherort auswählen</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Profile und Einstellungen für dieses Windows-Konto speichern.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Profile und Einstellungen für die portable Nutzung im Ordner von DS4Windows speichern.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Beide Ordner enthalten Einstellungen. Wählen Sie den Ordner aus, den Sie verwenden möchten. Der andere Ordner bleibt unverändert.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Sie können den Speicherort später unter Profile → Einstellungen &amp; Profile ändern.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Programmordner</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows kann in diesem Ordner keine Dateien speichern.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Für diejenigen, die eine regelmäßige Installation bevorzugen. Einstellungen gespeichert auf %appdata%\DS4Windows</value>
   </data>
@@ -7309,7 +7333,7 @@ Das Backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Abklingzeit (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Schwachen Impuls testen</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense-Bluetooth-Latenz</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Die Automatik passt den Wert für jeden DualSense oder DualSense Edge einzeln an. Beim Audiostreaming bleibt er auch in Spielpausen bei mindestens 64. Bei Tonaussetzern 80 ausprobieren. Niedrigere Werte verringern die Verzögerung, können aber Aussetzer verursachen.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Die Zahlen geben die Pufferstufe ohne Maßeinheit an. Niedrigere Stufen verringern die Verzögerung von Ton und Vibration, können aber Aussetzer verursachen. Die Automatik startet für jeden Controller bei 64 und bleibt beim Audiostreaming auch in Spielpausen bei mindestens 64. Bei Tonaussetzern 80 ausprobieren.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automatisch (empfohlen)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximaler Puffer)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Größerer Puffer)</value></data>
@@ -7351,5 +7375,11 @@ Das Backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Farbpalette für das Protokoll</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Das Protokoll verwendet die Kontrastfarben</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Farben für Uhrzeit, Status, Hinweise und wichtige Meldungen. Die Auswahl wird für dieses Design gespeichert.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Die Farbfelder zeigen Uhrzeit, Status, Hinweise und wichtige Meldungen an. Paletten heben auch Namen und Werte hervor. Bei „Standard“, in kopiertem Text und in Protokolldateien entfällt die Hervorhebung.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Tastenpriorität</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Wenn du beide Tasten hältst, ist nur die zuerst gedrückte aktiv. Lass sie los, um die andere zu verwenden. Bei gleichzeitigem Drücken hat die erste Taste unten Vorrang.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Tastenpriorität für dieses Profil aktivieren</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Erste Taste</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Zweite Taste</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Gilt nur für physische Tastendrücke. Makros, die durch andere Tasten ausgelöst werden, bleiben unverändert.</value></data>
 </root>

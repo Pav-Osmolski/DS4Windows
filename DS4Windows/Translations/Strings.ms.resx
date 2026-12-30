@@ -1217,6 +1217,30 @@ Dilumpuhkan:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Pilih lokasi simpanan</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Simpan profil dan tetapan untuk akaun Windows ini.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Simpan profil dan tetapan dalam folder DS4Windows supaya aplikasi boleh digunakan dalam mod mudah alih.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Kedua-dua folder mengandungi tetapan. Pilih folder yang ingin digunakan. Folder yang satu lagi akan kekal tanpa perubahan.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Anda boleh menukar lokasi ini kemudian di Profil → Pengaturan &amp; Profil.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Disyorkan</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Folder program</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows tidak dapat menyimpan fail dalam folder ini.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Untuk mereka yang lebih suka pemasangan biasa. tetapan disimpan di %appdata%\DS4Windows</value>
   </data>
@@ -7334,7 +7358,7 @@ Sokongan : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Tempoh reda (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji hentakan lemah</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Kependaman Bluetooth DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mod automatik melaraskan nilai bagi setiap DualSense atau DualSense Edge secara berasingan. Semasa penstriman audio, nilai kekal pada 64 atau lebih walaupun permainan dijeda. Jika audio tersekat, cuba 80. Nilai lebih rendah mengurangkan kelewatan tetapi boleh menyebabkan audio terputus-putus.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Angka ini menunjukkan tahap penimbal tanpa unit ukuran. Tahap yang lebih rendah mengurangkan kelewatan audio dan getaran tetapi boleh menyebabkan audio terputus-putus. Mod Auto bermula pada 64 bagi setiap alat kawalan dan mengekalkan tahap 64 atau lebih semasa penstriman audio, walaupun permainan dijeda. Jika audio terputus-putus, cuba 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (disyorkan)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Penimbal maksimum)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Penimbal lebih besar)</value></data>
@@ -7376,5 +7400,11 @@ Sokongan : </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikut tetapan kontras tinggi</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk masa, status, makluman dan mesej yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Sampel menunjukkan warna masa, status, makluman dan mesej penting. Palet turut menyerlahkan nama dan nilai. Mod Standard, teks yang disalin dan fail log tidak menggunakan penyerlahan.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Keutamaan butang</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Apabila kedua-dua butang ditahan, hanya butang yang ditekan dahulu aktif. Lepaskannya untuk menggunakan butang yang lain. Jika ditekan serentak, butang pertama di bawah diutamakan.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Dayakan keutamaan butang untuk profil ini</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Butang pertama</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Butang kedua</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Hanya terpakai pada tekanan butang fizikal. Makro yang dicetuskan oleh butang lain tidak terjejas.</value></data>
 </root>

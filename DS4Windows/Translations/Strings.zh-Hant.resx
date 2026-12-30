@@ -1199,6 +1199,30 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>程式資料夾</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>選擇儲存位置</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>為此 Windows 帳戶儲存設定檔和設定。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>將設定檔和設定儲存在 DS4Windows 所在的資料夾中，方便隨身攜帶使用。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>兩個資料夾中都有設定。請選擇要使用的資料夾。另一個資料夾會維持原狀。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>稍後可在「設定檔 → 設定 &amp; 配置檔案」中變更儲存位置。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>建議</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>程式資料夾</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows 無法在此資料夾中儲存檔案。</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>對於那些喜歡常規安裝的人來說,設定儲存在 %appdata%\DS4Windows</value>
   </data>
@@ -7317,7 +7341,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出時間 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>測試輕微衝擊</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 藍牙延遲</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自動模式會為每個 DualSense 或 DualSense Edge 控制器個別調整數值。串流音訊時，即使暫停遊戲，數值也會維持在 64 以上。若聲音斷斷續續，請嘗試 80。較低的數值可縮短延遲時間，但可能造成聲音中斷。</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>這些數字表示緩衝等級，沒有計量單位。降低等級可減少音訊和震動延遲，但可能造成聲音中斷。自動模式下，每個控制器的初始值為 64。串流音訊時，即使暫停遊戲，數值也會維持在 64 以上。若聲音斷斷續續，請嘗試 80。</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自動 (建議)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (最大緩衝區)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (較大緩衝區)</value></data>
@@ -7359,5 +7383,11 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="LogColourPalette" xml:space="preserve"><value>記錄配色</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>記錄使用高對比色彩</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>依序是時間、狀態、提示及需要注意的訊息的顏色。系統會為目前的佈景主題儲存你的選擇。</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色塊依序代表時間、狀態、提示及需要注意的訊息。調色盤也會醒目顯示名稱和數值。「標準」模式、複製的文字及記錄檔皆不加上色彩標示。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>按鍵優先順序</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>同時按住兩個按鍵時，只有先按下的按鍵會生效。放開後，另一個按鍵才會生效。如果同時按下，則下方的第一個按鍵優先。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>為此設定檔啟用按鍵優先順序</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>第一個按鍵</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>第二個按鍵</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>僅適用於實體按鍵操作。其他按鍵觸發的巨集不受影響。</value></data>
 </root>

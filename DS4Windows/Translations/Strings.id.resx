@@ -1213,6 +1213,30 @@ Contoh (62%): [terendah = 50% /// tertinggi = 74%]</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Pilih lokasi penyimpanan</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Simpan profil dan pengaturan untuk akun Windows ini.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Simpan profil dan pengaturan di folder DS4Windows agar aplikasi dapat digunakan secara portabel.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Kedua folder berisi pengaturan. Pilih folder yang ingin digunakan. Folder lainnya tidak akan diubah.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Anda dapat mengubah lokasi ini nanti di Profil → Pengaturan &amp; Profil.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Disarankan</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Folder program</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows tidak dapat menyimpan berkas di folder ini.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Untuk mereka yang lebih suka instalasi biasa. pengaturan disimpan di %appdata%\DS4Windows</value>
   </data>
@@ -7330,7 +7354,7 @@ Untuk backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Waktu peluruhan (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji benturan lemah</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latensi Bluetooth DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Mode otomatis menyesuaikan nilai untuk setiap DualSense atau DualSense Edge secara terpisah. Saat audio dialirkan, nilainya tetap 64 atau lebih, bahkan saat game dijeda. Jika audio tersendat, coba 80. Nilai yang lebih rendah mengurangi latensi, tetapi dapat menyebabkan audio terputus-putus.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Angka ini menunjukkan tingkat buffer tanpa satuan. Tingkat yang lebih rendah mengurangi latensi audio dan getaran, tetapi dapat menyebabkan audio tersendat. Mode otomatis dimulai dari 64 untuk setiap kontroler dan mempertahankan nilai 64 atau lebih saat audio dialirkan, bahkan saat game dijeda. Jika audio terputus-putus, coba 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Otomatis (disarankan)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Buffer maksimum)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Buffer lebih besar)</value></data>
@@ -7372,5 +7396,11 @@ Untuk backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikuti kontras tinggi</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standar</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Warna untuk waktu, status, pemberitahuan, dan pesan yang memerlukan perhatian. Pilihan disimpan untuk tema ini.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Sampel menunjukkan warna waktu, status, pemberitahuan, dan pesan penting. Palet juga menyorot nama dan nilai. Mode Standar, teks yang disalin, dan file log tidak menggunakan sorotan.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Prioritas tombol</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Saat kedua tombol ditahan, hanya tombol yang ditekan lebih dulu yang aktif. Lepaskan untuk menggunakan tombol lain. Jika ditekan bersamaan, tombol pertama di bawah mendapat prioritas.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Aktifkan prioritas tombol untuk profil ini</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Tombol pertama</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Tombol kedua</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Hanya berlaku untuk penekanan tombol fisik. Makro yang dipicu oleh tombol lain tidak terpengaruh.</value></data>
 </root>

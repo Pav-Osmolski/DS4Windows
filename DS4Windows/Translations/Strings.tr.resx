@@ -1217,6 +1217,30 @@ Devre Dışı:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Dosyası</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Kayıt konumunu seçin</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Profilleri ve ayarları bu Windows hesabı için kaydedin.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Taşınabilir kullanım için profilleri ve ayarları DS4Windows ile aynı klasörde saklayın.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Her iki klasörde de ayarlar var. Kullanmak istediğiniz klasörü seçin. Diğer klasör değişmeden kalacak.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Kayıt konumunu daha sonra Profiller → Ayarlar &amp; Profiller bölümünden değiştirebilirsiniz.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program klasörü</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows bu klasöre dosya kaydedemiyor.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Düzenli bir kurulum tercih edenler için. ayarları %appdata%\DS4Windows</value>
   </data>
@@ -7334,7 +7358,7 @@ backup için: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Sönüm süresi (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zayıf darbeyi dene</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth gecikmesi</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Otomatik mod, her DualSense veya DualSense Edge için değeri ayrı ayrı ayarlar. Ses akışı sırasında oyun duraklatılsa bile değer 64’ün altına düşmez. Ses kesiliyorsa 80’i deneyin. Daha düşük değerler gecikmeyi azaltır ancak seste kesintilere yol açabilir.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Bu sayılar arabellek düzeyini gösterir ve birimleri yoktur. Daha düşük değerler ses ve titreşim gecikmesini azaltır ancak kesintilere yol açabilir. Otomatik modda her kontrolcü için başlangıç değeri 64’tür. Ses akışı sırasında oyun duraklatılsa bile değer 64’ün altına düşmez. Ses kesiliyorsa 80’i deneyin.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Otomatik (önerilen)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (En büyük arabellek)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Daha büyük arabellek)</value></data>
@@ -7376,5 +7400,11 @@ backup için: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Günlük renk paleti</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Günlük yüksek karşıtlık renklerini kullanır</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standart</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Saat, durum, bilgilendirme ve dikkat gerektiren iletilerin renkleri. Seçiminiz bu tema için kaydedilir.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Örnekler saat, durum, bilgilendirme ve dikkat gerektiren iletilerin renklerini gösterir. Paletler adları ve değerleri de vurgular. Standart modda, kopyalanan metinde ve günlük dosyalarında vurgulama yoktur.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Düğme önceliği</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>İki düğmeyi de basılı tuttuğunuzda yalnızca önce bastığınız düğme etkindir. Diğerini kullanmak için ilkini bırakın. İkisine aynı anda basarsanız aşağıdaki ilk düğme önceliklidir.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Bu profil için düğme önceliğini etkinleştir</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Birinci düğme</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>İkinci düğme</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Yalnızca fiziksel düğme basışları için geçerlidir. Diğer düğmelerin tetiklediği makrolar etkilenmez.</value></data>
 </root>

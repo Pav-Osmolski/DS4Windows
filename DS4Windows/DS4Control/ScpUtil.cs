@@ -2611,6 +2611,11 @@ namespace DS4Windows
         internal static Switch2ModeShiftSettings[] Switch2ModeShiftSettings =>
             m_Config.switch2ModeShiftSettings;
 
+        public static ButtonPrioritySettings GetButtonPriority(int device) => m_Config.GetButtonPriority(device);
+
+        public static void SetButtonPriority(int device, ButtonPrioritySettings settings) =>
+            m_Config.SetButtonPriority(device, settings);
+
         public static int[] DebouncingMs => m_Config.debouncingMs;
 
         internal static IReadOnlyDictionary<DS4Controls, int>[] ButtonDebounceOverrides => m_Config.buttonDebounceOverrides;
@@ -6024,6 +6029,15 @@ namespace DS4Windows
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleFadeMs")).InnerText = rumbleResponse[device].FadeMs.ToString();
                 XmlNode xmlRumbleBoost = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleBoost", null); xmlRumbleBoost.InnerText = rumble[device].ToString(); rootElement.AppendChild(xmlRumbleBoost);
                 XmlNode xmlRumbleAutostopTime = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleAutostopTime", null); xmlRumbleAutostopTime.InnerText = rumbleAutostopTime[device].ToString(); rootElement.AppendChild(xmlRumbleAutostopTime);
+                var priority = ButtonPriorityDTO.FromSettings(GetButtonPriority(device));
+                if (priority != null)
+                {
+                    var node = m_Xdoc.CreateElement("ButtonPriority");
+                    node.SetAttribute("Enabled", priority.Enabled);
+                    node.SetAttribute("First", priority.First);
+                    node.SetAttribute("Second", priority.Second);
+                    rootElement.AppendChild(node);
+                }
                 XmlNode xmlPlayerIndicators = m_Xdoc.CreateElement("PlayerIndicators");
                 xmlPlayerIndicators.InnerText = ProfileIndicatorSettings.Normalize(lightbarSettings.PlayerIndicators).ToString();
                 rootElement.AppendChild(xmlPlayerIndicators);
@@ -7238,6 +7252,10 @@ namespace DS4Windows
                     lightbarSettings.mode = GetLightbarModeType(tempMode);
                 }
                 catch { lightbarSettings.mode = LightbarMode.DS4Win; missingSetting = true; }
+
+                if (m_Xdoc.DocumentElement?["ButtonPriority"] is XmlElement priority)
+                    SetButtonPriority(device, ButtonPriorityDTO.Parse(priority.GetAttribute("Enabled"),
+                        priority.GetAttribute("First"), priority.GetAttribute("Second")));
 
                 lightbarSettings.PlayerIndicators = Enum.TryParse<ProfilePlayerIndicators>(
                     m_Xdoc.SelectSingleNode("/" + rootname + "/PlayerIndicators")?.InnerText, out var playerIndicators)
@@ -11665,6 +11683,14 @@ namespace DS4Windows
             }
         }
 
+        private readonly ButtonPrioritySettings[] buttonPriority = Enumerable.Range(0, Global.TEST_PROFILE_ITEM_COUNT)
+            .Select(_ => new ButtonPrioritySettings()).ToArray();
+
+        internal ButtonPrioritySettings GetButtonPriority(int device) => Volatile.Read(ref buttonPriority[device]);
+
+        internal void SetButtonPriority(int device, ButtonPrioritySettings settings) =>
+            Volatile.Write(ref buttonPriority[device], settings ?? new ButtonPrioritySettings());
+
         internal readonly IReadOnlyDictionary<DS4Controls, int>[] buttonDebounceOverrides =
             new IReadOnlyDictionary<DS4Controls, int>[Global.TEST_PROFILE_ITEM_COUNT];
 
@@ -11684,6 +11710,7 @@ namespace DS4Windows
             genericJoystickSettings[device] = new GenericJoystickProfileSettings();
             debouncingMs[device] = 0;
             buttonDebounceOverrides[device] = null;
+            SetButtonPriority(device, new ButtonPrioritySettings());
             buttonMouseInfos[device].Reset();
             buttonAbsMouseInfos[device].Reset();
             gyroControlsInf[device].Reset();

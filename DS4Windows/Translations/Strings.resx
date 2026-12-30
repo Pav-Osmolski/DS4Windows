@@ -1271,6 +1271,30 @@ Disabled:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Choose a save location</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Save profiles and settings for this Windows account.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Keep profiles and settings with DS4Windows for portable use.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Both folders contain settings. Choose which to use. The other folder will stay intact.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>You can change this later under Profiles → Settings &amp; profiles.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program folder</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows can’t save files in this folder.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>For those who prefer a regular install. Settings saved at %appdata%\DS4Windows</value>
   </data>
@@ -9033,7 +9057,7 @@ X axis: {0}, Y axis: {1}</value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Fade-out (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Test a weak hit</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth latency</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Auto adjusts each DualSense or DualSense Edge separately. It stays at 64 or above while streaming audio, even when paused. If audio skips, try 80. Lower values reduce delay but can cause dropouts.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>These numbers are unitless buffer levels. Lower levels reduce audio and vibration delay but can cause skips. Auto starts each DualSense or DualSense Edge at 64 and stays at 64 or higher while streaming audio, even when paused. If audio skips, try 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (Recommended)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximum buffer)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Larger buffer)</value></data>
@@ -9075,5 +9099,11 @@ X axis: {0}, Y axis: {1}</value>
   <data name="LogColourPalette" xml:space="preserve"><value>Log colour palette</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Log colours follow high contrast</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Time, status, advisory and attention colours. Your choice is saved for this theme.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Swatches show the colours for time, status, advisories and messages needing attention. Palettes also highlight names and values. Standard, copied text and log files stay plain.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Button priority</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>When both buttons are held, only the one pressed first is active. Release it to use the other button. If pressed together, the first button below wins.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Enable button priority for this profile</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>First button</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Second button</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>This applies to physical presses only. Macros triggered by other buttons are unaffected.</value></data>
 </root>

@@ -3955,6 +3955,35 @@
                         <ScrollViewer Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding IsChecked, ElementName=profileAdvancedInputNav, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <StackPanel Margin="0,0,0,8">
                                 <TextBlock Text="{lex:Loc Strings:UI_934FBA0B1F994893}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                                <Border x:Name="buttonPriorityCard" Style="{DynamicResource BridgeCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:ButtonPriorityTitle}" Style="{DynamicResource BridgeSectionTitleStyle}"/>
+                                        <TextBlock Text="{lex:Loc Strings:ButtonPriorityDescription}" Style="{DynamicResource BridgeSectionDescriptionStyle}"/>
+                                        <CheckBox x:Name="buttonPriorityEnabled" Content="{lex:Loc Strings:ButtonPriorityEnable}"
+                                                  ContentTemplate="{DynamicResource ProfileAdvancedCheckContentTemplate}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:ButtonPriorityDescription}"
+                                                  Style="{DynamicResource BridgeLabeledCheckBoxStyle}" IsChecked="{Binding ButtonPriorityEnabled}"/>
+                                        <WrapPanel IsEnabled="{Binding ButtonPriorityEnabled}">
+                                            <StackPanel Width="220" Margin="0,12,12,0">
+                                                <TextBlock x:Name="buttonPriorityFirstLabel" Text="{lex:Loc Strings:ButtonPriorityFirst}"
+                                                           Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="buttonPriorityFirst" Style="{DynamicResource BridgeProfileComboBoxStyle}" Width="Auto"
+                                                          AutomationProperties.LabeledBy="{Binding ElementName=buttonPriorityFirstLabel}"
+                                                          ItemsSource="{Binding ButtonPriorityChoices}" DisplayMemberPath="Label" SelectedValuePath="Control"
+                                                          IsSynchronizedWithCurrentItem="False" SelectedValue="{Binding ButtonPriorityFirst, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Width="220" Margin="0,12,0,0">
+                                                <TextBlock x:Name="buttonPrioritySecondLabel" Text="{lex:Loc Strings:ButtonPrioritySecond}"
+                                                           Style="{StaticResource ProfileAdvancedFieldLabel}" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="buttonPrioritySecond" Style="{DynamicResource BridgeProfileComboBoxStyle}" Width="Auto"
+                                                          AutomationProperties.LabeledBy="{Binding ElementName=buttonPrioritySecondLabel}"
+                                                          ItemsSource="{Binding ButtonPriorityChoices}" DisplayMemberPath="Label" SelectedValuePath="Control"
+                                                          IsSynchronizedWithCurrentItem="False" SelectedValue="{Binding ButtonPrioritySecond, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                        </WrapPanel>
+                                        <TextBlock Text="{lex:Loc Strings:ButtonPriorityHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:UI_ABCA16F53995E088}" Style="{DynamicResource BridgeSectionTitleStyle}"/>

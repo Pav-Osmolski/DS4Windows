@@ -11,21 +11,29 @@ using DS4WinWPF.Translations;
 namespace DS4WinWPF.DS4Forms.Themes;
 
 internal sealed record LogPalette(string Id, string Name, string Background, string Hover,
-    string Selection, string Text, string Time, string Status, string Advisory, string Attention)
+    string Selection, string Text, string Time, string Status, string Advisory, string Attention,
+    string[] Syntax)
 {
     private const string StandardId = "Standard";
+    // LogSyntaxKind order: parameter, value, comment, constant, entity, keyword, storage, string, variable.
     private static readonly LogPalette TokyoNight = new("TokyoNight", "Tokyo Night", "#1A1B26", "#24283B", "#33467C",
-        "#C0CAF5", "#7AA2F7", "#7DCFFF", "#E0AF68", "#F7768E");
+        "#C0CAF5", "#7AA2F7", "#7DCFFF", "#E0AF68", "#F7768E",
+        ["#7DCFFF", "#FF9E64", "#737AA2", "#F7768E", "#7AA2F7", "#BB9AF7", "#2AC3DE", "#9ECE6A", "#E0AF68"]);
     private static readonly LogPalette Dracula = new("Dracula", "Dracula", "#282A36", "#323443", "#44475A",
-        "#F8F8F2", "#BD93F9", "#8BE9FD", "#FFB86C", "#FF5555");
+        "#F8F8F2", "#BD93F9", "#8BE9FD", "#FFB86C", "#FF5555",
+        ["#FFB86C", "#BD93F9", "#6272A4", "#FF5555", "#50FA7B", "#FF79C6", "#8BE9FD", "#F1FA8C", "#F8F8F2"]);
     private static readonly LogPalette Mocha = new("Mocha", "Catppuccin Mocha", "#1E1E2E", "#29293D", "#45475A",
-        "#CDD6F4", "#B4BEFE", "#94E2D5", "#F9E2AF", "#F38BA8");
+        "#CDD6F4", "#B4BEFE", "#94E2D5", "#F9E2AF", "#F38BA8",
+        ["#89DCEB", "#FAB387", "#7F849C", "#F38BA8", "#89B4FA", "#CBA6F7", "#94E2D5", "#A6E3A1", "#F5C2E7"]);
     private static readonly LogPalette Latte = new("Latte", "Catppuccin Latte", "#EFF1F5", "#E6E9EF", "#CCD0DA",
-        "#4C4F69", "#7287FD", "#179299", "#DF8E1D", "#D20F39");
+        "#4C4F69", "#7287FD", "#179299", "#DF8E1D", "#D20F39",
+        ["#04A5E5", "#FE640B", "#7C7F93", "#D20F39", "#1E66F5", "#8839EF", "#179299", "#40A02B", "#EA76CB"]);
     private static readonly LogPalette RosePineDawn = new("RosePineDawn", "Rosé Pine Dawn", "#FAF4ED", "#F2E9E1", "#DFDAD9",
-        "#575279", "#907AA9", "#286983", "#EA9D34", "#B4637A");
+        "#575279", "#907AA9", "#286983", "#EA9D34", "#B4637A",
+        ["#286983", "#EA9D34", "#9893A5", "#B4637A", "#56949F", "#907AA9", "#D7827E", "#397D78", "#73508D"]);
     private static readonly LogPalette SolarizedLight = new("SolarizedLight", "Solarized Light", "#FDF6E3", "#EEE8D5", "#DDD6C1",
-        "#586E75", "#268BD2", "#2AA198", "#B58900", "#DC322F");
+        "#586E75", "#268BD2", "#2AA198", "#B58900", "#DC322F",
+        ["#268BD2", "#D33682", "#93A1A1", "#CB4B16", "#6C71C4", "#859900", "#B58900", "#2AA198", "#DC322F"]);
 
     private static readonly LogPalette[] Dark = { TokyoNight, Dracula, Mocha };
     private static readonly LogPalette[] Light = { Latte, RosePineDawn, SolarizedLight };
@@ -95,6 +103,7 @@ internal sealed record LogPalette(string Id, string Name, string Background, str
 
     private static void ApplyTheme(ListView list, FontWeight attentionWeight)
     {
+        list.Resources["LogSyntaxBrushes"] = Array.Empty<Brush>();
         list.Resources["LogBackgroundBrush"] = list.FindResource("BackgroundColor");
         list.Resources["LogHoverBrush"] = list.FindResource("RaisedBackgroundColor");
         list.Resources["LogSelectionBrush"] = list.FindResource("NavigationSelectionColor");
@@ -111,14 +120,17 @@ internal sealed record LogPalette(string Id, string Name, string Background, str
         list.Resources["LogBackgroundBrush"] = background;
         list.Resources["LogHoverBrush"] = hover;
         list.Resources["LogSelectionBrush"] = selection;
-        string[] colours = { Text, Time, Status, Advisory, Attention };
-        for (int i = 0; i < TextKeys.Length; i++)
+        Brush Readable(string colour)
         {
             var brush = new SolidColorBrush(AppThemeCatalog.ReadableAccent(
-                AppThemeCatalog.Brush(colours[i]).Color, background.Color, hover.Color, selection.Color));
+                AppThemeCatalog.Brush(colour).Color, background.Color, hover.Color, selection.Color));
             brush.Freeze();
-            list.Resources[TextKeys[i]] = brush;
+            return brush;
         }
+        string[] colours = { Text, Time, Status, Advisory, Attention };
+        for (int i = 0; i < TextKeys.Length; i++)
+            list.Resources[TextKeys[i]] = Readable(colours[i]);
+        list.Resources["LogSyntaxBrushes"] = Syntax.Select(Readable).ToArray();
     }
 
     private DockPanel Preview()

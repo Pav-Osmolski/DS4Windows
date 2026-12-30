@@ -1193,6 +1193,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>プログラムフォルダー</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>保存先を選択</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>この Windows アカウント用にプロファイルと設定を保存します。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>ポータブル版として使えるように、プロファイルと設定を DS4Windows と同じフォルダーに保存します。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>両方のフォルダーに設定があります。使用するフォルダーを選択してください。もう一方のフォルダーは変更されません。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>保存先は後から［プロファイル → Settings &amp; プロフィール］で変更できます。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>推奨</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>プログラムのフォルダー</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows はこのフォルダーにファイルを保存できません。</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>通常のインストールを好む人のために. Settings saved at %appdata%\DS4Windows</value>
   </data>
@@ -7311,7 +7335,7 @@ Backup : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>フェードアウト (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>弱い衝撃をテスト</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense の Bluetooth 遅延</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自動モードでは、DualSense または DualSense Edge ごとに値を調整します。音声のストリーミング中は、ゲームを一時停止しても 64 以上を維持します。音が途切れる場合は 80 をお試しください。値を下げると遅延は減りますが、音が途切れることがあります。</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>数値は単位のないバッファレベルです。値を下げると音声と振動の遅延が減りますが、音が途切れることがあります。自動モードではコントローラーごとに 64 から開始し、音声のストリーミング中はゲームを一時停止しても 64 以上を維持します。音が途切れる場合は 80 をお試しください。</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自動 (推奨)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (バッファ最大)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (バッファ大)</value></data>
@@ -7353,5 +7377,11 @@ Backup : </value>
   <data name="LogColourPalette" xml:space="preserve"><value>ログのカラーパレット</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>ログにはハイ コントラストの配色が適用されます</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>時刻、状態、お知らせ、注意が必要なメッセージの色です。選択はテーマごとに保存されます。</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色見本は左から時刻、状態、お知らせ、注意が必要なメッセージの色です。パレットは名前と値も色分けします。「標準」では色分けせず、コピーしたテキストとログファイルもプレーンテキストのままです。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>ボタンの優先順位</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>両方のボタンを押している間は、先に押した方だけが有効です。そのボタンを離すともう一方が有効になります。同時に押した場合は、下の1番目のボタンが優先されます。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>このプロファイルでボタンの優先順位を有効にする</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>1番目のボタン</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>2番目のボタン</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>物理ボタンの操作にのみ適用されます。他のボタンで実行するマクロには影響しません。</value></data>
 </root>

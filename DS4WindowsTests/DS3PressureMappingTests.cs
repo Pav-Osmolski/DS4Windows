@@ -132,6 +132,50 @@ public sealed class DS3PressureMappingTests
     }
 
     [TestMethod]
+    public void ButtonPriorityFiltersBeforePressureRemapsButAllowsAnIntentionalMacroChord()
+    {
+        Global.store.ds3PressureSettings[Slot].SetRange(0, 100);
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Cross).UpdateSettings(false, X360Controls.LT, string.Empty, DS4KeyType.None);
+        Global.store.GetDS4CSetting(Slot, DS4Controls.Circle).UpdateSettings(false, X360Controls.RT, string.Empty, DS4KeyType.None);
+        var raw = device.getCurrentStateRef();
+        raw.Cross = raw.Circle = true;
+        raw.DS3Pressure = new(true, 0, 0, 0, 0, 0, 0, 0, 91, 173, 0);
+        var input = new ButtonPriorityFilter().Apply(raw, device, new(true), 1);
+        Assert.AreEqual((byte)91, raw.DS3Pressure.Circle);
+        Assert.AreEqual((byte)0, input.DS3Pressure.Circle);
+        var mapped = new DS4State();
+        input.CopyExtrasTo(mapped);
+        Mapping.MapCustom(Slot, input, mapped, new DS4StateExposed(raw), mouse, service, input);
+        byte[] xbox = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.Xbox360, mapped, Slot);
+        Assert.AreEqual((byte)173, xbox[4]);
+        Assert.AreEqual((byte)0, xbox[5]);
+        foreach (var type in new[] { ViiperVirtualDeviceType.DualSense, ViiperVirtualDeviceType.DualSenseEdge })
+        {
+            byte[] packet = ViiperStatePacketBuilder.Build(type, mapped, Slot);
+            Assert.AreEqual((byte)173, packet[9]);
+            Assert.AreEqual((byte)0, packet[10]);
+        }
+
+        // Supply the output of an independent macro directly, without starting
+        // a background macro worker or depending on its timing.
+        var buttons = (bool[][])typeof(Mapping).GetField("macroControl", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
+        bool[] saved = buttons[Slot];
+        try
+        {
+            buttons[Slot] = new bool[saved.Length];
+            buttons[Slot][0] = buttons[Slot][1] = true; // Cross + Circle
+            Mapping.MapCustom(Slot, input, mapped, new DS4StateExposed(raw), mouse, service, input);
+            xbox = ViiperStatePacketBuilder.Build(ViiperVirtualDeviceType.Xbox360, mapped, Slot);
+            Assert.AreEqual(0x3000u, BinaryPrimitives.ReadUInt32LittleEndian(xbox) & 0x3000u);
+            Assert.IsTrue(mapped.Cross && mapped.Circle && !input.Circle);
+        }
+        finally
+        {
+            buttons[Slot] = saved;
+        }
+    }
+
+    [TestMethod]
     public void ShortOscMappedTapRunsTheProfileMacroAndConsumesTriangle()
     {
         Global.store.GetDS4CSetting(Slot, DS4Controls.Triangle)

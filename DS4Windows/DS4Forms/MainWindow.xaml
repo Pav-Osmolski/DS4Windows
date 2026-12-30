@@ -1640,7 +1640,9 @@
                                 <GridViewColumn Header="{lex:Loc Strings:UI_CEC3A9B89B2E3913}" Width="Auto">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Margin="4,0" Text="{Binding Path=Message}"/>
+                                            <theme:LogSyntaxText Margin="4,0" Message="{Binding Path=Message}"
+                                                                 SyntaxBrushes="{DynamicResource LogSyntaxBrushes}"
+                                                                 AutomationProperties.Name="{Binding Path=Message}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

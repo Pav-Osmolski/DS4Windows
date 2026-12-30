@@ -370,6 +370,96 @@ public sealed class LogPageLayoutTests
     }
 
     [TestMethod]
+    [DataRow("DarkTheme", AppThemeChoice.Dark)]
+    [DataRow("DefaultTheme", AppThemeChoice.Light)]
+    public void LogSyntaxOnlyColoursTheVisibleText(string theme, AppThemeChoice choice)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            DockPanel root = Load(theme);
+            var list = (ListView)root.FindName("logListView");
+            var menu = new MenuItem();
+            var preferences = new LogPaletteSettings();
+            void Apply(AppThemeChoice target) => LogPalette.Configure(list, menu, target, preferences, () => { });
+            Apply(choice);
+            var messages = new[]
+            {
+                "VIIPER DualSense writer stats: submitted=52885 written=52840 queueGapMaxMs=144.17",
+                "Controller 1 Bluetooth access check for playback PID 33016: NotObserved, protected before normal scan=True, retained=True.",
+                "DualSense Edge (AA:BB:CC:DD:EE:FF, BT) connected with profile=\"Focusrite50\"",
+                @"DS4Windows loaded C:\Tools\Profiles.xml from %APPDATA% // user settings",
+                "DualSense Bluetooth combined stream stats: frames=12680 silentFrames=12680 scheduleMisses=0",
+                "VIIPER feedback path (DualSense, controller 1, stream 2): controlFrames=2461 speakerFrames=0",
+                "Playback interrupted for controller 1. Check the connection."
+            };
+            var entries = messages.Select((message, i) => new LogItem
+            {
+                Message = message, Datetime = new DateTime(2026, 12, 30, 14, 36, i), Warning = i == 6, RequiresAttention = i == 6
+            }).ToList();
+            var plain = string.Concat(entries.Select(e => $"{e.Datetime}: {e.Message}{Environment.NewLine}"));
+            list.ItemsSource = entries;
+            list.SelectedIndex = 1;
+            using var host = HostLog(root, 1120, 510);
+            var items = menu.Items.Cast<MenuItem>().ToArray();
+            foreach (var item in items.Append(items[0]))
+            {
+                item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                root.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+                var cells = Cells(list).ToDictionary(c => c.Message);
+                foreach (var message in messages)
+                {
+                    Assert.AreEqual(message, cells[message].Text);
+                    Assert.AreEqual(message, System.Windows.Automation.AutomationProperties.GetName(cells[message]));
+                }
+                Assert.AreEqual(plain, LogWriter.Format(entries));
+                var brushes = (Brush[])list.FindResource("LogSyntaxBrushes");
+                if ((string)item.Tag == "Standard")
+                {
+                    Assert.AreEqual(0, brushes.Length);
+                    Assert.IsTrue(cells.Values.All(c => c.Inlines.Count <= 1));
+                    continue;
+                }
+                Assert.AreEqual(Enum.GetValues<LogSyntaxKind>().Length, brushes.Cast<SolidColorBrush>().Select(b => b.Color).Distinct().Count());
+                foreach (SolidColorBrush brush in brushes)
+                foreach (var surface in new[] { "LogBackgroundBrush", "LogHoverBrush", "LogSelectionBrush" })
+                    Assert.IsTrue(AppThemeCatalog.Contrast(brush.Color, ((SolidColorBrush)list.FindResource(surface)).Color) >= 4.5);
+                void Expect(int i, string word, LogSyntaxKind kind) =>
+                    Assert.AreSame(brushes[(int)kind], cells[messages[i]].Inlines.OfType<Run>().Single(r => r.Text == word).Foreground);
+                Expect(0, "submitted", LogSyntaxKind.Parameter);
+                Expect(0, "52885", LogSyntaxKind.Value);
+                Expect(1, "NotObserved", LogSyntaxKind.Constant);
+                Expect(2, "DualSense Edge", LogSyntaxKind.Entity);
+                Expect(2, "connected", LogSyntaxKind.Keyword);
+                Expect(2, "\"Focusrite50\"", LogSyntaxKind.String);
+                Expect(3, @"C:\Tools\Profiles.xml", LogSyntaxKind.Storage);
+                Expect(3, "%APPDATA%", LogSyntaxKind.Variable);
+                Expect(3, "// user settings", LogSyntaxKind.Comment);
+                Assert.AreSame(list.FindResource("LogAttentionBrush"), cells[messages[6]].Inlines.FirstInline.Foreground);
+                SaveLayout(root, $"Syntax-{item.Tag}");
+            }
+            string path = Path.GetTempFileName();
+            try
+            {
+                new LogWriter(path, entries).Process();
+                Assert.AreEqual(plain, File.ReadAllText(path));
+            }
+            finally { File.Delete(path); }
+            Apply(AppThemeChoice.HighContrast);
+            root.UpdateLayout();
+            Assert.IsTrue(Cells(list).All(c => c.Inlines.Count <= 1));
+        });
+
+        static IEnumerable<LogSyntaxText> Cells(DependencyObject root)
+        {
+            if (root is LogSyntaxText text) yield return text;
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+                foreach (var cell in Cells(VisualTreeHelper.GetChild(root, i))) yield return cell;
+        }
+    }
+
+    [TestMethod]
     public void StandardLogFollowsEachAppThemeAndKeepsOtherPaletteChoices()
     {
         HeadlessWpfDispatcher.Invoke(() =>
@@ -464,6 +554,11 @@ public sealed class LogPageLayoutTests
         {
             var markup = PlaybackMenu();
             var combo = (ComboBox)XamlReader.Parse(markup.ToString());
+            string hint = System.Windows.Automation.AutomationProperties.GetHelpText(combo);
+            Assert.AreEqual(hint, combo.ToolTip as string);
+            StringAssert.Contains(hint, "unitless buffer levels");
+            StringAssert.Contains(hint, "64 or higher");
+            StringAssert.Contains(hint, "80");
             var settings = new PlaybackSettings();
             combo.DataContext = settings;
             combo.Measure(new Size(400, 50));
@@ -522,10 +617,12 @@ public sealed class LogPageLayoutTests
             .Single(element => (string)element.Attribute(x + "Name") == "logTab");
         var markup = new XElement(tab.Element(wpf + "DockPanel")!);
         markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+        markup.SetAttributeValue(XNamespace.Xmlns + "theme", tab.GetNamespaceOfPrefix("theme")!.NamespaceName);
         foreach (XAttribute attribute in markup.DescendantsAndSelf().Attributes().ToArray())
         {
             if (attribute.Name.LocalName is "Click" or "MouseDoubleClick" ||
-                attribute.Value.StartsWith("{Binding") && attribute.Name.LocalName != "Text") attribute.Remove();
+                attribute.Value.StartsWith("{Binding") && attribute.Name.LocalName != "Text" &&
+                attribute.Parent?.Name.LocalName != nameof(LogSyntaxText)) attribute.Remove();
             else if (attribute.Value.StartsWith("{lex:Loc ")) attribute.Value = LocalizedSource.Resolve(attribute.Value);
         }
         var root = (DockPanel)XamlReader.Parse(LocalizedSource.Markup(markup));

@@ -1198,6 +1198,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>برنامج فوركس</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>اختر مكان الحفظ</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>احفظ ملفات التعريف والإعدادات لحساب Windows هذا.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>احتفظ بملفات التعريف والإعدادات في مجلد DS4Windows لاستخدام البرنامج بنسخته المحمولة.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>يحتوي كلا المجلدين على إعدادات. اختر المجلد الذي تريد استخدامه. سيبقى المجلد الآخر دون تغيير.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>يمكنك تغيير مكان الحفظ لاحقًا من ملفات التعريف ← الإعدادات &amp; الملفات.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>موصى به</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>مجلد البرنامج</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>يتعذّر على DS4Windows حفظ الملفات في هذا المجلد.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>بالنسبة لأولئك الذين يفضلون تثبيتًا عاديًا.الإعدادات محفوظة في %appdata%\DS4Windows</value>
   </data>
@@ -7315,7 +7339,7 @@ Backup : </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>التلاشي (مللي ثانية)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>اختبار نبضة ضعيفة</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>زمن استجابة DualSense عبر Bluetooth</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>يضبط الوضع التلقائي حجم المخزن المؤقت لكل وحدة تحكم DualSense أو DualSense Edge على حدة. عند بث الصوت، لا تقل القيمة عن 64 حتى عند إيقاف اللعب مؤقتًا. إذا تقطّع الصوت، جرّب 80. تقلل القيم المنخفضة التأخير لكنها قد تسبب تقطّع الصوت.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>تمثّل هذه الأرقام مستويات التخزين المؤقت بلا وحدة قياس. تقلّل المستويات المنخفضة تأخّر الصوت والاهتزاز، لكنها قد تسبّب تقطّعًا. يبدأ الوضع التلقائي عند 64 لكل وحدة تحكم، ويحافظ على 64 أو أكثر أثناء بث الصوت، حتى عند إيقاف اللعب مؤقتًا. إذا تقطّع الصوت، جرّب 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>تلقائي (موصى به)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (أقصى حجم للمخزن المؤقت)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (مخزن مؤقت أكبر)</value></data>
@@ -7357,5 +7381,11 @@ Backup : </value>
   <data name="LogColourPalette" xml:space="preserve"><value>لوحة ألوان السجل</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>تتبع ألوان السجل إعدادات التباين العالي</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>قياسي</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>ألوان الوقت والحالة والتنبيهات والرسائل التي تتطلب الانتباه. يُحفظ اختيارك لهذا النسق.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>تُظهر العينات ألوان الوقت والحالة والتنبيهات والرسائل التي تتطلب الانتباه. تميّز اللوحات الأسماء والقيم أيضًا. يبقى النص بلا تلوين في وضع «قياسي» وعند نسخه أو حفظه في ملفات السجل.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>أولوية الأزرار</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>عند الضغط مطولاً على الزرين، يعمل الزر الذي ضغطت عليه أولاً فقط. أفلت هذا الزر لتفعيل الآخر. عند الضغط عليهما معاً، تكون الأولوية للزر الأول أدناه.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>تفعيل أولوية الأزرار لهذا الملف الشخصي</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>الزر الأول</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>الزر الثاني</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>ينطبق هذا على الضغط الفعلي فقط. لا تتأثر وحدات الماكرو التي تشغّلها أزرار أخرى.</value></data>
 </root>

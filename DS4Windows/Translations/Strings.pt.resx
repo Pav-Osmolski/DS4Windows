@@ -1193,6 +1193,30 @@ Exemplo: whyme_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programação Folha</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Escolha onde guardar os dados</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Guarde os perfis e as definições desta conta do Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Guarde os perfis e as definições na pasta do DS4Windows para utilizar a aplicação em modo portátil.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Ambas as pastas contêm definições. Escolha a que pretende utilizar. A outra pasta permanecerá intacta.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Pode alterar o local mais tarde em Perfis → Configurações e perfis.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Pasta do programa</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>O DS4Windows não consegue guardar ficheiros nesta pasta.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Para aqueles que preferem uma instalação regular. configurações salvas em %appdata%\DS4Windows</value>
   </data>
@@ -7310,7 +7334,7 @@ O backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Atenuação (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Testar impacto fraco</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latência Bluetooth do DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>O modo automático ajusta o valor de cada DualSense ou DualSense Edge em separado. Durante a transmissão de áudio, o valor mantém-se em 64 ou mais, mesmo com o jogo em pausa. Se o som falhar, experimente 80. Valores mais baixos reduzem o atraso, mas podem causar cortes.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Estes números indicam níveis de memória intermédia sem unidade de medida. Os níveis mais baixos reduzem o atraso do som e da vibração, mas podem causar cortes. O modo automático começa em 64 para cada comando e mantém o nível em 64 ou mais durante a transmissão de áudio, mesmo com o jogo em pausa. Se o som falhar, experimente 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (recomendado)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Memória intermédia máxima)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Mais memória intermédia)</value></data>
@@ -7352,5 +7376,11 @@ O backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta de cores do registo</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>O registo usa as cores de alto contraste</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Padrão</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Cores da hora, do estado, dos avisos e das mensagens que requerem atenção. A escolha é guardada para este tema.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>As amostras indicam as cores da hora, do estado, dos avisos e das mensagens importantes. As paletas também destacam nomes e valores. O modo Padrão, o texto copiado e os ficheiros de registo ficam sem realces.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Prioridade dos botões</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Se mantiver ambos os botões premidos, só fica ativo o que premiu primeiro. Solte-o para usar o outro. Se os premir em simultâneo, o primeiro botão abaixo tem prioridade.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Ativar a prioridade dos botões neste perfil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Primeiro botão</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Segundo botão</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Aplica-se apenas às pressões físicas. As macros ativadas por outros botões mantêm-se inalteradas.</value></data>
 </root>

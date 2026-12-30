@@ -1191,6 +1191,30 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Folder program</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Mentési hely kiválasztása</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>A profilok és beállítások mentése ehhez a Windows-fiókhoz.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>A profilok és beállítások mentése a DS4Windows mappájába a hordozható használathoz.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Mindkét mappa tartalmaz beállításokat. Válassza ki, melyiket szeretné használni. A másik mappa változatlan marad.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>A mentési helyet később a Profilok → Beállítások &amp; profilok menüpontban módosíthatja.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Ajánlott</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program mappája</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>A DS4Windows nem tud fájlokat menteni ebbe a mappába.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Azok számára, akik a rendszeres telepítést részesítik előnyben. beállítások mentve %appdata%\DS4Windows</value>
   </data>
@@ -7308,7 +7332,7 @@ A háttérben: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Lecsengés (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Gyenge ütés tesztelése</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth-késleltetés</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Az automatikus mód minden DualSense vagy DualSense Edge vezérlőhöz külön állítja be az értéket. Hangátvitel közben az érték a játék szüneteltetésekor is legalább 64 marad. Ha akadozik a hang, próbáld ki a 80-as értéket. Az alacsonyabb értékek csökkentik a késleltetést, de hangkimaradást okozhatnak.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>A számok a puffer szintjét jelzik, mértékegység nélkül. Az alacsonyabb értékek csökkentik a hang és a rezgés késleltetését, de kimaradásokat okozhatnak. Automatikus módban minden vezérlő 64-es értékről indul. Hangátvitel közben az érték a játék szüneteltetésekor sem csökken 64 alá. Ha akadozik a hang, próbáld ki a 80-as értéket.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automatikus (ajánlott)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Legnagyobb puffer)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Nagyobb puffer)</value></data>
@@ -7350,5 +7374,11 @@ A háttérben: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Napló színpalettája</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>A napló a kontrasztos megjelenítés színeit használja</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Normál</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Az idő, az állapot, a tájékoztatások és a figyelmet igénylő üzenetek színei. A választást a program ehhez a témához menti.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>A minták az idő, az állapot, a tájékoztatások és a fontos üzenetek színeit mutatják. A paletták a neveket és értékeket is kiemelik. Normál módban, a másolt szövegben és a naplófájlokban nincs kiemelés.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Gombok elsőbbsége</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Ha mindkét gombot nyomva tartod, csak a korábban lenyomott aktív. Engedd fel a másik használatához. Egyidejű lenyomáskor az alábbi első gomb élvez elsőbbséget.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Gombok elsőbbségének engedélyezése ehhez a profilhoz</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Első gomb</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Második gomb</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Csak a fizikai gombnyomásokra érvényes. A más gombokkal indított makrókat nem érinti.</value></data>
 </root>

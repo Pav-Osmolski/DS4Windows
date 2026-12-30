@@ -19,6 +19,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using DS4Windows;
+using DS4WinWPF.Translations;
 
 
 namespace DS4WinWPF.DS4Forms
@@ -28,51 +31,62 @@ namespace DS4WinWPF.DS4Forms
     /// </summary>
     public partial class SaveWhere : Window
     {
-        private bool multisaves;
-        public bool ChoiceMade { get; set; }
+        private readonly SettingsStorage storage;
+        public bool ChoiceMade { get; private set; }
 
-        public SaveWhere(bool multisavespots)
+        private sealed record Location(string Name, string Description, string FolderPath,
+            string Icon, Visibility Recommendation)
         {
-            if (DS4Windows.PortableLabContext.IsActive)
-                throw new InvalidOperationException(global::DS4Windows.UiText.Get("Portable lab configuration location is fixed."));
-            InitializeComponent();
-            multisaves = multisavespots;
-            dontDeleteCk.Visibility = Visibility.Collapsed;
-            pickWhereTxt.Text += "\n" + global::DS4Windows.UiText.Get("Both locations are kept. You can change location later on the Profiles page.");
-            if (!multisavespots)
-            {
-                multipleSavesDockP.Visibility = Visibility.Collapsed;
-                pickWhereTxt.Text += Properties.Resources.OtherFileLocation;
-            }
-
-            if (!DS4Windows.SettingsStorage.CanWrite(DS4Windows.Global.exedirpath, out _))
-            {
-                progFolderPanel.IsEnabled = false;
-            }
+            public string Help => $"{Description} {FolderPath}";
         }
 
-        private void ProgFolderBtn_Click(object sender, RoutedEventArgs e) => Choose(DS4Windows.SettingsFolder.Program);
+        private static string Text(string name) => Strings.ResourceManager.GetString("SaveWhere." + name);
 
-        private void AppdataBtn_Click(object sender, RoutedEventArgs e) => Choose(DS4Windows.SettingsFolder.AppData);
+        public SaveWhere(bool multisavespots) : this(multisavespots, SettingsStorage.Current) { }
 
-        private void Choose(DS4Windows.SettingsFolder folder)
+        internal SaveWhere(bool multisavespots, SettingsStorage storage)
+        {
+            if (PortableLabContext.IsActive)
+                throw new InvalidOperationException(UiText.Get("Portable lab configuration location is fixed."));
+            this.storage = storage;
+            InitializeComponent();
+            Title = "DS4Windows · " + UiText.Get("Save location");
+            MaxWidth = SystemParameters.WorkArea.Width;
+            MaxHeight = SystemParameters.WorkArea.Height;
+            existingHelp.Visibility = multisavespots ? Visibility.Visible : Visibility.Collapsed;
+            Configure(appdataBtn, SettingsFolder.AppData, "AppData", Text("AccountHelp"),
+                "M16 7 A4 4 0 1 1 8 7 A4 4 0 1 1 16 7 M4 21 V19 C4 12 20 12 20 19 V21 Z",
+                recommended: !multisavespots);
+            Configure(progFolderBtn, SettingsFolder.Program, Text("ProgramFolder"), Text("PortableHelp"),
+                "M2 7 V5 Q2 4 3 4 H9 L12 7 H21 Q22 7 22 8 V19 Q22 20 21 20 H3 Q2 20 2 19 Z M2 10 H22");
+        }
+
+        private void Configure(Button button, SettingsFolder folder, string name, string description,
+            string icon, bool recommended = false)
+        {
+            string root = storage.Root(folder);
+            button.IsEnabled = SettingsStorage.CanWrite(root, out _);
+            button.Content = new Location(name, button.IsEnabled ? description : Text("NotWritable"), root, icon,
+                recommended && button.IsEnabled ? Visibility.Visible : Visibility.Collapsed);
+        }
+
+        private void ProgFolderBtn_Click(object sender, RoutedEventArgs e) => Choose(SettingsFolder.Program);
+
+        private void AppdataBtn_Click(object sender, RoutedEventArgs e) => Choose(SettingsFolder.AppData);
+
+        private void Choose(SettingsFolder folder)
         {
             try
             {
-                var storage = DS4Windows.SettingsStorage.Current;
-                string root = storage.Root(folder);
-                if (!DS4Windows.SettingsStorage.CanWrite(root, out string reason)) throw new IOException(reason);
-                bool existing = storage.HasSettings(folder);
-                DS4Windows.Global.SaveWhere(root);
-                DS4Windows.Global.firstRun = !existing;
-                if (!existing && !DS4Windows.Global.SaveDefault(Path.Combine(root, "Profiles.xml"))) throw new IOException(root);
-                storage.Remember(folder);
+                bool firstRun = storage.SelectForStartup(folder);
+                Global.SaveWhere(storage.Root(folder));
+                Global.firstRun = firstRun;
                 ChoiceMade = true;
                 Close();
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or System.Xml.XmlException)
             {
-                MessageBox.Show(error.Message, "DS4Windows", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, error.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

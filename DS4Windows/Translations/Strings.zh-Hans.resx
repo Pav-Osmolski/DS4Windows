@@ -1234,6 +1234,30 @@
   <data name="Regular" xml:space="preserve">
     <value>常规</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>选择保存位置</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>为此 Windows 帐户保存配置文件和设置。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>将配置文件和设置保存在 DS4Windows 所在的文件夹中，方便随身携带使用。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>两个文件夹中都有设置。请选择要使用的文件夹。另一个文件夹将保持不变。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>稍后可在“配置文件 → 设置 &amp; 配置文件”中更改保存位置。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>程序文件夹</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows 无法在此文件夹中保存文件。</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>对于那些偏好常规安装的人，设置保存路径在 %appdata%\DS4Windows</value>
   </data>
@@ -7478,7 +7502,7 @@
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出时间 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>测试轻微冲击</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 蓝牙延迟</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>自动模式会为每个 DualSense 或 DualSense Edge 控制器单独调整数值。传输音频时，即使暂停游戏，数值也会保持在 64 或以上。如果声音断断续续，请尝试 80。较低的数值可减少延迟，但可能导致声音中断。</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>这些数字表示缓冲级别，没有计量单位。降低级别可减少音频和振动延迟，但可能导致声音断续。自动模式下，每个控制器的初始值为 64。传输音频时，即使暂停游戏，数值也会保持在 64 或以上。如果声音断断续续，请尝试 80。</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自动 (推荐)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (最大缓冲区)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (较大缓冲区)</value></data>
@@ -7520,5 +7544,11 @@
   <data name="LogColourPalette" xml:space="preserve"><value>日志配色方案</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>日志使用高对比度配色</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>标准</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>依次为时间、状态、提示和需要关注的消息的颜色。你的选择将针对当前主题保存。</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色块依次表示时间、状态、提示和需要关注的消息。配色方案还会突出显示名称和值。“标准”模式、复制的文本和日志文件均不带高亮。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>按键优先级</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>同时按住两个按键时，只有先按下的按键生效。松开后，另一个按键才会生效。如果同时按下，则下方的第一个按键优先。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>为此配置文件启用按键优先级</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>第一个按键</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>第二个按键</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>仅适用于实体按键操作。其他按键触发的宏不受影响。</value></data>
 </root>

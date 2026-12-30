@@ -1194,6 +1194,30 @@ Przykład: 1_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Wybierz miejsce zapisu</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Zapisuj profile i ustawienia dla tego konta w systemie Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Zapisuj profile i ustawienia w folderze DS4Windows, aby przenosić je razem z programem.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Oba foldery zawierają ustawienia. Wybierz, którego folderu chcesz używać. Drugi pozostanie bez zmian.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Miejsce zapisu możesz później zmienić w sekcji Profile → Ustawienia &amp; profile.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Zalecane</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Folder programu</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows nie może zapisywać plików w tym folderze.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Dla tych, którzy wolą regularną instalację. Ustawienia zapisane w %appdata%\DS4Windows</value>
   </data>
@@ -7311,7 +7335,7 @@ i backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Wygaszanie (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Sprawdź słabe uderzenie</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Opóźnienie Bluetooth w DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Tryb automatyczny dobiera wartość osobno dla każdego kontrolera DualSense lub DualSense Edge. Podczas przesyłania dźwięku wartość nie spada poniżej 64, nawet po wstrzymaniu gry. Jeśli dźwięk przerywa, wypróbuj 80. Niższe wartości zmniejszają opóźnienie, ale mogą powodować przerwy w dźwięku.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Liczby określają poziom buforowania i nie mają jednostki miary. Niższe wartości zmniejszają opóźnienie dźwięku i wibracji, ale mogą powodować przerwy. W trybie Auto każdy kontroler zaczyna od wartości 64. Podczas przesyłania dźwięku wartość nie spada poniżej 64, nawet po wstrzymaniu gry. Jeśli dźwięk przerywa, wypróbuj 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (zalecane)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maksymalny bufor)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Większy bufor)</value></data>
@@ -7353,5 +7377,11 @@ i backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Paleta kolorów dziennika</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Dziennik używa kolorów wysokiego kontrastu</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standardowa</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Kolory czasu, stanu, wskazówek i komunikatów wymagających uwagi. Wybór jest zapisywany dla bieżącego motywu.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Próbki pokazują kolory czasu, stanu, wskazówek i komunikatów wymagających uwagi. Palety wyróżniają też nazwy i wartości. W opcji „Standardowa”, w skopiowanym tekście i w plikach dziennika nie ma wyróżnień.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorytet przycisków</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Gdy przytrzymujesz oba przyciski, działa tylko ten wciśnięty jako pierwszy. Zwolnij go, aby użyć drugiego. Przy jednoczesnym wciśnięciu pierwszeństwo ma pierwszy przycisk z poniższej pary.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Włącz priorytet przycisków dla tego profilu</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Pierwszy przycisk</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Drugi przycisk</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Dotyczy tylko fizycznych naciśnięć. Makra uruchamiane innymi przyciskami działają bez zmian.</value></data>
 </root>

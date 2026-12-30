@@ -166,7 +166,7 @@ internal sealed class DS4StickFilterSet
         rightRotation = rsRotation;
     }
 
-    private readonly record struct SourceBoundary(bool Pro, ushort ProVersion,
+    internal readonly record struct SourceBoundary(bool Pro, ushort ProVersion,
         ulong ProDevice, ulong ProTransport, bool JoyCon, ushort JoyConVersion,
         Switch2JoyConProfileMode Mode, ulong Pair, bool LeftPresent, ulong LeftDevice,
         ulong LeftTransport, bool RightPresent, ulong RightDevice, ulong RightTransport)

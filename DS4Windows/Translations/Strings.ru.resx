@@ -1098,6 +1098,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>Программа фольги</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Выберите место сохранения</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Сохраняйте профили и настройки для этой учётной записи Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Храните профили и настройки в папке DS4Windows, чтобы переносить их вместе с программой.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>В обеих папках есть настройки. Выберите, какую папку использовать. Вторая папка останется без изменений.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Позже место сохранения можно изменить в разделе «Профили → Настройки и профили».</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Рекомендуется</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Папка программы</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows не может сохранять файлы в этой папке.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Для тех, кто предпочитает обычную установку. Настройки сохраняются по пути %appdata%\DS4Windows</value>
   </data>
@@ -7348,7 +7372,7 @@
   <data name="RumbleFadeMs" xml:space="preserve"><value>Затухание (мс)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Проверить слабый удар</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Задержка Bluetooth на DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Автоматический режим подбирает значение отдельно для каждого контроллера DualSense или DualSense Edge. При передаче звука значение не опускается ниже 64, даже когда игра на паузе. Если звук прерывается, попробуйте 80. Меньшие значения сокращают задержку, но могут вызвать перебои.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Числа обозначают уровень буферизации и не имеют единицы измерения. Меньшие значения сокращают задержку звука и вибрации, но могут вызвать перебои. В автоматическом режиме начальное значение для каждого контроллера равно 64. При передаче звука оно не опускается ниже 64, даже когда игра на паузе. Если звук прерывается, попробуйте 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Авто (рекомендуется)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Максимальный буфер)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Увеличенный буфер)</value></data>
@@ -7390,5 +7414,11 @@
   <data name="LogColourPalette" xml:space="preserve"><value>Палитра журнала</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Журнал использует цвета высокой контрастности</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Стандартная</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Цвета времени, состояния, уведомлений и сообщений, требующих внимания. Выбор сохраняется для этой темы.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Образцы показывают цвета времени, состояния, уведомлений и важных сообщений. Палитры также выделяют имена и значения. В режиме «Стандартная», в скопированном тексте и в файлах журнала подсветки нет.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Приоритет кнопок</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Если удерживать обе кнопки, сработает только та, которую нажали первой. Отпустите её, чтобы задействовать другую. При одновременном нажатии приоритет у первой кнопки в списке ниже.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Включить приоритет кнопок для этого профиля</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Первая кнопка</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Вторая кнопка</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Правило действует только для физических нажатий. Макросы, запущенные другими кнопками, работают как обычно.</value></data>
 </root>

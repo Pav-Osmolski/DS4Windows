@@ -35,7 +35,9 @@ internal sealed class HapticsDiagnosticRun
     private readonly Func<System.Text.Json.JsonElement> readPlayback;
     internal HapticsResult Result { get; private set; }
 
-    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment,
+    internal static bool NeedsEndpointLoopback(bool pulse, bool gamepadOnly) => pulse && !gamepadOnly;
+
+    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment, bool pulse,
         byte? depth = null, bool viiperRecovery = false, ViiperOutDevice output = null,
         bool observeReturn = false, string discovery = "unknown")
     {
@@ -62,16 +64,13 @@ internal sealed class HapticsDiagnosticRun
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
             initialBattery, this.virtualPort >= 0 ? 1 : 0, gamepadOnly ? 1 : 0);
         // When troubleshooting real playback, a second loopback client can
-        // change the Windows mix. This opt-in affects only the observer.
-        if (gamepadOnly)
+        // change the Windows mix. Only a timed pulse needs that loopback
+        // as its reference for the motion-onset calculation.
+        if (!NeedsEndpointLoopback(pulse, gamepadOnly))
         {
-            endpointStatus = "Gamepad-only test. No virtual playback, microphone or audio-based vibration.";
-            observations = Task.Run(ObserveSystemAsync);
-        }
-        else if (VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off ||
-            bluetooth && Environment.GetEnvironmentVariable("DS4W_164_PASSIVE_PLAYBACK") == "1")
-        {
-            endpointStatus = "Passive playback test. Extra virtual endpoint loopback disabled.";
+            endpointStatus = gamepadOnly
+                ? "Gamepad-only test. No virtual playback, microphone or audio-based vibration."
+                : "Passive playback. Extra virtual endpoint loopback disabled.";
             observations = Task.Run(ObserveSystemAsync);
         }
         else observations = Task.WhenAll(Task.Run(ObserveSystemAsync), Task.Run(ObserveEndpointAsync));
@@ -227,7 +226,7 @@ internal sealed class HapticsDiagnosticRun
                 $"Windows {Environment.OSVersion.Version}; logical processors {Environment.ProcessorCount}\n" +
                 $"Physical controller {model}; transport {connection}; controller slot {slot + 1}; initial battery {initialBattery}%\n" +
                 $"Switch 2 discovery at start {discoveryAtStart}, suppressed for session {BluetoothDeliveryDiagnostics.SuppressDiscovery}. " +
-                $"Media priority {BluetoothDeliveryDiagnostics.ReserveMedia}. Observing return to settings {Trace.ObservingReturn}.\n" +
+                $"Media priority {BluetoothDeliveryDiagnostics.ReserveMedia}. Startup reserve {BluetoothDeliveryDiagnostics.StartupReserve}. Observing return to settings {Trace.ObservingReturn}.\n" +
                 $"Virtual endpoint: {endpointStatus}\n" +
                 $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
                 $"Probe: {probeStatus}. Format: {probeFormat}.\n" +

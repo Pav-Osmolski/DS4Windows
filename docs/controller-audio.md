@@ -72,6 +72,25 @@ See [disabled-playback troubleshooting](troubleshooting.md#dualsense-haptics-sto
 Editor motor previews can also override native USB motor mode,
 then restore the game's cached mode when the preview stops. Follow the [USB acceptance checks](validation/dualsense-bluetooth-haptics-backlog-test.md#quick-usb-acceptance-for-the-added-corrections).
 
+### DualSense Bluetooth latency
+
+In the #164 preview, open **Settings → Controllers → DualSense Bluetooth latency**.
+Start with **Auto**. DS4Windows adjusts each connected DualSense or DualSense
+Edge independently. The numbers are buffer levels, not milliseconds. They
+affect controller audio and grip vibration. They do not change stick polling.
+
+Auto starts at **64**. It can reduce the level to **48** for haptics alone
+after stable playback and a quiet interval. While **Stream audio to controller**
+is enabled, Auto keeps at least **64**, even when the game is paused.
+If you hear skips, try a fixed **80**. Lower levels can reduce delay but
+increase the risk of dropouts. Manual settings override Auto.
+
+Open **DS4Windows.exe** normally. The preview gives ready Bluetooth audio
+frames priority near their playback deadline and can top up a persistently
+low buffer after connecting. You do not need to run a script or start a
+diagnostic capture. For stuttering or two menu steps per tap after reconnecting,
+see [Bluetooth recovery](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
+
 ## Indicator lights and application control
 
 DualSense/Edge player and microphone indicators are under **Profile Editor >

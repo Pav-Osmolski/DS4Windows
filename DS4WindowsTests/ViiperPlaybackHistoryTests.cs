@@ -8,6 +8,40 @@ namespace DS4WindowsTests;
 public class ViiperPlaybackHistoryTests
 {
     [TestMethod]
+    public void FirstBurstSurvivesRollingHistoryWithoutDoubleCountingOrMisattribution()
+    {
+        long hz = Stopwatch.Frequency;
+        var rows = Enumerable.Range(0, 18)
+            .Select(i => new[] { 1000000 + 10000 * i, i < 2 ? 6 + i : 1 + i % 2, i }).ToArray();
+        JsonElement Sample() => JsonSerializer.SerializeToElement(new
+        {
+            speakerEvents = Array.Empty<int[]>(),
+            speakerUsbRequests = new[] { new[] { 1900000, 1, 40 } },
+            speakerUsbFirstBurstStartUs = 1020000,
+            speakerUsbFirstBurstTriggerUs = 1170000,
+            speakerUsbFirstBurstRequests = rows
+        });
+        var sample = Sample();
+        var result = ViiperPlaybackHistory.Read(sample, hz, 2 * hz);
+        Assert.AreEqual(18, result.FirstBurst.Count);
+        Assert.AreEqual(1, result.UsbRequests.Count);
+        Assert.AreEqual(16, ViiperPlaybackHistory.Read(sample, hz + hz / 50, 2 * hz).FirstBurst.Count);
+        Assert.AreEqual(0, ViiperPlaybackHistory.Read(sample, hz * 2, 3 * hz).FirstBurst.Count);
+        Assert.AreEqual(0, ViiperPlaybackHistory.Read(sample, 0, hz).FirstBurst.Count);
+        var trace = new HapticsTimingTrace(hz, 40);
+        trace.Stop(2 * hz);
+        trace.ImportPlayback(0, () => sample);
+        using var csv = new StringWriter();
+        trace.Write(csv);
+        StringAssert.Contains(csv.ToString(), ",ViiperFirstBurst,1,6,");
+        rows[7][1] = 4;
+        var bad = ViiperPlaybackHistory.Read(Sample(), hz, 2 * hz);
+        Assert.AreEqual(0, bad.FirstBurst.Count);
+        Assert.AreEqual(1, bad.UsbRequests.Count);
+        StringAssert.Contains(bad.Summary, "Invalid first USB");
+    }
+
+    [TestMethod]
     public void UsbRequestsAreWindowedIndependentlyFromMediaAndRetainHostIntent()
     {
         using var doc = JsonDocument.Parse("""

@@ -11,6 +11,7 @@ internal sealed class ViiperPlaybackHistory
     internal readonly record struct Entry(long Timestamp, int Kind, int GapUs, long Generation);
     internal readonly List<Entry> Events = new();
     internal readonly List<Entry> UsbRequests = new();
+    internal readonly List<Entry> FirstBurst = new();
     internal readonly record struct Level(long At, long Start, long Id, int Front, int Rear, int Count);
     internal readonly List<Level> Levels = new();
     internal readonly record struct ControlWindow(long Start, long End, int Writes, int Ordered,
@@ -43,7 +44,8 @@ internal sealed class ViiperPlaybackHistory
         }
         // The USB request ring outlives the smaller playback event history. It is
         // optional on older backends and separate from the PCM delivery events.
-        var usb = result.ReadUsbRequests(snapshot, start, end);
+        var usb = result.ReadUsbRequests(snapshot, start, end) +
+            result.ReadFirstBurst(snapshot, start, end);
         result.ReadControls(snapshot, start, end);
         result.ReadLevels(snapshot, "speakerUsbLevels", true, start, end);
         result.ReadLevels(snapshot, "speakerSentLevels", false, start, end);
@@ -62,6 +64,47 @@ internal sealed class ViiperPlaybackHistory
         result.Summary = $"VIIPER playback events in capture={result.Events.Count} (last {events.GetArrayLength()} available). " +
             usb + "Cumulative device and writer counters at save: " + string.Join(" ", totals);
         return result;
+    }
+
+    // The broker freezes the first qualifying burst for this virtual device.
+    // Never add it to the rolling request counts or attribute an earlier burst
+    // to the game in the current capture.
+    private string ReadFirstBurst(JsonElement snapshot, long start, long end)
+    {
+        const string invalid = "Invalid first USB restart sequence. ";
+        if (!snapshot.TryGetProperty("speakerUsbFirstBurstRequests", out var rows)) return "";
+        if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 64) return invalid;
+        if (rows.GetArrayLength() == 0) return "";
+        const int transitions = 2 * PlaybackRestartPolicy.MinimumCycles;
+        int begin = rows.GetArrayLength() - transitions;
+        if (begin < 0 || !snapshot.TryGetProperty("speakerUsbFirstBurstStartUs", out var first) ||
+            first.ValueKind != JsonValueKind.Number || !first.TryGetInt64(out long startUs) ||
+            !snapshot.TryGetProperty("speakerUsbFirstBurstTriggerUs", out var last) ||
+            last.ValueKind != JsonValueKind.Number || !last.TryGetInt64(out long triggerUs)) return invalid;
+
+        var entries = new List<Entry>();
+        long previous = 0;
+        int index = 0;
+        foreach (var row in rows.EnumerateArray())
+        {
+            if (row.ValueKind != JsonValueKind.Array || row.GetArrayLength() != 3 ||
+                row[0].ValueKind != JsonValueKind.Number || !row[0].TryGetInt64(out long us) ||
+                us < previous || Ticks(us) < 0 ||
+                row[1].ValueKind != JsonValueKind.Number || !row[1].TryGetInt32(out int kind) || kind is < 1 or > 7 ||
+                row[2].ValueKind != JsonValueKind.Number || !row[2].TryGetInt64(out long generation) || generation < 0 ||
+                index == begin && us != startUs ||
+                index >= begin && kind != 1 + (index - begin) % 2)
+                return invalid;
+            entries.Add(new(Ticks(us), kind, 0, generation));
+            previous = us;
+            index++;
+        }
+        if (previous != triggerUs || triggerUs <= startUs) return invalid;
+        if (Ticks(triggerUs) < start) return "First USB restart sequence predates capture. ";
+        if (Ticks(triggerUs) > end) return "";
+        FirstBurst.AddRange(entries.FindAll(e => e.Timestamp >= start));
+        return $"First USB restart sequence confirmed after {triggerUs - startUs} us. " +
+            $"Saved {FirstBurst.Count} requests from this capture. ";
     }
 
     private string ReadUsbRequests(JsonElement snapshot, long start, long end)

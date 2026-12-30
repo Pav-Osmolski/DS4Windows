@@ -1191,6 +1191,30 @@ Le modifiche a questa opzione hanno effetto al momento della connessione del gam
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programma di Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Scegli dove salvare i dati</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Salva i profili e le impostazioni per questo account Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Salva i profili e le impostazioni nella cartella di DS4Windows per usare il programma in modalità portatile.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Entrambe le cartelle contengono impostazioni. Scegli quale usare. L’altra cartella rimarrà invariata.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Puoi cambiare la posizione in seguito in Profili → Impostazioni e profili.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Consigliato</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Cartella del programma</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows non può salvare file in questa cartella.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Per coloro che preferiscono un'installazione regolare. Impostazioni salvate a %appdata%\DS4Windows</value>
   </data>
@@ -7308,7 +7332,7 @@ Il backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Dissolvenza (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Prova un colpo debole</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latenza Bluetooth DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>La modalità automatica regola il valore per ogni DualSense o DualSense Edge separatamente. Durante lo streaming audio il valore resta almeno a 64, anche in pausa. Se l’audio salta, prova 80. Valori più bassi riducono il ritardo, ma possono causare interruzioni.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Questi numeri indicano livelli di buffer senza unità di misura. I livelli più bassi riducono il ritardo dell’audio e della vibrazione, ma possono causare interruzioni. La modalità Auto parte da 64 per ogni controller e mantiene il livello a 64 o più durante lo streaming audio, anche con il gioco in pausa. Se l’audio salta, prova 80.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (consigliato)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Buffer massimo)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Buffer più ampio)</value></data>
@@ -7350,5 +7374,11 @@ Il backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Tavolozza del registro</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Il registro usa i colori a contrasto elevato</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Colori per ora, stato, avvisi e messaggi che richiedono attenzione. La scelta viene salvata per questo tema.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>I campioni mostrano i colori di ora, stato, avvisi e messaggi importanti. Le palette evidenziano anche nomi e valori. La modalità Standard, il testo copiato e i file di registro non usano evidenziazioni.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorità dei pulsanti</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Se tieni premuti entrambi i pulsanti, è attivo solo quello premuto per primo. Rilascialo per usare l’altro. Se li premi insieme, ha la precedenza il primo pulsante qui sotto.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Attiva la priorità dei pulsanti per questo profilo</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Primo pulsante</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Secondo pulsante</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Vale solo per le pressioni fisiche. Le macro attivate da altri pulsanti restano invariate.</value></data>
 </root>

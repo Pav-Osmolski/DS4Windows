@@ -664,6 +664,56 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public event EventHandler RightStickDriftYAxisChanged;
 
+        private static readonly IReadOnlyList<ButtonPriorityChoice> buttonPriorityChoices =
+            Array.AsReadOnly(ButtonPrioritySettings.SupportedControls
+                .Select(control => new ButtonPriorityChoice(control,
+                    SpecialActionTriggerCatalog.Entries.Single(entry => entry.Control == control).Label))
+                .ToArray());
+
+        public IReadOnlyList<ButtonPriorityChoice> ButtonPriorityChoices => buttonPriorityChoices;
+
+        public bool ButtonPriorityEnabled
+        {
+            get => Global.GetButtonPriority(device).Enabled;
+            set
+            {
+                if (editorRetired || value == ButtonPriorityEnabled) return;
+                Global.SetButtonPriority(device, Global.GetButtonPriority(device) with { Enabled = value });
+                ButtonPriorityEnabledChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public DS4Controls ButtonPriorityFirst
+        {
+            get => Global.GetButtonPriority(device).First;
+            set => SetPriorityButton(value, first: true);
+        }
+
+        public DS4Controls ButtonPrioritySecond
+        {
+            get => Global.GetButtonPriority(device).Second;
+            set => SetPriorityButton(value, first: false);
+        }
+
+        private void SetPriorityButton(DS4Controls value, bool first)
+        {
+            if (editorRetired || !ButtonPrioritySettings.IsSupported(value)) return;
+            var current = Global.GetButtonPriority(device);
+            if (value == (first ? current.First : current.Second)) return;
+
+            // Choosing the other button swaps the pair in a single update.
+            var next = first
+                ? current with { First = value, Second = value == current.Second ? current.First : current.Second }
+                : current with { Second = value, First = value == current.First ? current.Second : current.First };
+            Global.SetButtonPriority(device, next);
+            if (current.First != next.First) ButtonPriorityFirstChanged?.Invoke(this, EventArgs.Empty);
+            if (current.Second != next.Second) ButtonPrioritySecondChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public event EventHandler ButtonPriorityEnabledChanged;
+        public event EventHandler ButtonPriorityFirstChanged;
+        public event EventHandler ButtonPrioritySecondChanged;
+
         public int DebouncingMs
         {
             get => Global.DebouncingMs[device];
@@ -5693,6 +5743,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
     }
 
     public sealed record FlickCalibrationTriggerChoice(DS4Controls Control, string Label);
+    public sealed record ButtonPriorityChoice(DS4Controls Control, string Label);
 
     public class AudioEndpointChoice : System.ComponentModel.INotifyPropertyChanged
     {

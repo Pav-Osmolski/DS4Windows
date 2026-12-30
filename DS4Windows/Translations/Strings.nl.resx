@@ -622,6 +622,30 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programma Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Kies een opslaglocatie</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Sla profielen en instellingen op voor dit Windows-account.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Bewaar profielen en instellingen in de map van DS4Windows zodat je ze samen met het programma kunt meenemen.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Beide mappen bevatten instellingen. Kies welke map je wilt gebruiken. De andere map blijft ongewijzigd.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Je kunt de opslaglocatie later wijzigen onder Profielen → Instellingen &amp; profielen.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Aanbevolen</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Programmamap</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows kan geen bestanden opslaan in deze map.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Voor wie een normale installatie wil. Instellingen worden opgeslagen in %appdata%\DS4Windows</value>
   </data>
@@ -7339,7 +7363,7 @@ De backup: </value>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Uitdooftijd (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zwakke tik testen</value></data>
   <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Bluetooth-vertraging van DualSense</value></data>
-  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>De automatische stand past de waarde voor elke DualSense of DualSense Edge afzonderlijk aan. Tijdens het streamen van audio blijft de waarde minstens 64, ook als je het spel pauzeert. Probeer 80 als het geluid hapert. Lagere waarden verminderen de vertraging, maar kunnen haperingen veroorzaken.</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>De getallen geven het bufferniveau aan en hebben geen eenheid. Lagere waarden verminderen de vertraging van geluid en trillingen, maar kunnen haperingen veroorzaken. De automatische stand begint voor elke controller bij 64. Tijdens het streamen van audio blijft de waarde minstens 64, ook als je het spel pauzeert. Probeer 80 als het geluid hapert.</value></data>
   <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automatisch (aanbevolen)</value></data>
   <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximale buffer)</value></data>
   <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Grotere buffer)</value></data>
@@ -7381,5 +7405,11 @@ De backup: </value>
   <data name="LogColourPalette" xml:space="preserve"><value>Kleurenpalet voor logboek</value></data>
   <data name="LogContrastPalette" xml:space="preserve"><value>Het logboek gebruikt de kleuren voor hoog contrast</value></data>
   <data name="LogStandardPalette" xml:space="preserve"><value>Standaard</value></data>
-  <data name="LogPaletteLegend" xml:space="preserve"><value>Kleuren voor tijd, status, adviezen en berichten die aandacht vereisen. De keuze wordt voor dit thema opgeslagen.</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>De kleurvakjes staan voor tijd, status, adviezen en belangrijke berichten. Paletten markeren ook namen en waarden. Bij Standaard, in gekopieerde tekst en in logbestanden blijven markeringen achterwege.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Knopprioriteit</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Als je beide knoppen ingedrukt houdt, is alleen de eerst ingedrukte knop actief. Laat die los om de andere te gebruiken. Druk je ze tegelijk in, dan krijgt de eerste knop hieronder voorrang.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Knopprioriteit voor dit profiel inschakelen</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Eerste knop</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Tweede knop</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Dit geldt alleen voor fysieke knopdrukken. Macro’s die je met andere knoppen start, blijven ongewijzigd.</value></data>
 </root>

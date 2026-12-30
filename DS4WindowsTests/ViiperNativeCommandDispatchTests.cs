@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -185,6 +186,56 @@ public sealed class ViiperNativeCommandDispatchTests
             "Media-only carriers retain the last admitted safe controller state, including rumble mode.");
         CollectionAssert.AreEqual(media.AsSpan(78, 64).ToArray(), after.AsSpan(78, 64).ToArray(),
             "Fresh PCM is independent of the old broker's unsupported cached Edge configuration.");
+    }
+
+    [TestMethod]
+    [DataRow(ViiperVirtualDeviceType.DualSense)]
+    [DataRow(ViiperVirtualDeviceType.DualSenseEdge)]
+    public void GamepadOnlyReaderKeepsV5HeaderOutOfRumbleAndDeliversMotorStop(
+        ViiperVirtualDeviceType model)
+    {
+        using var fixture = new AdmissionFixture(model);
+        using var wire = new MemoryStream();
+        var commands = new[] { Led(31) }.Concat(Burst(false, 2)).Select(Envelope).ToArray();
+        for (int i = 0; i < commands.Length; i++)
+        {
+            byte[] frame = new byte[16 + commands[i].Length];
+            "VPCM"u8.CopyTo(frame);
+            frame[4] = 5;
+            frame[5] = 0x81;
+            BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(6), (ushort)commands[i].Length);
+            BinaryPrimitives.WriteUInt32LittleEndian(frame.AsSpan(8), (uint)i);
+            commands[i].CopyTo(frame, 16);
+            BinaryPrimitives.WriteUInt32LittleEndian(frame.AsSpan(12),
+                ViiperDeviceStream.ComputeFramedCrc(frame, frame.Length));
+            wire.Write(frame);
+        }
+        wire.Position = 0;
+        using var stream = new ViiperDeviceStream(wire, wire,
+            new ViiperVirtualDeviceLifetime(2, "test", 2, (_, _) => { }, (_, _) => { },
+                _ => { }, () => { }));
+        var output = fixture.Output;
+        SetField(output, "gamepadOnly", true);
+        SetField(output, "activeStreamUsesFramedProtocol", true);
+        SetField(output, "activeStreamFrameVersion", (byte)5);
+        SetField(output, "deviceStream", stream);
+        SetField(output, "feedbackFirstFrameLogged", 1);
+        SetField(output, "writerStopRequested", true); // No reconnect at end of the in-memory stream.
+        Assert.IsFalse(output.SupportsDirectSpeakerPcm);
+        typeof(ViiperOutDevice).GetMethod("FeedbackReadLoop", PrivateInstance)!.Invoke(output,
+            new object[] { commands[0].Length, stream, 0L, null });
+
+        Assert.AreEqual(0, fixture.Device.CompatibilityRumbleCalls);
+        Assert.AreEqual((long)commands.Length, (long)GetField(output, "feedbackFramesRead"));
+        foreach (var command in commands)
+        {
+            Assert.IsTrue(fixture.Buffer.TryPeekNativeCommand(fixture.Scratch, out int length,
+                out _, out _, out long receipt, out _));
+            Assert.AreEqual(command.Length, length);
+            CollectionAssert.AreEqual(command, fixture.Scratch);
+            Assert.IsTrue(fixture.Buffer.TryCommitNativeCommand(receipt));
+        }
+        Assert.AreEqual(0, fixture.Buffer.PendingOrderedControlCount);
     }
 
     [TestMethod]

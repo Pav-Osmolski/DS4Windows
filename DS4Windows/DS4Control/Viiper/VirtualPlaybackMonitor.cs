@@ -10,15 +10,18 @@ using NAudio.Wave;
 
 namespace DS4Windows;
 
-// Diagnostic branch only. Never touches the Windows default, physical
+// Observe by default. Never touch the Windows default, physical
 // speakers, endpoint volume or the HID/VIIPER transport threads.
 internal sealed class VirtualPlaybackMonitor : IDisposable
 {
     internal enum Mode { Off, Observe, Auto }
     internal enum Action { Watching, Confirmed, Holding, Quiet, Timeout, Exclusive, OwnerExited, Failed, Retired, Unavailable, Interrupted, ApplicationBurst = 14 }
-    internal static Mode Configured => Environment.GetEnvironmentVariable("DS4W_164_PLAYBACK_RECOVERY") switch
+    internal static readonly Mode Configured = ResolveMode(Environment.GetEnvironmentVariable("DS4W_164_PLAYBACK_RECOVERY"));
+
+    // No silent playback client unless the experimental launcher explicitly requests it.
+    internal static Mode ResolveMode(string value) => value switch
     {
-        "observe" => Mode.Observe,
+        null or "observe" => Mode.Observe,
         "auto" => Mode.Auto,
         "prime" => Mode.Observe, // Older launchers now get passive observation.
         _ => Mode.Off
@@ -31,6 +34,8 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
     private readonly CancellationTokenSource stop = new();
     private readonly long started = Stopwatch.GetTimestamp();
     private readonly DualSenseDevice device;
+    private BluetoothPlaybackCheck access;
+    internal BluetoothPlaybackCheck PlaybackCheck => IsCurrent ? Volatile.Read(ref access) : null;
     private int affected;
     private long foundAt;
     private int firstLookupError;
@@ -111,6 +116,11 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
         PlaybackInterruption incident = null;
         Process affectedGame = null;
         long readyAt = Stopwatch.GetTimestamp();
+        using var check = device?.ConnectionType == ConnectionType.BT &&
+            BluetoothDeliveryDiagnostics.CheckDuplicate
+                ? new BluetoothPlaybackCheck(device, slot, port) : null;
+        Volatile.Write(ref access, check);
+        int burstPid = 0;
 
         void Release(Action reason)
         {
@@ -145,6 +155,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 if (sessions.TryRead(out var change, 100, stop.Token) && Live)
                 {
                     if (change.State == PlaybackSessions.Kind.Created) continue;
+                    check?.Observe(change);
                     HapticsTimingTrace.Active?.Record(change.At, HapticsTimingTrace.Stage.PlaybackSession,
                         slot, change.Pid, (int)change.State, change.Session, port);
                     if (change.State == PlaybackSessions.Kind.Removed) return;
@@ -167,6 +178,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                         if (policy != null && policy.Candidate(Now))
                         {
                             lastCandidate = at;
+                            burstPid = change.Pid;
                             // Windows can cycle game sessions without reselecting the USB
                             // interface. Keep the VIIPER streak as independent evidence.
                             if (affectedGame == null && at >= blockedUntil &&
@@ -219,6 +231,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                 long now = Now;
                 if (now < nextHealthCheck) continue;
                 nextHealthCheck = now + 100_000;
+                check?.Tick(sessions, now, trace, now - lastCandidate <= 1_000_000 ? burstPid : 0);
                 if (routes != null)
                 {
                     try { routes.Poll(devices, sessions, trace, now); }
@@ -251,6 +264,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                             candidate = null;
                             Volatile.Write(ref affected, incident.Pid);
                             Report(Action.Interrupted, incident.Pid, clients[incident.Pid].Cycles);
+                            check?.ConfirmInterruption(incident.Pid, affectedGame.StartTime.ToFileTimeUtc(), now);
                         }
                     }
                     catch (Exception error) { Report(Action.Unavailable, detail: error.HResult); }
@@ -275,6 +289,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
         }
         finally
         {
+            Volatile.Write(ref access, null);
             Volatile.Write(ref affected, 0);
             affectedGame?.Dispose();
             routes?.Dispose();

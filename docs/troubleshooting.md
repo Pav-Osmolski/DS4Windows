@@ -123,8 +123,26 @@ physical controller after hiding resumes. In the #164 diagnostics build, a
 banner can warn when the foreground game repeatedly restarts controller audio
 and its feedback commands stall while audio data continues to arrive.
 
-1. Save your progress and pause. Leave DS4Windows running.
-2. If HidHide and **Keep controllers hidden between reconnects** were already
+With automatic HidHide management and **Keep controllers hidden between
+reconnects** enabled, the diagnostics build remembers paired Bluetooth
+DualSense, DualSense Edge and DualShock 4 controllers it has successfully
+hidden. It rechecks the pairing and device identity at startup and on arrival.
+**Stop** and exit still release DS4Windows’ hiding rules.
+
+Start the preview with **DS4Windows.exe**. If a single button press moves
+two menu tabs, the game may have both the physical Bluetooth controller and
+the virtual one open. DS4Windows can check for this on DualSense and DualSense
+Edge, including in other games after a confirmed playback interruption.
+[How the check works](hidhide-device-lifecycle.md#early-bluetooth-protection-in-the-164-diagnostics-build)
+explains when it runs and what it can verify. If the game blocks the check,
+you can still reconnect manually.
+
+1. Save your progress and pause. Leave DS4Windows running. If the banner offers
+   **Disconnect controller**, click it. You can take your time to pause.
+   DS4Windows rechecks the game’s access before disconnecting. If the check fails,
+   the controller stays connected and you can retry. Once the controller turns
+   off, wait five seconds and press PS. Check the D-pad in the pause menu before resuming.
+2. Otherwise, if HidHide and **Keep controllers hidden between reconnects** were already
    active, reconnect the physical controller once. For Bluetooth, hold PS until
    the controller switches off, wait five seconds and press PS. For USB, unplug
    the cable and reconnect it.

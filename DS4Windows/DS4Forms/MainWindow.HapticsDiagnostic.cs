@@ -70,7 +70,7 @@ public partial class MainWindow
         byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
         bool recovery = !benchmarking && hapticsRecoveryMenuItem.IsChecked && bt &&
             Global.SkipDelayedControllerMedia;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, forced, recovery, output,
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, pulse, forced, recovery, output,
             observeReturn: !pulse && !benchmarking, discovery: hub.GetSwitch2BluetoothDiscoveryStatus().State.ToString());
         string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
         if (recovery) mode += "-recovery";
