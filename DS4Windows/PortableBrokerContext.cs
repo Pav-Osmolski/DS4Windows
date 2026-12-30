@@ -910,7 +910,7 @@ internal sealed class PortableBrokerProcessHost : IPortableBrokerProcessHost
 
     public IPortableBrokerProcess Start(ProcessStartInfo startInfo)
     {
-        Process process = Process.Start(startInfo);
+        Process process = ViiperWindowsSession.Current.StartIfRunning(startInfo);
         if (process == null) return null;
         try { return new OwnedPortableBrokerProcess(process); }
         catch

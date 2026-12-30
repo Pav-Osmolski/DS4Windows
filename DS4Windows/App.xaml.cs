@@ -1301,6 +1301,8 @@ namespace DS4WinWPF
             // logger and controller service (and WPF can subsequently raise Exit as
             // well).  Never dereference partially initialized application state from
             // the window-message callback and never run teardown twice.
+            if (e.Cancel) return;
+            DS4Windows.ViiperWindowsSession.Current.End();
             logHolder?.Logger?.Info("User Session Ending");
             try
             {

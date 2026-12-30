@@ -3041,7 +3041,8 @@ namespace DS4Windows
                     RedirectStandardError = true,
                 };
 
-                using Process process = Process.Start(startInfo);
+                var session = ViiperWindowsSession.Current;
+                using Process process = session.StartIfRunning(startInfo);
                 if (process == null)
                 {
                     message = "Windows did not start usbip.exe port.";
@@ -3058,7 +3059,7 @@ namespace DS4Windows
                     Task<string> stderr = errorReader.ReadToEndAsync(readCancellation.Token);
                     ObserveUsbipProbeRead(stderr);
                     int remaining = (int)Math.Max(0, UsbipProbeTimeoutMilliseconds - probeElapsed.ElapsedMilliseconds);
-                    if (!process.WaitForExit(remaining))
+                    if (!session.WaitForUsbipExit(process, remaining))
                     {
                         // This exact child belongs to this probe. Never use a
                         // name/PID search when stopping a timed-out driver CLI.
@@ -3068,8 +3069,9 @@ namespace DS4Windows
                             process.WaitForExit(UsbipProbePipeDrainMilliseconds);
                         }
                         catch { }
-                        timedOut = true;
-                        message = "usbip.exe port timed out; reboot or repair usbip-win2.";
+                        timedOut = !session.IsEnding;
+                        message = timedOut ? "usbip.exe port timed out; reboot or repair usbip-win2."
+                            : "The Windows session is ending.";
                         return false;
                     }
 
@@ -3249,7 +3251,7 @@ namespace DS4Windows
 
         private static Process LaunchViiperServer(ProcessStartInfo startInfo, bool viaTask, string viiperPath)
         {
-            try { return Process.Start(startInfo); }
+            try { return ViiperWindowsSession.Current.StartIfRunning(startInfo); }
             catch (Win32Exception error) when (!viaTask)
             {
                 RecordServerLaunchBlock(viiperPath, error.NativeErrorCode);

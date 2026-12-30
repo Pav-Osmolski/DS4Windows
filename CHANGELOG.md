@@ -5,6 +5,9 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- **Prevent USB/IP application errors when restarting Windows.** DS4Windows stops launching USB/IP commands when Windows ends the session. Normal Stop, Restart and Exit still clean up virtual controllers. Thanks to [@2mg](https://github.com/2mg) for [reporting the restart error in #166](https://github.com/Pav-Osmolski/DS4Windows/issues/166#issuecomment-8186069298).
+- **Faster Log scrolling.** Highlighted messages draw without building a separate text element for every coloured section. All palettes, including Standard, avoid repeatedly resizing the Data column while scrolling. Copy and Export still use the original text.
+
 ## Released
 
 ### [5.0.122](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.122) - 2026-12-30
