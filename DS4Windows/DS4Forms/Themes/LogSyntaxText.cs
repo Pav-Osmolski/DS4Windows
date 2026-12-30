@@ -1,20 +1,22 @@
 using System;
-using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Media;
 
 namespace DS4WinWPF.DS4Forms.Themes;
 
-// Only realized Data cells own runs. The original message stays on the log
-// item for export, copy and accessibility, independent of the active palette.
-public sealed class LogSyntaxText : TextBlock
+// Draw one formatted string per realized cell. Recycled rows don't need an
+// editable WPF document, bindings or a separate element for every token.
+public sealed class LogSyntaxText : Control
 {
+    private const FrameworkPropertyMetadataOptions LayoutOptions =
+        FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender;
+
     public static readonly DependencyProperty MessageProperty = DependencyProperty.Register(
-        nameof(Message), typeof(string), typeof(LogSyntaxText), new PropertyMetadata(string.Empty, Refresh));
+        nameof(Message), typeof(string), typeof(LogSyntaxText), new FrameworkPropertyMetadata(string.Empty, LayoutOptions));
     public static readonly DependencyProperty SyntaxBrushesProperty = DependencyProperty.Register(
-        nameof(SyntaxBrushes), typeof(Brush[]), typeof(LogSyntaxText), new PropertyMetadata(Array.Empty<Brush>(), Refresh));
+        nameof(SyntaxBrushes), typeof(Brush[]), typeof(LogSyntaxText), new FrameworkPropertyMetadata(Array.Empty<Brush>(), LayoutOptions));
 
     public string Message
     {
@@ -28,62 +30,80 @@ public sealed class LogSyntaxText : TextBlock
         set => SetValue(SyntaxBrushesProperty, value);
     }
 
-    public LogSyntaxText()
+    static LogSyntaxText()
     {
-        // Recycled cells can receive the same message with different severity.
-        DataContextChanged += (_, args) =>
-        {
-            if (UsesStatusColour(args.OldValue) != UsesStatusColour(args.NewValue))
-                UpdateRuns();
-        };
+        FocusableProperty.OverrideMetadata(typeof(LogSyntaxText), new FrameworkPropertyMetadata(false));
+        ForegroundProperty.OverrideMetadata(typeof(LogSyntaxText),
+            new FrameworkPropertyMetadata { AffectsRender = true });
     }
 
-    private static bool UsesStatusColour(object item) =>
-        item is LogItem { Warning: true } or LogItem { RequiresAttention: true } or LogItem { Temporary: true };
+    // Measure and render often run more than once while GridView is sizing.
+    // Keep only this cell's current drawing, never the entire log history.
+    private readonly record struct LayoutKey(string Message, Brush[] Palette, Brush Foreground, bool Status,
+        FontFamily Family, FontStyle Style, FontWeight Weight, FontStretch Stretch, double Size,
+        System.Windows.Markup.XmlLanguage Language, FlowDirection Direction, TextFormattingMode Formatting, double Dpi);
 
-    private static void Refresh(DependencyObject target, DependencyPropertyChangedEventArgs args) =>
-        ((LogSyntaxText)target).UpdateRuns();
+    private LayoutKey key;
+    private DrawingGroup drawing;
+    private Size naturalSize;
 
-    private bool highlighted;
+    internal double NaturalWidth => naturalSize.Width;
 
-    private void UpdateRuns()
+    protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
     {
-        string message = Message ?? string.Empty;
-        var brushes = SyntaxBrushes;
-        if (highlighted) Inlines.Clear();
-        highlighted = false;
+        base.OnDpiChanged(oldDpi, newDpi);
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
 
-        // Standard and high contrast keep the plain TextBlock fast path.
-        List<Run> runs = null;
-        int offset = 0;
-        if (brushes is { Length: > 0 } && message.Length > 0)
+    protected override Size MeasureOverride(Size constraint)
+    {
+        EnsureDrawing();
+        return naturalSize;
+    }
+
+    protected override void OnRender(DrawingContext context)
+    {
+        EnsureDrawing();
+        context.DrawDrawing(drawing);
+    }
+
+    private void EnsureDrawing()
+    {
+        var current = new LayoutKey(Message ?? string.Empty, SyntaxBrushes, Foreground,
+            DataContext is LogItem { Warning: true } or LogItem { RequiresAttention: true } or LogItem { Temporary: true },
+            FontFamily, FontStyle, FontWeight, FontStretch, FontSize, Language, FlowDirection,
+            TextOptions.GetTextFormattingMode(this), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        if (drawing != null && key == current) return;
+
+        var text = new FormattedText(current.Message, current.Language.GetSpecificCulture(), current.Direction,
+            new Typeface(current.Family, current.Style, current.Weight, current.Stretch),
+            current.Size, current.Foreground, null, current.Formatting, current.Dpi);
+
+        if (current.Palette is { Length: > 0 })
         {
-            bool preserveStatus = UsesStatusColour(DataContext);
-            foreach (var token in LogSyntax.Tokenize(message))
+            foreach (var token in LogSyntax.Tokenize(current.Message))
             {
-                // Leave 'failed', 'warning' etc. in the row's severity colour.
-                if (preserveStatus && token.Kind == LogSyntaxKind.Keyword) continue;
-                runs ??= new();
-                if (offset < token.Start) runs.Add(new Run(message[offset..token.Start]));
-                runs.Add(new Run(message.Substring(token.Start, token.Length))
-                {
-                    Foreground = brushes[(int)token.Kind]
-                });
-                offset = token.Start + token.Length;
+                // Keep severity keywords in the row's own status colour.
+                if (current.Status && token.Kind == LogSyntaxKind.Keyword) continue;
+                text.SetForegroundBrush(current.Palette[(int)token.Kind], token.Start, token.Length);
             }
         }
 
-        if (runs == null)
-        {
-            Text = message;
-            return;
-        }
+        // Drawing first also computes the metrics. Width includes the unstyled
+        // tail of long messages, regardless of the current horizontal viewport.
+        var content = new DrawingGroup();
+        using (var dc = content.Open()) dc.DrawText(text, new Point());
+        naturalSize = new Size(text.WidthIncludingTrailingWhitespace, text.Height);
+        drawing = content;
+        key = current;
+    }
 
-        // The tokenizer bounds the span count. Preserve any unstyled tail as
-        // a single run, including whitespace, line breaks and long messages.
-        if (offset < message.Length) runs.Add(new Run(message[offset..]));
-        if (Text.Length != 0) Text = string.Empty;
-        Inlines.AddRange(runs);
-        highlighted = true;
+    protected override AutomationPeer OnCreateAutomationPeer() => new LogTextPeer(this);
+
+    private sealed class LogTextPeer(LogSyntaxText owner) : FrameworkElementAutomationPeer(owner)
+    {
+        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Text;
+        protected override string GetClassNameCore() => nameof(LogSyntaxText);
     }
 }

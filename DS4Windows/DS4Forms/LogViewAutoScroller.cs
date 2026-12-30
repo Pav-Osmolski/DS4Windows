@@ -22,7 +22,7 @@ namespace DS4WinWPF.DS4Forms
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             view.Dispatcher.VerifyAccess();
             this.isVisible = isVisible ?? (() => view.IsVisible);
-            this.scrollIntoView = scrollIntoView ?? view.ScrollIntoView;
+            this.scrollIntoView = scrollIntoView ?? ScrollVertically;
             // Observe WPF's dispatcher-owned view, not the producer collection.
             ((INotifyCollectionChanged)view.Items).CollectionChanged += ItemsChanged;
             view.IsVisibleChanged += VisibilityChanged;
@@ -91,25 +91,47 @@ namespace DS4WinWPF.DS4Forms
             RefreshMessageWidth();
         }
 
+        private void ScrollVertically(object item)
+        {
+            // ScrollIntoView can also pan right to expose the end of a long
+            // row. Keep the timestamp and the user's horizontal position stable.
+            if (view.Template?.FindName("PART_ScrollViewer", view) is ScrollViewer viewer)
+                viewer.ScrollToBottom();
+            else
+                view.ScrollIntoView(item);
+        }
+
         private void ViewportChanged(object sender, ScrollChangedEventArgs e)
         {
             // Scrolling back into history can realize a different set of rows.
             // Changes to horizontal extent must not trigger another layout.
-            if (e.VerticalChange != 0 && e.ExtentHeightChange == 0 && isVisible())
+            if ((e.VerticalChange != 0 || e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0)
+                && isVisible())
                 RefreshMessageWidth();
         }
 
         private void RefreshMessageWidth()
         {
-            // GridView freezes Auto at the first measured rows. Re-measure only
-            // the realized rows on a visible batch or vertical scroll.
-            // Resizing the column manually gives it a fixed width, which we respect.
-            if (view.View is GridView { Columns.Count: 2 } grid && double.IsNaN(grid.Columns[1].Width))
-            {
-                GridViewColumn data = grid.Columns[1];
-                data.Width = data.ActualWidth;
-                data.Width = double.NaN;
-            }
+            if (view.View is not GridView { Columns.Count: 2 } grid) return;
+            GridViewColumn data = grid.Columns[1];
+            if (!double.IsNaN(data.Width)) return; // Respect manual column sizing.
+
+            // GridView freezes Auto at its first measurement. Resetting it on
+            // every wheel tick forces another layout of the entire viewport.
+            // Only reset when a newly realized message actually needs more room.
+            const double insets = 2 * (6 + 4); // GridViewRowPresenter and cell margins
+            if (view.Items.Count > 0 && !HasOverflow(view, data.ActualWidth - insets)) return;
+            data.Width = data.ActualWidth;
+            data.Width = double.NaN;
+        }
+
+        private static bool HasOverflow(DependencyObject parent, double width)
+        {
+            if (parent is Themes.LogSyntaxText cell)
+                return cell.NaturalWidth > width + 0.5; // Allow for layout rounding.
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+                if (HasOverflow(VisualTreeHelper.GetChild(parent, i), width)) return true;
+            return false;
         }
 
         public void Dispose()

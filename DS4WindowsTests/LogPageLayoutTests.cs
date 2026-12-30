@@ -369,6 +369,93 @@ public sealed class LogPageLayoutTests
     }
 
     [TestMethod]
+    public void GrowingTheViewportExposesLongerMessagesWithoutScrolling()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var root = Load("DarkTheme");
+            var list = (ListView)root.FindName("logListView");
+            LogPalette.Configure(list, new MenuItem(), AppThemeChoice.Dark, new LogPaletteSettings(), () => { });
+            for (int i = 0; i < 90; i++)
+                list.Items.Add(new LogItem { Message = i == 14 ? new string('W', 180) : "Connected" });
+            using var host = HostLog(root, 850, 440);
+            using var scroller = new LogViewAutoScroller(list);
+            void Layout()
+            {
+                root.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+            }
+            Layout();
+            var viewer = (ScrollViewer)list.Template.FindName("PART_ScrollViewer", list);
+            Assert.AreEqual(0d, viewer.ScrollableWidth);
+            root.Height = 930;
+            Layout();
+            Assert.AreEqual(0d, viewer.VerticalOffset);
+            Assert.IsNotNull(list.ItemContainerGenerator.ContainerFromIndex(14));
+            Assert.IsTrue(viewer.ScrollableWidth > 100);
+        });
+    }
+
+    [TestMethod]
+    [DataRow("DarkTheme", AppThemeChoice.Dark, "TokyoNight")]
+    [DataRow("DefaultTheme", AppThemeChoice.Light, "Standard")]
+    public void ScrollingWithinMeasuredWidthDoesNotResetAutoOrPanToTheRight(
+        string theme, AppThemeChoice choice, string palette)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var root = Load(theme);
+            var list = (ListView)root.FindName("logListView");
+            var preferences = new LogPaletteSettings();
+            preferences.Set(choice, palette);
+            LogPalette.Configure(list, new MenuItem(), choice, preferences, () => { });
+            string message = "VIIPER stats: " + string.Concat(Enumerable.Repeat("submitted=421 ", 25));
+            for (int i = 0; i < 150; i++)
+                list.Items.Add(new LogItem { Message = message, Datetime = DateTime.Today.AddSeconds(i) });
+            using var host = HostLog(root, 850, 600);
+            using var scroller = new LogViewAutoScroller(list);
+            void Layout()
+            {
+                root.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.UpdateLayout();
+            }
+            Layout();
+            var viewer = (ScrollViewer)list.Template.FindName("PART_ScrollViewer", list);
+            var data = ((GridView)list.View).Columns[1];
+            Assert.IsTrue(double.IsNaN(data.Width));
+            Assert.IsTrue(viewer.ScrollableWidth > 100);
+            viewer.ScrollToHorizontalOffset(90);
+            Layout();
+            int resets = 0;
+            ((System.ComponentModel.INotifyPropertyChanged)data).PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(GridViewColumn.Width)) resets++;
+            };
+
+            foreach (int row in new[] { 3, 6, 9, 65, 100, 15 })
+            {
+                viewer.ScrollToVerticalOffset(row);
+                Layout();
+                Assert.AreEqual((double)row, viewer.VerticalOffset, 0.01);
+                Assert.AreEqual(90d, viewer.HorizontalOffset, 0.01);
+            }
+            Assert.AreEqual(0, resets, "Rows which fit must not force another GridView layout.");
+
+            double oldWidth = viewer.ScrollableWidth;
+            list.Items.Add(new LogItem { Message = message + message + "\r\nEnd of diagnostic" });
+            Layout();
+            Assert.AreEqual(viewer.ScrollableHeight, viewer.VerticalOffset, 0.01);
+            Assert.AreEqual(90d, viewer.HorizontalOffset, 0.01);
+            Assert.IsTrue(viewer.ScrollableWidth > oldWidth + 100);
+            list.Items.Clear();
+            Layout();
+            Assert.AreEqual(0d, viewer.ScrollableWidth, 0.01);
+        });
+    }
+
+    [TestMethod]
     [DataRow("DarkTheme", AppThemeChoice.Dark)]
     [DataRow("DefaultTheme", AppThemeChoice.Light)]
     public void LogSyntaxOnlyColoursTheVisibleText(string theme, AppThemeChoice choice)
@@ -409,7 +496,7 @@ public sealed class LogPageLayoutTests
                 var cells = Cells(list).ToDictionary(c => c.Message);
                 foreach (var message in messages)
                 {
-                    Assert.AreEqual(message, cells[message].Text);
+                    Assert.AreEqual(message, string.Concat(Glyphs(cells[message]).Select(TextOf)));
                     Assert.AreEqual(message, System.Windows.Automation.AutomationProperties.GetName(cells[message]));
                 }
                 Assert.AreEqual(plain, LogWriter.Format(entries));
@@ -417,15 +504,22 @@ public sealed class LogPageLayoutTests
                 if ((string)item.Tag == "Standard")
                 {
                     Assert.AreEqual(0, brushes.Length);
-                    Assert.IsTrue(cells.Values.All(c => c.Inlines.Count <= 1));
+                    Assert.IsTrue(cells.Values.All(c => Glyphs(c).All(g => g.ForegroundBrush == c.Foreground)));
                     continue;
                 }
                 Assert.AreEqual(Enum.GetValues<LogSyntaxKind>().Length, brushes.Cast<SolidColorBrush>().Select(b => b.Color).Distinct().Count());
                 foreach (SolidColorBrush brush in brushes)
                 foreach (var surface in new[] { "LogBackgroundBrush", "LogHoverBrush", "LogSelectionBrush" })
                     Assert.IsTrue(AppThemeCatalog.Contrast(brush.Color, ((SolidColorBrush)list.FindResource(surface)).Color) >= 4.5);
-                void Expect(int i, string word, LogSyntaxKind kind) =>
-                    Assert.AreSame(brushes[(int)kind], cells[messages[i]].Inlines.OfType<Run>().Single(r => r.Text == word).Foreground);
+                void Expect(int i, string word, LogSyntaxKind kind)
+                {
+                    // A font fallback or script change can split a coloured span into multiple glyph runs.
+                    var colours = Glyphs(cells[messages[i]]).SelectMany(g =>
+                        Enumerable.Repeat(g.ForegroundBrush, TextOf(g).Length)).ToArray();
+                    int start = messages[i].IndexOf(word, StringComparison.Ordinal);
+                    for (int p = start; p < start + word.Length; p++)
+                        Assert.AreSame(brushes[(int)kind], colours[p], word);
+                }
                 Expect(0, "submitted", LogSyntaxKind.Parameter);
                 Expect(0, "52885", LogSyntaxKind.Value);
                 Expect(1, "NotObserved", LogSyntaxKind.Constant);
@@ -435,7 +529,7 @@ public sealed class LogPageLayoutTests
                 Expect(3, @"C:\Tools\Profiles.xml", LogSyntaxKind.Storage);
                 Expect(3, "%APPDATA%", LogSyntaxKind.Variable);
                 Expect(3, "// user settings", LogSyntaxKind.Comment);
-                Assert.AreSame(list.FindResource("LogAttentionBrush"), cells[messages[6]].Inlines.FirstInline.Foreground);
+                Assert.AreSame(list.FindResource("LogAttentionBrush"), Glyphs(cells[messages[6]]).First().ForegroundBrush);
                 SaveLayout(root, $"Syntax-{item.Tag}");
             }
             string path = Path.GetTempFileName();
@@ -447,8 +541,21 @@ public sealed class LogPageLayoutTests
             finally { File.Delete(path); }
             Apply(AppThemeChoice.HighContrast);
             root.UpdateLayout();
-            Assert.IsTrue(Cells(list).All(c => c.Inlines.Count <= 1));
+            Assert.IsTrue(Cells(list).All(c => Glyphs(c).All(g => g.ForegroundBrush == c.Foreground)));
         });
+
+        static string TextOf(GlyphRunDrawing glyph) => new(glyph.GlyphRun.Characters.ToArray());
+
+        static IEnumerable<GlyphRunDrawing> Glyphs(LogSyntaxText cell) =>
+            Descendants(VisualTreeHelper.GetDrawing(cell));
+
+        static IEnumerable<GlyphRunDrawing> Descendants(Drawing drawing)
+        {
+            if (drawing is GlyphRunDrawing glyph) yield return glyph;
+            if (drawing is DrawingGroup group)
+                foreach (var child in group.Children)
+                    foreach (var run in Descendants(child)) yield return run;
+        }
 
         static IEnumerable<LogSyntaxText> Cells(DependencyObject root)
         {
