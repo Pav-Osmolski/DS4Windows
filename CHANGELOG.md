@@ -281,7 +281,7 @@ This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski
 
 ### [5.0.90](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.90) - 2026-12-04
 
-- Open the macro recorder in its own resizable window, keep the recorder controls accessible at smaller sizes, and restore recording state when the editor closes. Thanks to [@helloeaw](https://github.com/helloeaw) for the detailed feedback in [#171](https://github.com/Pav-Osmolski/DS4Windows/issues/171).
+- Open the macro recorder in its own resizable window, keep the recorder controls accessible at smaller sizes, and restore recording state when the editor closes. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the detailed feedback in [#171](https://github.com/Pav-Osmolski/DS4Windows/issues/171).
 - Detect Windows playback failures on the standalone USB Audio Haptics path and stop counting queued frames as successful writes after playback stops. Thanks to [@mrmetal8](https://github.com/mrmetal8) for retesting USB Audio Haptics and sharing the new logs in [#167](https://github.com/Pav-Osmolski/DS4Windows/issues/167).
 - Standardise drop-down heights and align adjacent controls while preserving the Profiles and Auto Profiles layouts. Match Audio Haptics and Trigger Lab button sizing and spacing, centre Button Mapping arrows and Appearance previews, keep controller artwork visible, and hide the empty pressure-control container. Make the Lightbar colour swatches square.
 - Match expanded drop-down rows to the standard field height and keep Appearance graphics at their original size. Profiles, Auto Profiles and the Controller map retain their existing layouts. Overview and Profile Editor now share the same emulated controller choices and order.
@@ -294,7 +294,7 @@ This release continues to bundle [VIIPER 0.1.22](https://github.com/Pav-Osmolski
 
 - Added an optional Gyro Calibration shortcut to the Overview footer. Enable it in Customize. Thanks to [@pawrequest](https://github.com/pawrequest) for the request. [#173](https://github.com/Pav-Osmolski/DS4Windows/issues/173)
 - Show and log the result of manual gyro calibration from Overview and the Profile Editor. Thanks to [@pawrequest](https://github.com/pawrequest) for the feedback request. [#174](https://github.com/Pav-Osmolski/DS4Windows/issues/174)
-- Added local OSC mapped button commands so companion tools can run the active profile’s remaps and macros. Thanks to [@helloeaw](https://github.com/helloeaw) for the request and test script. [#172](https://github.com/Pav-Osmolski/DS4Windows/issues/172)
+- Added local OSC mapped button commands so companion tools can run the active profile’s remaps and macros. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the request and test script. [#172](https://github.com/Pav-Osmolski/DS4Windows/issues/172)
 - Fixed a crash when selecting the DualShock 3 controller map, placed it above DualShock 4, and aligned the hover outlines and mouse targets in both the controller map and button editor.
 
 - Added virtual DualShock 3 output with native button pressure remapping, configurable pressure layers for digital controllers, and new controller artwork. Thanks to [@eVenent](https://github.com/eVenent) for the proposal and pressure-layer examples. [#168](https://github.com/Pav-Osmolski/DS4Windows/issues/168)
@@ -311,8 +311,8 @@ This release bundles [VIIPER 0.1.21](https://github.com/Pav-Osmolski/VIIPER/rele
 
 ### [5.0.87](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.87) - 2026-11-28
 
-- Preserve short virtual DualShock 4 button and D-pad presses through DS4Windows and VIIPER. A quick release no longer replaces an unread press while both are queued. Games can still require a longer hold. Thanks to [@helloeaw](https://github.com/helloeaw) for the macro report in [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
-- Stop stick-to-mouse movement when the current stick reading enters the profile's dead zone, even if Fuzz or anti-snapback still holds an earlier position. Thanks to [@helloeaw](https://github.com/helloeaw) for the camera spin follow-up in [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
+- Preserve short virtual DualShock 4 button and D-pad presses through DS4Windows and VIIPER. A quick release no longer replaces an unread press while both are queued. Games can still require a longer hold. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the macro report in [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
+- Stop stick-to-mouse movement when the current stick reading enters the profile's dead zone, even if Fuzz or anti-snapback still holds an earlier position. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for the camera spin follow-up in [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
 - Restore Permanent output reservations to their saved rows, including rows 5–8, and avoid reusing a failed virtual output. Permanent Xbox One / Series reservations keep their row and create a fresh virtual controller when a matching physical controller reconnects.
 
 This release bundles [VIIPER 0.1.21](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.21).
@@ -337,7 +337,7 @@ This release continues to bundle [VIIPER 0.1.20](https://github.com/Pav-Osmolski
 
 #### Controller fixes
 
-- Match VIIPER’s handling of UTF-8 key files. For Xbox One / Series output, the log now distinguishes a rejected authentication key from a controller creation conflict and gives repair guidance when the backend confirms it was started without Xbox One / Series support. Thanks to [@Deepfake66](https://github.com/Deepfake66) for the logs in [#157](https://github.com/Pav-Osmolski/DS4Windows/issues/157).
+- Match VIIPER’s handling of UTF-8 key files. For Xbox One / Series output, the log now distinguishes a rejected authentication key from a controller creation conflict and gives repair guidance when the backend confirms it was started without Xbox One / Series support. Thanks to [@bebezinho-nori](https://github.com/bebezinho-nori) for the logs in [#157](https://github.com/Pav-Osmolski/DS4Windows/issues/157).
 - Show the DualSense Edge rear paddles on the Profile Editor map, identify controls edited from the mapping list and allow other inputs to target the paddles and Fn buttons on virtual DualSense Edge output. Thanks to [@gubbywumpus](https://github.com/gubbywumpus) for [#159](https://github.com/Pav-Osmolski/DS4Windows/issues/159).
 - Continue legacy Joy-Con startup when the controller returns missing or invalid calibration data. DS4Windows uses factory data when available or falls back to nominal calibration and explains the fallback in the log. Thanks to [@aidenbaek579-png](https://github.com/aidenbaek579-png) for the MOBAPAD M12-HD traces in [#161](https://github.com/Pav-Osmolski/DS4Windows/issues/161).
 
@@ -362,8 +362,8 @@ Implemented in [DS4Windows PR #24](https://github.com/Pav-Osmolski/DS4Windows/pu
 ### [5.0.82](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.82) - 2026-11-24
 
 - Start portable VIIPER on available loopback ports when Windows reserves its default ports, and use the selected endpoints for readiness checks, repair and controller output.
-- Apply the current profile's debounce duration when a Special Action switches profiles, and optionally override it for individual digital buttons in the mapping dialog. Thanks to [@helloeaw](https://github.com/helloeaw) for [#150](https://github.com/Pav-Osmolski/DS4Windows/issues/150) and [#149](https://github.com/Pav-Osmolski/DS4Windows/issues/149).
-- Keep the profile editor separate from the live profile slot, show the parent and temporary profile together during a held Special Action switch, and stop stick-to-mouse output when the physical stick recentres. Use higher-resolution macro waits and submit mixed keyboard and controller steps in order within DS4Windows. Thanks to [@helloeaw](https://github.com/helloeaw) for [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
+- Apply the current profile's debounce duration when a Special Action switches profiles, and optionally override it for individual digital buttons in the mapping dialog. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for [#150](https://github.com/Pav-Osmolski/DS4Windows/issues/150) and [#149](https://github.com/Pav-Osmolski/DS4Windows/issues/149).
+- Keep the profile editor separate from the live profile slot, show the parent and temporary profile together during a held Special Action switch, and stop stick-to-mouse output when the physical stick recentres. Use higher-resolution macro waits and submit mixed keyboard and controller steps in order within DS4Windows. Thanks to [@LostYellowGamer](https://github.com/LostYellowGamer) for [#152](https://github.com/Pav-Osmolski/DS4Windows/issues/152).
 
 Implemented in [PR #153](https://github.com/Pav-Osmolski/DS4Windows/pull/153).
 
