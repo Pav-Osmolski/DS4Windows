@@ -63,25 +63,19 @@ public partial class MainWindow
             logActionStatus.Text = "Pulse tests require virtual audio. Choose Start haptics capture to record gameplay timing.";
             return false;
         }
-        diagnosticFolder ??= Path.Combine(App.LogDirectory, $"Haptics-164-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
+        diagnosticFolder ??= Path.Combine(App.LogDirectory, $"Haptics-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
         Directory.CreateDirectory(diagnosticFolder);
         bool bt = device.getConnectionType() == ConnectionType.BT;
-        bool experiment = !benchmarking && hapticsFastMenuItem.IsChecked && bt;
         byte? forced = bt ? benchmarkDepth ?? selectedDepth : null;
-        bool recovery = !benchmarking && hapticsRecoveryMenuItem.IsChecked && bt &&
-            Global.SkipDelayedControllerMedia;
-        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, experiment, pulse, forced, recovery, output,
+        diagnosticRun = new(slot, (DualSenseDevice)device, output.DirectSpeakerUsbipPort, pulse, forced, output,
             observeReturn: !pulse && !benchmarking, discovery: hub.GetSwitch2BluetoothDiscoveryStatus().State.ToString());
-        string mode = diagnosticRun.Trace.ExperimentEnabled ? "fast" : "standard";
-        if (recovery) mode += "-recovery";
+        string mode = "standard";
         if (bt) mode += "-depth" + DualSenseBluetoothPlayout.Format(forced ?? Global.BluetoothPlaybackDepth);
-        if (output.IsGamepadOnly) mode += "-gamepad-only";
+        if (output.IsGamepadOnly) mode += "-input-only";
         diagnosticRunPath = Path.Combine(diagnosticFolder,
             $"run-{++diagnosticCount:D2}-{device.getConnectionType()}-{(pulse ? "pulse" : "game")}-{mode}.csv");
         hapticsDepthMenuItem.IsEnabled = false;
         hapticsBenchMenuItem.IsEnabled = benchmarking;
-        hapticsFastMenuItem.IsEnabled = false;
-        hapticsRecoveryMenuItem.IsEnabled = false;
         hapticsExportMenuItem.IsEnabled = false;
         hapticsTraceMenuItem.Header = UiText.Get("Save haptics capture");
         hapticsPulseMenuItem.IsEnabled = false;
@@ -156,8 +150,7 @@ public partial class MainWindow
             var started = diagnosticRun;
             logActionStatus.Text = started.Trace.ObservingReturn
                 ? "Capturing 60 seconds at the selected depth, then 8 seconds using Settings. Return to the game, then save here."
-                : (started.Trace.ExperimentEnabled ? "Experimental Bluetooth" : "Standard") +
-                  " capture for up to 60 seconds. Return to the game, then save the capture here.";
+                : "Capturing up to 60 seconds. Return to the game, then save the capture here.";
             await Task.Delay(TimeSpan.FromSeconds(started.Trace.CaptureSeconds));
             if (ReferenceEquals(diagnosticRun, started))
                 logActionStatus.Text = "Capture ended. Choose Save haptics capture.";
@@ -271,8 +264,6 @@ public partial class MainWindow
             hapticsTraceMenuItem.Header = UiText.Get("Start haptics capture");
             hapticsDepthMenuItem.IsEnabled = true;
             hapticsBenchMenuItem.IsEnabled = true;
-            hapticsFastMenuItem.IsEnabled = true;
-            hapticsRecoveryMenuItem.IsEnabled = true;
             hapticsPulseMenuItem.IsEnabled = true;
             hapticsWindowsMenuItem.IsEnabled = true;
             hapticsExportMenuItem.IsEnabled = true;

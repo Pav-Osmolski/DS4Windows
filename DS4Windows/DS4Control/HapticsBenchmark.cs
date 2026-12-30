@@ -18,7 +18,7 @@ internal static class HapticsPlayout
 
     internal static void WriteReport(string folder, IEnumerable<HapticsResult> runs)
     {
-        var text = new StringBuilder("Capture,Transport,Requested depth,Observed depth,Pulses,Valid,Median ms,Worst ms,Spread ms,Median output ms,Median after output ms,Max media gap ms,Media gaps over 20.5 ms,Counter breaks,Write failures,Backpressure,Rejected grip blocks,Silent bypasses,Input rejects,Speaker drops,Microphone frames,Microphone drops,Trace losses,Median VIIPER rear ms,Median queue age ms,Max queue age ms,Median buffer indicator,Zero buffer samples,Assessment\n");
+        var text = new StringBuilder("Capture,Transport,Requested depth,Observed depth,Pulses,Valid,Median ms,Worst ms,Spread ms,Median output ms,Median after output ms,Max media gap ms,Media gaps over 20.5 ms,Counter breaks,Write failures,Backpressure,Rejected grip blocks,Late media blocks,Input rejects,Speaker drops,Microphone frames,Microphone drops,Trace losses,Median VIIPER rear ms,Median queue age ms,Max queue age ms,Median buffer indicator,Zero buffer samples,Assessment\n");
         foreach (var r in runs) text.AppendLine(r.Csv);
         string destination = Path.Combine(folder, "comparison.csv");
         File.WriteAllText(destination + ".tmp", text.ToString(), Encoding.UTF8);
@@ -234,10 +234,8 @@ internal sealed partial class HapticsTimingTrace
             (r.Stage == Stage.HidComplete && r.A != 1));
         int pressure = Get(Stage.BluetoothBackpressure).Length;
         int rejects = Get(Stage.BluetoothRearPublished).Count(x => x.D == 0);
-        int bypassed = Get(Stage.RearQueue).Sum(x => x.B);
         var ages = Get(Stage.ViiperMediaAge);
         var waits = Get(Stage.ViiperCommandWait);
-        bool recoveryAborted = ages.Any(r => r.D == 3);
         bool stop = failed || mismatch || errors > 0 || lostEvents > 0 || counters.MicDrops != 0 ||
             counters.Speaker != 0 || rejects != 0;
         bool review = ages.Any(r => r.D != 0) || counters.Retired != 0 || gaps + breaks + pressure > 0 || counters.Rejected != 0 || emptySamples != 0 ||
@@ -252,7 +250,7 @@ internal sealed partial class HapticsTimingTrace
         string csv = string.Join(",", name, bt ? "Bluetooth" : "USB", bt ? requested : "",
             observed, probes.Length, times.Count, median, Number(worst), Number(worst - times.DefaultIfEmpty().Min()),
             Number(Median(handoffs)), Number(Median(residuals)), bt ? Number(maxGap) : "", gaps, breaks,
-            errors, pressure, rejects, bypassed, counters.Rejected, counters.Speaker, counters.Mic, counters.MicDrops, lostEvents,
+            errors, pressure, rejects, ages.Count(r => r.D == 1), counters.Rejected, counters.Speaker, counters.Mic, counters.MicDrops, lostEvents,
             Number(Median(rearArrival)), Number(Median(queueAge)), queueAge.Length > 0 ? Number(queueAge.Max()) : "",
             Number(bufferMedian), buffer.Length > 0 ? emptySamples.ToString(CultureInfo.InvariantCulture) : "", assessment);
         details.AppendLine($"Transport checks: {assessment}. HID failures {errors}, rejected grip blocks {rejects}, dropped trace rows {lostEvents}.");
@@ -261,11 +259,10 @@ internal sealed partial class HapticsTimingTrace
         if (bt)
         {
             if (ages.Length == 0)
-                details.AppendLine("No VIIPER media timestamps received. Backlog recovery was inactive.");
+                details.AppendLine("No VIIPER media timestamps received.");
             else
             {
-                details.AppendLine(viiperRecoverySlot >= 0 ? "VIIPER backlog recovery test enabled." :
-                    "VIIPER timing recorded without changing playback.");
+                details.AppendLine("VIIPER timing recorded without changing playback.");
                 foreach (int kind in new[] { 0x84, 0x83 })
                 {
                     var lane = ages.Where(r => r.A == kind).ToArray();
@@ -274,11 +271,8 @@ internal sealed partial class HapticsTimingTrace
                     details.AppendLine($"VIIPER {label} blocks {lane.Length}. Median queue wait {Median(lane.Select(r => (double)r.B)):F0} us, " +
                         $"median preparation start to validated read {Median(lane.Select(r => (double)r.C)):F0} us. " +
                         $"Oldest block {Number(lane.Max(r => ((double)r.B + r.C) / 1000))} ms. " +
-                        $"Would skip {lane.Count(r => r.D == 1)}, skipped {lane.Count(r => r.D == 2)}, " +
-                        $"kept after suspension {lane.Count(r => r.D == 3)}.");
+                        $"Blocks over the age threshold: {lane.Count(r => r.D == 1)}.");
                 }
-                if (recoveryAborted)
-                    details.AppendLine("Recovery suspended for the rest of the capture to avoid prolonged silence.");
             }
             details.AppendLine($"Requested byte 9: {requested}. Observed: {observed}. Media gaps over 20.5 ms: {gaps}. Counter breaks: {breaks}.");
             var reserve = Get(Stage.StartupReserve);

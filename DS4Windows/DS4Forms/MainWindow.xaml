@@ -1541,12 +1541,6 @@
                                             <Separator />
                                             <MenuItem Header="{lex:Loc Strings:UI_6A0CC066D819E111}">
                                                 <MenuItem x:Name="hapticsWindowsMenuItem" Header="Start haptics and Windows timing (administrator)" Click="HapticsWindowsBtn_Click" />
-                                                <MenuItem x:Name="hapticsFastMenuItem" Header="Experimental low-latency Bluetooth haptics"
-                                                          IsCheckable="True" IsChecked="False"
-                                                          ToolTip="During captures only. Bypass repeated silence before native grip effects without changing speaker audio. Leave Audio Haptics off for this comparison." />
-                                                <MenuItem x:Name="hapticsRecoveryMenuItem" Header="Test VIIPER backlog recovery"
-                                                          IsCheckable="True" IsChecked="False"
-                                                          ToolTip="During Bluetooth captures, skip old vibrations and audio after a stall. Leave unchecked to measure only. Requires the paired VIIPER build and Skip delayed controller audio and haptics." />
                                                 <MenuItem x:Name="hapticsDepthMenuItem" Header="Bluetooth playback depth"
                                                     ToolTip="Only while capturing. Changes the requested controller buffer. Smaller values may cause audio dropouts.">
                                                     <MenuItem Header="Use Settings → Controllers" IsCheckable="True" IsChecked="True" Click="HapticsDepth_Click" />

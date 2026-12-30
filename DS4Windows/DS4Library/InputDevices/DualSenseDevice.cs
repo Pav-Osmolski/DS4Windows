@@ -2924,8 +2924,7 @@ namespace DS4Windows.InputDevices
                         long publishStart = trace != null ? Stopwatch.GetTimestamp() : 0;
                         updated = pacer.UpdateRealtimeHapticsTemplate(
                             bluetoothRealtimeHapticsPublicationReport,
-                            PersistentBluetoothHapticsExpiryQpc,
-                            trace?.ExperimentWindow(DeviceSlotNumber) ?? 0);
+                            PersistentBluetoothHapticsExpiryQpc);
                         ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);
                         if (updated && rear.ContainsAnyExcept((byte)0))
                             Volatile.Write(ref lastBluetoothGripQpc, Stopwatch.GetTimestamp());

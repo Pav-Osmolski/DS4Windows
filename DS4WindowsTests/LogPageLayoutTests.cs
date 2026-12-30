@@ -67,7 +67,6 @@ public sealed class LogPageLayoutTests
                     "Capture timed vibration pulses", "Export diagnostic ZIP", "Advanced diagnostics" },
                     tools.Select(item => (string)item.Header).ToArray());
                 CollectionAssert.AreEqual(new[] { "Start haptics and Windows timing (administrator)",
-                    "Experimental low-latency Bluetooth haptics", "Test VIIPER backlog recovery",
                     "Bluetooth playback depth", "Benchmark grip latency" },
                     tools.Last().Items.OfType<MenuItem>().Select(item => (string)item.Header).ToArray());
                 var depths = tools.Last().Items.OfType<MenuItem>().Single(item => item.Name == "hapticsDepthMenuItem");

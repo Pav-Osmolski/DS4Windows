@@ -7,18 +7,11 @@ namespace DS4WindowsTests;
 public sealed class DualSensePlaybackDefaultsTests
 {
     [TestMethod]
-    public void NormalLaunchMatchesMediaPriorityWithPassiveObservation()
+    public void NormalLaunchPrioritisesMediaAndChecksForDuplicateInput()
     {
-        Assert.IsTrue(BluetoothDeliveryDiagnostics.EnabledByDefault(null));
-        Assert.IsTrue(BluetoothDeliveryDiagnostics.EnabledByDefault("1"));
-        Assert.IsFalse(BluetoothDeliveryDiagnostics.EnabledByDefault("0"));
-        Assert.IsFalse(BluetoothDeliveryDiagnostics.EnabledByDefault("invalid"));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Observe, VirtualPlaybackMonitor.ResolveMode(null));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Observe, VirtualPlaybackMonitor.ResolveMode("observe"));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Observe, VirtualPlaybackMonitor.ResolveMode("prime"));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Off, VirtualPlaybackMonitor.ResolveMode("off"));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Off, VirtualPlaybackMonitor.ResolveMode("invalid"));
-        Assert.AreEqual(VirtualPlaybackMonitor.Mode.Auto, VirtualPlaybackMonitor.ResolveMode("auto"));
+        Assert.IsTrue(BluetoothDeliveryDiagnostics.ReserveMedia);
+        Assert.IsTrue(BluetoothDeliveryDiagnostics.StartupReserve);
+        Assert.IsTrue(BluetoothDeliveryDiagnostics.CheckDuplicate);
     }
 
     [TestMethod]

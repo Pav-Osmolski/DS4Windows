@@ -10,7 +10,6 @@ internal sealed class PlaybackRestartPolicy
 {
     internal const int MinimumCycles = 8;
     internal const long QuietUs = 3_000_000;
-    internal const long MaximumHoldUs = 90_000_000;
     private const long MaxPeriodUs = 150_000;
     private const long MaxAgeUs = 250_000;
 
@@ -73,7 +72,4 @@ internal sealed class PlaybackRestartPolicy
         return value.TryGetProperty(key, out var field) &&
             field.ValueKind == JsonValueKind.Number && field.TryGetInt64(out result);
     }
-
-    internal bool ShouldRelease(long since, long now) => now < since ||
-        now - since >= MaximumHoldUs || now - LastCycle >= QuietUs;
 }

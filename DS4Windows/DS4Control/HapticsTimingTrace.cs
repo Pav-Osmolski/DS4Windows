@@ -10,7 +10,7 @@ using NAudio.Wave;
 
 namespace DS4Windows;
 
-// Temporary diagnostics for issue #164. Only numeric observations and
+// Haptics capture stores only numeric observations and
 // selected controls are retained. No audio samples or encoded packets are saved.
 internal sealed partial class HapticsTimingTrace
 {
@@ -55,15 +55,10 @@ internal sealed partial class HapticsTimingTrace
     private readonly record struct Row(long Timestamp, Stage Stage, int Controller,
         int A, int B, int C, int D, long Sequence, long RelatedTimestamp, int Pid = 0, int Thread = 0);
 
-    private readonly int viiperRecoverySlot;
-    private long? gripStall, speakerStall;
-    private bool recoverySuspended;
-
-    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows, int viiperRecoverySlot = -1,
+    internal HapticsTimingTrace(long startedAt, int capacity = MaximumRows,
         bool observeReturn = false)
     {
         this.startedAt = startedAt;
-        this.viiperRecoverySlot = viiperRecoverySlot;
         CaptureSeconds = DurationSeconds + (observeReturn ? ReturnSeconds : 0);
         expiresAt = startedAt + Stopwatch.Frequency * CaptureSeconds;
         rows = new Row[capacity];
@@ -79,20 +74,14 @@ internal sealed partial class HapticsTimingTrace
         }
     }
 
-    private int experimentalSlot = -1;
-    internal long ExperimentWindow(int slot) => slot == experimentalSlot && slot >= 0 ? startedAt : 0;
     internal long Window => bridgeCursor >= 0 ? startedAt : 0;
-    internal bool ExperimentEnabled => experimentalSlot >= 0;
 
-    internal static HapticsTimingTrace Start(int experimentalSlot = -1, int viiperRecoverySlot = -1,
-        bool observeReturn = false)
+    internal static HapticsTimingTrace Start(bool observeReturn = false)
     {
-        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp(), viiperRecoverySlot: viiperRecoverySlot,
-            observeReturn: observeReturn);
+        var trace = new HapticsTimingTrace(Stopwatch.GetTimestamp(), observeReturn: observeReturn);
         if (Interlocked.CompareExchange(ref current, trace, null) != null)
             throw new InvalidOperationException("Save the previous capture first.");
         trace.bridgeCursor = HapticsTimingBridge.Begin(trace.startedAt, trace.expiresAt);
-        if (trace.bridgeCursor >= 0) trace.experimentalSlot = experimentalSlot;
         return trace;
     }
 
@@ -106,31 +95,17 @@ internal sealed partial class HapticsTimingTrace
         }
     }
 
-    // The paired experiment may act only inside a live, explicitly selected
-    // capture. A persistent delay in either lane returns both to observation.
-    internal bool ObserveViiperAge(long timestamp, int slot, byte kind, in ViiperMediaTiming timing,
-        long sequence, bool skipDelayed)
+    // Recording timing does not change delivery or discard feedback.
+    internal void ObserveViiperAge(long timestamp, int slot, byte kind, in ViiperMediaTiming timing,
+        long sequence)
     {
         if (!timing.Measured || kind is not (0x83 or 0x84) ||
-            (uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return false;
+            (uint)slot >= ControlService.MAX_DS4_CONTROLLER_COUNT) return;
         lock (gate)
         {
-            if (!IsInWindow(timestamp)) return false;
-            int action = timing.Expired ? 1 : 0;
-            if (slot == viiperRecoverySlot && skipDelayed)
-            {
-                ref long? first = ref (kind == 0x84 ? ref gripStall : ref speakerStall);
-                if (!timing.Expired) first = null;
-                else
-                {
-                    first ??= timestamp;
-                    if (timestamp - first.Value >= Stopwatch.Frequency / 10 || count >= rows.Length)
-                        recoverySuspended = true;
-                    action = recoverySuspended ? 3 : 2;
-                }
-            }
+            if (!IsInWindow(timestamp)) return;
             Append(new Row(timestamp, Stage.ViiperMediaAge, slot + 1, kind, timing.QueueUs,
-                timing.TransportUs, action, sequence, 0));
+                timing.TransportUs, timing.Expired ? 1 : 0, sequence, 0));
             var read = timing.Read;
             if (read.Start != 0 && IsInWindow(read.Validated))
             {
@@ -149,7 +124,6 @@ internal sealed partial class HapticsTimingTrace
                     Append(new Row(read.Validated, Stage.ViiperReadPause, slot + 1, read.PauseUs,
                         0, 0, 0, sequence, read.Start));
             }
-            return action == 2;
         }
     }
 
@@ -391,7 +365,7 @@ internal sealed partial class HapticsTimingTrace
             .Select(g => $"{(VirtualPlaybackMonitor.Action)g.Key.B}" +
                 (g.Key.A > 0 ? $" PID {g.Key.A}" : "") + (g.Count() > 1 ? $" x{g.Count()}" : ""));
         return $"Virtual playback session starts observed: {string.Join(", ", clients.DefaultIfEmpty("none"))}. " +
-            $"Recovery ({VirtualPlaybackMonitor.Configured}): {string.Join(", ", decisions.DefaultIfEmpty("none"))}.";
+            $"Playback observations: {string.Join(", ", decisions.DefaultIfEmpty("none"))}.";
     }
 
     internal void Save(string path)
@@ -422,7 +396,7 @@ internal sealed partial class HapticsTimingTrace
         if (stopped) sealedEvents = combined;
         lostEvents = bridge.Lost + dropped;
         file.WriteLine(FormattableString.Invariant(
-            $"# DS4Windows haptics timing, issue 164, format 3, duration_ms={Ms(endedAt):F3}, rows={combined.Count}, dropped={dropped}, bridge_available={bridge.Available}, bridge_lost={bridge.Lost}, origin_qpc={startedAt}, qpc_hz={Stopwatch.Frequency}, app_pid={Environment.ProcessId}"));
+            $"# DS4Windows haptics timing, format 3, duration_ms={Ms(endedAt):F3}, rows={combined.Count}, dropped={dropped}, bridge_available={bridge.Available}, bridge_lost={bridge.Lost}, origin_qpc={startedAt}, qpc_hz={Stopwatch.Frequency}, app_pid={Environment.ProcessId}"));
         file.WriteLine("# Cross and Circle: A=pressed; physical B=Bluetooth. Virtual related_ms=queued time.");
         file.WriteLine("# VIIPER: A/B=motor bytes or A=signed rear peak (0-128, -1=missing), B=rear fingerprint for ViiperRear; C=flags or frames; D=sidecar.");
         file.WriteLine("# USB audio: A/B=rear peaks (0-1000); C=frames; D=buffered frames; sequence=source frame offset for loopback.");
@@ -437,7 +411,7 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# GameWindowThread: A=foreground window thread ID, B=System.Diagnostics.ThreadState, C=ThreadWaitReason when waiting (-1 otherwise), sequence=PID. This may differ from the render thread.");
         file.WriteLine("# LoopbackWait: A/B=source frames before/after waiting, C=elapsed us, D=remaining us to scheduled send (0 if overdue), related_ms=wait start.");
         file.WriteLine("# ProbeSource: A=burst index, B=sample rate, C=frames, sequence=sample offset. VirtualEndpoint: A/B=rear peaks, C=frames, D=first active sample frame.");
-        file.WriteLine("# RearQueue: A=rear depth before selection, B=duplicate silent blocks bypassed, C=real block, D=experiment active, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
+        file.WriteLine("# RearQueue: A=rear depth before selection, C=real block, related_ms=enqueue time. BluetoothPresented C is speaker depth.");
         file.WriteLine("# MediaHeader: accepted HID report id, byte 9, mode, media counter. Sequence joins HidSubmit by PID.");
         file.WriteLine("# GripOutput: A=peak at accepted native Bluetooth write. This is not a radio acknowledgment.");
         file.WriteLine("# BluetoothLoopback: A=source frames consumed (0=carrier), B=buffered frames, C=recent PCM, D=admitted, sequence=interpolated frames added for a short read, related_ms=frame preparation.");
@@ -462,7 +436,7 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# ViiperControlPeak: completion of window maximum, A=1 queue or 2 socket write, B=duration us, related_ms=window start.");
         file.WriteLine("# LoopbackReserve: A=queued source frames, B=nominal reserve, C=rate trim (ppm), D=actual WDL request. Only during protective trim.");
         file.WriteLine("# ViiperControlWrite: A=slowest control wire sequence, B=count since previous timed media, C=us from that write start to media preparation, D=write us. Sequence joins carrying ViiperMediaAge.");
-        file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 would skip, 2 skipped, 3 recovery suspended. Sequence joins VIIPER events.");
+        file.WriteLine("# ViiperMediaAge: A=original type, B=VIIPER queue us, C=packet preparation start to validated read us, D=0 fresh, 1 exceeded the age threshold. Sequence joins VIIPER events.");
         file.WriteLine("# ViiperSocketRead: A=wire sequence, B=header wait us (includes idle), C=payload read us, D=validation us, related_ms=read start, ms=validation end.");
         file.WriteLine("# ViiperSocketWrite: preceding timed packet, join by controller and A=wire sequence, B=preparation us, C=socket write us. Timestamp and sequence belong to the carrying packet.");
         file.WriteLine("# ViiperReadPause: A=process GC pause increment us across read. A pending read can overlap normal idle time.");
@@ -473,11 +447,11 @@ internal sealed partial class HapticsTimingTrace
         file.WriteLine("# MainPlaybackSession and PhysicalPlaybackSession: same fields as PlaybackSession for the Windows output and physical USB pad. PlaybackMeter: A=PID, B=0 main, 1 virtual, 2 physical, C=peak per 10000 (-1 unavailable), D=active session count (-1 endpoint unavailable), sequence=port.");
         file.WriteLine("# PlaybackOpen: A=1 USB, 0 Bluetooth. B=monitor to endpoint us, C=endpoint to sessions us, D=first session lookup HRESULT (0 none), sequence=port, related=session-ready time.");
         file.WriteLine("# PlaybackRecovery: 14 rapid Windows playback cycles (observation only), 1 matching VIIPER interface cycles, 10 corroborated interruption.");
-        file.WriteLine("# PlaybackRoute: A=0 unavailable, 1 default, 2 selected output. B=port, C=elapsed ms from monitor start. PlaybackRecovery: A=PID, B=0 watching, 1 confirmed, 2 holding, 3 quiet, 4 timeout, 5 exclusive, 6 process exit, 7 failure, 8 retired, 9 unavailable, 10 sustained restarts with feedback stall. C=client cycles, D=VIIPER streak, mode or error. Sequence=port.");
+        file.WriteLine("# PlaybackRoute: A=0 unavailable, 1 default, 2 selected output. B=port, C=elapsed ms from monitor start. PlaybackRecovery: A=PID, B=0 watching, 1 confirmed, 9 unavailable, 10 sustained restarts with feedback stall. C=client cycles, D=VIIPER streak, mode or error. Sequence=port.");
         file.WriteLine("# NativeCarrier: A=HID report id (49 standalone, 54 combined), B=pending writes, C=standalone threshold. Sequence joins HidSubmit.");
         file.WriteLine("# ViiperCommandWait: related_ms=when the reader started waiting for native command space.");
         file.WriteLine("# ProbeFailure: A=playback step, B=HRESULT. ProbeSource marks generation, not physical onset.");
-        file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP audio endpoint assigned, C=1 gamepad-only test.");
+        file.WriteLine("# ControllerMode: A=initial battery %, B=virtual USB/IP audio endpoint assigned, C=1 input-only mode.");
         file.WriteLine("# ViiperFirstBurst: retained first burst context only, do not add to USB request counts. Same kinds as ViiperUsbRequest plus 6=reselect active, 7=reselect inactive.");
         file.WriteLine("# BluetoothPadAccess: A=foreground playback PID, B=0 unknown, 1 not observed, 2 physical HID open. C=early protection, D=retained hiding available, sequence=virtual port.");
         file.WriteLine("# ViiperUsbRequest: A=host request (1=start, 2=stop, 3=clear halt, 4=configuration, 5=disconnect), sequence=generation.");

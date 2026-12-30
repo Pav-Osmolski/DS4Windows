@@ -22,40 +22,35 @@ public class ViiperMediaTimingTests
     }
 
     [TestMethod]
-    public void TimingIsPassiveByDefaultAndStopsAtTheCaptureBoundary()
+    public void TimingRecordsOnlyMeasuredMediaInsideTheCaptureBoundary()
     {
-        var passive = new HapticsTimingTrace(100, 16);
-        Assert.IsFalse(passive.ObserveViiperAge(101, 0, 0x84, Stale, 1, true));
-        StringAssert.Contains(passive.Analyze("test", true, 64, default, false).Details, "Would skip 1, skipped 0");
-        var enabled = new HapticsTimingTrace(100, 16, viiperRecoverySlot: 0);
-        Assert.IsFalse(enabled.ObserveViiperAge(101, 1, 0x84, Stale, 2, true));
-        Assert.IsFalse(enabled.ObserveViiperAge(102, 0, 0x81, Stale, 3, true));
-        Assert.IsFalse(enabled.ObserveViiperAge(103, 0, 0x85, Stale, 4, true));
-        Assert.IsFalse(enabled.ObserveViiperAge(104, 0, 0x84, Stale, 5, false));
-        Assert.IsFalse(enabled.ObserveViiperAge(105, 0, 0x84, default, 6, true));
-        Assert.IsTrue(enabled.ObserveViiperAge(106, 0, 0x84, Stale, 7, true));
-        Assert.IsFalse(enabled.ObserveViiperAge(100 + 60 * System.Diagnostics.Stopwatch.Frequency,
-            0, 0x84, Stale, 8, true));
-        enabled.Stop(110);
-        Assert.IsFalse(enabled.ObserveViiperAge(111, 0, 0x83, Stale, 9, true));
+        var trace = new HapticsTimingTrace(100, 16);
+        trace.ObserveViiperAge(101, 0, 0x84, Stale, 1);
+        trace.ObserveViiperAge(102, 0, 0x81, Stale, 2);
+        trace.ObserveViiperAge(103, 0, 0x85, Stale, 3);
+        trace.ObserveViiperAge(104, 0, 0x84, default, 4);
+        trace.ObserveViiperAge(105, -1, 0x84, Stale, 5);
+        trace.ObserveViiperAge(100 + 60 * System.Diagnostics.Stopwatch.Frequency, 0, 0x84, Stale, 6);
+        trace.Stop(110);
+        trace.ObserveViiperAge(111, 0, 0x83, Stale, 7);
+        var details = trace.Analyze("test", true, 64, default, false).Details;
+        StringAssert.Contains(details, "VIIPER grip blocks 1.");
+        StringAssert.Contains(details, "Blocks over the age threshold: 1.");
+        Assert.IsFalse(details.Contains("VIIPER speaker blocks"));
     }
 
     [TestMethod]
-    public void PersistentDelayOrFullTraceCannotMuteTheStream()
+    public void PersistentDelayAndFullTraceOnlyReportLoss()
     {
-        var trace = new HapticsTimingTrace(100, 16, viiperRecoverySlot: 0);
-        long duration = System.Diagnostics.Stopwatch.Frequency / 10;
-        var fresh = new ViiperMediaTiming(15, 65, false, true);
-        Assert.IsTrue(trace.ObserveViiperAge(100, 0, 0x84, Stale, 1, true));
-        Assert.IsFalse(trace.ObserveViiperAge(101, 0, 0x84, fresh, 2, true));
-        Assert.IsTrue(trace.ObserveViiperAge(100 + duration, 0, 0x84, Stale, 3, true));
-        Assert.IsFalse(trace.ObserveViiperAge(101 + duration, 0, 0x83, fresh, 4, true));
-        Assert.IsFalse(trace.ObserveViiperAge(100 + 2 * duration, 0, 0x84, Stale, 5, true));
-        Assert.IsFalse(trace.ObserveViiperAge(101 + 2 * duration, 0, 0x83, Stale, 6, true));
-        StringAssert.Contains(trace.Analyze("test", true, 64, default, false).Details, "Recovery suspended");
-        var full = new HapticsTimingTrace(100, 1, viiperRecoverySlot: 0);
-        Assert.IsTrue(full.ObserveViiperAge(100, 0, 0x83, Stale, 1, true));
-        Assert.IsFalse(full.ObserveViiperAge(101, 0, 0x83, Stale, 2, true));
+        var trace = new HapticsTimingTrace(100, 2);
+        trace.ObserveViiperAge(101, 0, 0x83, Stale, 1);
+        trace.ObserveViiperAge(102, 0, 0x83, Stale, 2);
+        trace.ObserveViiperAge(103, 0, 0x83, Stale, 3);
+        trace.Stop(104);
+        trace.Write(TextWriter.Null);
+        var details = trace.Analyze("test", true, 64, default, false).Details;
+        StringAssert.Contains(details, "VIIPER speaker blocks 2.");
+        StringAssert.Contains(details, "dropped trace rows 1.");
     }
 
     [TestMethod]
@@ -214,7 +209,7 @@ public class ViiperMediaTimingTests
             ControlWindow = new ViiperControlWindow(10003, 3, 2200, 700)
         };
         trace.ObserveControlRead(0, new ViiperReadTiming(10003, tick, 2 * tick, 2 * tick, 2 * tick, 0), 75);
-        Assert.IsFalse(trace.ObserveViiperAge(5 * tick, 0, 0x84, timing, 77, true));
+        trace.ObserveViiperAge(5 * tick, 0, 0x84, timing, 77);
         trace.Stop(6 * tick);
         using var rows = new StringWriter();
         trace.Write(rows);

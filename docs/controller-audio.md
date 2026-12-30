@@ -74,22 +74,20 @@ then restore the game's cached mode when the preview stops. Follow the [USB acce
 
 ### DualSense Bluetooth latency
 
-In the #164 preview, open **Settings → Controllers → DualSense Bluetooth latency**.
-Start with **Auto**. DS4Windows adjusts each connected DualSense or DualSense
-Edge independently. The numbers are buffer levels, not milliseconds. They
-affect controller audio and grip vibration. They do not change stick polling.
+Open **Settings → Controllers → DualSense Bluetooth latency** and leave
+**Auto (Recommended)** selected to start. DS4Windows adjusts the audio and
+vibration buffer for each DualSense or DualSense Edge independently. The
+numbers are unitless buffer levels. They don’t affect button or stick input.
 
-Auto starts at **64**. It can reduce the level to **48** for haptics alone
-after stable playback and a quiet interval. While **Stream audio to controller**
-is enabled, Auto keeps at least **64**, even when the game is paused.
-If you hear skips, try a fixed **80**. Lower levels can reduce delay but
-increase the risk of dropouts. Manual settings override Auto.
+Auto starts at **64**. While **Stream audio to controller** is enabled, Auto
+keeps the requested level at **64** or higher, even when you pause. For haptics
+alone, Auto can drop to **48** after stable playback and a quiet interval.
 
-Open **DS4Windows.exe** normally. The preview gives ready Bluetooth audio
-frames priority near their playback deadline and can top up a persistently
-low buffer after connecting. You do not need to run a script or start a
-diagnostic capture. For stuttering or two menu steps per tap after reconnecting,
-see [Bluetooth recovery](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
+If the controller speaker or headset cuts out, try a fixed **80**. A larger
+buffer can smooth out interruptions but adds delay. See [all buffer
+settings](user-guide.md#dualsense-bluetooth-playback). If the whole game
+stutters or one tap moves two menu tabs after reconnecting, follow the
+[controller reconnect steps](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
 
 ## Indicator lights and application control
 
@@ -214,15 +212,17 @@ microphone test. Speak before and after switching profiles. If the signal
 drops, check which recording device Windows selected and whether the active
 profile still has forwarding enabled.
 
-In Overview, **Forward controller microphone to Windows** controls the
-DS4Windows recording endpoint. Select the physical DualSense under **Input**
-in Windows Sound settings to use its USB microphone directly. Overview can
-show when the DS4Windows endpoint is open in Windows. The physical endpoint remains
-selectable, and the virtual endpoint remains listed while its virtual audio device
-exists, even when forwarding is off. This keeps saved application selections
-stable; a listed endpoint is not proof that audio is flowing. DS4Windows opens USB
-microphone capture only while forwarding is enabled and a Windows consumer has
-opened the virtual recording interface. Windows microphone permissions still apply.
+Turn on **Forward controller microphone to Windows** in **Overview** or
+**Enable controller microphone input** in **Profile Editor → Advanced → Audio**.
+The microphone icon on **Overview** and **Controllers** stays visible while
+forwarding is enabled. Its colour changes when DS4Windows is forwarding audio.
+Hover over the icon to check its status.
+
+Windows can keep the virtual microphone listed even when forwarding is off.
+DS4Windows opens a physical USB microphone only when forwarding is enabled
+and an app opens the virtual recording device. Windows microphone permissions
+still apply. To use the physical USB microphone directly, select the DualSense
+under **Input** in Windows Sound settings.
 
 To test, enable microphone input, apply the profile, then select the named
 DS4Windows microphone in Windows Sound or your recording app. Speak and check its
@@ -261,12 +261,17 @@ endpoints. Bluetooth headset audio is unsupported. See
 
 ## Collecting native-feedback diagnostics
 
-Use **Log > Verbose logging**, restart, reproduce for 1–2 minutes and use
-**Copy Text** to share the full log, labelled USB or Bluetooth. Disable verbose
-logging after the capture. The physical-native timing summary remains available
-while controller-speaker audio is streaming. Its USB completion measures the
-HID write; Bluetooth completion measures transport ownership handoff. Neither
-proves vibration strength or radio delivery. See the
+For a delayed or missing DualSense effect, [capture the timing of the
+effect](user-guide.md#capture-dualsense-haptics) while playing.
+
+For a longer log, enable **Log → Verbose logging** and restart DS4Windows
+before opening the game. Reproduce the issue for 1–2 minutes, then turn off
+verbose logging. Use **Open log folder** to find `ds4windows_log.txt`. Review
+it before sharing and include the connection type and approximate time.
+
+The native feedback timing summary stays available during speaker streaming.
+It measures USB write completion or the handoff to the Bluetooth transport.
+Neither proves vibration strength or radio delivery. See the
 [diagnostic field guide](troubleshooting.md#delayed-or-weak-dualsense-vibration).
 
 ## If sound or feedback is missing

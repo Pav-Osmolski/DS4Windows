@@ -10,24 +10,23 @@ add an optical sensor, motion sensor or headset port to a different physical pad
 
 ## Connect and pair
 
-On first launch, **Choose your controllers** includes **Switch 2 Bluetooth
-discovery**. This setting searches for Switch 2 Pro, Joy-Con 2 and Switch 2
-GameCube controllers over Bluetooth. It starts off unless you have already
-saved a choice. Enable it before choosing **Continue** if you want to use
-one of these controllers wirelessly. Updates keep your saved choice.
+For **Switch 2 Pro** and the official **GameCube Controller for Switch 2**,
+you can use USB or Bluetooth. **Joy-Con 2** uses Bluetooth. Enable the
+matching controller family in **Choose your controllers** on first launch
+or in **Settings → Controllers → Device Options** later.
 
-You can change it later in **Settings → Controllers → Device Options**, then
-select **Stop** and **Start**. **Automatically enable controller support** respects
-your choice. USB discovery, original Switch controller support and emulated
-outputs stay available.
-If Windows Bluetooth is off at startup, discovery waits until you turn it on.
-DS4Windows never switches the radio on for you.
+1. For wireless play, also enable **Switch 2 Bluetooth discovery**. It starts
+   off on a new setup. At first launch, choose **Continue**. If you changed it
+   in Device Options, select **Stop** and **Start** to apply the change.
+2. Turn on Bluetooth in Windows. DS4Windows waits if the radio is off.
+3. Hold the controller’s sync button until its lights flash. In **Settings →
+   Controllers**, refresh discovery, select the controller and choose
+   **Associate selected**. To reconnect a controller you have already associated,
+   wake it up.
 
-For Switch 2 Pro and the official wireless GameCube Controller for Switch 2, use USB or **Settings → Controllers** Bluetooth discovery and
-association. Joy-Con 2 uses that Bluetooth setup. Hold the controller's sync
-button until its lights flash, refresh discovery, select it and choose
-**Associate selected**. Previously associated controllers can reconnect when
-woken; sync mode is for associating a new controller.
+Updates keep your saved discovery choice. **Automatically enable controller
+support** respects that choice. Turning discovery off leaves USB, original
+Switch controllers and virtual outputs available.
 
 Use **Link/Unlink** on Controllers to join or separate Joy-Cons, or enable
 automatic pairing in Settings → Controllers. A pair requires a left and right

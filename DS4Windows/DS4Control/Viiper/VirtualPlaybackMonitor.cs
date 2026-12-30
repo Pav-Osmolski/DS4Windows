@@ -6,29 +6,17 @@ using System.Threading;
 using System.Threading.Tasks;
 using DS4Windows.InputDevices;
 using NAudio.CoreAudioApi;
-using NAudio.Wave;
 
 namespace DS4Windows;
 
-// Observe by default. Never touch the Windows default, physical
+// Observe without opening a playback client. Never touch the Windows default, physical
 // speakers, endpoint volume or the HID/VIIPER transport threads.
 internal sealed class VirtualPlaybackMonitor : IDisposable
 {
-    internal enum Mode { Off, Observe, Auto }
-    internal enum Action { Watching, Confirmed, Holding, Quiet, Timeout, Exclusive, OwnerExited, Failed, Retired, Unavailable, Interrupted, ApplicationBurst = 14 }
-    internal static readonly Mode Configured = ResolveMode(Environment.GetEnvironmentVariable("DS4W_164_PLAYBACK_RECOVERY"));
-
-    // No silent playback client unless the experimental launcher explicitly requests it.
-    internal static Mode ResolveMode(string value) => value switch
-    {
-        null or "observe" => Mode.Observe,
-        "auto" => Mode.Auto,
-        "prime" => Mode.Observe, // Older launchers now get passive observation.
-        _ => Mode.Off
-    };
+    // Keep the on-disk event numbers stable for existing timing captures.
+    internal enum Action { Watching = 0, Confirmed = 1, Unavailable = 9, Interrupted = 10, ApplicationBurst = 14 }
 
     private readonly int port, slot;
-    private readonly Mode mode;
     private readonly Func<bool> current;
     private readonly Func<JsonElement> read;
     private readonly CancellationTokenSource stop = new();
@@ -45,12 +33,11 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
     private static long Now => PlaybackRestartPolicy.Microseconds(Stopwatch.GetTimestamp());
     private bool Live => !stop.IsCancellationRequested && current();
 
-    internal VirtualPlaybackMonitor(int port, int slot, Mode mode, Func<bool> current, Func<JsonElement> read,
+    internal VirtualPlaybackMonitor(int port, int slot, Func<bool> current, Func<JsonElement> read,
         DualSenseDevice device = null)
     {
         this.port = port;
         this.slot = slot;
-        this.mode = mode;
         this.current = current;
         this.read = read;
         this.device = device;
@@ -70,7 +57,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
     {
         try
         {
-            if (mode == Mode.Off || port <= 0 || read == null) return;
+            if (port <= 0 || read == null) return;
             using var devices = new MMDeviceEnumerator();
             while (Live)
             {
@@ -86,7 +73,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                         Report(Action.Unavailable, detail: error.HResult);
                     }
                 }
-                bool early = mode == Mode.Observe && Stopwatch.GetElapsedTime(started) < TimeSpan.FromSeconds(4);
+                bool early = Stopwatch.GetElapsedTime(started) < TimeSpan.FromSeconds(4);
                 if (stop.Token.WaitHandle.WaitOne(early ? 50 : 1000)) return;
             }
         }
@@ -105,12 +92,9 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
     {
         using var sessions = new PlaybackSessions(endpoint);
         var clients = new Dictionary<int, PlaybackRestartPolicy>();
-        long nextQuery = 0, heldSince = 0, blockedUntil = 0, lastCandidate = 0;
+        long nextQuery = 0, blockedUntil = 0, lastCandidate = 0;
         long nextHealthCheck = 0;
-        int owner = 0;
         bool attempted = false;
-        SilentPlayback hold = null;
-        Process process = null;
         HapticsTimingTrace observed = null;
         PlaybackRouteObserver routes = null;
         PlaybackInterruption incident = null;
@@ -122,17 +106,6 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
         Volatile.Write(ref access, check);
         int burstPid = 0;
 
-        void Release(Action reason)
-        {
-            if (hold == null) return;
-            Report(reason, owner);
-            var previous = hold;
-            hold = null;
-            process?.Dispose();
-            process = null;
-            previous.Dispose();
-        }
-
         try
         {
             while (Live)
@@ -143,8 +116,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                     routes?.Dispose();
                     routes = trace == null ? null : new PlaybackRouteObserver(slot, port, device, started);
                     observed = trace;
-                    Report(Action.Watching, detail: (int)mode);
-                    if (hold != null) Report(Action.Holding, owner);
+                    Report(Action.Watching, detail: 1); // Passive observation
                     trace?.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.PlaybackOpen, slot,
                         device?.ConnectionType == ConnectionType.USB ? 1 : 0,
                         (int)Stopwatch.GetElapsedTime(started, foundAt).TotalMicroseconds,
@@ -163,7 +135,6 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                         incident?.State(change.Pid, change.Session, change.State, PlaybackRestartPolicy.Microseconds(change.At));
                     if (change.State is PlaybackSessions.Kind.Exclusive or PlaybackSessions.Kind.Error)
                     {
-                        Release(change.State == PlaybackSessions.Kind.Exclusive ? Action.Exclusive : Action.Failed);
                         incident = null;
                         clients.Clear();
                         blockedUntil = Now + PlaybackRestartPolicy.QuietUs;
@@ -185,7 +156,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                                 PlaybackInterruption.TryArm(ref incident, policy, change.Pid, change.Session, at))
                                 Report(Action.ApplicationBurst, change.Pid, policy.Cycles);
 
-                            if (!attempted && hold == null && at >= nextQuery && at >= blockedUntil)
+                            if (!attempted && at >= nextQuery && at >= blockedUntil)
                             {
                                 // Only query after a burst, on this worker. The bound snapshot
                                 // rejects a replaced stream both before and after the request.
@@ -196,32 +167,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                                 if (Live && policy.Confirmed(snapshot, Now, out int streak))
                                 {
                                     attempted = true;
-                                    owner = change.Pid;
-                                    Report(Action.Confirmed, owner, policy.Cycles, streak);
-                                    if (mode == Mode.Auto)
-                                    {
-                                        try
-                                        {
-                                            process = Process.GetProcessById(owner);
-                                            if (!Live) return;
-                                            if (process.HasExited)
-                                            {
-                                                process.Dispose();
-                                                process = null;
-                                                Report(Action.OwnerExited, owner);
-                                                continue;
-                                            }
-                                            hold = new SilentPlayback(devices, endpoint.ID, port, () => Live);
-                                            heldSince = Now;
-                                            Report(Action.Holding, owner, policy.Cycles, streak);
-                                        }
-                                        catch (Exception error)
-                                        {
-                                            process?.Dispose();
-                                            process = null;
-                                            Report(Action.Failed, owner, detail: error.HResult);
-                                        }
-                                    }
+                                    Report(Action.Confirmed, change.Pid, policy.Cycles, streak);
                                 }
                             }
                         }
@@ -271,15 +217,7 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
                     finally { candidate?.Dispose(); }
                     incident = null;
                 }
-                if (hold != null)
-                {
-                    if (!hold.Playing) Release(Action.Failed);
-                    else if (process.HasExited) Release(Action.OwnerExited);
-                    else if (clients[owner].ShouldRelease(heldSince, now))
-                        Release(now - heldSince >= PlaybackRestartPolicy.MaximumHoldUs ? Action.Timeout : Action.Quiet);
-                }
-                // One attempt per burst, including failures and exclusive overrides.
-                if (hold == null && now - lastCandidate >= PlaybackRestartPolicy.QuietUs)
+                if (now - lastCandidate >= PlaybackRestartPolicy.QuietUs)
                 {
                     attempted = false;
                     // Reclaim history after many different games have exited.
@@ -293,46 +231,6 @@ internal sealed class VirtualPlaybackMonitor : IDisposable
             Volatile.Write(ref affected, 0);
             affectedGame?.Dispose();
             routes?.Dispose();
-            Release(Action.Retired);
-            process?.Dispose();
-        }
-    }
-
-    private sealed class SilentPlayback : IDisposable
-    {
-        private readonly MMDevice endpoint;
-        private readonly WasapiOut player;
-        private int stopped;
-        internal bool Playing => Volatile.Read(ref stopped) == 0 && player.PlaybackState == PlaybackState.Playing;
-
-        internal SilentPlayback(MMDeviceEnumerator devices, string id, int port, Func<bool> current)
-        {
-            endpoint = devices.GetDevice(id);
-            try
-            {
-                if (endpoint.State != DeviceState.Active || endpoint.DataFlow != DataFlow.Render ||
-                    !DualSenseAudioPassthrough.IsDualSenseEndpoint(endpoint) ||
-                    !DualSenseAudioPassthrough.TryGetEndpointUsbipPort(endpoint, out int actual) ||
-                    actual != port || !current()) throw new InvalidOperationException();
-                var mix = endpoint.AudioClient.MixFormat;
-                if (mix.Channels != 4 || mix.SampleRate != 48000) throw new InvalidOperationException();
-                player = new WasapiOut(endpoint, AudioClientShareMode.Shared, true, 30);
-                player.PlaybackStopped += (_, _) => Interlocked.Exchange(ref stopped, 1);
-                player.Init(new SilenceProvider(mix));
-                if (!current()) throw new OperationCanceledException();
-                player.Play();
-            }
-            catch
-            {
-                Dispose();
-                throw;
-            }
-        }
-
-        public void Dispose()
-        {
-            try { player?.Dispose(); }
-            finally { endpoint.Dispose(); }
         }
     }
 }

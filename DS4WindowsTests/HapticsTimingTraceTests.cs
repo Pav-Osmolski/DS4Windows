@@ -172,7 +172,7 @@ public sealed class HapticsTimingTraceTests
 
             File.Delete(path);
             trace.Save(path);
-            StringAssert.Contains(File.ReadAllText(path), "issue 164");
+            StringAssert.StartsWith(File.ReadAllText(path), "# DS4Windows haptics timing, format 3,");
             Assert.IsNull(HapticsTimingTrace.Active);
         }
         finally

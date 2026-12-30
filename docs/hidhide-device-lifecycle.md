@@ -17,42 +17,48 @@ not ownership of a controller name or of an entire USB container.
 - VIIPER outputs use different containers and are explicitly removed from the
   persistent blacklist after creation.
 
-## Early Bluetooth protection in the #164 diagnostics build
+## Early Bluetooth protection
 
-When both automatic hiding and reconnect protection are enabled, DS4Windows
-can apply a previously verified rule before the usual hotplug scan. This
-covers paired Bluetooth DualSense, DualSense Edge and DualShock 4 controllers.
-The first successful connection records the HID collection, Bluetooth service
+Enable **Use HidHide to Prevent Double Input** and **Keep controllers hidden
+between reconnects** in **Settings → Controllers → Prevent double input**.
+After changing these settings, close your game, then choose **Stop** and
+**Start** in DS4Windows.
+
+The first time DS4Windows successfully hides a paired Bluetooth DualSense,
+DualSense Edge or DualShock 4, it saves the HID collection, Bluetooth service
 node and container ID in `HidHideBluetooth.json` in the settings folder.
-Those identifiers can identify your controller. Keep this file private.
+Keep this file private. These identifiers can identify your controller.
 
-DS4Windows rechecks pairing, controller support and the Windows device tree
-before claiming a rule. A replacement HID path must be the sole gamepad
-collection on the same service node and container. If verification fails,
-normal discovery still runs. Stop and exit release the early rules, including
-those for controllers that never connected.
+On startup or reconnect, DS4Windows can restore a verified hiding rule before
+the usual device scan. It rechecks pairing, controller support and the Windows
+device tree. A replacement HID path must be the only gamepad collection on
+the same service node and container. If verification fails, normal discovery
+still runs. **Stop** and exit release these rules, including those for
+controllers that never connected.
 
-A game can retain access it obtained before hiding began. With HidHide
-active, the preview can check whether the foreground app playing through
-the virtual controller still has the physical Bluetooth DualSense or Edge
-open. This applies during normal playback in Phantom Blade Zero, DEATHLOOP
-and Returnal, and when you start a haptics capture.
+### When a game already has the physical controller open
 
-Other apps can qualify outside a capture only after repeated rapid playback
-restarts coincide with a stall in established feedback commands while media
-continues to arrive. This permits one check while that same process is in
-the foreground and playing through that controller. DS4Windows compares
-device handle information without reading game memory or recording sound.
-If access cannot be verified, it will not offer to disconnect based on the
-interruption alone.
+HidHide can prevent new connections but cannot revoke access a game already
+has. For a Bluetooth DualSense or DualSense Edge with HidHide active,
+DS4Windows can check whether the foreground app playing audio through the
+virtual controller still has the physical pad open.
 
-A verified match can offer a [manual reconnect](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
-The notice stays available while the same game and controller session remain,
-including when playback pauses. Only clicking **Disconnect controller** requests
-a new check of that game process and its access to the same Bluetooth device.
-If the process, controller, virtual output or hiding rules change, the request
-is cancelled. A failed or inconclusive check leaves the controller connected.
-DS4Windows never disconnects the controller automatically in response to this check.
+- During normal playback, this check runs for Phantom Blade Zero, DEATHLOOP
+  and Returnal. It can also run during a haptics capture.
+- For other apps outside a capture, repeated rapid playback restarts must
+  coincide with a stall in established feedback commands while audio data
+  continues to arrive. This permits one check while that same app is in the
+  foreground and playing through that controller.
+
+DS4Windows compares Windows device handles. It does not read game memory or
+record sound. A confirmed match can offer a [manual reconnect](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
+The notice stays available for the same game and controller session, even
+when playback pauses.
+
+Selecting **Disconnect controller** prompts a fresh check. If the process,
+physical controller, virtual output or hiding rules have changed, or access
+cannot be verified, the controller stays connected. A playback interruption
+alone never triggers an automatic disconnect.
 
 ## Ownership and reconnect
 

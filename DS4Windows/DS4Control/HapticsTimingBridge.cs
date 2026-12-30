@@ -11,7 +11,7 @@ namespace DS4Windows;
 // window and a bounded sequence of numeric events while capture is active.
 internal sealed unsafe class HapticsTimingBridge
 {
-    private const string MapVariable = "DS4W_HAPTICS164_MAP";
+    private const string MapVariable = "DS4W_HAPTICS_TIMING_MAP";
     private const int Capacity = 1 << 18; // Include heavy native writes and the post-override tail.
     private const int HeaderBytes = 32;
     private static readonly int RowBytes = sizeof(Entry);
@@ -43,7 +43,7 @@ internal sealed unsafe class HapticsTimingBridge
             string inherited = Environment.GetEnvironmentVariable(MapVariable);
             if (!string.IsNullOrEmpty(inherited))
                 return new(inherited, MemoryMappedFile.OpenExisting(inherited));
-            string name = "Local\\DS4Windows-Haptics164-" + Guid.NewGuid().ToString("N");
+            string name = "Local\\DS4Windows-HapticsTiming-" + Guid.NewGuid().ToString("N");
             return new(name, MemoryMappedFile.CreateNew(name, MapBytes));
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return null; }

@@ -2214,7 +2214,7 @@ namespace DS4Windows
                 trial.Matches(index, pad.MacAddress, contType, Stopwatch.GetTimestamp(), trial.GameExited()) &&
                 ReferenceEquals(Interlocked.CompareExchange(ref startingPlaybackTrial, null, trial), trial))
             {
-                LogDebug($"Controller {index + 1}: starting one input-only test without virtual audio or native audio haptics.");
+                LogDebug($"Controller {index + 1}: using input-only mode for this connection without virtual audio or native audio haptics.");
                 return new ViiperOutDevice(contType, contType == OutContType.ViiperDualSense ?
                     ViiperVirtualDeviceType.DualSense : ViiperVirtualDeviceType.DualSenseEdge, gamepadOnly: true);
             }
@@ -2536,12 +2536,6 @@ namespace DS4Windows
             switch2BluetoothStartupCancellation?.Cancel();
             switch2BluetoothStartupCancellation?.Dispose();
             switch2BluetoothStartupCancellation = null;
-            if (BluetoothDeliveryDiagnostics.SuppressDiscovery)
-            {
-                switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);
-                StartupDiag("Switch 2 Bluetooth discovery skipped for this diagnostic session. Saved options unchanged.");
-                return;
-            }
             if (!deviceOptions.Switch2BluetoothDiscoveryEnabled)
             {
                 switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);

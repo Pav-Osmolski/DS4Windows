@@ -3,7 +3,7 @@ using System.Diagnostics;
 
 namespace DS4Windows.InputDevices;
 
-// One experiment per physical Bluetooth session. Byte 65 is a noisy level,
+// Measure the initial reserve once per physical Bluetooth session. Byte 65 is a noisy level,
 // not milliseconds. Only a sustained low baseline before gameplay is useful.
 internal sealed class DualSenseStartupReserve
 {

@@ -65,16 +65,14 @@ public class PlaybackRestartPolicyTests
     }
 
     [TestMethod]
-    public void HoldReleasesOnQuietAndHasAHardLimit()
+    public void SustainedRestartEventsRemainObservableAndExpireAfterSilence()
     {
         var p = new PlaybackRestartPolicy();
-        long first = Repeat(p, 8);
-        Assert.IsFalse(p.ShouldRelease(first, first + PlaybackRestartPolicy.QuietUs - 1));
-        Assert.IsTrue(p.ShouldRelease(first, first + PlaybackRestartPolicy.QuietUs));
-        long last = Repeat(p, 3000, from: first + 34_000);
+        long last = Repeat(p, 3000);
         Assert.IsTrue(p.Candidate(last));
-        Assert.IsTrue(p.ShouldRelease(first, last));
-        Assert.IsTrue(p.ShouldRelease(first, first - 1));
+        Assert.IsFalse(p.Candidate(last + PlaybackRestartPolicy.QuietUs));
+        p.OnState(1, true, last + PlaybackRestartPolicy.QuietUs);
+        Assert.AreEqual(0, p.Cycles);
     }
 
     [TestMethod]
@@ -103,13 +101,13 @@ public class PlaybackRestartPolicyTests
         trace.Record(t + 2, HapticsTimingTrace.Stage.PlaybackSession, 0, 9201, (int)PlaybackSessions.Kind.Initial);
         trace.Record(t + 3, HapticsTimingTrace.Stage.PlaybackSession, 0, 9201, (int)PlaybackSessions.Kind.Active);
         trace.Record(t + 4, HapticsTimingTrace.Stage.PlaybackSession, 1, 8202, (int)PlaybackSessions.Kind.Active);
-        trace.Record(t + 5, HapticsTimingTrace.Stage.PlaybackRecovery, 0, 9201, (int)VirtualPlaybackMonitor.Action.Holding);
+        trace.Record(t + 5, HapticsTimingTrace.Stage.PlaybackRecovery, 0, 9201, (int)VirtualPlaybackMonitor.Action.Confirmed);
         trace.Stop(t + 6);
         var text = new StringWriter();
         trace.Write(text);
         string summary = trace.PlaybackSessionSummary(0);
         StringAssert.Contains(summary, "PID 9201 (game)=1");
-        StringAssert.Contains(summary, "Holding PID 9201");
+        StringAssert.Contains(summary, "Confirmed PID 9201");
         Assert.IsFalse(summary.Contains("8202"));
         StringAssert.Contains(text.ToString(), ",PlaybackSession,");
         StringAssert.Contains(text.ToString(), ",PlaybackRecovery,");

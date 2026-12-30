@@ -250,10 +250,10 @@ public class DualSenseRearHapticsUnderrunGateTests
             view.ReadArray(header + 32, observed, 0, 64);
         });
         Assert.IsTrue(receiverReady.Wait(2000));
-        Assert.IsTrue(ring.Producer.Publish(payload, 0, 1, long.MaxValue, 12345, experimentWindow: 12000));
+        Assert.IsTrue(ring.Producer.Publish(payload, 0, 1, long.MaxValue, 12345));
         Assert.IsTrue(receiver.Wait(2000));
         Assert.AreEqual(5, view.ReadInt32(4));
-        Assert.AreEqual(12000L, view.ReadInt64(72));
+        Assert.AreEqual(0L, view.ReadInt64(72), "Reserved v5 header bytes must stay clear.");
         Assert.AreEqual(1L, write);
         Assert.AreEqual(1L, published);
         Assert.AreEqual(12345L, timestamp);

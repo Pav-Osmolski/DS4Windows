@@ -9,71 +9,61 @@ namespace DS4Windows.Tests;
 public class HapticsExperimentTests
 {
     [TestMethod]
-    [DataRow(false, 0, 0)]
-    [DataRow(true, 4, 37)]
-    public void FourSilentBlocksBeforeHit(bool fast, int expectedSkip, int expectedSample)
+    public void PresentationPreservesFourSilentBlocksBeforeHit()
     {
-        using var source = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var source = DualSenseRealtimeHapticsSharedRing.CreateOwner("HapticsRing-" + Guid.NewGuid(), 8);
         using var writer = DualSenseRealtimeHapticsSharedRing.OpenConsumer(source.MapName,
             source.SpaceAvailableName, source.StopRequestedName, source.Capacity);
         byte[] report = Enumerable.Repeat((byte)123, 547).ToArray();
         long now = Stopwatch.GetTimestamp();
-        long window = fast ? now : 0;
         void Publish(int sample)
         {
             byte[] block = new byte[64];
             block[63] = (byte)sample;
-            Assert.IsTrue(source.Publish(block, 0, 1, long.MaxValue, now, window));
+            Assert.IsTrue(source.Publish(block, 0, 1, long.MaxValue, now));
         }
         Publish(0);
-        Assert.IsTrue(writer.PrepareForPresentation(report, now, fast));
+        Assert.IsTrue(writer.PrepareForPresentation(report, now));
         writer.CommitPrepared();
         foreach (int x in new[] { 0, 0, 0, 0, 37, 0, 38 }) Publish(x);
-        Assert.IsFalse(writer.IsExperimentActive(0));
-        Assert.IsFalse(writer.IsExperimentActive(now + 1));
-        Assert.AreEqual(fast, writer.IsExperimentActive(now));
-        source.DerivedAudioMode = AudioHapticsMode.Mix;
-        Assert.IsFalse(writer.IsExperimentActive(now));
-        source.DerivedAudioMode = null;
-        Assert.IsTrue(writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 25, fast));
-        Assert.AreEqual(expectedSkip, writer.BypassedSilence);
-        Assert.AreEqual((byte)expectedSample, report[141]);
+        Assert.IsTrue(writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 25));
+        Assert.AreEqual((byte)0, report[141]);
         Assert.IsTrue(report[..76].All(x => x == 123) && report[142..].All(x => x == 123));
         long pending = writer.PreparedSequence;
-        Assert.IsTrue(writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 20, fast));
+        Assert.IsTrue(writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 20));
         Assert.AreEqual(pending, writer.PreparedSequence);
         writer.CommitPrepared();
         var remaining = new List<byte>();
-        while (writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 20, fast))
+        while (writer.PrepareForPresentation(report, now + Stopwatch.Frequency / 20))
         {
             remaining.Add(report[141]);
             writer.CommitPrepared();
         }
-        CollectionAssert.AreEqual(fast ? new byte[] { 0, 38 } : new byte[] { 0, 0, 0, 37, 0, 38 }, remaining);
+        CollectionAssert.AreEqual(new byte[] { 0, 0, 0, 37, 0, 38 }, remaining);
         Assert.AreEqual(0L, writer.RetiredBlocks);
     }
 
     [TestMethod]
     public void QuietTailCannotCrossGenerationOrSkipRetry()
     {
-        using var ring = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var ring = DualSenseRealtimeHapticsSharedRing.CreateOwner("HapticsRing-" + Guid.NewGuid(), 8);
         long now = Stopwatch.GetTimestamp();
         byte[] report = new byte[547];
         void Publish(int generation) => ring.Publish(new byte[64], 0, generation, long.MaxValue, now);
         Publish(1);
-        Assert.IsTrue(ring.PrepareForPresentation(report, now, true));
+        Assert.IsTrue(ring.PrepareForPresentation(report, now));
         ring.CommitPrepared();
         Publish(1);
-        Assert.IsTrue(ring.PrepareForPresentation(report, now, true));
+        Assert.IsTrue(ring.PrepareForPresentation(report, now));
         Publish(1);
         Publish(2);
-        Assert.IsTrue(ring.PrepareForPresentation(report, now, true));
+        Assert.IsTrue(ring.PrepareForPresentation(report, now));
         Assert.AreEqual(2L, ring.PreparedSequence);
         ring.CommitPrepared();
-        Assert.IsTrue(ring.PrepareForPresentation(report, now, true));
+        Assert.IsTrue(ring.PrepareForPresentation(report, now));
         Assert.AreEqual(3L, ring.PreparedSequence);
         ring.CommitPrepared();
-        Assert.IsFalse(ring.PrepareForPresentation(report, now, true));
+        Assert.IsFalse(ring.PrepareForPresentation(report, now));
         Assert.AreEqual(1, ring.Count);
     }
 
@@ -126,7 +116,7 @@ public class HapticsExperimentTests
     [TestMethod]
     public void GameOverrideReturnsToCurrentSettingsWhileTraceKeepsRecording()
     {
-        using var owner = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var owner = DualSenseRealtimeHapticsSharedRing.CreateOwner("HapticsRing-" + Guid.NewGuid(), 8);
         using var writer = DualSenseRealtimeHapticsSharedRing.OpenConsumer(owner.MapName,
             owner.SpaceAvailableName, owner.StopRequestedName, owner.Capacity);
         long start = Stopwatch.Frequency;
@@ -156,10 +146,10 @@ public class HapticsExperimentTests
     [TestMethod]
     public void PlayoutIsLocalToOneWriterAndOneCapture()
     {
-        using var sender = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var sender = DualSenseRealtimeHapticsSharedRing.CreateOwner("HapticsRing-" + Guid.NewGuid(), 8);
         using var receiver = DualSenseRealtimeHapticsSharedRing.OpenConsumer(sender.MapName,
             sender.SpaceAvailableName, sender.StopRequestedName, sender.Capacity);
-        using var other = DualSenseRealtimeHapticsSharedRing.CreateOwner("Issue164-" + Guid.NewGuid(), 8);
+        using var other = DualSenseRealtimeHapticsSharedRing.CreateOwner("HapticsRing-" + Guid.NewGuid(), 8);
         const long window = 1234567890;
         CollectionAssert.AreEqual(new byte[] {128, 96, 80, 64, 48, 32, 128}, HapticsPlayout.Sweep(true));
         CollectionAssert.AreEqual(new byte[] {128}, HapticsPlayout.Sweep(false));
@@ -170,7 +160,6 @@ public class HapticsExperimentTests
             Assert.AreEqual((byte)128, receiver.PlayoutDepth(0));
             Assert.AreEqual((byte)128, receiver.PlayoutDepth(window + 1));
             Assert.AreEqual((byte)128, other.PlayoutDepth(window));
-            Assert.IsFalse(receiver.IsExperimentActive(window));
         }
         sender.SelectPlayout(window, 31);
         Assert.AreEqual((byte)128, receiver.PlayoutDepth(window));

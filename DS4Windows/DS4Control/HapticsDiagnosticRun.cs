@@ -37,8 +37,8 @@ internal sealed class HapticsDiagnosticRun
 
     internal static bool NeedsEndpointLoopback(bool pulse, bool gamepadOnly) => pulse && !gamepadOnly;
 
-    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool experiment, bool pulse,
-        byte? depth = null, bool viiperRecovery = false, ViiperOutDevice output = null,
+    internal HapticsDiagnosticRun(int slot, DualSenseDevice device, int virtualPort, bool pulse,
+        byte? depth = null, ViiperOutDevice output = null,
         bool observeReturn = false, string discovery = "unknown")
     {
         if (depth is byte forced && !DualSenseBluetoothPlayout.Valid(forced)) throw new ArgumentOutOfRangeException(nameof(depth));
@@ -56,9 +56,7 @@ internal sealed class HapticsDiagnosticRun
         connection = device.getConnectionType().ToString();
         initialBattery = device.Battery;
         discoveryAtStart = discovery;
-        Trace = HapticsTimingTrace.Start(experiment && bluetooth ? slot : -1,
-            viiperRecovery && bluetooth && Global.SkipDelayedControllerMedia ? slot : -1,
-            observeReturn && bluetooth && depth.HasValue);
+        Trace = HapticsTimingTrace.Start(observeReturn: observeReturn && bluetooth && depth.HasValue);
         if (bluetooth && depth.HasValue)
             device.SelectDiagnosticPlayout(Trace.Window, requestedDepth);
         Trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.ControllerMode, slot,
@@ -69,7 +67,7 @@ internal sealed class HapticsDiagnosticRun
         if (!NeedsEndpointLoopback(pulse, gamepadOnly))
         {
             endpointStatus = gamepadOnly
-                ? "Gamepad-only test. No virtual playback, microphone or audio-based vibration."
+                ? "Input-only mode. No virtual playback, microphone or audio-based vibration."
                 : "Passive playback. Extra virtual endpoint loopback disabled.";
             observations = Task.Run(ObserveSystemAsync);
         }
@@ -222,20 +220,19 @@ internal sealed class HapticsDiagnosticRun
                 HapticsCounters.Read(controller, bluetooth).Since(before),
                 probeStep is not (ProbeStep.None or ProbeStep.Finished));
             File.WriteAllText(Path.ChangeExtension(path, ".txt"),
-                $"DS4Windows {typeof(HapticsDiagnosticRun).Assembly.GetName().Version}; preview issue #164\n" +
+                $"DS4Windows {typeof(HapticsDiagnosticRun).Assembly.GetName().Version}\n" +
                 $"Windows {Environment.OSVersion.Version}; logical processors {Environment.ProcessorCount}\n" +
                 $"Physical controller {model}; transport {connection}; controller slot {slot + 1}; initial battery {initialBattery}%\n" +
-                $"Switch 2 discovery at start {discoveryAtStart}, suppressed for session {BluetoothDeliveryDiagnostics.SuppressDiscovery}. " +
+                $"Switch 2 discovery at start {discoveryAtStart}. " +
                 $"Media priority {BluetoothDeliveryDiagnostics.ReserveMedia}. Startup reserve {BluetoothDeliveryDiagnostics.StartupReserve}. Observing return to settings {Trace.ObservingReturn}.\n" +
                 $"Virtual endpoint: {endpointStatus}\n" +
-                $"Rear mode: {(Trace.ExperimentEnabled ? "Experimental low latency" : "Standard")}\n" +
                 $"Probe: {probeStatus}. Format: {probeFormat}.\n" +
                 playback + "\n" + Trace.PlaybackSessionSummary(slot) + "\n" + Result.Details +
                 $"Bundled VIIPER {ViiperSetupManager.SupportedViiperReleaseTag}\n" +
                 $"Bluetooth adapters (model | driver | date):\n{HapticsSystemTelemetry.DescribeBluetoothDrivers()}\n" +
                 "Game process sampling covers Phantom Blade Zero, DEATHLOOP and Returnal in the foreground. Negative metrics are unavailable.\n" +
                 "HID completion is the observed Windows completion, not physical vibration or a radio acknowledgment.\n" +
-                "Numeric signal levels, motion and timing only. The optional external phone recording is separate.\n");
+                "Numeric signal levels, motion and timing only.\n");
         }).ConfigureAwait(false);
     }
 

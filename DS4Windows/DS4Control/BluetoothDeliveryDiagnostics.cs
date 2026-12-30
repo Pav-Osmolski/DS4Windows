@@ -3,23 +3,12 @@ using System.Diagnostics;
 
 namespace DS4Windows;
 
-// Keep the ordinary launch and inherited pacer defaults in sync. Read once per
-// process. The diagnostic launchers can still explicitly opt out for comparison.
+// The app and its isolated audio writer must use the same delivery policy.
 internal static class BluetoothDeliveryDiagnostics
 {
-    internal static readonly bool SuppressDiscovery =
-        Environment.GetEnvironmentVariable("DS4W_164_SKIP_DISCOVERY") == "1";
-
-    internal static bool EnabledByDefault(string value) => value is null or "1";
-
-    internal static readonly bool ReserveMedia =
-        EnabledByDefault(Environment.GetEnvironmentVariable("DS4W_164_RESERVE_MEDIA"));
-
-    internal static readonly bool StartupReserve =
-        EnabledByDefault(Environment.GetEnvironmentVariable("DS4W_164_STARTUP_RESERVE"));
-
-    internal static readonly bool CheckDuplicate =
-        EnabledByDefault(Environment.GetEnvironmentVariable("DS4W_164_CHECK_DUPLICATE"));
+    internal static readonly bool ReserveMedia = true;
+    internal static readonly bool StartupReserve = true;
+    internal static readonly bool CheckDuplicate = true;
 
     // At most 1.5 ms of a 10.67 ms block. Only reserve a real, ready V5
     // carrier. A missing or deferred media block must never hold up controls.

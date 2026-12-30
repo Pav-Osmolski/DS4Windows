@@ -10,7 +10,7 @@ namespace DS4Windows;
 // include information about other processes, paths and connected devices.
 internal sealed class HapticsWindowsTrace
 {
-    private readonly string name = "DS4Haptics164-" + Guid.NewGuid().ToString("N");
+    private readonly string name = "DS4Haptics-" + Guid.NewGuid().ToString("N");
     private readonly string path;
     private HapticsWindowsTrace(string path) => this.path = path;
 
@@ -41,7 +41,7 @@ internal sealed class HapticsWindowsTrace
             <EventProvider Id="Bluetooth" Name="8A1F9517-3A8C-4A9E-A018-4F17A200F277" Level="4"/>
             <EventProvider Id="Hid" Name="6465DA78-E7A0-4F39-B084-8F53C7C30DC6" Level="4"/>
             <EventProvider Id="FramePresentation" Name="CA11C036-0102-4A2D-A6AD-F03CFED5D3C9" Level="4"/>
-            <Profile Id="DS4Haptics.Light.Memory" Name="DS4Haptics" Description="DS4Windows issue 164 scheduling, presentation, Bluetooth and HID events" LoggingMode="Memory" DetailLevel="Light">
+            <Profile Id="DS4Haptics.Light.Memory" Name="DS4Haptics" Description="DS4Windows haptics scheduling, presentation, Bluetooth and HID events" LoggingMode="Memory" DetailLevel="Light">
               <Collectors>
                 <SystemCollectorId Value="SchedulerCollector">
                   <SystemProviderId Value="Scheduling"/>
@@ -63,7 +63,7 @@ internal sealed class HapticsWindowsTrace
     {
         using var identity = WindowsIdentity.GetCurrent();
         if (!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator))
-            throw new InvalidOperationException("Run this test build as administrator for Windows timing, or use the regular capture.");
+            throw new InvalidOperationException("Run DS4Windows as administrator for Windows timing, or use the regular capture.");
         var trace = new HapticsWindowsTrace(path);
         string profile = Path.ChangeExtension(path, ".wprp");
         File.WriteAllText(profile, Profile);
@@ -80,11 +80,11 @@ internal sealed class HapticsWindowsTrace
         finally { File.Delete(profile); }
     }
 
-    internal Task MarkAsync(long qpc) => RunAsync("-marker", $"DS4Windows issue 164 start QPC {qpc}");
+    internal Task MarkAsync(long qpc) => RunAsync("-marker", $"DS4Windows haptics start QPC {qpc}");
 
     internal async Task SaveAsync()
     {
-        try { await RunAsync("-stop", path, "DS4Windows issue 164", "-skipPdbGen", "-compress").ConfigureAwait(false); }
+        try { await RunAsync("-stop", path, "DS4Windows haptics", "-skipPdbGen", "-compress").ConfigureAwait(false); }
         catch
         {
             await TryCancelAsync().ConfigureAwait(false);

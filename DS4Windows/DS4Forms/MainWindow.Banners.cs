@@ -119,9 +119,7 @@ public partial class MainWindow
         if (banners.Matches(key, identity)) return;
         if (pad.IsGamepadOnly)
         {
-            string message = pad.IsGamepadOnlySession
-                ? $"Controller {slot + 1} is testing gamepad input without virtual audio. Exit and use the regular launcher to restore it."
-                : $"Controller {slot + 1} is in an input-only test. Stop and start again to restore virtual audio.";
+            string message = $"Controller {slot + 1} is in input-only mode. Stop and start again to restore virtual audio.";
             banners.Set(key, identity, new(message, ActionConfirmationKind.Status));
             return;
         }
@@ -134,13 +132,13 @@ public partial class MainWindow
                     "With HidHide and Keep controllers hidden between reconnects enabled, pause and reconnect the physical controller once. On Bluetooth, hold PS until the controller turns off, wait five seconds, then press PS. On USB, unplug and reconnect the cable. This keeps native haptics available.\n\n" +
                     "If hiding is off or the game still stalls, save your progress and reopen the game after DS4Windows has connected.\n\n" +
                     "If the problem keeps happening, you can try one connection without virtual audio, microphone or audio-based vibration. Your profile and Windows audio settings stay unchanged.\n\n" +
-                    "Queue this input-only test? Close the game, then press Stop and Start within five minutes with the same controller connected. Reopen the game after the test banner appears.",
+                    "Try input-only mode for one connection? Close the game, then press Stop and Start within five minutes with the same controller connected. Reopen the game when DS4Windows confirms input-only mode.",
                     "Controller playback", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Information,
                     System.Windows.MessageBoxResult.No) != System.Windows.MessageBoxResult.Yes) return;
                 bool queued = App.rootHub.QueuePlaybackTrial(slot, pad, pid);
                 banners.Notify(BannerTopic.Confirmation, new(queued ?
-                    "Test queued. Close the game, then press Stop and Start." :
-                    "The controller or game changed. No test was queued.", ActionConfirmationKind.Status));
+                    "Input-only mode queued. Close the game, then press Stop and Start." :
+                    "The controller or game changed. Input-only mode was not queued.", ActionConfirmationKind.Status));
             }));
     }
 

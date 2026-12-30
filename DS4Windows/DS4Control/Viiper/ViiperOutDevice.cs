@@ -979,7 +979,7 @@ namespace DS4Windows
 
         // Slot registrations can outlive the transport's terminal teardown.
         internal bool CanAdoptUnboundOutput(int deviceIndex) =>
-            (!gamepadOnly || IsGamepadOnlySession) && !writerStopRequested && !HasRuntimeFault &&
+            !gamepadOnly && !writerStopRequested && !HasRuntimeFault &&
             !RequiresPhysicalControllerAtCreation(outputType) &&
             CanReuseForPhysicalController(deviceIndex);
 
@@ -1035,8 +1035,11 @@ namespace DS4Windows
                 nativeOutputStreamGeneration: sourceStreamGeneration);
         }
 
+        // An input-only recovery session must end with that connection.
+        internal bool CanRestartWithSameInterfaces => !IsAudioOnlySidecar && !gamepadOnly;
+
         internal bool CanProvideDirectSpeakerPcm =>
-            !IsGamepadOnlySession && GetVirtualSpeakerPcmSampleRate(viiperType) > 0;
+            !gamepadOnly && GetVirtualSpeakerPcmSampleRate(viiperType) > 0;
 
         internal int DirectSpeakerPcmSampleRate =>
             SupportsDirectSpeakerPcm ?
@@ -1234,8 +1237,7 @@ namespace DS4Windows
             if (playbackMonitor?.IsCurrent == true) return;
             playbackMonitor?.Dispose();
             playbackMonitor = null;
-            var mode = VirtualPlaybackMonitor.Configured;
-            if (mode == VirtualPlaybackMonitor.Mode.Off || !audioEndpointNamesEnabled ||
+            if (!audioEndpointNamesEnabled ||
                 !IsRuntimeConnected || stream == null ||
                 !PlaybackRestartPolicy.Eligible(stream.MixedIO || stream.PlaybackDiagnostics, audioOnlySidecar, gamepadOnly,
                     outputType, stream.UsbipPort, slot)) return;
@@ -1250,7 +1252,6 @@ namespace DS4Windows
                 slot == Volatile.Read(ref lastInputDeviceIndex) &&
                 ReferenceEquals(pad, ResolvePhysicalControllerTarget(slot));
             playbackMonitor = new VirtualPlaybackMonitor(stream.UsbipPort, slot,
-                stream.MixedIO ? mode : VirtualPlaybackMonitor.Mode.Observe,
                 Current, BindPlaybackDiagnostics(), pad);
         }
 
@@ -2126,8 +2127,7 @@ namespace DS4Windows
             // The physical USB path must retain its normal converter and
             // ordinary v5 framing. Ask only for passive, out-of-band counters.
             bool wiredDiagnostics = !requestSony && !gamepadOnly && !audioOnlySidecar &&
-                IsDualSenseType() && target?.ConnectionType == ConnectionType.USB &&
-                VirtualPlaybackMonitor.Configured != VirtualPlaybackMonitor.Mode.Off;
+                IsDualSenseType() && target?.ConnectionType == ConnectionType.USB;
             ViiperDeviceStream stream = OpenRawInputV5StreamWithFallback(
                 name => client.CreateDeviceAndOpenStream(name,
                     deviceSpecific: requestSony ? new ViiperHapticsConverter.CreateOptions() :
@@ -6653,10 +6653,9 @@ namespace DS4Windows
                         }
                         long frameNumber = Interlocked.Increment(
                             ref feedbackFramesRead);
-                        if (mediaTiming.Measured && HapticsTimingTrace.Active is { } capture &&
+                        if (mediaTiming.Measured && HapticsTimingTrace.Active is { } capture)
                             capture.ObserveViiperAge(Stopwatch.GetTimestamp(), Volatile.Read(ref lastInputDeviceIndex),
-                                frameType, mediaTiming, frameNumber, Global.SkipDelayedControllerMedia))
-                            continue;
+                                frameType, mediaTiming, frameNumber);
                         if (Interlocked.CompareExchange(
                                 ref feedbackFirstFrameLogged, 1, 0) == 0)
                         {
