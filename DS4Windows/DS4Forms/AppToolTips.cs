@@ -28,6 +28,12 @@ public static class AppToolTips
     {
         if (initialized) return;
         initialized = true;
+        // Help is often most useful before the user enables an option.
+        // Explicit per-control overrides and the app-wide switch still win.
+        ToolTipService.ShowOnDisabledProperty.OverrideMetadata(typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(true));
+        ToolTipService.ShowOnDisabledProperty.OverrideMetadata(typeof(FrameworkContentElement),
+            new FrameworkPropertyMetadata(true));
         EventManager.RegisterClassHandler(typeof(FrameworkElement), ToolTipService.ToolTipOpeningEvent,
             new ToolTipEventHandler(Opening));
         EventManager.RegisterClassHandler(typeof(FrameworkContentElement), ToolTipService.ToolTipOpeningEvent,

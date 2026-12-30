@@ -141,6 +141,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 }
                 CompositeDeviceModel temp = new CompositeDeviceModel(device,
                     index, Global.ProfilePath[index], profileListHolder);
+                temp.RefreshAudioIndicators(controlService);
                 controllerDict.Add(index, temp);
                 device.Removal += Controller_Removal;
                 controllerCol.Add(temp);
@@ -422,6 +423,12 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
         public event EventHandler BatteryStateChanged;
+        public OverviewBatteryIndicator BatteryIndicator => new(device.Battery, device.Charging);
+        public event EventHandler BatteryIndicatorChanged
+        {
+            add => BatteryStateChanged += value;
+            remove => BatteryStateChanged -= value;
+        }
 
         public bool HasControllerArtwork => UiCapabilities.HasControllerArtwork;
 
@@ -523,13 +530,45 @@ namespace DS4WinWPF.DS4Forms.ViewModels
                 device.DeviceType is InputDeviceType.JoyConL or InputDeviceType.JoyConR ? fallback : Switch2JoyConHoldMode.Vertical;
         }
 
-        public string StatusSource
+        public bool MicrophoneEnabled { get; private set; }
+        public bool MicrophoneForwarding { get; private set; }
+        public bool SpeakerStreaming { get; private set; }
+        public event EventHandler MicrophoneEnabledChanged;
+        public event EventHandler MicrophoneForwardingChanged;
+        public event EventHandler SpeakerStreamingChanged;
+
+        internal void RefreshAudioIndicators(ControlService service)
+        {
+            var state = service?.GetControllerAudioIndicators(DevIndex, Device) ?? default;
+            UpdateAudioIndicators(state.MicrophoneEnabled, state.MicrophoneForwarding, state.SpeakerStreaming);
+        }
+
+        internal void UpdateAudioIndicators(bool microphoneEnabled, bool microphoneForwarding, bool speakerStreaming)
+        {
+            microphoneForwarding &= microphoneEnabled;
+            bool enabledChanged = MicrophoneEnabled != microphoneEnabled;
+            bool forwardingChanged = MicrophoneForwarding != microphoneForwarding;
+            bool speakerChanged = SpeakerStreaming != speakerStreaming;
+
+            MicrophoneEnabled = microphoneEnabled;
+            MicrophoneForwarding = microphoneForwarding;
+            SpeakerStreaming = speakerStreaming;
+            if (enabledChanged) MicrophoneEnabledChanged?.Invoke(this, EventArgs.Empty);
+            if (forwardingChanged) MicrophoneForwardingChanged?.Invoke(this, EventArgs.Empty);
+            if (speakerChanged) SpeakerStreamingChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public ImageSource StatusSource
         {
             get
             {
-                string imgName = (string)App.Current.FindResource(device.ConnectionType == ConnectionType.USB ? "UsbImg" : "BtImg");
-                string source = $"{Global.RESOURCES_PREFIX}/{imgName}";
-                return source;
+                if (device.ConnectionType == ConnectionType.BT)
+                    return (DrawingImage)App.Current.FindResource("BridgeBluetoothImage");
+
+                string key = device.ConnectionType == ConnectionType.USB ? "UsbImg" : "BtImg";
+                string name = (string)App.Current.FindResource(key);
+                return new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri($"pack://application:,,,{Global.RESOURCES_PREFIX}/{name}"));
             }
         }
 

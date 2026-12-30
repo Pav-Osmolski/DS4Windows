@@ -43,6 +43,7 @@ public partial class MainWindow
         {
             var device = running ? service.DS4Controllers[slot] : null;
             if (device?.IsRemoving == true) device = null;
+            RefreshPlaybackWarning(slot, device == null ? null : service.outputDevices[slot] as ViiperOutDevice);
             var output = new BannerKey(BannerTopic.Output, slot);
             var hiding = new BannerKey(BannerTopic.Hiding, slot);
             var problem = device == null ? null : service.OutputProblem(slot, device);
@@ -83,6 +84,86 @@ public partial class MainWindow
         // A profile being edited locks navigation. Keep unresolved requests queued.
         banners.Refresh(mainWinVM.ProfileEditorMode != true);
     }
+
+    private void RefreshPlaybackWarning(int slot, ViiperOutDevice pad)
+    {
+        var key = new BannerKey(BannerTopic.Playback, slot);
+        if (pad?.PlaybackCheck is { Duplicate: { } evidence } check)
+        {
+            var service = App.rootHub;
+            var source = service.DS4Controllers[slot];
+            bool canDisconnect = service.CanReconnectForPlayback(slot, source, pad, evidence);
+            var conflict = (pad, source, check, evidence, canDisconnect);
+            if (banners.Matches(key, conflict)) return;
+            var content = DuplicateControllerNotice(slot, canDisconnect,
+                async () =>
+                {
+                    var result = await service.RequestPlaybackReconnectAsync(slot, source, pad, evidence);
+                    if (Dispatcher.HasShutdownStarted) return;
+                    if (result != PlaybackReconnectResult.Accepted && !banners.Matches(key, conflict)) return;
+                    banners.Notify(BannerTopic.Confirmation, ReconnectConfirmation(result));
+                    if (result is PlaybackReconnectResult.Failed or PlaybackReconnectResult.Unverified)
+                        banners.Retry(key, conflict);
+                }, () =>
+                {
+                    mainTabCon.SelectedItem = settingsTab;
+                    settingsSearchTextBox.Clear();
+                    ComponentHidingSettings_Click(this, null);
+                });
+            banners.Set(key, conflict, content, 500);
+            return;
+        }
+        int pid = pad?.PlaybackInterruptedPid ?? 0;
+        if (pid <= 0 && pad?.IsGamepadOnly != true) { banners.Clear(key); return; }
+        var identity = (pad, pid);
+        if (banners.Matches(key, identity)) return;
+        if (pad.IsGamepadOnly)
+        {
+            string message = $"Controller {slot + 1} is in input-only mode. Stop and start again to restore virtual audio.";
+            banners.Set(key, identity, new(message, ActionConfirmationKind.Status));
+            return;
+        }
+        banners.Set(key, identity, new($"Controller {slot + 1} audio keeps restarting. Pause the game and reconnect the physical controller with DS4Windows running.",
+            ActionConfirmationKind.Status, "Recovery options", () =>
+            {
+                if (pad.PlaybackInterruptedPid != pid) return;
+                if (System.Windows.MessageBox.Show(this,
+                    "Keep DS4Windows running. Stop can expose the physical pad to the game. Restart only replaces the virtual controller.\n\n" +
+                    "With HidHide and Keep controllers hidden between reconnects enabled, pause and reconnect the physical controller once. On Bluetooth, hold PS until the controller turns off, wait five seconds, then press PS. On USB, unplug and reconnect the cable. This keeps native haptics available.\n\n" +
+                    "If hiding is off or the game still stalls, save your progress and reopen the game after DS4Windows has connected.\n\n" +
+                    "If the problem keeps happening, you can try one connection without virtual audio, microphone or audio-based vibration. Your profile and Windows audio settings stay unchanged.\n\n" +
+                    "Try input-only mode for one connection? Close the game, then press Stop and Start within five minutes with the same controller connected. Reopen the game when DS4Windows confirms input-only mode.",
+                    "Controller playback", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Information,
+                    System.Windows.MessageBoxResult.No) != System.Windows.MessageBoxResult.Yes) return;
+                bool queued = App.rootHub.QueuePlaybackTrial(slot, pad, pid);
+                banners.Notify(BannerTopic.Confirmation, new(queued ?
+                    "Input-only mode queued. Close the game, then press Stop and Start." :
+                    "The controller or game changed. Input-only mode was not queued.", ActionConfirmationKind.Status));
+            }));
+    }
+
+    internal static BannerContent ReconnectConfirmation(PlaybackReconnectResult result) => result switch
+    {
+        PlaybackReconnectResult.Accepted => new(
+            "Once the controller turns off, wait five seconds and press PS. Leave DS4Windows running.",
+            ActionConfirmationKind.Success),
+        PlaybackReconnectResult.NotObserved => new(
+            "The game’s connection to the physical controller was no longer detected. The controller stayed connected.",
+            ActionConfirmationKind.Success),
+        PlaybackReconnectResult.Changed => new(
+            "The game or controller changed. DS4Windows cancelled the disconnect.", ActionConfirmationKind.Failure),
+        PlaybackReconnectResult.Unverified => new(
+            "Could not verify the game’s controller access. The controller stayed connected. You can try again.",
+            ActionConfirmationKind.Failure),
+        _ => new("Could not disconnect the controller. Check its connection and try again.", ActionConfirmationKind.Failure)
+    };
+
+    internal static BannerContent DuplicateControllerNotice(int slot, bool canDisconnect,
+        Action disconnect, Action options) => canDisconnect
+        ? new($"The game opened physical controller {slot + 1}. Pause and disconnect here. Once the controller turns off, wait five seconds and press PS. Keep DS4Windows running.",
+            ActionConfirmationKind.Status, "Disconnect controller", disconnect)
+        : new($"The game still has physical controller {slot + 1} open. Check your HidHide settings before reconnecting.",
+            ActionConfirmationKind.Status, "Prevent double input", options);
 
     private void OpenComponents()
     {

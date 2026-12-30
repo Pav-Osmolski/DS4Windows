@@ -39,7 +39,18 @@ public sealed class ProfileSettingsPagesLayoutTests
                 CheckBox edit = all.OfType<CheckBox>().FirstOrDefault();
                 if (edit != null) edit.IsChecked = true;
                 RadioButton[] navigation = all.OfType<RadioButton>().Where(r => r.GroupName == "ProfileAxisCategory").ToArray();
-                foreach (RadioButton category in navigation) category.IsChecked = true;
+                foreach (RadioButton category in navigation)
+                {
+                    category.IsChecked = true;
+                    Layout(root, width);
+                    ThemeConsistencyValidation.AssertPageEdges(all.OfType<ScrollViewer>()
+                        .Single(viewer => viewer.Visibility == Visibility.Visible));
+                }
+                if (navigation.Length == 0)
+                {
+                    Layout(root, width);
+                    ThemeConsistencyValidation.AssertPageEdges(root.Children.OfType<ScrollViewer>().Single());
+                }
                 TabControl[] modes = all.OfType<TabControl>().ToArray();
                 Assert.IsTrue(modes.Length > 0);
                 int rendered = 0;

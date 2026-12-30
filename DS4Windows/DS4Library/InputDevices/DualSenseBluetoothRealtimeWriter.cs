@@ -68,6 +68,9 @@ namespace DS4Windows.InputDevices
             public bool Pending;
             public bool NativeCommand;
             public long SubmittedTimestamp;
+            public long TraceWindow;
+            public long TraceOperation;
+            public long TraceSubmitQpc;
 
             public WriteSlot(int reportLength)
             {
@@ -146,6 +149,15 @@ namespace DS4Windows.InputDevices
         private readonly int physicalWriteLength;
         private readonly int audioInFlightLimit;
         private readonly int nativeCommandInFlightLimit;
+        private long lastMediaSubmission;
+        // On a mixed V5 link, filling the entire 32-slot ring with separate
+        // commands can delay audio by hundreds of ms. Keep burst room for
+        // controls but defer extra standalone writes to a media carrier.
+        internal const int MixedStandaloneThreshold = 4;
+        internal static bool HasStandaloneRoom(int pending, long lastMedia, long now) =>
+            pending < MixedStandaloneThreshold || lastMedia == 0 ||
+            now - lastMedia >= Stopwatch.Frequency * 32 / 1000; // three 512-frame blocks
+
         private int nextSlot;
         private bool operationInFlight;
         private bool nativeCommandTransportFault;
@@ -530,8 +542,12 @@ namespace DS4Windows.InputDevices
         /// an exact Windows I/O completion boundary, not a controller actuator
         /// acknowledgement. Media keeps its independent bounded slot ring.
         /// </summary>
-        public bool CanSubmitNativeCommand(out bool transportFault)
+        public bool CanSubmitNativeCommand(out bool transportFault) =>
+            CanSubmitNativeCommand(out transportFault, out _);
+
+        internal bool CanSubmitNativeCommand(out bool transportFault, out bool standaloneRoom)
         {
+            standaloneRoom = true;
             if (!TryBeginOperation(out long generation, out transportFault))
                 return false;
             try
@@ -542,7 +558,8 @@ namespace DS4Windows.InputDevices
                 // With no native I/O outstanding the credit is already known.
                 // Do not poll unrelated media completions here: the ordinary
                 // writer owns that observation at its existing admission point.
-                if (!nativePending)
+                if (!nativePending && (lastMediaSubmission == 0 ||
+                    CountPendingSlots() < MixedStandaloneThreshold))
                     return IsOperationCurrent(generation, out transportFault);
                 if (!ObserveCompletedWrites())
                 {
@@ -553,6 +570,8 @@ namespace DS4Windows.InputDevices
                 {
                     if (IsNativeCommandCreditExhaustedLocked())
                         return false;
+                    standaloneRoom = HasStandaloneRoom(CountPendingSlots(), lastMediaSubmission,
+                        Stopwatch.GetTimestamp());
                 }
                 return IsOperationCurrent(generation, out transportFault);
             }
@@ -667,18 +686,50 @@ namespace DS4Windows.InputDevices
                     }
                 }
 
-                RecordAudioPendingBeforeSubmission(CountPendingSlots());
+                int pendingBeforeWrite = CountPendingSlots();
+                RecordAudioPendingBeforeSubmission(pendingBeforeWrite);
                 Array.Clear(slot.Buffer, 0, slot.Buffer.Length);
                 Buffer.BlockCopy(report, 0, slot.Buffer, 0, report.Length);
                 ResetEvent(slot.EventHandle);
                 PrepareNativeOverlapped(slot);
 
                 long nativeSubmissionStarted = Stopwatch.GetTimestamp();
+                slot.TraceWindow = HapticsTimingBridge.ActiveAt(nativeSubmissionStarted);
+                slot.TraceSubmitQpc = nativeSubmissionStarted;
+                slot.TraceOperation = slot.TraceWindow == 0 ? 0 : Interlocked.Increment(ref nextTraceOperation);
                 bool submitted = TrySubmit(
                     slot.BufferHandle.AddrOfPinnedObject(), slot.Overlapped,
                     out bool pending);
-                RecordNativeSubmission(Stopwatch.GetTimestamp() -
-                    nativeSubmissionStarted);
+                long nativeSubmissionReturned = Stopwatch.GetTimestamp();
+                RecordNativeSubmission(nativeSubmissionReturned - nativeSubmissionStarted);
+                if (slot.TraceWindow != 0)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.HidSubmit, slot.TraceOperation, report[0],
+                        report.Length > 1 ? report[1] >> 4 : -1, submitted ? 1 : 0, pending ? 1 : 0,
+                        related: nativeSubmissionReturned);
+                if (submitted && report[0] == 0x36)
+                {
+                    lastMediaSubmission = nativeSubmissionStarted;
+                    if (slot.TraceWindow != 0)
+                        RecordMediaPressure(slot, pendingBeforeWrite, nativeSubmissionStarted);
+                }
+                if (slot.TraceWindow != 0 && submitted && nativeCommand)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.NativeCarrier, slot.TraceOperation, report[0],
+                        pendingBeforeWrite, MixedStandaloneThreshold, 0);
+                if (slot.TraceWindow != 0 && submitted)
+                    HapticsTimingTrace.ObserveOutput(slot.TraceWindow, nativeSubmissionStarted, slot.TraceOperation, report);
+                if (slot.TraceWindow != 0 && submitted && report.Length > 10 &&
+                    report[0] is 0x36 or 0x32)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.MediaHeader, slot.TraceOperation,
+                        report[0], report[9], report[4], report[10],
+                        related: 0);
+                if (slot.TraceWindow != 0 && submitted && report.Length >= 142 &&
+                    report[0] == 0x36 && (report[76] & 0x3f) == 0x12 && report[77] == 64)
+                    HapticsTimingBridge.Record(slot.TraceWindow, nativeSubmissionStarted,
+                        HapticsTimingTrace.Stage.GripOutput, slot.TraceOperation,
+                        HapticsTimingTrace.RearBytePeak(report.AsSpan(78, 64)));
                 if (!submitted)
                 {
                     SetEvent(slot.EventHandle);
@@ -699,7 +750,10 @@ namespace DS4Windows.InputDevices
                 }
                 else
                 {
-                    if (!ValidateSynchronousCompletion(slot))
+                    bool complete = ValidateSynchronousCompletion(slot);
+                    if (slot.TraceWindow != 0)
+                        TraceCompletion(slot, Stopwatch.GetTimestamp(), complete, (uint)Interlocked.Read(ref lastCompletionBytes));
+                    if (!complete)
                     {
                         SetEvent(slot.EventHandle);
                         if (nativeCommand)
@@ -846,6 +900,59 @@ namespace DS4Windows.InputDevices
         {
             VerifyNoStateLockAtNativeBoundary();
             nativeIo.Cancel(deviceHandle, overlapped);
+        }
+
+        // Called only by the helper's command receiver. A zero-time peek at a
+        // manual-reset event cannot consume the writer's completion. Never wait
+        // for its lock or call GetOverlappedResult from this observer.
+        internal (long Operation, int Signal, int Pending) SamplePendingMedia(long window)
+        {
+            if (!Monitor.TryEnter(syncRoot)) return (0, -2, -1);
+            try
+            {
+                if (disposed || nativeResourcesReleased) return (0, -2, -1);
+                WriteSlot oldest = null;
+                int pending = 0;
+                foreach (WriteSlot slot in slots)
+                {
+                    if (!slot.Pending) continue;
+                    pending++;
+                    if (slot.TraceWindow == window && slot.TraceOperation != 0 &&
+                        slot.Buffer[0] == 0x36 &&
+                        (oldest == null || slot.TraceSubmitQpc < oldest.TraceSubmitQpc))
+                        oldest = slot;
+                }
+
+                if (oldest == null) return (0, -1, pending);
+                int state = WaitForSingleObject(oldest.EventHandle, 0) switch
+                {
+                    WAIT_OBJECT_0 => 1,
+                    WAIT_TIMEOUT => 0,
+                    _ => -2
+                };
+                return (oldest.TraceOperation, state, pending);
+            }
+            finally
+            {
+                Monitor.Exit(syncRoot);
+            }
+        }
+
+        // Same single-writer snapshot as pendingBeforeWrite. Never poll
+        // completions or block the transport just to collect diagnostics.
+        private void RecordMediaPressure(WriteSlot current, int pending, long now)
+        {
+            int native = 0;
+            long oldest = now;
+            foreach (var candidate in slots)
+            {
+                if (!candidate.Pending) continue;
+                if (candidate.NativeCommand) native++;
+                oldest = Math.Min(oldest, candidate.SubmittedTimestamp);
+            }
+            int ageUs = (int)Math.Min(int.MaxValue, (now - oldest) * 1_000_000.0 / Stopwatch.Frequency);
+            HapticsTimingBridge.Record(current.TraceWindow, now, HapticsTimingTrace.Stage.MediaPressure,
+                current.TraceOperation, pending, native, ageUs, BluetoothDeliveryDiagnostics.ReserveMedia ? 1 : 0);
         }
 
         private int CountPendingSlots()
@@ -1173,6 +1280,7 @@ namespace DS4Windows.InputDevices
             if (!TryGetCompletion(slot.Overlapped,
                 out uint bytesTransferred))
             {
+                TraceCompletion(slot, completedTimestamp, false, 0);
                 if (nativeCommand)
                     PoisonNativeCommandTransport();
                 return false;
@@ -1186,7 +1294,9 @@ namespace DS4Windows.InputDevices
                 slot.NativeCommand = false;
                 slot.SubmittedTimestamp = 0;
             }
-            if (!ValidateCompletionLength(bytesTransferred))
+            bool complete = ValidateCompletionLength(bytesTransferred);
+            TraceCompletion(slot, completedTimestamp, complete, bytesTransferred);
+            if (!complete)
             {
                 if (nativeCommand)
                     PoisonNativeCommandTransport();
@@ -1195,6 +1305,15 @@ namespace DS4Windows.InputDevices
 
             RecordCompletion(completedTimestamp - submittedTimestamp);
             return true;
+        }
+
+        private static long nextTraceOperation;
+
+        private static void TraceCompletion(WriteSlot slot, long completedAt, bool completed, uint bytes)
+        {
+            HapticsTimingBridge.Record(slot.TraceWindow, completedAt, HapticsTimingTrace.Stage.HidComplete,
+                slot.TraceOperation, completed ? 1 : 0, (int)bytes, related: slot.TraceSubmitQpc);
+            slot.TraceWindow = 0;
         }
 
         private bool ValidateSynchronousCompletion(WriteSlot slot)

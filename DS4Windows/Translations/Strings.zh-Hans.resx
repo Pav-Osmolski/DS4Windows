@@ -102,6 +102,12 @@
     <value>取消</value>
     <comment />
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>便携式控制器实验室不支持检查更新。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即检查更新</value>
     <comment />
@@ -1157,7 +1163,7 @@
     <value>程序文件夹</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>圆形</value>
+    <value>径向</value>
   </data>
   <data name="ReadingsControl.BatteryZero" xml:space="preserve">
     <value>电池电量：0%</value>
@@ -1227,6 +1233,30 @@
   </data>
   <data name="Regular" xml:space="preserve">
     <value>常规</value>
+  </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>选择保存位置</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>为此 Windows 帐户保存配置文件和设置。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>将配置文件和设置保存在 DS4Windows 所在的文件夹中，方便随身携带使用。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>两个文件夹中都有设置。请选择要使用的文件夹。另一个文件夹将保持不变。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>稍后可在“配置文件 → 设置 &amp; 配置文件”中更改保存位置。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>程序文件夹</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows 无法在此文件夹中保存文件。</value>
   </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>对于那些偏好常规安装的人，设置保存路径在 %appdata%\DS4Windows</value>
@@ -1496,7 +1526,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>客服</value>
+    <value>自定义</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>虚拟控制器支持</value>
@@ -7154,6 +7184,18 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>正在初始化 {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows 已停止</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>选择右下角的“{0}”，即可通过 DS4Windows 使用控制器。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>通过蓝牙发现 Switch 2 控制器</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>搜索 Switch 2 Pro、Joy-Con 2 和 GameCube 控制器。请停止并重新启动 DS4Windows 以应用更改。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>已在设备选项中禁用 Switch 2 蓝牙发现。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>蓝牙已关闭。开启蓝牙即可开始搜索。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>支持 GameCube 手柄</value>
   </data>
@@ -7167,6 +7209,9 @@
     <value>在列表中编辑</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>将手柄麦克风转发到 Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows 正在将此控制器的麦克风音频转发到 Windows。</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>已启用控制器麦克风音频转发，当前未转发音频。</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>已启用向控制器串流音频的功能。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows 麦克风终端在 Windows 中打开。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>要直接使用 USB,请在 Windows 音频设置中的输入中选择物理 DualSense 麦克风。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows 为 USB DualSense 音频使用四个声道。前两个声道传输声音，后两个声道传输原生触觉反馈。</value></data>
@@ -7456,4 +7501,54 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脉冲时间 (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出时间 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>测试轻微冲击</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 蓝牙延迟</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>这些数字表示缓冲级别，没有计量单位。降低级别可减少音频和振动延迟，但可能导致声音断续。自动模式下，每个控制器的初始值为 64。传输音频时，即使暂停游戏，数值也会保持在 64 或以上。如果声音断断续续，请尝试 80。</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自动 (推荐)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (最大缓冲区)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (较大缓冲区)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (声音断续时)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (均衡)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低延迟)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (声音可能断续)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>捕获工具 ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>开始捕获触觉反馈</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>保存触觉反馈记录</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>捕获定时振动脉冲</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>导出诊断 ZIP 文件</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>高级诊断</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>触觉反馈</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>连接一个 DualSense 或 DualSense Edge，选择模拟 DualSense 或 DualSense Edge。开始捕获，游戏最多 60 秒，然后保存。测试脉冲时，请将手柄平放在平坦的表面上。分享前请检查 ZIP 文件。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>垂直辅助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>向上或向下推过一半后忽略轻微的横向偏移。建议先将推到底时的阈值设为 20%。设为 0% 可关闭。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>选择摇杆的响应方式。线性保留当前响应。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>选择“自定义”后可更改四个值或打开曲线编辑器。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>选择“自定义”后可直接计算曲线，提高精度。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>扩大斜向范围。数值越大，轨迹越接近圆形。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>过滤松开摇杆时的回弹。设置穿过中心的最小距离。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>设置回弹检测的时间范围（毫秒）。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>径向使用一个死区。轴向可单独调整 X 轴和 Y 轴。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>忽略中心附近的微小移动，防止漂移。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>设置达到最大输出所需的行程。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>独立调整上下移动的幅度，不影响左右移动。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>将摇杆位移乘以此值。设为 1 保持不变。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>快速向外推摇杆时加快指针移动。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>设置达到最大加速度所需的行程。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>设置开始加速所需的行程。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>设置额外速度逐渐消失所需的时间。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>设置开始加速时的速度倍率。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>根据游戏中的鼠标灵敏度校准转一整圈的距离。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>设置触发快速转向所需的行程。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>设置快速转向所需的时间。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>转向时忽略细微的角度变化。</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>选择向上、向下、向左或向右倾斜控制器时执行的操作。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>日志配色方案</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>日志使用高对比度配色</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>标准</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色块依次表示时间、状态、提示和需要关注的消息。配色方案还会突出显示名称和值。“标准”模式、复制的文本和日志文件均不带高亮。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>按键优先级</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>同时按住两个按键时，只有先按下的按键生效。松开后，另一个按键才会生效。如果同时按下，则下方的第一个按键优先。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>为此配置文件启用按键优先级</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>第一个按键</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>第二个按键</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>仅适用于实体按键操作。其他按键触发的宏不受影响。</value></data>
 </root>

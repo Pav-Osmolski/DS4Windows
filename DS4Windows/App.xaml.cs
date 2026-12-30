@@ -418,6 +418,9 @@ namespace DS4WinWPF
             if (firstRun && !DS4Windows.PortableLabContext.IsActive &&
                 !(DS4Windows.InstallationModeInfo.IsInstalled && DS4Windows.SettingsStorage.Current.Selected.HasValue))
             {
+                // No settings folder has been selected yet. Follow Windows until
+                // the selected configuration supplies the user's theme.
+                ChangeTheme(DS4Windows.AppThemeChoice.Default, false);
                 DS4Forms.SaveWhere savewh =
                     new DS4Forms.SaveWhere(DS4Windows.Global.multisavespots);
                 ShowStartupDialog(savewh);

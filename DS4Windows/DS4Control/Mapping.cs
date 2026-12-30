@@ -2152,6 +2152,10 @@ namespace DS4Windows
 
             cState = ApplyStickCalibration(device, dState);
 
+            double leftScale = DS4StickProfileTransform.VerticalAssistScale(
+                lsMod.VerticalAssist, in dState.LXAxis, in dState.LYAxis);
+            double rightScale = DS4StickProfileTransform.VerticalAssistScale(
+                rsMod.VerticalAssist, in dState.RXAxis, in dState.RYAxis);
 
             DS4StickProfileTransform.ApplyDeadzoneAndOuter(lsMod,
                 ref dState.LXAxis, ref dState.LYAxis, ref dState.OutputLSOuter);
@@ -2313,6 +2317,13 @@ namespace DS4Windows
 
             DS4StickProfileTransform.ApplyOutputCurve(rsMod, getRsOutCurveMode(device),
                 rsOutBezierCurveObj[device], ref dState.RXAxis, ref dState.RYAxis);
+
+            // Apply only to the final horizontal output. Neither Y nor the
+            // outer binding should change as the stick enters the assist area.
+            if (leftScale != 1 && LSOutputSettings[device].mode == StickMode.Controls)
+                DS4StickProfileTransform.ApplyVerticalAssist(ref dState.LXAxis, leftScale);
+            if (rightScale != 1 && RSOutputSettings[device].mode == StickMode.Controls)
+                DS4StickProfileTransform.ApplyVerticalAssist(ref dState.RXAxis, rightScale);
 
             int l2OutCurveMode = getL2OutCurveMode(device);
             if (l2OutCurveMode > 0 && dState.L2 != 0)

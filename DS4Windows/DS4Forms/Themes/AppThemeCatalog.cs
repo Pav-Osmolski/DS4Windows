@@ -69,6 +69,7 @@ public static class AppThemeCatalog
         var dictionary = new ResourceDictionary { Source = new Uri(
             choice is AppThemeChoice.Light or AppThemeChoice.Paper
                 ? "/DS4Windows;component/DS4Forms/Themes/DefaultTheme.xaml" : "/DS4Windows;component/DS4Forms/Themes/DarkTheme.xaml", UriKind.Relative) };
+        dictionary["ResolvedAppTheme"] = choice;
         var colours = Palette(choice, systemContrast);
         foreach (var item in colours) dictionary[item.Key] = Brush(item.Value);
         var surface = ((SolidColorBrush)dictionary["SurfaceBackgroundColor"]).Color;
@@ -167,7 +168,7 @@ public static class AppThemeCatalog
         }
         double a = L(first), b = L(second); return (Math.Max(a, b) + .05) / (Math.Min(a, b) + .05);
     }
-    private static Color ReadableAccent(Color colour, params Color[] backgrounds)
+    internal static Color ReadableAccent(Color colour, params Color[] backgrounds)
     {
         Color target = backgrounds.Min(background => Contrast(Colors.White, background)) > backgrounds.Min(background => Contrast(Colors.Black, background)) ? Colors.White : Colors.Black;
         Color original = colour;

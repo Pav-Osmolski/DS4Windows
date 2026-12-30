@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Verificar atualizações</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>A verificação de atualizações não está disponível no laboratório portátil de controles.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Verificar Atualizações Agora</value>
   </data>
@@ -1209,6 +1215,30 @@ Desativado:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Pasta do Programa</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Escolha onde salvar os dados</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Salve os perfis e as configurações desta conta do Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Mantenha os perfis e as configurações na pasta do DS4Windows para usar o aplicativo no modo portátil.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>As duas pastas contêm configurações. Escolha qual delas usar. A outra pasta permanecerá intacta.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Você pode alterar o local mais tarde em Perfis → Configurações &amp; Perfis.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Pasta do programa</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>O DS4Windows não consegue salvar arquivos nesta pasta.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Para quem prefere uma instalação padrão. As configurações são salvas em %appdata%\DS4Windows</value>
   </data>
@@ -1356,7 +1386,7 @@ Para configurar via Bluetooth (opcional): mantenha pressionados os botões PS e 
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Personalizado</value>
+    <value>Personalizada</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Suporte a Controles Virtuais</value>
@@ -7015,6 +7045,18 @@ Backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicializando {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>O DS4Windows está parado</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Selecione '{0}' no canto inferior direito para usar seus controles pelo DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Detecção de Switch 2 por Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Procurar controles Switch 2 Pro, Joy-Con 2 e GameCube. Pare e inicie o DS4Windows para aplicar a alteração.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>A detecção de Switch 2 por Bluetooth está desativada nas opções do dispositivo.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>O Bluetooth está desligado. Ligue-o para iniciar a busca.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Suporte a GameCube</value>
   </data>
@@ -7028,6 +7070,9 @@ Backup: </value>
     <value>Editar na Lista</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Encaminhar o microfone do controle para o Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>O DS4Windows está enviando o áudio do microfone deste controle para o Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>O encaminhamento do áudio do microfone do controle está ativado, mas nenhum áudio está sendo enviado no momento.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>A transmissão de áudio para o controle está ativada.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>A entrada de microfone do DS4Windows está aberta no Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Para usar diretamente via USB, selecione o microfone físico do DualSense na seção Entrada das configurações de som do Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>O Windows usa quatro canais para o áudio USB do DualSense. Os canais frontais transmitem o som, e os traseiros, o feedback háptico nativo.</value></data>
@@ -7317,4 +7362,54 @@ Backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Pulso mínimo (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Atenuação (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Testar impacto fraco</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latência Bluetooth do DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Esses números indicam níveis de buffer sem unidade de medida. Níveis mais baixos reduzem o atraso do áudio e da vibração, mas podem causar cortes. O modo automático começa em 64 para cada controle e mantém o nível em 64 ou mais durante a transmissão de áudio, mesmo com o jogo pausado. Se o áudio falhar, tente 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (recomendado)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Buffer máximo)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Buffer maior)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Se o áudio falhar)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Equilibrado)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Baixa latência)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (O áudio pode falhar)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Ferramentas de captura ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Iniciar captura tátil</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Salvar captura tátil</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capturar pulsos de vibração programados</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exportar diagnóstico em ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnóstico avançado</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Resposta tátil</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Conecte apenas um DualSense ou DualSense Edge e escolha a emulação DualSense ou DualSense Edge. Inicie a captura, jogue por até 60 segundos e salve. Para testar os pulsos, coloque o controle em uma superfície plana. Confira o ZIP antes de compartilhar.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Assistência vertical</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Depois de passar de metade do curso para cima ou para baixo, ignora pequenos desvios laterais. Experimente 20% no limite. 0% desativa a ajuda.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Escolha a resposta do analógico. A curva linear mantém a resposta atual.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Escolha Personalizada para alterar os quatro valores ou abrir o editor de curvas.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Escolha Personalizada para calcular diretamente a curva com mais precisão.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Amplie o alcance diagonal. Valores altos preservam melhor a forma circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtre o recuo ao soltar o analógico. Defina a distância mínima ao cruzar o centro.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Defina o intervalo de detecção do recuo em milissegundos.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial usa uma zona morta comum. Axial permite ajustar X e Y separadamente.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignore movimentos perto do centro para evitar desvios.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Defina o curso necessário para alcançar a saída máxima.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ajuste o movimento vertical independentemente do horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplique o movimento do analógico. O valor 1 mantém o movimento original.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Acelere o cursor ao afastar rapidamente o analógico do centro.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Defina o curso para alcançar a aceleração máxima.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Defina o curso necessário para iniciar a aceleração.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Defina quanto tempo a velocidade extra leva para desaparecer.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Defina o multiplicador de velocidade no início da aceleração.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Ajuste uma volta completa à sensibilidade do mouse no jogo.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Defina o curso para iniciar uma rotação rápida.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Defina a duração da rotação rápida.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignore pequenas mudanças de ângulo durante a rotação.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Escolha o que acontece ao inclinar o controle para cima, para baixo, para a esquerda ou para a direita.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta de cores do registro</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>O registro usa as cores de alto contraste</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Padrão</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>As amostras mostram as cores da hora, do estado, dos avisos e das mensagens importantes. As paletas também destacam nomes e valores. O modo Padrão, o texto copiado e os arquivos de log ficam sem destaque.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Prioridade dos botões</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Ao segurar os dois botões, só o que você pressionou primeiro fica ativo. Solte-o para usar o outro. Se pressionar os dois ao mesmo tempo, o primeiro botão abaixo terá prioridade.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Ativar a prioridade dos botões neste perfil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Primeiro botão</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Segundo botão</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Aplica-se apenas a botões físicos pressionados. As macros acionadas por outros botões não são afetadas.</value></data>
 </root>

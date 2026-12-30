@@ -239,6 +239,28 @@ available with all the usual readings together.
 | Delta acceleration | Optional response to changes in stick movement; tune only after the basic response works |
 | Flick stick | Configure turn calibration, threshold and timing for a mouse-look game |
 
+### Vertical assist
+
+If your character turns when you press up or down to attack, open **Axis Config**
+and choose **Left stick** or **Right stick**. With **Output Mode** set to
+**Controls**, find **Vertical assist** under **Response curve and shaping**.
+Try **20%** on the stick you use for movement and save your profile. The sticks
+are independent. **0%** (the default) turns the assist off.
+
+At 20%, the first half of vertical travel feels the same. Three quarters of
+the way up or down, the stick ignores up to 10% sideways movement. At the top
+or bottom it ignores up to 20%. Beyond that range horizontal movement returns
+gradually. Full diagonals and vertical output are preserved.
+
+Turn on **Show controller readings** and compare input and output as you move
+the stick up, down and diagonally. If you still turn accidentally, raise the
+setting by 5 percentage points. Lower it if intentional turns feel too slow.
+Unlike increasing the horizontal dead zone, this leaves ordinary left and
+right movement around the centre alone.
+
+Hover over a setting for help, even when it is greyed out. You can switch
+this help on or off in **Settings → Appearance → Show tooltips**.
+
 ### Custom stick curves
 
 Under **Axis Config**, select **Left stick** or **Right stick**. In
@@ -437,7 +459,7 @@ you use it.
 | Output | Virtual controller type, disabling virtual output, DS4 trigger output and optional Game Bar compatibility |
 | Feedback | Game-to-controller feedback, rumble strength/auto-stop, [rumble response](#rumble-response), motor tests, impulse-trigger translation and DualSense conversion |
 | Audio | Controller speaker/headset routing, microphone processing and mute-button behaviour |
-| Input | Mouse mapping sensitivity/acceleration, touchpad toggle, debouncing, absolute mouse options and live readout selection |
+| Input | [Button priority](#button-priority), mouse mapping sensitivity/acceleration, touchpad toggle, debouncing, absolute mouse options and live readout selection |
 | Connection | Idle Bluetooth disconnect, DS4 Bluetooth polling preference and launching a program with the profile |
 
 Choose **Generic Joystick** under **Emulated controller** to configure axis
@@ -447,6 +469,27 @@ layout, trigger behaviour and numbered button assignments. See the
 Under **Advanced → Feedback → Rumble**, use **Test Light** and **Test Heavy**
 to preview the motors at the profile's current rumble strength. Changes to the
 strength apply while a test is running.
+
+### Button priority
+
+If a game treats two overlapping presses as a special move, open **Advanced →
+Input → Button priority**. Enable it for this profile, choose two different
+physical buttons or triggers, then save. It is off by default.
+
+For example, choose **Cross** and **Circle**. Hold Circle, then press Cross.
+Only Circle reaches the mapping until you release it. If Cross is still down,
+it takes over immediately. A tap you already released is discarded. When both
+presses arrive in the same controller report, the first button listed wins.
+For L2 and R2, a press starts at 10% travel. The active trigger keeps its
+analogue range. The other trigger is held at zero while it waits.
+
+To trigger the special move deliberately, map another control such as **D-pad
+Up** to a macro that presses both buttons together. The rule applies to the
+physical pair before mapping, so the macro can still send both outputs.
+Controller Readings and hardware shortcuts still see the physical presses.
+Lightbar animations can also respond to a suppressed press. For older Xbox
+Game DVR actions, use a separate trigger because a handoff may not count as
+a new press.
 
 ### Rumble response
 
@@ -466,6 +509,12 @@ All three values default to zero. Set them back to zero for the original
 response. This applies to ordinary game motor feedback. Native DualSense
 haptics, Nintendo HD rumble, adaptive triggers and battery alerts use separate
 paths. A game using native haptics can feel different from the test pulse.
+
+With **DualShock 4** output, a short hit and its stop can arrive together.
+If **Minimum pulse** or **Fade-out** is enabled, DS4Windows keeps the
+recent hit for each motor so the timing settings can take effect. Start
+with an **80 ms** minimum if you feel long vibrations but miss brief ones.
+If only the editor test works, [check the game's feedback](troubleshooting.md#the-rumble-test-works-but-the-game-is-silent).
 
 ### DualShock 3 output pressure
 

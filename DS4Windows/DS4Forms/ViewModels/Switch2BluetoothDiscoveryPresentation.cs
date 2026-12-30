@@ -7,6 +7,10 @@ internal static class Switch2BluetoothDiscoveryPresentation
     internal static string Describe(Switch2BluetoothDiscoveryStatus status,
         int candidateCount) => status?.State switch
     {
+        Switch2BluetoothDiscoveryState.Disabled =>
+            global::DS4Windows.UiText.Get("Switch 2 Bluetooth discovery is disabled in Device Options."),
+        Switch2BluetoothDiscoveryState.WaitingForRadio =>
+            global::DS4Windows.UiText.Get("Bluetooth is off. Turn it on to start discovery."),
         Switch2BluetoothDiscoveryState.Stopped =>
             global::DS4Windows.UiText.Get("Bluetooth discovery is stopped. Use DS4Windows' Stop/Start controls to start discovery."),
         Switch2BluetoothDiscoveryState.Starting =>

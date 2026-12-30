@@ -86,7 +86,7 @@ internal sealed class Switch2ProUsbWindowsRawAcquisitionQuarantine
 /// SetupAPI/HID/WinUSB implementation behind the injectable platform seam.
 /// The discovery rules mirror the separately audited verifier: complete
 /// present-device enumeration, exact component markers, parent/container
-/// edges, exact 057E:2069/bcd0201 HID shape, and exact MI_01 pipe topology.
+/// edges, exact 057E:2069 (REV_0101 or REV_0201) HID shape, and exact MI_01 pipe topology.
 /// Every failure is converted to a closed result at the adapter boundary.
 /// </summary>
 internal sealed class Switch2ProUsbWindowsNativePlatform :
@@ -542,6 +542,25 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
         }
     }
 
+    private static readonly HashSet<ushort> UnsupportedProRevisions = new();
+
+    internal static void ReportUnsupportedProRevision(ushort vendor, ushort product, ushort revision)
+    {
+        // Called on discovery failure. Avoid warnings for the known virtual
+        // descriptor and never include a device path, container or serial.
+        if (vendor != Switch2InputProtocolIdentity.NintendoUsbVendorId ||
+            product != Switch2InputProtocolIdentity.ProController2UsbProductId ||
+            revision == 0x0200 ||
+            Switch2InputProtocolIdentity.TryCreateProController2Usb(vendor, product, revision, out _))
+            return;
+        lock (UnsupportedProRevisions)
+        {
+            if (!UnsupportedProRevisions.Add(revision)) return;
+        }
+        AppLogger.LogToGui($"Switch 2 Pro USB device 057E:2069 skipped. Unsupported revision REV_{revision:X4}. " +
+            "Please include this revision in a compatibility report.", warning: false);
+    }
+
     private static HidDiscoverySnapshot DiscoverHids()
     {
         NativeMethods.HidD_GetHidGuid(out Guid hidGuid);
@@ -658,6 +677,7 @@ internal sealed class Switch2ProUsbWindowsNativePlatform :
                             productId == Switch2AdvertisementCodec.GameCubeProductId);
                     if (!admittedShape)
                     {
+                        ReportUnsupportedProRevision(vendorId, productId, versionNumber);
                         invalidContainers.Add(containerId);
                         continue;
                     }

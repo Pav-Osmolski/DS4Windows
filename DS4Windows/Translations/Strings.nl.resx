@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Naar updates zoeken</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Zoeken naar updates is niet beschikbaar in het draagbare controllerlab.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Updates ophalen</value>
   </data>
@@ -615,6 +621,30 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
   </data>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programma Folder</value>
+  </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Kies een opslaglocatie</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Sla profielen en instellingen op voor dit Windows-account.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Bewaar profielen en instellingen in de map van DS4Windows zodat je ze samen met het programma kunt meenemen.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Beide mappen bevatten instellingen. Kies welke map je wilt gebruiken. De andere map blijft ongewijzigd.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Je kunt de opslaglocatie later wijzigen onder Profielen → Instellingen &amp; profielen.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Aanbevolen</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Programmamap</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows kan geen bestanden opslaan in deze map.</value>
   </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Voor wie een normale installatie wil. Instellingen worden opgeslagen in %appdata%\DS4Windows</value>
@@ -1358,7 +1388,7 @@ Uitgeschakeld:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Aangepast</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtual Controller ondersteuning</value>
@@ -7015,6 +7045,18 @@ De backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} wordt geïnitialiseerd…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows is gestopt</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Kies rechtsonder ‘{0}’ om je controllers via DS4Windows te gebruiken.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 zoeken via Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Zoek naar Switch 2 Pro-, Joy-Con 2- en GameCube-controllers. Stop en start DS4Windows om de wijziging toe te passen.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Zoeken naar Switch 2 via Bluetooth is uitgeschakeld in de apparaatopties.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth staat uit. Zet het aan om te beginnen met zoeken.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Ondersteuning voor GameCube-controllers</value>
   </data>
@@ -7028,6 +7070,9 @@ De backup: </value>
     <value>Bewerken in de lijst</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Controllermicrofoon doorsturen naar Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows stuurt het microfoongeluid van deze controller door naar Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Het doorsturen van microfoongeluid van de controller is ingeschakeld, maar nu niet actief.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Audiostreaming naar de controller is ingeschakeld.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Het microfoonendpunt DS4Windows is geopend in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Voor direct USB-gebruik selecteert u de fysieke microfoon DualSense onder Invoer in Windows Geluidsinstellingen.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows maakt gebruik van vier kanalen voor USB DualSense audio. De voorkanalen dragen geluid en de achterkanalen dragen native haptics.</value></data>
@@ -7317,4 +7362,54 @@ De backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimale pulsduur (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Uitdooftijd (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zwakke tik testen</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Bluetooth-vertraging van DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>De getallen geven het bufferniveau aan en hebben geen eenheid. Lagere waarden verminderen de vertraging van geluid en trillingen, maar kunnen haperingen veroorzaken. De automatische stand begint voor elke controller bij 64. Tijdens het streamen van audio blijft de waarde minstens 64, ook als je het spel pauzeert. Probeer 80 als het geluid hapert.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automatisch (aanbevolen)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximale buffer)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Grotere buffer)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Bij haperend geluid)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Gebalanceerd)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Lage latentie)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Geluid kan haperen)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Opnametools ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Trillingsopname starten</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Trillingsopname opslaan</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Getimede trillingspulsen opnemen</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Diagnose als ZIP exporteren</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Geavanceerde diagnose</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Trillingen</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sluit één DualSense of DualSense Edge aan en kies DualSense- of DualSense Edge-emulatie. Start de opname, speel maximaal 60 seconden en sla op. Leg de controller voor de pulstest op een vlak oppervlak. Controleer het ZIP-bestand voordat je het deelt.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Verticale hulp</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Na de halve uitslag omhoog of omlaag worden kleine zijwaartse bewegingen genegeerd. Probeer 20% bij volle uitslag. 0% schakelt de hulp uit.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Kies hoe de stick reageert. Lineair behoudt de huidige respons.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Kies Aangepast om de vier waarden te wijzigen of de curve te bewerken.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Kies Aangepast om de curve direct en nauwkeuriger te berekenen.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Vergroot het diagonale bereik. Hogere waarden houden de beweging ronder.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filter terugslag bij het loslaten. Stel de minimale afstand door het midden in.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Stel het tijdvenster voor terugslag in milliseconden in.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiaal gebruikt één dode zone. Met Axiaal stel je X en Y afzonderlijk in.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Negeer kleine bewegingen rond het midden om drift te voorkomen.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Stel de uitslag voor maximale uitvoer in.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Pas de verticale beweging los van de horizontale beweging aan.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Vermenigvuldig de stickbeweging. Bij 1 blijft deze gelijk.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Versnel de aanwijzer als je de stick snel naar buiten beweegt.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Stel de uitslag voor maximale versnelling in.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Stel de uitslag in waarbij versnelling begint.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Stel in hoe snel de extra snelheid afneemt.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Stel de snelheidsfactor bij het begin van de versnelling in.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Stem een volledige draai af op de muisgevoeligheid in het spel.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Stel de uitslag voor een snelle draai in.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Stel de duur van een snelle draai in.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Negeer kleine hoekveranderingen tijdens het draaien.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kies wat er gebeurt als je de controller omhoog, omlaag, naar links of naar rechts kantelt.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Kleurenpalet voor logboek</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Het logboek gebruikt de kleuren voor hoog contrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standaard</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>De kleurvakjes staan voor tijd, status, adviezen en belangrijke berichten. Paletten markeren ook namen en waarden. Bij Standaard, in gekopieerde tekst en in logbestanden blijven markeringen achterwege.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Knopprioriteit</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Als je beide knoppen ingedrukt houdt, is alleen de eerst ingedrukte knop actief. Laat die los om de andere te gebruiken. Druk je ze tegelijk in, dan krijgt de eerste knop hieronder voorrang.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Knopprioriteit voor dit profiel inschakelen</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Eerste knop</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Tweede knop</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Dit geldt alleen voor fysieke knopdrukken. Macro’s die je met andere knoppen start, blijven ongewijzigd.</value></data>
 </root>

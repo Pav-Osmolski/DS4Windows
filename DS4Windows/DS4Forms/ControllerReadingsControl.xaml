@@ -13,7 +13,7 @@
     d:DesignHeight="450"
     d:DesignWidth="460"
     Foreground="{DynamicResource ForegroundColor}">
-    <ScrollViewer x:Name="readingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <ScrollViewer x:Name="readingsScroll" Style="{DynamicResource BridgePageScrollViewerStyle}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <ScrollViewer.Resources>
             <SolidColorBrush x:Key="PlotOutputBrush" Color="#FFABABAB"/>
             <Style x:Key="PlotOutput" TargetType="Rectangle">

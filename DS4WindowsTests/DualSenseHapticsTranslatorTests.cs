@@ -240,6 +240,9 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        // Keep runtime tier changes outside the strict allocation window.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
+            System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
         public void Switch2PcmTranslationAllocatesNothingAfterWarmup()
         {
             const int reportOffset = 28;

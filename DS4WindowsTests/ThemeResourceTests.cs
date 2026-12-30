@@ -17,6 +17,60 @@ namespace DS4WindowsTests
     {
         public TestContext TestContext { get; set; }
 
+        private static void ValidateSaveLocationDialog(Application application, string directory, List<string> files)
+        {
+            var palettes = application.Resources.MergedDictionaries;
+            ResourceDictionary original = palettes[0];
+            var temp = System.IO.Directory.CreateTempSubdirectory("ds4w-picker-");
+            try
+            {
+                var storage = new DS4Windows.SettingsStorage(
+                    System.IO.Path.Combine(temp.FullName, "Portable", new string('x', 100)),
+                    System.IO.Path.Combine(temp.FullName, "Roaming", "DS4Windows"),
+                    System.IO.Path.Combine(temp.FullName, "Preference"));
+                foreach (var theme in Enum.GetValues<DS4Windows.AppThemeChoice>())
+                {
+                    palettes[0] = DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Create(theme, highContrast: false);
+                    bool multiple = theme != DS4Windows.AppThemeChoice.Light;
+                    var dialog = new SaveWhere(multiple, storage);
+                    try
+                    {
+                        var scroll = (ScrollViewer)dialog.Content;
+                        var account = (Button)dialog.FindName("appdataBtn");
+                        var portable = (Button)dialog.FindName("progFolderBtn");
+                        var help = (TextBlock)dialog.FindName("existingHelp");
+                        Assert.AreEqual(SizeToContent.Height, dialog.SizeToContent);
+                        Assert.AreEqual(multiple ? Visibility.Visible : Visibility.Collapsed, help.Visibility);
+                        Assert.IsTrue(((Button)dialog.FindName("cancelBtn")).IsCancel);
+                        ThemeConsistencyValidation.Layout(scroll, 540, 510);
+                        Assert.AreEqual(0, scroll.ScrollableHeight, 0.1);
+                        Assert.AreEqual(account.ActualWidth, portable.ActualWidth, 0.1);
+                        Assert.AreEqual("AppData", System.Windows.Automation.AutomationProperties.GetName(account));
+                        Assert.IsTrue(ThemeConsistencyValidation.Visuals(portable).OfType<TextBlock>()
+                            .Any(text => text.Text == storage.Root(DS4Windows.SettingsFolder.Program) &&
+                                         text.TextWrapping == TextWrapping.Wrap));
+                        if (directory != null)
+                        {
+                            string path = System.IO.Path.Combine(directory, $"SaveLocation-{theme}.png");
+                            ThemeConsistencyValidation.Save(scroll, path, 540, 510, dialog.Background);
+                            files.Add(path);
+                        }
+                        ThemeConsistencyValidation.Layout(scroll, 320, 210);
+                        Assert.IsTrue(scroll.ScrollableHeight > 0);
+                        Assert.AreEqual(0, scroll.ScrollableWidth, 0.1);
+                        Assert.IsFalse(dialog.ChoiceMade);
+                    }
+                    finally { dialog.Close(); }
+                }
+                Assert.IsFalse(temp.EnumerateFileSystemInfos().Any(), "Previewing choices must leave both folders untouched.");
+            }
+            finally
+            {
+                palettes[0] = original;
+                temp.Delete();
+            }
+        }
+
         private static void ValidateDriverSetupDialog(Application application)
         {
             var palettes = application.Resources.MergedDictionaries;
@@ -300,7 +354,7 @@ namespace DS4WindowsTests
                             mode.SelectedIndex = 1;
                             ThemeConsistencyValidation.Layout(content, 640, 600);
                             Assert.IsTrue(distance.IsEnabled, "Controls mode must enable the distance field.");
-                            ValidateDs3Smoothing(editor);
+                            ValidateGyroSettings(editor);
                             ValidateAxisReadingsPreference(editor);
                         }
                     }
@@ -459,7 +513,7 @@ namespace DS4WindowsTests
             }
         }
 
-        private static void ValidateDs3Smoothing(ProfileEditor editor)
+        private static void ValidateGyroSettings(ProfileEditor editor)
         {
             const int slot = DS4Windows.Global.TEST_PROFILE_INDEX;
             var gyro = (DeferredProfilePage)editor.FindName("gyroPage");
@@ -469,6 +523,14 @@ namespace DS4WindowsTests
             gyro.Ready = true;
             gyro.EnsureContent();
             var page = (FrameworkElement)gyro.Content;
+            var firstRow = (StackPanel)((Button)page.FindName("gyroZNBtn")).Parent;
+            var tiltContent = (StackPanel)firstRow.Parent;
+            int first = tiltContent.Children.IndexOf(firstRow);
+            Assert.IsTrue(first >= 2, "Tilt actions needs a heading and description.");
+            var description = (TextBlock)tiltContent.Children[first - 1];
+            Assert.AreEqual(TextWrapping.Wrap, description.TextWrapping);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(description.Text));
+            Assert.IsFalse(description.Text.Contains("GyroTiltActionsDescription"));
             var estimate = (CheckBox)page.FindName("ds3EstimateMotion");
             var slider = (Slider)page.FindName("ds3SmoothingSlider");
             var adaptive = (CheckBox)page.FindName("ds3AdaptiveSmoothing");
@@ -626,7 +688,8 @@ namespace DS4WindowsTests
                     if (useDarkTheme) application.Resources.MergedDictionaries.Add(dark);
                     var loggingSettings = (DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel)System.Runtime.CompilerServices.RuntimeHelpers
                         .GetUninitializedObject(typeof(DS4WinWPF.DS4Forms.ViewModels.SettingsViewModel));
-                    var devices = new ControllerRegisterOptionsWindow(new DS4Windows.ControlServiceDeviceOptions(), service, loggingSettings);
+                    var options = new DS4Windows.ControlServiceDeviceOptions();
+                    var devices = new ControllerRegisterOptionsWindow(options, service, loggingSettings);
                     var detectedDevice = new DeviceOptionsTestController();
                     var pads = Enumerable.Range(0, 8).Select(_ =>
                         new DeviceOptionsTestController(DS4Windows.InputDevices.InputDeviceType.DS4)).ToArray();
@@ -661,7 +724,8 @@ namespace DS4WindowsTests
                         Assert.IsInstanceOfType<TextBlock>(supportOptions.Children[supportOptions.Children.IndexOf(autoSupport) - 1]);
                         var dsHidMiniHelp = (TextBlock)devices.FindName("dsHidMiniHelp");
                         Assert.AreEqual(Visibility.Visible, dsHidMiniHelp.Visibility);
-                        var firstLaunchOptions = new DS4Windows.ControlServiceDeviceOptions();
+                        var initialStore = new DS4Windows.BackingStore();
+                        var firstLaunchOptions = initialStore.deviceOptions;
                         var firstLaunch = new ControllerRegisterOptionsWindow(firstLaunchOptions, service, firstLaunch: true);
                         bool previousMoonlight = DS4Windows.Global.UseMoonlight;
                         try
@@ -688,10 +752,40 @@ namespace DS4WindowsTests
                             firstLaunchMoonlight.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)!previousMoonlight);
                             firstLaunchMoonlight.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
                             Assert.AreEqual(!previousMoonlight, DS4Windows.Global.UseMoonlight);
+                            var firstLaunchDiscovery = ((StackPanel)firstLaunchCard.Child).Children.OfType<CheckBox>()
+                                .Single(box => box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path ==
+                                    "EnableSwitch2BluetoothDiscovery");
+                            Assert.AreEqual(Visibility.Visible, firstLaunchDiscovery.Visibility);
+                            Assert.AreEqual(false, firstLaunchDiscovery.IsChecked);
+                            firstLaunchDiscovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)true);
+                            firstLaunchDiscovery.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
+                            Assert.IsTrue(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
                             var firstLaunchAutoSupport = (CheckBox)firstLaunch.FindName("autoEnableControllerSupportCheckBox");
                             firstLaunchAutoSupport.IsChecked = true;
                             firstLaunchAutoSupport.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
                             Assert.IsTrue(firstLaunchOptions.AutomaticallyEnableControllerSupport);
+                            Assert.IsTrue(firstLaunchOptions.Switch2BluetoothDiscoveryEnabled);
+
+                            // The first-run prompt is saved before the normal Device Options
+                            // window exists. Rebind from a fresh store just as on next launch.
+                            var saved = new DS4WinWPF.DS4Control.DTOXml.AppSettingsDTO();
+                            saved.MapFrom(initialStore);
+                            var restored = new DS4Windows.BackingStore();
+                            saved.MapTo(restored);
+                            Assert.IsTrue(restored.deviceOptions.Switch2BluetoothDiscoveryEnabled);
+                            var reopenedOptions = new ControllerRegisterOptionsWindow(restored.deviceOptions, service, loggingSettings);
+                            try
+                            {
+                                // Allow the inherited view model to reach the two-way
+                                // bindings before checking the reloaded opt-in value.
+                                ThemeConsistencyValidation.Layout((FrameworkElement)reopenedOptions.Content,
+                                    reopenedOptions.Width, reopenedOptions.Height);
+                                var card = (Border)reopenedOptions.FindName("controllerSupportCard");
+                                var restoredDiscovery = ((StackPanel)card.Child).Children.OfType<CheckBox>()
+                                    .Single(box => Equals(box.Content, firstLaunchDiscovery.Content));
+                                Assert.AreEqual(true, restoredDiscovery.IsChecked);
+                            }
+                            finally { reopenedOptions.Close(); }
                         }
                         finally
                         {
@@ -726,7 +820,17 @@ namespace DS4WindowsTests
                             "The default window size must include the controller and diagnostics options without scrolling.");
                         var optionCheckBoxes = ThemeConsistencyValidation.Visuals((FrameworkElement)devices.Content)
                             .OfType<CheckBox>().Where(checkBox => checkBox.Visibility == Visibility.Visible).ToArray();
-                        Assert.HasCount(11, optionCheckBoxes);
+                        Assert.HasCount(12, optionCheckBoxes);
+                        var discovery = optionCheckBoxes.Single(box =>
+                            box.GetBindingExpression(CheckBox.IsCheckedProperty)?.ParentBinding.Path.Path == "EnableSwitch2BluetoothDiscovery");
+                        Assert.AreEqual("Switch 2 Bluetooth discovery", discovery.Content);
+                        Assert.AreEqual(false, discovery.IsChecked);
+                        foreach (bool enabled in new[] { false, true })
+                        {
+                            discovery.SetCurrentValue(CheckBox.IsCheckedProperty, (bool?)enabled);
+                            discovery.GetBindingExpression(CheckBox.IsCheckedProperty).UpdateSource();
+                            Assert.AreEqual(enabled, options.Switch2BluetoothDiscoveryEnabled);
+                        }
                         foreach (var checkBox in optionCheckBoxes)
                             Assert.IsFalse(string.IsNullOrWhiteSpace(checkBox.ToolTip?.ToString()),
                                 $"Device Options checkbox '{checkBox.Content}' must have a tooltip.");
@@ -921,8 +1025,9 @@ namespace DS4WindowsTests
                         "InverseBoolConverter"]);
                     ControllerOverviewAudioTests.ValidateRenderedOverview(overview, resultsDirectory, renderedFiles);
                     ValidatePresetDialog(application);
+                    ValidateSaveLocationDialog(application, resultsDirectory, renderedFiles);
                     ValidateDriverSetupDialog(application);
-                    new ContextualHeaderTests().ValidateControllerCardHeight();
+                    new ContextualHeaderTests { TestContext = TestContext }.ValidateControllerCardHeight();
                     var banner = new ActionConfirmationBanner();
                     Assert.AreEqual(Visibility.Collapsed, banner.Visibility);
                     banner.Show("Gyro calibration started.", ActionConfirmationKind.Status);
@@ -1000,7 +1105,7 @@ namespace DS4WindowsTests
                     failure = ex;
                 }
             };
-            // This matrix constructs many editor pages and exports 363 PNGs.
+            // This matrix constructs many editor pages and exports their previews.
             // Keep a bounded deadline without imposing a single-interaction
             // budget on the entire render/export workload.
             HeadlessWpfDispatcher.Invoke(thread, timeout: TimeSpan.FromSeconds(90));
@@ -1010,7 +1115,9 @@ namespace DS4WindowsTests
             }
             HeadlessWpfDispatcher.Invoke(ThemeConsistencyValidation.ValidateAudioHapticsTopEdge);
             // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
-            Assert.AreEqual(366, renderedFiles.Count);
+            // Includes microphone, connection and audio description previews for all six palettes.
+            // The startup picker adds a preview for each theme, including Follow Windows.
+            Assert.AreEqual(372 + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

@@ -17,6 +17,19 @@ namespace DS4WindowsTests;
 public class AppToolTipTests
 {
     [TestMethod]
+    public void DisabledControlsOfferHelpUnlessTheControlOptsOut()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            AppToolTips.Initialize();
+            var option = new CheckBox { IsEnabled = false, ToolTip = "Choose Custom first" };
+            Assert.IsTrue(ToolTipService.GetShowOnDisabled(option));
+            ToolTipService.SetShowOnDisabled(option, false);
+            Assert.IsFalse(ToolTipService.GetShowOnDisabled(option));
+        });
+    }
+
+    [TestMethod]
     [DataRow(true)]
     [DataRow(false)]
     public void TooltipPreferenceRoundTripsAndOldSettingsDefaultToOn(bool enabled)

@@ -182,8 +182,6 @@
                         <StackPanel Margin="16,0,0,0" IsEnabled="{Binding IsChecked, ElementName=showQuickActions}">
                             <CheckBox x:Name="showEditProfileAction" Content="{lex:Loc Strings:UI_936A2401794924E0}" IsChecked="True" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                            <CheckBox x:Name="showButtonMappingAction" Content="{lex:Loc Strings:UI_028927CC41EA641C}" Margin="0,0,0,6"
-                                      Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                             <CheckBox x:Name="showSpecialActionsAction" Content="{lex:Loc Strings:UI_37B4B063C4A48D21}" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                             <CheckBox x:Name="showAxisConfigAction" Content="{lex:Loc Strings:AxisConfig}" Margin="0,0,0,6"

@@ -110,7 +110,7 @@
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <local:ControllerNameControl />
                                             <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                                                <Border x:Name="contStatusImg" Width="18" Height="18" Margin="0,0,6,0"
+                                                <Border x:Name="contStatusImg" UseLayoutRounding="True" Width="18" Height="18" Margin="0,0,6,0"
                                                         Background="{DynamicResource MutedForegroundColor}"
                                                         ToolTip="{lex:Loc Strings:UI_3DCBECCC92E1910F}"
                                                         MouseRightButtonUp="ContStatusImg_MouseRightButtonUp" Tag="{Binding DevIndex}">
@@ -118,13 +118,19 @@
                                                         <ImageBrush ImageSource="{Binding StatusSource}" Stretch="Uniform" />
                                                     </Border.OpacityMask>
                                                 </Border>
+                                                <Image x:Name="controllerSpeakerIndicator" Margin="0,0,6,0"
+                                                       Style="{DynamicResource BridgeStreamingSpeakerStyle}"
+                                                       Visibility="{Binding SpeakerStreaming, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" />
+                                                <Image x:Name="controllerMicrophoneIndicator" Margin="0,0,6,0"
+                                                       Style="{DynamicResource BridgeForwardingMicrophoneStyle}"
+                                                       Visibility="{Binding MicrophoneEnabled, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" />
                                                 <Border x:Name="controllerAccessIcon" Width="13" Height="13" Margin="0,0,5,0"
                                                         Background="{DynamicResource MutedForegroundColor}" ToolTip="{Binding IsExclusiveText}">
                                                     <Border.OpacityMask>
                                                         <ImageBrush ImageSource="{Binding ExclusiveSource}" Stretch="Uniform" />
                                                     </Border.OpacityMask>
                                                 </Border>
-                                                <TextBlock Text="{Binding IsExclusiveText}" FontSize="11"
+                                                <TextBlock Text="{Binding IsExclusiveText}" VerticalAlignment="Center" FontSize="11"
                                                            Foreground="{DynamicResource MutedForegroundColor}" />
                                             </StackPanel>
                                             <Button x:Name="joyConCardLinkButton" HorizontalAlignment="Left"
@@ -157,16 +163,19 @@
                                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                                         <Border x:Name="controllerCardBattery" Background="{DynamicResource CardBackgroundColor}"
                                                 BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                                                CornerRadius="3" Padding="10,4" VerticalAlignment="Top"
+                                                CornerRadius="3" Padding="5,4" VerticalAlignment="Top"
+                                                Width="{Binding ActualWidth, ElementName=controllerCardInfoButton}"
                                                 Height="{Binding ActualHeight, ElementName=controllerCardInfoButton}">
-                                            <Border.RenderTransform>
-                                                <TranslateTransform Y="0.5" />
-                                            </Border.RenderTransform>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}" />
-                                                <TextBlock Text="{Binding BatteryState, Mode=OneWay}" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource SuccessColor}" />
-                                            </StackPanel>
+                                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{lex:Loc Strings:UI_EA67C2BF0A35BD11}" Foreground="{DynamicResource MutedForegroundColor}"
+                                                               VerticalAlignment="Center" />
+                                                    <local:ControllerBattery x:Name="controllerCardBatteryValue" Margin="4,0,0,0"
+                                                                             Indicator="{Binding BatteryIndicator, Mode=OneWay}"
+                                                                             DisplayText="{Binding BatteryState, Mode=OneWay}"/>
+                                                </StackPanel>
+                                            </Viewbox>
                                         </Border>
                                         <Button x:Name="controllerCardInfoButton" Style="{DynamicResource ControllerInfoButtonStyle}"
                                                 ToolTip="{lex:Loc Strings:ControllerInfoHelp}" HorizontalAlignment="Right"
@@ -343,7 +352,8 @@
             <TabItem x:Name="profilesTab" Header="{lex:Loc Profiles}" Tag="&#xE8A5;" local:AppToolTips.HeaderHelp="{lex:Loc Strings:UI_AF5B046D29032A7C}">
                 <Grid x:Name="profDockPanel">
                     <ScrollViewer x:Name="profilesBrowserScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
-                                  BorderThickness="0" Padding="0" CanContentScroll="False"
+                                  Style="{DynamicResource BridgePageScrollViewerStyle}"
+                                  BorderThickness="0"
                                   Visibility="{Binding ElementName=profilesBrowserPanel, Path=Visibility}">
                     <Grid x:Name="profilesBrowserPanel" MinHeight="{Binding ActualHeight, ElementName=profilesBrowserScrollViewer}">
                         <Grid.RowDefinitions>
@@ -722,7 +732,8 @@
                         <RadioButton x:Name="settingsIntegrationsNav" Tag="Integrations" Click="SettingsCategory_Checked" GroupName="SettingsCategory" Content="{lex:Loc Strings:UI_090512D93FCC3C0D}" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" Checked="SettingsCategory_Checked" ToolTip="{lex:Loc Strings:UI_649D5C58D98A430C}" />
                         <RadioButton x:Name="settingsAdvancedNav" Tag="Advanced" Click="SettingsCategory_Checked" GroupName="SettingsCategory" Content="{lex:Loc Strings:UI_9F088DBEBD6C3C70}" IsChecked="False" Style="{DynamicResource BridgeSettingsCategoryStyle}" Checked="SettingsCategory_Checked" ToolTip="{lex:Loc Strings:UI_90AD95946D2D4248}" />
                     </WrapPanel>
-                    <ScrollViewer x:Name="settingsScrollViewer" Grid.Row="3" Style="{DynamicResource BridgeDropDownScrollViewerStyle}" CanContentScroll="False" Padding="0,0,8,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Background="{DynamicResource SurfaceBackgroundColor}">
+                    <ScrollViewer x:Name="settingsScrollViewer" Grid.Row="3" Style="{DynamicResource BridgePageScrollViewerStyle}"
+                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Background="{DynamicResource SurfaceBackgroundColor}">
                         <Grid x:Name="settingsPages" Margin="0,0,0,8" Grid.IsSharedSizeScope="True">
                             <Grid.Resources>
                                 <Thickness x:Key="spaceMargin" Left="0" Right="0" Bottom="14" Top="0" />
@@ -1031,6 +1042,25 @@
                                 </Border>
                                 <Border Style="{DynamicResource BridgeCardStyle}">
                                     <StackPanel>
+                                        <TextBlock Text="{lex:Loc Strings:BluetoothPlaybackTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
+                                        <TextBlock Text="{lex:Loc Strings:BluetoothPlaybackHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
+                                        <ComboBox x:Name="bluetoothPlaybackDepthCombo" MinWidth="240" MinHeight="34" HorizontalAlignment="Left"
+                                                  SelectedValuePath="Tag" SelectedValue="{Binding BluetoothPlaybackDepth, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{lex:Loc Strings:BluetoothPlaybackTitle}"
+                                                  AutomationProperties.HelpText="{lex:Loc Strings:BluetoothPlaybackHint}"
+                                                  ToolTip="{lex:Loc Strings:BluetoothPlaybackHint}">
+                                            <ComboBoxItem Tag="Auto" Content="{lex:Loc Strings:BluetoothPlaybackAuto}" />
+                                            <ComboBoxItem Tag="128" Content="{lex:Loc Strings:BluetoothPlayback128}" />
+                                            <ComboBoxItem Tag="96" Content="{lex:Loc Strings:BluetoothPlayback96}" />
+                                            <ComboBoxItem Tag="80" Content="{lex:Loc Strings:BluetoothPlayback80}" />
+                                            <ComboBoxItem Tag="64" Content="{lex:Loc Strings:BluetoothPlayback64}" />
+                                            <ComboBoxItem Tag="48" Content="{lex:Loc Strings:BluetoothPlayback48}" />
+                                            <ComboBoxItem Tag="32" Content="{lex:Loc Strings:BluetoothPlayback32}" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{DynamicResource BridgeCardStyle}">
+                                    <StackPanel>
                                         <TextBlock Text="{lex:Loc Strings:MultiplayerTitle}" Style="{DynamicResource BridgeSectionTitleStyle}" />
                                         <TextBlock Text="{lex:Loc Strings:MultiplayerHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}" />
                                         <CheckBox x:Name="multiplayerCk" Content="{lex:Loc Strings:RouteBySlot}" IsChecked="{Binding MultiplayerEnabled}" Margin="0" Style="{DynamicResource BridgeSettingsCheckBoxStyle}" />
@@ -1290,7 +1320,7 @@
                                             </ComboBox>
                                         </StackPanel>
                                         <WrapPanel>
-                                            <Button x:Name="checkUpdatesBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding SystemIntegrationEnabled}" Click="CheckUpdatesBtn_Click" HorizontalAlignment="Left" Content="{lex:Loc CheckUpdateNow}" VerticalAlignment="Center" />
+                                            <Button x:Name="checkUpdatesBtn" Margin="0,0,10,10" Style="{DynamicResource BridgeSecondaryButtonStyle}" IsEnabled="{Binding SystemIntegrationEnabled}" HorizontalAlignment="Left" Content="{lex:Loc CheckUpdateNow}" VerticalAlignment="Center" />
                                             <Button x:Name="checklogViewBtn" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ChecklogViewBtn_Click" Margin="0,0,10,10" HorizontalAlignment="Left" Content="{lex:Loc Changelog}" VerticalAlignment="Center" />
                                         </WrapPanel>
                                         <local:UpdateStorageControl x:Name="updateStorageControl" />
@@ -1495,8 +1525,38 @@
                                 <Button x:Name="clearStoredLogsBtn" Content="{lex:Loc Strings:UI_FF2E191E58860B73}" Margin="0,0,8,8"
                                         Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ClearStoredLogsBtn_Click"
                                         ToolTip="{lex:Loc Strings:UI_9E5957BB481FC103}" />
-                                <Button x:Name="viiperDebugHelpBtn" Content="{lex:Loc Strings:UI_0F1E5C07276841E3}" Margin="0,0,0,8"
-                                        Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}" Click="ViiperDebugHelpBtn_Click" />
+                                <Button x:Name="viiperDebugHelpBtn" Content="{lex:Loc Strings:UI_4A1C91F28ED61B90}" Margin="0,0,0,8"
+                                        Padding="10,7" Style="{DynamicResource BridgeSecondaryButtonStyle}"
+                                        AutomationProperties.Name="{lex:Loc Strings:UI_4A1C91F28ED61B90}" Click="CaptureToolsBtn_Click">
+                                    <Button.ContextMenu>
+                                        <ContextMenu Placement="Bottom">
+                                            <MenuItem Header="{lex:Loc Strings:UI_0F1E5C07276841E3}" Click="ViiperDebugHelpBtn_Click" />
+                                            <Separator />
+                                            <MenuItem x:Name="logPaletteMenuItem" Header="{lex:Loc Strings:LogColourPalette}"
+                                                      ToolTip="{lex:Loc Strings:LogPaletteLegend}" />
+                                            <Separator />
+                                            <MenuItem x:Name="hapticsTraceMenuItem" Header="{lex:Loc Strings:UI_CF2A2F722C8BA8AA}" Click="HapticsTraceBtn_Click" />
+                                            <MenuItem x:Name="hapticsPulseMenuItem" Header="{lex:Loc Strings:UI_C179563BCBDC7724}" Click="HapticsPulseBtn_Click" />
+                                            <MenuItem x:Name="hapticsExportMenuItem" Header="{lex:Loc Strings:UI_C45960A5D7E878D6}" Click="HapticsExportBtn_Click" IsEnabled="False" />
+                                            <Separator />
+                                            <MenuItem Header="{lex:Loc Strings:UI_6A0CC066D819E111}">
+                                                <MenuItem x:Name="hapticsWindowsMenuItem" Header="Start haptics and Windows timing (administrator)" Click="HapticsWindowsBtn_Click" />
+                                                <MenuItem x:Name="hapticsDepthMenuItem" Header="Bluetooth playback depth"
+                                                    ToolTip="Only while capturing. Changes the requested controller buffer. Smaller values may cause audio dropouts.">
+                                                    <MenuItem Header="Use Settings → Controllers" IsCheckable="True" IsChecked="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback128}" Tag="128" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback96}" Tag="96" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback80}" Tag="80" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback64}" Tag="64" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback48}" Tag="48" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                    <MenuItem Header="{lex:Loc Strings:BluetoothPlayback32}" Tag="32" IsCheckable="True" Click="HapticsDepth_Click" />
+                                                </MenuItem>
+                                                <MenuItem x:Name="hapticsBenchMenuItem" Header="Benchmark grip latency" Click="HapticsBench_Click"
+                                                    ToolTip="Leave one controller on a table. Runs three pulses per depth, repeats the baseline and saves comparison.csv. USB uses a single baseline." />
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </Button.ContextMenu>
+                                </Button>
                             </WrapPanel>
                             <WrapPanel Margin="0,4,0,4">
                                 <CheckBox x:Name="logVerboseCk" Content="{lex:Loc Strings:UI_982BB6C1FEFEFB62}" IsChecked="{Binding VerboseStartupLogging}"
@@ -1534,7 +1594,7 @@
                             </TextBlock>
                         </StackPanel>
                     </Border>
-                    <Grid x:Name="logFooter" DockPanel.Dock="Bottom" Margin="4,8">
+                    <Grid x:Name="logFooter" DockPanel.Dock="Bottom" Margin="0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -1556,21 +1616,27 @@
                                    ToolTip="{lex:Loc Strings:UI_B2384A767464BFDE}" />
                     </Grid>
                     <ListView x:Name="logListView" DockPanel.Dock="Top" ItemsSource="{Binding LogItems}" MouseDoubleClick="LogListView_MouseDoubleClick" Margin="0"
+                              Style="{DynamicResource LogListStyle}"
                               ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True"
                               VirtualizingPanel.VirtualizationMode="Recycling">
                         <ListView.View>
                             <GridView AllowsColumnReorder="False">
-                                <GridViewColumn Header="{lex:Loc Strings:UI_33B93476CF597A33}" Width="150">
+                                <GridViewColumn Width="Auto">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="{lex:Loc Strings:UI_33B93476CF597A33}" BorderThickness="0,0,1,0" />
+                                    </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
+                                            <TextBlock Margin="4,0" FontWeight="Normal" Foreground="{DynamicResource LogTimeBrush}" Text="{Binding Path=Datetime, StringFormat=\{0:G\}}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Header="{lex:Loc Strings:UI_CEC3A9B89B2E3913}" Width="800">
+                                <GridViewColumn Header="{lex:Loc Strings:UI_CEC3A9B89B2E3913}" Width="Auto">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding Path=Message}"/>
+                                            <theme:LogSyntaxText Margin="4,0" Message="{Binding Path=Message}"
+                                                                 SyntaxBrushes="{DynamicResource LogSyntaxBrushes}"
+                                                                 AutomationProperties.Name="{Binding Path=Message}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

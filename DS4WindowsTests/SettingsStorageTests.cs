@@ -29,6 +29,39 @@ public sealed class SettingsStorageTests
         Directory.Delete(resolved, true);
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void StartupCreatesOnlyTheSelectedFolderAndKeepsBothExistingCopies(bool portable)
+    {
+        var selected = portable ? SettingsFolder.Program : SettingsFolder.AppData;
+        string destination = storage.Root(selected);
+        string other = portable ? appData : program;
+        Directory.Delete(destination);
+        string original = Path.Combine(other, "Profiles.xml");
+        Put(other, "Profiles.xml");
+        byte[] before = File.ReadAllBytes(original);
+        Assert.IsTrue(storage.SelectForStartup(selected));
+        Assert.AreEqual(selected, storage.Selected);
+        string settings = Path.Combine(destination, "Profiles.xml");
+        Assert.IsTrue(File.Exists(settings));
+        File.WriteAllText(settings, "<Profile custom='saved' />");
+        Assert.IsFalse(storage.SelectForStartup(selected));
+        Assert.AreEqual("<Profile custom='saved' />", File.ReadAllText(settings));
+        CollectionAssert.AreEqual(before, File.ReadAllBytes(original));
+    }
+
+    [TestMethod]
+    public void StartupFailureKeepsThePreviousLocation()
+    {
+        storage.Remember(SettingsFolder.AppData);
+        Directory.Delete(program);
+        File.WriteAllText(program, "Occupied by a file");
+        Assert.ThrowsExactly<IOException>(() => storage.SelectForStartup(SettingsFolder.Program));
+        Assert.AreEqual(SettingsFolder.AppData, storage.Selected);
+        Assert.AreEqual("Occupied by a file", File.ReadAllText(program));
+    }
+
     private void Put(string directory, string relative, string text = "<DS4Windows><Name>Example</Name></DS4Windows>")
     {
         string path = Path.Combine(directory, relative);
@@ -69,7 +102,6 @@ public sealed class SettingsStorageTests
         Assert.IsFalse(storage.OverviewLayout.ShowAudioHaptics);
         Assert.IsFalse(storage.OverviewLayout.ShowGyro);
         Assert.IsFalse(storage.OverviewLayout.ShowControllerReadings);
-        Assert.IsFalse(storage.OverviewLayout.ShowButtonMappingAction);
         Assert.IsFalse(storage.OverviewLayout.ShowSpecialActionsAction);
         Assert.IsFalse(storage.OverviewLayout.ShowAxisConfigAction);
         storage.Remember(SettingsFolder.Program);
@@ -79,13 +111,26 @@ public sealed class SettingsStorageTests
             ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false,
             ShowGyroCalibrationAction = true, ShowDisconnectAction = false,
             ShowProfilePicker = true, ShowAudioHaptics = true, ShowGyro = true, ShowControllerReadings = true,
-            ShowButtonMappingAction = true, ShowSpecialActionsAction = true, ShowAxisConfigAction = true };
+            ShowSpecialActionsAction = true, ShowAxisConfigAction = true };
         storage.SetOverviewLayout(layout);
         storage.Remember(SettingsFolder.AppData);
 
         var reopened = new SettingsStorage(program, appData, preferences);
         Assert.AreEqual(layout, reopened.OverviewLayout);
         Assert.AreEqual(SettingsFolder.AppData, reopened.Selected);
+    }
+
+    [TestMethod]
+    public void ObsoleteMappingShortcutIsIgnoredWithoutChangingOtherFooterPreferences()
+    {
+        storage.SetOverviewLayout(new());
+        var file = Directory.GetFiles(preferences, "overview-layout.json", SearchOption.AllDirectories).Single();
+        File.WriteAllText(file, """{"ShowButtonMappingAction":true,"ShowEditProfileAction":false,"ShowSpecialActionsAction":true}""");
+        var layout = storage.OverviewLayout;
+        Assert.IsFalse(layout.ShowEditProfileAction);
+        Assert.IsTrue(layout.ShowSpecialActionsAction);
+        storage.SetOverviewLayout(layout);
+        Assert.IsFalse(File.ReadAllText(file).Contains("ShowButtonMappingAction"));
     }
 
     [TestMethod]

@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Mégse</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>A hordozható vezérlőlaborban nem lehet frissítéseket keresni.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Frissítés keresése most</value>
   </data>
@@ -754,7 +760,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Anti-halott zóna</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axiális</value>
+    <value>Tengelyenkénti</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axiális konfiguráció</value>
@@ -787,7 +793,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>Kattintson ide</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>lineáris</value>
+    <value>Lineáris</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max kimenet</value>
@@ -808,7 +814,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>négyszög</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Rádió</value>
+    <value>Sugárirányú</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>érzékenység</value>
@@ -1185,6 +1191,30 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Folder program</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Mentési hely kiválasztása</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>A profilok és beállítások mentése ehhez a Windows-fiókhoz.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>A profilok és beállítások mentése a DS4Windows mappájába a hordozható használathoz.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Mindkét mappa tartalmaz beállításokat. Válassza ki, melyiket szeretné használni. A másik mappa változatlan marad.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>A mentési helyet később a Profilok → Beállítások &amp; profilok menüpontban módosíthatja.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Ajánlott</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program mappája</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>A DS4Windows nem tud fájlokat menteni ebbe a mappába.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Azok számára, akik a rendszeres telepítést részesítik előnyben. beállítások mentve %appdata%\DS4Windows</value>
   </data>
@@ -1327,7 +1357,7 @@ A változások a kontroller csatlakoztatásakor lépnek életbe.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Személyi</value>
+    <value>Egyéni</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuális vezérlő támogatás</value>
@@ -6984,6 +7014,18 @@ A háttérben: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>A(z) {0} inicializálása…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>A DS4Windows le van állítva</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>A vezérlők DS4Windows-on keresztüli használatához válaszd a jobb alsó sarokban a(z) {0} gombot.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 keresése Bluetooth-on</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Switch 2 Pro, Joy-Con 2 és GameCube kontrollerek keresése. Az alkalmazáshoz állítsa le, majd indítsa el a DS4Windows programot.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>A Switch 2 Bluetooth-keresése le van tiltva az eszközbeállításokban.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>A Bluetooth ki van kapcsolva. A kereséshez kapcsolja be.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube-vezérlő támogatása</value>
   </data>
@@ -6997,6 +7039,9 @@ A háttérben: </value>
     <value>Szerkesztés a listában</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>A vezérlő mikrofonjának továbbítása a Windowsba</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>A DS4Windows továbbítja a vezérlő mikrofonjának hangját a Windowsnak.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>A vezérlő mikrofonhangjának továbbítása engedélyezve van, de jelenleg nem történik hangátvitel.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>A hang továbbítása a vezérlőre engedélyezve van.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>A DS4Windows mikrofon végpontja Windows formátumban nyílik meg.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>A közvetlen USB-használathoz válassza ki a fizikai DualSense mikrofont a Windows Hangbeállítások beállítása alatt.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>A Windows négy csatornát használ az USB DualSense hangzáshoz. Az első csatornák hangot hordoznak, a hátsó csatornák pedig natív haptikát hordoznak.</value></data>
@@ -7286,4 +7331,54 @@ A háttérben: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Legrövidebb impulzus (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Lecsengés (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Gyenge ütés tesztelése</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth-késleltetés</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>A számok a puffer szintjét jelzik, mértékegység nélkül. Az alacsonyabb értékek csökkentik a hang és a rezgés késleltetését, de kimaradásokat okozhatnak. Automatikus módban minden vezérlő 64-es értékről indul. Hangátvitel közben az érték a játék szüneteltetésekor sem csökken 64 alá. Ha akadozik a hang, próbáld ki a 80-as értéket.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automatikus (ajánlott)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Legnagyobb puffer)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Nagyobb puffer)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Ha akadozik a hang)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Kiegyensúlyozott)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Kis késleltetés)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (A hang akadozhat)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Rögzítési eszközök ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Rezgésrögzítés indítása</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Rezgésrögzítés mentése</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Időzített rezgésimpulzusok rögzítése</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Diagnosztika exportálása ZIP-be</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Speciális diagnosztika</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Rezgés</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Csatlakoztass egy DualSense vagy DualSense Edge vezérlőt, majd válaszd a DualSense vagy DualSense Edge emulációt. Indítsd el a rögzítést, játssz legfeljebb 60 másodpercig, majd mentsd a felvételt. Az impulzusteszthez tedd a vezérlőt sík felületre. Megosztás előtt ellenőrizd a ZIP-fájlt.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Függőleges rásegítés</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Félig felfelé vagy lefelé kitérítve a kar már kiszűri az apró oldalmozgásokat. Teljes kitérésnél próbáld ki a 20% értéket. A 0% kikapcsolja.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Válaszd ki a kar válaszát. A lineáris görbe megtartja a jelenlegi választ.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>A négy érték módosításához vagy a görbeszerkesztő megnyitásához válaszd az Egyéni lehetőséget.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Az Egyéni beállítással közvetlenül és pontosabban számítható ki a görbe.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Növeli az átlós tartományt. A nagyobb érték jobban megőrzi a köralakot.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Kiszűri a kar visszacsapódását elengedéskor. Add meg a középponton át megtett legkisebb távolságot.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Add meg a visszacsapódás észlelési idejét ezredmásodpercben.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>A sugárirányú holtzóna közös. A tengelyenkénti módban az X és az Y külön állítható.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Kiszűri a középpont körüli apró mozgásokat a sodródás ellen.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Add meg a maximális kimenethez szükséges kitérést.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Állítsd a függőleges mozgást a vízszintestől függetlenül.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>A kar mozgásának szorzója. Az 1 változatlanul hagyja a mozgást.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>A kar gyors kifelé mozgatásakor felgyorsítja a mutatót.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Add meg a legnagyobb gyorsításhoz szükséges kitérést.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Add meg a gyorsítás kezdőpontját.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Állítsd be a többletsebesség lecsengési idejét.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Add meg a kezdő sebességszorzót.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Igazítsd a teljes fordulatot a játék egérérzékenységéhez.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Add meg a gyors fordulathoz szükséges kitérést.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Add meg a gyors fordulat időtartamát.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Figyelmen kívül hagyja az apró szögváltozásokat forduláskor.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Válaszd ki, mi történjen, amikor a kontrollert felfelé, lefelé, balra vagy jobbra döntöd.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Napló színpalettája</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>A napló a kontrasztos megjelenítés színeit használja</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Normál</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>A minták az idő, az állapot, a tájékoztatások és a fontos üzenetek színeit mutatják. A paletták a neveket és értékeket is kiemelik. Normál módban, a másolt szövegben és a naplófájlokban nincs kiemelés.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Gombok elsőbbsége</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Ha mindkét gombot nyomva tartod, csak a korábban lenyomott aktív. Engedd fel a másik használatához. Egyidejű lenyomáskor az alábbi első gomb élvez elsőbbséget.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Gombok elsőbbségének engedélyezése ehhez a profilhoz</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Első gomb</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Második gomb</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Csak a fizikai gombnyomásokra érvényes. A más gombokkal indított makrókat nem érinti.</value></data>
 </root>

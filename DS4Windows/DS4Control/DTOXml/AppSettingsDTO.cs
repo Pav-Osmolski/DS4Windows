@@ -149,6 +149,16 @@ namespace DS4WinWPF.DS4Control.DTOXml
             set => ExtraMotionPort = int.TryParse(value, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
         }
 
+        [XmlElement("BluetoothPlaybackDepth")]
+        public string BluetoothPlaybackDepthString
+        {
+            get => DS4Windows.InputDevices.DualSenseBluetoothPlayout.Format(BluetoothPlaybackDepth);
+            set => BluetoothPlaybackDepth = DS4Windows.InputDevices.DualSenseBluetoothPlayout.Parse(value);
+        }
+
+        [XmlIgnore]
+        public byte BluetoothPlaybackDepth { get; private set; }
+
         [XmlElement("SkipDelayedControllerMedia")]
         public string SkipDelayedControllerMediaString
         {
@@ -672,6 +682,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
         public bool ShowTooltips { get; set; } = true;
         public double SidebarIconHue { get; set; }
+        public LogPaletteSettings LogPalettes { get; set; } = new();
         private string appAccent = "Theme";
         public string AppAccent
         {
@@ -1081,6 +1092,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             MultiplayerSecond = source.multiplayerSecond;
             ExtraMotionServer = source.extraMotionServer;
             ExtraMotionPort = source.extraMotionPort;
+            BluetoothPlaybackDepth = source.bluetoothPlaybackDepth;
             SkipDelayedControllerMedia = source.skipDelayedControllerMedia;
             GameBarBluetoothInputRecovery = source.gameBarBluetoothInputRecovery;
             ReclaimSteamInput = source.reclaimSteamInput;
@@ -1141,6 +1153,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             BatteryAlerts = source.batteryAlerts?.Clone() ?? new();
             AppTheme = source.useCurrentTheme;
             AppAccent = source.appAccent;
+            LogPalettes = source.logPalettes with { };
             UseOSCServer = source.useOSCServ;
             OSCServerPort = source.oscServPort;
             InterpretingOscMonitoring = source.interpretingOscMonitoring;
@@ -1168,6 +1181,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             DeviceOptions = new InputDeviceOptions()
             {
                 AutomaticallyEnableControllerSupport = source.deviceOptions.AutomaticallyEnableControllerSupport,
+                Switch2BluetoothDiscoveryEnabled = source.deviceOptions.Switch2BluetoothDiscoveryEnabled,
                 BluetoothIdleShutdown = source.deviceOptions.BluetoothIdleShutdown,
                 ManuallyDisabledSupport = source.deviceOptions.ManuallyDisabledSupport,
                 DS4SupportSettings = new DS4SupportSettingsGroup()
@@ -1223,6 +1237,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.multiplayerSecond = MultiplayerSecond;
             destination.extraMotionServer = ExtraMotionServer;
             destination.extraMotionPort = ExtraMotionPort;
+            destination.bluetoothPlaybackDepth = BluetoothPlaybackDepth;
             destination.skipDelayedControllerMedia = SkipDelayedControllerMedia;
             destination.gameBarBluetoothInputRecovery = GameBarBluetoothInputRecovery;
             destination.reclaimSteamInput = ReclaimSteamInput;
@@ -1285,6 +1300,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.batteryAlerts = BatteryAlerts?.Clone() ?? new();
             destination.useCurrentTheme = AppTheme;
             destination.appAccent = AppAccent;
+            destination.logPalettes = (LogPalettes ?? new()) with { };
             destination.useOSCServ = UseOSCServer;
             destination.oscServPort = OSCServerPort;
             destination.interpretingOscMonitoring = InterpretingOscMonitoring;
@@ -1327,6 +1343,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
 
             destination.deviceOptions.DS4DeviceOpts.Enabled = DeviceOptions.DS4SupportSettings.Enabled;
             destination.deviceOptions.AutomaticallyEnableControllerSupport = DeviceOptions.AutomaticallyEnableControllerSupport;
+            destination.deviceOptions.Switch2BluetoothDiscoveryEnabled = DeviceOptions.Switch2BluetoothDiscoveryEnabled;
             destination.deviceOptions.BluetoothIdleShutdown = DeviceOptions.BluetoothIdleShutdown;
             destination.deviceOptions.ManuallyDisabledSupport = DeviceOptions.ManuallyDisabledSupport < 0
                 ? (int)DeviceOptions.GetLegacyExplicitOptOuts()
@@ -1390,6 +1407,7 @@ namespace DS4WinWPF.DS4Control.DTOXml
     public class InputDeviceOptions
     {
         public bool AutomaticallyEnableControllerSupport { get; set; }
+        public bool Switch2BluetoothDiscoveryEnabled { get; set; }
 
         internal BluetoothIdleShutdownPreference BluetoothIdleShutdown { get; set; } = new();
 

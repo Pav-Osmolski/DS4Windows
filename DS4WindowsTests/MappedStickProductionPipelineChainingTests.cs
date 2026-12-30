@@ -9,6 +9,59 @@ public sealed class MappedStickProductionPipelineChainingTests
     private const int Slot = Global.TEST_PROFILE_INDEX;
 
     [TestMethod]
+    [DataRow(false, false)]
+    [DataRow(true, false)]
+    [DataRow(false, true)]
+    [DataRow(true, true)]
+    public void VerticalAssistUsesCalibratedInputAndOnlyChangesTheSelectedStickX(bool axial, bool right)
+    {
+        using var profile = new IsolatedProfile();
+        Global.LSModInfo[Slot] = Noop(axial);
+        Global.RSModInfo[Slot] = Noop(axial);
+        var mod = right ? Global.RSModInfo[Slot] : Global.LSModInfo[Slot];
+        mod.xAxisDeadInfo.antiDeadZone = mod.antiDeadZone = 20;
+        Global.SquStickInfo[Slot].lsMode = Global.SquStickInfo[Slot].rsMode = true;
+        Global.setLsOutCurveMode(Slot, 4);
+        Global.setRsOutCurveMode(Slot, 4);
+        var stick = (right ? Global.RSOutputSettings : Global.LSOutputSettings)[Slot];
+        var original = stick.mode;
+        DS4State Map(byte x, byte y) => Mapping.SetCurveAndDeadzone(Slot,
+            new DS4State { LX = x, RX = x, LY = y, RY = y }, new DS4State(), profile.Owner);
+        try
+        {
+            foreach (byte y in new byte[] { 0, 255 })
+            foreach (byte x in new byte[] { 110, 146 })
+            {
+                stick.mode = StickMode.Controls;
+                mod.VerticalAssist = 0;
+                var baseline = Map(x, y);
+                Assert.AreNotEqual(128, right ? baseline.RX : baseline.LX);
+                mod.VerticalAssist = 20;
+                var assisted = Map(x, y);
+                if (right) baseline.RX = 128;
+                else baseline.LX = 128;
+                Assert.AreEqual(baseline.LXAxis, assisted.LXAxis);
+                Assert.AreEqual(baseline.RXAxis, assisted.RXAxis);
+                Assert.AreEqual(baseline.LYAxis, assisted.LYAxis);
+                Assert.AreEqual(baseline.RYAxis, assisted.RYAxis);
+                Assert.AreEqual(baseline.OutputLSOuter, assisted.OutputLSOuter);
+                Assert.AreEqual(baseline.OutputRSOuter, assisted.OutputRSOuter);
+                foreach (var type in Enum.GetValues<ViiperVirtualDeviceType>())
+                    CollectionAssert.AreEqual(ViiperStatePacketBuilder.Build(type, baseline, -1),
+                        ViiperStatePacketBuilder.Build(type, assisted, -1), type.ToString());
+
+                foreach (var mode in new[] { StickMode.FlickStick, StickMode.None })
+                {
+                    stick.mode = mode;
+                    var bypassed = Map(x, y);
+                    Assert.AreNotEqual(128, right ? bypassed.RX : bypassed.LX);
+                }
+            }
+        }
+        finally { stick.mode = original; }
+    }
+
+    [TestMethod]
     [DataRow(false, 2, 5, true)]
     [DataRow(true, 2, 5, true)]
     [DataRow(false, 6, 3, true)]

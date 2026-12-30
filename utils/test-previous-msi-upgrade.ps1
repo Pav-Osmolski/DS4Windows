@@ -60,6 +60,8 @@ if (-not (Test-AtOrBelow $NewMsi $workspaceRoot) -and
 }
 $installRoot = Assert-LocalPath (Join-Path $env:ProgramFiles 'DS4Windows')
 $installedApp = Join-Path $installRoot 'DS4Windows.exe'
+$rootDll = Join-Path $installRoot 'DS4Windows.dll'
+$runtimeDll = Join-Path $installRoot 'Runtime\DS4Windows.dll'
 $upgradeCode = '{65E808E3-D35A-4825-AE11-8D9415F16446}'
 $oldVersion = '5.0.5.5'
 $newVersion = $ExpectedVersion
@@ -247,7 +249,7 @@ function Inspect-Msi([string]$Path, [string]$ExpectedVersion) {
         if ($installer) { [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($installer) }
     }
 }
-function Assert-Installed([string]$ProductCode, [string]$Version) {
+function Assert-Installed([string]$ProductCode, [string]$Version, [switch]$Previous) {
     $products = @([Ds4HostedMsiInventory]::Related($upgradeCode))
     if ($products.Count -ne 1 -or $products[0] -ine $ProductCode) {
         throw 'Upgrade did not leave exactly the expected MSI registration.'
@@ -255,6 +257,16 @@ function Assert-Installed([string]$ProductCode, [string]$Version) {
     if (-not (Test-Path -LiteralPath $installedApp -PathType Leaf) -or
         [Diagnostics.FileVersionInfo]::GetVersionInfo($installedApp).FileVersion -cne $Version) {
         throw "Installed application file version is not $Version."
+    }
+    # Both pinned baselines install the application DLL beside the launcher.
+    # Upgrade and repair must leave only the current copy under Runtime.
+    $expectedDll, $unexpectedDll = if ($Previous) { $rootDll, $runtimeDll } else { $runtimeDll, $rootDll }
+    if (Test-Path -LiteralPath $unexpectedDll) {
+        throw "Unexpected application DLL for $Version at '$unexpectedDll'."
+    }
+    if (-not (Test-Path -LiteralPath $expectedDll -PathType Leaf) -or
+        [Diagnostics.FileVersionInfo]::GetVersionInfo($expectedDll).FileVersion -cne $Version) {
+        throw "Expected application DLL version $Version at '$expectedDll'."
     }
     Assert-NoRuntimeProcesses
 }
@@ -295,7 +307,7 @@ try {
 
     [void]$script:InstalledCodes.Add($oldIdentity.ProductCode)
     Invoke-Msi "/i `"$oldMsi`"" '01-install-previous'
-    Assert-Installed $oldIdentity.ProductCode $oldVersion
+    Assert-Installed $oldIdentity.ProductCode $oldVersion -Previous
     foreach ($profileRoot in @((Join-Path $installRoot 'Profiles'),
         (Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'DS4Windows\Profiles'))) {
         $profileRoot = Assert-LocalPath $profileRoot
@@ -314,8 +326,9 @@ try {
     Assert-Sentinels
     Invoke-Msi "/x $($newIdentity.ProductCode)" '04-uninstall-current'
     if (@([Ds4HostedMsiInventory]::Related($upgradeCode)).Count -ne 0 -or
-        (Test-Path -LiteralPath $installedApp)) {
-        throw 'Uninstall retained a package registration or application keypath.'
+        (Test-Path -LiteralPath $installedApp) -or
+        (Test-Path -LiteralPath $rootDll) -or (Test-Path -LiteralPath $runtimeDll)) {
+        throw 'Uninstall retained a package registration, application executable or DLL.'
     }
     Assert-Sentinels
     Assert-NoRuntimeProcesses

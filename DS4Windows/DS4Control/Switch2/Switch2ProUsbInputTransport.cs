@@ -441,7 +441,7 @@ public readonly struct Switch2ProUsbReadClaim :
 }
 
 /// <summary>
-/// Owns one exact 057E:2069/bcd0201 MI_00+MI_01 read-only USB lifetime.
+/// Owns one exact 057E:2069 (REV_0101 or REV_0201) MI_00+MI_01 read-only USB lifetime.
 /// Construction performs discovery admission before opening a native lease.
 /// Reads are single-owner and generation fenced. Stop, budgeted native-
 /// quiescence waiting, and disposal are explicit; this type starts no thread and performs no

@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Проверка обновлений недоступна в портативной лаборатории контроллеров.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Проверка обновлений</value>
   </data>
@@ -694,7 +700,7 @@
     <value>Флик стик</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Линейный</value>
+    <value>Линейная</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Максимальный выход</value>
@@ -715,7 +721,7 @@
     <value>Квадратный</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Радиация</value>
+    <value>Радиальная</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Чувствительность</value>
@@ -1092,6 +1098,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>Программа фольги</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Выберите место сохранения</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Сохраняйте профили и настройки для этой учётной записи Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Храните профили и настройки в папке DS4Windows, чтобы переносить их вместе с программой.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>В обеих папках есть настройки. Выберите, какую папку использовать. Вторая папка останется без изменений.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Позже место сохранения можно изменить в разделе «Профили → Настройки и профили».</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Рекомендуется</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Папка программы</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows не может сохранять файлы в этой папке.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Для тех, кто предпочитает обычную установку. Настройки сохраняются по пути %appdata%\DS4Windows</value>
   </data>
@@ -1367,7 +1397,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Костюм</value>
+    <value>Пользовательская</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Поддержка виртуальных контроллеров</value>
@@ -7024,6 +7054,18 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Инициализация устройства {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows остановлена</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Нажмите «{0}» в правом нижнем углу, чтобы использовать контроллеры через DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Поиск Switch 2 по Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Искать контроллеры Switch 2 Pro, Joy-Con 2 и GameCube. Для применения остановите и запустите DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Поиск Switch 2 по Bluetooth отключён в параметрах устройств.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth выключен. Включите его, чтобы начать поиск.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Поддержка контроллера GameCube</value>
   </data>
@@ -7037,6 +7079,9 @@
     <value>Редактировать в списке</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Передавать звук с микрофона геймпада в Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows передаёт звук с микрофона этого контроллера в Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Передача звука с микрофона контроллера включена, но сейчас звук не передаётся.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Потоковая передача звука на контроллер включена.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Конечная точка микрофона DS4Windows открывается в Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Для прямого использования USB выберите физический микрофон DualSense в разделе Ввод в настройках звука Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows использует четыре канала для звука USB DualSense. Передние каналы несут звук, а задние каналы несут врожденные хаптики.</value></data>
@@ -7326,4 +7371,54 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Минимальный импульс (мс)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Затухание (мс)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Проверить слабый удар</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Задержка Bluetooth на DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Числа обозначают уровень буферизации и не имеют единицы измерения. Меньшие значения сокращают задержку звука и вибрации, но могут вызвать перебои. В автоматическом режиме начальное значение для каждого контроллера равно 64. При передаче звука оно не опускается ниже 64, даже когда игра на паузе. Если звук прерывается, попробуйте 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Авто (рекомендуется)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Максимальный буфер)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Увеличенный буфер)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (При перебоях звука)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Баланс)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Низкая задержка)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Возможны прерывания звука)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Инструменты записи ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Начать запись вибрации</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Сохранить запись вибрации</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Записать серию импульсов вибрации</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Экспорт диагностики в ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Расширенная диагностика</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Вибрация</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Подключите один DualSense или DualSense Edge и выберите эмуляцию DualSense или DualSense Edge. Начните запись, играйте до 60 секунд и сохраните данные. Для проверки импульсов положите контроллер на ровную поверхность. Проверьте ZIP перед отправкой.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Помощь по вертикали</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>После половины хода вверх или вниз небольшие отклонения вбок игнорируются. Начните с 20% при полном наклоне. 0% отключает помощь.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Выберите отклик стика. Линейная кривая сохраняет текущий отклик.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Выберите «Пользовательская», чтобы изменить четыре значения или открыть редактор кривой.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Выберите «Пользовательская» для более точного прямого расчёта кривой.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Расширяет диапазон по диагонали. Чем выше значение, тем ближе форма к кругу.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Подавляет отскок при отпускании стика. Задайте минимальное расстояние через центр.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Задайте интервал обнаружения отскока в миллисекундах.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Радиальная мёртвая зона общая. Осевая позволяет настроить X и Y отдельно.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Игнорирует движения вблизи центра, чтобы предотвратить дрейф.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Задайте отклонение для максимального выхода.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Настройте вертикальное движение независимо от горизонтального.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Множитель движения стика. При 1 движение не меняется.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Ускоряет указатель при резком движении стика от центра.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Задайте отклонение для максимального ускорения.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Задайте отклонение для начала ускорения.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Задайте время спада дополнительной скорости.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Задайте множитель скорости в начале ускорения.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Согласуйте полный оборот с чувствительностью мыши в игре.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Задайте отклонение для быстрого поворота.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Задайте длительность быстрого поворота.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Игнорирует небольшие изменения угла при повороте.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Выберите действия при наклоне контроллера вверх, вниз, влево или вправо.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Палитра журнала</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Журнал использует цвета высокой контрастности</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Стандартная</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Образцы показывают цвета времени, состояния, уведомлений и важных сообщений. Палитры также выделяют имена и значения. В режиме «Стандартная», в скопированном тексте и в файлах журнала подсветки нет.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Приоритет кнопок</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Если удерживать обе кнопки, сработает только та, которую нажали первой. Отпустите её, чтобы задействовать другую. При одновременном нажатии приоритет у первой кнопки в списке ниже.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Включить приоритет кнопок для этого профиля</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Первая кнопка</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Вторая кнопка</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Правило действует только для физических нажатий. Макросы, запущенные другими кнопками, работают как обычно.</value></data>
 </root>

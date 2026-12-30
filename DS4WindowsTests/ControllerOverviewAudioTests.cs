@@ -17,6 +17,49 @@ namespace DS4WindowsTests;
 [DoNotParallelize]
 public sealed class ControllerOverviewAudioTests
 {
+    [TestMethod]
+    [DataRow(InputDeviceType.DualSense, ConnectionType.BT, 0x0CE6, true, true)]
+    [DataRow(InputDeviceType.DualSense, ConnectionType.USB, 0x0CE6, true, true)]
+    [DataRow(InputDeviceType.DualSense, ConnectionType.BT, 0x0DF2, true, true)]
+    [DataRow(InputDeviceType.DualSense, ConnectionType.USB, 0x0DF2, true, true)]
+    [DataRow(InputDeviceType.DS4, ConnectionType.BT, 0x09CC, true, true)]
+    [DataRow(InputDeviceType.DS4, ConnectionType.USB, 0x09CC, true, false)]
+    [DataRow(InputDeviceType.Switch2Pro, ConnectionType.BT, 0, false, false)]
+    public void IdleAudioIndicatorsFollowThePhysicalControllerAndItsProfile(
+        InputDeviceType type, ConnectionType connection, int pid, bool mic, bool speaker)
+    {
+        var device = new PhysicalDevice(type, connection, pid != 0, (ushort)pid);
+        var hub = (ControlService)RuntimeHelpers.GetUninitializedObject(typeof(ControlService));
+        hub.DS4Controllers = new DS4Device[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        hub.DS4Controllers[0] = device;
+        hub.running = true;
+        var card = Model(device).SelectedController;
+        bool oldMic = Global.DualSenseEnableMicrophonePassthrough[0];
+        bool oldSpeaker = Global.DualSenseEnableSpeakerOutput[0];
+        try
+        {
+            foreach (bool enabled in new[] { true, false })
+            foreach (bool stream in new[] { true, false })
+            {
+                Global.DualSenseEnableMicrophonePassthrough[0] = enabled;
+                Global.DualSenseEnableSpeakerOutput[0] = stream;
+                card.RefreshAudioIndicators(hub);
+                Assert.AreEqual(mic && enabled, card.MicrophoneEnabled);
+                Assert.IsFalse(card.MicrophoneForwarding);
+                Assert.AreEqual(speaker && stream, card.SpeakerStreaming);
+            }
+            card.UpdateAudioIndicators(true, true, true);
+            hub.DS4Controllers[0] = null;
+            card.RefreshAudioIndicators(hub);
+            Assert.IsFalse(card.MicrophoneEnabled || card.MicrophoneForwarding || card.SpeakerStreaming);
+        }
+        finally
+        {
+            Global.DualSenseEnableMicrophonePassthrough[0] = oldMic;
+            Global.DualSenseEnableSpeakerOutput[0] = oldSpeaker;
+        }
+    }
+
     internal static MainWindowsViewModel JoystickOverviewModel() =>
         Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.USB));
 
@@ -266,13 +309,14 @@ public sealed class ControllerOverviewAudioTests
         {
             ShowGyro = true,
             ShowControllerReadings = true,
-            ShowButtonMappingAction = true,
             ShowSpecialActionsAction = true,
             ShowAxisConfigAction = true
         };
         ThemeConsistencyValidation.Layout(overview, 1280, 950);
         Assert.AreEqual(footerHeight, footer.ActualHeight, 0.1);
-        Assert.AreEqual(originalButtons.Count + 3,
+        Assert.IsFalse(footer.Children.OfType<Button>().Any(button => button.Tag as string == "1"));
+        Assert.IsNull(new OverviewHeaderActionsControl().FindName("showButtonMappingAction"));
+        Assert.AreEqual(originalButtons.Count + 2,
             footer.Children.OfType<Button>().Count(button => button.Visibility == Visibility.Visible));
         foreach (var (button, size) in originalButtons)
             Assert.AreEqual(size, button.RenderSize);
@@ -506,6 +550,58 @@ public sealed class ControllerOverviewAudioTests
 
     // Called on the existing theme test's STA. There can be only one WPF
     // Application per process, so do not create a competing test app/window.
+    internal static void RenderMicrophoneIndicators(AppThemeChoice theme, FrameworkElement connection,
+        string directory, List<string> images)
+    {
+        var controller = new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.BT, sony: true);
+        var model = Model(controller, "Default");
+        model.SelectedController.UpdateAudioIndicators(true, false, true);
+        var overview = new ControllerOverviewControl { DataContext = model };
+        overview.Layout = overview.Layout with { ShowLevels = true, ShowWindowsAudioOutput = true };
+        overview.SetResourceReference(Control.ForegroundProperty, "ForegroundColor");
+        ThemeConsistencyValidation.Layout(overview, 1100, 950);
+        overview.ApplyWindowsAudioOutput(new("Speakers (Focusrite USB Audio)", 0, -1));
+        overview.UpdateLayout();
+        var badge = (Border)overview.FindName("overviewMicrophoneBadge");
+        var portrait = (Border)overview.FindName("overviewControllerPortrait");
+        var levels = (Border)overview.FindName("overviewLevelsCard");
+        Assert.AreEqual(Visibility.Visible, badge.Visibility);
+        Assert.IsTrue(levels.ActualWidth > 0);
+        var idlePortrait = new RenderTargetBitmap(208, 132, 192, 192, PixelFormats.Pbgra32);
+        idlePortrait.Render((Visual)portrait.Parent);
+        model.SelectedController.UpdateAudioIndicators(true, true, true);
+        overview.UpdateLayout();
+        var charge = new StackPanel { Orientation = Orientation.Horizontal };
+        foreach (var level in new[] { 9, 50, 100 })
+            charge.Children.Add(new ControllerBattery { Indicator = new(level, true), DisplayText = $"{level}%+",
+                Margin = new Thickness(0, 0, 8, 0) });
+        ThemeConsistencyValidation.Layout(charge, 260, 20);
+        var preview = new DrawingVisual();
+        using (var drawing = preview.RenderOpen())
+        {
+            drawing.DrawRectangle((Brush)Application.Current.FindResource("CardBackgroundColor"), null, new Rect(0, 0, 500, 154));
+            void Draw(Visual visual, Rect rect, double x, double y)
+            {
+                var brush = new VisualBrush(visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = rect };
+                drawing.DrawRectangle(brush, null, new Rect(x, y, rect.Width, rect.Height));
+            }
+            drawing.DrawImage(idlePortrait, new Rect(8, 8, 104, 66));
+            Draw((Visual)portrait.Parent, new Rect(0, 0, 104, 66), 118, 8);
+            var gallery = connection;
+            while (VisualTreeHelper.GetParent(gallery) is FrameworkElement parent) gallery = parent;
+            Draw(gallery, new Rect(connection.TranslatePoint(new Point(), gallery), new Size(185, 19)), 238, 15);
+            Draw(charge, new Rect(0, 0, 260, 20), 238, 48);
+            Draw(levels, new Rect(0, 0, 374, 62), 8, 84);
+        }
+        var bitmap = new RenderTargetBitmap(1000, 308, 192, 192, PixelFormats.Pbgra32);
+        bitmap.Render(preview);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(bitmap));
+        string path = Path.Combine(directory, $"microphone-indicators-{theme}.png");
+        using (var stream = File.Create(path)) png.Save(stream);
+        images.Add(path);
+    }
+
     internal static void ValidateRenderedOverview(ControllerOverviewControl overview,
         string resultsDirectory, List<string> renderedFiles)
     {
@@ -533,6 +629,56 @@ public sealed class ControllerOverviewAudioTests
             };
             themedOverview.DataContext = Model(protectedController);
             ThemeConsistencyValidation.Layout(themedOverview, 1100, 950);
+            var portrait = (Border)themedOverview.FindName("overviewControllerPortrait");
+            var badge = (Border)themedOverview.FindName("overviewMicrophoneBadge");
+            var microphoneIcon = (Image)themedOverview.FindName("overviewMicrophoneIndicator");
+            var controller = ((MainWindowsViewModel)themedOverview.DataContext).SelectedController;
+            Assert.AreEqual(Visibility.Collapsed, badge.Visibility);
+            var originalSize = portrait.RenderSize;
+            var speakerBadge = (Border)themedOverview.FindName("overviewSpeakerBadge");
+            var speakerIcon = (Image)themedOverview.FindName("overviewSpeakerIndicator");
+            Assert.AreEqual(Visibility.Collapsed, speakerBadge.Visibility);
+            controller.UpdateAudioIndicators(true, false, true);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Visible, badge.Visibility);
+            Assert.AreEqual(Visibility.Visible, speakerBadge.Visibility);
+            Assert.IsInstanceOfType<DrawingImage>(speakerIcon.Source);
+            Assert.AreEqual(3d, speakerBadge.TranslatePoint(new Point(), portrait).X, 0.1);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(speakerIcon.ToolTip as string));
+            Assert.AreEqual(speakerIcon.ToolTip, System.Windows.Automation.AutomationProperties.GetName(speakerIcon));
+            var idleIcon = microphoneIcon.Source;
+            var idleName = System.Windows.Automation.AutomationProperties.GetName(microphoneIcon);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(idleName));
+            Assert.AreEqual(microphoneIcon.ToolTip, idleName);
+            controller.UpdateAudioIndicators(true, true, true);
+            themedOverview.UpdateLayout();
+            Assert.AreNotSame(idleIcon, microphoneIcon.Source);
+            Assert.AreNotEqual(idleName, microphoneIcon.ToolTip);
+            Assert.AreEqual(Visibility.Visible, badge.Visibility);
+            Assert.IsInstanceOfType<DrawingImage>(microphoneIcon.Source);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(microphoneIcon)));
+            Assert.AreEqual(microphoneIcon.ToolTip, System.Windows.Automation.AutomationProperties.GetName(microphoneIcon));
+            Assert.AreEqual(originalSize, portrait.RenderSize);
+            var badgeOrigin = badge.TranslatePoint(new Point(), portrait);
+            Assert.AreEqual(3d, badgeOrigin.Y, 0.1);
+            Assert.AreEqual(3d, portrait.ActualWidth - badgeOrigin.X - badge.ActualWidth, 0.1);
+            controller.UpdateAudioIndicators(true, false, false);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Visible, badge.Visibility);
+            Assert.AreEqual(Visibility.Collapsed, speakerBadge.Visibility);
+            Assert.AreEqual(idleName, microphoneIcon.ToolTip);
+            Assert.AreSame(idleIcon, microphoneIcon.Source);
+            Assert.AreEqual(badgeOrigin, badge.TranslatePoint(new Point(), portrait));
+            controller.UpdateAudioIndicators(false, false, true);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Collapsed, badge.Visibility);
+            Assert.AreEqual(Visibility.Visible, speakerBadge.Visibility);
+            controller.UpdateAudioIndicators(false, false, false);
+            themedOverview.UpdateLayout();
+            Assert.AreEqual(Visibility.Collapsed, speakerBadge.Visibility);
+            Assert.IsInstanceOfType<DrawingImage>(Model(new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.BT, sony: true))
+                .SelectedController.StatusSource);
+            Assert.IsInstanceOfType<BitmapImage>(controller.StatusSource);
             var inputGap = (TextBlock)themedOverview.FindName("overviewRecentInputGap");
             var openInputTip = typeof(ControllerOverviewControl).GetMethod("OverviewInputRate_ToolTipOpening",
                 BindingFlags.Instance | BindingFlags.NonPublic)!;
@@ -544,7 +690,7 @@ public sealed class ControllerOverviewAudioTests
             openInputTip.Invoke(themedOverview, new object[] { null, null });
             Assert.AreEqual(Visibility.Visible, inputGap.Visibility);
             StringAssert.Contains(inputGap.Text, "100");
-            var fill = (Border)themedOverview.FindName("overviewBatteryFill");
+            var fill = (Border)((ControllerBattery)themedOverview.FindName("overviewBatteryRow")).FindName("batteryFill");
             foreach (var (percent, brush) in new[]
             {
                 (100, "SuccessColor"), (50, "SuccessColor"), (25, "SuccessColor"),
@@ -821,6 +967,12 @@ public sealed class ControllerOverviewAudioTests
             themedOverview.ApplyWindowsAudioOutput(new("Desktop headphones", 0, -1));
             themedOverview.UpdateLayout();
             var routeHelp = (TextBlock)themedOverview.FindName("windowsAudioRouteHelp");
+            var route = (TextBlock)themedOverview.FindName("windowsAudioOutputText");
+            var audioDescription = (TextBlock)themedOverview.FindName("controllerAudioDescription");
+            Assert.AreEqual(audioDescription.FontSize, route.FontSize);
+            Assert.AreEqual(audioDescription.Margin.Top, route.Margin.Top + ((FrameworkElement)route.Parent).Margin.Top);
+            Assert.AreEqual(11d, route.FontSize);
+            Assert.AreEqual(3d, route.Margin.Top);
             Assert.AreEqual(Visibility.Collapsed, routeHelp.Visibility);
             themedOverview.ApplyWindowsAudioOutput(new("DS4Windows Controller 1 Audio", 4, 0));
             themedOverview.Measure(new Size(1100, 950));
@@ -1105,7 +1257,7 @@ public sealed class ControllerOverviewAudioTests
         var badge = (FrameworkElement)overview.FindName("controllerStatusButton");
         var card = (FrameworkElement)overview.FindName("overviewControllerCard");
         var battery = (FrameworkElement)overview.FindName("overviewBatteryRow");
-        var batteryText = (TextBlock)overview.FindName("overviewBatteryText");
+        var batteryText = (TextBlock)battery.FindName("batteryText");
         Rect Bounds(FrameworkElement e) => new(e.TranslatePoint(new Point(), overview), e.RenderSize);
         void Flush()
         {
@@ -1173,6 +1325,8 @@ public sealed class ControllerOverviewAudioTests
             device.SetBattery(percent, charging);
             ((EventHandler)batteryChanged.GetValue(model))?.Invoke(model, EventArgs.Empty); Flush();
             Assert.AreEqual($"{percent}%{(charging ? "+" : "")}", batteryText.Text);
+            Assert.AreEqual(charging ? Visibility.Visible : Visibility.Collapsed,
+                ((Grid)((ControllerBattery)battery).FindName("chargingIndicator")).Visibility);
             Assert.AreEqual(badgeBounds, Bounds(badge), "Battery changes must not move the status badge.");
             Assert.AreEqual(batteryBounds, Bounds(battery), "Battery icon and row must remain anchored.");
             Assert.AreEqual(textBounds, Bounds(batteryText), "Reserve the same percentage area for every digit count and charging state.");
@@ -1181,7 +1335,7 @@ public sealed class ControllerOverviewAudioTests
 
     private sealed class PhysicalDevice : DS4Device
     {
-        internal PhysicalDevice(InputDeviceType type, ConnectionType connection, bool sony = false)
+        internal PhysicalDevice(InputDeviceType type, ConnectionType connection, bool sony = false, ushort pid = 0x0CE6)
             : base("Overview audio test", type, connection)
         {
             if (sony)
@@ -1189,7 +1343,7 @@ public sealed class ControllerOverviewAudioTests
                 hDevice = (HidDevice)RuntimeHelpers.GetUninitializedObject(typeof(HidDevice));
                 typeof(HidDevice).GetField("_deviceAttributes", BindingFlags.Instance | BindingFlags.NonPublic)!
                     .SetValue(hDevice, new HidDeviceAttributes(new NativeMethods.HIDD_ATTRIBUTES
-                    { VendorID = 0x054C, ProductID = 0x0CE6 }));
+                    { VendorID = 0x054C, ProductID = pid }));
             }
         }
         internal void SetBattery(int percent, bool isCharging = false) { battery = percent; charging = isCharging; }

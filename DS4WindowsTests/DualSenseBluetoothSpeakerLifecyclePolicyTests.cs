@@ -9,6 +9,84 @@ namespace DS4WindowsTests
     public class DualSenseBluetoothSpeakerLifecyclePolicyTests
     {
         [TestMethod]
+        [DataRow(505, 19747, 14)]
+        [DataRow(501, 19759, 14)]
+        [DataRow(495, 19298, 14)]
+        [DataRow(505, 19660, 14)]
+        [DataRow(508, 19589, 14)]
+        [DataRow(480, 9000, 4)]
+        [DataRow(479, 19000, 14)]
+        [DataRow(465, 9500, 4)]
+        [DataRow(406, 9500, 4)]
+        [DataRow(278, 9500, 4)]
+        [DataRow(388, 9500, 4)]
+        [DataRow(363, 9500, 4)]
+        [DataRow(278, 5900, 0)]
+        [DataRow(0, 19000, 14)]
+        [DataRow(-1, 19000, 0)]
+        [DataRow(512, 19000, 0)]
+        [DataRow(516, 19000, 0)]
+        [DataRow(500, 5000, 0)]
+        [DataRow(500, 0, 0)]
+        [DataRow(500, -100, 0)]
+        [DataRow(500, 22000, 0)]
+        public void LoopbackWaitUsesOnlySpareTimeForLivePartialPackets(int frames, int remainingUs, int expected)
+        {
+            const long now = 1000000;
+            Assert.AreEqual(expected * 1000, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                frames, now, now + remainingUs * 10L, 10000000, precise: false));
+        }
+
+        [TestMethod]
+        [DataRow(495)]
+        [DataRow(278)]
+        [DataRow(388)]
+        public void LateCallbackFitsLongSlotWithoutMovingGripsOrAccumulatingDelay(int available)
+        {
+            const long hz = 1000000;
+            var clock = new DualSenseV5NativePresentationScheduler(hz);
+            clock.Start(hz);
+            for (int i = 0; i < 300; i++)
+            {
+                long sent = clock.NextDeadlineQpc;
+                long deadline = clock.AdvanceAfterSend(sent);
+                long start = sent + 600;
+                int budget = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(available, start, deadline, hz, precise: true);
+                Assert.AreEqual(i % 15 == 14 ? 14000 : 4000, budget);
+                Assert.IsTrue(start + budget <= deadline - 5000);
+                int tail = DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available, start + budget, deadline, hz, precise: true);
+                Assert.AreEqual(available < 480 ? 400 : 0, tail);
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available, start + budget + tail, deadline, hz, precise: true), "A duplicate wake must not renew the wait.");
+                Assert.AreEqual(0, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                    available + 480, start + 1000, deadline, hz, precise: true), "New audio should be consumed immediately.");
+            }
+            Assert.AreEqual(hz + 3200000, clock.NextDeadlineQpc);
+        }
+
+        [TestMethod]
+        [DataRow(438, 5848, true, 848)]
+        [DataRow(352, 5826, true, 826)]
+        [DataRow(387, 5339, true, 339)]
+        [DataRow(438, 5848, false, 0)]
+        [DataRow(480, 5848, true, 0)]
+        [DataRow(479, 5001, true, 1)]
+        [DataRow(0, 5999, true, 999)]
+        [DataRow(438, 6000, true, 1000)]
+        [DataRow(438, 5000, true, 0)]
+        [DataRow(438, 4999, true, 0)]
+        [DataRow(438, 21001, true, 0)]
+        public void OnlyLiveShortagesUseTheFractionBeforeTheSendGuard(
+            int frames, int remainingUs, bool precise, int expectedUs)
+        {
+            const long now = 1_000_000;
+            long deadline = now + remainingUs * 10L;
+            Assert.AreEqual(expectedUs, DualSenseBluetoothSpeakerPassthrough.LoopbackWaitMicroseconds(
+                frames, now, deadline, 10_000_000, precise));
+        }
+
+        [TestMethod]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "MSTEST0032", Justification = "Intentional protocol/default contract assertion; changing the pinned constant must fail this test.")]
         public void VirtualAudioEndpointGetsAFullEnumerationWindow()
         {

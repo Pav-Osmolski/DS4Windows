@@ -11,6 +11,27 @@ namespace DS4WindowsTests;
 public sealed class Switch2ProUsbWindowsAdapterTests
 {
     [TestMethod]
+    public void UnknownPhysicalProRevisionIsReportedOnlyOnceWithoutLoggingVirtualOrOtherDevices()
+    {
+        var messages = new List<string>();
+        void Collect(object sender, DS4Windows.DebugEventArgs args)
+        {
+            if (args.Data.StartsWith("Switch 2 Pro USB device ", StringComparison.Ordinal))
+                messages.Add(args.Data);
+        }
+        DS4Windows.AppLogger.GuiLog += Collect;
+        try
+        {
+            foreach (ushort rev in new ushort[] { 0x0101, 0x0201, 0x0200, 0x0345, 0x0345 })
+                Switch2ProUsbWindowsNativePlatform.ReportUnsupportedProRevision(0x057E, 0x2069, rev);
+            Switch2ProUsbWindowsNativePlatform.ReportUnsupportedProRevision(0x057E, 0x2073, 0x0101);
+            Switch2ProUsbWindowsNativePlatform.ReportUnsupportedProRevision(0x057F, 0x2069, 0x0333);
+        }
+        finally { DS4Windows.AppLogger.GuiLog -= Collect; }
+        StringAssert.Contains(messages.Single(), "REV_0345");
+    }
+
+    [TestMethod]
     public void PreReservationDiscoveryAmbiguityStronglyFencesAllLaterDiscovery()
     {
         Switch2ProUsbWindowsCandidate candidate = Candidate();
@@ -109,6 +130,7 @@ public sealed class Switch2ProUsbWindowsAdapterTests
 
     [TestMethod]
     [DataRow(0x0100, 0x2073)]
+    [DataRow(0x0101, 0x2069)]
     [DataRow(0x0201, 0x2069)]
     public void GameCubeHidFallbackRejectsVirtualGameCubeAndSwitch2Pro(int revision, int product)
     {
@@ -131,9 +153,11 @@ public sealed class Switch2ProUsbWindowsAdapterTests
     }
 
     [TestMethod]
-    public void Open_ConsumesObservationAndRejectsReplay()
+    [DataRow(0x0101)]
+    [DataRow(0x0201)]
+    public void Open_ConsumesObservationAndRejectsReplay(int revision)
     {
-        Switch2ProUsbWindowsCandidate candidate = Candidate();
+        Switch2ProUsbWindowsCandidate candidate = Candidate(bcdDevice: (ushort)revision);
         var platform = new FakePlatform(new FakeInputHandle(),
             new FakePresenceHandle(), candidate, candidate, candidate);
         var adapter = IsolatedAdapter(platform);

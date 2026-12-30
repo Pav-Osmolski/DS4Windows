@@ -8,6 +8,8 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using System.Xml.Linq;
 using DS4WinWPF;
+using DS4WinWPF.DS4Forms.Themes;
+using DS4Windows;
 
 namespace DS4WindowsTests;
 
@@ -26,10 +28,13 @@ public sealed class LogViewVirtualizationTests
         OnSta(() =>
         {
             ListView list = CreateProductionLogList(themeName);
+            if (itemCount == 2000)
+                LogPalette.Configure(list, new MenuItem(), themeName == "DarkTheme" ? AppThemeChoice.Dark : AppThemeChoice.Light,
+                    new LogPaletteSettings(), () => { });
             LogItem[] items = Enumerable.Range(0, itemCount).Select(index => new LogItem
             {
                 Datetime = new DateTime(2026, 9, 22, 12, 0, 0).AddSeconds(index),
-                Message = $"Bounded log fixture row {index:D4}",
+                Message = $"VIIPER DualSense writer stats: submitted={index:D4} queueGapMaxMs=8.11",
                 Warning = index % 17 == 0
             }).ToArray();
             list.ItemsSource = items;
@@ -94,11 +99,9 @@ public sealed class LogViewVirtualizationTests
         markup.Attribute("MouseDoubleClick")?.Remove();
         markup.Attribute("ItemsSource")?.Remove();
         markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+        markup.SetAttributeValue(XNamespace.Xmlns + "theme", source.GetNamespaceOfPrefix("theme")!.NamespaceName);
         var list = (ListView)XamlReader.Parse(LocalizedSource.Markup(markup));
-        list.Resources.MergedDictionaries.Add(new ResourceDictionary
-        {
-            Source = new Uri($"/DS4Windows;component/DS4Forms/Themes/{themeName}.xaml", UriKind.Relative)
-        });
+        list.Resources.MergedDictionaries.Add(LogPageLayoutTests.LogResources(themeName));
         return list;
     }
 

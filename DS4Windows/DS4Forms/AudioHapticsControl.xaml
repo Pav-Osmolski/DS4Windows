@@ -67,6 +67,7 @@
     </UserControl.Resources>
 
     <ScrollViewer x:Name="audioHapticsScroll" VerticalScrollBarVisibility="Auto"
+                  Style="{DynamicResource BridgePageScrollViewerStyle}"
                   HorizontalScrollBarVisibility="Disabled"
                   HorizontalContentAlignment="Stretch">
         <StackPanel Margin="0,0,0,16">

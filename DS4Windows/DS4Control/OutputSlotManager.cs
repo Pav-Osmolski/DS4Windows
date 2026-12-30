@@ -153,12 +153,10 @@ namespace DS4Windows
                         ViiperVirtualDeviceType.DualShock4);
                     break;
                 case OutContType.ViiperDualSense:
-                    outputDevice = new ViiperOutDevice(contType,
-                        ViiperVirtualDeviceType.DualSense);
+                    outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.DualSense);
                     break;
                 case OutContType.ViiperDualSenseEdge:
-                    outputDevice = new ViiperOutDevice(contType,
-                        ViiperVirtualDeviceType.DualSenseEdge);
+                    outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.DualSenseEdge);
                     break;
                 case OutContType.ViiperSwitch2Pro:
                     outputDevice = new ViiperOutDevice(contType, ViiperVirtualDeviceType.Switch2Pro);
@@ -229,67 +227,7 @@ namespace DS4Windows
                 ControlService.StartupDiag($"OutputSlotManager.DeferredPlugin emptySlot={slot + 1} inIdx={inIdx} contType={contType}");
                 if (slot != -1)
                 {
-                    // Record every VIIPER Sony output so its complete USB/IP
-                    // HID cannot be re-ingested as a physical input.
-                    HashSet<string> beforeVirtualSony = null;
-                    if (contType == OutContType.ViiperDS4 ||
-                        contType == OutContType.ViiperDualSense ||
-                        contType == OutContType.ViiperDualSenseEdge)
-                    {
-                        beforeVirtualSony = DS4Devices.
-                            SnapshotBeforeOwnVirtualSony();
-                        DS4Devices.BeginOwnVirtualSonyConnect();
-                    }
-
-                    try
-                    {
-                        if (inIdx >= 0 && outputDevice is
-                                ViiperOutDevice viiperOutput)
-                        {
-                            // Xbox CFBK target generations are immutable API
-                            // creation fields. Publish the exact physical slot
-                            // before Connect opens the VIIPER stream so a
-                            // Switch 2 runtime can bind that request without a
-                            // later mutable routing guess.
-                            viiperOutput.BindPhysicalController(inIdx);
-                        }
-                        ControlService.StartupDiag($"OutputSlotManager.Connect begin slot={slot + 1} type={contType} output={outputDevice.GetType().Name}");
-                        outputDevice.Connect();
-                        ControlService.StartupDiag($"OutputSlotManager.Connect end slot={slot + 1} type={contType}");
-                    }
-                    catch (Win32Exception e)
-                    {
-                        ControlService.StartupDiag($"OutputSlotManager.Connect Win32Exception slot={slot + 1} type={contType} error={e.ErrorCode} message={e.Message}");
-                        // Leave task immediately if connect call failed
-                        //queuedTasks--;
-                        AppLogger.LogToGui($"Failed to plug in virtual {contType.ToDisplayName()} controller: {e.Message}", true);
-
-                        if (beforeVirtualSony != null)
-                        {
-                            DS4Devices.EndOwnVirtualSonyConnect();
-                        }
-
-                        return null;
-                    }
-                    catch (Exception e)
-                    {
-                        AppLogger.LogToGui($"Failed to plug in virtual {contType.ToDisplayName()} controller: {e.Message}", true);
-                        if (beforeVirtualSony != null)
-                        {
-                            DS4Devices.EndOwnVirtualSonyConnect();
-                        }
-
-                        return null;
-                    }
-
-                    if (beforeVirtualSony != null)
-                    {
-                        DS4Devices.RegisterOwnVirtualSonyAsync(
-                            beforeVirtualSony, virtualSonyRegisteredCallback);
-                        // The asynchronous registration worker now owns the
-                        // matching EndOwnVirtualSonyConnect call.
-                        beforeVirtualSony = null;
-                    }
+                    if (!TryConnectOutput(outputDevice, inIdx, contType, slot)) return null;
 
                     AppLogger.LogToGui($"Plugging in virtual {contType.ToDisplayName()} Controller in output slot #{slot + 1}", false);
 
@@ -318,6 +256,143 @@ namespace DS4Windows
 
             //queuedTasks--;
             return assignedSlot;
+        }
+
+        // The caller holds queueLocker. Both initial attachment and explicit
+        // recreation must fence Sony discovery and bind the physical slot first.
+        private bool TryConnectOutput(OutputDevice outputDevice, int inIdx, OutContType contType, int slot)
+        {
+            // Record every VIIPER Sony output so its complete USB/IP
+            // HID cannot be re-ingested as a physical input.
+            HashSet<string> beforeVirtualSony = null;
+            if (contType == OutContType.ViiperDS4 ||
+                contType == OutContType.ViiperDualSense ||
+                contType == OutContType.ViiperDualSenseEdge)
+            {
+                beforeVirtualSony = DS4Devices.
+                    SnapshotBeforeOwnVirtualSony();
+                DS4Devices.BeginOwnVirtualSonyConnect();
+            }
+
+            try
+            {
+                if (inIdx >= 0 && outputDevice is
+                        ViiperOutDevice viiperOutput)
+                {
+                    // Xbox CFBK target generations are immutable API
+                    // creation fields. Publish the exact physical slot
+                    // before Connect opens the VIIPER stream so a
+                    // Switch 2 runtime can bind that request without a
+                    // later mutable routing guess.
+                    viiperOutput.BindPhysicalController(inIdx);
+                }
+                ControlService.StartupDiag($"OutputSlotManager.Connect begin slot={slot + 1} type={contType} output={outputDevice.GetType().Name}");
+                outputDevice.Connect();
+                ControlService.StartupDiag($"OutputSlotManager.Connect end slot={slot + 1} type={contType}");
+            }
+            catch (Win32Exception e)
+            {
+                ControlService.StartupDiag($"OutputSlotManager.Connect Win32Exception slot={slot + 1} type={contType} error={e.ErrorCode} message={e.Message}");
+                // Leave task immediately if connect call failed
+                //queuedTasks--;
+                AppLogger.LogToGui($"Failed to plug in virtual {contType.ToDisplayName()} controller: {e.Message}", true);
+
+                if (beforeVirtualSony != null)
+                {
+                    DS4Devices.EndOwnVirtualSonyConnect();
+                }
+
+                return false;
+            }
+            catch (Exception e)
+            {
+                AppLogger.LogToGui($"Failed to plug in virtual {contType.ToDisplayName()} controller: {e.Message}", true);
+                if (beforeVirtualSony != null)
+                {
+                    DS4Devices.EndOwnVirtualSonyConnect();
+                }
+
+                return false;
+            }
+
+            if (beforeVirtualSony != null)
+            {
+                DS4Devices.RegisterOwnVirtualSonyAsync(
+                    beforeVirtualSony, virtualSonyRegisteredCallback);
+                // The asynchronous registration worker now owns the
+                // matching EndOwnVirtualSonyConnect call.
+                beforeVirtualSony = null;
+            }
+            return true;
+        }
+
+        // Recreate just this device under the writer lock. In particular, a
+        // permanent reservation must never be advertised as free mid-restart.
+        internal bool TryRestartBoundOutput(OutputDevice expected, int index,
+            OutputDevice[] bound, Func<bool> current)
+        {
+            if (expected == null || (uint)index >= bound.Length) return false;
+            try
+            {
+                using var locker = new WriteLocker(queueLocker);
+                bool Live() => Volatile.Read(ref stopping) == 0 &&
+                    ReferenceEquals(bound[index], expected) && current();
+                if (!revDeviceDict.TryGetValue(expected, out int slot) ||
+                    (uint)slot >= outputSlots.Length) return false;
+                var record = outputSlots[slot];
+                if (!IsExactAttachedSlotNoLock(record, expected) ||
+                    record.CurrentInputBound != OutSlotDevice.InputBound.Bound ||
+                    record.InputIndex != index || !Live()) return false;
+
+                var type = record.CurrentType;
+                var replacement = AllocateController(type);
+                if (replacement == null || revDeviceDict.ContainsKey(replacement) || !Live()) return false;
+                // Retain exact ownership if teardown throws. Stop can retry.
+                expected.RemoveFeedbacks();
+                expected.Disconnect();
+
+                void Publish()
+                {
+                    revDeviceDict.Remove(expected);
+                    revDeviceDict.Add(replacement, slot);
+                    deviceDict[slot] = outputDevices[slot] = replacement;
+                    record.AttachedDevice(replacement, type, index, record.InputDisplayString);
+                    Volatile.Write(ref bound[index], replacement);
+                }
+
+                bool connecting = false, published = false;
+                try
+                {
+                    if (!Live()) return false;
+                    connecting = true;
+                    if (!TryConnectOutput(replacement, index, type, slot) || !Live()) return false;
+                    Publish();
+                    published = true;
+                    return true;
+                }
+                finally
+                {
+                    if (!published)
+                    {
+                        if (connecting)
+                        {
+                            try { replacement.Disconnect(); }
+                            catch
+                            {
+                                // Do not lose ownership of a partially attached device.
+                                Publish();
+                                throw;
+                            }
+                        }
+                        revDeviceDict.Remove(expected);
+                        deviceDict.Remove(slot);
+                        outputDevices[slot] = null;
+                        Interlocked.CompareExchange(ref bound[index], null, expected);
+                        QueueNotification(record.DetachDeviceDeferred(), slot, record);
+                    }
+                }
+            }
+            finally { DrainNotifications(); }
         }
 
         public void DeferredRemoval(OutputDevice outputDevice, int inIdx,

@@ -16,7 +16,8 @@ namespace DS4Windows
 {
     internal readonly record struct ViiperNativeCommandContext(
         object Target, long BindingRevision, long ProfileRevision,
-        long PendingBoundaryRevision, long RepeatBoundaryRevision = 0);
+        long PendingBoundaryRevision, long RepeatBoundaryRevision = 0,
+        long? TriggerBoundaryRevision = null);
 
     // Eligibility metadata only. This never turns translated Nintendo feedback
     // into a raw Sony command or changes its existing real-time age/overflow policy.
@@ -68,6 +69,7 @@ namespace DS4Windows
         private long controlGeneration;
         private int controlDeviceIndex;
         private bool controlPending;
+        private PendingDs4Rumble pendingDs4Rumble;
         private int orderedControlReadIndex;
         private int orderedControlWriteIndex;
         private int orderedControlCount;
@@ -92,6 +94,7 @@ namespace DS4Windows
         private long controlAdmissionRevision;
         private long pendingBoundaryRevision;
         private long nativeRepeatBoundaryRevision;
+        private long nativeTriggerBoundaryRevision;
         private long repeatableNativeTailRevision;
 
         internal ViiperFeedbackDispatchBuffer(int speakerCapacity,
@@ -356,7 +359,7 @@ namespace DS4Windows
         }
 
         internal bool QueueControl(byte[] source, int length,
-            long generation, int deviceIndex)
+            long generation, int deviceIndex, PendingDs4Rumble rumble = default)
         {
             if (source == null)
             {
@@ -377,8 +380,12 @@ namespace DS4Windows
                 if (controlPending)
                 {
                     Interlocked.Increment(ref controlCoalesced);
+                    if (rumble.Device != null && generation == controlGeneration &&
+                        deviceIndex == controlDeviceIndex)
+                        rumble = rumble.Preserve(pendingDs4Rumble);
                 }
 
+                pendingDs4Rumble = rumble;
                 Buffer.BlockCopy(source, 0, controlSlot, 0, length);
                 controlLength = length;
                 controlGeneration = generation;
@@ -602,12 +609,21 @@ namespace DS4Windows
             orderedControlNintendoLastReceiptTimestamps[index] != 0 ?
                 orderedControlNintendoLastReceiptTimestamps[index] : orderedControlEnqueueTimestamps[index];
 
-        internal void InvalidateNativeRepeat()
+        // A V5 front/rear sample carries no fresh native command. It still fences
+        // normal repeats. Bluetooth can share only unclaimed absolute trigger
+        // state across those samples, never across a microphone/lifecycle event.
+        internal (long Repeat, long Trigger) NativeBoundaries
+        {
+            get { lock (syncRoot) return (nativeRepeatBoundaryRevision, nativeTriggerBoundaryRevision); }
+        }
+
+        internal void InvalidateNativeRepeat(bool mediaSample = false)
         {
             lock (syncRoot)
             {
                 repeatableNativeTailRevision = 0;
                 nativeRepeatBoundaryRevision++;
+                if (!mediaSample) nativeTriggerBoundaryRevision++;
             }
         }
 
@@ -687,8 +703,13 @@ namespace DS4Windows
         }
 
         internal bool TryTakeControl(byte[] destination, out int length,
-            out long generation, out int deviceIndex)
+            out long generation, out int deviceIndex) =>
+            TryTakeControl(destination, out length, out generation, out deviceIndex, out _);
+
+        internal bool TryTakeControl(byte[] destination, out int length,
+            out long generation, out int deviceIndex, out PendingDs4Rumble rumble)
         {
+            rumble = default;
             if (destination == null)
             {
                 throw new ArgumentNullException(nameof(destination));
@@ -721,6 +742,8 @@ namespace DS4Windows
                 Buffer.BlockCopy(controlSlot, 0, destination, 0, length);
                 generation = controlGeneration;
                 deviceIndex = controlDeviceIndex;
+                rumble = pendingDs4Rumble;
+                pendingDs4Rumble = default;
                 controlLength = 0;
                 controlGeneration = 0;
                 controlDeviceIndex = -1;
@@ -778,6 +801,7 @@ namespace DS4Windows
                 controlGeneration = 0;
                 controlDeviceIndex = -1;
                 controlPending = false;
+                pendingDs4Rumble = default;
                 Array.Clear(orderedControlLengths, 0,
                     orderedControlLengths.Length);
                 Array.Clear(orderedControlGenerations, 0,

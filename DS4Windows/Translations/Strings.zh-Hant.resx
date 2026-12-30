@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>可攜式控制器實驗室不支援檢查更新。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>立即檢查更新</value>
   </data>
@@ -762,7 +768,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>反死區</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>軸心</value>
+    <value>軸向</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>軸承配置</value>
@@ -816,7 +822,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>四角形</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>放射線</value>
+    <value>徑向</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>敏感性</value>
@@ -1193,6 +1199,30 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>程式資料夾</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>選擇儲存位置</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>為此 Windows 帳戶儲存設定檔和設定。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>將設定檔和設定儲存在 DS4Windows 所在的資料夾中，方便隨身攜帶使用。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>兩個資料夾中都有設定。請選擇要使用的資料夾。另一個資料夾會維持原狀。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>稍後可在「設定檔 → 設定 &amp; 配置檔案」中變更儲存位置。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>建議</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>程式資料夾</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows 無法在此資料夾中儲存檔案。</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>對於那些喜歡常規安裝的人來說,設定儲存在 %appdata%\DS4Windows</value>
   </data>
@@ -1335,7 +1365,7 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>客服</value>
+    <value>自訂</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>虛擬控制器支援</value>
@@ -6993,6 +7023,18 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>正在初始化 {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows 已停止</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>選取右下角的「{0}」，即可透過 DS4Windows 使用控制器。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>透過藍牙探索 Switch 2 控制器</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>搜尋 Switch 2 Pro、Joy-Con 2 和 GameCube 控制器。請停止並重新啟動 DS4Windows 以套用變更。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>已在裝置選項中停用 Switch 2 藍牙探索。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>藍牙已關閉。開啟藍牙即可開始搜尋。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>支援 GameCube 控制器</value>
   </data>
@@ -7006,6 +7048,9 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
     <value>在清單中編輯</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>將控制器麥克風轉送至 Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows 正在將此控制器的麥克風音訊轉送至 Windows。</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>已啟用控制器麥克風音訊轉送，目前未轉送音訊。</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>已啟用串流音訊至控制器的功能。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows 麥克風終端在 Windows 中開啟。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>要直接使用 USB,請在 Windows 音訊設定中的輸入中選擇物理 DualSense 麥克風。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows 為 USB DualSense 音訊使用四個聲道。前兩個聲道傳輸聲音，後兩個聲道傳輸原生觸覺回饋。</value></data>
@@ -7295,4 +7340,54 @@ Maps the controller output to mixed XInput gamepad + RS mouse.</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>最短脈衝時間 (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>淡出時間 (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>測試輕微衝擊</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense 藍牙延遲</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>這些數字表示緩衝等級，沒有計量單位。降低等級可減少音訊和震動延遲，但可能造成聲音中斷。自動模式下，每個控制器的初始值為 64。串流音訊時，即使暫停遊戲，數值也會維持在 64 以上。若聲音斷斷續續，請嘗試 80。</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自動 (建議)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (最大緩衝區)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (較大緩衝區)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (聲音斷續時)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (平衡)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低延遲)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (聲音可能斷續)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>擷取工具 ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>開始擷取觸覺回饋</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>儲存觸覺回饋記錄</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>擷取定時震動脈衝</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>匯出診斷 ZIP 檔</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>進階診斷</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>觸覺回饋</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>連接一個 DualSense 或 DualSense Edge，選擇模擬 DualSense 或 DualSense Edge。開始擷取，遊玩最多 60 秒後儲存。測試脈衝時，請將控制器放在平坦的表面上。分享前請檢查 ZIP 檔。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>垂直輔助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>向上或向下推過一半後忽略輕微的橫向偏移。建議先將推到底時的門檻設為 20%。設為 0% 可關閉。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>選擇搖桿的反應方式。線性保留目前的反應。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>選擇「自訂」即可變更四個值或開啟曲線編輯器。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>選擇「自訂」即可直接計算曲線，提高精準度。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>擴大斜向範圍。數值越大，軌跡越接近圓形。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>過濾放開搖桿時的回彈。設定穿過中心的最小距離。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>設定回彈偵測的時間範圍（毫秒）。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>徑向使用單一死區。軸向可分別調整 X 軸和 Y 軸。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>忽略中心附近的微小移動，防止飄移。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>設定達到最大輸出所需的行程。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>獨立調整上下移動的幅度，不影響左右移動。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>將搖桿位移乘以此值。設為 1 保持不變。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>快速向外推搖桿時加快游標移動。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>設定達到最大加速度所需的行程。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>設定開始加速所需的行程。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>設定額外速度逐漸消失所需的時間。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>設定開始加速時的速度倍率。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>依遊戲中的滑鼠靈敏度校準轉一整圈的距離。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>設定觸發快速轉向所需的行程。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>設定快速轉向所需的時間。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>轉向時忽略細微的角度變化。</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>選擇向上、向下、向左或向右傾斜控制器時要執行的動作。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>記錄配色</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>記錄使用高對比色彩</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色塊依序代表時間、狀態、提示及需要注意的訊息。調色盤也會醒目顯示名稱和數值。「標準」模式、複製的文字及記錄檔皆不加上色彩標示。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>按鍵優先順序</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>同時按住兩個按鍵時，只有先按下的按鍵會生效。放開後，另一個按鍵才會生效。如果同時按下，則下方的第一個按鍵優先。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>為此設定檔啟用按鍵優先順序</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>第一個按鍵</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>第二個按鍵</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>僅適用於實體按鍵操作。其他按鍵觸發的巨集不受影響。</value></data>
 </root>

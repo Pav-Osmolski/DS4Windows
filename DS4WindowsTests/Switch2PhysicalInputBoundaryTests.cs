@@ -18,9 +18,11 @@ public class Switch2PhysicalInputBoundaryTests
         CreateContainerIdentity(ContainerBGuid);
 
     [TestMethod]
-    public void ExactCompositeAdmissionBindsBothInterfacesToOneController()
+    [DataRow(0x0101, Switch2InputProtocolRevision.ProUsbCommon05Bcd0101)]
+    [DataRow(0x0201, Switch2InputProtocolRevision.ProUsbCommon05Bcd0201)]
+    public void ExactCompositeAdmissionBindsBothInterfacesToOneController(int revision, Switch2InputProtocolRevision protocol)
     {
-        Switch2ProUsbCompositeObservation observation = CreateObservation();
+        Switch2ProUsbCompositeObservation observation = CreateObservation(bcdDevice: (ushort)revision);
 
         Assert.IsTrue(Switch2PhysicalDeviceFactory.TryAdmitProUsb(observation,
             out Switch2PhysicalInputRegistration registration,
@@ -32,15 +34,14 @@ public class Switch2PhysicalInputBoundaryTests
         Assert.AreEqual(Switch2ControllerModel.ProController2,
             registration.Model);
         Assert.AreEqual(Switch2Transport.Usb, registration.Transport);
-        Assert.AreEqual(
-            Switch2InputProtocolRevision.ProUsbCommon05Bcd0201,
-            registration.ProtocolIdentity.ProtocolRevision);
+        Assert.AreEqual(protocol, registration.ProtocolIdentity.ProtocolRevision);
+        Assert.AreEqual((ushort)revision, registration.ProtocolIdentity.BcdDevice);
         Assert.AreEqual((byte)0, registration.InputInterfaceNumber);
         Assert.AreEqual((byte)1, registration.CommandInterfaceNumber);
         Assert.AreEqual((ushort)64, registration.InputReportByteLength);
 
         Switch2ProUsbCompositeObservation reversed = CreateObservation(
-            pipe0: BulkIn(), pipe1: BulkOut());
+            bcdDevice: (ushort)revision, pipe0: BulkIn(), pipe1: BulkOut());
         Assert.IsTrue(Switch2PhysicalDeviceFactory.TryAdmitProUsb(reversed,
             out Switch2PhysicalInputRegistration reversedRegistration,
             out failure), failure.ToString());
@@ -129,14 +130,15 @@ public class Switch2PhysicalInputBoundaryTests
     }
 
     [TestMethod]
-    public void EveryNumericDescriptorFieldHasOneExactAdmittedValue()
+    public void EveryNumericDescriptorFieldAdmitsOnlyTheKnownValues()
     {
         AssertSingleUShort(value => TryAdmit(CreateObservation(vendorId: value)),
             0x057E, "VID");
         AssertSingleUShort(value => TryAdmit(CreateObservation(productId: value)),
             0x2069, "PID");
-        AssertSingleUShort(value => TryAdmit(CreateObservation(bcdDevice: value)),
-            0x0201, "bcdDevice");
+        var acceptedRevisions = Enumerable.Range(0, ushort.MaxValue + 1)
+            .Where(value => TryAdmit(CreateObservation(bcdDevice: (ushort)value))).ToArray();
+        CollectionAssert.AreEqual(new[] { 0x0101, 0x0201 }, acceptedRevisions);
         AssertSingleByte(value => TryAdmit(CreateObservation(
             inputInterfaceNumber: value)), 0, "HID interface");
         AssertSingleByte(value => TryAdmit(CreateObservation(

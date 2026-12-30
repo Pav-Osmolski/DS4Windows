@@ -231,7 +231,7 @@ public class DualSenseRearHapticsUnderrunGateTests
     {
         using var ring = new RingFixture();
         using var map = MemoryMappedFile.OpenExisting(ring.Producer.MapName, MemoryMappedFileRights.Read);
-        const int header = 72; // v3 adds the Audio Haptics selector before the first slot.
+        const int header = 88; // v5 adds the per-writer playout selection.
         using var view = map.CreateViewAccessor(0, header + 4 * 96, MemoryMappedFileAccess.Read);
         using var receiverReady = new ManualResetEventSlim(false);
         byte[] payload = Enumerable.Range(0, 64).Select(index => (byte)(index * 3)).ToArray();
@@ -252,7 +252,8 @@ public class DualSenseRearHapticsUnderrunGateTests
         Assert.IsTrue(receiverReady.Wait(2000));
         Assert.IsTrue(ring.Producer.Publish(payload, 0, 1, long.MaxValue, 12345));
         Assert.IsTrue(receiver.Wait(2000));
-        Assert.AreEqual(3, view.ReadInt32(4));
+        Assert.AreEqual(5, view.ReadInt32(4));
+        Assert.AreEqual(0L, view.ReadInt64(72), "Reserved v5 header bytes must stay clear.");
         Assert.AreEqual(1L, write);
         Assert.AreEqual(1L, published);
         Assert.AreEqual(12345L, timestamp);

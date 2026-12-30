@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Semak kemas kini</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Semakan kemas kini tidak tersedia dalam makmal pengawal mudah alih.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Periksa Kemaskini Sekarang</value>
   </data>
@@ -780,7 +786,7 @@ Dilumpuhkan:
     <value>Kawasan Anti-Maut</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Paksi</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Konfigurasi</value>
@@ -834,7 +840,7 @@ Dilumpuhkan:
     <value>kuadratik</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>radiasi</value>
+    <value>Jejari</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensitiviti</value>
@@ -1211,6 +1217,30 @@ Dilumpuhkan:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Pilih lokasi simpanan</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Simpan profil dan tetapan untuk akaun Windows ini.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Simpan profil dan tetapan dalam folder DS4Windows supaya aplikasi boleh digunakan dalam mod mudah alih.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Kedua-dua folder mengandungi tetapan. Pilih folder yang ingin digunakan. Folder yang satu lagi akan kekal tanpa perubahan.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Anda boleh menukar lokasi ini kemudian di Profil → Pengaturan &amp; Profil.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Disyorkan</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Folder program</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows tidak dapat menyimpan fail dalam folder ini.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Untuk mereka yang lebih suka pemasangan biasa. tetapan disimpan di %appdata%\DS4Windows</value>
   </data>
@@ -1353,7 +1383,7 @@ Dilumpuhkan:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Tersuai</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Sokongan kawalan virtual</value>
@@ -7010,6 +7040,18 @@ Sokongan : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Memulakan {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows dihentikan</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Pilih {0} di penjuru kanan bawah untuk menggunakan pengawal melalui DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Pengesanan Switch 2 melalui Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Cari pengawal Switch 2 Pro, Joy-Con 2 dan GameCube. Hentikan dan mulakan semula DS4Windows untuk menggunakan perubahan.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Pengesanan Switch 2 melalui Bluetooth dilumpuhkan dalam Pilihan Peranti.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth dimatikan. Hidupkan untuk memulakan pengesanan.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Sokongan alat kawalan GameCube</value>
   </data>
@@ -7023,6 +7065,9 @@ Sokongan : </value>
     <value>Edit dalam senarai</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Majukan mikrofon pengawal ke Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows sedang menghantar audio mikrofon pengawal ini ke Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Penghantaran audio mikrofon pengawal diaktifkan, tetapi tiada audio dihantar buat masa ini.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Penstriman audio ke pengawal diaktifkan.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Titik akhir mikrofon DS4Windows dibuka dalam Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Untuk penggunaan USB langsung, pilih mikrofon fizikal DualSense di bawah Masukkan dalam tetapan bunyi Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows menggunakan empat saluran untuk audio USB DualSense. saluran depan membawa bunyi dan saluran belakang membawa haptik asli.</value></data>
@@ -7312,4 +7357,54 @@ Sokongan : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Denyutan minimum (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Tempoh reda (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Uji hentakan lemah</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Kependaman Bluetooth DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Angka ini menunjukkan tahap penimbal tanpa unit ukuran. Tahap yang lebih rendah mengurangkan kelewatan audio dan getaran tetapi boleh menyebabkan audio terputus-putus. Mod Auto bermula pada 64 bagi setiap alat kawalan dan mengekalkan tahap 64 atau lebih semasa penstriman audio, walaupun permainan dijeda. Jika audio terputus-putus, cuba 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (disyorkan)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Penimbal maksimum)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Penimbal lebih besar)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Jika audio tersekat)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Seimbang)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Latensi rendah)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Audio mungkin tersekat)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Alat rakaman ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Mulakan rakaman getaran</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Simpan rakaman getaran</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Rakam denyutan getaran bermasa</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Eksport diagnostik sebagai ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostik lanjutan</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Getaran</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Sambungkan satu DualSense atau DualSense Edge dan pilih emulasi DualSense atau DualSense Edge. Mulakan rakaman, main sehingga 60 saat dan simpan. Untuk ujian denyutan, letakkan pengawal pada permukaan rata. Semak fail ZIP sebelum berkongsi.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Bantuan menegak</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Abaikan gerakan kecil ke sisi selepas kayu bedik melepasi separuh julat ke atas atau bawah. Cuba 20% pada kecondongan penuh. 0% mematikan bantuan.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Pilih tindak balas kayu bedik. Linear mengekalkan tindak balas semasa.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Pilih Tersuai untuk mengubah empat nilai atau membuka penyunting lengkung.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Pilih Tersuai untuk mengira lengkung secara langsung dengan lebih tepat.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Luaskan julat pepenjuru. Nilai tinggi mengekalkan bentuk yang lebih bulat.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Tapis lantunan apabila kayu bedik dilepaskan. Tetapkan jarak minimum merentasi pusat.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Tetapkan tempoh pengesanan lantunan dalam milisaat.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Jejari menggunakan satu zon mati. Paksi membolehkan X dan Y dilaraskan berasingan.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Abaikan gerakan kecil berhampiran pusat untuk mengelakkan hanyutan.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Tetapkan jarak untuk mencapai output maksimum.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Laraskan gerakan menegak secara berasingan daripada gerakan mendatar.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Gandakan gerakan kayu bedik. Nilai 1 mengekalkan gerakan asal.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Lajukan penuding apabila kayu bedik digerakkan pantas menjauhi pusat.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Tetapkan jarak untuk pecutan maksimum.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Tetapkan jarak untuk memulakan pecutan.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Tetapkan tempoh sehingga kelajuan tambahan hilang.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Tetapkan pengganda kelajuan pada awal pecutan.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Padankan satu pusingan penuh dengan kepekaan tetikus dalam permainan.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Tetapkan jarak kayu bedik untuk memulakan pusingan pantas.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Tetapkan tempoh pusingan pantas.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Abaikan perubahan sudut kecil semasa berpusing.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Pilih tindakan apabila anda mencondongkan alat kawalan ke atas, bawah, kiri atau kanan.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Palet warna log</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Warna log mengikut tetapan kontras tinggi</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Sampel menunjukkan warna masa, status, makluman dan mesej penting. Palet turut menyerlahkan nama dan nilai. Mod Standard, teks yang disalin dan fail log tidak menggunakan penyerlahan.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Keutamaan butang</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Apabila kedua-dua butang ditahan, hanya butang yang ditekan dahulu aktif. Lepaskannya untuk menggunakan butang yang lain. Jika ditekan serentak, butang pertama di bawah diutamakan.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Dayakan keutamaan butang untuk profil ini</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Butang pertama</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Butang kedua</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Hanya terpakai pada tekanan butang fizikal. Makro yang dicetuskan oleh butang lain tidak terjejas.</value></data>
 </root>

@@ -212,6 +212,55 @@ public sealed class DualSensePhysicalPendingRepeatTests
         Assert.AreEqual(before + 1, Field<int>(device, "physicalOutputCommandCount"));
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void BluetoothTriggerFloodDoesNotBlockMediaOrEraseTransitions(bool partial)
+    {
+        var device = DualSenseNativeFeedbackDiagnosticsTests.OfflineDevice(ConnectionType.BT);
+        var context = Context(device);
+        static byte[] State(byte sides, byte mode)
+        {
+            var r = Bow(sides, mode);
+            r[2] = 0x40;
+            return r;
+        }
+        // Keep the first head immutable as if its physical write was stalled.
+        Assert.IsTrue(Enqueue(device, Report(10), context, out _));
+        for (int i = 0; i < 10000; i++)
+        {
+            byte sides = partial ? (byte)(i % 2 == 0 ? 4 : 8) : (byte)12;
+            context = context with { Command = context.Command with {
+                TriggerBoundaryRevision = 3, RepeatBoundaryRevision = i + 1 } };
+            Assert.IsTrue(Enqueue(device, State(sides, 0x21), context, out _));
+        }
+        int initial = partial ? 3 : 2;
+        Assert.AreEqual(initial, Field<int>(device, "physicalOutputCommandCount"));
+        foreach (byte mode in new byte[] { 5, 0x21, 5 })
+            Assert.IsTrue(Enqueue(device, State(12, mode), context, out _));
+        context = context with { Command = context.Command with {
+            TriggerBoundaryRevision = 4, RepeatBoundaryRevision = 10001 } };
+        Assert.IsTrue(Enqueue(device, State(12, 5), context, out _));
+        Assert.AreEqual(initial + 4, Field<int>(device, "physicalOutputCommandCount"));
+        var slots = Field<byte[][]>(device, "physicalOutputCommandSlots");
+        CollectionAssert.AreEqual(new byte[] { 5, 0x21, 5, 5 },
+            slots.Skip(initial).Take(4).Select(r => r[11]).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(1, 15)]
+    [DataRow(2, 68)]
+    [DataRow(3, 5)]
+    [DataRow(5, 1)]
+    [DataRow(11, 255)]
+    [DataRow(39, 4)]
+    public void OtherOutputFieldsRemainBarriersAcrossBluetoothMedia(int index, int value)
+    {
+        var r = Bow(12);
+        r[index] = (byte)value;
+        Assert.IsFalse(DualSensePendingTriggerState.IsBluetoothState(r));
+    }
+
     private static byte[] Bow(byte mask, byte mode = 0x22)
     {
         byte[] r = new byte[48]; r[0] = 2; r[1] = mask;

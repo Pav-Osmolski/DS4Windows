@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Vyhledat aktualizace</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>V přenosné laboratoři ovladačů nelze vyhledávat aktualizace.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Hledat aktualizace</value>
   </data>
@@ -1184,6 +1190,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programové složky</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Vyberte umístění pro ukládání</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Ukládejte profily a nastavení pro tento uživatelský účet ve Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Ukládejte profily a nastavení do složky DS4Windows, abyste mohli aplikaci snadno přenášet.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Obě složky obsahují nastavení. Vyberte, kterou chcete používat. Druhá složka zůstane beze změny.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Umístění můžete později změnit v části Profily → Nastavení a profily.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Doporučeno</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Složka programu</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows nemůže do této složky ukládat soubory.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Pro ty, kteří dávají přednost běžné instalaci. Nastavení uloženo na %appdata%\DS4Windows</value>
   </data>
@@ -1326,7 +1356,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>zákazník</value>
+    <value>Vlastní</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Podpora virtuálního ovladače</value>
@@ -6983,6 +7013,18 @@ Zálohování : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Probíhá inicializace zařízení {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows je zastaven</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Pokud chcete ovladače používat přes DS4Windows, vyberte vpravo dole {0}.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Vyhledávání Switch 2 přes Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Vyhledávat ovladače Switch 2 Pro, Joy-Con 2 a GameCube. Pro použití změny zastavte a spusťte DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Vyhledávání Switch 2 přes Bluetooth je vypnuto v možnostech zařízení.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth je vypnuté. Zapnutím zahájíte vyhledávání.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Podpora ovladače GameCube</value>
   </data>
@@ -6996,6 +7038,9 @@ Zálohování : </value>
     <value>Upravit v seznamu</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Předávat mikrofon ovladače do Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows předává zvuk z mikrofonu tohoto ovladače do Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Předávání zvuku z mikrofonu ovladače je zapnuté, ale momentálně neprobíhá.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Streamování zvuku do ovladače je zapnuté.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Koncový bod mikrofonu DS4Windows je otevřen v Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Pro přímé použití USB vyberte fyzický mikrofon DualSense pod položkou Vstup v nastavení zvuku Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows používá čtyři kanály pro zvuk USB DualSense. Přední kanály přenášejí zvuk a zadní kanály přenášejí nativní haptiky.</value></data>
@@ -7285,4 +7330,54 @@ Zálohování : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimální délka impulzu (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Doznívání (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Vyzkoušet slabý impulz</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latence Bluetooth u DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Čísla označují úroveň vyrovnávací paměti a nemají jednotku. Nižší hodnoty zkracují zpoždění zvuku a vibrací, ale mohou způsobit výpadky. Automatický režim začíná u každého ovladače na hodnotě 64. Při přenosu zvuku neklesne pod 64 ani při pozastavení hry. Pokud zvuk vypadává, zkuste 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automaticky (doporučeno)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Největší vyrovnávací paměť)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Větší vyrovnávací paměť)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Při výpadcích zvuku)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Vyvážené)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Nízká latence)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Zvuk může vypadávat)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Nástroje záznamu ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Spustit záznam haptiky</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Uložit záznam haptiky</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zaznamenat časované vibrační impulzy</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exportovat diagnostiku do ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Pokročilá diagnostika</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptika</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Připojte jeden DualSense nebo DualSense Edge a vyberte emulaci DualSense nebo DualSense Edge. Spusťte záznam, hrajte nejvýše 60 sekund a záznam uložte. Pro test impulzů položte ovladač na rovný povrch. Před sdílením zkontrolujte soubor ZIP.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Pomoc ve svislém směru</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Za polovinou dráhy nahoru nebo dolů ignoruje malé pohyby do stran. Zkuste 20% při plném vychýlení. Hodnota 0% pomoc vypne.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Vyberte odezvu páčky. Lineární křivka zachová aktuální odezvu.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Vyberte Vlastní pro změnu čtyř hodnot nebo otevření editoru křivky.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Volba Vlastní umožní přesnější přímý výpočet křivky.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Zvětší dosah úhlopříčně. Vyšší hodnoty lépe zachovají kruhový tvar.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Potlačí odskok po uvolnění páčky. Nastavte minimální vzdálenost přes střed.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Nastavte dobu detekce odskoku v milisekundách.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiální zóna je společná. Axiální umožňuje nastavit X a Y zvlášť.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignoruje pohyby u středu, aby páčka nedriftovala.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Nastavte vychýlení pro maximální výstup.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Upravte svislý pohyb nezávisle na vodorovném.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Násobek pohybu páčky. Hodnota 1 pohyb nezmění.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Zrychlí ukazatel při rychlém pohybu páčky od středu.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Nastavte vychýlení pro nejvyšší zrychlení.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Nastavte vychýlení pro začátek zrychlení.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Nastavte dobu poklesu zvýšené rychlosti.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Nastavte násobek rychlosti na začátku zrychlení.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Přizpůsobte celou otočku citlivosti myši ve hře.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Nastavte vychýlení pro rychlou otočku.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Nastavte délku rychlé otočky.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignoruje drobné změny úhlu při otáčení.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Vyberte, co se stane při naklonění ovladače nahoru, dolů, doleva nebo doprava.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta barev protokolu</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Barvy protokolu respektují vysoký kontrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standardní</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Vzorky ukazují barvy času, stavu, upozornění a důležitých zpráv. Palety zvýrazňují i názvy a hodnoty. U volby Standardní, v kopírovaném textu a v souborech protokolu se barvy nepoužívají.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorita tlačítek</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Při držení obou tlačítek je aktivní jen to, které jste stiskli dříve. Po jeho uvolnění se aktivuje druhé. Při současném stisku má přednost první tlačítko níže.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Zapnout prioritu tlačítek pro tento profil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>První tlačítko</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Druhé tlačítko</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Platí jen pro fyzické stisky. Makra spuštěná jinými tlačítky zůstanou beze změny.</value></data>
 </root>

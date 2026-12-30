@@ -593,8 +593,14 @@ public sealed class ViiperNativeFeedbackRepeatTests
         {
             Global.VerboseStartupLogging = true;
             SetField(fixture.Output, "lastFeedbackSpeakerDispatchTimestamp", Stopwatch.GetTimestamp());
-            int caller = Environment.CurrentManagedThreadId;
-            typeof(ViiperOutDevice).GetMethod("LogWriterHealthIfNeeded", PrivateInstance)!.Invoke(fixture.Output, null);
+            // The test runner may reuse its pool thread for the queued log
+            // once this test awaits it. Model the dedicated transport thread
+            // so synchronous logging still fails the thread-identity check.
+            int caller = await Task.Factory.StartNew(() =>
+            {
+                typeof(ViiperOutDevice).GetMethod("LogWriterHealthIfNeeded", PrivateInstance)!.Invoke(fixture.Output, null);
+                return Environment.CurrentManagedThreadId;
+            }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             var result = await received.Task.WaitAsync(TimeSpan.FromSeconds(5));
             StringAssert.Contains(result.Text, "nativePhysicalPending=0 ");
             StringAssert.Contains(result.Text, "nativePhysicalCompletionScope=USB-write ");

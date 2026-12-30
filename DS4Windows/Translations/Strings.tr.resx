@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Vazgeç</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Güncelleştirmeleri denetle</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Taşınabilir kontrolcü laboratuvarında güncelleştirmeler denetlenemez.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Güncellemeleri Kontrol Et</value>
   </data>
@@ -780,7 +786,7 @@ Devre Dışı:
     <value>Ölümsüz Bölge</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Eksenel</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config Hakkında</value>
@@ -813,7 +819,7 @@ Devre Dışı:
     <value>Flick Stick Hakkında</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Lineer</value>
+    <value>Doğrusal</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Çıkış</value>
@@ -834,7 +840,7 @@ Devre Dışı:
     <value>Kvadratik</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radikal</value>
+    <value>Radyal</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Hassasiyet</value>
@@ -1211,6 +1217,30 @@ Devre Dışı:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Dosyası</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Kayıt konumunu seçin</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Profilleri ve ayarları bu Windows hesabı için kaydedin.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Taşınabilir kullanım için profilleri ve ayarları DS4Windows ile aynı klasörde saklayın.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Her iki klasörde de ayarlar var. Kullanmak istediğiniz klasörü seçin. Diğer klasör değişmeden kalacak.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Kayıt konumunu daha sonra Profiller → Ayarlar &amp; Profiller bölümünden değiştirebilirsiniz.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program klasörü</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows bu klasöre dosya kaydedemiyor.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Düzenli bir kurulum tercih edenler için. ayarları %appdata%\DS4Windows</value>
   </data>
@@ -1353,7 +1383,7 @@ Devre Dışı:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom Hakkında</value>
+    <value>Özel</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtual Controller Desteği</value>
@@ -7010,6 +7040,18 @@ backup için: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} başlatılıyor…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows durduruldu</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Oyun kumandalarınızı DS4Windows üzerinden kullanmak için sağ alt köşedeki {0} düğmesini seçin.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Bluetooth ile Switch 2 arama</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Switch 2 Pro, Joy-Con 2 ve GameCube kontrolcülerini ara. Uygulamak için DS4Windows’u durdurup başlatın.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Bluetooth ile Switch 2 arama, cihaz seçeneklerinde devre dışı.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth kapalı. Aramayı başlatmak için açın.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube kontrolcüsü desteği</value>
   </data>
@@ -7023,6 +7065,9 @@ backup için: </value>
     <value>Listede düzenle</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Kumanda mikrofonunu Windows’a yönlendir</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows bu kontrolcünün mikrofon sesini Windows’a iletiyor.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Kontrolcü mikrofonunun sesini iletme özelliği açık, ancak şu anda ses iletilmiyor.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Kontrolcüye ses akışı etkin.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonun DS4Windows son noktası Windows olarak açılır.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Doğrudan USB kullanımı için Windows Ses ayarlarında Giriş altında fiziksel DualSense mikrofonu seçin.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows USB DualSense ses için dört kanal kullanır. Ön kanallar ses taşıyor ve arka kanallar yerli haptikler taşıyor.</value></data>
@@ -7312,4 +7357,54 @@ backup için: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>En kısa darbe (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Sönüm süresi (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Zayıf darbeyi dene</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth gecikmesi</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Bu sayılar arabellek düzeyini gösterir ve birimleri yoktur. Daha düşük değerler ses ve titreşim gecikmesini azaltır ancak kesintilere yol açabilir. Otomatik modda her kontrolcü için başlangıç değeri 64’tür. Ses akışı sırasında oyun duraklatılsa bile değer 64’ün altına düşmez. Ses kesiliyorsa 80’i deneyin.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Otomatik (önerilen)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (En büyük arabellek)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Daha büyük arabellek)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Ses kesiliyorsa)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Dengeli)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Düşük gecikme)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ses kesilebilir)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Kayıt araçları ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Titreşim kaydını başlat</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Titreşim kaydını kaydet</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zamanlanmış titreşim darbelerini kaydet</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Tanı verilerini ZIP olarak dışa aktar</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Gelişmiş tanılama</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Titreşim</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Tek bir DualSense veya DualSense Edge bağlayın ve DualSense veya DualSense Edge öykünmesini seçin. Kaydı başlatın, en fazla 60 saniye oynayın ve kaydedin. Darbe testi için kontrolcüyü düz bir yüzeye koyun. Paylaşmadan önce ZIP dosyasını kontrol edin.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Dikey destek</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Yukarı veya aşağı hareketin yarısından sonra küçük yan sapmaları yok sayar. Tam eğimde 20% deneyin. 0% desteği kapatır.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Çubuğun tepkisini seçin. Doğrusal eğri mevcut tepkiyi korur.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Dört değeri değiştirmek veya eğri düzenleyicisini açmak için Özel’i seçin.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Eğriyi daha hassas biçimde doğrudan hesaplamak için Özel’i seçin.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Çapraz erişimi artırın. Yüksek değerler dairesel şekli daha iyi korur.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Çubuğu bırakınca oluşan geri sekmeyi süzün. Merkezden geçen hareketin en kısa mesafesini ayarlayın.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Geri sekme algılama aralığını milisaniye olarak ayarlayın.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radyal tek bir ölü bölge kullanır. Eksenel, X ve Y eksenlerini ayrı ayarlamanızı sağlar.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Kaymayı önlemek için merkeze yakın küçük hareketleri yok sayın.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>En yüksek çıkış için gereken mesafeyi ayarlayın.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Dikey hareketi yatay hareketten bağımsız ayarlayın.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Çubuk hareketini bu değerle çarpın. 1 hareketi değiştirmez.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Çubuğu hızla dışa ittiğinizde işaretçiyi hızlandırın.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>En yüksek ivme için gereken mesafeyi ayarlayın.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Hızlanmayı başlatan mesafeyi ayarlayın.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ek hızın ne kadar sürede kaybolacağını ayarlayın.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Hızlanma başlangıcındaki hız çarpanını ayarlayın.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Tam turu oyundaki fare hassasiyetine uyarlayın.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Hızlı dönüşü başlatan çubuk mesafesini ayarlayın.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Hızlı dönüş süresini ayarlayın.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Dönerken küçük açı değişikliklerini yok sayın.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Kontrol cihazını yukarı, aşağı, sola veya sağa eğdiğinizde ne olacağını seçin.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Günlük renk paleti</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Günlük yüksek karşıtlık renklerini kullanır</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standart</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Örnekler saat, durum, bilgilendirme ve dikkat gerektiren iletilerin renklerini gösterir. Paletler adları ve değerleri de vurgular. Standart modda, kopyalanan metinde ve günlük dosyalarında vurgulama yoktur.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Düğme önceliği</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>İki düğmeyi de basılı tuttuğunuzda yalnızca önce bastığınız düğme etkindir. Diğerini kullanmak için ilkini bırakın. İkisine aynı anda basarsanız aşağıdaki ilk düğme önceliklidir.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Bu profil için düğme önceliğini etkinleştir</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Birinci düğme</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>İkinci düğme</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Yalnızca fiziksel düğme basışları için geçerlidir. Diğer düğmelerin tetiklediği makrolar etkilenmez.</value></data>
 </root>

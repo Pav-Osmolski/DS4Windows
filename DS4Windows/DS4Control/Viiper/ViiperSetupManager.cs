@@ -203,13 +203,13 @@ namespace DS4Windows
             "--run-embedded-viiper-installer";
         private const string InstallerResourceName =
             "DS4Windows.install-viiper-backend.ps1";
-        internal const string BundledViiperName = "VIIPER-0.1.25-x64.exe";
-        internal const string SupportedViiperReleaseTag = "v0.1.25";
-        internal const string SupportedViiperSourceCommit = "4cc612c4920968e0b4f723650fcf13cdaa37f33c";
+        internal const string BundledViiperName = "VIIPER-0.1.26-x64.exe";
+        internal const string SupportedViiperReleaseTag = "v0.1.26";
+        internal const string SupportedViiperSourceCommit = "544e727e340da4aa892530df43ba1e9960d3eb41";
         private const string BundledViiperHashName =
             BundledViiperName + ".sha256";
         internal const string SupportedViiperSha256 =
-            "C943649A42C73386CBA6861F2B1EBB12225B3D61A2590CDC3566823CA40F3CB1";
+            "181B2514CDCFDE4C7A3947FCDC13D7BC04023248F315C2E9E4A9D84DE7436E00";
         private const string BundledUsbipName = "USBip-0.9.8.1-x64.exe";
         private const string BundledHidHideName =
             "HidHide_1.5.230_x64.exe";

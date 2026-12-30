@@ -22,7 +22,6 @@ public sealed record OverviewLayoutPreferences
     public bool ShowAudioHaptics { get; init; }
     public bool ShowGyro { get; init; }
     public bool ShowControllerReadings { get; init; }
-    public bool ShowButtonMappingAction { get; init; }
     public bool ShowSpecialActionsAction { get; init; }
     public bool ShowAxisConfigAction { get; init; }
     public bool ShowQuickProfileHeading { get; init; } = true;
@@ -257,6 +256,22 @@ internal sealed class SettingsStorage
         preference.AutomaticUpdateCleanup = automatic;
         Save(preferencePath, preference);
     }
+    // The location picker runs before the application creates its directory skeleton.
+    internal bool SelectForStartup(SettingsFolder folder)
+    {
+        string root = Root(folder);
+        if (!CanWrite(root, out string reason)) throw new IOException(reason);
+        bool firstRun = !HasSettings(folder);
+        if (firstRun)
+        {
+            Directory.CreateDirectory(root);
+            if (!Global.SaveDefault(Path.Combine(root, "Profiles.xml")))
+                throw new IOException(UiText.Get("The destination is not writable.") + Environment.NewLine + root);
+        }
+        Remember(folder);
+        return firstRun;
+    }
+
     internal void Remember(SettingsFolder folder)
     {
         _ = Root(folder);

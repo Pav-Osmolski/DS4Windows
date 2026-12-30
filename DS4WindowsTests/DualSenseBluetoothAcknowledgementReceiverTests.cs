@@ -16,7 +16,7 @@ namespace DS4Windows.Tests;
 [DoNotParallelize]
 public sealed class DualSenseBluetoothAcknowledgementReceiverTests
 {
-    private const int MediaLength = sizeof(long) + sizeof(byte) + sizeof(long) + 17 * sizeof(long);
+    private const int MediaLength = sizeof(long) + sizeof(byte) + sizeof(long) + 18 * sizeof(long);
     private const int NativeLength = sizeof(long) + sizeof(int) + sizeof(byte);
     private const BindingFlags InstancePrivate = BindingFlags.Instance | BindingFlags.NonPublic;
 
@@ -87,6 +87,32 @@ public sealed class DualSenseBluetoothAcknowledgementReceiverTests
         Assert.AreEqual(1L, f.Pacer.AcknowledgedReports);
         Assert.AreEqual(123L, Get<long>(f.Pacer, "helperInFlightLimitWaitCount"));
         Assert.AreEqual(disposition == 4, f.Pacer.IsFaulted);
+    }
+
+    [TestMethod]
+    public void OnlyAcceptedSpeakerReportsCanPublishTheNextPresentationDeadline()
+    {
+        using Fixture f = new();
+        void Receive(long id, long deadline, byte disposition = 1)
+        {
+            byte[] payload = MediaPayload(id, disposition);
+            BinaryPrimitives.WriteInt64LittleEndian(payload.AsSpan(9), 100);
+            BinaryPrimitives.WriteInt64LittleEndian(payload.AsSpan(MediaLength - 8), deadline);
+            Assert.IsTrue(f.Receive(Frame(DualSenseBluetoothAudioPacer.MessageKind.ReportAcknowledged, payload)));
+        }
+        f.Media.Add(1, 1);
+        Receive(1, 200);
+        Assert.AreEqual(200L, f.Pacer.NextSpeakerDeadlineQpc);
+        f.Media.Add(2, 0);
+        Receive(2, 400);
+        Receive(1, 500);
+        Assert.AreEqual(200L, f.Pacer.NextSpeakerDeadlineQpc, "A control or duplicate ACK moved the speaker clock.");
+        f.Media.Add(3, 1);
+        Receive(3, 600, 2);
+        Assert.AreEqual(0L, f.Pacer.NextSpeakerDeadlineQpc);
+        f.Media.Add(4, 1);
+        Receive(4, 99);
+        Assert.AreEqual(0L, f.Pacer.NextSpeakerDeadlineQpc);
     }
 
     [TestMethod]

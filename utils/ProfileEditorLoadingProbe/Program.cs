@@ -36,7 +36,6 @@ internal static class Program
             // never run, even when we pump WPF's dispatcher for layout.
             var app = new Application();
             app.Resources["NoBGHoverBtn"] = System.Windows.Markup.XamlReader.Parse("<Style xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Setter Property='Background' Value='Transparent'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='Button'><Border Background='{TemplateBinding Background}'><ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border></ControlTemplate></Setter.Value></Setter></Style>");
-            app.Resources["ShellViewportWidth"] = Activator.CreateInstance(assembly.GetType("DS4WinWPF.DS4Forms.Converters.ShellViewportWidthConverter")!);
             app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             var theme = (ResourceDictionary)assembly.GetType("DS4WinWPF.DS4Forms.Themes.AppThemeCatalog")!.GetMethod("Create")!.Invoke(null,
                 new object[] { Enum.Parse(assembly.GetType("DS4Windows.AppThemeChoice")!, args.FirstOrDefault(a => a.StartsWith("--theme="))?.Substring(8) ?? "Dark"), "Theme", false, false })!;

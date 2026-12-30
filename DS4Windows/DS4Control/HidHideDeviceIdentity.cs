@@ -152,6 +152,11 @@ namespace DS4Windows
             FormatId = new Guid("78c34fc8-104a-4aca-9ea4-524d52996e57"),
             PropertyId = 256,
         };
+        private static readonly DevPropKey ParentKey = new DevPropKey
+        {
+            FormatId = new Guid("4340a6c5-93fa-4706-972c-7b648008a5a7"),
+            PropertyId = 8,
+        };
 
         public static ConfigurationManagerHidHideDeviceNodeTree Instance { get; } =
             new ConfigurationManagerHidHideDeviceNodeTree();
@@ -166,8 +171,11 @@ namespace DS4Windows
 
             Guid containerId = GetGuidProperty(deviceNode, ContainerIdKey);
             Guid classGuid = GetGuidProperty(deviceNode, ClassGuidKey);
-            string parentId = null;
-            if (CM_Get_Parent(out uint parent, deviceNode, 0) == CrSuccess)
+            // A paired, disconnected Bluetooth device may only have a phantom
+            // node. Use its stored parent before asking for a live relation.
+            string parentId = instanceId.StartsWith(@"HID\{00001124-", StringComparison.OrdinalIgnoreCase)
+                ? GetStringProperty(deviceNode, ParentKey) : null;
+            if (string.IsNullOrEmpty(parentId) && CM_Get_Parent(out uint parent, deviceNode, 0) == CrSuccess)
             {
                 parentId = GetStringProperty(parent, InstanceIdKey);
             }

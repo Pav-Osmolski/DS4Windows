@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Peruuttaa</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Tarkista päivitykset</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Päivitysten tarkistus ei ole käytettävissä kannettavassa ohjainlaboratoriossa.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Tarkista Päivitys Nyt</value>
   </data>
@@ -780,7 +786,7 @@ Liikuntarajoitteinen:
     <value>Kuolleiden vastainen alue</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Aktiivinen</value>
+    <value>Akselikohtainen</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis konfig</value>
@@ -834,7 +840,7 @@ Liikuntarajoitteinen:
     <value>neliö</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>säteilevä</value>
+    <value>Säteittäinen</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>herkkyys</value>
@@ -1211,6 +1217,30 @@ Liikuntarajoitteinen:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Ohjelma Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Valitse tallennuspaikka</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Tallenna profiilit ja asetukset tätä Windows-tiliä varten.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Tallenna profiilit ja asetukset DS4Windowsin kansioon, jotta ne kulkevat ohjelman mukana.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Molemmissa kansioissa on asetuksia. Valitse, kumpaa kansiota haluat käyttää. Toinen kansio säilyy ennallaan.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Voit vaihtaa tallennuspaikkaa myöhemmin kohdassa Profiilit → Asetukset &amp; profiilit.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Suositus</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Ohjelmakansio</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows ei voi tallentaa tiedostoja tähän kansioon.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Asetukset on tallennettu osoitteeseen %appdata%\DS4Windows</value>
   </data>
@@ -1353,7 +1383,7 @@ Liikuntarajoitteinen:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Kustannukset</value>
+    <value>Mukautettu</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuaalisen ohjaimen tuki</value>
@@ -7010,6 +7040,18 @@ Varmuuskopiointi : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Alustetaan laitetta {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows on pysäytetty</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Valitse oikeasta alakulmasta {0}, jos haluat käyttää ohjaimia DS4Windowsin kautta.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 -ohjainten Bluetooth-haku</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Etsi Switch 2 Pro-, Joy-Con 2- ja GameCube-ohjaimia. Ota muutos käyttöön pysäyttämällä ja käynnistämällä DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Switch 2 -ohjainten Bluetooth-haku on poistettu käytöstä laiteasetuksissa.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth ei ole käytössä. Ota se käyttöön aloittaaksesi haun.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube-ohjaimen tuki</value>
   </data>
@@ -7023,6 +7065,9 @@ Varmuuskopiointi : </value>
     <value>Muokkaa luettelossa</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Välitä peliohjaimen mikrofoniin tuleva ääni Windowsiin</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows välittää tämän ohjaimen mikrofonin äänen Windowsiin.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Ohjaimen mikrofonin äänen välitys on käytössä, mutta ääntä ei välitetä tällä hetkellä.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Äänen suoratoisto ohjaimeen on käytössä.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonin päätepiste DS4Windows on avoinna Windows -muodossa.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Suoraan USB-käyttöön valitse fyysinen DualSense mikrofoni Windows Äänen asetusten Sisääntulo -kohdassa.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows käyttää neljää kanavaa USB DualSense -ääniin. Edessä olevat kanavat sisältävät äänen ja takana olevat kanavat sisältävät alkuperäisen haptikon.</value></data>
@@ -7312,4 +7357,54 @@ Varmuuskopiointi : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Pulssin vähimmäiskesto (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Häivytys (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Kokeile heikkoa iskua</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSensen Bluetooth-viive</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Luvut kuvaavat puskuritasoa ilman mittayksikköä. Pienemmät arvot lyhentävät äänen ja värinän viivettä, mutta voivat aiheuttaa katkoksia. Automaattitilassa kunkin ohjaimen alkuarvo on 64. Ääntä suoratoistettaessa arvo pysyy vähintään 64:ssä myös pelin ollessa tauolla. Jos ääni pätkii, kokeile arvoa 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automaattinen (suositus)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Suurin puskuri)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Suurempi puskuri)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Jos ääni pätkii)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Tasapainoinen)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Pieni viive)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ääni voi pätkiä)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Tallennustyökalut ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Aloita tuntopalautteen tallennus</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Tallenna tuntopalaute</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Tallenna ajastetut värinäpulssit</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Vie diagnostiikka ZIP-tiedostona</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Laajennettu diagnostiikka</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Tuntopalaute</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Yhdistä yksi DualSense tai DualSense Edge ja valitse DualSense- tai DualSense Edge -emulointi. Aloita tallennus, pelaa enintään 60 sekuntia ja tallenna. Aseta ohjain tasaiselle alustalle pulssitestiä varten. Tarkista ZIP-tiedosto ennen jakamista.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Pystysuunnan tuki</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Ohita pienet sivuliikkeet, kun sauva on yli puolivälissä ylös tai alas. Kokeile 20% ääriasennossa. 0% poistaa tuen käytöstä.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Valitse sauvan vaste. Lineaarinen säilyttää nykyisen vasteen.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Valitse Mukautettu, jos haluat muokata neljää arvoa tai avata käyräeditorin.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Valitse Mukautettu tarkempaa suoraa käyrän laskentaa varten.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Laajenna viistosuuntien ulottuvuutta. Suuremmat arvot säilyttävät ympyrän muodon paremmin.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Suodata sauvan heilahdus vapautettaessa. Aseta vähimmäismatka keskipisteen läpi.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Aseta heilahduksen tunnistusaika millisekunteina.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Säteittäinen käyttää yhtä kuollutta aluetta. Akselikohtainen sallii erilliset X- ja Y-säädöt.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ohita pienet liikkeet lähellä keskustaa tahattoman liikkeen estämiseksi.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Aseta suurimpaan vasteeseen tarvittava liike.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Säädä pystyliikettä erillään vaakaliikkeestä.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Kerro sauvan liike tällä arvolla. Arvo 1 säilyttää liikkeen ennallaan.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Nopeuta osoitinta, kun siirrät sauvaa nopeasti ulospäin.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Aseta enimmäiskiihtyvyyteen tarvittava liike.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Aseta kiihdytyksen aloituskohta.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Aseta lisänopeuden hiipumisaika.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Aseta nopeuskerroin kiihdytyksen alussa.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Sovita täysi kierros pelin hiiriherkkyyteen.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Aseta nopean käännöksen käynnistävä sauvan liike.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Aseta nopean käännöksen kesto.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ohita pienet kulmamuutokset käännöksen aikana.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Valitse, mitä tapahtuu, kun kallistat ohjainta ylös, alas, vasemmalle tai oikealle.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Lokin väripaletti</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Loki käyttää suuren kontrastin värejä</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Vakio</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Värinäytteet kuvaavat aikaa, tilaa, ilmoituksia ja huomiota vaativia viestejä. Paletit korostavat myös nimiä ja arvoja. Vakio-tilassa, kopioidussa tekstissä ja lokitiedostoissa ei ole korostuksia.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Painikkeiden etusija</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Kun pidät molempia painikkeita painettuina, vain ensin painettu on käytössä. Vapauta se käyttääksesi toista. Jos painat molempia yhtä aikaa, alla oleva ensimmäinen painike on etusijalla.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Käytä painikkeiden etusijaa tässä profiilissa</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Ensimmäinen painike</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Toinen painike</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Koskee vain fyysisiä painalluksia. Muiden painikkeiden käynnistämät makrot toimivat ennallaan.</value></data>
 </root>

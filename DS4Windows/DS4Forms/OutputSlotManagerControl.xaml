@@ -26,6 +26,10 @@
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
+        <!-- The grid frame owns the outer edge. Only internal headers draw a right divider. -->
+        <Style x:Key="SlotLastHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource SlotHeaderStyle}">
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
         <Style x:Key="SlotCellStyle" TargetType="DataGridCell">
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
@@ -35,7 +39,7 @@
             </Style.Triggers>
         </Style>
     </UserControl.Resources>
-    <Grid Margin="0,0,12,8" Loaded="Layout_Loaded" Unloaded="Layout_Unloaded">
+    <Grid Margin="0,0,0,8" Loaded="Layout_Loaded" Unloaded="Layout_Unloaded">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Border Style="{DynamicResource BridgeCardStyle}">
             <StackPanel>
@@ -59,7 +63,7 @@
                 <DataGridTextColumn Header="{lex:Loc Strings:UI_5F9E3599B7795DFF}" Binding="{Binding InputSlotDisplayString}" MinWidth="220" Width="*" ElementStyle="{StaticResource SlotTextStyle}"/>
                 <DataGridTextColumn Header="{lex:Loc Strings:UI_08C59E23FAA90329}" Binding="{Binding CurrentType}" MinWidth="140" Width="Auto" ElementStyle="{StaticResource SlotTextStyle}"/>
                 <DataGridTextColumn Header="{lex:Loc Strings:UI_B456E6D5AE43D16C}" Binding="{Binding DesiredType}" MinWidth="140" Width="Auto" ElementStyle="{StaticResource SlotTextStyle}"/>
-                <DataGridTemplateColumn Header="{lex:Loc Strings:UI_B6455D90D2F0B6FF}" MinWidth="110" Width="Auto">
+                <DataGridTemplateColumn HeaderStyle="{StaticResource SlotLastHeaderStyle}" Header="{lex:Loc Strings:UI_B6455D90D2F0B6FF}" MinWidth="110" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate><CheckBox IsChecked="{Binding BoundInput,Mode=OneWay}" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,8"/></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

@@ -88,7 +88,11 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         internal void AddLogMessage(object sender, DS4Windows.DebugEventArgs e)
         {
-            LogItem item = new LogItem { Datetime = e.Time, Message = e.Data, Warning = e.Warning };
+            LogItem item = new LogItem
+            {
+                Datetime = e.Time, Message = e.Data, Warning = e.Warning,
+                RequiresAttention = e.RequiresAttention, Temporary = e.Temporary
+            };
             using WriteLocker locker = new WriteLocker(_logListLocker);
             // Bound the live UI, including temporary diagnostics. The independent
             // file logger continues receiving the original events unchanged.

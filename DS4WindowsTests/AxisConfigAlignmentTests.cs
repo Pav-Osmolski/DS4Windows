@@ -76,6 +76,16 @@ public class AxisConfigAlignmentTests
 
                 var shape = Card("Response curve and shaping");
                 Grid shapeGrid = ((StackPanel)shape.Child).Children.OfType<Grid>().Single();
+                string assistName = name == "profileAxis0Nav" ? "lsVerticalAssist" : "rsVerticalAssist";
+                var assist = Visuals(shape).OfType<IntegerUpDown>().Single(c => c.Name == assistName);
+                Assert.AreEqual(0, assist.Minimum);
+                Assert.AreEqual(50, assist.Maximum);
+                Assert.AreEqual(5, assist.Increment);
+                Assert.IsTrue(assist.ActualWidth > 0);
+                StringAssert.Contains(assist.ToolTip.ToString(), "20%");
+                foreach (var field in shapeGrid.Children.OfType<Panel>().SelectMany(p => p.Children.OfType<Control>())
+                             .Where(c => c is DoubleUpDown or IntegerUpDown or CheckBox))
+                    Assert.IsNotNull(field.ToolTip, $"{field.GetType().Name} needs help even when unavailable.");
                 var rows = shapeGrid.Children.OfType<FrameworkElement>().Where(c => Grid.GetColumn(c) == 1 && Grid.GetRow(c) >= 2)
                     .OrderBy(Grid.GetRow).ToArray();
                 top = rows.Select(c => c.TranslatePoint(new Point(), shapeGrid).Y).ToArray();

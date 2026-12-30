@@ -25,6 +25,7 @@ public enum Switch2InputProtocolRevision : byte
     BluetoothLeJoyCon2Right08V1 = 4,
     BluetoothLeProController2_09V1 = 5,
     GameCubeUsbCommon05Bcd0101 = 6,
+    ProUsbCommon05Bcd0101 = 7,
 }
 
 /// <summary>
@@ -37,6 +38,7 @@ public readonly struct Switch2InputProtocolIdentity :
     public const ushort NintendoUsbVendorId = 0x057E;
     public const ushort ProController2UsbProductId = 0x2069;
     public const ushort AuditedProController2UsbBcdDevice = 0x0201;
+    public const ushort ReportedProController2UsbBcdDevice = 0x0101;
     public const ushort AuditedGameCubeUsbBcdDevice = 0x0101;
 
     internal static bool TryCreateFullControllerUsb(ushort vendorId,
@@ -97,9 +99,18 @@ public readonly struct Switch2InputProtocolIdentity :
         ushort productId, ushort bcdDevice,
         out Switch2InputProtocolIdentity identity)
     {
+        // Both physical Pro revisions use common report 05. Preserve the
+        // observed revision through revalidation. VIIPER's virtual 0200
+        // must never be admitted as another physical controller.
+        var revision = bcdDevice switch
+        {
+            AuditedProController2UsbBcdDevice => Switch2InputProtocolRevision.ProUsbCommon05Bcd0201,
+            ReportedProController2UsbBcdDevice => Switch2InputProtocolRevision.ProUsbCommon05Bcd0101,
+            _ => Switch2InputProtocolRevision.Invalid,
+        };
         if (vendorId != NintendoUsbVendorId ||
             productId != ProController2UsbProductId ||
-            bcdDevice != AuditedProController2UsbBcdDevice)
+            revision == Switch2InputProtocolRevision.Invalid)
         {
             identity = default;
             return false;
@@ -107,8 +118,7 @@ public readonly struct Switch2InputProtocolIdentity :
 
         identity = new Switch2InputProtocolIdentity(
             Switch2ControllerModel.ProController2, Switch2Transport.Usb,
-            Switch2InputProtocolRevision.ProUsbCommon05Bcd0201,
-            vendorId, productId, bcdDevice, default, default,
+            revision, vendorId, productId, bcdDevice, default, default,
             Switch2GattProperty.None);
         return true;
     }
@@ -1068,6 +1078,7 @@ internal static class Switch2CanonicalInputBuilder
         ReadOnlySpan<byte> rawBody;
         if (identity.Transport == Switch2Transport.Usb &&
             identity.ProtocolRevision is Switch2InputProtocolRevision.ProUsbCommon05Bcd0201 or
+                Switch2InputProtocolRevision.ProUsbCommon05Bcd0101 or
                 Switch2InputProtocolRevision.GameCubeUsbCommon05Bcd0101)
         {
             decoded = Switch2InputCodec.TryDecodeUsb(packet, identity.Model,

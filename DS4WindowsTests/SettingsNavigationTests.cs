@@ -7,6 +7,8 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Threading;
 using System.Xml.Linq;
+using DS4Windows;
+using DS4WinWPF.DS4Forms.Themes;
 
 namespace DS4WindowsTests;
 
@@ -154,6 +156,51 @@ public sealed class SettingsNavigationTests
             catch (Exception error) { failure = error; }
         };
 HeadlessWpfDispatcher.Invoke(thread);         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    [TestMethod]
+    [DataRow(AppThemeChoice.Light)]
+    [DataRow(AppThemeChoice.Dark)]
+    [DataRow(AppThemeChoice.Paper)]
+    [DataRow(AppThemeChoice.Graphite)]
+    [DataRow(AppThemeChoice.Midnight)]
+    [DataRow(AppThemeChoice.HighContrast)]
+    public void SettingsCardsUseTheSearchRowWidthUntilScrollingIsNeeded(AppThemeChoice theme)
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var root = LoadSettings(theme is AppThemeChoice.Light or AppThemeChoice.Paper ? "DefaultTheme" : "DarkTheme");
+            root.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(theme, highContrast: false));
+            root.UseLayoutRounding = true;
+            Layout(root, 980);
+            var search = root.Children.OfType<DockPanel>().Single();
+            var scroll = (ScrollViewer)root.FindName("settingsScrollViewer");
+            var navigation = Visuals(root).OfType<RadioButton>().Where(b => b.GroupName == "SettingsCategory").ToArray();
+            Assert.AreEqual(7, navigation.Length);
+            foreach (var category in navigation)
+            {
+                category.IsChecked = true;
+                var page = (StackPanel)root.FindName(category.Name.Replace("Nav", "Page"));
+                foreach (int height in new[] { 240, 4000 })
+                {
+                    ThemeConsistencyValidation.Layout(root, 980, height);
+                    string context = $"{theme} {category.Tag} at {height}";
+                    var bar = (ScrollBar)scroll.Template.FindName("PART_VerticalScrollBar", scroll);
+                    Assert.AreEqual(height == 240 ? Visibility.Visible : Visibility.Collapsed, bar.Visibility, context);
+                    double right = bar.Visibility == Visibility.Visible
+                        ? bar.TranslatePoint(new Point(), search).X - 8
+                        : search.ActualWidth;
+                    Assert.AreEqual(Visibility.Visible, page.Visibility, context);
+                    ThemeConsistencyValidation.AssertPageEdges(scroll, page, context);
+                    foreach (var card in page.Children.OfType<FrameworkElement>().Where(c => c is Border or Expander))
+                    {
+                        double left = card.TranslatePoint(new Point(), search).X;
+                        Assert.AreEqual(0d, left, 0.5, context);
+                        Assert.AreEqual(right, left + card.ActualWidth, 0.5, context);
+                    }
+                }
+            }
+        });
     }
 
     [TestMethod]

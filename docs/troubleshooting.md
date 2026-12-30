@@ -12,6 +12,7 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 | The physical pad is missing, stays hidden after exit, or a second Bluetooth pad will not connect | [Check detection and pairing](#controller-is-not-detected) |
 | DS4Windows sees the pad, but there is no virtual output | [Check the profile and VIIPER](#viiper-cannot-start-or-no-virtual-output-appears) |
 | Players five to eight cannot join | [Check the game and controller types](#only-four-players-can-join) |
+| The game freezes, audio breaks up or one tap skips a menu tab after a reconnect | [Reconnect without double input](#game-freezes-after-a-virtual-controller-reconnect) |
 | A game sees two pads, receives stray mouse or keyboard input, or loses input on Alt+Tab | [Check HidHide and profile switching](#duplicate-input-or-unexpected-keyboardmouse-output) |
 | Input pauses mid-game, or Stop and reconnect hang | [Capture an input dropout](#controller-input-drops-or-pauses-during-play) · [Check Stop and reconnect](#stop-or-reconnect-gets-stuck) |
 | The display turns off or Windows sleeps during controller play | [Check controller activity and Windows idle behaviour](#display-turns-off-during-controller-play) |
@@ -43,7 +44,7 @@ If repair remains blocked, share `infrastructure-actions.log`, including the `US
 
 ## Controller is not detected
 
-1. **Check Windows first.** For USB, try a data-capable cable and another port. For Bluetooth, check whether Windows shows the controller connected. Use DS4Windows’ discovery and association controls for supported Switch 2 devices. [Nintendo pairing](nintendo-options.md#connect-and-pair)
+1. **Check Windows first.** For USB, try a data-capable cable and another port. For Bluetooth, check whether Windows shows the controller connected. For Switch 2 devices, enable **Switch 2 Bluetooth discovery** in **Settings → Controllers → Device Options**. It is off by default. [Nintendo pairing](nintendo-options.md#connect-and-pair)
 2. **Check the controller family.** In **Settings → Controllers → Device Options**, enable the matching controller family. Some controllers also need a device-specific driver. [Controller compatibility](controller-compatibility.md)
 3. **Check HidHide access.** When you move or rename the app, make sure HidHide allows the new executable to see the physical controller. If Device Manager shows a disabled controller, verify its identity before enabling it.
 4. **Look for the pad in Controllers.** Once it appears, check its profile and virtual output below if the game still has no input. [Check the virtual output](#viiper-cannot-start-or-no-virtual-output-appears)
@@ -116,6 +117,48 @@ Open **Event Viewer → Applications and Services Logs → Microsoft → Windows
 3. In **Settings > Updates & tools > Controller tester**, move one stick at a time. Check **XInput** for the Xbox outputs and **Windows HID** for the others. An existing Xbox controller can already occupy an XInput position.
 4. If the extra pads respond in Windows, relaunch the game with them connected. Check its input settings for manual bindings and whether Steam Input is converting the additional pads back to Xbox controllers.
 
+## Game freezes after a virtual controller reconnect
+
+If one tap moves two menu tabs, the game may have opened both the physical
+and virtual controllers. This can happen if the game was already open when
+you started DS4Windows or used **Stop** and **Start**. Hiding the physical pad
+again cannot close a connection the game already has. Some games may also
+restart controller audio repeatedly, causing stuttering or broken sound.
+
+**Save your progress, pause the game and leave DS4Windows running.** Choose
+the step that matches what you see.
+
+- **Disconnect controller** on the banner. Select it once. DS4Windows
+  [rechecks the game’s access](hidhide-device-lifecycle.md#early-bluetooth-protection)
+  to your Bluetooth DualSense or DualSense Edge. If the check fails, the
+  controller stays connected. Once it turns off, wait five seconds and press
+  **PS** once.
+- **No disconnect button, with HidHide and reconnect protection already active.**
+  On Bluetooth, hold **PS** until the controller switches off, wait five
+  seconds, then press **PS** once. On USB, unplug and reconnect the cable.
+- **Prevent double input** on the banner, or the problem persists. Close the
+  game. In **Settings → Controllers → Prevent double input**, enable **Use
+  HidHide to Prevent Double Input** and **Keep controllers hidden between
+  reconnects**. Select **Stop** and **Start** to apply changes. Wait for
+  DS4Windows to show the controller as ready before reopening the game.
+
+Check that one button press moves one menu tab before resuming. These steps
+keep native haptics available. If you only need to reconnect the virtual
+controller during play, use [**Restart** in the footer](user-guide.md#footer-and-activity-details).
+It keeps the physical controller hidden but cannot close an existing connection
+to it.
+
+### If controller audio keeps restarting
+
+**Recovery options** offers a temporary way to check whether the virtual
+audio device is involved. Try the physical reconnect above first. For the
+optional comparison, choose **Yes**, close the game and use **Stop** and
+**Start** within five minutes with the same controller connected. Wait for
+the input-only banner, then reopen the game. This connection omits the virtual
+speaker, microphone and audio-based vibration. Your profile and Windows audio
+settings stay unchanged. Close the game and use **Stop** and **Start** again
+to restore virtual audio.
+
 ## Duplicate input or unexpected keyboard/mouse output
 
 For double input, configure HidHide so DS4Windows can read the physical controller and the game sees the virtual one. Check whether Steam Input or another mapper is also remapping the virtual controller. If the issue is stray keyboard or mouse input, check the game and desktop layouts in Steam and the active DS4Windows mappings. [HidHide lifecycle](hidhide-device-lifecycle.md) · [Mouse-click troubleshooting](troubleshooting-mouse-clicks.md)
@@ -168,6 +211,43 @@ To navigate the overlay with a virtual controller, use **Profile Editor → Adva
 ## Haptics, triggers or audio do not work
 
 Check ordinary input first. Confirm the game supports the selected output and feedback feature, then relaunch it if you changed emulation. Test game-authored trigger effects with local **Trigger Lab** overrides off. Compare native game haptics and **Audio Haptics** separately. [Controller audio](controller-audio.md) · [Hardware and connection limits](controller-compatibility.md)
+
+### The rumble test works but the game is silent
+
+**Test a weak hit** sends a local pulse to your controller. The game sends
+its effects through the emulated controller. Check vibration in the game,
+**Send game feedback to physical controller** in the active profile and
+rumble strength. Reconnect after changing feedback settings and launch
+the game again with the same emulated controller.
+
+For a comparison, set the three [Rumble response](profile-editor.md#rumble-response)
+controls to zero. Repeat a known in-game effect, then try just **Minimum
+pulse** at **80 ms**. If the problem persists, enable **Verbose logging**,
+repeat the effect several times over at least 35 seconds and turn logging
+off again. Include the controller model, USB or Bluetooth, emulated
+controller, game, profile and approximate time of the effect in your report.
+
+In the log, compare successive feedback summaries. `nonzeroMotorRequests`
+counts recognised motor requests from the virtual controller.
+`nonzeroMotorSubmissions` counts nonzero ordinary rumble commands passed
+on for strength adjustment. A timed release can send several commands
+for one request. Neither counter confirms physical vibration. Native
+audio haptics and trigger effects use separate paths.
+
+If a game vibrates with no profile but goes quiet with an active profile,
+check which controller the game sees. With no virtual output, it may have
+used the physical controller directly. Exit the game, select the profile,
+check that the game sees just the intended controller, then relaunch.
+Compare **DualShock 4** and **Xbox 360** emulation with the same scene.
+Keep the connection, Steam Input and hiding settings the same between runs.
+A game that only sends vibration to Xbox output may display Xbox button prompts.
+
+For **DualShock 4** output, look for `ds4Usb(deviceLifetime)` in the verbose
+log. Compare readings during the same connection.
+`motorOn` counts valid, nonzero motor commands from Windows and `admittedOn`
+counts those accepted by VIIPER. A lighting report with no motor flag cannot
+start a hit. Increasing boost cannot restore a missing request. If the log
+says `ds4Usb=unavailable`, the USB counters are unknown.
 
 ### Game audio goes silent when the virtual controller appears
 
@@ -230,6 +310,11 @@ restored vibration, and the final `Audio Haptics stats` line from verbose
 logging. [Confirmed USB retest](https://github.com/Pav-Osmolski/DS4Windows/issues/197#issuecomment-7695455446)
 
 ### Delayed or weak DualSense vibration
+
+For Bluetooth, start with [**Auto**](controller-audio.md#dualsense-bluetooth-latency).
+If only the controller speaker or headset skips, try **80**. For a repeatable
+delay, [capture the effect in the game](user-guide.md#capture-dualsense-haptics)
+and note when it happened.
 
 Use a current release with its matching backend. Check rumble strength and turn off local Trigger Lab effects for the comparison. Test game haptics with **Audio Haptics** disabled, then test Audio Haptics on its own if that is the feature affected. For persistent delays, capture 1–2 minutes of verbose logging, including the delay and the moment you release all controls. Label the log **USB** or **Bluetooth**, and include the profile and approximate time. [Native feedback validation](validation/dualsense-native-command-pressure-test.md#reporter-confirmation-after-release)
 

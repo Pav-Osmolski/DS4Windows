@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>更新を確認</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>ポータブル コントローラー ラボでは更新を確認できません。</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>今すぐ更新を確認</value>
   </data>
@@ -756,7 +762,7 @@
     <value>アンチデッドゾーン</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>軸別</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Configについて</value>
@@ -789,7 +795,7 @@
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>ラインナップ</value>
+    <value>リニア</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>マックス出力</value>
@@ -810,7 +816,7 @@
     <value>四角形</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>ラジオ</value>
+    <value>放射状</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>敏感性</value>
@@ -1187,6 +1193,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>プログラムフォルダー</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>保存先を選択</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>この Windows アカウント用にプロファイルと設定を保存します。</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>ポータブル版として使えるように、プロファイルと設定を DS4Windows と同じフォルダーに保存します。</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>両方のフォルダーに設定があります。使用するフォルダーを選択してください。もう一方のフォルダーは変更されません。</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>保存先は後から［プロファイル → Settings &amp; プロフィール］で変更できます。</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>推奨</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>プログラムのフォルダー</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows はこのフォルダーにファイルを保存できません。</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>通常のインストールを好む人のために. Settings saved at %appdata%\DS4Windows</value>
   </data>
@@ -1329,7 +1359,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>コード</value>
+    <value>カスタム</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>仮想コントローラーサポート</value>
@@ -6987,6 +7017,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} を初期化しています…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows は停止しています</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>DS4Windows でコントローラーを使うには、右下の「{0}」を選択してください。</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 の Bluetooth 検出</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Switch 2 Pro、Joy-Con 2、GameCube コントローラーを検索します。適用するには DS4Windows を停止してから開始してください。</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>デバイスオプションで Switch 2 の Bluetooth 検出が無効になっています。</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth がオフです。オンにすると検出が始まります。</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube コントローラーのサポート</value>
   </data>
@@ -7000,6 +7042,9 @@ Backup : </value>
     <value>リストで編集</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>コントローラーのマイクを Windows に転送</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows はこのコントローラーのマイク音声を Windows に転送しています。</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>コントローラーのマイク音声の転送は有効ですが、現在は転送していません。</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>コントローラーへの音声ストリーミングが有効です。</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>DS4Windows マイクのエンドポイントは Windows で開きます。</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>直接USBを使用するには、物理マイク DualSense を Windows 音声設定の入力で選択します。</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows は、USB DualSense オーディオに 4 つのチャンネルを使用します。前面のチャンネルは音を持ち、後ろのチャンネルはネイティブなハプティックを持ちます。</value></data>
@@ -7289,4 +7334,54 @@ Backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>最小振動時間 (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>フェードアウト (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>弱い衝撃をテスト</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense の Bluetooth 遅延</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>数値は単位のないバッファレベルです。値を下げると音声と振動の遅延が減りますが、音が途切れることがあります。自動モードではコントローラーごとに 64 から開始し、音声のストリーミング中はゲームを一時停止しても 64 以上を維持します。音が途切れる場合は 80 をお試しください。</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>自動 (推奨)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (バッファ最大)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (バッファ大)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (音が途切れる場合)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (バランス)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (低遅延)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (音が途切れることがあります)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>記録ツール ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>振動の記録を開始</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>振動の記録を保存</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>一定間隔の振動パルスを記録</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>診断データを ZIP で出力</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>高度な診断</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>振動</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>DualSense または DualSense Edge を 1 台接続し、DualSense または DualSense Edge のエミュレーションを選択します。記録を開始し、最大 60 秒プレイして保存します。パルステストではコントローラーを平らな面に置いてください。共有前に ZIP の内容を確認してください。</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>上下入力補助</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>上下に半分以上倒すと、わずかな左右のずれを無視します。最大まで倒したときの値はまず 20% をお試しください。0% で無効になります。</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>スティックの反応を選びます。リニアは現在の反応を維持します。</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>カスタムを選ぶと、4 つの値の変更やカーブエディターの使用ができます。</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>カスタムを選ぶと、カーブを直接計算して精度を上げられます。</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>斜め方向の範囲を広げます。値が高いほど円形に近づきます。</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>スティックを離したときの跳ね返りを抑えます。中心を横切る最小距離を設定します。</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>跳ね返りを検出する時間幅をミリ秒で設定します。</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>放射状は共通のデッドゾーンを使います。軸別では X と Y を個別に調整できます。</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>中心付近の小さな動きを無視してドリフトを防ぎます。</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>最大出力に必要な倒し幅を設定します。</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>左右の動きとは別に上下の倍率を調整します。</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>スティックの移動量に掛ける倍率です。1 で元のままです。</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>素早く外側に倒すとポインターを加速します。</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>最大加速に必要な倒し幅を設定します。</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>加速を始める倒し幅を設定します。</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>加速の効果が消えるまでの時間を設定します。</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>加速開始時の速度倍率を設定します。</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>ゲームのマウス感度に合わせて 1 回転分の移動量を調整します。</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>フリックを開始する倒し幅を設定します。</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>フリックで回転する時間を設定します。</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>回転中の小さな角度変化を無視します。</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>コントローラーを上下左右に傾けたときの動作を方向ごとに設定します。</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>ログのカラーパレット</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>ログにはハイ コントラストの配色が適用されます</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>標準</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>色見本は左から時刻、状態、お知らせ、注意が必要なメッセージの色です。パレットは名前と値も色分けします。「標準」では色分けせず、コピーしたテキストとログファイルもプレーンテキストのままです。</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>ボタンの優先順位</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>両方のボタンを押している間は、先に押した方だけが有効です。そのボタンを離すともう一方が有効になります。同時に押した場合は、下の1番目のボタンが優先されます。</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>このプロファイルでボタンの優先順位を有効にする</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>1番目のボタン</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>2番目のボタン</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>物理ボタンの操作にのみ適用されます。他のボタンで実行するマクロには影響しません。</value></data>
 </root>

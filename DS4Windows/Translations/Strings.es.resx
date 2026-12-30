@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>La búsqueda de actualizaciones no está disponible en el laboratorio portátil de mandos.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Buscar actualizaciones</value>
   </data>
@@ -789,7 +795,7 @@
     <value>¡Flicky Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linealidad</value>
+    <value>Lineal</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Producción</value>
@@ -810,7 +816,7 @@
     <value>cuadrados</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radiales</value>
+    <value>Radial</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensibilidad</value>
@@ -1187,6 +1193,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>Folleto del programa</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Elige dónde guardar los datos</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Guarda los perfiles y los ajustes para esta cuenta de Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Guarda los perfiles y los ajustes en la carpeta de DS4Windows para usarlo como aplicación portátil.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Ambas carpetas contienen ajustes. Elige cuál quieres usar. La otra carpeta se conservará sin cambios.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Puedes cambiar la ubicación más adelante en Los perfiles → Configuración y perfiles.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Carpeta del programa</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows no puede guardar archivos en esta carpeta.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Para aquellos que prefieren una instalación regular. configuraciones guardadas en %appdata%\DS4Windows</value>
   </data>
@@ -1329,7 +1359,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Condiciones</value>
+    <value>Personalizada</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Soporte de controladores virtuales</value>
@@ -6986,6 +7016,18 @@ El backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicializando {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows está detenido</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Selecciona «{0}» en la esquina inferior derecha para usar tus mandos a través de DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Buscar Switch 2 por Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Buscar mandos Switch 2 Pro, Joy-Con 2 y GameCube. Detén e inicia DS4Windows para aplicar el cambio.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>La búsqueda de Switch 2 por Bluetooth está desactivada en las opciones de dispositivo.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth está desactivado. Actívalo para iniciar la búsqueda.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Compatibilidad con mandos GameCube</value>
   </data>
@@ -6999,6 +7041,9 @@ El backup: </value>
     <value>Editar en la lista</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Enviar el micrófono del mando a Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows está enviando el audio del micrófono de este mando a Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>El envío de audio del micrófono del mando está habilitado, pero en este momento está inactivo.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>La transmisión de audio al mando está activada.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>El punto final del micrófono DS4Windows está abierto en Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Para el uso directo de USB, seleccione el micrófono físico DualSense en Ingreso en la configuración de sonido Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows utiliza cuatro canales para el audio USB DualSense. Los canales delanteros portan sonido y los canales traseros portan haptica nativa.</value></data>
@@ -7288,4 +7333,54 @@ El backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Pulso mínimo (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Desvanecimiento (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Probar un golpe débil</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latencia Bluetooth de DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Estos números indican niveles de búfer sin unidad de medida. Los niveles más bajos reducen el retardo del audio y la vibración, pero pueden provocar cortes. El modo automático empieza en 64 para cada mando y mantiene el nivel en 64 o más al transmitir audio, incluso con el juego en pausa. Si el audio se corta, prueba con 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Automático (recomendado)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Búfer máximo)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Búfer más grande)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Si el audio se corta)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Equilibrado)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Baja latencia)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (El audio puede cortarse)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Herramientas de captura ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Iniciar captura háptica</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Guardar captura háptica</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capturar pulsos de vibración programados</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exportar diagnóstico en ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnóstico avanzado</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Respuesta háptica</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Conecta un solo DualSense o DualSense Edge y elige la emulación DualSense o DualSense Edge. Inicia la captura, juega hasta 60 segundos y guarda los datos. Para probar los pulsos, deja el mando en una superficie plana. Revisa el ZIP antes de compartirlo.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Asistencia vertical</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Al pasar de la mitad del recorrido hacia arriba o abajo, se ignoran pequeños desvíos laterales. Prueba con un 20% en el límite. Un 0% desactiva la ayuda.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Elige la respuesta del stick. La curva lineal conserva la respuesta actual.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Elige Personalizada para cambiar los cuatro valores o abrir el editor de curvas.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Elige Personalizada para calcular la curva directamente con mayor precisión.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Amplía el alcance diagonal. Los valores altos conservan mejor la forma circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtra los rebotes al soltar el stick. Ajusta la distancia mínima al cruzar el centro.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ajusta el intervalo de detección de rebotes en milisegundos.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial usa una zona muerta común. Axial permite ajustar X e Y por separado.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignora pequeños movimientos cerca del centro para evitar la deriva.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ajusta el recorrido necesario para alcanzar la salida máxima.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ajusta el movimiento vertical independientemente del horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplica el movimiento del stick. Con 1 se mantiene igual.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Acelera el puntero al alejar el stick rápidamente del centro.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ajusta el recorrido para alcanzar la aceleración máxima.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ajusta el recorrido necesario para iniciar la aceleración.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ajusta el tiempo que tarda en desaparecer la velocidad extra.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ajusta el multiplicador de velocidad al empezar a acelerar.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Adapta una vuelta completa a la sensibilidad del ratón en el juego.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ajusta cuánto debes mover el stick para iniciar un giro rápido.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ajusta la duración del giro rápido.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignora pequeños cambios de ángulo durante el giro.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Elige qué ocurre al inclinar el mando hacia arriba, abajo, la izquierda o la derecha.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta de colores del registro</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>El registro usa los colores de alto contraste</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Estándar</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Las muestras indican los colores de la hora, el estado, los avisos y los mensajes importantes. Las paletas también resaltan nombres y valores. El modo Estándar, el texto copiado y los archivos de registro no usan resaltado.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Prioridad de botones</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Si mantienes pulsados ambos botones, solo se activa el que pulsaste primero. Suéltalo para usar el otro. Si los pulsas a la vez, tiene prioridad el primero de la lista.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Activar la prioridad de botones para este perfil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Primer botón</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Segundo botón</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Solo se aplica a las pulsaciones físicas. Las macros activadas por otros botones no se ven afectadas.</value></data>
 </root>

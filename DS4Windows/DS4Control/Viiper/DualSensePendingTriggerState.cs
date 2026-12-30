@@ -2,7 +2,7 @@ using System;
 
 namespace DS4Windows;
 
-// Only shares state already awaiting USB delivery. It never rewrites a command,
+// Only shares state already awaiting physical delivery. It never rewrites a command,
 // examines a claimed head, or suppresses a later occurrence after delivery.
 internal static class DualSensePendingTriggerState
 {
@@ -26,10 +26,25 @@ internal static class DualSensePendingTriggerState
         return DualSenseNativeFeedbackRepeatPolicy.IsRepeatableReport(canonical, allowPowerState: true);
     }
 
-    internal static bool MatchPrevious(ReadOnlySpan<byte> candidate,
-        ReadOnlySpan<byte> previous, ref byte remaining)
+    // Only absolute trigger settings and optional power reduction may span
+    // intervening V5 media samples. Buttons, motor pulses, LED transitions,
+    // audio routing, local overrides and vendor extensions are barriers.
+    internal static bool IsBluetoothState(ReadOnlySpan<byte> report)
     {
-        if (!IsEligible(previous) ||
+        if (report.Length != 48 || (report[1] & ~0x0C) != 0 ||
+            report[2] is not (0 or 0x40) || report[3] != 0 || report[4] != 0 ||
+            report[39] != 0 || report[44..].IndexOfAnyExcept((byte)0) >= 0)
+            return false;
+        if (report[1] == 0)
+            return report[2] == 0x40 && report.Slice(11, 22).IndexOfAnyExcept((byte)0) < 0 &&
+                DualSenseNativeFeedbackRepeatPolicy.IsRepeatableReport(report, allowPowerState: true);
+        return IsEligible(report);
+    }
+
+    internal static bool MatchPrevious(ReadOnlySpan<byte> candidate,
+        ReadOnlySpan<byte> previous, ref byte remaining, bool bluetooth = false)
+    {
+        if (!(bluetooth ? IsBluetoothState(previous) : IsEligible(previous)) ||
             (candidate[1] & ~0x0C) != (previous[1] & ~0x0C) ||
             !candidate.Slice(2, 9).SequenceEqual(previous.Slice(2, 9)) ||
             !candidate[33..].SequenceEqual(previous[33..])) return false;

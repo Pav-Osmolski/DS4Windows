@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>التحقق من وجود تحديثات</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>التحقق من التحديثات غير متاح في مختبر وحدات التحكم المحمول.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>التحقق من وجود تحديث الأن</value>
   </data>
@@ -761,7 +767,7 @@
     <value>منطقة الموت</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>محوري</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -794,7 +800,7 @@
     <value>فوركس Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>خطية</value>
+    <value>خطي</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>ماكس الناتج</value>
@@ -815,7 +821,7 @@
     <value>الكراسي</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>الراديو</value>
+    <value>شعاعي</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>حساسية</value>
@@ -1192,6 +1198,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>برنامج فوركس</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>اختر مكان الحفظ</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>احفظ ملفات التعريف والإعدادات لحساب Windows هذا.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>احتفظ بملفات التعريف والإعدادات في مجلد DS4Windows لاستخدام البرنامج بنسخته المحمولة.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>يحتوي كلا المجلدين على إعدادات. اختر المجلد الذي تريد استخدامه. سيبقى المجلد الآخر دون تغيير.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>يمكنك تغيير مكان الحفظ لاحقًا من ملفات التعريف ← الإعدادات &amp; الملفات.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>موصى به</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>مجلد البرنامج</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>يتعذّر على DS4Windows حفظ الملفات في هذا المجلد.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>بالنسبة لأولئك الذين يفضلون تثبيتًا عاديًا.الإعدادات محفوظة في %appdata%\DS4Windows</value>
   </data>
@@ -1334,7 +1364,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>كود</value>
+    <value>مخصص</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>دعم التحكم الافتراضي</value>
@@ -6991,6 +7021,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>جارٍ تهيئة {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows متوقف</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>حدد {0} في الزاوية السفلية اليمنى لاستخدام وحدات التحكم عبر DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>اكتشاف أجهزة Switch 2 عبر Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>ابحث عن وحدات تحكم Switch 2 Pro وJoy-Con 2 وGameCube. أوقف DS4Windows ثم شغّله لتطبيق التغيير.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>تم تعطيل اكتشاف أجهزة Switch 2 عبر Bluetooth في خيارات الأجهزة.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>تم إيقاف Bluetooth. شغّله لبدء الاكتشاف.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>دعم وحدة تحكم GameCube</value>
   </data>
@@ -7004,6 +7046,9 @@ Backup : </value>
     <value>تحرير في القائمة</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>تمرير ميكروفون وحدة التحكم إلى Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>يمرّر DS4Windows صوت ميكروفون وحدة التحكم هذه إلى Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>تم تفعيل تمرير صوت ميكروفون وحدة التحكم، لكنه غير نشط حاليًا.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>بث الصوت إلى وحدة التحكم مفعّل.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>يتم فتح نقطة نهاية ميكروفون DS4Windows في Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>للاستخدام المباشر لـ USB ، قم بتحديد ميكروفون DualSense المادي في إعدادات الصوت في Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>يستخدم Windows أربع قنوات لصوت DualSense عبر USB. تنقل القناتان الأماميتان الصوت، وتنقل القناتان الخلفيتان التأثيرات اللمسية الأصلية.</value></data>
@@ -7293,4 +7338,54 @@ Backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>أدنى مدة للنبضة (مللي ثانية)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>التلاشي (مللي ثانية)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>اختبار نبضة ضعيفة</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>زمن استجابة DualSense عبر Bluetooth</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>تمثّل هذه الأرقام مستويات التخزين المؤقت بلا وحدة قياس. تقلّل المستويات المنخفضة تأخّر الصوت والاهتزاز، لكنها قد تسبّب تقطّعًا. يبدأ الوضع التلقائي عند 64 لكل وحدة تحكم، ويحافظ على 64 أو أكثر أثناء بث الصوت، حتى عند إيقاف اللعب مؤقتًا. إذا تقطّع الصوت، جرّب 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>تلقائي (موصى به)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (أقصى حجم للمخزن المؤقت)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (مخزن مؤقت أكبر)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (عند تقطّع الصوت)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (متوازن)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (تأخير منخفض)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (قد يتقطّع الصوت)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>أدوات التسجيل ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>بدء تسجيل الاهتزاز</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>حفظ تسجيل الاهتزاز</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>تسجيل نبضات اهتزاز موقّتة</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>تصدير التشخيص بصيغة ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>تشخيص متقدم</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>الاهتزاز</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>وصّل وحدة DualSense أو DualSense Edge واحدة واختر محاكاة DualSense أو DualSense Edge. ابدأ التسجيل والعب لمدة تصل إلى 60 ثانية ثم احفظ التسجيل. ضع وحدة التحكم على سطح مستوٍ لاختبار النبضات. راجع ملف ZIP قبل مشاركته.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>مساعدة رأسية</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>بعد تجاوز نصف المسافة لأعلى أو لأسفل، تُتجاهل الانحرافات الجانبية الصغيرة. جرّب 20% عند الإمالة الكاملة. القيمة 0% توقف المساعدة.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>اختر استجابة العصا. يحتفظ المنحنى الخطي بالاستجابة الحالية.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>اختر «مخصص» لتغيير القيم الأربع أو فتح محرر المنحنى.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>اختر «مخصص» لحساب المنحنى مباشرة بدقة أكبر.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>وسّع النطاق القطري. تحافظ القيم الأعلى على شكل أقرب إلى الدائرة.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>رشّح الارتداد عند ترك العصا. حدّد أقصر مسافة عبر المركز.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>حدّد فترة رصد الارتداد بالمللي ثانية.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>يستخدم الوضع الشعاعي منطقة ميتة واحدة. يتيح الوضع المحوري ضبط X وY بشكل مستقل.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>تجاهل الحركات الصغيرة قرب المركز لمنع الانجراف.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>حدّد مسافة تحريك العصا للوصول إلى أقصى خرج.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>اضبط الحركة الرأسية بشكل مستقل عن الحركة الأفقية.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>اضرب حركة العصا في هذا المعامل. القيمة 1 تبقي الحركة كما هي.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>سرّع المؤشر عند تحريك العصا بسرعة بعيدًا عن المركز.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>حدّد المسافة اللازمة لأقصى تسارع.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>حدّد المسافة اللازمة لبدء التسارع.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>حدّد وقت تلاشي السرعة الإضافية.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>اضبط معامل السرعة عند بدء التسارع.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>طابق دورة كاملة مع حساسية الفأرة في اللعبة.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>حدّد مسافة تحريك العصا لبدء دوران سريع.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>حدّد مدة الدوران السريع.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>تجاهل التغيرات الطفيفة في الزاوية أثناء الدوران.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>اختر ما يحدث عند إمالة وحدة التحكم لأعلى أو لأسفل أو لليسار أو لليمين.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>لوحة ألوان السجل</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>تتبع ألوان السجل إعدادات التباين العالي</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>قياسي</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>تُظهر العينات ألوان الوقت والحالة والتنبيهات والرسائل التي تتطلب الانتباه. تميّز اللوحات الأسماء والقيم أيضًا. يبقى النص بلا تلوين في وضع «قياسي» وعند نسخه أو حفظه في ملفات السجل.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>أولوية الأزرار</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>عند الضغط مطولاً على الزرين، يعمل الزر الذي ضغطت عليه أولاً فقط. أفلت هذا الزر لتفعيل الآخر. عند الضغط عليهما معاً، تكون الأولوية للزر الأول أدناه.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>تفعيل أولوية الأزرار لهذا الملف الشخصي</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>الزر الأول</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>الزر الثاني</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>ينطبق هذا على الضغط الفعلي فقط. لا تتأثر وحدات الماكرو التي تشغّلها أزرار أخرى.</value></data>
 </root>

@@ -21,6 +21,8 @@ public sealed class Switch2BluetoothDiscoveryStatusTests
             Switch2BluetoothWindowsAssociationResult.Reconnected().LastCompletedStep);
     }
     [TestMethod]
+    [DataRow((int)Switch2BluetoothDiscoveryState.Disabled, "Device Options")]
+    [DataRow((int)Switch2BluetoothDiscoveryState.WaitingForRadio, "Bluetooth is off")]
     [DataRow((int)Switch2BluetoothDiscoveryState.Stopped, "is stopped")]
     [DataRow((int)Switch2BluetoothDiscoveryState.Starting, "Starting Bluetooth")]
     [DataRow((int)Switch2BluetoothDiscoveryState.Scanning, "discovery is active")]
@@ -72,6 +74,36 @@ public sealed class Switch2BluetoothDiscoveryStatusTests
             "status is unavailable");
         StringAssert.Contains(Switch2BluetoothDiscoveryPresentation.Describe(null, 0),
             "status is unavailable");
+    }
+
+    [TestMethod]
+    public void OnlyKnownOffStatesDelayStartup()
+    {
+        Assert.IsTrue(Switch2BluetoothWinRtPlatform.IsRadioOff(Windows.Devices.Radios.RadioState.Off));
+        Assert.IsTrue(Switch2BluetoothWinRtPlatform.IsRadioOff(Windows.Devices.Radios.RadioState.Disabled));
+        Assert.IsFalse(Switch2BluetoothWinRtPlatform.IsRadioOff(Windows.Devices.Radios.RadioState.On));
+        Assert.IsFalse(Switch2BluetoothWinRtPlatform.IsRadioOff(Windows.Devices.Radios.RadioState.Unknown));
+    }
+
+    [TestMethod]
+    public void PowerWaitBelongsToOneStartEvenWhenStopOrRestartIntervenes()
+    {
+        var startup = new Switch2BluetoothDiscoveryStartupState();
+        var first = startup.Begin();
+        startup.ReportPowerWait(ref first, true);
+        Assert.AreEqual(Switch2BluetoothDiscoveryState.WaitingForRadio, startup.Snapshot.State);
+        Assert.IsFalse(startup.Snapshot.CanAssociate);
+        startup.Set(Switch2BluetoothDiscoveryState.Stopped);
+        startup.ReportPowerWait(ref first, false);
+        Assert.AreEqual(Switch2BluetoothDiscoveryState.Stopped, startup.Snapshot.State);
+        var next = startup.Begin();
+        startup.ReportPowerWait(ref next, true);
+        startup.ReportPowerWait(ref first, false);
+        Assert.AreSame(next, startup.Snapshot);
+        Assert.IsFalse(startup.TryComplete(first, Switch2BluetoothDiscoveryState.StartFailed));
+        startup.ReportPowerWait(ref next, false);
+        Assert.AreEqual(Switch2BluetoothDiscoveryState.Starting, startup.Snapshot.State);
+        Assert.IsTrue(startup.TryComplete(next, Switch2BluetoothDiscoveryState.Stopped));
     }
 
     [TestMethod]

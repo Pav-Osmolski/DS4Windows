@@ -5,16 +5,22 @@ This page documents transport and implementation details.
 
 ## Scope
 
-The current implementation keeps three DualSense feedback paths separate:
+The V5 transport keeps controller state, native grip vibration and audible
+sound distinct even when they share a Bluetooth report.
 
 | Path | Source | Physical controller transport |
 | --- | --- | --- |
-| Rumble, adaptive triggers, lightbar, LEDs | DualSense HID output report `0x02` | normal DualSense HID output (`0x31` on Bluetooth) |
-| Advanced haptics | VIIPER virtual UAC channels 3/4 | Bluetooth HID `0x32`, packet `0x12`, 3 kHz signed stereo PCM |
-| Controller speaker audio | selected Windows render endpoint, including VIIPER's virtual `Wireless Controller` endpoint | Bluetooth HID `0x35`, packet `0x13`, 48 kHz stereo Opus |
-| Controller microphone | physical DualSense Opus or DualShock 4 SBC microphone frames | VIIPER virtual DualSense/Edge 48 kHz stereo or DualShock 4 16 kHz mono UAC capture endpoint |
+| Rumble, adaptive triggers, lightbar, LEDs | DualSense HID output report `0x02` | Standalone `0x31` or state in a combined `0x36` report |
+| Native haptics | VIIPER virtual USB audio channels 3 and 4 | Combined `0x36` report, packet `0x12`, 3 kHz signed stereo PCM |
+| Controller speaker audio | Selected playback source, including the virtual controller’s game audio | Combined `0x36` report, packet `0x13`, 48 kHz stereo Opus |
+| Controller microphone | Physical DualSense Opus or DualShock 4 SBC microphone frames | VIIPER virtual DualSense/Edge 48 kHz stereo or DualShock 4 16 kHz mono USB capture endpoint |
 
-The channels are intentionally not mixed. In particular, the advanced-haptics PCM stream is never converted to generic rumble or routed to the controller speaker.
+VIIPER supplies the rear-channel haptic samples. DS4Windows adds the encoded
+speaker audio and applies the [Bluetooth buffer setting](controller-audio.md#dualsense-bluetooth-latency)
+before sending the combined report to the physical controller. A short gap in
+the speaker source need not interrupt the grip effects. The sender gives a
+ready media report priority near its deadline. If the controller’s buffer
+stays low just after connecting, the sender can temporarily top it up.
 
 Speaker and microphone routing follows the emulated controller selected by the
 profile, not the physical model. A physical DualSense can therefore feed a
@@ -108,9 +114,11 @@ one DS4Windows transport so their ordering remains deterministic.
 
 ## Diagnostics
 
-When the virtual audio interface is active, a VIIPER traffic capture should contain:
+Use [Log → Capture tools](user-guide.md#capture-dualsense-haptics) to compare
+VIIPER’s playback events, the controller buffer readings and Bluetooth write
+completions. A completed Windows write does not confirm the time of radio
+delivery. To measure when the controller moves, use the timed vibration
+pulses separately.
 
-- `audio-haptics-out` for host audio written to the virtual UAC OUT endpoint.
-- `saxense-hid-0x32` for the generated Bluetooth haptics report.
-
-If the Windows `Wireless Controller` audio endpoint has an error state, remove stale VIIPER DualSense devices, restart VIIPER, then recreate the output. The endpoint descriptor changed after the initial experimental build, so Windows can retain an old failed device instance until the virtual device is recreated.
+If the matching **DS4Windows Controller N Audio** endpoint is unavailable,
+follow [Recover a disabled controller audio device](controller-audio.md#recover-a-disabled-controller-audio-device).

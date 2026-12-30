@@ -42,6 +42,12 @@ DS4Windows and its matching VIIPER copy are installed under `%ProgramFiles%\DS4W
 2. Open `DS4Windows.exe` from the extracted folder. Complete driver setup if prompted and restart Windows if requested.
 3. DS4Windows starts its bundled VIIPER when needed and can reuse a verified matching copy. If it reports a conflict, quit the other VIIPER instance from its tray icon and reopen DS4Windows.
 
+If **Choose a save location** appears, select **AppData** for this Windows
+account or **Program folder** to keep profiles beside the EXE. Check the path
+shown for each option. A folder you cannot write to is unavailable. If both
+folders already contain settings, choosing one leaves the other intact.
+You can change this later in **Profiles → Settings & profiles**.
+
 Launching the marked portable package leaves the installed copy’s startup tasks alone. If you are keeping another DS4Windows copy, use a separate folder and check where each copy stores its settings before editing profiles. Exit one copy from its tray menu before starting the other. [Check the active settings location](user-guide.md#settings-and-profiles-location)
 
 Use [Controller/Driver Setup](user-guide.md#controllerdriver-setup) to check VIIPER and USB/IP. **Settings → Components → Install / Repair VIIPER** restores the matching backend in the portable folder. Controller output pauses during an active repair.
@@ -58,7 +64,7 @@ If Repair detects a Citrix USB Monitor conflict, it asks for permission to disab
 
 Playing with **five to eight controllers**? [Set up local multiplayer](user-guide.md#local-multiplayer-with-up-to-eight-controllers) before starting the game. Check that the game supports that many local players and accepts controllers beyond the four XInput positions.
 
-For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2**, use USB or the Bluetooth discovery and association controls under **Settings → Controllers**. Pair **Joy-Con 2** through those controls too. In **Controllers**, use **Link/Unlink** or automatic pairing for opposite-side Joy-Cons of the same generation. Choose an upright or sideways orientation for a single Joy-Con. [Nintendo connection and pairing](nintendo-options.md#connect-and-pair)
+For **Switch 2 Pro** or Nintendo’s official **GameCube Controller for Switch 2**, use USB or enable **Switch 2 Bluetooth discovery** at first launch or in **Settings → Controllers → Device Options**. Discovery is off by default. Pair **Joy-Con 2** through the same Bluetooth controls. In **Controllers**, use **Link/Unlink** or automatic pairing for opposite-side Joy-Cons of the same generation. Choose an upright or sideways orientation for a single Joy-Con. [Nintendo connection and pairing](nintendo-options.md#connect-and-pair)
 
 To enable detected physical controller families as they connect, turn on **Automatically enable controller support** in **Settings → Controllers** or **Device Options**. It starts off, and families you manually disable stay disabled.
 
@@ -71,7 +77,7 @@ For a routine update, back up profiles and settings, then use **Settings → Upd
 If you update manually, close games, DS4Windows and VIIPER first.
 
 - **Installed.** Run the new release’s Setup EXE. It keeps your profiles and settings.
-- **Portable.** Extract the complete new ZIP over the packaged files in the current portable folder. Keep your profiles, settings and `portable-data`. Leave the replacement app, dependency and backend files in place.
+- **Portable.** Extract the complete new ZIP over the packaged files in the current portable folder. Keep your profiles, settings and `portable-data`. Leave the replacement app, dependency and backend files in place. On the next launch, DS4Windows removes a leftover `DS4Windows.dll` beside the EXE if it matches the current copy or a verified portable release from before 5.0.81. It keeps the active `Runtime/DS4Windows.dll` and leaves unrecognised copies alone.
 
 Settings may be in `%APPDATA%\DS4Windows` or beside the application. Check both before removing an old portable folder. If a portable update reports an interrupted transaction, follow the recovery steps and keep the journal named in the error. [Portable update recovery](troubleshooting.md#a-portable-update-reports-an-interrupted-transaction)
 

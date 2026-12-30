@@ -21,10 +21,10 @@ REQUIRED = (
     "DS4Windows.exe", *sorted(RUNTIME_FILES), "Resources/BouncyCastle.NOTICE.txt",
     "Resources/DsxTriggerEffects.NOTICE.txt",
     "xbox-one-authorized-persona.json", "extras/XBOX-ONE-PERSONA-NOTICE.md",
-    "extras/install-viiper-backend.ps1", "extras/VIIPER-0.1.25-x64.exe",
-    "extras/VIIPER-0.1.25-LICENSES.txt", "extras/VIIPER-0.1.25-PROVENANCE.txt",
-    "extras/VIIPER-0.1.25-BUILD-NOTES.txt",
-    "extras/VIIPER-0.1.25-SOURCE.zip", "extras/LICENSE.txt",
+    "extras/install-viiper-backend.ps1", "extras/VIIPER-0.1.26-x64.exe",
+    "extras/VIIPER-0.1.26-LICENSES.txt", "extras/VIIPER-0.1.26-PROVENANCE.txt",
+    "extras/VIIPER-0.1.26-BUILD-NOTES.txt",
+    "extras/VIIPER-0.1.26-SOURCE.zip", "extras/LICENSE.txt",
     "extras/VIIPER-SYSTRAY-NOTICE.md", "extras/VIIPER-SYSTRAY-LICENSE.txt",
     "extras/VIIPER-WDL-NOTICE.txt",
     "extras/USBip-0.9.8.1-x64.exe", "extras/HidHide_1.5.230_x64.exe",
@@ -41,6 +41,35 @@ VALIDATOR_SPEC = importlib.util.spec_from_file_location(
 )
 VALIDATOR = importlib.util.module_from_spec(VALIDATOR_SPEC)
 VALIDATOR_SPEC.loader.exec_module(VALIDATOR)
+
+
+class NamedResourceTests(unittest.TestCase):
+    def test_application_resources_resolve_including_log_palettes(self):
+        VALIDATOR.validate_named_xaml_resources(REPOSITORY)
+
+    def test_log_keys_require_dynamic_binding_and_a_palette_assignment(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            forms = root / "DS4Windows" / "DS4Forms"
+            (forms / "Themes").mkdir(parents=True)
+            palette = forms / "Themes" / "LogPalette.cs"
+            palette.write_text('list.Resources["LogHoverBrush"] = hover;', encoding="utf-8")
+            view = forms / "MainWindow.xaml"
+            view.write_text("{DynamicResource LogHoverBrush}", encoding="utf-8")
+            VALIDATOR.validate_named_xaml_resources(root)
+            for reference in ("{StaticResource LogHoverBrush}", "{DynamicResource LogHoverTypo}"):
+                view.write_text(reference, encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, "LogHover"):
+                    VALIDATOR.validate_named_xaml_resources(root)
+            view.write_text("{DynamicResource LogHoverBrush}", encoding="utf-8")
+            other = forms / "Other.xaml"
+            other.write_text(view.read_text(encoding="utf-8"), encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "Other.xaml"):
+                VALIDATOR.validate_named_xaml_resources(root)
+            other.unlink()
+            palette.write_text('// list.Resources["LogHoverBrush"] = hover;', encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "LogHoverBrush"):
+                VALIDATOR.validate_named_xaml_resources(root)
 
 
 class LocalizationPackageTests(unittest.TestCase):
@@ -190,9 +219,9 @@ class LocalizationPackageTests(unittest.TestCase):
                 relative: ("fixture:" + relative).encode("utf-8")
                 for relative in fixture_paths
             }
-            broker_name = "VIIPER-0.1.25-x64.exe"
+            broker_name = "VIIPER-0.1.26-x64.exe"
             expected_hash = hashlib.sha256(contents["extras/" + broker_name]).hexdigest()
-            provenance_name = "extras/VIIPER-0.1.25-PROVENANCE.txt"
+            provenance_name = "extras/VIIPER-0.1.26-PROVENANCE.txt"
             contents[provenance_name] = (
                 f"Binary: {broker_name}\nBinary SHA-256: {expected_hash.upper()}\n"
                 "Source commit: 0123456789abcdef0123456789abcdef01234567\n"
@@ -241,7 +270,7 @@ class LocalizationPackageTests(unittest.TestCase):
                     packaged_relative = "Lang/" + relative if relative in SATELLITES else relative
                     self.assertIn("DS4Windows/" + packaged_relative, packaged.namelist())
                     self.assertEqual(contents[relative], packaged.read("DS4Windows/" + packaged_relative))
-                broker = packaged.read("DS4Windows/extras/VIIPER-0.1.25-x64.exe")
+                broker = packaged.read("DS4Windows/extras/VIIPER-0.1.26-x64.exe")
                 self.assertEqual(broker, packaged.read("DS4Windows/viiper.exe"))
                 broker_hash = hashlib.sha256(broker).hexdigest()
                 self.assertEqual(expected_hash, broker_hash)
@@ -255,8 +284,8 @@ class LocalizationPackageTests(unittest.TestCase):
                     packaged.read("DS4Windows/viiper.exe.sha256"),
                 )
                 self.assertEqual(
-                    f"{broker_hash} *VIIPER-0.1.25-x64.exe\n".encode("ascii"),
-                    packaged.read("DS4Windows/extras/VIIPER-0.1.25-x64.exe.sha256"),
+                    f"{broker_hash} *VIIPER-0.1.26-x64.exe\n".encode("ascii"),
+                    packaged.read("DS4Windows/extras/VIIPER-0.1.26-x64.exe.sha256"),
                 )
                 self.assertEqual(PORTABLE_MARKER, packaged.read("DS4Windows/DS4Windows.portable"))
                 zip_owned = set(packaged.read("DS4Windows/.ds4windows-managed-files.txt").decode("utf-8").splitlines())

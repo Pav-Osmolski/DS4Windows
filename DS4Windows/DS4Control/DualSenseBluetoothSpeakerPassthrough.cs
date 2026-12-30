@@ -431,6 +431,8 @@ namespace DS4Windows
         // prebuffer duplicated that protection and made game audio feel late.
         internal const int InitialBufferMs = 20;
         internal const int TargetBufferMs = 20;
+        // Leave room for wake-up jitter, the encoder and the helper pipe.
+        internal const int LoopbackSendGuardMs = 5;
         // Per-app/system loopback is a live monitor, not a recording. If the
         // host is paused, WASAPI can deliver the missed PCM in a later burst.
         // Replaying that history makes A/V latency grow forever, so cross the
@@ -474,13 +476,21 @@ namespace DS4Windows
         private const double BluetoothSpeakerCadenceMs = 10.0 + (2.0 / 3.0);
         // The render and Bluetooth clocks are independent. Correct their
         // long-run drift without audibly pitch-shifting the stream: filter the
-        // callback sawtooth, cap correction at 1000 ppm, and slew at two ppm
-        // per packet. The previous +/-4-of-512 frame snap was a +/-7812 ppm
-        // pitch step; the acoustic trace measured the resulting 523.41 Hz tone
-        // at about 519.08 Hz before it jumped back to nominal.
+        // callback sawtooth and cap the long-term drift trim at 1000 ppm.
+        // A separate, short reserve trim applies only to live loopback.
+        // The old abrupt +/-4-frame change caused a 7812 ppm pitch step.
         internal const double CaptureClockMaximumCorrection = 0.001;
         internal const double CaptureClockCorrectionGain = 1.0 / 65536.0;
         internal const double CaptureClockRatioSlewPerPacket = 0.000002;
+        // A live 48 kHz Windows mix can deliver whole callbacks in bursts.
+        // Cover one 480-frame callback plus the 224-frame downward phase
+        // swing of the 480/512 cadence with at least 480 frames remaining.
+        // Only adjust the running target (25 ms), never startup or the 40 ms queued tail.
+        private const int LoopbackHeadroomFrames = 5 * SampleRate / 1000;
+        // Filter four 15-packet cycles. At 40 ppm per pull the slow trim can
+        // cross its full range within 50 pulls without a one-frame pitch step.
+        private const double LiveLoopbackClockAlpha = 1.0 / 60;
+        private const double LiveLoopbackClockSlew = 0.000040;
         private const double CaptureClockSmoothingAlpha = 0.005319148936170213;
         internal const double CaptureClockErrorDeadbandFrames = 2.0;
         private const double DirectCaptureClockMaximumCorrection = 0.001;
@@ -522,6 +532,8 @@ namespace DS4Windows
         private readonly float[] speakerResampleInput = new float[
             DualSenseSpeakerFrameResampler.MaximumInputFrames * Channels];
         private readonly byte[] opusFrame = new byte[OpusBytes];
+        // A recovery prime reuses opusFrame before the rejected frame can be retried.
+        private readonly byte[] retainedOpusFrame = new byte[OpusBytes];
         private readonly float[] captureRing = new float[CaptureRingFrames * Channels];
         private readonly AutoResetEvent captureDataAvailable = new AutoResetEvent(false);
         private readonly AutoResetEvent captureFramesAvailable = new AutoResetEvent(false);
@@ -541,6 +553,8 @@ namespace DS4Windows
         private int captureRingBufferedFrames;
         private bool capturePrimed;
         private double captureSmoothedBufferedFrames;
+        private LoopbackReserve loopbackReserve;
+        private long lastLiveLoopbackPullQpc;
         private double captureCurrentClockRatio = 1.0;
         private double captureTargetClockRatio = 1.0;
         private bool captureClockInitialized;
@@ -729,6 +743,9 @@ namespace DS4Windows
             }
         }
 
+        internal ViiperOutDevice DirectGripSource =>
+            directSpeakerSource?.SupportsRealtimeHaptics == true ? directSpeakerSource : null;
+
         public bool Matches(DualSenseDevice candidateDevice, byte candidateVolume,
             DualSenseSpeakerCompression candidateCompression, byte candidateBassBoost,
             string candidateSourceEndpointId,
@@ -762,7 +779,7 @@ namespace DS4Windows
                     $"Could not initialize the DualSense combined Bluetooth transport: {device.LastBluetoothHapticsWriteStatus}");
             }
 
-            if (!device.ActivateBluetoothSpeakerSession(speakerSessionId))
+            if (!device.ActivateBluetoothSpeakerSession(speakerSessionId, directSpeakerSource == null))
             {
                 throw new InvalidOperationException(
                     "Could not activate the DualSense Bluetooth speaker session.");
@@ -1339,22 +1356,22 @@ namespace DS4Windows
             }
 
             int sourceFrameOffset = sourceFrames - frames;
+            var arrivalTrace = directSpeakerSource == null ? HapticsTimingTrace.Active : null;
+            long appended;
+            int beforeAppend, afterAppend;
             lock (syncRoot)
             {
-                int staleFrames = directSpeakerSource == null ?
-                    CalculateRealtimeCaptureFramesToDiscard(
-                        captureRingBufferedFrames, frames) : 0;
-                if (staleFrames > 0)
+                beforeAppend = captureRingBufferedFrames;
+                if (directSpeakerSource == null && beforeAppend + frames > RealtimeCaptureLatencyCeilingFrames)
                 {
-                    captureRingReadIndex = (captureRingReadIndex +
-                        staleFrames) % CaptureRingFrames;
-                    captureRingBufferedFrames -= staleFrames;
-                    capturePrimed = false;
-                    ResetCaptureClockLocked(resetSourceClock: false);
-                    ResetSpeakerResamplingLocked();
-                    fadeInAfterCaptureUnderrun = true;
-                    Interlocked.Add(ref captureLatencyDiscardFrames,
-                        staleFrames);
+                    // A batch arriving just before the next scheduled pull can
+                    // straddle the ceiling. Keep at most that pull's worth of
+                    // fresh PCM. A second overflow or a stalled consumer trims
+                    // immediately, as does a truncated capture burst.
+                    bool imminent = sourceFrames == frames && beforeAppend <= RealtimeCaptureLatencyCeilingFrames &&
+                        beforeAppend + frames <= RealtimeCaptureLatencyCeilingFrames + FrameSamples &&
+                        LiveLoopbackPullDueLocked(Stopwatch.GetTimestamp());
+                    if (!imminent) TrimRealtimeCaptureLocked(frames);
                 }
 
                 int overflowFrames = Math.Max(0,
@@ -1383,9 +1400,33 @@ namespace DS4Windows
                     captureRingWriteIndex = (captureRingWriteIndex + 1) % CaptureRingFrames;
                     captureRingBufferedFrames++;
                 }
+                afterAppend = captureRingBufferedFrames;
+                appended = arrivalTrace == null ? 0 : Stopwatch.GetTimestamp();
             }
 
             captureFramesAvailable.Set();
+            // Take the timestamp and sizes inside the lock, publish outside it.
+            // Include input dropped before the append as well as ring trims.
+            arrivalTrace?.Record(appended, HapticsTimingTrace.Stage.LoopbackArrival,
+                device.DeviceSlotNumber, beforeAppend, sourceFrames, afterAppend,
+                beforeAppend + sourceFrames - afterAppend);
+        }
+
+        private bool LiveLoopbackPullDueLocked(long now) =>
+            lastLiveLoopbackPullQpc > 0 && now >= lastLiveLoopbackPullQpc &&
+            now - lastLiveLoopbackPullQpc <= Stopwatch.Frequency * 21 / 1000;
+
+        private void TrimRealtimeCaptureLocked(int incoming)
+        {
+            int stale = CalculateRealtimeCaptureFramesToDiscard(captureRingBufferedFrames, incoming);
+            if (stale == 0) return;
+            captureRingReadIndex = (captureRingReadIndex + stale) % CaptureRingFrames;
+            captureRingBufferedFrames -= stale;
+            capturePrimed = false;
+            ResetCaptureClockLocked(resetSourceClock: false);
+            ResetSpeakerResamplingLocked();
+            fadeInAfterCaptureUnderrun = true;
+            Interlocked.Add(ref captureLatencyDiscardFrames, stale);
         }
 
         internal static int CalculateRealtimeCaptureFramesToDiscard(
@@ -1414,7 +1455,123 @@ namespace DS4Windows
                 desiredBufferedBeforeAppend);
         }
 
-        private bool TryFillOutputFrame(out int consumedSourceFrames)
+        // The smoothed clock follows long-term drift. Protect a little headroom
+        // separately when a late Windows callback could exhaust the next pull.
+        // The existing resampler changes rate continuously, never packet length.
+        internal struct LoopbackReserve
+        {
+            private const int LowFrames = SampleRate * 3 / 1000;
+            private const int HoldPackets = 10;
+            private const int RampSteps = 8;
+            private int remaining;
+            private int steps;
+            internal int Buffered { get; private set; }
+            internal double Trim => (double)steps / (RampSteps * SourcePullFrames);
+
+            internal double Advance(int buffered, bool live)
+            {
+                if (!live || buffered < FrameSamples)
+                {
+                    this = default;
+                    return 0;
+                }
+
+                Buffered = buffered;
+                if (buffered < SourcePullFrames + LowFrames)
+                    remaining = HoldPackets;
+                else if (buffered >= RealtimeCaptureRetainFrames)
+                    remaining = 0;
+
+                // At most one source frame per nominal pull. Ramp in and
+                // out to avoid a pitch step or an extra Bluetooth report.
+                if (remaining > 0)
+                {
+                    remaining--;
+                    steps = Math.Min(RampSteps, steps + 1);
+                }
+                else if (steps != 0)
+                    steps--;
+                return Trim;
+            }
+        }
+
+        internal static int LoopbackWaitMicroseconds(int available, long now, long deadline,
+            long frequency, bool precise)
+        {
+            // The producer signals in 480-frame batches. Even an empty
+            // *live* ring may be one wake away from a usable stereo block.
+            if (available < 0 || available >= SourcePullFrames ||
+                now <= 0 || deadline <= now || frequency <= 0)
+                return 0;
+            // The native clock sends 15 reports in 16 ten-millisecond ticks.
+            // Reject a stale or unrelated deadline beyond its longest slot.
+            double remainingUs = (deadline - now) * 1_000_000.0 / frequency;
+            if (remainingUs > 21_000) return 0;
+            int spareUs = Math.Max(0, (int)remainingUs - LoopbackSendGuardMs * 1000);
+            // Keep whole-ms waits interruptible as before. Only spend the last
+            // fraction when the resampler cannot already use the partial block.
+            if (spareUs < 1000 && precise && available < FrameSamples) return spareUs;
+            return spareUs / 1000 * 1000;
+        }
+
+        // Borrow the stream thread's timer. Scheduling and waiting for capture
+        // happen serially on this thread. The stream still owns the native handle.
+        private sealed class LoopbackTimer : WaitHandle
+        {
+            private readonly IntPtr timer;
+            private readonly WaitHandle[] waits;
+
+            internal LoopbackTimer(IntPtr timer, WaitHandle framesAvailable)
+            {
+                this.timer = timer;
+                SafeWaitHandle = new Microsoft.Win32.SafeHandles.SafeWaitHandle(timer, ownsHandle: false);
+                waits = new WaitHandle[] { framesAvailable, this };
+            }
+
+            internal bool WaitForFrames(int remainingUs)
+            {
+                long dueTime = -10L * remainingUs;
+                return SetWaitableTimer(timer, ref dueTime, 0, IntPtr.Zero, IntPtr.Zero, false) &&
+                    WaitAny(waits) == 0;
+            }
+        }
+
+        private void WaitForLoopbackPacket(LoopbackTimer timer)
+        {
+            int before = GetCaptureBufferedFrames();
+            if (before >= SourcePullFrames) return;
+            long deadline = device.BluetoothSpeakerDeadlineQpc;
+            long start = Stopwatch.GetTimestamp();
+            int after = before;
+            long end = start;
+            // A stale signal must not renew the budget. Leave the full send
+            // guard in place even when a callback is just a fraction of a ms late.
+            while (!stopping && !device.BluetoothAudioLifecycleTransitioning &&
+                Volatile.Read(ref pacerLifecycleGateSource) == 0 && IsCapturePrimed() &&
+                HasRecentSourcePcm(end, RealtimeCaptureLatencyCeilingMs))
+            {
+                int budgetUs = LoopbackWaitMicroseconds(after, Stopwatch.GetTimestamp(), deadline,
+                    Stopwatch.Frequency, timer != null);
+                if (budgetUs == 0) break;
+                bool tailExpired = false;
+                if (budgetUs >= 1000)
+                    captureFramesAvailable.WaitOne(budgetUs / 1000);
+                else
+                    tailExpired = !timer.WaitForFrames(budgetUs);
+
+                after = GetCaptureBufferedFrames();
+                end = Stopwatch.GetTimestamp();
+                if (tailExpired || after >= SourcePullFrames) break;
+            }
+
+            if (end == start) return;
+            HapticsTimingTrace.Active?.Record(end, HapticsTimingTrace.Stage.LoopbackWait,
+                device.DeviceSlotNumber, before, after, ViiperReadTiming.Us(start, end),
+                ViiperReadTiming.Us(end, deadline), relatedTimestamp: start);
+        }
+
+        internal bool TryFillOutputFrame(bool pacedLoopback, out int consumedSourceFrames,
+            out int interpolatedFrames)
         {
             if (directSpeakerSource != null)
             {
@@ -1422,8 +1579,8 @@ namespace DS4Windows
                 {
                     lock (syncRoot)
                     {
-                        bool filled = TryFillOutputFrameLocked(
-                            out consumedSourceFrames);
+                        bool filled = TryFillOutputFrameLocked(false,
+                            out consumedSourceFrames, out interpolatedFrames);
                         if (filled)
                         {
                             RecordDirectPcmBalanceLocked(
@@ -1435,15 +1592,56 @@ namespace DS4Windows
                 }
             }
 
+            LoopbackReserve reserve;
+            bool captured;
+            var readTrace = pacedLoopback ? HapticsTimingTrace.Active : null;
+            long deadline = readTrace == null ? 0 : device.BluetoothSpeakerDeadlineQpc;
+            long readAt;
+            int beforeRead, afterRead;
             lock (syncRoot)
             {
-                return TryFillOutputFrameLocked(out consumedSourceFrames);
+                readAt = Stopwatch.GetTimestamp();
+                beforeRead = captureRingBufferedFrames;
+                // Recheck the loan at consumption. A pause, mode change or
+                // missed deadline must not leave a larger steady reservoir.
+                if (beforeRead > RealtimeCaptureLatencyCeilingFrames &&
+                    (!pacedLoopback || !LiveLoopbackPullDueLocked(readAt)))
+                    TrimRealtimeCaptureLocked(0);
+                captured = TryFillOutputFrameLocked(pacedLoopback, out consumedSourceFrames,
+                    out interpolatedFrames);
+                lastLiveLoopbackPullQpc = pacedLoopback && captured && audioSegmentActive &&
+                    !fadeInAfterCaptureUnderrun && HasRecentSourcePcm(readAt, RealtimeCaptureLatencyCeilingMs)
+                    ? readAt : 0;
+                afterRead = captureRingBufferedFrames;
+                reserve = loopbackReserve;
             }
+            readTrace?.Record(readAt, HapticsTimingTrace.Stage.LoopbackRead, device.DeviceSlotNumber,
+                beforeRead, afterRead, consumedSourceFrames, interpolatedFrames,
+                sequence: deadline > readAt ? ViiperReadTiming.Us(readAt, deadline) : 0);
+            if (reserve.Trim > 0)
+                HapticsTimingTrace.Active?.Record(Stopwatch.GetTimestamp(),
+                    HapticsTimingTrace.Stage.LoopbackReserve, device.DeviceSlotNumber,
+                    reserve.Buffered, reserve.Buffered - SourcePullFrames,
+                    (int)Math.Round(reserve.Trim * 1_000_000), consumedSourceFrames + interpolatedFrames);
+            return captured;
         }
 
-        private bool TryFillOutputFrameLocked(out int consumedSourceFrames)
+        private bool TryFillOutputFrameLocked(bool pacedLoopback, out int consumedSourceFrames,
+            out int interpolatedFrames)
         {
-            consumedSourceFrames = 0;
+            consumedSourceFrames = interpolatedFrames = 0;
+            // Only a primed, live loopback lane on an existing Bluetooth deadline
+            // can use a short read. Leave startup, silence and VIIPER PCM alone.
+            bool live = pacedLoopback && capturePrimed && audioSegmentActive &&
+                !fadeInAfterCaptureUnderrun &&
+                HasRecentSourcePcm(Stopwatch.GetTimestamp(), RealtimeCaptureLatencyCeilingMs);
+            double reserveTrim = loopbackReserve.Advance(captureRingBufferedFrames, live);
+            bool canStretch = live && captureRingBufferedFrames >= FrameSamples &&
+                captureRingBufferedFrames < DualSenseSpeakerFrameResampler.MaximumInputFrames;
+            // Do not steer the loopback rate estimator towards an empty ring
+            // while the helper is supplying speaker silence between callbacks.
+            if (directSpeakerSource == null && !canStretch && captureRingBufferedFrames < SourcePullFrames)
+                return false;
             int initialFrames = InitialSourceBufferFrames;
             if (!capturePrimed)
             {
@@ -1486,13 +1684,13 @@ namespace DS4Windows
             }
             else
             {
-                UpdateCaptureClockRatioLocked();
+                UpdateCaptureClockRatioLocked(live);
                 speakerFrameResampler.SetInputRateRatio(
-                    captureCurrentClockRatio);
+                    captureCurrentClockRatio - reserveTrim);
                 requestedSourceFrames =
                     speakerFrameResampler.PrepareOutputFrame(FrameSamples);
             }
-            if (captureRingBufferedFrames < requestedSourceFrames)
+            if (captureRingBufferedFrames < requestedSourceFrames && !canStretch)
             {
                 // A V5 VIIPER stream arrives in exact 480-frame source
                 // callbacks while this lane consumes about 512 frames per
@@ -1502,8 +1700,13 @@ namespace DS4Windows
                 return false;
             }
 
-            CopyCaptureFramesToSpeakerResamplerLocked(
-                requestedSourceFrames);
+            // The next WASAPI callback may arrive after the send guard. Preserve
+            // a full 10 ms of real stereo audio instead of fading the whole packet.
+            consumedSourceFrames = Math.Min(captureRingBufferedFrames, requestedSourceFrames);
+            CopyCaptureFramesToSpeakerResamplerLocked(consumedSourceFrames);
+            interpolatedFrames = requestedSourceFrames - consumedSourceFrames;
+            if (interpolatedFrames > 0)
+                StretchLoopbackFrame(speakerResampleInput, consumedSourceFrames, requestedSourceFrames);
             int producedFrames = directV5FrameResampler != null ?
                 directV5FrameResampler.ConvertPreparedOutput(
                     speakerResampleInput, 0, requestedSourceFrames,
@@ -1520,8 +1723,27 @@ namespace DS4Windows
             {
                 preparedDirectSpeakerSourceFrames = 0;
             }
-            consumedSourceFrames = requestedSourceFrames;
             return producedFrames == FrameSamples;
+        }
+
+        // Expand in place from right to left. Both channel endpoints are exact,
+        // and WDL keeps its fractional phase and original request size.
+        private static void StretchLoopbackFrame(float[] samples, int available, int requested)
+        {
+            int last = requested - 1;
+            for (int dst = last; dst > 0; dst--)
+            {
+                int position = dst * (available - 1);
+                int left = position / last;
+                int right = Math.Min(left + 1, available - 1);
+                float mix = (position % last) / (float)last;
+                for (int channel = 0; channel < Channels; channel++)
+                {
+                    float a = samples[left * Channels + channel];
+                    float b = samples[right * Channels + channel];
+                    samples[dst * Channels + channel] = a + (b - a) * mix;
+                }
+            }
         }
 
         private void RecordDirectPcmBalanceLocked(int consumedSourceFrames)
@@ -1594,6 +1816,8 @@ namespace DS4Windows
 
         private void ResetCaptureClockLocked(bool resetSourceClock)
         {
+            loopbackReserve = default;
+            lastLiveLoopbackPullQpc = 0;
             captureClockInitialized = false;
             captureSmoothedBufferedFrames =
                 (SampleRate * TargetBufferMs) / 1000;
@@ -1636,9 +1860,10 @@ namespace DS4Windows
             ResetSpeakerResamplingLocked();
         }
 
-        private void UpdateCaptureClockRatioLocked()
+        private void UpdateCaptureClockRatioLocked(bool liveLoopback = false)
         {
-            int targetFrames = (SampleRate * TargetBufferMs) / 1000;
+            int targetFrames = SampleRate * TargetBufferMs / 1000 +
+                (liveLoopback ? LoopbackHeadroomFrames : 0);
             if (directSpeakerSource != null)
             {
                 // VIIPER V5 publishes untouched 48 kHz PCM in exact 480-frame
@@ -1682,7 +1907,7 @@ namespace DS4Windows
 
             captureSmoothedBufferedFrames +=
                 (captureRingBufferedFrames - captureSmoothedBufferedFrames) *
-                CaptureClockSmoothingAlpha;
+                (liveLoopback ? LiveLoopbackClockAlpha : CaptureClockSmoothingAlpha);
             double controllerLockedRatio =
                 CalculateControllerLockedInputRateRatio(
                     device.DualSenseBluetoothPresentationClockRatio,
@@ -1693,7 +1918,8 @@ namespace DS4Windows
                 1.0 - CaptureClockMaximumCorrection,
                 1.0 + CaptureClockMaximumCorrection);
             captureCurrentClockRatio = SlewCaptureClockRatio(
-                captureCurrentClockRatio, captureTargetClockRatio);
+                captureCurrentClockRatio, captureTargetClockRatio,
+                liveLoopback ? LiveLoopbackClockSlew : CaptureClockRatioSlewPerPacket);
             if (Math.Abs(captureCurrentClockRatio - 1.0) > 0.000001)
             {
                 Interlocked.Increment(ref captureDriftAdjustments);
@@ -2341,10 +2567,12 @@ namespace DS4Windows
             Volatile.Write(ref mmcssHighPriority,
                 mmcss.IsActive && mmcss.Error == 0 ? 1 : 0);
             Volatile.Write(ref mmcssRegistrationError, mmcss.Error);
-            IntPtr highResolutionTimer = CreateHighResolutionTimer();
+            IntPtr highResolutionTimer = CreateHighResolutionTimer(out bool precise);
             long nextTick = Stopwatch.GetTimestamp();
             try
             {
+                using var loopbackTimer = precise && directSpeakerSource == null
+                    ? new LoopbackTimer(highResolutionTimer, captureFramesAvailable) : null;
                 nextTick = Stopwatch.GetTimestamp();
                 while (!stopping)
                 {
@@ -2389,13 +2617,14 @@ namespace DS4Windows
                     directPcmRecoveryWindowInvalidated = false;
 
                     // The helper owns physical presentation. Native V5
-                    // V5 retains its newest eight complete source generations
+                    // retains its newest eight complete source generations
                     // independently; after a host stall, admit that bounded
                     // backlog immediately into the strict writer just as the
                     // reference does. Legacy capture sources preserve their
                     // existing one-report stop-and-wait policy.
+                    bool helperActive = device.BluetoothAudioPacerActive;
                     if (ShouldBackpressurePacerProducer(
-                        device.BluetoothAudioPacerActive,
+                        helperActive,
                         device.PendingBluetoothSpeakerFrames,
                         directSpeakerUsesV5Source,
                         CalculatePacerPresentedReportsSinceBaseline(
@@ -2409,20 +2638,21 @@ namespace DS4Windows
                         continue;
                     }
 
-                    bool captureReady =
-                        HasEnoughBufferedCaptureForNextFrame();
-                    bool sourceRecentlyActive = HasRecentSourcePcm(
-                        Stopwatch.GetTimestamp(),
-                        TransientCaptureShortageLeaseMs);
-                    if (!pendingEncodedFrame && !captureReady &&
-                        sourceRecentlyActive)
+                    // The Windows loopback callback clock is independent of the
+                    // native grip stream. Once the helper has room, supply one
+                    // combined report even if the next speaker packet is late.
+                    // Only the helper paces it, including during digital silence.
+                    bool pacedLoopback = helperActive && directSpeakerSource == null;
+                    bool waitForSource = !pacedLoopback && !pendingEncodedFrame &&
+                        !HasEnoughBufferedCaptureForNextFrame();
+                    if (waitForSource && HasRecentSourcePcm(Stopwatch.GetTimestamp()))
                     {
                         bool sourcePrimePending =
                             IsV5SourcePrimePending();
                         if (ShouldMaintainIdleCarrierDuringV5Prime(
                             directSpeakerUsesV5Source,
-                            sourcePrimePending, captureReady,
-                            sourceRecentlyActive))
+                            sourcePrimePending, captureReady: false,
+                            sourceRecentlyActive: true))
                         {
                             // The physical lane is already armed with valid
                             // timer-paced Opus silence. Keep that carrier
@@ -2510,7 +2740,7 @@ namespace DS4Windows
                         continue;
                     }
 
-                    if (!captureReady && !sourceRecentlyActive)
+                    if (waitForSource)
                     {
                         if (!TryConfirmInactiveV5Source())
                         {
@@ -2551,7 +2781,7 @@ namespace DS4Windows
 
                     if (pendingEncodedFrame)
                     {
-                        bool submittedPending = SendEncodedFrame();
+                        bool submittedPending = SendEncodedFrame(retainedOpusFrame);
                         if (submittedPending)
                         {
                             pendingEncodedFrame = false;
@@ -2583,11 +2813,22 @@ namespace DS4Windows
                         continue;
                     }
 
+                    if (pacedLoopback && audioSegmentActive && !fadeInAfterCaptureUnderrun)
+                    {
+                        WaitForLoopbackPacket(loopbackTimer);
+                        if (stopping || device.BluetoothAudioLifecycleTransitioning ||
+                            Volatile.Read(ref pacerLifecycleGateSource) != 0)
+                            continue;
+                    }
                     Array.Clear(frame, 0, frame.Length);
                     bool wasAudioSegmentActive = audioSegmentActive;
-                    bool captured = TryFillOutputFrame(out _);
+                    bool captured = TryFillOutputFrame(pacedLoopback,
+                        out int consumedSourceFrames, out int interpolatedFrames);
+                    HapticsTimingTrace speakerTrace = pacedLoopback ? HapticsTimingTrace.Active : null;
+                    int inputPeak = speakerTrace == null || !captured ? 0 : HapticsTimingTrace.SpeakerPeak(frame);
                     bool captureUnderrun = !captured;
-                    if (captureUnderrun)
+                    if (captureUnderrun && (!pacedLoopback ||
+                        (wasAudioSegmentActive && !fadeInAfterCaptureUnderrun)))
                     {
                         Interlocked.Increment(ref captureUnderruns);
                         if (wasAudioSegmentActive)
@@ -2600,8 +2841,8 @@ namespace DS4Windows
                     long frameTimestamp = Stopwatch.GetTimestamp();
                     bool rawAudioIsFresh = HasRecentSourcePcm(frameTimestamp,
                         TransientCaptureShortageLeaseMs);
-                    if (ShouldDeferTransientCaptureShortage(captureUnderrun,
-                            wasAudioSegmentActive, rawAudioIsFresh))
+                    if (!pacedLoopback && ShouldDeferTransientCaptureShortage(
+                        captureUnderrun, wasAudioSegmentActive, rawAudioIsFresh))
                     {
                         // The isolated writer reservoir already contains the
                         // next physical reports. Do not replace one of them
@@ -2626,6 +2867,7 @@ namespace DS4Windows
                     if (audible)
                     {
                         lastAudibleTimestamp = Stopwatch.GetTimestamp();
+                        device.NoteBluetoothSpeakerAudio(lastAudibleTimestamp);
                         if (!audioSegmentActive)
                         {
                             audioSegmentActive = true;
@@ -2660,15 +2902,29 @@ namespace DS4Windows
                     previousOutputRight = frame[tailOffset + 1];
 
                     bool submittedFrameThisTick = false;
-                    if (captured)
+                    if (captured || pacedLoopback)
                     {
-                        // Every complete source block is media, including
-                        // digital silence. V5 drains it without an
-                        // amplitude gate or a second presentation clock.
+                        // A real underrun leaves the partial samples in the ring
+                        // and fades only the speaker for this report.
+                        // The writer still attaches the next live grip waveform.
                         preOpusPcmTrace?.Write(frame, frame.Length);
+                        long encodeStart = speakerTrace == null ? 0 : Stopwatch.GetTimestamp();
                         if (EncodeCurrentFrame())
                         {
                             submittedFrameThisTick = SendEncodedFrame();
+                            if (pacedLoopback)
+                            {
+                                long admittedAt = Stopwatch.GetTimestamp();
+                                speakerTrace?.Record(admittedAt, HapticsTimingTrace.Stage.SpeakerEncoded,
+                                    device.DeviceSlotNumber, inputPeak, HapticsTimingTrace.SpeakerPeak(frame),
+                                    unchecked((int)HapticsTimingTrace.RearFingerprint(opusFrame.AsSpan(0, OpusBytes))),
+                                    submittedFrameThisTick ? 1 : 0, frameTimestamp, encodeStart);
+                                speakerTrace?.Record(admittedAt,
+                                    HapticsTimingTrace.Stage.BluetoothLoopback, device.DeviceSlotNumber,
+                                    consumedSourceFrames, GetCaptureBufferedFrames(),
+                                    rawAudioIsFresh ? 1 : 0, submittedFrameThisTick ? 1 : 0,
+                                    sequence: interpolatedFrames, relatedTimestamp: frameTimestamp);
+                            }
                             if (submittedFrameThisTick)
                             {
                                 Interlocked.Increment(ref framesSent);
@@ -2685,6 +2941,7 @@ namespace DS4Windows
                                 // The exact encoded packet survives queue
                                 // backpressure or a helper fault. No additional
                                 // source is drained until it is accepted.
+                                opusFrame.CopyTo(retainedOpusFrame, 0);
                                 pendingEncodedFrame = true;
                                 pendingEncodedFrameWasAudible = audible;
                                 if (device.BluetoothAudioPacerRecoveryRequired ||
@@ -2725,12 +2982,12 @@ namespace DS4Windows
                         Interlocked.Increment(ref audioSegmentStops);
                     }
 
-                    if (captured &&
+                    if ((captured || pacedLoopback) &&
                         (submittedFrameThisTick || pendingEncodedFrame))
                     {
-                        // Real PCM follows source completion exactly as in
-                        // V5. Drain every complete resampler block now;
-                        // only no-source/warmup silence uses the host timer.
+                        // The next iteration checks the helper's outstanding
+                        // reports. A second timer here would drift against its
+                        // 15-report / 16-tick cadence and delay grip playback.
                         nextTick = Stopwatch.GetTimestamp();
                         if (pendingEncodedFrame)
                         {
@@ -3083,11 +3340,12 @@ namespace DS4Windows
             Thread.Sleep(Math.Max(1, (int)Math.Round(waitMs)));
         }
 
-        private static IntPtr CreateHighResolutionTimer()
+        private static IntPtr CreateHighResolutionTimer(out bool precise)
         {
             IntPtr timer = CreateWaitableTimerExW(IntPtr.Zero, null,
                 CreateWaitableTimerHighResolution, TimerAccess);
-            if (timer == IntPtr.Zero)
+            precise = timer != IntPtr.Zero;
+            if (!precise)
             {
                 timer = CreateWaitableTimerExW(IntPtr.Zero, null, 0, TimerAccess);
             }
@@ -3224,12 +3482,12 @@ namespace DS4Windows
             return false;
         }
 
-        private bool SendEncodedFrame()
+        private bool SendEncodedFrame(byte[] packet = null)
         {
             try
             {
                 bool accepted = !stopping &&
-                    device.SetBluetoothSpeakerAudioFrame(opusFrame, OpusBytes,
+                    device.SetBluetoothSpeakerAudioFrame(packet ?? opusFrame, OpusBytes,
                         speakerSessionId,
                         Interlocked.Read(ref speakerGeneration));
                 if (!accepted && !stopping)

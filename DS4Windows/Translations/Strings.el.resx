@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Ο έλεγχος για ενημερώσεις δεν είναι διαθέσιμος στο φορητό εργαστήριο χειριστηρίων.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Έλεγχός για Ενημερώσεις Τώρα</value>
   </data>
@@ -782,7 +788,7 @@ Example: whyme_DS4Windows</value>
     <value>Αντι-νεκρή ζώνη</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Αξιοθέατα</value>
+    <value>Αξονική</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Άξονας Config</value>
@@ -815,7 +821,7 @@ Example: whyme_DS4Windows</value>
     <value>ΦΛΙΚ ΣΤΙΚ</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>γραμμική</value>
+    <value>Γραμμική</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Εξόδου</value>
@@ -836,7 +842,7 @@ Example: whyme_DS4Windows</value>
     <value>τετράγωνο</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Ραδιόφωνο</value>
+    <value>Ακτινική</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Ευαισθησία</value>
@@ -1213,6 +1219,30 @@ Example: whyme_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>ΠΡΟΓΡΑΜΜΑ ΦΑΛΕΡ</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Επιλέξτε θέση αποθήκευσης</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Αποθηκεύστε τα προφίλ και τις ρυθμίσεις για αυτόν τον λογαριασμό Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Αποθηκεύστε τα προφίλ και τις ρυθμίσεις στον φάκελο του DS4Windows για φορητή χρήση.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Και οι δύο φάκελοι περιέχουν ρυθμίσεις. Επιλέξτε ποιον θέλετε να χρησιμοποιήσετε. Ο άλλος φάκελος θα παραμείνει ανέπαφος.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Μπορείτε να αλλάξετε τη θέση αργότερα από το μενού Προφίλ → Ρυθμίσεις &amp; Προφίλ.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Συνιστάται</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Φάκελος προγράμματος</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>Το DS4Windows δεν μπορεί να αποθηκεύσει αρχεία σε αυτόν τον φάκελο.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Για όσους προτιμούν μια κανονική εγκατάσταση. Ρυθμίσεις αποθηκεύονται στο %appdata%\DS4Windows</value>
   </data>
@@ -1355,7 +1385,7 @@ Example: whyme_DS4Windows</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Κούβας</value>
+    <value>Προσαρμοσμένη</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Υποστήριξη εικονικού ελεγκτή</value>
@@ -7012,6 +7042,18 @@ Example: whyme_DS4Windows</value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Αρχικοποίηση του {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>Το DS4Windows έχει σταματήσει</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Επιλέξτε «{0}» στην κάτω δεξιά γωνία για να χρησιμοποιήσετε τα χειριστήριά σας μέσω του DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Εντοπισμός Switch 2 μέσω Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Αναζήτηση χειριστηρίων Switch 2 Pro, Joy-Con 2 και GameCube. Διακόψτε και ξεκινήστε ξανά το DS4Windows για εφαρμογή.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Ο εντοπισμός Switch 2 μέσω Bluetooth είναι απενεργοποιημένος στις επιλογές συσκευής.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Το Bluetooth είναι απενεργοποιημένο. Ενεργοποιήστε το για να ξεκινήσει η αναζήτηση.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Υποστήριξη χειριστηρίου GameCube</value>
   </data>
@@ -7025,6 +7067,9 @@ Example: whyme_DS4Windows</value>
     <value>Επεξεργασία στη λίστα</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Προώθηση μικροφώνου χειριστηρίου στα Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>Το DS4Windows προωθεί τον ήχο από το μικρόφωνο αυτού του χειριστηρίου στα Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Η προώθηση ήχου από το μικρόφωνο του χειριστηρίου είναι ενεργοποιημένη, αλλά προς το παρόν δεν μεταδίδεται ήχος.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Η ροή ήχου προς το χειριστήριο είναι ενεργοποιημένη.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Το σημείο τερματισμού του μικροφώνου DS4Windows είναι ανοιχτό σε Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Για άμεση χρήση USB, επιλέξτε το φυσικό μικρόφωνο DualSense στην ενότητα Εισαγωγή στις ρυθμίσεις ήχου Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Το Windows χρησιμοποιεί τέσσερα κανάλια για τον ήχο USB DualSense. Τα μπροστινά κανάλια μεταφέρουν ήχο και τα πίσω κανάλια μεταφέρουν εγγενή χαπτική.</value></data>
@@ -7314,4 +7359,54 @@ Example: whyme_DS4Windows</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Ελάχιστη διάρκεια παλμού (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Σβήσιμο (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Δοκιμή ασθενούς παλμού</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Καθυστέρηση Bluetooth του DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Οι αριθμοί δείχνουν το επίπεδο της ενδιάμεσης μνήμης και δεν έχουν μονάδα μέτρησης. Οι χαμηλότερες τιμές μειώνουν την καθυστέρηση του ήχου και της δόνησης, αλλά μπορεί να προκαλέσουν διακοπές. Η αυτόματη λειτουργία ξεκινά από το 64 για κάθε χειριστήριο. Κατά τη μετάδοση ήχου η τιμή παραμένει τουλάχιστον 64, ακόμα και σε παύση. Αν ο ήχος κόβεται, δοκιμάστε το 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Αυτόματο (προτείνεται)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Μέγιστη ενδιάμεση μνήμη)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Μεγαλύτερη ενδιάμεση μνήμη)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Αν κόβεται ο ήχος)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Ισορροπημένο)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Μικρή καθυστέρηση)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ο ήχος μπορεί να κόβεται)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Εργαλεία καταγραφής ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Έναρξη καταγραφής δόνησης</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Αποθήκευση καταγραφής δόνησης</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Καταγραφή χρονισμένων παλμών δόνησης</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Εξαγωγή διαγνωστικών σε ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Σύνθετα διαγνωστικά</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Απτική ανάδραση</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Συνδέστε ένα DualSense ή DualSense Edge και επιλέξτε εξομοίωση DualSense ή DualSense Edge. Ξεκινήστε την καταγραφή, παίξτε έως 60 δευτερόλεπτα και αποθηκεύστε την. Για τη δοκιμή παλμών αφήστε το χειριστήριο σε επίπεδη επιφάνεια. Ελέγξτε το ZIP πριν το στείλετε.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Κατακόρυφη βοήθεια</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Μετά το μισό της διαδρομής πάνω ή κάτω αγνοούνται οι μικρές πλάγιες κινήσεις. Δοκιμάστε 20% στο τέρμα. Το 0% απενεργοποιεί τη βοήθεια.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Επιλέξτε την απόκριση του μοχλού. Η γραμμική καμπύλη διατηρεί την τρέχουσα απόκριση.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Επιλέξτε Προσαρμοσμένη για να αλλάξετε τις τέσσερις τιμές ή να ανοίξετε τον επεξεργαστή καμπύλης.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Επιλέξτε Προσαρμοσμένη για άμεσο υπολογισμό της καμπύλης με μεγαλύτερη ακρίβεια.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Αυξήστε τη διαγώνια εμβέλεια. Οι υψηλότερες τιμές διατηρούν πιο κυκλικό σχήμα.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Φιλτράρετε την αναπήδηση όταν αφήνετε τον μοχλό. Ορίστε την ελάχιστη απόσταση διέλευσης από το κέντρο.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ορίστε το διάστημα ανίχνευσης αναπήδησης σε χιλιοστά του δευτερολέπτου.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Η ακτινική νεκρή ζώνη είναι κοινή. Η αξονική επιτρέπει ξεχωριστή ρύθμιση των X και Y.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Αγνοήστε μικρές κινήσεις κοντά στο κέντρο για να αποφύγετε την ολίσθηση.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ορίστε τη διαδρομή για μέγιστη έξοδο.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ρυθμίστε την κατακόρυφη κίνηση ανεξάρτητα από την οριζόντια.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Πολλαπλασιάστε την κίνηση του μοχλού. Η τιμή 1 τη διατηρεί αμετάβλητη.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Αυξήστε την ταχύτητα του δείκτη όταν κινείτε γρήγορα τον μοχλό προς τα έξω.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ορίστε τη διαδρομή για μέγιστη επιτάχυνση.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ορίστε τη διαδρομή για έναρξη της επιτάχυνσης.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ορίστε τον χρόνο εξασθένησης της επιπλέον ταχύτητας.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ορίστε τον πολλαπλασιαστή ταχύτητας στην αρχή της επιτάχυνσης.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Προσαρμόστε μια πλήρη στροφή στην ευαισθησία του ποντικιού στο παιχνίδι.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ορίστε τη διαδρομή που ξεκινά μια γρήγορη στροφή.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ορίστε τη διάρκεια της γρήγορης στροφής.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Αγνοήστε μικρές αλλαγές γωνίας κατά τη στροφή.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Επιλέξτε τι θα συμβαίνει όταν γέρνετε το χειριστήριο πάνω, κάτω, αριστερά ή δεξιά.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Παλέτα χρωμάτων καταγραφής</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Η καταγραφή ακολουθεί την υψηλή αντίθεση</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Τυπική</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Τα δείγματα δείχνουν τα χρώματα για ώρα, κατάσταση, υποδείξεις και σημαντικά μηνύματα. Οι παλέτες τονίζουν και ονόματα και τιμές. Η επιλογή «Τυπική», το αντιγραμμένο κείμενο και τα αρχεία καταγραφής δεν έχουν επισήμανση.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Προτεραιότητα κουμπιών</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Όταν κρατάτε και τα δύο κουμπιά, είναι ενεργό μόνο εκείνο που πατήσατε πρώτο. Αφήστε το για να χρησιμοποιήσετε το άλλο. Σε ταυτόχρονο πάτημα προηγείται το πρώτο κουμπί παρακάτω.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Ενεργοποίηση προτεραιότητας κουμπιών για αυτό το προφίλ</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Πρώτο κουμπί</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Δεύτερο κουμπί</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Ισχύει μόνο για φυσικά πατήματα. Οι μακροεντολές που ενεργοποιούνται από άλλα κουμπιά δεν επηρεάζονται.</value></data>
 </root>

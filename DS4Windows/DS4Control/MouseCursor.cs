@@ -459,12 +459,20 @@ namespace DS4Windows
             absX = Math.Clamp(absX, 0.0, 1.0);
             absY = Math.Clamp(absY, 0.0, 1.0);
             Global.outputKBMHandler.MoveAbsoluteMouse(absX, absY);
+            TraceTouchMotion(absolute: true);
         }
 
         public void TouchCenterAbsolute()
         {
             //InputMethods.MoveAbsoluteMouse(0.5, 0.5);
             Global.outputKBMHandler.MoveAbsoluteMouse(0.5, 0.5);
+            TraceTouchMotion(absolute: true);
+        }
+
+        private void TraceTouchMotion(bool absolute)
+        {
+            if (inputDevice is InputDevices.DualSenseDevice && HapticsTimingTrace.Active is { } capture)
+                capture.ObserveTouchMouse(System.Diagnostics.Stopwatch.GetTimestamp(), deviceNumber, absolute);
         }
 
         public void TouchMoveCursor(int dx, int dy, bool disableInvert = false)
@@ -570,7 +578,10 @@ namespace DS4Windows
             }
 
             if (yAction != 0 || xAction != 0)
+            {
                 Global.outputKBMHandler.MoveRelativeMouse(xAction, yAction);
+                TraceTouchMotion(absolute: false);
+            }
 
             horizontalDirection = xMotion > 0.0 ? Direction.Positive : xMotion < 0.0 ? Direction.Negative : Direction.Neutral;
             verticalDirection = yMotion > 0.0 ? Direction.Positive : yMotion < 0.0 ? Direction.Negative : Direction.Neutral;

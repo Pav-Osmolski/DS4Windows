@@ -49,9 +49,10 @@
     </UserControl.Resources>
 
     <ScrollViewer x:Name="triggerLabScroll" VerticalScrollBarVisibility="Auto"
+                  Style="{DynamicResource BridgePageScrollViewerStyle}"
                   HorizontalScrollBarVisibility="Disabled"
                   HorizontalContentAlignment="Stretch">
-        <Grid Margin="{DynamicResource TriggerLabScrollContentMargin}" HorizontalAlignment="Stretch">
+        <Grid Margin="0,0,0,12" HorizontalAlignment="Stretch">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <Grid Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">

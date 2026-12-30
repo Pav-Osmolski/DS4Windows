@@ -35,12 +35,13 @@ public class DualSenseBluetoothNativeCadenceTests
     [TestMethod]
     [DataRow(false, false, 0, 5_000L, true)]
     [DataRow(true, false, 0, 5_000L, false)]
+    [DataRow(true, false, 0, 9_000L, true)]
     [DataRow(true, false, 0, 10_000L, true)]
     [DataRow(true, false, 0, 12_000L, true)]
     [DataRow(true, true, 0, 5_000L, true)]
     [DataRow(true, false, 8, 5_000L, true)]
     public void ActualHelperPrefersDueOrPrimingMediaButAllowsNativeBetweenDeadlines(
-        bool native, bool priming, int startupRemaining, long now, bool expectedPiggyback)
+        bool native, bool priming, int startupRemaining, long nowUs, bool expectedPiggyback)
     {
         using var fixture = new Fixture();
         fixture.QueueSpeakerReports(8);
@@ -48,13 +49,15 @@ public class DualSenseBluetoothNativeCadenceTests
         else fixture.ReceiveLocalState(Trigger(1));
         object host = GetHost(fixture);
         host.GetType().GetField("primeRequired", Private).SetValue(host, priming);
-        var clock = new DualSenseV5NativePresentationScheduler(1_000_000);
+        // The media guard and scheduler must use the same clock units.
+        long now = nowUs * Stopwatch.Frequency / 1_000_000;
+        var clock = new DualSenseV5NativePresentationScheduler(Stopwatch.Frequency);
         clock.Start(0);
         clock.AdvanceAfterSend(0);
         bool actual = (bool)host.GetType().GetMethod("MustPiggybackControllerStateLocked", Private)
             .Invoke(host, new object[] { clock, startupRemaining, now });
         Assert.AreEqual(expectedPiggyback, actual);
-        Assert.AreEqual(10_000L, clock.NextDeadlineQpc,
+        Assert.AreEqual(Stopwatch.Frequency / 100, clock.NextDeadlineQpc,
             "Choosing a control slot must not mutate the media deadline.");
     }
 
@@ -106,28 +109,66 @@ public class DualSenseBluetoothNativeCadenceTests
     }
 
     [TestMethod]
-    [DataRow(200, 9, 6, true)]
-    [DataRow(200, 10, 10, true)]
-    [DataRow(200, 12, 10, true)]
-    [DataRow(500, 9, 3, true)]
-    [DataRow(500, 10, 10, true)]
-    [DataRow(500, 12, 10, true)]
-    [DataRow(500, 9, 10, false)]
+    [DataRow(true, 0, true, false, true)]
+    [DataRow(true, -1, true, false, false)]
+    [DataRow(false, 0, true, false, false)]
+    [DataRow(true, 0, false, false, false)]
+    [DataRow(true, 0, true, true, false)]
+    public void MediaGuardReservesOnlyReadyCarrierWithoutLivelockOrClaim(
+        bool enabled, int offset, bool ready, bool deferred, bool expected)
+    {
+        using var fixture = new Fixture(nativeCommandRateHz: 500);
+        if (ready) fixture.QueueSpeakerReports(8);
+        fixture.ReceiveNativeCommand(Trigger(1));
+        object host = GetHost(fixture);
+        Type type = host.GetType();
+        type.GetField("primeRequired", Private).SetValue(host, false);
+        type.GetField("reserveMedia", Private).SetValue(host, enabled);
+        type.GetField("nativeCommandCreditAvailable", Private).SetValue(host, true);
+        var clock = new DualSenseV5NativePresentationScheduler(Stopwatch.Frequency);
+        clock.Start(Stopwatch.Frequency);
+        clock.AdvanceAfterSend(Stopwatch.Frequency);
+        long due = clock.NextDeadlineQpc;
+        long now = due - BluetoothDeliveryDiagnostics.GuardTicks + offset;
+        if (deferred) type.GetField("rearHapticsDeferralDeadlineQpc", Private).SetValue(host, due);
+        bool piggyback = (bool)type.GetMethod("MustPiggybackControllerStateLocked", Private)
+            .Invoke(host, new object[] { clock, 0, now });
+        long wake = (long)type.GetMethod("SelectV5PresentationWakeDeadlineLocked", Private)
+            .Invoke(host, new object[] { now, due });
+        Assert.AreEqual(expected, piggyback);
+        Assert.AreEqual(expected ? due : now, wake);
+        Assert.AreEqual(due, clock.NextDeadlineQpc);
+        Assert.AreEqual((31, 1, 1, 0L), fixture.NativeOwnershipSnapshot());
+    }
+
+    [TestMethod]
+    [DataRow(200, 8, 6, true, true)]
+    [DataRow(200, 9, 6, true, false)]
+    [DataRow(200, 9, 10, true, true)]
+    [DataRow(200, 10, 10, true, true)]
+    [DataRow(200, 12, 10, true, true)]
+    [DataRow(500, 8, 3, true, true)]
+    [DataRow(500, 9, 3, true, false)]
+    [DataRow(500, 9, 10, true, true)]
+    [DataRow(500, 10, 10, true, true)]
+    [DataRow(500, 12, 10, true, true)]
+    [DataRow(500, 9, 10, false, true)]
     public void ActualWakeSelectionCannotLivelockWhenBothMediaAndControlAreOverdue(
-        int nativeRateHz, int nowMilliseconds, int expectedMilliseconds, bool creditAvailable)
+        int nativeRateHz, int nowMilliseconds, int expectedMilliseconds, bool creditAvailable, bool reserveMedia)
     {
         using var fixture = new Fixture(nativeCommandRateHz: nativeRateHz);
         fixture.QueueSpeakerReports(8);
         fixture.ReceiveNativeCommand(Trigger(1));
         object host = GetHost(fixture);
         Type hostType = host.GetType();
+        hostType.GetField("reserveMedia", Private).SetValue(host, reserveMedia);
         long millisecond = Stopwatch.Frequency / 1000;
         hostType.GetField("lastControllerStateSubmissionQpc", Private).SetValue(host, millisecond);
         hostType.GetField("nativeCommandCreditAvailable", Private).SetValue(host, creditAvailable);
         long selected = (long)hostType.GetMethod("SelectV5PresentationWakeDeadlineLocked", Private)
             .Invoke(host, new object[] { nowMilliseconds * millisecond, 10 * millisecond });
         Assert.AreEqual(expectedMilliseconds * millisecond, selected,
-            "Only future media may yield to an earlier control deadline. Overdue media must remain selectable.");
+            "Only future, unreserved media may yield to an earlier control deadline.");
         Assert.AreEqual((31, 1, 1, 0L), fixture.NativeOwnershipSnapshot());
     }
 

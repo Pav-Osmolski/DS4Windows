@@ -132,6 +132,8 @@ public sealed class StickAndRumbleResponseTests
         var store = new BackingStore();
         store.rumbleResponse[0] = new RumbleResponseSettings(45, 75, 80);
         store.lsModInfo[0].highPrecisionCustomCurve = true;
+        store.lsModInfo[0].VerticalAssist = 20;
+        store.rsModInfo[0].VerticalAssist = 35;
         var dto = new ProfileDTO { DeviceIndex = 0 };
         dto.MapFrom(store);
         var restored = new BackingStore();
@@ -139,10 +141,21 @@ public sealed class StickAndRumbleResponseTests
         Assert.AreEqual(store.rumbleResponse[0], restored.rumbleResponse[0]);
         Assert.IsTrue(restored.lsModInfo[0].highPrecisionCustomCurve);
         Assert.IsFalse(restored.rsModInfo[0].highPrecisionCustomCurve);
+        Assert.AreEqual(20, restored.lsModInfo[0].VerticalAssist);
+        Assert.AreEqual(35, restored.rsModInfo[0].VerticalAssist);
+        Assert.AreEqual(0, restored.lsModInfo[1].VerticalAssist);
         Assert.IsFalse(restored.rumbleResponse[1].Enabled);
         new ProfileDTO { DeviceIndex = 0 }.MapTo(restored);
         Assert.IsFalse(restored.rumbleResponse[0].Enabled);
         Assert.IsFalse(restored.lsModInfo[0].highPrecisionCustomCurve);
+        Assert.AreEqual(0, restored.lsModInfo[0].VerticalAssist);
+        Assert.AreEqual(0, restored.rsModInfo[0].VerticalAssist);
+        restored.lsModInfo[0].VerticalAssist = 200;
+        Assert.AreEqual(50, restored.lsModInfo[0].VerticalAssist);
+        restored.lsModInfo[0].Reset();
+        Assert.AreEqual(0, restored.lsModInfo[0].VerticalAssist);
+        restored.rsModInfo[0].VerticalAssist = -5;
+        Assert.AreEqual(0, restored.rsModInfo[0].VerticalAssist);
         Assert.AreEqual(new RumbleResponseSettings(100, 250, 0), new RumbleResponseSettings(999, 300, -1));
     }
 }

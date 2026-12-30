@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Hủy</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Kiểm tra bản cập nhật</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Không thể kiểm tra bản cập nhật trong phòng thử nghiệm tay cầm di động.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Kiểm tra phiên bản mới ngay</value>
   </data>
@@ -758,7 +764,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Khu vực Anti-Dead</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Theo trục</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -791,7 +797,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>Tải Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Linear</value>
+    <value>Tuyến tính</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max Sản Xuất</value>
@@ -812,7 +818,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>hình vuông</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radial</value>
+    <value>Theo bán kính</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>nhạy cảm</value>
@@ -1189,6 +1195,30 @@ Changes to this option takes effect at the gamepad connection time.</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Chương trình Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Chọn nơi lưu</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Lưu hồ sơ và cài đặt cho tài khoản Windows này.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Lưu hồ sơ và cài đặt trong thư mục DS4Windows để có thể mang theo khi di chuyển ứng dụng.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Cả hai thư mục đều chứa cài đặt. Hãy chọn thư mục bạn muốn dùng. Thư mục còn lại sẽ được giữ nguyên.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Bạn có thể thay đổi nơi lưu sau này trong mục Thiết lập → Cài đặt &amp; Profiles.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Khuyên dùng</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Thư mục chương trình</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows không thể lưu tệp vào thư mục này.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Đối với những người thích cài đặt thường xuyên. cài đặt được lưu tại %appdata%\DS4Windows</value>
   </data>
@@ -1331,7 +1361,7 @@ Changes to this option takes effect at the gamepad connection time.</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Tùy chỉnh</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Hỗ trợ Virtual Controller</value>
@@ -6988,6 +7018,18 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Đang khởi tạo {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows đã dừng</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Chọn {0} ở góc dưới bên phải để sử dụng tay cầm qua DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Tìm Switch 2 qua Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Tìm tay cầm Switch 2 Pro, Joy-Con 2 và GameCube. Dừng và khởi động lại DS4Windows để áp dụng.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Tính năng tìm Switch 2 qua Bluetooth đã tắt trong tùy chọn thiết bị.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth đang tắt. Hãy bật để bắt đầu tìm kiếm.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Hỗ trợ tay cầm GameCube</value>
   </data>
@@ -7001,6 +7043,9 @@ Backup : </value>
     <value>Chỉnh sửa trong danh sách</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Chuyển âm thanh micrô của tay cầm sang Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows đang chuyển âm thanh từ micrô của tay cầm này đến Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Đã bật tính năng chuyển tiếp âm thanh từ micrô của tay cầm, nhưng hiện không có âm thanh nào được chuyển tiếp.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Đã bật tính năng truyền âm thanh đến tay cầm.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Điểm cuối micro DS4Windows được mở trong Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Để sử dụng USB trực tiếp, hãy chọn micro DualSense vật lý trong mục Nhập trong cài đặt âm thanh Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows sử dụng bốn kênh cho âm thanh USB DualSense. Các kênh phía trước mang âm thanh và các kênh phía sau mang haptics bản địa.</value></data>
@@ -7290,4 +7335,54 @@ Backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Xung tối thiểu (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Thời gian giảm dần (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Thử va chạm nhẹ</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Độ trễ Bluetooth của DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Các số này biểu thị mức bộ đệm và không có đơn vị đo. Mức thấp hơn giúp giảm độ trễ của âm thanh và rung, nhưng có thể gây gián đoạn. Chế độ tự động bắt đầu ở mức 64 cho từng tay cầm và duy trì mức 64 trở lên khi truyền âm thanh, kể cả khi tạm dừng trò chơi. Nếu âm thanh bị ngắt quãng, hãy thử mức 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Tự động (khuyên dùng)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Bộ đệm tối đa)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Bộ đệm lớn hơn)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Khi âm thanh bị ngắt)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Cân bằng)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Độ trễ thấp)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Âm thanh có thể bị ngắt)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Công cụ ghi ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Bắt đầu ghi phản hồi xúc giác</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Lưu bản ghi phản hồi xúc giác</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Ghi các xung rung định thời</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Xuất dữ liệu chẩn đoán dạng ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Chẩn đoán nâng cao</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Phản hồi xúc giác</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Kết nối một DualSense hoặc DualSense Edge và chọn giả lập DualSense hoặc DualSense Edge. Bắt đầu ghi, chơi tối đa 60 giây rồi lưu. Để kiểm tra xung rung, hãy đặt tay cầm trên mặt phẳng. Kiểm tra tệp ZIP trước khi chia sẻ.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Hỗ trợ dọc</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Bỏ qua lệch ngang nhỏ khi đẩy cần lên hoặc xuống quá nửa hành trình. Hãy thử 20% khi đẩy hết cỡ. Đặt 0% để tắt.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Chọn phản hồi của cần. Tuyến tính giữ nguyên phản hồi hiện tại.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Chọn Tùy chỉnh để sửa bốn giá trị hoặc mở trình sửa đường cong.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Chọn Tùy chỉnh để tính trực tiếp đường cong với độ chính xác cao hơn.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Tăng tầm với theo đường chéo. Giá trị cao giữ quỹ đạo tròn hơn.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Lọc chuyển động bật ngược khi thả cần. Đặt khoảng cách tối thiểu đi qua tâm.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Đặt khoảng thời gian phát hiện bật ngược bằng mili giây.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Theo bán kính dùng một vùng chết chung. Theo trục cho phép chỉnh riêng X và Y.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Bỏ qua chuyển động nhỏ gần tâm để tránh trôi cần.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Đặt hành trình để đạt đầu ra tối đa.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Chỉnh chuyển động dọc độc lập với chuyển động ngang.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Nhân chuyển động của cần với hệ số này. Giá trị 1 giữ nguyên chuyển động.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Tăng tốc con trỏ khi đẩy nhanh cần ra xa tâm.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Đặt hành trình để đạt gia tốc tối đa.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Đặt hành trình để bắt đầu tăng tốc.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Đặt thời gian để tốc độ tăng thêm giảm về mức ban đầu.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Đặt hệ số tốc độ khi bắt đầu tăng tốc.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Khớp một vòng quay với độ nhạy chuột trong trò chơi.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Đặt hành trình cần để bắt đầu xoay nhanh.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Đặt thời gian xoay nhanh.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Bỏ qua thay đổi góc nhỏ khi xoay.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Chọn hành động khi bạn nghiêng tay cầm lên, xuống, sang trái hoặc sang phải.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Bảng màu nhật ký</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Nhật ký dùng màu có độ tương phản cao</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Tiêu chuẩn</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Các mẫu màu lần lượt biểu thị thời gian, trạng thái, thông báo và tin nhắn cần chú ý. Bảng màu cũng tô sáng tên và giá trị. Chế độ Tiêu chuẩn, văn bản đã sao chép và tệp nhật ký không dùng màu tô sáng.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Ưu tiên nút</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Khi giữ cả hai nút, chỉ nút được nhấn trước có hiệu lực. Thả nút đó để dùng nút còn lại. Nếu nhấn đồng thời, nút thứ nhất bên dưới được ưu tiên.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Bật ưu tiên nút cho hồ sơ này</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Nút thứ nhất</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Nút thứ hai</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Chỉ áp dụng khi nhấn nút vật lý. Các macro được kích hoạt bằng nút khác không bị ảnh hưởng.</value></data>
 </root>

@@ -97,6 +97,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Update checks are unavailable in the portable controller lab.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Check For Update Now</value>
   </data>
@@ -649,6 +655,18 @@ Disabled:
   </data>
   <data name="ControllerSupportJoyCon" xml:space="preserve">
     <value>Joy-Con Support</value>
+  </data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Switch 2 Bluetooth discovery</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Look for Switch 2 Pro, Joy-Con 2 and GameCube controllers. Stop and start DS4Windows to apply.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Switch 2 Bluetooth discovery is disabled in Device Options.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth is off. Turn it on to start discovery.</value>
   </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>GameCube Support</value>
@@ -1252,6 +1270,30 @@ Disabled:
   </data>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
+  </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Choose a save location</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Save profiles and settings for this Windows account.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Keep profiles and settings with DS4Windows for portable use.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Both folders contain settings. Choose which to use. The other folder will stay intact.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>You can change this later under Profiles → Settings &amp; profiles.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Program folder</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows can’t save files in this folder.</value>
   </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>For those who prefer a regular install. Settings saved at %appdata%\DS4Windows</value>
@@ -8662,6 +8704,9 @@ X axis: {0}, Y axis: {1}</value>
     <value>Show icon titles</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Forward controller microphone to Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows is forwarding this controller’s microphone to Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Controller microphone forwarding is enabled but currently inactive.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Audio streaming to the controller is enabled.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>The DS4Windows microphone endpoint is open in Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>For direct USB use, choose the physical DualSense microphone under Input in Windows Sound settings.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows uses four channels for USB DualSense audio. The front channels carry sound and the rear channels carry native haptics.</value></data>
@@ -9011,4 +9056,54 @@ X axis: {0}, Y axis: {1}</value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimum pulse (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Fade-out (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Test a weak hit</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>DualSense Bluetooth latency</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>These numbers are unitless buffer levels. Lower levels reduce audio and vibration delay but can cause skips. Auto starts each DualSense or DualSense Edge at 64 and stays at 64 or higher while streaming audio, even when paused. If audio skips, try 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (Recommended)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maximum buffer)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Larger buffer)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (If audio skips)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanced)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Low latency)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Audio may skip)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Capture tools ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Start haptics capture</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Save haptics capture</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capture timed vibration pulses</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Export diagnostic ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Advanced diagnostics</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptics</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Vertical assist</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Ignore small sideways movements past halfway up or down. Try 20% at full tilt. 0% turns this off.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Choose how stick travel affects output. Linear keeps the current response.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Select Custom to edit the four values or open the curve editor.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Select Custom to calculate the curve directly for finer control.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Extend diagonal reach. Higher values keep more of the movement circular.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filter sudden reversals when you let go. Set the minimum distance across the centre.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Set how far back to check for a reversal, in milliseconds.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radial uses one dead zone. Axial lets you adjust X and Y separately.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignore movement near the centre to prevent drift.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Set how far to move the stick to reach maximum output.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Scale up and down movement independently of left and right.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiply stick movement. A value of 1 keeps it unchanged.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Increase pointer speed when you move the stick outwards quickly.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Set the travel needed for maximum acceleration.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Set the travel needed to start acceleration.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Set how long the extra speed takes to fade.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Set the speed multiplier when acceleration begins.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Match a full turn to the mouse sensitivity in your game.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Set how far to push the stick to start a flick.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Set how long a flick turn takes.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignore small changes in angle while turning.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choose what happens when you tilt the controller up, down, left or right.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Log colour palette</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Log colours follow high contrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Swatches show the colours for time, status, advisories and messages needing attention. Palettes also highlight names and values. Standard, copied text and log files stay plain.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Button priority</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>When both buttons are held, only the one pressed first is active. Release it to use the other button. If pressed together, the first button below wins.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Enable button priority for this profile</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>First button</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Second button</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>This applies to physical presses only. Macros triggered by other buttons are unaffected.</value></data>
 </root>

@@ -521,11 +521,17 @@ namespace DS4Windows.InputDevices
         internal double DualSenseMediaBufferCadenceRatio =>
             BitConverter.Int64BitsToDouble(Interlocked.Read(
                 ref bluetoothMediaBufferCadenceRatioBits));
+        private long startupReserveUntilQpc;
+        private long bluetoothLoopbackSession;
+        private bool bluetoothSpeakerUsesLoopback;
+        private long startupReserveSession;
+
         internal double DualSenseBluetoothPresentationClockRatio =>
-            Math.Clamp(DualSenseControllerClockStable ?
-                DualSenseControllerClockRatio : 1.0,
-                DualSenseBluetoothAudioPacerScheduler.MinimumRateRatio,
-                DualSenseBluetoothAudioPacerScheduler.MaximumRateRatio);
+            DualSenseStartupReserve.Rate(
+                DualSenseControllerClockStable ? DualSenseControllerClockRatio : 1.0,
+                Stopwatch.GetTimestamp(), bluetoothAudioStreaming &&
+                Volatile.Read(ref startupReserveSession) == Volatile.Read(ref bluetoothLoopbackSession)
+                    ? Volatile.Read(ref startupReserveUntilQpc) : 0);
         private bool outputDirty = false;
         private DS4HapticState previousHapticState = new DS4HapticState();
         private long preparedLocalRumbleGeneration;
@@ -676,6 +682,8 @@ namespace DS4Windows.InputDevices
         private int profileMicrophoneMuteState;
         private uint hwVersion;
         private uint fwVersion;
+        internal string HapticsDiagnosticIdentity =>
+            $"{SubType} | hardware 0x{hwVersion:X8} | firmware 0x{fwVersion:X8} | update 0x{updateVersion:X4}";
         private uint updateVersion;
         private DeviceSubType subType = DeviceSubType.DualSense;
         public DeviceSubType SubType => subType;
@@ -1116,6 +1124,14 @@ namespace DS4Windows.InputDevices
         }
         internal bool BluetoothAudioLifecycleTransitioning =>
             Volatile.Read(ref bluetoothAudioLifecycleTransitioning) != 0;
+        internal long BluetoothSpeakerDeadlineQpc
+        {
+            get
+            {
+                lock (bluetoothAudioPacerLock)
+                    return bluetoothAudioPacer?.NextSpeakerDeadlineQpc ?? 0;
+            }
+        }
         public long BluetoothAudioPacerPresentedReports
         {
             get
@@ -1623,6 +1639,7 @@ namespace DS4Windows.InputDevices
                     hapticsSynchronized, outputState);
                 if (written)
                 {
+                    Volatile.Write(ref lastBluetoothSpeakerFrameQpc, Stopwatch.GetTimestamp());
                     // The active/idle decision is serialized by this transport
                     // lock, so publish/refresh the clock lease only after the
                     // report was actually accepted. A failed later frame keeps
@@ -1633,6 +1650,8 @@ namespace DS4Windows.InputDevices
                     if (speakerSession != 0)
                     {
                         bluetoothActiveSpeakerGeneration = speakerGeneration;
+                        if (bluetoothSpeakerUsesLoopback)
+                            Volatile.Write(ref bluetoothLoopbackSession, speakerSession);
                     }
                 }
 
@@ -1648,7 +1667,7 @@ namespace DS4Windows.InputDevices
                 ref bluetoothSpeakerSessionCounter) : session;
         }
 
-        internal bool ActivateBluetoothSpeakerSession(long speakerSession)
+        internal bool ActivateBluetoothSpeakerSession(long speakerSession, bool loopback = false)
         {
             if (speakerSession == 0)
             {
@@ -1664,6 +1683,9 @@ namespace DS4Windows.InputDevices
                 }
 
                 bluetoothActiveSpeakerSession = speakerSession;
+                bluetoothSpeakerUsesLoopback = loopback;
+                Volatile.Write(ref startupReserveUntilQpc, 0);
+                Volatile.Write(ref bluetoothLoopbackSession, 0);
                 bluetoothActiveSpeakerGeneration = 0;
                 return true;
             }
@@ -1758,6 +1780,8 @@ namespace DS4Windows.InputDevices
                 }
 
                 bluetoothActiveSpeakerGeneration = 0;
+                Volatile.Write(ref startupReserveUntilQpc, 0);
+                Volatile.Write(ref bluetoothLoopbackSession, 0);
                 clear = true;
             }
             if (clear)
@@ -2269,6 +2293,62 @@ namespace DS4Windows.InputDevices
             bluetoothAudioRecoveryWorkerIdle.WaitOne();
         }
 
+        // Profile setup can request the carrier before StartUpdate. Worker
+        // startup retires the preceding transport and invalidates its claims.
+        internal bool BluetoothPlaybackReady =>
+            conType == ConnectionType.BT && !IsDisconnecting && !IsRemoving &&
+            Volatile.Read(ref physicalWorkerStartTransitioning) == 0 &&
+            Volatile.Read(ref physicalOutputGeneration) > 0 &&
+            Volatile.Read(ref bluetoothOutputTransportStopping) == 0 &&
+            Volatile.Read(ref physicalOutputStopRequested) == 0 &&
+            physicalOutputThread?.IsAlive == true;
+
+        private long lastBluetoothSpeakerFrameQpc;
+        private long lastBluetoothAudibleQpc, lastBluetoothGripQpc;
+        private volatile bool bluetoothAudioStreaming;
+        private byte bluetoothAutoDepth = DualSenseBluetoothPlayout.Balanced;
+
+        internal void SetBluetoothAudioStreaming(bool enabled)
+        {
+            lock (bluetoothAudioPacerLock)
+            {
+                if (bluetoothAudioStreaming == enabled) return;
+                bluetoothAudioStreaming = enabled;
+                if (!enabled) Volatile.Write(ref startupReserveUntilQpc, 0);
+                // An existing haptics-only pacer may already be sending 48.
+                // Raise it before the new route can publish its first frame.
+                if (enabled && bluetoothAudioPacer != null)
+                    PublishBluetoothDepthLocked(bluetoothAudioPacer, bluetoothAutoDepth);
+            }
+        }
+
+        private void PublishBluetoothDepthLocked(DualSenseBluetoothAudioPacer pacer, byte observed)
+        {
+            // A profile change can race the 50 ms observation publication.
+            // Recheck the route here without touching the input or HID writer threads.
+            byte requested = Global.BluetoothPlaybackDepth;
+            bluetoothAutoDepth = requested == DualSenseBluetoothPlayout.Auto
+                ? Math.Max(observed, DualSenseBluetoothPlayout.Minimum(bluetoothAudioStreaming))
+                : DualSenseBluetoothPlayout.Balanced;
+            pacer.SetPlaybackPolicy(requested == DualSenseBluetoothPlayout.Auto ? bluetoothAutoDepth : requested,
+                Global.SkipDelayedControllerMedia);
+        }
+
+        internal void NoteBluetoothSpeakerAudio(long timestamp) =>
+            Volatile.Write(ref lastBluetoothAudibleQpc, timestamp);
+        private long diagnosticPlayoutWindow;
+        private byte diagnosticPlayoutDepth = DualSenseBluetoothPlayout.Safe;
+
+        internal void SelectDiagnosticPlayout(long window, byte depth)
+        {
+            lock (bluetoothAudioPacerLock)
+            {
+                diagnosticPlayoutWindow = window;
+                diagnosticPlayoutDepth = depth;
+                bluetoothAudioPacer?.SelectDiagnosticPlayout(window, depth);
+            }
+        }
+
         private void SetBluetoothAudioPacerUnderLock(DualSenseBluetoothAudioPacer pacer)
         {
             if (!Monitor.IsEntered(bluetoothAudioPacerLock))
@@ -2285,6 +2365,8 @@ namespace DS4Windows.InputDevices
             {
                 if (physicalOutputStateMailbox.ReadLatest().EffectiveAudioMode is { } mode)
                     pacer.SetDerivedAudioMode(mode);
+                PublishBluetoothDepthLocked(pacer, DualSenseBluetoothPlayout.Balanced);
+                pacer.SelectDiagnosticPlayout(diagnosticPlayoutWindow, diagnosticPlayoutDepth);
                 pacer.NativeCommandCapacityAvailable += OnNativeCommandCapacityAvailable;
             }
         }
@@ -2508,7 +2590,7 @@ namespace DS4Windows.InputDevices
         }
 
         private bool TryUpdateBluetoothAudioPacerMediaBuffer(byte level,
-            long observationQpc)
+            long observationQpc, byte playbackDepth, long reserveUntil, long loopbackSession)
         {
             if (!TryClaimBluetoothAudioPacer(
                     out DualSenseBluetoothAudioPacer pacer, out _))
@@ -2521,12 +2603,19 @@ namespace DS4Windows.InputDevices
 
             try
             {
+                lock (bluetoothAudioPacerLock)
+                    PublishBluetoothDepthLocked(pacer, playbackDepth);
                 double cadenceRatio = bluetoothMediaBufferServo.Update(level,
                     observationQpc, observationQpc);
                 Interlocked.Exchange(ref bluetoothMediaBufferCadenceRatioBits,
                     BitConverter.DoubleToInt64Bits(cadenceRatio));
-                return pacer.UpdateControllerMediaBuffer(level,
-                    observationQpc, cadenceRatio);
+                if (!bluetoothAudioStreaming || loopbackSession != Volatile.Read(ref bluetoothLoopbackSession))
+                    reserveUntil = 0;
+                if (!pacer.UpdateControllerMediaBuffer(level, observationQpc, cadenceRatio, reserveUntil))
+                    return false;
+                Volatile.Write(ref startupReserveSession, loopbackSession);
+                Volatile.Write(ref startupReserveUntilQpc, reserveUntil);
+                return true;
             }
             finally
             {
@@ -2831,9 +2920,21 @@ namespace DS4Windows.InputDevices
                         // Ring backpressure must not retain the transport
                         // admission, controller-state or cache locks. The
                         // existing claim and ring stop still own cancellation.
+                        HapticsTimingTrace trace = HapticsTimingTrace.Active;
+                        long publishStart = trace != null ? Stopwatch.GetTimestamp() : 0;
                         updated = pacer.UpdateRealtimeHapticsTemplate(
                             bluetoothRealtimeHapticsPublicationReport,
                             PersistentBluetoothHapticsExpiryQpc);
+                        ReadOnlySpan<byte> rear = samples.AsSpan(offset, BluetoothCombinedHapticsDataLength);
+                        if (updated && rear.ContainsAnyExcept((byte)0))
+                            Volatile.Write(ref lastBluetoothGripQpc, Stopwatch.GetTimestamp());
+                        if (trace != null)
+                        {
+                            trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.BluetoothRearPublished,
+                                DeviceSlotNumber, HapticsTimingTrace.RearBytePeak(rear),
+                                b: unchecked((int)HapticsTimingTrace.RearFingerprint(rear)), d: updated ? 1 : 0,
+                                relatedTimestamp: publishStart);
+                        }
                     }
                     finally
                     {
@@ -3925,10 +4026,14 @@ namespace DS4Windows.InputDevices
                 // same pending state. Compare each side with its most recent
                 // unclaimed command; never fold a real transition or other lane.
                 ReadOnlySpan<byte> prepared = new(report, offset, USB_OUTPUT_CHANGE_LENGTH);
-                if (ConnectionType == ConnectionType.USB && physicalOutputCommandCount > 1 &&
+                bool bluetooth = ConnectionType == ConnectionType.BT;
+                if (physicalOutputCommandCount > 1 &&
                     ReferenceEquals(repeatContext.Command.Target, this) && repeatContext.Producer != null &&
-                    DualSensePendingTriggerState.IsEligible(original) &&
-                    DualSensePendingTriggerState.IsEligible(prepared))
+                    (bluetooth
+                        ? DualSensePendingTriggerState.IsBluetoothState(original) &&
+                          DualSensePendingTriggerState.IsBluetoothState(prepared)
+                        : ConnectionType == ConnectionType.USB && DualSensePendingTriggerState.IsEligible(original) &&
+                          DualSensePendingTriggerState.IsEligible(prepared)))
                 {
                     byte underlayRemaining = (byte)(original[1] & 0x0C);
                     byte preparedRemaining = (byte)(prepared[1] & 0x0C);
@@ -3943,11 +4048,13 @@ namespace DS4Windows.InputDevices
                             prior.Command.BindingRevision != repeatContext.Command.BindingRevision ||
                             prior.Command.ProfileRevision != repeatContext.Command.ProfileRevision ||
                             prior.Command.PendingBoundaryRevision != repeatContext.Command.PendingBoundaryRevision ||
-                            prior.Command.RepeatBoundaryRevision != repeatContext.Command.RepeatBoundaryRevision ||
+                            (prior.Command.RepeatBoundaryRevision != repeatContext.Command.RepeatBoundaryRevision &&
+                                !(bluetooth && prior.Command.TriggerBoundaryRevision.HasValue &&
+                                  prior.Command.TriggerBoundaryRevision == repeatContext.Command.TriggerBoundaryRevision)) ||
                             physicalOutputRepeatLocalGenerations[index] != localGeneration ||
                             physicalOutputTriggerLabMasks[index] != preparedTriggerLabValidity ||
-                            !DualSensePendingTriggerState.MatchPrevious(original, physicalOutputUnderlaySlots[index], ref underlayRemaining) ||
-                            !DualSensePendingTriggerState.MatchPrevious(prepared, physicalOutputCommandSlots[index], ref preparedRemaining)) break;
+                            !DualSensePendingTriggerState.MatchPrevious(original, physicalOutputUnderlaySlots[index], ref underlayRemaining, bluetooth) ||
+                            !DualSensePendingTriggerState.MatchPrevious(prepared, physicalOutputCommandSlots[index], ref preparedRemaining, bluetooth)) break;
                         if (underlayRemaining != 0 || preparedRemaining != 0) continue;
                         nativeOutputRevision = physicalOutputCommandRevisions[pendingTailIndex];
                         nativeFeedbackDiagnostics.SuppressPendingRepeat();
@@ -4565,6 +4672,9 @@ namespace DS4Windows.InputDevices
 
         private void BluetoothObservationLoop(long generation)
         {
+            var playback = new DualSenseBluetoothPlayout(Stopwatch.Frequency);
+            var reserve = BluetoothDeliveryDiagnostics.StartupReserve
+                ? new DualSenseStartupReserve(Stopwatch.Frequency) : null;
             long consumedVersion = 0;
             long consumedMicrophoneVersion = 0;
             while (Volatile.Read(ref bluetoothObservationStopRequested) == 0 &&
@@ -4647,6 +4757,10 @@ namespace DS4Windows.InputDevices
                 }
                 consumedVersion = secondVersion;
 
+                if (HapticsTimingTrace.Active is { } controllerTrace)
+                    controllerTrace.Record(arrivalQpc, HapticsTimingTrace.Stage.BluetoothControllerBuffer,
+                        DeviceSlotNumber, mediaBuffer, Battery, sequence: controllerTimestamp);
+
                 bool clockRatioUpdated = bluetoothControllerClock.Observe(
                     controllerTimestamp, arrivalQpc);
                 long previousPhasePublish = Volatile.Read(
@@ -4663,6 +4777,33 @@ namespace DS4Windows.InputDevices
                             bluetoothControllerClock.Ratio : 1.0);
                 }
 
+                // Only learn while the physical media clock is producing frames.
+                // Manual comparisons must not teach Auto about another depth.
+                long mediaAge = arrivalQpc - Volatile.Read(ref lastBluetoothSpeakerFrameQpc);
+                long forcedWindow = Volatile.Read(ref diagnosticPlayoutWindow);
+                bool measuringOverride = BluetoothDeliveryDiagnostics.OverrideActive(forcedWindow, arrivalQpc) &&
+                    HapticsTimingTrace.Active?.Window == forcedWindow;
+                byte activity = playback.Activity(arrivalQpc, Volatile.Read(ref lastBluetoothAudibleQpc),
+                    Volatile.Read(ref lastBluetoothGripQpc));
+                byte previousDepth = playback.Effective;
+                bool wasDeferred = playback.ReductionDeferred;
+                byte requested = Global.BluetoothPlaybackDepth;
+                byte playbackDepth = playback.Observe(requested,
+                    !measuringOverride && mediaAge >= -Stopwatch.Frequency / 20 &&
+                    mediaAge < Stopwatch.Frequency / 4, arrivalQpc, mediaBuffer, activity,
+                    bluetoothAudioStreaming);
+                if (playbackDepth != previousDepth || playback.ReductionDeferred != wasDeferred)
+                    HapticsTimingTrace.Active?.Record(arrivalQpc, HapticsTimingTrace.Stage.PlayoutDecision,
+                        DeviceSlotNumber, previousDepth, playbackDepth, activity,
+                        playback.ReductionDeferred ? 1 : 0, sequence: requested);
+
+                long loopbackSession = Volatile.Read(ref bluetoothLoopbackSession);
+                long reserveUntil = reserve?.Observe(arrivalQpc, loopbackSession,
+                    requested == DualSenseBluetoothPlayout.Auto && playbackDepth == DualSenseBluetoothPlayout.Balanced &&
+                    bluetoothAudioStreaming && !measuringOverride && (activity & 2) == 0 &&
+                    mediaAge >= -Stopwatch.Frequency / 20 && mediaAge < Stopwatch.Frequency / 4,
+                    mediaBuffer) ?? 0;
+
                 long previousBufferPublish = Volatile.Read(
                     ref bluetoothLastMediaBufferPublishQpc);
                 if (arrivalQpc - previousBufferPublish >=
@@ -4672,8 +4813,12 @@ namespace DS4Windows.InputDevices
                         ref bluetoothLastMediaBufferPublishQpc, arrivalQpc,
                         previousBufferPublish) == previousBufferPublish)
                 {
-                    TryUpdateBluetoothAudioPacerMediaBuffer(mediaBuffer,
-                        arrivalQpc);
+                    bool published = TryUpdateBluetoothAudioPacerMediaBuffer(mediaBuffer,
+                        arrivalQpc, playbackDepth, reserveUntil, loopbackSession);
+                    if (reserve != null)
+                        HapticsTimingTrace.Active?.Record(arrivalQpc, HapticsTimingTrace.Stage.StartupReserve,
+                            DeviceSlotNumber, (int)reserve.Status, reserve.Median, reserve.TriggerLevel,
+                            reserve.FillMilliseconds, sequence: published && reserveUntil > 0 ? 1 : 0);
                 }
             }
         }
@@ -5580,6 +5725,17 @@ namespace DS4Windows.InputDevices
                         }
                     }
 
+                    if (HapticsTimingTrace.Active is { } motionTrace)
+                    {
+                        if (conType == ConnectionType.BT)
+                            motionTrace.ObserveStick(physicalReadObservedAt, DeviceSlotNumber, cState.LX, cState.LY);
+                        motionTrace.Record(physicalReadObservedAt, HapticsTimingTrace.Stage.ControllerMotion,
+                            DeviceSlotNumber, BinaryPrimitives.ReadInt16LittleEndian(accel),
+                            BinaryPrimitives.ReadInt16LittleEndian(accel.AsSpan(2)),
+                            BinaryPrimitives.ReadInt16LittleEndian(accel.AsSpan(4)),
+                            conType == ConnectionType.BT ? 1 : 0, tempStamp);
+                    }
+
                     /* Debug output of incoming HID data:
                     if (cState.L2 == 0xff && cState.R2 == 0xff)
                     {
@@ -6366,8 +6522,15 @@ namespace DS4Windows.InputDevices
                 return published;
             }
 
-            return hDevice.WriteOutputReportViaInterrupt(outputReport,
-                READ_STREAM_TIMEOUT);
+            HapticsTimingTrace trace = HapticsTimingTrace.Active;
+            bool traceMotor = trace != null && outputReport.Length >= 5 && (outputReport[1] & 0x03) != 0;
+            long writeStart = traceMotor ? Stopwatch.GetTimestamp() : 0;
+            bool written = hDevice.WriteOutputReportViaInterrupt(outputReport, READ_STREAM_TIMEOUT);
+            if (traceMotor)
+                trace.Record(Stopwatch.GetTimestamp(), HapticsTimingTrace.Stage.UsbHidMotorWrite, DeviceSlotNumber,
+                    outputReport[3], outputReport[4], outputReport[1] & 0x03, written ? 1 : 0,
+                    relatedTimestamp: writeStart);
+            return written;
         }
 
         public bool WriteRawOutputReportFromGame(byte[] report, int offset, int length)

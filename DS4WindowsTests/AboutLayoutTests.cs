@@ -18,6 +18,77 @@ namespace DS4WindowsTests;
 public sealed class AboutLayoutTests
 {
     [TestMethod]
+    public void CheckForUpdatesAlignsWithTabsAcrossThemesAndExplainsLabRestriction()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            foreach (var theme in new[] { AppThemeChoice.Light, AppThemeChoice.Dark, AppThemeChoice.Midnight,
+                AppThemeChoice.Graphite, AppThemeChoice.Paper, AppThemeChoice.HighContrast })
+            {
+                var window = new About();
+                try
+                {
+                    var palette = AppThemeCatalog.Create(theme, highContrast: false);
+                    window.Resources.MergedDictionaries.Add(palette);
+                    var tabs = (TabControl)window.FindName("aboutTabs");
+                    var root = (Grid)window.Content;
+                    window.Content = null;
+                    bool requestedResult = false;
+                    var command = new ApplicationUpdateCommand(showResult =>
+                    {
+                        requestedResult = showResult;
+                        return Task.CompletedTask;
+                    }, isPortableLab: false);
+                    var surface = new Border { Child = root, Resources = window.Resources, DataContext = command };
+                    foreach (double width in new[] { 960d, 620d })
+                    {
+                        surface.Measure(new Size(width, 480));
+                        surface.Arrange(new Rect(0, 0, width, 480));
+                        surface.UpdateLayout();
+                        surface.Dispatcher.Invoke(DispatcherPriority.ContextIdle, new Action(() => { }));
+                        surface.UpdateLayout();
+                        var button = (Button)tabs.Template.FindName("aboutCheckUpdates", tabs);
+                        var first = (TabItem)tabs.Items[0];
+                        Point position = button.TranslatePoint(new Point(), tabs);
+                        Assert.AreEqual(tabs.ActualWidth, position.X + button.ActualWidth, 1d);
+                        Assert.AreEqual(first.ActualHeight, button.ActualHeight, 1d);
+                        Assert.AreEqual(first.TranslatePoint(new Point(), tabs).Y, position.Y, 1d);
+                        foreach (TabItem tab in tabs.Items)
+                            Assert.IsTrue(tab.TranslatePoint(new Point(), tabs).X + tab.ActualWidth <= position.X);
+                        Assert.AreSame(command, button.Command);
+                        Assert.IsTrue(button.IsEnabled);
+                        Assert.IsTrue(button.ActualWidth > 40);
+                        button.Command.Execute(null);
+                        Assert.IsTrue(requestedResult);
+                    }
+                    surface.DataContext = new ApplicationUpdateCommand(_ => Task.CompletedTask, isPortableLab: true);
+                    surface.Dispatcher.Invoke(DispatcherPriority.ContextIdle, new Action(() => { }));
+                    var unavailable = (Button)tabs.Template.FindName("aboutCheckUpdates", tabs);
+                    Assert.IsFalse(unavailable.IsEnabled);
+                    Assert.IsTrue(ToolTipService.GetShowOnDisabled(unavailable));
+                    Assert.IsNotNull(unavailable.ToolTip);
+                }
+                finally { window.Close(); }
+            }
+        });
+    }
+
+    [TestMethod]
+    public async Task StartupAndManualUpdateChecksCannotOverlap()
+    {
+        var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        int checks = 0;
+        var command = new ApplicationUpdateCommand(_ => { checks++; return gate.Task; }, isPortableLab: false);
+        var startup = command.RunAsync(showResult: false);
+        Assert.IsFalse(command.CanExecute(null));
+        var manual = command.RunAsync(showResult: true);
+        gate.SetResult(true);
+        await Task.WhenAll(startup, manual);
+        Assert.AreEqual(1, checks);
+        Assert.IsTrue(command.CanExecute(null));
+    }
+
+    [TestMethod]
     public void AboutAndHotkeysUseTheThemeForTheirNativeSurfaceBeforeFirstRender()
     {
         HeadlessWpfDispatcher.Invoke(() =>

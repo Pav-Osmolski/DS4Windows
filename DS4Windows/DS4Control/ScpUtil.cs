@@ -1875,6 +1875,12 @@ namespace DS4Windows
         internal static OutContType RuntimeOutput(int slot) =>
             Program.rootHub?.ResolveOutput(slot, OutContType[slot]) ?? OutContType[slot].Normalize();
 
+        public static byte BluetoothPlaybackDepth
+        {
+            get => m_Config.bluetoothPlaybackDepth;
+            set => m_Config.bluetoothPlaybackDepth = InputDevices.DualSenseBluetoothPlayout.Normalize(value);
+        }
+
         public static bool SkipDelayedControllerMedia
         {
             get => m_Config.skipDelayedControllerMedia;
@@ -2365,6 +2371,8 @@ namespace DS4Windows
             set => m_Config.useCurrentTheme = DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.Normalize(value);
         }
 
+        internal static LogPaletteSettings LogPalettes => m_Config.logPalettes;
+
         public static string AppAccent
         {
             get => DS4WinWPF.DS4Forms.Themes.AppThemeCatalog.NormalizeAccent(m_Config.appAccent);
@@ -2602,6 +2610,11 @@ namespace DS4Windows
 
         internal static Switch2ModeShiftSettings[] Switch2ModeShiftSettings =>
             m_Config.switch2ModeShiftSettings;
+
+        public static ButtonPrioritySettings GetButtonPriority(int device) => m_Config.GetButtonPriority(device);
+
+        public static void SetButtonPriority(int device, ButtonPrioritySettings settings) =>
+            m_Config.SetButtonPriority(device, settings);
 
         public static int[] DebouncingMs => m_Config.debouncingMs;
 
@@ -5262,6 +5275,7 @@ namespace DS4Windows
         public OutContType multiplayerSecond = OutContType.None;
         public bool extraMotionServer = false;
         public int extraMotionPort = 26761;
+        public volatile byte bluetoothPlaybackDepth;
         public volatile bool skipDelayedControllerMedia = true;
         public bool gameBarBluetoothInputRecovery = true;
 
@@ -5377,6 +5391,7 @@ namespace DS4Windows
         public string customSteamFolder;
         public AppThemeChoice useCurrentTheme;
         public string appAccent = "Theme";
+        internal LogPaletteSettings logPalettes = new();
         public string fakeExeFileName = string.Empty;
         public string absDisplayEDID = string.Empty;
 
@@ -6007,11 +6022,22 @@ namespace DS4Windows
                 rootElement.AppendChild(xmlColor);
                 rootElement.AppendChild(m_Xdoc.CreateElement("LSHighPrecisionCustomCurve")).InnerText = lsModInfo[device].highPrecisionCustomCurve.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RSHighPrecisionCustomCurve")).InnerText = rsModInfo[device].highPrecisionCustomCurve.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("LSVerticalAssist")).InnerText = lsModInfo[device].VerticalAssist.ToString();
+                rootElement.AppendChild(m_Xdoc.CreateElement("RSVerticalAssist")).InnerText = rsModInfo[device].VerticalAssist.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleLift")).InnerText = rumbleResponse[device].Lift.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleMinimumMs")).InnerText = rumbleResponse[device].MinimumMs.ToString();
                 rootElement.AppendChild(m_Xdoc.CreateElement("RumbleFadeMs")).InnerText = rumbleResponse[device].FadeMs.ToString();
                 XmlNode xmlRumbleBoost = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleBoost", null); xmlRumbleBoost.InnerText = rumble[device].ToString(); rootElement.AppendChild(xmlRumbleBoost);
                 XmlNode xmlRumbleAutostopTime = m_Xdoc.CreateNode(XmlNodeType.Element, "RumbleAutostopTime", null); xmlRumbleAutostopTime.InnerText = rumbleAutostopTime[device].ToString(); rootElement.AppendChild(xmlRumbleAutostopTime);
+                var priority = ButtonPriorityDTO.FromSettings(GetButtonPriority(device));
+                if (priority != null)
+                {
+                    var node = m_Xdoc.CreateElement("ButtonPriority");
+                    node.SetAttribute("Enabled", priority.Enabled);
+                    node.SetAttribute("First", priority.First);
+                    node.SetAttribute("Second", priority.Second);
+                    rootElement.AppendChild(node);
+                }
                 XmlNode xmlPlayerIndicators = m_Xdoc.CreateElement("PlayerIndicators");
                 xmlPlayerIndicators.InnerText = ProfileIndicatorSettings.Normalize(lightbarSettings.PlayerIndicators).ToString();
                 rootElement.AppendChild(xmlPlayerIndicators);
@@ -7227,6 +7253,10 @@ namespace DS4Windows
                 }
                 catch { lightbarSettings.mode = LightbarMode.DS4Win; missingSetting = true; }
 
+                if (m_Xdoc.DocumentElement?["ButtonPriority"] is XmlElement priority)
+                    SetButtonPriority(device, ButtonPriorityDTO.Parse(priority.GetAttribute("Enabled"),
+                        priority.GetAttribute("First"), priority.GetAttribute("Second")));
+
                 lightbarSettings.PlayerIndicators = Enum.TryParse<ProfilePlayerIndicators>(
                     m_Xdoc.SelectSingleNode("/" + rootname + "/PlayerIndicators")?.InnerText, out var playerIndicators)
                     ? ProfileIndicatorSettings.Normalize(playerIndicators) : ProfilePlayerIndicators.DeviceSettings;
@@ -7266,6 +7296,10 @@ namespace DS4Windows
                 lsModInfo[device].highPrecisionCustomCurve = readLSHighPrecisionCustomCurve;
                 bool.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RSHighPrecisionCustomCurve")?.InnerText, out bool readRSHighPrecisionCustomCurve);
                 rsModInfo[device].highPrecisionCustomCurve = readRSHighPrecisionCustomCurve;
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/LSVerticalAssist")?.InnerText, out int leftAssist);
+                int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RSVerticalAssist")?.InnerText, out int rightAssist);
+                lsModInfo[device].VerticalAssist = leftAssist;
+                rsModInfo[device].VerticalAssist = rightAssist;
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleLift")?.InnerText, out int readRumbleLift);
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleMinimumMs")?.InnerText, out int readRumbleMinimumMs);
                 int.TryParse(m_Xdoc.SelectSingleNode("/" + rootname + "/RumbleFadeMs")?.InnerText, out int readRumbleFadeMs);
@@ -9943,6 +9977,8 @@ namespace DS4Windows
                     multiplayerSecond = MultiplayerRouting.Parse(m_Xdoc.SelectSingleNode("/Profile/MultiplayerSecond")?.InnerText);
                     extraMotionServer = bool.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionServer")?.InnerText, out bool extra) && extra;
                     extraMotionPort = int.TryParse(m_Xdoc.SelectSingleNode("/Profile/ExtraMotionPort")?.InnerText, out int portNumber) && portNumber is > 0 and <= 65535 ? portNumber : 26761;
+                    bluetoothPlaybackDepth = InputDevices.DualSenseBluetoothPlayout.Parse(
+                        m_Xdoc.SelectSingleNode("/Profile/BluetoothPlaybackDepth")?.InnerText);
                     skipDelayedControllerMedia = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/SkipDelayedControllerMedia")?.InnerText, out bool skipDelayedMedia) || skipDelayedMedia;
                     gameBarBluetoothInputRecovery = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/GameBarBluetoothInputRecovery")?.InnerText, out bool recoverGameBarInput) || recoverGameBarInput;
                     keepControllersHiddenOnReconnect = !Boolean.TryParse(m_Xdoc.SelectSingleNode("/Profile/KeepControllersHiddenOnReconnect")?.InnerText, out bool keepHidden) || keepHidden;
@@ -10381,6 +10417,10 @@ namespace DS4Windows
             xmlExtraMotionPort.InnerText = extraMotionPort.ToString();
             rootElement.AppendChild(xmlExtraMotionPort);
             XmlNode xmlGameBarRecovery = m_Xdoc.CreateNode(XmlNodeType.Element, "GameBarBluetoothInputRecovery", null); xmlGameBarRecovery.InnerText = gameBarBluetoothInputRecovery.ToString(); rootElement.AppendChild(xmlGameBarRecovery);
+            XmlNode xmlPlaybackDepth = m_Xdoc.CreateElement("BluetoothPlaybackDepth");
+            xmlPlaybackDepth.InnerText = InputDevices.DualSenseBluetoothPlayout.Format(bluetoothPlaybackDepth);
+            rootElement.AppendChild(xmlPlaybackDepth);
+
             XmlNode xmlSkipDelayedMedia = m_Xdoc.CreateElement("SkipDelayedControllerMedia");
             xmlSkipDelayedMedia.InnerText = skipDelayedControllerMedia.ToString();
             rootElement.AppendChild(xmlSkipDelayedMedia);
@@ -11643,6 +11683,14 @@ namespace DS4Windows
             }
         }
 
+        private readonly ButtonPrioritySettings[] buttonPriority = Enumerable.Range(0, Global.TEST_PROFILE_ITEM_COUNT)
+            .Select(_ => new ButtonPrioritySettings()).ToArray();
+
+        internal ButtonPrioritySettings GetButtonPriority(int device) => Volatile.Read(ref buttonPriority[device]);
+
+        internal void SetButtonPriority(int device, ButtonPrioritySettings settings) =>
+            Volatile.Write(ref buttonPriority[device], settings ?? new ButtonPrioritySettings());
+
         internal readonly IReadOnlyDictionary<DS4Controls, int>[] buttonDebounceOverrides =
             new IReadOnlyDictionary<DS4Controls, int>[Global.TEST_PROFILE_ITEM_COUNT];
 
@@ -11662,6 +11710,7 @@ namespace DS4Windows
             genericJoystickSettings[device] = new GenericJoystickProfileSettings();
             debouncingMs[device] = 0;
             buttonDebounceOverrides[device] = null;
+            SetButtonPriority(device, new ButtonPrioritySettings());
             buttonMouseInfos[device].Reset();
             buttonAbsMouseInfos[device].Reset();
             gyroControlsInf[device].Reset();

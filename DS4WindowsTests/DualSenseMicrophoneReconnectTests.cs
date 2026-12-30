@@ -176,6 +176,64 @@ public class DualSenseMicrophoneReconnectTests
 
     [TestMethod]
     [DynamicData(nameof(AudioRoutes))]
+    public void ActivityRequiresRecentUnmutedDeliveryToThisControllersRecordingDevice(int pid, OutContType output)
+    {
+        using var s = new Session(pid, output);
+        var hub = Program.rootHub;
+        hub.running = true;
+        hub.outputDevices = new OutputDevice[ControlService.MAX_DS4_CONTROLLER_COUNT];
+        if (s.Owner.IsAudioOnlySidecar)
+        {
+            var owners = new ViiperOutDevice[ControlService.MAX_DS4_CONTROLLER_COUNT];
+            owners[0] = s.Owner;
+            typeof(ControlService).GetField("playStationFeatureOutputDevices", Private).SetValue(hub, owners);
+        }
+        else hub.outputDevices[0] = s.Owner;
+
+        bool Live() => hub.IsControllerMicrophoneForwarding(0, s.Source);
+        Assert.IsFalse(Live());
+        s.Capture(true);
+        s.Tick();
+        Assert.IsFalse(Live(), "Capture open without PCM");
+        s.FeedAndSubmit(false);
+        Assert.IsTrue(Live());
+        Assert.IsFalse(hub.IsControllerMicrophoneForwarding(-1, s.Source));
+        Assert.IsFalse(hub.IsControllerMicrophoneForwarding(1, s.Source));
+        Assert.IsFalse(hub.IsControllerMicrophoneForwarding(0, new Controller((ushort)pid)));
+        hub.running = false;
+        Assert.IsFalse(Live());
+        hub.running = true;
+        Global.DualSenseEnableMicrophonePassthrough[0] = false;
+        Assert.IsFalse(Live());
+        Global.DualSenseEnableMicrophonePassthrough[0] = true;
+        Global.DualSenseMicrophoneVolume[0] = 0;
+        Assert.IsFalse(Live());
+        Global.DualSenseMicrophoneVolume[0] = 255;
+        s.Source.SetProfileMicrophoneMuteState(true, true);
+        Assert.IsFalse(Live());
+        s.FeedAndSubmit(true);
+        s.Source.SetProfileMicrophoneMuteState(true, false);
+        Assert.IsFalse(Live(), "Muted keepalives are not active audio");
+        s.FeedAndSubmit(false);
+        Assert.IsTrue(Live());
+        s.Capture(false, 2);
+        Assert.IsFalse(Live());
+        s.Tick();
+        s.Capture(true, 3);
+        s.Tick();
+        Assert.IsFalse(Live(), "Reopening needs a new submission");
+        s.FeedAndSubmit(false);
+        Assert.IsTrue(Live());
+        s.Set("lastForwardedMicrophoneQueuedAt", Stopwatch.GetTimestamp() - Stopwatch.Frequency);
+        Assert.IsFalse(Live(), "An open but stalled capture must time out");
+        s.FeedAndSubmit(false);
+        Assert.IsTrue(Live());
+        s.Source.IsRemoving = true;
+        Assert.IsFalse(Live());
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(AudioRoutes))]
     public void ReconnectRecoversWithoutTogglingProfileAndDeliversFreshPcm(int pid, OutContType output)
     {
         using var s = new Session(pid, output);
@@ -350,7 +408,7 @@ public class DualSenseMicrophoneReconnectTests
         using var s = new Session();
         s.Capture(true);
         s.Tick();
-        s.Call("QueuePreparedMicrophonePayload", new byte[1920], -1L);
+        s.Call("QueuePreparedMicrophonePayload", new byte[1920], -1L, true);
         s.Capture(false, 2);
         s.Capture(true, 3);
         s.Call("TryWritePreparedMicrophoneFromWriter", 0L);
@@ -365,7 +423,7 @@ public class DualSenseMicrophoneReconnectTests
         using var s = new Session();
         s.Capture(true);
         s.Tick();
-        s.Call("QueuePreparedMicrophonePayload", new byte[1920], -1L);
+        s.Call("QueuePreparedMicrophonePayload", new byte[1920], -1L, true);
         Assert.AreEqual(1, s.Get<int>("preparedMicrophoneCount"));
         s.Capture(false, 2);
         s.Tick();

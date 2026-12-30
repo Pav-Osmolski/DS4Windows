@@ -39,6 +39,7 @@ public sealed class ProfileAdvancedLayoutTests
                     var visible = pages.Children.OfType<ScrollViewer>().Where(page => page.Visibility == Visibility.Visible).ToArray();
                     Assert.AreEqual(1, visible.Length);
                     ScrollViewer page = visible[0];
+                    ThemeConsistencyValidation.AssertPageEdges(page);
                     foreach (Expander expander in Visuals(page).OfType<Expander>().ToArray()) expander.IsExpanded = true;
                     Layout(root, width);
                     if (category.Name is "profileAdvancedInputNav" or "profileAdvancedAudioNav")
@@ -86,7 +87,7 @@ public sealed class ProfileAdvancedLayoutTests
                         foreach (var group in form)
                         {
                             var card = (Border)group.Parent;
-                            Assert.AreEqual(page.ViewportWidth - 12, card.ActualWidth, 0.5);
+                            Assert.AreEqual(page.ViewportWidth, card.ActualWidth, 0.5);
                             Assert.AreEqual(Math.Min(card.ActualWidth - 38, 722), ((FrameworkElement)group.Content).ActualWidth, 0.5);
                         }
                         Assert.AreEqual(source.TranslatePoint(new Point(), root).X, usbSpeaker.TranslatePoint(new Point(), root).X, 0.1);
@@ -111,23 +112,38 @@ public sealed class ProfileAdvancedLayoutTests
                             $"{theme}/{width}/{category.Content}: {control.Name} overflows the page.");
                     }
                     Assert.AreEqual(135, rumble.Value, "Changing categories must preserve unsaved edits.");
-                    string directory = Environment.GetEnvironmentVariable("DS4W_PROFILE_LAYOUT_ARTIFACTS");
-                    if (!string.IsNullOrEmpty(directory))
-                    {
-                        Directory.CreateDirectory(directory);
-                        var bitmap = new RenderTargetBitmap((int)width, 620, 96, 96, PixelFormats.Pbgra32);
-                        bitmap.Render(root);
-                        var encoder = new PngBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                        using var file = File.Create(Path.Combine(directory, $"{theme}-{width}-{category.Content}.png"));
-                        encoder.Save(file);
-                    }
+                    SaveLayout(root, $"{theme}-{width}-{category.Content}");
                 }
             }
             catch (Exception error) { failure = error; }
         };
         HeadlessWpfDispatcher.Invoke(thread);
         if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    internal static void SaveLayout(FrameworkElement root, string name)
+    {
+        string directory = Environment.GetEnvironmentVariable("DS4W_PROFILE_LAYOUT_ARTIFACTS");
+        if (string.IsNullOrEmpty(directory)) return;
+        Directory.CreateDirectory(directory);
+        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        using var file = File.Create(Path.Combine(directory, $"{name}.png"));
+        encoder.Save(file);
+    }
+
+    [TestMethod]
+    public void EmbeddedFeaturePagesFollowTheirHostInsteadOfTheWindowWidth()
+    {
+        var source = LocalizedSource.Load(SourcePath());
+        foreach (string name in new[] { "AudioHapticsControl", "TriggerLabControl" })
+        {
+            var control = source.Descendants().Single(e => e.Name.LocalName == name);
+            Assert.IsNull(control.Attribute("Width"), name);
+            Assert.AreEqual("Stretch", (string)control.Attribute("HorizontalAlignment") ?? "Stretch", name);
+        }
     }
 
     private static void AssertFieldLabelColours(Grid root, ScrollViewer page)
@@ -199,6 +215,9 @@ public sealed class ProfileAdvancedLayoutTests
             {
                 attribute.Value = LocalizedSource.Resolve(attribute.Value);
             }
+            else if (attribute.Value.StartsWith("{Binding ButtonPriority") ||
+                     attribute.Value.StartsWith("{Binding ElementName=buttonPriority"))
+                continue; // Exercise the real profile bindings in ButtonPriorityEditorTests.
             else if (page == "Special Actions" && ((string)element.Attribute("Property") == "ToolTip" ||
                 attribute.Value.StartsWith("{Binding ShowEnabledOnly")))
                 continue; // Keep the full cell tooltip and the enabled-only filter binding.
@@ -236,7 +255,7 @@ public sealed class ProfileAdvancedLayoutTests
         return root;
     }
 
-    private static void Layout(FrameworkElement root, double width)
+    internal static void Layout(FrameworkElement root, double width)
     {
         root.Measure(new Size(width, 620));
         root.Arrange(new Rect(0, 0, width, 620));

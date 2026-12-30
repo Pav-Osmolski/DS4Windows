@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>ביטול</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>בדיקת עדכונים</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>בדיקת עדכונים אינה זמינה במעבדת הבקרים הניידת.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>בדוק עדכונים כעת</value>
   </data>
@@ -756,7 +762,7 @@
     <value>אזור המתים</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>לפי ציר</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>אקסס Config</value>
@@ -789,7 +795,7 @@
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>ליניארי</value>
+    <value>ליניארית</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>מקס יציאה</value>
@@ -810,7 +816,7 @@
     <value>קווטר</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>רדיאל</value>
+    <value>רדיאלית</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>רגישות</value>
@@ -1187,6 +1193,30 @@
   <data name="ProgramFolder" xml:space="preserve">
     <value>תוכנית קובץ</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>בחירת מיקום שמירה</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>שמירת הפרופילים וההגדרות עבור חשבון Windows זה.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>שמירת הפרופילים וההגדרות בתיקייה של DS4Windows לשימוש בגרסה ניידת.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>שתי התיקיות מכילות הגדרות. יש לבחור באיזו תיקייה להשתמש. התיקייה השנייה תישאר ללא שינוי.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>אפשר לשנות את מיקום השמירה מאוחר יותר תחת פרופילים ← הגדרות &amp; פרופילים.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>מומלץ</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>תיקיית התוכנית</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>אין אפשרות לשמור קבצים בתיקייה זו באמצעות DS4Windows.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>עבור אלה המעדיפים התקנה רגילה.הגדרות מאוחסנות ב %appdata%\DS4Windows</value>
   </data>
@@ -1329,7 +1359,7 @@
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>קובץ</value>
+    <value>מותאמת אישית</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>תמיכה ב- Virtual Controller</value>
@@ -6986,6 +7016,18 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>מאתחל את {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows עצור</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>כדי להשתמש בבקרים דרך DS4Windows, יש לבחור באפשרות {0} בפינה הימנית התחתונה.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>גילוי Switch 2 דרך Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>חיפוש בקרי Switch 2 Pro,‏ Joy-Con 2 ו-GameCube. יש לעצור ולהפעיל את DS4Windows כדי להחיל את השינוי.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>גילוי Switch 2 דרך Bluetooth כבוי באפשרויות ההתקן.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth כבוי. יש להפעיל אותו כדי להתחיל בחיפוש.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>תמיכה בבקר GameCube</value>
   </data>
@@ -6999,6 +7041,9 @@
     <value>עריכה ברשימה</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>העברת מיקרופון הבקר אל Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows מעביר את השמע מהמיקרופון של בקר זה אל Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>העברת שמע ממיקרופון הבקר מופעלת, אך כרגע לא מועבר שמע.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>הזרמת שמע לבקר מופעלת.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>נקודת הקצה של המיקרופון DS4Windows פתוחה ב Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>לשימוש ישיר ב-USB, בחר את המיקרופון הפיזי DualSense תחת כניסה בהגדרות הקול Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows משתמש בארבעה ערוצים עבור אודיו USB DualSense. הערוצים הקדמיים נושאים צליל והערוצים האחוריים נושאים אפקטיקה מקורית.</value></data>
@@ -7288,4 +7333,54 @@
   <data name="RumbleMinimumMs" xml:space="preserve"><value>משך פעימה מזערי (מ״ש)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>דעיכה (מ״ש)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>בדיקת מכה חלשה</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>השהיית Bluetooth ב-DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>המספרים מציינים רמות חציצה ללא יחידות מידה. רמות נמוכות יותר מקצרות את ההשהיה בשמע וברטט, אך עלולות לגרום לקטיעות. במצב אוטומטי כל בקר מתחיל ברמה 64. בזמן הזרמת שמע הרמה נשארת 64 ומעלה, גם כשהמשחק מושהה. אם השמע נקטע, כדאי לנסות 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>אוטומטי (מומלץ)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (חוצץ מרבי)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (חוצץ גדול יותר)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (אם השמע נקטע)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (מאוזן)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (השהיה נמוכה)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (השמע עלול להיקטע)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>כלי לכידה ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>התחלת לכידת רטט</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>שמירת לכידת הרטט</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>לכידת פעימות רטט מתוזמנות</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>ייצוא נתוני אבחון ל-ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>אבחון מתקדם</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>רטט</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>יש לחבר בקר DualSense או DualSense Edge אחד ולבחור הדמיית DualSense או DualSense Edge. התחילו בלכידה, שחקו עד 60 שניות ושמרו. לבדיקת הפעימות הניחו את הבקר על משטח שטוח. בדקו את קובץ ה-ZIP לפני שיתופו.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>סיוע אנכי</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>מעבר למחצית הטווח למעלה או למטה, הסיוע מסנן סטיות קלות לצדדים. כדאי לנסות 20% בהטיה מלאה. ערך של 0% מכבה את הסיוע.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>בחירת תגובת המוט. עקומה ליניארית שומרת על התגובה הנוכחית.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>בחירה בעקומה מותאמת אישית מאפשרת לערוך את ארבעת הערכים או לפתוח את עורך העקומה.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>בחירה בעקומה מותאמת אישית מאפשרת חישוב ישיר ומדויק יותר של העקומה.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>הרחבת הטווח האלכסוני. ערכים גבוהים יותר שומרים על צורה עגולה יותר.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>סינון קפיצה לאחור בשחרור המוט. קביעת המרחק המזערי דרך המרכז.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>משך הזמן לזיהוי קפיצה לאחור באלפיות שנייה.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>במצב רדיאלי יש אזור מת משותף. במצב לפי ציר אפשר לכוון את X ואת Y בנפרד.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>התעלמות מתנועות קטנות ליד המרכז למניעת סחיפה.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לפלט מרבי.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>כיוון התנועה האנכית בנפרד מהתנועה האופקית.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>מכפיל תנועת המוט. ערך של 1 משאיר את התנועה ללא שינוי.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>האצת הסמן כשהמוט מתרחק במהירות מהמרכז.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>מידת ההטיה הנדרשת להאצה מרבית.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לתחילת ההאצה.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>משך הזמן עד לדעיכת המהירות הנוספת.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>מכפיל המהירות בתחילת ההאצה.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>התאמת סיבוב מלא לרגישות העכבר במשחק.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>מידת ההטיה הנדרשת לתחילת סיבוב מהיר.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>משך הסיבוב המהיר.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>התעלמות משינויים קטנים בזווית בזמן הסיבוב.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>בחרו מה יקרה כשתטו את הבקר למעלה, למטה, שמאלה או ימינה.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>לוח צבעים ליומן</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>צבעי היומן מותאמים לניגודיות גבוהה</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>רגילה</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>הדוגמיות מציגות את צבעי השעה, המצב, ההודעות וההתראות שדורשות תשומת לב. לוחות הצבעים מדגישים גם שמות וערכים. בבחירה באפשרות ״רגילה״, בטקסט מועתק ובקובצי יומן אין הדגשה.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>עדיפות לחצנים</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>כאשר שני הלחצנים מוחזקים, רק הלחצן שנלחץ ראשון פעיל. שחררו אותו כדי להשתמש בשני. בלחיצה בו־זמנית יש עדיפות ללחצן הראשון למטה.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>הפעלת עדיפות לחצנים בפרופיל זה</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>לחצן ראשון</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>לחצן שני</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>חל רק על לחיצות פיזיות. פקודות מאקרו שמופעלות על ידי לחצנים אחרים אינן מושפעות.</value></data>
 </root>

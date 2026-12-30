@@ -86,6 +86,12 @@ namespace DS4Windows
         public int fuzz = DEFAULT_FUZZ;
         public double verticalScale = DEFAULT_VERTICAL_SCALE;
         public bool highPrecisionCustomCurve;
+        private int verticalAssist;
+        public int VerticalAssist
+        {
+            get => verticalAssist;
+            set => verticalAssist = Math.Clamp(value, 0, 50);
+        }
         public DeadZoneType deadzoneType = DEFAULT_DEADZONE_TYPE;
         public double outerBindDeadZone = DEFAULT_OUTER_BIND_DEAD;
         public bool outerBindInvert = DEFAULT_OUTER_BIND_INVERT;
@@ -103,6 +109,7 @@ namespace DS4Windows
             fuzz = DEFAULT_FUZZ;
             verticalScale = DEFAULT_VERTICAL_SCALE;
             highPrecisionCustomCurve = false;
+            VerticalAssist = 0;
             deadzoneType = DEFAULT_DEADZONE_TYPE;
             outerBindDeadZone = DEFAULT_OUTER_BIND_DEAD;
             outerBindInvert = DEFAULT_OUTER_BIND_INVERT;

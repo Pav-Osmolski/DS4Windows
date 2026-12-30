@@ -33,6 +33,8 @@ namespace DS4WinWPF
         public DateTime Datetime { get => datetime; set => datetime = value; }
         public string Message { get => message; set => message = value; }
         public bool Warning { get => warning; set => warning = value; }
+        public bool RequiresAttention { get; init; }
+        public bool Temporary { get; init; }
         public string Color
         {
             get

@@ -55,6 +55,7 @@ Edit active profile, Lightbar and Disconnect become available when you select
 a controller that supports those actions.
 
 Use **Customize** to show or hide the Overview footer and choose its buttons.
+**Edit active profile** takes you straight to **Button Mapping**.
 Enable **Gyro Calibration** there to calibrate the selected controller from the
 footer. Set it on a stable surface and keep it still. The result appears at the
 top of the window and in the log.
@@ -66,6 +67,20 @@ choices for the controller cards apply when a controller is selected.
 The footer shows service state and the connected-controller count. Expand its
 activity area to read the complete message and use **Open log** for more detail.
 **Hotkeys** and **About** have separate shortcuts beside **Stop**.
+Select **About → Check for Updates** to run the same check available under
+**Settings → Updates & tools → Updates**.
+
+Use **Restart** if you need to reconnect one virtual controller while a
+game is open. It appears beside **Stop** when the selected controller has
+its own active virtual output and DS4Windows manages its HidHide protection.
+Pause first. DS4Windows replaces the virtual controller in the same slot,
+keeps the physical pad connected and hidden, and leaves other controllers
+alone.
+
+**Stop** and exiting DS4Windows remove virtual controllers and release the
+hiding rules DS4Windows manages. A game that stays open can then connect to
+the physical controller. If one tap moves two menu tabs after you
+start again, follow the [physical reconnect steps](troubleshooting.md#game-freezes-after-a-virtual-controller-reconnect).
 
 ![Overview with expanded footer activity details](images/site/overview-log-footer-expanded.webp)
 
@@ -73,10 +88,17 @@ activity area to read the complete message and use **Open log** for more detail.
 
 ![Connected controllers and profile controls](images/site/controllers.webp)
 
-The Controllers page shows connected devices, battery, connection and selected
-profile. Use the profile selector to choose a saved profile, and Edit to change
+The Controllers page shows each connected device, its connection and selected
+profile. The battery icon and percentage match Overview. A plus sign indicates
+charging. Use the profile selector to choose a saved profile, and Edit to change
 it. Link a profile to the controller ID when you want that device to reuse it.
 Temporary changes and wireless disconnect controls apply to the selected device.
+
+On **Overview** and **Controllers**, a speaker icon means **Stream audio to
+controller** is enabled. A microphone icon stays visible while **Forward
+controller microphone to Windows** is enabled. Its colour changes while
+DS4Windows forwards audio. Hover over either icon for its status. See
+[controller audio and microphone routing](controller-audio.md#speaker-and-headset-routing).
 
 Use the pencil after a controller’s MAC address to give it a custom name. Names
 can contain up to 50 letters, numbers and spaces. Press Enter or click outside
@@ -93,8 +115,8 @@ not change the controller type presented to games.
 
 For Joy-Cons, use Link/Unlink or the automatic pairing option. A pair needs a
 left and right controller of the same generation. Choose upright or sideways
-orientation for a single Joy-Con. Switch 2 Bluetooth discovery and association
-are available in **Settings → Controllers**; see [Nintendo setup and options](nintendo-options.md).
+orientation for a single Joy-Con. For Switch 2 controllers, turn on **Switch 2 Bluetooth discovery** in
+**Settings → Controllers → Device Options** before [pairing over Bluetooth](nintendo-options.md#connect-and-pair).
 
 Open **Controller info** on the controller card or Overview to inspect available
 physical and emulated device details. See the [Controller info guide](controller-info.md).
@@ -587,6 +609,29 @@ Use [Swipe profiles](swipe-profiles.md) to limit profile cycling. For double
 input, configure HidHide and check overlapping Steam Input mappings.
 Run at Startup and Start Minimized are separate choices.
 
+### DualSense Bluetooth playback
+
+**Settings → Controllers → DualSense Bluetooth latency** controls how much
+audio and vibration your DualSense or DualSense Edge buffers over Bluetooth.
+The numbers are unitless buffer levels. For example, **64** does not mean a
+64 ms delay. This setting applies across profiles and leaves USB playback
+and button input timing unchanged.
+
+Start with **Auto (Recommended)**. Each controller starts at **64** and
+adjusts independently. Auto can raise the buffer to **128** if it repeatedly
+runs low. It waits for stable playback and a quiet moment before lowering
+the level. While **Stream audio to controller** is enabled, Auto keeps a
+minimum of **64**, even if you pause the game or mute the sound. For haptics
+alone it can drop to **48** after at least 30 seconds of stable playback.
+
+| Fixed level | When to try it |
+| --- | --- |
+| **128 (Maximum buffer)** or **96 (Larger buffer)** | Audio still breaks up at 80. Extra buffering can add delay. |
+| **80 (If audio skips)** | The controller speaker or headset cuts out on Auto. |
+| **64 (Balanced)** | You want to keep the starting level fixed. |
+| **48 (Low latency)** | You mainly use haptics and want a quicker response. Streaming audio may skip. |
+| **32 (Audio may skip)** | You want the smallest buffer and can tolerate dropouts. Auto never selects 32. |
+
 ### Notification-area menu
 
 Right-click the DS4Windows icon in the Windows notification area to select a
@@ -736,6 +781,31 @@ changing retention. Daily or 10 MB rotation can still split a long session.
 `startup_failure.log` is a separate report written when an unhandled error occurs.
 If startup has scrolled beyond the 1,000-entry limit, attach the saved log as well.
 
+### Log colour palettes
+
+Choose **Capture tools → Log colour palette** to change how the log looks.
+DS4Windows remembers your choice for each theme. Until you choose a palette,
+**Dark** and **Midnight** use Tokyo Night, **Graphite** uses Dracula,
+**Light** uses Catppuccin Latte and **Paper** uses Rosé Pine Dawn.
+
+The three dark themes offer Tokyo Night, Dracula and Catppuccin Mocha.
+Light and Paper offer Catppuccin Latte, Rosé Pine Dawn and Solarized Light.
+Choose **Standard** on any of these themes to restore the original log appearance.
+Timestamps and messages use the app’s text colour and regular font weight.
+**Follow Windows** uses the current Light or Dark choice. High contrast keeps
+its own colours.
+
+For colour palettes, the four swatches represent timestamps, temporary status
+messages, advisories and messages that need attention. The last group also
+appears in bold. All six palettes also highlight individual parts of a message.
+For example, in `queueGapMaxMs=144.17 retained=True` the parameter names,
+number and Boolean value have separate colours. You can also pick out controller
+names, status words, quoted strings, file paths, variables and comments.
+Choose **Standard** for plain text. **Copy Text**, **Export** and the log files
+always contain the original text without colour formatting.
+
+### Collect app and VIIPER logs
+
 **Verbose logging** is available directly on the Log page and stays in sync
 with the existing Settings control. Enable it, restart DS4Windows to include
 startup diagnostics, reproduce the problem, then turn it off after collecting
@@ -744,9 +814,38 @@ it does not upload a log or create a report automatically.
 
 **VIIPER debug logging** captures the backend's own diagnostic text separately
 from DS4Windows verbose logging. Enable it, fully exit both applications, then
-reopen DS4Windows normally. Use **Capture instructions** for the steps and
-**Open log folder** to find `viiper-debug.log`. Turn it off and restart both
-after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
+reopen DS4Windows normally. **Capture tools → Capture instructions** explains
+the steps. Use **Open log folder** to find `viiper-debug.log`. Turn off debug
+logging and restart both apps after testing. See [the VIIPER capture guide](troubleshooting.md#capture-viipers-own-debug-log).
+
+### Capture DualSense haptics
+
+Use this when a game’s vibration is late, missing or cut short. Connect one
+DualSense or DualSense Edge over USB or Bluetooth and choose **DualSense**
+or **DualSense Edge** as the emulated controller. For Bluetooth, start with
+[**Auto**](#dualsense-bluetooth-playback).
+
+1. In **Log → Capture tools**, select **Start haptics capture**.
+2. Play for up to 60 seconds. Repeat the affected action and note when you
+   noticed the problem. The capture observes existing playback sessions and
+   records timing, movement and signal levels without recording sound.
+3. Choose **Save haptics capture**, then **Export diagnostic ZIP**. Use
+   **Open log folder** to review the ZIP before sharing. It can include
+   multiple runs, process IDs and device and driver details.
+
+For a separate check, rest the controller on a flat surface and choose
+**Capture timed vibration pulses**. DS4Windows plays three short pulses
+and measures the time from virtual audio playback to detected movement.
+This excludes the game’s response time to a button press.
+
+Under **Advanced diagnostics**, a temporary **Bluetooth playback depth**
+applies for 60 seconds. Keep playing for eight more seconds to capture the
+return to your saved setting, or save early to end the override. **Benchmark
+grip latency** compares pulse timings across buffer levels. Optional Windows
+timing requires administrator approval and creates a separate ETL file that
+may include activity from other apps. Review it before sharing privately.
+
+### Controller timing diagnostics
 
 For an input-delay comparison, turn on **Controller timing diagnostics** in
 **Log**, **Device Options** or **Settings > Updates & tools > Diagnostics**, reproduce the
@@ -772,6 +871,8 @@ The Bluetooth link interval at startup appears in the log when Windows exposes i
 For Xbox One / Series output, the same capture adds details about slow and
 failed feedback to the app log. Pair it with the VIIPER debug log to compare
 [the feedback timestamps](troubleshooting.md#controller-input-drops-or-pauses-during-play).
+
+### Log storage and retention
 
 **Keep stored logs for up to** offers 1, 7, 14, 30 or 90 days; the default is
 **30 days**. The preference persists across restarts. Archives also rotate daily

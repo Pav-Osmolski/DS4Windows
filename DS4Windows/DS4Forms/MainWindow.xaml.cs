@@ -63,6 +63,7 @@ namespace DS4WinWPF.DS4Forms
         private const int POWER_SUSPEND = 4;
 
         private MainWindowsViewModel mainWinVM;
+        private readonly ApplicationUpdateCommand updateCheck;
         private Button StartStopBtn => footerControl.ServiceButton;
         private ProfileList profileListHolder = new ProfileList();
         private ListCollectionView profilesCollectionView;
@@ -136,6 +137,9 @@ namespace DS4WinWPF.DS4Forms
         public MainWindow(ArgumentParser parser)
         {
             InitializeComponent();
+            updateCheck = new ApplicationUpdateCommand(
+                showResult => Task.Run(() => CheckForApplicationUpdate(showResult)), PortableLabContext.IsActive);
+            checkUpdatesBtn.Command = updateCheck;
             banners = new BannerManager(actionConfirmationBanner);
             if (PortableLabContext.IsActive) Title = global::DS4Windows.UiText.Get("DS4Windows — Portable controller lab");
             profileEditorReturnTabIndex = mainTabCon.Items.IndexOf(profilesTab);
@@ -160,7 +164,13 @@ namespace DS4WinWPF.DS4Forms
             overviewStatusRefreshTimer.Tick += (sender, e) =>
             {
                 mainWinVM.RefreshRuntimeState(App.rootHub);
+                if (conLvViewModel != null)
+                {
+                    foreach (var card in conLvViewModel.GetControllerSnapshot())
+                        card.RefreshAudioIndicators(App.rootHub);
+                }
                 RefreshBanners();
+                RefreshRestartTarget();
                 RefreshSwitch2JoyConManualRows();
                 RefreshDSXUdpStatus();
             };
@@ -199,8 +209,15 @@ namespace DS4WinWPF.DS4Forms
             logvm = new LogViewModel(App.rootHub);
             //logListView.ItemsSource = logvm.LogItems;
             logListView.DataContext = logvm;
+            if (Application.Current is App application)
+            {
+                RefreshLogPalette(application, EventArgs.Empty);
+                application.ThemeChanged += RefreshLogPalette;
+                Closed += (_, _) => application.ThemeChanged -= RefreshLogPalette;
+            }
             footerControl.HotkeysRequested += (_, _) => ShowAbout(true);
             footerControl.AboutRequested += (_, _) => ShowAbout(false);
+            footerControl.RestartRequested += RestartOutput_Click;
             footerControl.ServiceToggleRequested += (_, _) => ChangeService();
             footerControl.LogRequested += (_, _) => mainTabCon.SelectedItem = logTab;
             footerControl.UpdateService(App.rootHub.running);
@@ -310,7 +327,7 @@ namespace DS4WinWPF.DS4Forms
                 int checkwhen = Global.CheckWhen;
                 if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
                 {
-                    CheckForApplicationUpdate(showResult: false);
+                    Dispatcher.InvokeAsync(() => updateCheck.RunAsync(showResult: false));
                 }
 
             }, TaskScheduler.Default);
@@ -354,6 +371,11 @@ namespace DS4WinWPF.DS4Forms
             {
                 if (mainWindowClosed || Dispatcher.HasShutdownStarted) return;
                 var updaterWin = new UpdaterWindow(version);
+                if (UpdatePromptOwner is { IsVisible: true } owner)
+                {
+                    updaterWin.Owner = owner;
+                    updaterWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                }
                 updaterWin.ShowDialog();
                 result = updaterWin.Result;
             });
@@ -380,7 +402,7 @@ namespace DS4WinWPF.DS4Forms
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        MessageBox.Show(mainWinVM.LastUpdaterFailure ?? Properties.Resources.PleaseDownloadUpdater);
+                        MessageBox.Show(UpdatePromptOwner, mainWinVM.LastUpdaterFailure ?? Properties.Resources.PleaseDownloadUpdater);
                         if (mainWinVM.LastUpdaterFailure == null && !string.IsNullOrEmpty(newUpdaterVersion))
                         {
                             Util.StartProcessHelper(
@@ -1365,9 +1387,47 @@ Suspend support not enabled.", true);
 
         private void ShowAbout(bool hotkeys)
         {
-            About aboutWin = new About(hotkeys);
-            aboutWin.Owner = this;
+            var aboutWin = new About(hotkeys) { Owner = this, DataContext = updateCheck };
             aboutWin.ShowDialog();
+        }
+
+        private void RefreshRestartTarget()
+        {
+            var selected = mainWinVM.SelectedController;
+            footerControl.UpdateRestart(selected != null &&
+                App.rootHub?.RestartTarget(selected.DevIndex, selected.Device) != null ? selected.DevIndex : -1);
+        }
+
+        private async void RestartOutput_Click(object sender, EventArgs e)
+        {
+            if (!StartStopBtn.IsEnabled || componentActionRunning || controllerStartupChecking) return;
+            var service = App.rootHub;
+            var selected = mainWinVM.SelectedController;
+            if (service == null || selected == null) return;
+            int slot = selected.DevIndex;
+            var device = selected.Device;
+            var output = service.RestartTarget(slot, device);
+            if (output == null) { RefreshRestartTarget(); return; }
+
+            StartStopBtn.IsEnabled = false;
+            try
+            {
+                bool ready = await Task.Run(() => service.RestartOutput(slot, device, output));
+                if (ready)
+                    ShowActionMessage($"Virtual controller {slot + 1} restarted. The physical controller stayed hidden.", ActionConfirmationKind.Success);
+                else
+                    ShowActionMessage($"Could not restart virtual controller {slot + 1}. Check the controller and Log before retrying.", ActionConfirmationKind.Failure);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.LogToGui($"Controller {slot + 1} virtual restart failed: {ex.Message}", true);
+                ShowActionMessage("Virtual controller restart failed. Check Log for details.", ActionConfirmationKind.Failure);
+            }
+            finally
+            {
+                StartStopBtn.IsEnabled = true;
+                RefreshRestartTarget();
+            }
         }
 
         public async void ChangeService()
@@ -1521,6 +1581,7 @@ Suspend support not enabled.", true);
         private void MainWinVM_QuickProfileSettingChanged(object sender,
             QuickProfileSettingChangedEventArgs e)
         {
+            mainWinVM.SelectedController?.RefreshAudioIndicators(App.rootHub);
             overviewDirtyControllerIndices.Add(e.DeviceIndex);
             if (e.RequiresProfileReload)
             {
@@ -2045,6 +2106,24 @@ Suspend support not enabled.", true);
             }
         }
 
+        private void RefreshLogPalette(object sender, EventArgs args)
+        {
+            if (TryFindResource("ResolvedAppTheme") is not AppThemeChoice theme) return;
+            logPaletteMenuItem.Header = Strings.ResourceManager.GetString(
+                theme == AppThemeChoice.HighContrast ? "LogContrastPalette" : "LogColourPalette");
+            Themes.LogPalette.Configure(logListView, logPaletteMenuItem, theme, Global.LogPalettes, () =>
+            {
+                if (!Global.Save())
+                    logActionStatus.Text = UiText.Get("DS4Windows settings could not be saved.");
+            });
+        }
+
+        private void CaptureToolsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            viiperDebugHelpBtn.ContextMenu.PlacementTarget = viiperDebugHelpBtn;
+            viiperDebugHelpBtn.ContextMenu.IsOpen = true;
+        }
+
         private void OpenLogFolderBtn_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -2061,6 +2140,9 @@ Suspend support not enabled.", true);
         private void ViiperDebugHelpBtn_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(this,
+                global::DS4Windows.UiText.Get("Haptics") + "\n" +
+                global::DS4Windows.UiText.Get("Connect one DualSense or DualSense Edge and select DualSense or DualSense Edge emulation. Start a capture, play for up to 60 seconds, then save it. For the pulse test, rest the controller on a flat surface. Review the diagnostic ZIP before sharing.") +
+                "\n\nVIIPER\n" +
                 global::DS4Windows.UiText.Get("1. Enable VIIPER debug logging on this page.\n\n") +
                 global::DS4Windows.UiText.Get("2. Fully exit DS4Windows and VIIPER. If VIIPER has no tray icon and remains running, ") +
                 "end viiper.exe in Task Manager. " +
@@ -2071,7 +2153,7 @@ Suspend support not enabled.", true);
                 global::DS4Windows.UiText.Get("Changing it does not interrupt the current session.\n\n") +
                 global::DS4Windows.UiText.Get("Installed copies may ask for Windows permission to start the diagnostic session. ") +
                 global::DS4Windows.UiText.Get("The startup task is unchanged. Raw packet logging stays off."),
-                global::DS4Windows.UiText.Get("Capture VIIPER diagnostics"), MessageBoxButton.OK, MessageBoxImage.Information);
+                global::DS4Windows.UiText.Get("Capture instructions"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void ReportIssueBtn_Click(object sender, RoutedEventArgs e)
@@ -2451,6 +2533,8 @@ Suspend support not enabled.", true);
             {
                 case Util.WM_DEVICECHANGE:
                 {
+                    if (wParam.ToInt32() is HotplugRecoveryPolicy.DeviceArrival or HotplugRecoveryPolicy.DeviceNodesChanged)
+                        Program.rootHub?.QueueEarlyBluetoothHiding();
                     if (Global.runHotPlug)
                     {
                         Int32 Type = wParam.ToInt32();
@@ -3670,11 +3754,9 @@ Suspend support not enabled.", true);
             }
         }
 
-        private void CheckUpdatesBtn_Click(object sender, RoutedEventArgs e)
-        {
-            if (PortableLabContext.IsActive) return;
-            _ = Task.Run(() => CheckForApplicationUpdate(showResult: true));
-        }
+        // The modal About window may open or close while the network request runs.
+        private Window UpdatePromptOwner =>
+            OwnedWindows.OfType<About>().FirstOrDefault(window => window.IsVisible) ?? (Window)this;
 
         private void CheckForApplicationUpdate(bool showResult)
         {
@@ -3688,7 +3770,7 @@ Suspend support not enabled.", true);
                     DisplayUpdaterWindow(releaseTag);
                 else if (showResult)
                 {
-                    Dispatcher.Invoke(() => MessageBox.Show(this, Properties.Resources.UpToDate,
+                    Dispatcher.Invoke(() => MessageBox.Show(UpdatePromptOwner, Properties.Resources.UpToDate,
                         UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Information));
                 }
             }
@@ -3699,7 +3781,7 @@ Suspend support not enabled.", true);
                 AppLogger.LogToGui(message, warning: true, temporary: false, requiresAttention: false);
                 if (showResult && !mainWindowClosed && !Dispatcher.HasShutdownStarted)
                 {
-                    Dispatcher.Invoke(() => MessageBox.Show(this, message,
+                    Dispatcher.Invoke(() => MessageBox.Show(UpdatePromptOwner, message,
                         UiText.Get("DS4Windows Updater"), MessageBoxButton.OK, MessageBoxImage.Warning));
                 }
             }

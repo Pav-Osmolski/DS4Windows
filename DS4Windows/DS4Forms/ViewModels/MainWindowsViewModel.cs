@@ -57,7 +57,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             };
     }
 
-    public readonly record struct OverviewBatteryIndicator(int Percent)
+    public readonly record struct OverviewBatteryIndicator(int Percent, bool IsCharging = false)
     {
         public double Fill => Math.Clamp(Percent, 0, 100) / 100d;
         public bool IsLow => Percent is >= 0 and < 25;
@@ -248,7 +248,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             selectedController?.BatteryState ?? "--";
 
         public OverviewBatteryIndicator SelectedControllerBatteryIndicator =>
-            new(selectedController?.Device?.Battery ?? -1);
+            selectedController?.BatteryIndicator ?? new(-1);
 
         public string SelectedControllerStartupTitle =>
             selectedControllerStartupStatus.Title;

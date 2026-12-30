@@ -52,6 +52,78 @@ public sealed class BannerManagerTests
     }
 
     [TestMethod]
+    public void PlaybackDisconnectWaitsForAClickAndAllowsRetryAfterAFailedCheck()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            long now = 0;
+            int clicks = 0;
+            var view = new ActionConfirmationBanner();
+            var queue = new BannerManager(view, () => now);
+            var key = new BannerKey(BannerTopic.Playback, 0);
+            var incident = new object();
+            var notice = MainWindow.DuplicateControllerNotice(0, true, () => clicks++, () => Assert.Fail());
+            queue.Set(key, incident, notice, 500);
+            now = 500;
+            queue.Refresh(true);
+            now += 120_000;
+            queue.Refresh(true);
+            Assert.AreEqual(Visibility.Visible, view.Visibility);
+            Assert.AreEqual("Disconnect controller", ((Button)view.FindName("actionButton")).Content);
+            Assert.AreEqual(0, clicks);
+            Click(view, "actionButton");
+            Assert.AreEqual(1, clicks);
+            Assert.AreEqual(Visibility.Collapsed, view.Visibility);
+
+            queue.Notify(BannerTopic.Confirmation, new("Check failed", ActionConfirmationKind.Failure));
+            queue.Retry(key, incident);
+            Assert.AreEqual("Check failed", Text(view));
+            view.CloseRequested();
+            Assert.AreEqual(Visibility.Visible, view.Visibility);
+            Assert.AreEqual(notice.Message, Text(view));
+            Assert.AreEqual(1, clicks);
+            Click(view, "actionButton");
+            Assert.AreEqual(2, clicks);
+            queue.Refresh(false);
+            queue.Retry(key, incident);
+            Assert.AreEqual(Visibility.Collapsed, view.Visibility);
+            queue.Refresh(true);
+            Assert.AreEqual(Visibility.Visible, view.Visibility);
+            Click(view, "dismissButton");
+            queue.Set(key, incident, notice);
+            queue.Refresh(true);
+            Assert.AreEqual(Visibility.Collapsed, view.Visibility);
+            Assert.AreEqual(2, clicks);
+        });
+    }
+
+    [TestMethod]
+    public void LateDisconnectRetryCannotReplaceOrReopenANewerPlaybackNotice()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            var view = new ActionConfirmationBanner();
+            var queue = new BannerManager(view);
+            var key = new BannerKey(BannerTopic.Playback, 0);
+            var previous = new object();
+            var current = new object();
+            queue.Set(key, previous, MainWindow.DuplicateControllerNotice(0, true, () => { }, () => Assert.Fail()));
+            queue.Refresh(true);
+            Click(view, "actionButton");
+            queue.Set(key, current, new("Playback interrupted", ActionConfirmationKind.Status,
+                "Recovery options", () => Assert.Fail()));
+            queue.Refresh(true);
+            queue.Retry(key, previous);
+            Assert.IsTrue(queue.Matches(key, current));
+            Assert.AreEqual("Playback interrupted", Text(view));
+            Click(view, "dismissButton");
+            queue.Retry(key, previous);
+            queue.Refresh(true);
+            Assert.AreEqual(Visibility.Collapsed, view.Visibility);
+        });
+    }
+
+    [TestMethod]
     public void ShortFaultsDisappearAndDelayedNoticesRespectEditorNavigation()
     {
         HeadlessWpfDispatcher.Invoke(() =>

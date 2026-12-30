@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Anuluj</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Sprawdź aktualizacje</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>W przenośnym laboratorium kontrolerów nie można sprawdzać dostępności aktualizacji.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>
   </data>
@@ -757,7 +763,7 @@ Przykład: 1_DS4Windows</value>
     <value>Śmiertelna strefa</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>axialne</value>
+    <value>Osiowa</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -790,7 +796,7 @@ Przykład: 1_DS4Windows</value>
     <value>Kliknij Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>Linearny</value>
+    <value>Liniowa</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max wydajność</value>
@@ -811,7 +817,7 @@ Przykład: 1_DS4Windows</value>
     <value>kwadratowy</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radiały</value>
+    <value>Promieniowa</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>wrażliwość</value>
@@ -1188,6 +1194,30 @@ Przykład: 1_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Program Folder</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Wybierz miejsce zapisu</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Zapisuj profile i ustawienia dla tego konta w systemie Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Zapisuj profile i ustawienia w folderze DS4Windows, aby przenosić je razem z programem.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Oba foldery zawierają ustawienia. Wybierz, którego folderu chcesz używać. Drugi pozostanie bez zmian.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Miejsce zapisu możesz później zmienić w sekcji Profile → Ustawienia &amp; profile.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Zalecane</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Folder programu</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows nie może zapisywać plików w tym folderze.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Dla tych, którzy wolą regularną instalację. Ustawienia zapisane w %appdata%\DS4Windows</value>
   </data>
@@ -1330,7 +1360,7 @@ Przykład: 1_DS4Windows</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Kody</value>
+    <value>Własna</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Obsługa wirtualnych kontrolerów</value>
@@ -6987,6 +7017,18 @@ i backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicjowanie urządzenia {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>Program DS4Windows jest zatrzymany</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Wybierz „{0}” w prawym dolnym rogu, aby korzystać z kontrolerów za pośrednictwem DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Wykrywanie Switch 2 przez Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Wyszukuj kontrolery Switch 2 Pro, Joy-Con 2 i GameCube. Aby zastosować zmianę, zatrzymaj i uruchom DS4Windows.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Wykrywanie Switch 2 przez Bluetooth jest wyłączone w opcjach urządzenia.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth jest wyłączony. Włącz go, by rozpocząć wyszukiwanie.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Obsługa kontrolera GameCube</value>
   </data>
@@ -7000,6 +7042,9 @@ i backup: </value>
     <value>Edytuj na liście</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Przekazuj dźwięk z mikrofonu kontrolera do Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows przekazuje dźwięk z mikrofonu tego kontrolera do systemu Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Przekazywanie dźwięku z mikrofonu kontrolera jest włączone, ale obecnie nieaktywne.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Strumieniowanie dźwięku do kontrolera jest włączone.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Punkt końcowy mikrofonu DS4Windows jest otwarty w systemie Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Aby korzystać bezpośrednio z USB, wybierz fizyczny mikrofon DualSense w obszarze Wejście w ustawieniach dźwięku Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows używa czterech kanałów dźwięku dla kontrolera DualSense podłączonego przez USB. Przednie kanały odtwarzają dźwięk, a tylne odpowiadają za natywne efekty haptyczne.</value></data>
@@ -7289,4 +7334,54 @@ i backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minimalny czas impulsu (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Wygaszanie (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Sprawdź słabe uderzenie</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Opóźnienie Bluetooth w DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Liczby określają poziom buforowania i nie mają jednostki miary. Niższe wartości zmniejszają opóźnienie dźwięku i wibracji, ale mogą powodować przerwy. W trybie Auto każdy kontroler zaczyna od wartości 64. Podczas przesyłania dźwięku wartość nie spada poniżej 64, nawet po wstrzymaniu gry. Jeśli dźwięk przerywa, wypróbuj 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (zalecane)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Maksymalny bufor)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Większy bufor)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Gdy dźwięk przerywa)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Zrównoważone)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Małe opóźnienie)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Dźwięk może przerywać)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Narzędzia rejestrowania ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Rozpocznij rejestrowanie haptyki</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Zapisz dane haptyczne</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Zarejestruj serię impulsów wibracji</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Eksportuj diagnostykę do ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostyka zaawansowana</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptyka</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Podłącz jeden kontroler DualSense lub DualSense Edge i wybierz emulację DualSense lub DualSense Edge. Rozpocznij rejestrowanie, graj do 60 sekund i zapisz dane. Do testu impulsów połóż kontroler na płaskiej powierzchni. Sprawdź zawartość archiwum ZIP przed udostępnieniem.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Asysta pionowa</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Po przekroczeniu połowy zakresu w górę lub w dół ignoruj drobne ruchy na boki. Zacznij od 20% przy pełnym wychyleniu. 0% wyłącza funkcję.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Wybierz reakcję na wychylenie drążka. Krzywa liniowa zachowuje bieżącą reakcję.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Wybierz opcję Własna, aby zmienić cztery wartości lub otworzyć edytor krzywej.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Wybierz opcję Własna, aby obliczać krzywą bezpośrednio z większą precyzją.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Zwiększ zasięg po przekątnej. Wyższe wartości lepiej zachowują kształt koła.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtruj odbicia po puszczeniu drążka. Ustaw minimalną odległość ruchu przez środek.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ustaw czas wykrywania odbicia w milisekundach.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Strefa promieniowa jest wspólna. Strefa osiowa pozwala osobno ustawić osie X i Y.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignoruj drobne ruchy w pobliżu środka, aby zapobiec dryfowi.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ustaw wychylenie potrzebne do uzyskania maksymalnego sygnału.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Skaluj ruch w pionie niezależnie od ruchu w poziomie.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Pomnóż wychylenie drążka. Wartość 1 pozostawia je bez zmian.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Zwiększ prędkość wskaźnika przy szybkim wychyleniu drążka od środka.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ustaw wychylenie potrzebne do maksymalnego przyspieszenia.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ustaw wychylenie, od którego zaczyna się przyspieszenie.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Określ czas zanikania dodatkowej prędkości.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ustaw mnożnik prędkości na początku przyspieszania.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Dopasuj pełen obrót do czułości myszy w grze.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ustaw wychylenie wyzwalające szybki obrót.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ustaw czas trwania szybkiego obrotu.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignoruj drobne zmiany kąta podczas obracania.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Wybierz, co się stanie, gdy przechylisz kontroler w górę, w dół, w lewo lub w prawo.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Paleta kolorów dziennika</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Dziennik używa kolorów wysokiego kontrastu</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standardowa</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Próbki pokazują kolory czasu, stanu, wskazówek i komunikatów wymagających uwagi. Palety wyróżniają też nazwy i wartości. W opcji „Standardowa”, w skopiowanym tekście i w plikach dziennika nie ma wyróżnień.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorytet przycisków</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Gdy przytrzymujesz oba przyciski, działa tylko ten wciśnięty jako pierwszy. Zwolnij go, aby użyć drugiego. Przy jednoczesnym wciśnięciu pierwszeństwo ma pierwszy przycisk z poniższej pary.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Włącz priorytet przycisków dla tego profilu</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Pierwszy przycisk</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Drugi przycisk</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Dotyczy tylko fizycznych naciśnięć. Makra uruchamiane innymi przyciskami działają bez zmian.</value></data>
 </root>

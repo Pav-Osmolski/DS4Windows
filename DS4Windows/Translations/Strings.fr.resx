@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Rechercher des mises à jour</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>La recherche de mises à jour est indisponible dans le laboratoire portable de manettes.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Rechercher des mises à jour</value>
   </data>
@@ -780,7 +786,7 @@ Désactivé:
     <value>La zone anti-mort</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>Axial</value>
+    <value>Axiale</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -813,7 +819,7 @@ Désactivé:
     <value>Flic Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linéaire</value>
+    <value>Linéaire</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max de sortie</value>
@@ -834,7 +840,7 @@ Désactivé:
     <value>Quadrés</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>radiale</value>
+    <value>Radiale</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>Sensibilité</value>
@@ -1211,6 +1217,30 @@ Désactivé:
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programme Follet</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Choisir un emplacement de sauvegarde</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Enregistrez les profils et les paramètres pour ce compte Windows.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Conservez les profils et les paramètres dans le dossier de DS4Windows pour une utilisation en mode portable.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Les deux dossiers contiennent des paramètres. Choisissez celui à utiliser. L’autre dossier restera intact.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Vous pourrez modifier cet emplacement plus tard dans Profils → Réglages et profils.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Recommandé</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Dossier du programme</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows ne peut pas enregistrer de fichiers dans ce dossier.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>Pour ceux qui préfèrent une installation régulière. paramètres enregistrés à %appdata%\DS4Windows</value>
   </data>
@@ -1353,7 +1383,7 @@ Désactivé:
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Le custom</value>
+    <value>Personnalisée</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Support de contrôleur virtuel</value>
@@ -7010,6 +7040,18 @@ Le backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initialisation de {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows est arrêté</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Sélectionnez « {0} » en bas à droite pour utiliser vos manettes via DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Détection Bluetooth des manettes Switch 2</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Rechercher les manettes Switch 2 Pro, Joy-Con 2 et GameCube. Arrêtez puis démarrez DS4Windows pour appliquer la modification.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>La détection Bluetooth des manettes Switch 2 est désactivée dans les options des périphériques.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Le Bluetooth est désactivé. Activez-le pour lancer la détection.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Prise en charge de la manette GameCube</value>
   </data>
@@ -7023,6 +7065,9 @@ Le backup : </value>
     <value>Modifier dans la liste</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Transférer le micro de la manette vers Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows transmet le son du microphone de cette manette à Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Le transfert du son du microphone de la manette est activé, mais aucun son n’est transmis pour le moment.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>La diffusion audio vers la manette est activée.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Le point final du microphone DS4Windows est ouvert en Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>Pour une utilisation directe par USB, sélectionnez le microphone DualSense physique sous Entrée dans les paramètres de son Windows.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows utilise quatre canaux pour l'audio USB DualSense. Les canaux avant portent du son et les canaux arrière portent des haptics natifs.</value></data>
@@ -7312,4 +7357,54 @@ Le backup : </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Impulsion minimale (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Atténuation (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Tester un impact faible</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Latence Bluetooth de la DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Ces nombres indiquent le niveau de mémoire tampon, sans unité de mesure. Les valeurs plus faibles réduisent le décalage du son et des vibrations, mais peuvent provoquer des coupures. Le mode Auto démarre à 64 pour chaque manette. Pendant la diffusion audio, la valeur reste à 64 ou plus, même en pause. Si le son se coupe, essayez 80.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (recommandé)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Tampon maximal)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Tampon plus grand)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (En cas de coupures audio)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Équilibré)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Faible latence)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Coupures audio possibles)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Outils de capture ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Démarrer la capture haptique</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Enregistrer la capture haptique</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Capturer des impulsions de vibration programmées</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exporter le diagnostic au format ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Diagnostic avancé</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Retour haptique</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Connectez une seule DualSense ou DualSense Edge et choisissez l’émulation DualSense ou DualSense Edge. Lancez la capture, jouez jusqu’à 60 secondes, puis enregistrez. Pour le test des impulsions, posez la manette à plat. Vérifiez le fichier ZIP avant de le partager.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Aide verticale</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Au-delà de la moitié de la course vers le haut ou le bas, ignore les petits écarts latéraux. Essayez 20% en butée. 0% désactive cette aide.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Choisissez la réponse du stick. La courbe linéaire conserve la réponse actuelle.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Choisissez Personnalisée pour modifier les quatre valeurs ou ouvrir l’éditeur de courbe.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Choisissez Personnalisée pour calculer directement la courbe avec plus de précision.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Augmentez la portée en diagonale. Les valeurs élevées préservent davantage la forme circulaire.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtrez les rebonds au relâchement du stick. Réglez la distance minimale à travers le centre.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Définissez la fenêtre de détection du rebond en millisecondes.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>La zone radiale est commune. La zone axiale permet de régler X et Y séparément.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignorez les petits mouvements près du centre pour éviter la dérive.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Réglez la course nécessaire pour atteindre la sortie maximale.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Ajustez le mouvement vertical indépendamment du mouvement horizontal.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multipliez le déplacement du stick. La valeur 1 le laisse inchangé.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Accélérez le pointeur quand le stick s’éloigne rapidement du centre.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Réglez la course nécessaire à l’accélération maximale.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Réglez la course à partir de laquelle l’accélération se déclenche.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Réglez le temps de dissipation de la vitesse supplémentaire.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Réglez le multiplicateur de vitesse au début de l’accélération.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Adaptez un tour complet à la sensibilité de la souris dans le jeu.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Réglez la course du stick qui déclenche une rotation rapide.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Réglez la durée de la rotation rapide.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignorez les petites variations d’angle pendant la rotation.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Choisissez ce qui se passe lorsque vous inclinez la manette vers le haut, le bas, la gauche ou la droite.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Palette de couleurs du journal</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Le journal utilise les couleurs du contraste élevé</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Les pastilles indiquent les couleurs de l’heure, de l’état, des avis et des messages importants. Les palettes colorent aussi les noms et les valeurs. Le mode Standard, le texte copié et les fichiers journaux restent sans mise en forme.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Priorité des touches</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>Si vous maintenez les deux touches enfoncées, seule la première actionnée est active. Relâchez-la pour utiliser l’autre. En cas d’appui simultané, la première touche ci-dessous est prioritaire.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Activer la priorité des touches pour ce profil</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Première touche</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Deuxième touche</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Seuls les appuis physiques sont concernés. Les macros déclenchées par d’autres touches restent inchangées.</value></data>
 </root>

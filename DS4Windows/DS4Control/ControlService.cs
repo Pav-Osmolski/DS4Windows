@@ -89,6 +89,7 @@ namespace DS4Windows
         private DS4State[] CurrentState = new DS4State[MAX_DS4_CONTROLLER_COUNT];
         private DS4State[] PreviousState = new DS4State[MAX_DS4_CONTROLLER_COUNT];
         private DS4State[] TempState = new DS4State[MAX_DS4_CONTROLLER_COUNT];
+        private readonly ButtonPriorityFilter[] buttonPriority = new ButtonPriorityFilter[MAX_DS4_CONTROLLER_COUNT];
         public DS4StateExposed[] ExposedState = new DS4StateExposed[MAX_DS4_CONTROLLER_COUNT];
         public ControllerSlotManager slotManager = new ControllerSlotManager();
         public bool recordingMacro = false;
@@ -442,6 +443,7 @@ namespace DS4Windows
                 MappedState[i] = new DS4State();
                 CurrentState[i] = new DS4State();
                 TempState[i] = new DS4State();
+                buttonPriority[i] = new ButtonPriorityFilter();
                 PreviousState[i] = new DS4State();
                 ExposedState[i] = new DS4StateExposed(CurrentState[i]);
                 oscState[i] = new DS4State();
@@ -1489,36 +1491,9 @@ namespace DS4Windows
                         IReadOnlyList<string> uncoveredIds =
                             hidHideManagedDevices.GetUncoveredIds(claim,
                                 persistentBlacklist);
-                        IReadOnlyList<string> addedSessionIds =
-                            Array.Empty<string>();
-                        IReadOnlyList<string> addedPersistentIds = ownership.Claim(
-                            instanceIds.Where(id => persistentBlacklist.Contains(id, StringComparer.OrdinalIgnoreCase)), persistentBlacklist);
-
-                        if (uncoveredIds.Count > 0)
-                        {
-                            List<string> additions = uncoveredIds.ToList();
-                            if (hidHideDevice.AddSessionBlacklist(additions))
-                            {
-                                addedSessionIds = additions;
-                                LogDebug($"HidHide session hiding enabled for {dev.DisplayName} ({string.Join(", ", additions)})", false);
-                            }
-                            else
-                            {
-                                var ownedAdditions = ownership.Claim(additions, persistentBlacklist);
-                                addedPersistentIds = addedPersistentIds.Concat(ownedAdditions).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-                                persistentBlacklist.AddRange(additions.Where(id =>
-                                    !persistentBlacklist.Contains(id,
-                                        StringComparer.OrdinalIgnoreCase)));
-                                if (!TrySetHidHideBlacklist(hidHideDevice, persistentBlacklist))
-                                {
-                                    StartupDiag($"HidHide persistent blacklist fallback failed for {dev.DisplayName} ({instanceId})");
-                                    return false;
-                                }
-
-                                ownership.ConfirmAdded(addedPersistentIds);
-                                LogDebug($"HidHide persistent hiding enabled for {dev.DisplayName} ({string.Join(", ", additions)})", false);
-                            }
-                        }
+                        if (!TryInstallHidHideRules(hidHideDevice, ownership, dev.DisplayName,
+                                persistentBlacklist, instanceIds, uncoveredIds,
+                                out var addedSessionIds, out var addedPersistentIds)) return false;
 
                         IReadOnlyList<string> rollbackIds =
                             hidHideManagedDevices.CompleteConnection(claim,
@@ -1537,6 +1512,7 @@ namespace DS4Windows
                         RefreshHidHideAttributes(hidHideDevice);
                         dev.HidHideSetupFailed = false;
                         connectionEstablished = true;
+                        RememberBluetoothController(dev, instanceId);
                         return true;
                     }
                 }
@@ -1764,6 +1740,7 @@ namespace DS4Windows
 
         private void ReleaseHidHideManagedDevices()
         {
+            Interlocked.Exchange(ref earlyBluetoothSession, null);
             HidHideReleaseFailed = false;
             if (PortableLabContext.IsActive || !Global.hidHideInstalled) return;
             bool owned = hidHideManagedDevices.HasOwnedIds;
@@ -2214,10 +2191,33 @@ namespace DS4Windows
             }
         }
 
+        private PlaybackTrial queuedPlaybackTrial, startingPlaybackTrial;
+
+        internal bool QueuePlaybackTrial(int slot, ViiperOutDevice source, int pid)
+        {
+            if (!running || inServiceTask || pid <= 0 || source?.PlaybackInterruptedPid != pid ||
+                !ReferenceEquals(outputDevices[slot], source) ||
+                DS4Controllers[slot] is not InputDevices.DualSenseDevice pad || !pad.isValidSerial())
+                return false;
+            Interlocked.Exchange(ref queuedPlaybackTrial,
+                new PlaybackTrial(slot, pad.MacAddress, source.OutputType, pid, Stopwatch.GetTimestamp()));
+            return true;
+        }
+
         private OutputDevice EstablishOutDevice(int index, OutContType contType)
         {
             contType = contType.Normalize();
             StartupDiag($"EstablishOutDevice begin index={index} contType={contType}");
+            var trial = Volatile.Read(ref startingPlaybackTrial);
+            if (index >= 0 && trial?.Slot == index &&
+                DS4Controllers[index] is InputDevices.DualSenseDevice pad &&
+                trial.Matches(index, pad.MacAddress, contType, Stopwatch.GetTimestamp(), trial.GameExited()) &&
+                ReferenceEquals(Interlocked.CompareExchange(ref startingPlaybackTrial, null, trial), trial))
+            {
+                LogDebug($"Controller {index + 1}: using input-only mode for this connection without virtual audio or native audio haptics.");
+                return new ViiperOutDevice(contType, contType == OutContType.ViiperDualSense ?
+                    ViiperVirtualDeviceType.DualSense : ViiperVirtualDeviceType.DualSenseEdge, gamepadOnly: true);
+            }
             OutputDevice temp = outputslotMan.AllocateController(contType);
             StartupDiag($"EstablishOutDevice end index={index} contType={contType} result={temp?.GetType().Name ?? "null"}");
             return temp;
@@ -2498,7 +2498,9 @@ namespace DS4Windows
                 {
                     routing = new MultiplayerRouting(Global.MultiplayerEnabled,
                         Global.MultiplayerFirst, Global.MultiplayerSecond);
-                    return StartCore(showlog);
+                    Volatile.Write(ref startingPlaybackTrial, Interlocked.Exchange(ref queuedPlaybackTrial, null));
+                    try { return StartCore(showlog); }
+                    finally { Volatile.Write(ref startingPlaybackTrial, null); }
                 }
                 finally
                 {
@@ -2533,6 +2535,13 @@ namespace DS4Windows
         {
             switch2BluetoothStartupCancellation?.Cancel();
             switch2BluetoothStartupCancellation?.Dispose();
+            switch2BluetoothStartupCancellation = null;
+            if (!deviceOptions.Switch2BluetoothDiscoveryEnabled)
+            {
+                switch2BluetoothDiscoveryStartupState.Set(Switch2BluetoothDiscoveryState.Disabled);
+                return;
+            }
+
             var cancellation = new CancellationTokenSource();
             switch2BluetoothStartupCancellation = cancellation;
             Switch2BluetoothDiscoveryStatus starting = switch2BluetoothDiscoveryStartupState.Begin();
@@ -2548,7 +2557,8 @@ namespace DS4Windows
             try
             {
                 byte[] hostAddress = await Switch2BluetoothWinRtPlatform.
-                    GetDefaultHostAddressAsync(exactCancellation.Token).
+                    GetDefaultHostAddressAsync(exactCancellation.Token, waiting =>
+                        switch2BluetoothDiscoveryStartupState.ReportPowerWait(ref exactStartingStatus, waiting)).
                     ConfigureAwait(false);
                 if (exactCancellation.IsCancellationRequested)
                     return;
@@ -2556,7 +2566,7 @@ namespace DS4Windows
                 {
                     switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
                         Switch2BluetoothDiscoveryState.Unavailable);
-                    StartupDiag("Switch 2 Bluetooth discovery unavailable because Windows reported no default Bluetooth adapter");
+                    StartupDiag("Switch 2 Bluetooth discovery unavailable because Windows reported no usable Bluetooth LE adapter");
                     return;
                 }
 
@@ -2591,8 +2601,10 @@ namespace DS4Windows
             }
             catch (Exception exception)
             {
-                switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
-                    Switch2BluetoothDiscoveryState.StartFailed);
+                if (exactCancellation.IsCancellationRequested ||
+                    !switch2BluetoothDiscoveryStartupState.TryComplete(exactStartingStatus,
+                        Switch2BluetoothDiscoveryState.StartFailed))
+                    return;
                 StartupDiag($"Switch 2 Bluetooth discovery startup failed: {exception.GetType().Name}");
                 LogDebug("Switch 2 Bluetooth discovery could not start.", true);
             }
@@ -2692,11 +2704,26 @@ namespace DS4Windows
 
         private bool StartCore(bool showlog)
         {
+            try { return StartControllerService(showlog); }
+            catch
+            {
+                if (!running && Volatile.Read(ref earlyBluetoothSession) != null)
+                {
+                    hidHideManagedDevices.CloseLifecycle();
+                    ReleaseHidHideManagedDevices();
+                }
+                throw;
+            }
+        }
+
+        private bool StartControllerService(bool showlog)
+        {
             // Latch once per service session, including controllers reconnected later.
             gameBarBluetoothInputRecoveryForSession = Global.GameBarBluetoothInputRecovery;
             HidHideReleaseFailed = false;
             RecoverHidHideOwnedRules();
             hidHideManagedDevices.OpenLifecycle(Global.KeepControllersHiddenOnReconnect);
+            StartEarlyBluetoothHiding();
             reportDiagnosticsWorker.Resume();
             StartupDiag($"ControlService.Start enter showlog={showlog} running={running} inServiceTask={inServiceTask} admin={Global.IsAdministrator()}");
             inServiceTask = true;
@@ -3880,6 +3907,37 @@ namespace DS4Windows
             }
         }
 
+        internal bool IsControllerMicrophoneForwarding(int index, DS4Device device) =>
+            GetControllerAudioIndicators(index, device).MicrophoneForwarding;
+
+        // Indicator visibility follows this physical controller's profile toggles.
+        // Only the active microphone colour depends on current audio delivery.
+        internal (bool MicrophoneEnabled, bool MicrophoneForwarding, bool SpeakerStreaming)
+            GetControllerAudioIndicators(int index, DS4Device device)
+        {
+            if (!Volatile.Read(ref running) || (uint)index >= MAX_DS4_CONTROLLER_COUNT ||
+                device == null || !ReferenceEquals(Volatile.Read(ref DS4Controllers[index]), device) ||
+                device.IsRemoving || device.IsRemoved || device.IsDisconnecting)
+                return default;
+
+            bool microphone = Global.DualSenseEnableMicrophonePassthrough[index] &&
+                (ControllerMicrophoneRoutePolicy.IsEligibleBluetoothSource(device) ||
+                 ControllerMicrophoneRoutePolicy.IsEligibleUsbSource(device));
+            bool speaker = Global.DualSenseEnableSpeakerOutput[index] &&
+                ControllerAudioCapabilityPolicy.SupportsControllerAudio(device);
+            if (!microphone || Global.DualSenseMicrophoneVolume[index] == 0)
+                return (microphone, false, speaker);
+
+            // The regular sidecar lookup holds a lock across Connect/Disconnect.
+            // Keep the UI polling path independent of those operations.
+            var owner = outputDevices == null ? null : Volatile.Read(ref outputDevices[index]) as ViiperOutDevice;
+            if (owner == null || !PlayStationFeatureOutputPolicy.IsPlayStationAudioOutput(owner.OutputType))
+                owner = playStationFeatureOutputDevices == null ? null :
+                    Volatile.Read(ref playStationFeatureOutputDevices[index]);
+
+            return (microphone, owner?.IsMicrophoneForwarding(index, device) == true, speaker);
+        }
+
         internal OutContType GetPlayStationFeatureOutputType(int index)
         {
             return GetPlayStationFeatureOutput(index)?.OutputType ??
@@ -4199,6 +4257,10 @@ namespace DS4Windows
                         audioOnlySidecar: playStationFeatureOutput?.IsAudioOnlySidecar == true);
                 bool mediaCarrierEnabled = speakerEnabled ||
                     silentHapticsCarrier;
+                // A silent haptics carrier also enables the hardware media
+                // path. Only a configured speaker or headset needs the audio floor.
+                if (dualsense.ConnectionType == ConnectionType.BT)
+                    dualsense.SetBluetoothAudioStreaming(speakerEnabled);
                 string speakerCaptureEndpointId =
                     GetControllerSpeakerCaptureEndpointId(ind);
                 bool headsetOnlyAudio = speakerEnabled &&
@@ -4255,6 +4317,7 @@ namespace DS4Windows
                 // audible speaker streaming and the Audio Haptics feature.
                 dualSenseUsbHaptics.Update(ind, dualsense,
                     getEnableOutputDataToDS4(ind) &&
+                    playStationFeatureOutput?.IsGamepadOnly != true &&
                     playStationFeatureOutput?.IsAudioOnlySidecar != true &&
                     (playStationFeatureOutputType.Normalize() == OutContType.ViiperDualSense ||
                      playStationFeatureOutputType.Normalize() == OutContType.ViiperDualSenseEdge),
@@ -5171,7 +5234,7 @@ namespace DS4Windows
             bool virtualFailed = virtualRequired &&
                 ((attemptMatches && outputAttempt.Failed) || viiperOutput?.HasRuntimeFault == true);
 
-            bool advancedHapticsRequired = virtualRequired &&
+            bool advancedHapticsRequired = virtualRequired && viiperOutput?.IsGamepadOnly != true &&
                 (desiredType == OutContType.ViiperDualSense ||
                     desiredType == OutContType.ViiperDualSenseEdge);
             ViiperOutDevice advancedHapticsOutput =
@@ -6202,9 +6265,20 @@ namespace DS4Windows
                     CheckForTouchToggle(ind, cState, pState);
                 }
 
+                if (device is InputDevices.DualSenseDevice && HapticsTimingTrace.Active is { } hapticsTrace)
+                {
+                    long observed = Stopwatch.GetTimestamp();
+                    int bluetooth = device.ConnectionType == ConnectionType.BT ? 1 : 0;
+                    hapticsTrace.ObserveButton(false, ind, cState.Cross, observed, bluetooth);
+                    hapticsTrace.ObserveButton(false, ind, cState.Circle, observed, bluetooth, circle: true);
+                    hapticsTrace.ObservePhysicalPad(observed, ind, cState, Global.TouchOutMode[ind]);
+                }
+
                 device.Debouncer.ApplyProfile(Global.DebouncingMs[ind], Global.ButtonDebounceOverrides[ind]);
                 cState = device.Debouncer.ProcessInput(cState);
-
+                // The debouncer belongs to this physical input session and is replaced on reconnect.
+                cState = buttonPriority[ind].Apply(cState, device.isSynced() ? device.Debouncer : null,
+                    Global.GetButtonPriority(ind), Global.ReadProfileSwitchRevision(ind));
 
                 // Capture raw calibrated stick intent before any output curves/remapping.
                 touchPad[ind]?.UpdateGyroStickActivation(cState);

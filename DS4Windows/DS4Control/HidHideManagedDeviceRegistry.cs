@@ -34,6 +34,8 @@ namespace DS4Windows
         {
             public long Generation;
             public HashSet<string> InstanceIds;
+            public bool Early;
+            public bool Established;
         }
 
         private readonly object syncRoot = new object();
@@ -112,6 +114,57 @@ namespace DS4Windows
             }
 
             return claim;
+        }
+
+        // Read-only snapshot for a virtual restart. Taking a new claim would
+        // invalidate an in-flight connection and could disturb another device.
+        internal bool HasLiveBinding(TDevice device)
+        {
+            lock (syncRoot)
+                return acceptingConnections && device != null &&
+                    bindings.TryGetValue(device, out var binding) && binding.InstanceIds.Count > 0;
+        }
+
+        internal bool Retaining
+        {
+            get { lock (syncRoot) return acceptingConnections && retainDisconnectedDevices; }
+        }
+
+        internal bool WasEarlyProtected(TDevice device)
+        {
+            lock (syncRoot)
+                return device != null && acceptingConnections &&
+                    bindings.TryGetValue(device, out var binding) && binding.Established && binding.Early;
+        }
+
+        internal bool CanRetain(TDevice device)
+        {
+            lock (syncRoot)
+                return device != null && acceptingConnections && retainDisconnectedDevices &&
+                    bindings.TryGetValue(device, out var binding) && binding.Established &&
+                    binding.InstanceIds.Count > 0 && binding.InstanceIds.All(id =>
+                        sessionOwnedIds.Contains(id) || persistentOwnedIds.Contains(id));
+        }
+
+        // Under the same driver-mutation lock as BeginServiceRelease. No fake
+        // input binding is created. Stop must also own writes that finish
+        // after CloseLifecycle has revoked admission.
+        internal void TrackEarlyProtection(IEnumerable<string> sessions, IEnumerable<string> persistent)
+        {
+            lock (syncRoot)
+            {
+                sessionOwnedIds.UnionWith(sessions);
+                persistentOwnedIds.UnionWith(persistent);
+                if (acceptingConnections && retainDisconnectedDevices)
+                    reconnectRetainedIds.UnionWith(persistent);
+            }
+        }
+
+        internal bool NeedsEarlyProtection(string id)
+        {
+            lock (syncRoot)
+                return acceptingConnections && retainDisconnectedDevices &&
+                    !IsReferencedNoLock(id) && !sessionOwnedIds.Contains(id) && !persistentOwnedIds.Contains(id);
         }
 
         public bool IsCurrent(HidHideConnectionClaim<TDevice> claim)
@@ -218,6 +271,7 @@ namespace DS4Windows
                     claim.LifecycleGeneration == lifecycleGeneration;
                 if (current)
                 {
+                    binding.Established = true;
                     return Array.Empty<string>();
                 }
 
@@ -353,6 +407,9 @@ namespace DS4Windows
             {
                 Generation = generation,
                 InstanceIds = ids,
+                Early = previousBinding != null && previousBinding.InstanceIds.SetEquals(ids)
+                    ? previousBinding.Early
+                    : ids.Count > 0 && ids.All(id => sessionOwnedIds.Contains(id) || IsRetainedNoLock(id)),
             };
 
             string[] superseded = previousBinding == null ?

@@ -404,6 +404,18 @@ public class DualSenseBluetoothNativeIdleRetryTests
     {
         internal readonly ConcurrentQueue<byte[]> Reports = new();
         internal bool HoldInitialSubmission;
+        internal volatile bool HoldAll;
+        private readonly ConcurrentQueue<IntPtr> held = new();
+        internal void ReleaseAll()
+        {
+            HoldAll = false;
+            while (held.TryDequeue(out var handle))
+            {
+                using var signal = new EventWaitHandle(false, EventResetMode.ManualReset);
+                signal.SafeWaitHandle = new SafeWaitHandle(handle, ownsHandle: false);
+                signal.Set();
+            }
+        }
         internal Action DuringCompletionProbe;
         internal Action DuringSubmit;
         internal int ProbeReturned;
@@ -417,8 +429,14 @@ public class DualSenseBluetoothNativeIdleRetryTests
             Marshal.Copy(buffer, report, 0, report.Length);
             Interlocked.Exchange(ref DuringSubmit, null)?.Invoke();
             Reports.Enqueue(report);
-            pending = HoldInitialSubmission;
+            bool hold = HoldAll;
+            pending = HoldInitialSubmission || hold;
             HoldInitialSubmission = false;
+            if (hold)
+            {
+                held.Enqueue(Marshal.ReadIntPtr(overlapped, IntPtr.Size * 2 + sizeof(uint) * 2));
+                if (!HoldAll) ReleaseAll();
+            }
             if (pending)
                 slotEvent = Marshal.ReadIntPtr(overlapped, IntPtr.Size * 2 + sizeof(uint) * 2);
             error = 0;

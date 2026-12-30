@@ -1,3 +1,5 @@
+using Microsoft.Win32.SafeHandles;
+using Phase = DS4Windows.InputDevices.DualSensePacerTiming.Phase;
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -6,6 +8,7 @@ using System.IO;
 using System.IO.MemoryMappedFiles;
 using System.IO.Pipes;
 using System.Runtime;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -172,7 +175,12 @@ namespace DS4Windows.InputDevices
         }
 
         private const string HelperArgument = "--dualsense-bt-audio-pacer-helper";
-        private const int ProtocolVersion = 18;
+        // v20 includes a short QPC lease for the startup rate correction.
+        private const int ProtocolVersion = 20;
+        private const int MediaBufferPayloadLength = sizeof(long) * 3 + sizeof(byte);
+        // Report ID, disposition, presentation QPC, 17 writer metrics and
+        // the next media deadline from the helper's own presentation clock.
+        internal const int ReportAcknowledgementBytes = sizeof(byte) + 20 * sizeof(long);
         private const int PipeConnectTimeoutMilliseconds = 5000;
         private const int HelperReadyTimeoutMilliseconds = 5000;
         private const int HelperStopTimeoutMilliseconds = 3000;
@@ -556,6 +564,8 @@ namespace DS4Windows.InputDevices
             new long[OutboundCommandCapacity];
         private readonly Dictionary<long, byte> outstandingReports =
             new Dictionary<long, byte>(HostReservoirCapacity);
+        private long nextSpeakerDeadlineQpc;
+        internal long NextSpeakerDeadlineQpc => Interlocked.Read(ref nextSpeakerDeadlineQpc);
         private readonly DualSenseNativeCommandCredits nativeCommandCredits =
             new DualSenseNativeCommandCredits(NativeCommandCapacity);
         private readonly byte[] latestAdmittedNativeState = new byte[
@@ -659,7 +669,21 @@ namespace DS4Windows.InputDevices
             }
         }
 
-        public int QueuedFrames => OutstandingReportCount;
+        // Control reports share admission and ACK ordering with media, but
+        // cannot carry a grip block. They must not consume the speaker lead.
+        public int QueuedFrames
+        {
+            get
+            {
+                lock (stateLock)
+                {
+                    int frames = 0;
+                    foreach (var report in outstandingReports)
+                        frames += report.Value;
+                    return frames;
+                }
+            }
+        }
         public long AcknowledgedReports => Interlocked.Read(ref acknowledgedReports);
         public long RejectedReports => Interlocked.Read(ref rejectedReports);
         public long PresentedReports => Interlocked.Read(ref presentedReports);
@@ -698,6 +722,12 @@ namespace DS4Windows.InputDevices
         public double HelperMaximumNativeSubmissionMilliseconds =>
             Interlocked.Read(ref helperMaximumNativeSubmissionTicks) * 1000.0 /
             Stopwatch.Frequency;
+        internal void SetPlaybackPolicy(byte depth, bool skipDelayed) =>
+            realtimeHaptics.SetPlaybackPolicy(depth, skipDelayed);
+
+        internal void SelectDiagnosticPlayout(long window, byte depth) =>
+            realtimeHaptics.SelectPlayout(window, depth);
+
         internal void SetDerivedAudioMode(AudioHapticsMode? mode) =>
             realtimeHaptics.DerivedAudioMode = mode;
 
@@ -945,6 +975,7 @@ namespace DS4Windows.InputDevices
                 startInfo.ArgumentList.Add(realtimeHaptics.StopRequestedName);
                 startInfo.ArgumentList.Add(realtimeHaptics.Capacity.ToString());
                 startInfo.ArgumentList.Add(devicePath);
+                HapticsTimingBridge.AttachTo(startInfo);
                 child = Process.Start(startInfo);
                 if (child == null)
                 {
@@ -1202,7 +1233,7 @@ namespace DS4Windows.InputDevices
                     hapticsExpiryQpc, report, command.Payload.Buffer);
                 if (refreshLightbar)
                     command.Payload.Buffer[QueuedReportPayloadLength] = 1;
-                outstandingReports.Add(reportId, 0);
+                outstandingReports.Add(reportId, IsSpeakerAudioReport(report) ? (byte)1 : (byte)0);
                 if (!outboundCommands.TryEnqueue(command))
                 {
                     ReleaseOutboundCommandLocked(command);
@@ -1535,7 +1566,7 @@ namespace DS4Windows.InputDevices
         /// coalesced so the HID input thread never waits for pacer IPC.
         /// </summary>
         public bool UpdateControllerMediaBuffer(byte level,
-            long observationQpc, double cadenceRatio)
+            long observationQpc, double cadenceRatio, long reserveUntil = 0)
         {
             if (!IsRunning || observationQpc <= 0 ||
                 !double.IsFinite(cadenceRatio) ||
@@ -1547,9 +1578,8 @@ namespace DS4Windows.InputDevices
 
             lock (stateLock)
             {
-                const int payloadLength = sizeof(long) * 2 + sizeof(byte);
                 if (!TryCreateOutboundCommandLocked(
-                    MessageKind.UpdateControllerMediaBuffer, payloadLength,
+                    MessageKind.UpdateControllerMediaBuffer, MediaBufferPayloadLength,
                     out OutboundCommand command))
                 {
                     return false;
@@ -1562,6 +1592,8 @@ namespace DS4Windows.InputDevices
                     command.Payload.Buffer.AsSpan(sizeof(long) + sizeof(byte),
                         sizeof(long)),
                     BitConverter.DoubleToInt64Bits(cadenceRatio));
+                BinaryPrimitives.WriteInt64LittleEndian(
+                    command.Payload.Buffer.AsSpan(MediaBufferPayloadLength - sizeof(long)), reserveUntil);
                 if (!outboundCommands.TryReplaceNewestOrEnqueue(
                     IsControllerMediaBufferCommand, command,
                     out OutboundCommand replaced, out bool didReplace))
@@ -2292,10 +2324,8 @@ namespace DS4Windows.InputDevices
         private void ProcessAcknowledgementCore(byte[] payload,
             int payloadLength)
         {
-            const int writerMetricCount = 17;
             int metricOffset = sizeof(long) + sizeof(byte) + sizeof(long);
-            if (payloadLength != metricOffset +
-                writerMetricCount * sizeof(long) || payload == null ||
+            if (payloadLength != ReportAcknowledgementBytes || payload == null ||
                 payload.Length < payloadLength)
             {
                 throw new InvalidDataException("Invalid pacer acknowledgement length.");
@@ -2378,9 +2408,20 @@ namespace DS4Windows.InputDevices
 
             lock (stateLock)
             {
-                if (!outstandingReports.Remove(reportId))
+                if (!outstandingReports.Remove(reportId, out byte speaker))
                 {
                     return;
+                }
+
+                // Publish before releasing the speaker credit. Interleaved
+                // control ACKs must never replace the media clock.
+                if (speaker != 0)
+                {
+                    long deadline = BinaryPrimitives.ReadInt64LittleEndian(
+                        payload.AsSpan(payloadLength - sizeof(long), sizeof(long)));
+                    Interlocked.Exchange(ref nextSpeakerDeadlineQpc,
+                        disposition == AcknowledgementDisposition.Presented &&
+                        presentedTimestamp > 0 && deadline > presentedTimestamp ? deadline : 0);
                 }
 
                 controlReportCompletions.Complete(reportId, disposition);
@@ -3059,6 +3100,8 @@ namespace DS4Windows.InputDevices
                 Math.Max(1, Stopwatch.Frequency / 200);
             private readonly long nativeCommandIntervalQpc;
             private bool nativeCommandCreditAvailable = true;
+            private bool nativeStandaloneRoom = true;
+            private bool CanSendStandaloneNative => nativeCommandCreditAvailable && nativeStandaloneRoom;
             private long PendingControllerStateIntervalQpc => nativeCommands.Count != 0
                 ? nativeCommandIntervalQpc : ControllerStateIntervalQpc;
 
@@ -3097,15 +3140,17 @@ namespace DS4Windows.InputDevices
                 public readonly long ReportId;
                 public readonly AcknowledgementDisposition Disposition;
                 public readonly long PresentedTimestamp;
+                public readonly long NextMediaDeadlineQpc;
                 public readonly int NativeGeneration;
 
                 public QueuedAcknowledgement(long reportId,
                     AcknowledgementDisposition disposition,
-                    long presentedTimestamp, int nativeGeneration = 0)
+                    long presentedTimestamp, int nativeGeneration = 0, long nextMediaDeadlineQpc = 0)
                 {
                     ReportId = reportId;
                     Disposition = disposition;
                     PresentedTimestamp = presentedTimestamp;
+                    NextMediaDeadlineQpc = nextMediaDeadlineQpc;
                     NativeGeneration = nativeGeneration;
                 }
             }
@@ -3117,6 +3162,7 @@ namespace DS4Windows.InputDevices
             private readonly DualSenseBluetoothRealtimeWriter writer;
             private readonly DualSenseBluetoothAudioPacerPhysicalWriteBoundary
                 physicalWriteBoundary;
+            private readonly DualSensePacerTiming timing = new();
             private readonly int parentProcessId;
             private readonly EventWaitHandle inputArrivalSignal;
             private readonly MemoryMappedViewAccessor inputClockView;
@@ -3233,6 +3279,7 @@ namespace DS4Windows.InputDevices
                 BitConverter.DoubleToInt64Bits(1.0);
             private long inputArrivalQpc;
             private long lastMicrophoneFrameVersion;
+            private long startupReserveUntilQpc;
             private long controllerMediaBufferObservationQpc;
             private int controllerMediaBufferLevel = -1;
             private long mediaBufferCadenceRatioBits =
@@ -3371,7 +3418,9 @@ namespace DS4Windows.InputDevices
                 for (int index = 0; index < NativeCommandCapacity; index++)
                     availableNativeCommands.TryEnqueue(new NativeStateCommand());
 
-                pacerThread = new Thread(PacerLoop)
+                ThreadStart present = PacerLoop;
+                RuntimeHelpers.PrepareDelegate(present);
+                pacerThread = new Thread(present)
                 {
                     IsBackground = true,
                     Name = "DualSense BT isolated audio pacer",
@@ -3411,6 +3460,7 @@ namespace DS4Windows.InputDevices
                         int payloadLength = ReadFrameInto(commandPipe,
                             commandHeader, commandPayload,
                             out MessageKind kind);
+                        timing.ObserveCommand(writer, (int)kind);
                         switch (kind)
                         {
                             case MessageKind.QueueReport:
@@ -3624,6 +3674,7 @@ namespace DS4Windows.InputDevices
                     Volatile.Write(ref controllerMediaBufferLevel, -1);
                     Interlocked.Exchange(
                         ref controllerMediaBufferObservationQpc, 0);
+                    Volatile.Write(ref startupReserveUntilQpc, 0);
                     Interlocked.Exchange(ref mediaBufferCadenceRatioBits,
                         BitConverter.DoubleToInt64Bits(1.0));
                     lifecycleHapticsGeneration = hapticsGeneration;
@@ -3682,7 +3733,7 @@ namespace DS4Windows.InputDevices
             private void ReceiveControllerMediaBuffer(byte[] payload,
                 int payloadLength)
             {
-                if (payloadLength != sizeof(long) * 2 + sizeof(byte))
+                if (payloadLength != MediaBufferPayloadLength)
                 {
                     throw new InvalidDataException(
                         "Invalid DualSense controller-media-buffer payload.");
@@ -3707,6 +3758,12 @@ namespace DS4Windows.InputDevices
                         "Invalid DualSense controller-media-buffer cadence ratio.");
                 }
 
+                long reserveUntil = BinaryPrimitives.ReadInt64LittleEndian(
+                    payload.AsSpan(MediaBufferPayloadLength - sizeof(long)));
+                if (reserveUntil != 0 && (reserveUntil <= observationQpc ||
+                    reserveUntil - observationQpc > Stopwatch.Frequency / 5))
+                    throw new InvalidDataException("Invalid Bluetooth startup reserve deadline.");
+                Volatile.Write(ref startupReserveUntilQpc, reserveUntil);
                 Volatile.Write(ref controllerMediaBufferLevel,
                     payload[sizeof(long)]);
                 Interlocked.Exchange(ref controllerMediaBufferObservationQpc,
@@ -3917,6 +3974,9 @@ namespace DS4Windows.InputDevices
             // commands use their own faster bounded control lane between media
             // deadlines; otherwise even 100 Hz game output outgrows the 93.75 Hz
             // media clock. A due/startup media frame always gets first service.
+            private readonly bool reserveMedia = BluetoothDeliveryDiagnostics.ReserveMedia;
+            private long lastReservation;
+
             private bool MustPiggybackControllerStateLocked(
                 DualSenseV5NativePresentationScheduler mediaScheduler,
                 int startupReportsRemaining, long nowQpc)
@@ -3927,9 +3987,22 @@ namespace DS4Windows.InputDevices
                 // their own lane; local latest-state piggyback stays ordered.
                 if (nativeCommands.Count != 0 && rearHapticsDeferralDeadlineQpc > nowQpc)
                     return false;
-                return nativeCommands.Count == 0 || primeRequired ||
+                if (nativeCommands.Count == 0 || primeRequired ||
                     startupReportsRemaining > 0 || !mediaScheduler.IsStarted ||
-                    mediaScheduler.NextDeadlineQpc <= nowQpc;
+                    mediaScheduler.NextDeadlineQpc <= nowQpc) return true;
+
+                // Leave the oldest command in the FIFO for this imminent 0x36.
+                // The ordinary credit, ordering and microphone gates still apply.
+                long due = mediaScheduler.NextDeadlineQpc;
+                if (!reserveMedia || !CanSendStandaloneNative || PendingStateReportsAhead > 0 ||
+                    !BluetoothDeliveryDiagnostics.InGuard(nowQpc, due)) return false;
+                if (lastReservation != due)
+                {
+                    lastReservation = due;
+                    HapticsTimingBridge.Record(HapticsTimingBridge.ActiveAt(nowQpc), nowQpc,
+                        HapticsTimingTrace.Stage.MediaReservation, 0, nativeCommands.Count, related: due);
+                }
+                return true;
             }
 
             private bool TryDequeueReportForPresentationLocked(out QueuedReport report)
@@ -3950,22 +4023,36 @@ namespace DS4Windows.InputDevices
                 // return without an IPC/data notification. Retain the normal
                 // 1 ms Busy retry instead of sleeping the full rear deadline.
                 if (rearHapticsDeferralDeadlineQpc > nowQpc && nativeCommands.Count != 0 &&
-                    !nativeCommandCreditAvailable && PendingStateReportsAhead <= 0)
+                    !CanSendStandaloneNative && PendingStateReportsAhead <= 0)
                     return Math.Min(mediaDeadline, nowQpc + Math.Max(1, Stopwatch.Frequency / 1000));
                 // An overdue media slot wins even if a control deadline is
                 // older. Selecting that older deadline would repeatedly return
                 // to the loop whose due-media priority then rejects the control,
                 // leaving both queues live but permanently unable to progress.
                 if (mediaDeadline <= nowQpc || nativeCommands.Count == 0 ||
-                    !nativeCommandCreditAvailable || PendingStateReportsAhead > 0)
+                    !CanSendStandaloneNative || PendingStateReportsAhead > 0)
                     return mediaDeadline;
+                // Match the claim guard so a past control deadline cannot
+                // busy-loop while the next carrier is reserved. Rear deferral
+                // deadlines are retries, not promised speaker carriers.
+                if (reserveMedia && rearHapticsDeferralDeadlineQpc <= nowQpc &&
+                    BluetoothDeliveryDiagnostics.InGuard(nowQpc, mediaDeadline) &&
+                    CanQueuedSpeakerConsumeControllerStateLocked()) return mediaDeadline;
                 long controlDeadline = lastControllerStateSubmissionQpc == 0 ? nowQpc :
                     lastControllerStateSubmissionQpc + nativeCommandIntervalQpc;
                 return Math.Min(mediaDeadline, controlDeadline);
             }
 
+            // Tiered on-stack replacement compiled this long-running loop on the
+            // writer thread after ~10,000 iterations, interrupting audio for ~78 ms.
+            // Compile the final version once, before the helper announces Ready.
+            [MethodImpl(MethodImplOptions.AggressiveOptimization)]
             private void PacerLoop()
             {
+                // Keep one wait-only handle for the lifetime of the presenter. A wake
+                // often follows each speaker report. Reopening a Process at that rate
+                // allocates and does process housekeeping on the audio thread.
+                using SafeProcessHandle parent = OpenParentForWait(parentProcessId);
                 timeBeginPeriod(1);
                 using global::DS4Windows.MultimediaThreadRegistration mmcss =
                     global::DS4Windows.MultimediaThreadRegistration.
@@ -3997,16 +4084,19 @@ namespace DS4Windows.InputDevices
                 {
                     while (!stopRequested.WaitOne(0))
                     {
+                        timing.BeginIteration();
                         ApplyPendingLifecycleResets(
                             ref appliedLifecycleResetRevision,
                             ref appliedWriterClockResetRevision);
                         if (rearHapticsDeferralDeadlineQpc != 0)
                             UpdateRearHapticsDeferral(Stopwatch.GetTimestamp());
+                        timing.Mark(Phase.CompletionProbe);
                         BeforeNativeCommandCreditProbeTestHook?.Invoke();
                         // Completion polling is physical I/O and must remain
                         // outside stateLock. The write rechecks credit
                         // atomically; a busy native lane never blocks media.
-                        bool nativeCreditAvailable = writer.CanSubmitNativeCommand(out bool nativeCreditFault);
+                        bool nativeCreditAvailable = writer.CanSubmitNativeCommand(
+                            out bool nativeCreditFault, out bool standaloneRoom);
                         if (nativeCreditFault)
                         {
                             stopRequested.Set();
@@ -4022,9 +4112,14 @@ namespace DS4Windows.InputDevices
                         bool nativeTransportStartupBurstPresentation;
                         int idleWaitMilliseconds = 1000;
                         long idleControlDeadlineQpc = 0;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Select);
                             nativeCommandCreditAvailable = nativeCreditAvailable;
+                            // The next media report may still carry the FIFO head.
+                            // This gate only limits *additional* HID submissions.
+                            nativeStandaloneRoom = standaloneRoom;
                             long nowQpc = Stopwatch.GetTimestamp();
                             microphoneStatusReady =
                                 pendingMicrophoneStatus >= 0 &&
@@ -4038,7 +4133,7 @@ namespace DS4Windows.InputDevices
                                 !microphoneStatusReady && HasPendingControllerState &&
                                 !nativeMediaCanConsumeControllerState &&
                                 PendingStateReportsAhead <= 0 &&
-                                (nativeCommands.Count == 0 || nativeCommandCreditAvailable) &&
+                                (nativeCommands.Count == 0 || CanSendStandaloneNative) &&
                                 (lastControllerStateSubmissionQpc == 0 ||
                                     nowQpc -
                                         lastControllerStateSubmissionQpc >=
@@ -4053,7 +4148,7 @@ namespace DS4Windows.InputDevices
                                 idleWaitMilliseconds = Math.Clamp(
                                     (int)Math.Ceiling(remainingQpc * 1000.0 /
                                         Stopwatch.Frequency), 1, 1000);
-                                if (nativeCommands.Count != 0 && nativeCommandCreditAvailable &&
+                                if (nativeCommands.Count != 0 && CanSendStandaloneNative &&
                                     !nativeMediaCanConsumeControllerState && PendingStateReportsAhead <= 0 &&
                                     remainingQpc > 0)
                                     idleControlDeadlineQpc = nowQpc + remainingQpc;
@@ -4110,10 +4205,17 @@ namespace DS4Windows.InputDevices
                         if (!canPresent)
                         {
                             if (idleControlDeadlineQpc != 0)
+                            {
+                                timing.Mark(Phase.ControlDeadline, idleControlDeadlineQpc);
                                 WaitForNativeDeadline(timer, idleControlDeadlineQpc, mediaWaits);
+                            }
                             else
+                            {
+                                timing.Mark(Phase.ReservoirWait);
                                 reservoirChanged.WaitOne(idleWaitMilliseconds);
-                            if (!IsExpectedParentAlive(parentProcessId))
+                            }
+                            timing.Mark(Phase.ParentCheck);
+                            if (!ParentIsRunning(parent))
                             {
                                 stopRequested.Set();
                             }
@@ -4133,8 +4235,10 @@ namespace DS4Windows.InputDevices
                             bool claimedNative = false;
                             long claimedRevision = 0;
                             long nowQpc = 0;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.Prepare);
                                 nowQpc = Stopwatch.GetTimestamp();
                                 bool stillReady =
                                     lifecycleResetRevision ==
@@ -4145,7 +4249,7 @@ namespace DS4Windows.InputDevices
                                         nativeTransportScheduler,
                                         nativeTransportStartupBurstReportsRemaining, nowQpc) &&
                                     PendingStateReportsAhead <= 0 &&
-                                    (nativeCommands.Count == 0 || nativeCommandCreditAvailable) &&
+                                    (nativeCommands.Count == 0 || CanSendStandaloneNative) &&
                                     (lastControllerStateSubmissionQpc == 0 ||
                                         nowQpc -
                                             lastControllerStateSubmissionQpc >=
@@ -4191,9 +4295,11 @@ namespace DS4Windows.InputDevices
                                     controllerStateWire,
                                     controllerStateTemplateSnapshot,
                                     controllerStateReport);
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     controllerStateReport, claimedNative,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 if (accepted)
                                 {
                                     physicalOutputSequence.
@@ -4280,8 +4386,10 @@ namespace DS4Windows.InputDevices
                             bool claimed = false;
                             int claimedStatus = -1;
                             long claimedRevision = 0;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.Prepare);
                                 if (lifecycleResetRevision !=
                                         appliedLifecycleResetRevision ||
                                     pendingMicrophoneStatus < 0 ||
@@ -4315,10 +4423,13 @@ namespace DS4Windows.InputDevices
                                 physicalOutputSequence.PrepareMicrophoneStatus(
                                     claimedStatus != 0,
                                     microphoneTemplateSnapshot,
-                                    microphoneStatusReport);
+                                    microphoneStatusReport,
+                                    realtimeHaptics.PlayoutDepthAt(Stopwatch.GetTimestamp()));
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(writer,
                                     microphoneStatusReport,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
                                 if (accepted)
                                 {
                                     physicalOutputSequence.
@@ -4374,6 +4485,7 @@ namespace DS4Windows.InputDevices
                         if (rearHapticsDeferralDeadlineQpc != 0)
                         {
                             long wakeDeadline;
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                                 wakeDeadline = SelectV5PresentationWakeDeadlineLocked(
                                     Stopwatch.GetTimestamp(), rearHapticsDeferralDeadlineQpc);
@@ -4381,6 +4493,7 @@ namespace DS4Windows.InputDevices
                             // tick has been consumed. Data/control/lifecycle
                             // notifications all return through full readiness
                             // validation, without renewing this deadline.
+                            timing.Mark(Phase.RearDeadline, wakeDeadline);
                             WaitForNativeDeadline(timer, wakeDeadline, rearWaits);
                             continue;
                         }
@@ -4398,6 +4511,10 @@ namespace DS4Windows.InputDevices
                                     Interlocked.Read(ref cadenceRatioBits));
                             if (useV5PresentationCadence)
                             {
+                                long reserveUntil = Volatile.Read(ref startupReserveUntilQpc);
+                                if (reserveUntil > 0)
+                                    controllerClockRatio = DualSenseStartupReserve.Rate(
+                                        controllerClockRatio, Stopwatch.GetTimestamp(), reserveUntil);
                                 nativeTransportScheduler.SetRateRatio(Math.Clamp(
                                     controllerClockRatio,
                                     DualSenseV5NativePresentationScheduler.
@@ -4417,8 +4534,10 @@ namespace DS4Windows.InputDevices
                                 }
                                 long mediaDeadline = nativeTransportScheduler.NextDeadlineQpc;
                                 long wakeDeadline = mediaDeadline;
+                                timing.Mark(Phase.StateLock);
                                 lock (stateLock)
                                 {
+                                    timing.Mark(Phase.Prepare);
                                     // Wake for an earlier ordered control slot,
                                     // without moving or consuming the media clock.
                                     // New commands/clear/mic transitions also wake
@@ -4428,9 +4547,11 @@ namespace DS4Windows.InputDevices
                                 }
                                 if (wakeDeadline < mediaDeadline)
                                 {
+                                    timing.Mark(Phase.ControlDeadline, wakeDeadline);
                                     WaitForNativeDeadline(timer, wakeDeadline, mediaWaits);
                                     continue;
                                 }
+                                timing.Mark(Phase.MediaDeadline, mediaDeadline);
                                 if (!WaitUntil(timer, mediaDeadline, stopRequested, mediaWaits))
                                 {
                                     continue;
@@ -4542,8 +4663,10 @@ namespace DS4Windows.InputDevices
                         BeforeRealtimeHapticsAvailabilityProbeTestHook?.Invoke();
 
                         bool mayDeferRear;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             mayDeferRear = useV5PresentationCadence && useNativeAudioTransport &&
                                 !UsePairedAudioReports && !nativeTransportStartupBurstPresentation &&
                                 !primeRequired && lifecycleResetRevision == appliedLifecycleResetRevision &&
@@ -4559,13 +4682,16 @@ namespace DS4Windows.InputDevices
                         // if it is busy they spend/drop that new audio
                         // generation rather than delaying or bursting it.
                         bool audioWriteAtHead;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             audioWriteAtHead = !primeRequired &&
                                 reservoir.TryPeek(out QueuedReport creditReport) &&
                                 IsSpeakerAudioReport(creditReport.Report);
                         }
 
+                        timing.Mark(Phase.WriteCredit);
                         if (audioWriteAtHead &&
                             ShouldWaitForPhysicalWriteCredit(
                                 useMeasuredTransportAudioTransport,
@@ -4612,8 +4738,10 @@ namespace DS4Windows.InputDevices
                         bool settingsRumbleMayYieldToPcm = false;
                         long settingsRumbleMediaWatermark = 0;
                         bool pcmTakesOverSettingsRumble = false;
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.Prepare);
                             if (lifecycleResetRevision !=
                                 appliedLifecycleResetRevision)
                             {
@@ -4806,8 +4934,15 @@ namespace DS4Windows.InputDevices
                                 // interval after template/state composition.
                                 // A rejected HID write retains this report. The rear
                                 // block can be rebased if its age budget expires.
+                                long window = HapticsTimingBridge.ActiveAt(presentedAt);
+                                int rearDepth = window == 0 ? 0 : realtimeHaptics.Count;
                                 bool realRearBlock = realtimeHaptics.PrepareForPresentation(
                                     item.Report, presentedAt);
+                                if (window != 0)
+                                    HapticsTimingBridge.Record(window, presentedAt,
+                                        HapticsTimingTrace.Stage.RearQueue, realtimeHaptics.PreparedSequence,
+                                        rearDepth, 0, realRearBlock ? 1 : 0, 0,
+                                        realtimeHaptics.PreparedAt);
                                 pcmTakesOverSettingsRumble = realRearBlock &&
                                     settingsRumbleMayYieldToPcm &&
                                     realtimeHaptics.PreparedSequence > settingsRumbleMediaWatermark;
@@ -4881,7 +5016,8 @@ namespace DS4Windows.InputDevices
                                     else
                                     {
                                         physicalOutputSequence.
-                                            PrepareNativeAudio(item.Report);
+                                            PrepareNativeAudio(item.Report,
+                                                realtimeHaptics.PlayoutDepthAt(presentedAt));
                                     }
                                 }
                                 // V5 serializes 0x32 through the same
@@ -4891,9 +5027,13 @@ namespace DS4Windows.InputDevices
                                 // for 0x32 completion breaks that FIFO.
                                 if (!controlOnly)
                                     BeforeMediaPhysicalWriteTestHook?.Invoke();
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, physicalReport, nativeStatePiggybacked,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
+                                if (!accepted)
+                                    TracePresentation(physicalReport, presentedAt, reservoir.Count, transportFault, false);
                                 if (accepted)
                                 {
                                     RecordPresentationTrace(physicalReport,
@@ -4905,9 +5045,12 @@ namespace DS4Windows.InputDevices
                                 physicalOutputSequence.PreparePairedAudio(
                                     item.Report, pairedItem.Report,
                                     pairedAudioReport);
+                                timing.Mark(Phase.Submit);
                                 accepted = physicalWriteBoundary.TryWrite(
                                     writer, pairedAudioReport,
                                     out transportFault);
+                                timing.Mark(Phase.FinalizeWrite);
+                                TracePresentation(pairedAudioReport, presentedAt, reservoir.Count, transportFault, accepted);
                                 if (accepted)
                                 {
                                     RecordPresentationTrace(item.Report,
@@ -4965,8 +5108,10 @@ namespace DS4Windows.InputDevices
                                     AcknowledgementDisposition.Rejected;
                             pairedDisposition = disposition;
 
+                            timing.Mark(Phase.StateLock);
                             lock (stateLock)
                             {
+                                timing.Mark(Phase.FinalizeWrite);
                                 claimedLifecycleStillCurrent =
                                     lifecycleResetRevision ==
                                         claimedLifecycleResetRevision &&
@@ -5016,8 +5161,10 @@ namespace DS4Windows.InputDevices
                             }
                         }
 
+                        timing.Mark(Phase.StateLock);
                         lock (stateLock)
                         {
+                            timing.Mark(Phase.FinalizeWrite);
                             claimedLifecycleStillCurrent =
                                 lifecycleResetRevision ==
                                     claimedLifecycleResetRevision &&
@@ -5158,8 +5305,10 @@ namespace DS4Windows.InputDevices
                                 microphoneSlotSequence);
                         }
 
+                        timing.Mark(Phase.Acknowledge);
                         QueueAcknowledgement(itemId, disposition,
-                            controlOnly ? 0 : presentedAt);
+                            controlOnly ? 0 : presentedAt,
+                            advanceV5Scheduler ? nativeTransportScheduler.NextDeadlineQpc : 0);
                         if (pairedItem != null)
                         {
                             QueueAcknowledgement(pairedItemId,
@@ -5547,10 +5696,10 @@ namespace DS4Windows.InputDevices
 
             private void QueueAcknowledgement(long reportId,
                 AcknowledgementDisposition disposition,
-                long presentedTimestamp = 0)
+                long presentedTimestamp = 0, long nextMediaDeadlineQpc = 0)
             {
                 if (!acknowledgements.TryEnqueue(new QueuedAcknowledgement(
-                    reportId, disposition, presentedTimestamp)))
+                    reportId, disposition, presentedTimestamp, nextMediaDeadlineQpc: nextMediaDeadlineQpc)))
                 {
                     // Continuing without an acknowledgement would permanently
                     // consume a parent-side reservoir credit. Fail closed.
@@ -5566,10 +5715,7 @@ namespace DS4Windows.InputDevices
             {
                 using global::DS4Windows.MultimediaThreadRegistration mmcss =
                     global::DS4Windows.MultimediaThreadRegistration.EnterProAudio();
-                const int writerMetricCount = 17;
-                byte[] payload = new byte[
-                    sizeof(long) + sizeof(byte) + sizeof(long) +
-                    writerMetricCount * sizeof(long)];
+                byte[] payload = new byte[ReportAcknowledgementBytes];
                 byte[] nativePayload = new byte[sizeof(long) + sizeof(int) + sizeof(byte)];
                 try
                 {
@@ -5671,6 +5817,9 @@ namespace DS4Windows.InputDevices
                         BinaryPrimitives.WriteInt64LittleEndian(
                             payload.AsSpan(metricOffset, sizeof(long)),
                             realtimeHaptics.PresentedCount);
+                        BinaryPrimitives.WriteInt64LittleEndian(
+                            payload.AsSpan(metricOffset + sizeof(long), sizeof(long)),
+                            acknowledgement.NextMediaDeadlineQpc);
                         lock (pipeWriteLock)
                         {
                             WriteFrame(responsePipe,
@@ -5840,6 +5989,7 @@ namespace DS4Windows.InputDevices
             private void RecordPresentationTrace(byte[] report,
                 long presentedAt, int reservoirCount)
             {
+                TracePresentation(report, presentedAt, reservoirCount, false, true);
                 int index = presentationTraceCount;
                 if (presentationTraceQpc == null ||
                     index >= PresentationTraceCapacity)
@@ -5956,6 +6106,25 @@ namespace DS4Windows.InputDevices
                     presentationTraceHapticsHash[index] = hash;
                 }
                 presentationTraceCount = index + 1;
+            }
+
+            private static void TracePresentation(byte[] report, long presentedAt, int depth, bool fault, bool accepted)
+            {
+                long window = HapticsTimingBridge.ActiveAt(presentedAt);
+                if (window == 0) return;
+                ReadOnlySpan<byte> rear = default;
+                if (report[0] is 0x32 or 0x36 && report.Length >= 142 && (report[76] & 0x3f) == 0x12 && report[77] == 64)
+                    rear = report.AsSpan(78, 64);
+                else if (report[0] == 0x35 && report.Length >= 277)
+                {
+                    int first = report[3] == 6 ? 10 : 11;
+                    int header = (report[first] & 0x3f) == 0x12 ? first : first + 202;
+                    if ((report[header] & 0x3f) == 0x12 && report[header + 1] == 64)
+                        rear = report.AsSpan(header + 2, 64);
+                }
+                HapticsTimingBridge.Record(window, presentedAt, accepted
+                    ? HapticsTimingTrace.Stage.BluetoothPresented : HapticsTimingTrace.Stage.BluetoothBackpressure,
+                    HapticsTimingTrace.RearFingerprint(rear), report[0], report[1] >> 4, depth, fault ? 1 : 0);
             }
 
             private void WritePresentationTrace()
@@ -6104,6 +6273,18 @@ namespace DS4Windows.InputDevices
                 }
             }
         }
+
+        internal static SafeProcessHandle OpenParentForWait(int processId) =>
+            OpenProcess(0x00100000 /* SYNCHRONIZE */, false, processId);
+
+        internal static bool ParentIsRunning(SafeProcessHandle parent) =>
+            !parent.IsInvalid && WaitForParent(parent, 0) == 258 /* WAIT_TIMEOUT */;
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern SafeProcessHandle OpenProcess(uint access, bool inherit, int processId);
+
+        [DllImport("kernel32.dll", EntryPoint = "WaitForSingleObject")]
+        private static extern uint WaitForParent(SafeProcessHandle handle, uint milliseconds);
 
         private const uint CreateWaitableTimerHighResolution = 0x00000002;
         private const uint TimerAccess = 0x00000002 | 0x00100000;
@@ -7441,7 +7622,7 @@ namespace DS4Windows.InputDevices
         internal const int ControllerStateReportLength = 78;
         internal const int ControllerStatePayloadLength = 47;
         internal const int ControllerStateSourceOffset = 13;
-        private const byte NativeAudioBufferLength = 0x80;
+        private const byte NativeAudioBufferLength = DualSenseBluetoothPlayout.Safe;
         private bool initialized;
         private bool mediaPacketSequenceInitialized;
         private byte nextReportSequence;
@@ -7495,7 +7676,15 @@ namespace DS4Windows.InputDevices
             WriteSonyCrc(report);
         }
 
-        internal void PrepareNativeAudio(byte[] report)
+        // Vary byte 9 only, before the CRC. Never resize, retime or
+        // rewrite the speaker and haptic payloads for this comparison.
+        private static void ApplyPlayoutHeader(byte[] report, byte depth)
+        {
+            report.AsSpan(5, 4).Fill(NativeAudioBufferLength);
+            report[9] = DualSenseBluetoothPlayout.Valid(depth) ? depth : NativeAudioBufferLength;
+        }
+
+        internal void PrepareNativeAudio(byte[] report, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(report, nameof(report));
             if (!DualSenseBluetoothAudioPacer.IsSpeakerAudioReport(report))
@@ -7505,14 +7694,11 @@ namespace DS4Windows.InputDevices
                     nameof(report));
             }
 
-            for (int index = 5; index <= 9; index++)
-            {
-                report[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(report, depth);
             PrepareSingleAudio(report);
         }
 
-        internal void PrepareFullDuplexAudio(byte[] report)
+        internal void PrepareFullDuplexAudio(byte[] report, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(report, nameof(report));
             if (!DualSenseBluetoothAudioPacer.
@@ -7526,10 +7712,7 @@ namespace DS4Windows.InputDevices
             // the native transport's clean Windows duplex stream keeps all five native
             // 0x36 media-lane depths at 0x80 for both FE speaker-only and FF
             // microphone-enabled playback.
-            for (int index = 5; index <= 9; index++)
-            {
-                report[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(report, depth);
 
             PrepareSingleAudio(report);
         }
@@ -7568,7 +7751,7 @@ namespace DS4Windows.InputDevices
         }
 
         internal void PrepareMicrophoneStatus(bool enabled,
-            byte[] initializationReport, byte[] destination)
+            byte[] initializationReport, byte[] destination, byte depth = NativeAudioBufferLength)
         {
             ValidateSource(initializationReport,
                 nameof(initializationReport));
@@ -7590,10 +7773,7 @@ namespace DS4Windows.InputDevices
             destination[2] = 0x91;
             destination[3] = 0x07;
             destination[4] = enabled ? (byte)0xFF : (byte)0xFE;
-            for (int index = 5; index <= 9; index++)
-            {
-                destination[index] = NativeAudioBufferLength;
-            }
+            ApplyPlayoutHeader(destination, depth);
             destination[10] = preparedMediaPacketSequence;
             WriteSonyCrc(destination);
         }

@@ -94,6 +94,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Sök efter uppdateringar</value>
+  </data>
+  <data name="UpdateCheckUnavailableInLab" xml:space="preserve">
+    <value>Det går inte att söka efter uppdateringar i det portabla handkontrollslabbet.</value>
+  </data>
   <data name="CheckUpdateNow" xml:space="preserve">
     <value>Sök efter uppdateringar nu</value>
   </data>
@@ -756,7 +762,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Anti-död zon</value>
   </data>
   <data name="Axial" xml:space="preserve">
-    <value>axial</value>
+    <value>Axelvis</value>
   </data>
   <data name="AxisConfig" xml:space="preserve">
     <value>Axis Config</value>
@@ -789,7 +795,7 @@ Exempel: whyme_DS4Windows</value>
     <value>Flick Stick</value>
   </data>
   <data name="Linear" xml:space="preserve">
-    <value>linjär</value>
+    <value>Linjär</value>
   </data>
   <data name="MaxOutput" xml:space="preserve">
     <value>Max utgång</value>
@@ -810,7 +816,7 @@ Exempel: whyme_DS4Windows</value>
     <value>kvadratiska</value>
   </data>
   <data name="Radial" xml:space="preserve">
-    <value>Radial</value>
+    <value>Radiell</value>
   </data>
   <data name="Sensitivity" xml:space="preserve">
     <value>känslighet</value>
@@ -1187,6 +1193,30 @@ Exempel: whyme_DS4Windows</value>
   <data name="ProgramFolder" xml:space="preserve">
     <value>Programförteckning</value>
   </data>
+  <data name="SaveWhere.ChooseTitle" xml:space="preserve">
+    <value>Välj var filerna ska sparas</value>
+  </data>
+  <data name="SaveWhere.AccountHelp" xml:space="preserve">
+    <value>Spara profiler och inställningar för det här Windows-kontot.</value>
+  </data>
+  <data name="SaveWhere.PortableHelp" xml:space="preserve">
+    <value>Spara profiler och inställningar i samma mapp som DS4Windows så att de följer med när du flyttar programmet.</value>
+  </data>
+  <data name="SaveWhere.ExistingHelp" xml:space="preserve">
+    <value>Båda mapparna innehåller inställningar. Välj vilken mapp du vill använda. Den andra mappen förblir oförändrad.</value>
+  </data>
+  <data name="SaveWhere.ChangeLater" xml:space="preserve">
+    <value>Du kan ändra platsen senare under Profiler → Inställningar &amp; profiler.</value>
+  </data>
+  <data name="SaveWhere.Recommended" xml:space="preserve">
+    <value>Rekommenderas</value>
+  </data>
+  <data name="SaveWhere.ProgramFolder" xml:space="preserve">
+    <value>Programmapp</value>
+  </data>
+  <data name="SaveWhere.NotWritable" xml:space="preserve">
+    <value>DS4Windows kan inte spara filer i den här mappen.</value>
+  </data>
   <data name="SaveWhere.AppDataDescText" xml:space="preserve">
     <value>För dem som föredrar en vanlig installation. inställningar sparade på %appdata%\DS4Windows</value>
   </data>
@@ -1329,7 +1359,7 @@ Exempel: whyme_DS4Windows</value>
     <value>OK</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom är</value>
+    <value>Anpassad</value>
   </data>
   <data name="ControllerSupportMoonlight" xml:space="preserve">
     <value>Virtuell kontrollersupport</value>
@@ -6986,6 +7016,18 @@ och backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initierar {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows har stoppats</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Välj {0} längst ned till höger för att använda handkontroller via DS4Windows.</value></data>
+  <data name="Switch2BluetoothDiscovery" xml:space="preserve">
+    <value>Sök efter Switch 2 via Bluetooth</value>
+  </data>
+  <data name="Switch2BluetoothDiscoveryTip" xml:space="preserve">
+    <value>Sök efter Switch 2 Pro-, Joy-Con 2- och GameCube-kontroller. Stoppa och starta DS4Windows för att tillämpa ändringen.</value>
+  </data>
+  <data name="UI_3292E2870861036F" xml:space="preserve">
+    <value>Bluetooth-sökning efter Switch 2 är avstängd i enhetsalternativen.</value>
+  </data>
+  <data name="UI_EDAFEC601CE0FDBD" xml:space="preserve">
+    <value>Bluetooth är avstängt. Slå på det för att börja söka.</value>
+  </data>
   <data name="ControllerSupportGameCube" xml:space="preserve">
     <value>Stöd för GameCube-handkontroll</value>
   </data>
@@ -6999,6 +7041,9 @@ och backup: </value>
     <value>Redigera i listan</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Vidarebefordra handkontrollens mikrofon till Windows</value></data>
+  <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows vidarebefordrar ljudet från den här handkontrollens mikrofon till Windows.</value></data>
+  <data name="ControllerMicrophoneEnabledIdle" xml:space="preserve"><value>Vidarebefordran av ljud från handkontrollens mikrofon är aktiverad, men inget ljud skickas just nu.</value></data>
+  <data name="ControllerSpeakerStreaming" xml:space="preserve"><value>Ljudströmning till handkontrollen är aktiverad.</value></data>
   <data name="OverviewVirtualMicrophoneOpen" xml:space="preserve"><value>Mikrofonändpunkten DS4Windows är öppen i Windows.</value></data>
   <data name="OverviewDirectUsbMicrophoneHelp" xml:space="preserve"><value>För direkt USB-användning väljer du den fysiska DualSense mikrofonen under Inmatning i Windows Ljudinställningar.</value></data>
   <data name="OverviewDirectUsbSpeakerHelp" xml:space="preserve"><value>Windows använder fyra kanaler för USB DualSense-ljud. De främre kanalerna bär ljud och de bakre kanalerna bär inbyggd haptik.</value></data>
@@ -7288,4 +7333,54 @@ och backup: </value>
   <data name="RumbleMinimumMs" xml:space="preserve"><value>Minsta pulslängd (ms)</value></data>
   <data name="RumbleFadeMs" xml:space="preserve"><value>Uttoning (ms)</value></data>
   <data name="RumbleResponsePreview" xml:space="preserve"><value>Testa en svag stöt</value></data>
+  <data name="BluetoothPlaybackTitle" xml:space="preserve"><value>Bluetooth-fördröjning för DualSense</value></data>
+  <data name="BluetoothPlaybackHint" xml:space="preserve"><value>Siffrorna anger buffertnivån och saknar måttenhet. Lägre nivåer minskar fördröjningen av ljud och vibrationer men kan orsaka avbrott. Autoläget börjar på 64 för varje handkontroll. När ljud strömmas är värdet minst 64, även när spelet är pausat. Prova 80 om ljudet hackar.</value></data>
+  <data name="BluetoothPlaybackAuto" xml:space="preserve"><value>Auto (rekommenderas)</value></data>
+  <data name="BluetoothPlayback128" xml:space="preserve"><value>128 (Största buffert)</value></data>
+  <data name="BluetoothPlayback96" xml:space="preserve"><value>96 (Större buffert)</value></data>
+  <data name="BluetoothPlayback80" xml:space="preserve"><value>80 (Om ljudet hackar)</value></data>
+  <data name="BluetoothPlayback64" xml:space="preserve"><value>64 (Balanserat)</value></data>
+  <data name="BluetoothPlayback48" xml:space="preserve"><value>48 (Låg fördröjning)</value></data>
+  <data name="BluetoothPlayback32" xml:space="preserve"><value>32 (Ljudet kan hacka)</value></data>
+  <data name="UI_4A1C91F28ED61B90" xml:space="preserve"><value>Inspelningsverktyg ▾</value></data>
+  <data name="UI_CF2A2F722C8BA8AA" xml:space="preserve"><value>Starta haptikinspelning</value></data>
+  <data name="UI_C753E227FD329204" xml:space="preserve"><value>Spara haptikinspelning</value></data>
+  <data name="UI_C179563BCBDC7724" xml:space="preserve"><value>Spela in tidsstyrda vibrationspulser</value></data>
+  <data name="UI_C45960A5D7E878D6" xml:space="preserve"><value>Exportera diagnostik som ZIP</value></data>
+  <data name="UI_6A0CC066D819E111" xml:space="preserve"><value>Avancerad diagnostik</value></data>
+  <data name="UI_FD4705A30CB44582" xml:space="preserve"><value>Haptik</value></data>
+  <data name="UI_C4A0F4A48F694244" xml:space="preserve"><value>Anslut en enda DualSense eller DualSense Edge och välj emulering av DualSense eller DualSense Edge. Starta inspelningen, spela i upp till 60 sekunder och spara. Lägg handkontrollen på en plan yta för pulstestet. Kontrollera ZIP-filen innan du delar den.</value></data>
+  <data name="VerticalAssist" xml:space="preserve"><value>Vertikal hjälp</value></data>
+  <data name="VerticalAssistHint" xml:space="preserve"><value>Efter halva utslaget uppåt eller nedåt ignoreras små sidorörelser. Prova 20% vid fullt utslag. 0% stänger av hjälpen.</value></data>
+  <data name="StickCurveHint" xml:space="preserve"><value>Välj hur spaken reagerar. Linjär behåller nuvarande respons.</value></data>
+  <data name="StickCustomHint" xml:space="preserve"><value>Välj Anpassad för att ändra de fyra värdena eller öppna kurvredigeraren.</value></data>
+  <data name="StickPrecisionHint" xml:space="preserve"><value>Välj Anpassad för att beräkna kurvan direkt med högre precision.</value></data>
+  <data name="StickSquareHint" xml:space="preserve"><value>Öka räckvidden diagonalt. Högre värden bevarar mer av cirkelformen.</value></data>
+  <data name="StickSnapHint" xml:space="preserve"><value>Filtrera rekyl när spaken släpps. Ange minsta avstånd genom mitten.</value></data>
+  <data name="StickSnapTimeHint" xml:space="preserve"><value>Ange tidsfönstret för att upptäcka rekyl i millisekunder.</value></data>
+  <data name="StickZonesHint" xml:space="preserve"><value>Radiell använder en dödzon. Med Axelvis kan X och Y ställas in separat.</value></data>
+  <data name="StickDeadHint" xml:space="preserve"><value>Ignorera små rörelser nära mitten för att undvika drift.</value></data>
+  <data name="StickMaxZoneHint" xml:space="preserve"><value>Ange utslaget för maximal utsignal.</value></data>
+  <data name="StickVerticalHint" xml:space="preserve"><value>Justera vertikal rörelse oberoende av horisontell rörelse.</value></data>
+  <data name="StickSensitivityHint" xml:space="preserve"><value>Multiplicera spakrörelsen. Värdet 1 lämnar den oförändrad.</value></data>
+  <data name="StickDeltaHint" xml:space="preserve"><value>Öka pekarhastigheten när spaken förs snabbt utåt.</value></data>
+  <data name="StickDeltaMaxHint" xml:space="preserve"><value>Ange utslaget för maximal acceleration.</value></data>
+  <data name="StickDeltaMinHint" xml:space="preserve"><value>Ange utslaget där accelerationen börjar.</value></data>
+  <data name="StickEasingHint" xml:space="preserve"><value>Ange hur snabbt extrahastigheten avtar.</value></data>
+  <data name="StickMinFactorHint" xml:space="preserve"><value>Ange hastighetsfaktorn när accelerationen börjar.</value></data>
+  <data name="StickTurnHint" xml:space="preserve"><value>Anpassa ett helt varv till spelets muskänslighet.</value></data>
+  <data name="StickFlickThresholdHint" xml:space="preserve"><value>Ange utslaget för en snabb vändning.</value></data>
+  <data name="StickFlickTimeHint" xml:space="preserve"><value>Ange hur lång tid en snabb vändning tar.</value></data>
+  <data name="StickAngleHint" xml:space="preserve"><value>Ignorera små vinkeländringar under vändningen.</value></data>
+  <data name="GyroTiltActionsDescription" xml:space="preserve"><value>Välj vad som händer när du lutar handkontrollen uppåt, nedåt, åt vänster eller åt höger.</value></data>
+  <data name="LogColourPalette" xml:space="preserve"><value>Färgpalett för loggen</value></data>
+  <data name="LogContrastPalette" xml:space="preserve"><value>Loggen använder färger för hög kontrast</value></data>
+  <data name="LogStandardPalette" xml:space="preserve"><value>Standard</value></data>
+  <data name="LogPaletteLegend" xml:space="preserve"><value>Färgrutorna visar färgerna för tid, status, råd och viktiga meddelanden. Paletterna markerar även namn och värden. Läget Standard, kopierad text och loggfiler saknar färgmarkering.</value></data>
+  <data name="ButtonPriorityTitle" xml:space="preserve"><value>Knappprioritet</value></data>
+  <data name="ButtonPriorityDescription" xml:space="preserve"><value>När du håller in båda knapparna är bara den du tryckte på först aktiv. Släpp den för att använda den andra. Trycker du på båda samtidigt får den första knappen nedan företräde.</value></data>
+  <data name="ButtonPriorityEnable" xml:space="preserve"><value>Aktivera knappprioritet för den här profilen</value></data>
+  <data name="ButtonPriorityFirst" xml:space="preserve"><value>Första knappen</value></data>
+  <data name="ButtonPrioritySecond" xml:space="preserve"><value>Andra knappen</value></data>
+  <data name="ButtonPriorityHint" xml:space="preserve"><value>Gäller endast fysiska knapptryckningar. Makron som startas med andra knappar påverkas inte.</value></data>
 </root>

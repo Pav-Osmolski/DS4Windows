@@ -49,7 +49,6 @@ public partial class OverviewHeaderActionsControl : UserControl
         showAudioHaptics.IsChecked = layout.ShowAudioHaptics;
         showGyro.IsChecked = layout.ShowGyro;
         showControllerReadings.IsChecked = layout.ShowControllerReadings;
-        showButtonMappingAction.IsChecked = layout.ShowButtonMappingAction;
         showSpecialActionsAction.IsChecked = layout.ShowSpecialActionsAction;
         showAxisConfigAction.IsChecked = layout.ShowAxisConfigAction;
         showQuickProfileHeading.IsChecked = layout.ShowQuickProfileHeading;
@@ -89,7 +88,6 @@ public partial class OverviewHeaderActionsControl : UserControl
             ShowAudioHaptics = showAudioHaptics.IsChecked == true,
             ShowGyro = showGyro.IsChecked == true,
             ShowControllerReadings = showControllerReadings.IsChecked == true,
-            ShowButtonMappingAction = showButtonMappingAction.IsChecked == true,
             ShowSpecialActionsAction = showSpecialActionsAction.IsChecked == true,
             ShowAxisConfigAction = showAxisConfigAction.IsChecked == true,
             ShowQuickProfileHeading = showQuickProfileHeading.IsChecked == true,

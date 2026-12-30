@@ -77,14 +77,25 @@ internal static class PortableRuntimeCleanup
         PortableLabContext.ValidateNoReparsePoints(packagedFile);
         using var packaged = File.Open(packagedFile, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var handle = VerifiedFileDeletion.OpenExclusive(candidate, readContents: true);
-        if (!VerifiedFileDeletion.TryGetInfo(handle, out long length, out _) ||
-            (expectedSha256 == null && length != packaged.Length))
+        if (!VerifiedFileDeletion.TryGetInfo(handle, out long length, out _))
             return false;
+
+        // Extracting a ZIP over an old installation replaces the ownership
+        // manifest. Only a published application hash can identify a different
+        // root assembly as ours. Never load the candidate to inspect its version.
+        bool legacyApp = packaged.Length > 0 && LegacyPortableAssemblies.IsCandidate(Path.GetFileName(candidate), length);
+        if (expectedSha256 == null && length != packaged.Length && !legacyApp)
+            return false;
+
         using var leftover = new FileStream(handle, FileAccess.Read);
-        byte[] expectedHash = expectedSha256 == null
-            ? SHA256.HashData(packaged)
-            : Convert.FromHexString(expectedSha256);
-        return CryptographicOperations.FixedTimeEquals(expectedHash, SHA256.HashData(leftover)) &&
-            VerifiedFileDeletion.MarkForDeletion(handle);
+        byte[] actual = SHA256.HashData(leftover);
+        bool verified;
+        if (expectedSha256 != null)
+            verified = CryptographicOperations.FixedTimeEquals(Convert.FromHexString(expectedSha256), actual);
+        else if (legacyApp && LegacyPortableAssemblies.Matches(length, actual))
+            verified = true;
+        else
+            verified = length == packaged.Length && CryptographicOperations.FixedTimeEquals(SHA256.HashData(packaged), actual);
+        return verified && VerifiedFileDeletion.MarkForDeletion(handle);
     }
 }

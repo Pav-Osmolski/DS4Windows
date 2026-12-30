@@ -192,6 +192,61 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow("Latte", "Mocha")]
+        [DataRow("Standard", "Standard")]
+        public void LogPalettesRoundTripIndependentlyPerResolvedTheme(string light, string dark)
+        {
+            var store = new BackingStore();
+            var themes = new[] { AppThemeChoice.Light, AppThemeChoice.Dark, AppThemeChoice.Graphite,
+                AppThemeChoice.Paper, AppThemeChoice.Midnight };
+            string[] ids = { light, dark, "TokyoNight", "SolarizedLight", "Dracula" };
+            for (int i = 0; i < themes.Length; i++) store.logPalettes.Set(themes[i], ids[i]);
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            store.logPalettes.Set(AppThemeChoice.Dark, "Dracula");
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            for (int i = 0; i < themes.Length; i++)
+                Assert.AreEqual(ids[i], restored.logPalettes.Get(themes[i]));
+            Assert.IsNull(restored.logPalettes.Get(AppThemeChoice.HighContrast));
+        }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void Switch2BluetoothDiscoveryDefaultsOffAndRespectsExplicitChoices(bool enabled)
+        {
+            var serializer = new XmlSerializer(typeof(AppSettingsDTO));
+            using var legacyReader = new StringReader(appSettingsXml);
+            var legacy = (AppSettingsDTO)serializer.Deserialize(legacyReader);
+            var store = new BackingStore();
+            Assert.IsFalse(store.deviceOptions.Switch2BluetoothDiscoveryEnabled);
+            legacy.MapTo(store);
+            Assert.IsFalse(store.deviceOptions.Switch2BluetoothDiscoveryEnabled);
+            store.deviceOptions.Switch2BluetoothDiscoveryEnabled = enabled;
+            store.deviceOptions.SetManualSupport(ControllerSupportFamily.SwitchPro, !enabled);
+            store.deviceOptions.SetManualSupport(ControllerSupportFamily.JoyCon, !enabled);
+            store.deviceOptions.SetManualSupport(ControllerSupportFamily.GameCube, !enabled);
+            store.deviceOptions.AutomaticallyEnableControllerSupport = true;
+
+            var saved = new AppSettingsDTO();
+            saved.MapFrom(store);
+            using var writer = new StringWriter();
+            serializer.Serialize(writer, saved);
+            using var reader = new StringReader(writer.ToString());
+            var restored = new BackingStore();
+            ((AppSettingsDTO)serializer.Deserialize(reader)).MapTo(restored);
+            Assert.AreEqual(enabled, restored.deviceOptions.Switch2BluetoothDiscoveryEnabled);
+            Assert.AreEqual(!enabled, restored.deviceOptions.SwitchProDeviceOpts.Enabled);
+            Assert.AreEqual(!enabled, restored.deviceOptions.JoyConDeviceOpts.Enabled);
+            Assert.AreEqual(!enabled, restored.deviceOptions.GameCubeDeviceOpts.Enabled);
+        }
+
+        [TestMethod]
         [DataRow(false)]
         [DataRow(true)]
         public void GameCubeSupportDefaultsToDisabledAndRetainsSavedPreferences(bool enabled)

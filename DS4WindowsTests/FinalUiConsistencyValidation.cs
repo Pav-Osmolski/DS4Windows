@@ -88,6 +88,18 @@ internal static class FinalUiConsistencyValidation
                     Assert.AreEqual(combo.TranslatePoint(new Point(0, combo.ActualHeight / 2), card).Y,
                         control.TranslatePoint(new Point(0, control.ActualHeight / 2), card).Y, .01);
                 }
+                var mic = ThemeConsistencyValidation.Visuals(card).OfType<Image>()
+                    .Single(i => i.Name == "controllerMicrophoneIndicator");
+                var speaker = ThemeConsistencyValidation.Visuals(card).OfType<Image>()
+                    .Single(i => i.Name == "controllerSpeakerIndicator");
+                Assert.AreEqual(Visibility.Visible, speaker.Visibility);
+                Assert.IsInstanceOfType<DrawingImage>(speaker.Source);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(speaker)));
+                Assert.AreEqual(speaker.TranslatePoint(new Point(0, 9), card).Y,
+                    mic.TranslatePoint(new Point(0, 9), card).Y, .5);
+                Assert.AreEqual(Visibility.Visible, mic.Visibility);
+                Assert.IsInstanceOfType<DrawingImage>(mic.Source);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(mic)));
                 foreach (string iconName in new[] { "contStatusImg", "controllerAccessIcon" })
                 {
                     var icon = ThemeConsistencyValidation.Visuals(card).OfType<Border>().Single(b => b.Name == iconName);
@@ -96,6 +108,11 @@ internal static class FinalUiConsistencyValidation
                     Assert.IsInstanceOfType<ImageBrush>(icon.OpacityMask);
                     Assert.IsNotNull(((ImageBrush)icon.OpacityMask).ImageSource, "Render actual icon silhouettes in " + theme);
                 }
+                var connection = ThemeConsistencyValidation.Visuals(card).OfType<Border>().Single(b => b.Name == "contStatusImg");
+                Assert.IsInstanceOfType<DrawingImage>(((ImageBrush)connection.OpacityMask).ImageSource);
+                Assert.AreEqual(connection.TranslatePoint(new Point(0, 9), card).Y,
+                    mic.TranslatePoint(new Point(0, 9), card).Y, .5);
+                ControllerOverviewAudioTests.RenderMicrophoneIndicators(theme, connection, directory, images);
                 var link = ThemeConsistencyValidation.Visuals(card).OfType<CheckBox>().Single();
                 Assert.AreEqual(combo.TranslatePoint(new Point(0, combo.ActualHeight / 2), card).Y,
                     link.TranslatePoint(new Point(0, link.ActualHeight / 2), card).Y, .01, "Link profile checkbox must be centred too.");
@@ -151,7 +168,7 @@ internal static class FinalUiConsistencyValidation
         list.ItemTemplate = (DataTemplate)XamlReader.Parse(LocalizedSource.Markup(markup));
         ScrollViewer.SetCanContentScroll(list, true); VirtualizingPanel.SetIsVirtualizing(list, false);
         list.Items.Add(new { PrimaryDevice = true, CanLinkProfile = true, LinkedProfile = false, SelectedIndex = 0,
-            IdText = "DualSense", StatusSource = Global.RESOURCES_PREFIX + "/Icons/Connection/UsbDarkTheme.png",
+            ControllerDisplayName = "DualSense", IsExclusiveText = "HidHide Access", IdText = "DualSense", MicrophoneEnabled = true, MicrophoneForwarding = true, SpeakerStreaming = true, StatusSource = app.FindResource("BridgeBluetoothImage"),
             ExclusiveSource = Global.RESOURCES_PREFIX + "/Icons/Actions/KeyDarkTheme.png", ProfileListCol = new[] { new { Name = "Windows Control" } }, LightColor = Brushes.Purple,
             BatteryState = "100%", HasControllerArtwork = false, SupportsSwitch2StandaloneHoldMode = false, SupportsSwitch2Identification = false,
             JoyConLinkAction = new { Visible = false } });

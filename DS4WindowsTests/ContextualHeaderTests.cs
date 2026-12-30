@@ -68,14 +68,38 @@ public class ContextualHeaderTests
     {
         HeadlessWpfDispatcher.Invoke(() =>
         {
+            var footer = new AppFooterControl();
+            var restart = (Button)footer.FindName("restartButton");
+            int requests = 0, stops = 0;
+            footer.RestartRequested += (_, _) => requests++;
+            footer.ServiceToggleRequested += (_, _) => stops++;
+            Assert.AreEqual(Visibility.Collapsed, restart.Visibility);
+            footer.UpdateService(true);
+            footer.UpdateRestart(1);
+            ThemeConsistencyValidation.Layout(footer, 940, 38);
+            Assert.AreEqual(Visibility.Visible, restart.Visibility);
+            StringAssert.Contains(System.Windows.Automation.AutomationProperties.GetName(restart), "2");
+            restart.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.AreEqual(1, requests);
+            Assert.AreEqual(0, stops);
+            footer.ServiceButton.IsEnabled = false;
+            footer.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.DataBind);
+            Assert.IsFalse(restart.IsEnabled);
+            footer.UpdateService(false);
+            Assert.AreEqual(Visibility.Collapsed, restart.Visibility);
+
             var source = LocalizedSource.Load(Path.Combine(SourceDirectory(), "MainWindow.xaml"));
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             var markup = new XElement(source.Descendants().Single(n =>
                 (string)n.Attribute(x + "Name") == "controllerCardInfoButton").Parent!);
             foreach (var click in markup.DescendantsAndSelf().Attributes("Click").ToArray()) click.Remove();
             markup.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
+            var batteryElement = markup.Descendants().Single(n => n.Name.LocalName == "ControllerBattery");
+            XNamespace local = "clr-namespace:DS4WinWPF.DS4Forms;assembly=DS4Windows";
+            markup.SetAttributeValue(XNamespace.Xmlns + "local", local.NamespaceName);
+            batteryElement.Name = local + "ControllerBattery";
             var card = (StackPanel)XamlReader.Parse(LocalizedSource.Markup(markup));
-            card.DataContext = new { BatteryState = "100%+" };
+            card.DataContext = new { BatteryState = "100%+", BatteryIndicator = new OverviewBatteryIndicator(100, true) };
             var overview = new ControllerOverviewControl
             {
                 Height = 600,
@@ -84,7 +108,9 @@ public class ContextualHeaderTests
             var host = new StackPanel();
             host.Resources.MergedDictionaries.Add(AppThemeCatalog.Create(AppThemeChoice.Dark, highContrast: false));
             host.Resources.MergedDictionaries.Add(ShellStyles());
-            host.Children.Add(card);
+            // Preserve the right-aligned layout but give the rendered pair
+            // its own origin when saving a standalone screenshot.
+            host.Children.Add(new Border { Child = card, HorizontalAlignment = HorizontalAlignment.Left });
             host.Children.Add(overview);
             ThemeConsistencyValidation.Layout(host, 1100, 760);
             var overviewInfo = (Button)overview.FindName("overviewControllerInfoButton");
@@ -93,6 +119,43 @@ public class ContextualHeaderTests
             Assert.AreEqual(30d, overviewInfo.ActualHeight, .1);
             Assert.AreEqual(overviewInfo.ActualHeight, cardInfo.ActualHeight, .1);
             Assert.AreEqual(cardInfo.ActualHeight, battery.ActualHeight, .1);
+            var value = (ControllerBattery)card.FindName("controllerCardBatteryValue");
+            var label = (TextBlock)((StackPanel)((Viewbox)battery.Child).Child).Children[0];
+            var icon = ThemeConsistencyValidation.Visuals(value).OfType<Viewbox>().Single();
+            var percent = (TextBlock)value.FindName("batteryText");
+            var fill = (Border)value.FindName("batteryFill");
+            double Midpoint(FrameworkElement child) => child.TranslatePoint(new Point(0, child.ActualHeight / 2), battery).Y;
+            foreach (var theme in Themes)
+            {
+                host.Resources.MergedDictionaries[0] = AppThemeCatalog.Create(theme, highContrast: false);
+                foreach (string text in new[] { "0%", "8%", "20%", "62%", "100%", "0%+", "9%+", "50%+", "100%+" })
+                {
+                    int level = int.Parse(text.TrimEnd('+', '%'));
+                    card.DataContext = new { BatteryState = text, BatteryIndicator = new OverviewBatteryIndicator(level, text.EndsWith('+')) };
+                    card.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.DataBind);
+                    ThemeConsistencyValidation.Layout(host, 1100, 760);
+                    if (level == 62 && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
+                        Save(battery, $"controller-battery-{theme}", 2);
+                    if (text == "100%+" && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
+                        Save(card, $"controller-card-{theme}", 2);
+                    Assert.AreEqual(cardInfo.ActualWidth, battery.ActualWidth, .01);
+                    Assert.AreEqual(cardInfo.TranslatePoint(new Point(), card).X,
+                        battery.TranslatePoint(new Point(), card).X, .01);
+                    Assert.IsTrue(label.TranslatePoint(new Point(), battery).X >= battery.Padding.Left);
+                    Assert.IsTrue(percent.TranslatePoint(new Point(percent.ActualWidth, 0), battery).X
+                        <= battery.ActualWidth - battery.Padding.Right);
+                    Assert.AreEqual(text, percent.Text);
+                    Assert.AreEqual(text.EndsWith('+') ? Visibility.Visible : Visibility.Collapsed,
+                        ((Grid)value.FindName("chargingIndicator")).Visibility);
+                    Assert.AreEqual(level / 100d, ((ScaleTransform)fill.RenderTransform).ScaleX, .001);
+                    Assert.IsTrue(label.TranslatePoint(new Point(label.ActualWidth, 0), battery).X <
+                        icon.TranslatePoint(new Point(), battery).X);
+                    Assert.IsTrue(icon.TranslatePoint(new Point(icon.ActualWidth, 0), battery).X <
+                        percent.TranslatePoint(new Point(), battery).X);
+                    foreach (var child in new FrameworkElement[] { label, icon, percent })
+                        Assert.AreEqual(battery.ActualHeight / 2, Midpoint(child), 1, $"{theme} {level}%");
+                }
+            }
         });
     }
 
