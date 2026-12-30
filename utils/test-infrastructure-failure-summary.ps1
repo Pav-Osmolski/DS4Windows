@@ -177,7 +177,7 @@ foreach ($case in $cases.GetEnumerator()) {
 Assert-Summary (Invoke-Summary (Invocation $runId 'Setup could not finish: USBIP files are present, but their installed version cannot be determined.')) `
     (Invoke-Summary (Invocation $runId "Setup could not finish: $($cases.UsbipIdentity)")) 'Unknown versions also require identity guidance.'
 $steps = [ordered]@{
-    ViiperStage = '1 of 4 - Installing VIIPER 0.1.25'
+    ViiperStage = '1 of 4 - Installing VIIPER 0.1.26'
     UsbipStage = '2 of 4 - Checking usbip-win2 0.9.8.1'
     LaunchStage = '3 of 4 - Verifying launch policy'
     VerifyStage = '4 of 4 - Verifying runtime readiness'
