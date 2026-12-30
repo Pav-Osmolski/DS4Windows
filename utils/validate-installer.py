@@ -99,11 +99,22 @@ def validate_named_xaml_resources(source_root: Path) -> None:
 
     WPF can defer some StaticResource failures until a view is constructed,
     which previously allowed a clean install to succeed and then crash on the
-    first MainWindow load. The application uses named resources globally, so
-    every named reference must have a source declaration somewhere in the
-    compiled XAML tree. Type-key expressions are resolved by WPF and are not
-    named-resource references.
+    first MainWindow load. Static references require XAML declarations. The
+    Log also uses dynamic keys assigned to its ListView by LogPalette.
+    Type-key expressions are resolved by WPF.
     """
+    forms = source_root / "DS4Windows" / "DS4Forms"
+    palette = forms / "Themes" / "LogPalette.cs"
+    log_views = {forms / "MainWindow.xaml", forms / "Themes" / "BridgeShellStyles.xaml"}
+    log_keys: set[str] = set()
+    if palette.is_file():
+        code = palette.read_text(encoding="utf-8-sig")
+        log_keys.update(re.findall(r'^\s*list\.Resources\["(Log\w+)"\]\s*=', code, re.M))
+        # The five severity and timestamp brushes are assigned in a loop.
+        text_keys = re.search(r'^\s*private static readonly string\[\] TextKeys\s*=\s*\{([^}]+)\}', code, re.M)
+        if text_keys and re.search(r'^\s*list\.Resources\[TextKeys\[i\]\]\s*=', code, re.M):
+            log_keys.update(re.findall(r'"(Log\w+)"', text_keys[1]))
+
     declared: set[str] = set()
     referenced: dict[str, set[str]] = {}
     xaml_files = sorted((source_root / "DS4Windows").rglob("*.xaml"))
@@ -115,6 +126,8 @@ def validate_named_xaml_resources(source_root: Path) -> None:
                 rf"\{{{resource_kind}\s+([^}}\s,]+)", source
             ):
                 if key.startswith("{"):
+                    continue
+                if resource_kind == "DynamicResource" and path in log_views and key in log_keys:
                     continue
                 referenced.setdefault(key, set()).add(
                     path.relative_to(source_root).as_posix()

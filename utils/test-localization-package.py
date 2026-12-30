@@ -43,6 +43,35 @@ VALIDATOR = importlib.util.module_from_spec(VALIDATOR_SPEC)
 VALIDATOR_SPEC.loader.exec_module(VALIDATOR)
 
 
+class NamedResourceTests(unittest.TestCase):
+    def test_application_resources_resolve_including_log_palettes(self):
+        VALIDATOR.validate_named_xaml_resources(REPOSITORY)
+
+    def test_log_keys_require_dynamic_binding_and_a_palette_assignment(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            forms = root / "DS4Windows" / "DS4Forms"
+            (forms / "Themes").mkdir(parents=True)
+            palette = forms / "Themes" / "LogPalette.cs"
+            palette.write_text('list.Resources["LogHoverBrush"] = hover;', encoding="utf-8")
+            view = forms / "MainWindow.xaml"
+            view.write_text("{DynamicResource LogHoverBrush}", encoding="utf-8")
+            VALIDATOR.validate_named_xaml_resources(root)
+            for reference in ("{StaticResource LogHoverBrush}", "{DynamicResource LogHoverTypo}"):
+                view.write_text(reference, encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, "LogHover"):
+                    VALIDATOR.validate_named_xaml_resources(root)
+            view.write_text("{DynamicResource LogHoverBrush}", encoding="utf-8")
+            other = forms / "Other.xaml"
+            other.write_text(view.read_text(encoding="utf-8"), encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "Other.xaml"):
+                VALIDATOR.validate_named_xaml_resources(root)
+            other.unlink()
+            palette.write_text('// list.Resources["LogHoverBrush"] = hover;', encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "LogHoverBrush"):
+                VALIDATOR.validate_named_xaml_resources(root)
+
+
 class LocalizationPackageTests(unittest.TestCase):
     def test_directinput_preview_uses_release_lang_layout_and_preserves_matched_backend(self):
         with tempfile.TemporaryDirectory(prefix="ds4w-preview-localization-") as temporary:
