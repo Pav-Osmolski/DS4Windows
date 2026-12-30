@@ -71,7 +71,7 @@ For a routine update, back up profiles and settings, then use **Settings → Upd
 If you update manually, close games, DS4Windows and VIIPER first.
 
 - **Installed.** Run the new release’s Setup EXE. It keeps your profiles and settings.
-- **Portable.** Extract the complete new ZIP over the packaged files in the current portable folder. Keep your profiles, settings and `portable-data`. Leave the replacement app, dependency and backend files in place.
+- **Portable.** Extract the complete new ZIP over the packaged files in the current portable folder. Keep your profiles, settings and `portable-data`. Leave the replacement app, dependency and backend files in place. On the next launch, DS4Windows removes a leftover `DS4Windows.dll` beside the EXE if it matches the current copy or a verified portable release from before 5.0.81. It keeps the active `Runtime/DS4Windows.dll` and leaves unrecognised copies alone.
 
 Settings may be in `%APPDATA%\DS4Windows` or beside the application. Check both before removing an old portable folder. If a portable update reports an interrupted transaction, follow the recovery steps and keep the journal named in the error. [Portable update recovery](troubleshooting.md#a-portable-update-reports-an-interrupted-transaction)
 

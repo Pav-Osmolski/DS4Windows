@@ -62,6 +62,43 @@ public sealed class PortableRuntimeCleanupTests
         Assert.IsTrue(File.Exists(legacy));
     }
 
+    [TestMethod]
+    public void RecognisesPublishedRootAssembliesEvenWhenTwoReleasesHaveTheSameSize()
+    {
+        // Portable 5.0.47 and 5.0.48 have the same length but different content.
+        const int size = 17599488;
+        var first = Convert.FromHexString("CDF7BC04D35F8FD9F08483289BA9D1C61E61D8029D7F164828D22129FE6DA247");
+        var second = Convert.FromHexString("42AB97CEFA6D4E86AD0CECB2D77141FC5141365A772CEEAE31A9750EBBD67433");
+        Assert.IsTrue(LegacyPortableAssemblies.IsCandidate("ds4windows.DLL", size));
+        Assert.IsFalse(LegacyPortableAssemblies.IsCandidate("Other.dll", size));
+        Assert.IsTrue(LegacyPortableAssemblies.Matches(size, first));
+        Assert.IsTrue(LegacyPortableAssemblies.Matches(size, second));
+        Assert.IsFalse(LegacyPortableAssemblies.Matches(size + 1, first));
+        first[0] ^= 1;
+        Assert.IsFalse(LegacyPortableAssemblies.Matches(size, first));
+    }
+
+    [TestMethod]
+    public void KeepsUnrecognisedApplicationOfPublishedSizeAndRemovesAnExactDuplicate()
+    {
+        using var fixture = new Fixture();
+        const string name = "DS4Windows.dll";
+        fixture.WriteManifest(@"Runtime\DS4Windows.dll");
+        fixture.WritePair(name, "current assembly", "unrecognised");
+        string root = Path.Combine(fixture.Root, name);
+        string runtime = Path.Combine(fixture.Runtime, name);
+        using (var file = File.OpenWrite(root))
+            file.SetLength(18078720); // 5.0.80
+        Assert.IsTrue(LegacyPortableAssemblies.IsCandidate(name, new FileInfo(root).Length));
+        Assert.AreEqual(0, PortableRuntimeCleanup.RemoveLeftovers(fixture.Root, fixture.Runtime));
+        Assert.IsTrue(File.Exists(root));
+        File.Copy(runtime, root, overwrite: true);
+        Assert.AreEqual(1, PortableRuntimeCleanup.RemoveLeftovers(fixture.Root, fixture.Runtime));
+        Assert.IsFalse(File.Exists(root));
+        Assert.AreEqual("current assembly", File.ReadAllText(runtime));
+        Assert.AreEqual(0, PortableRuntimeCleanup.RemoveLeftovers(fixture.Root, fixture.Runtime));
+    }
+
     private sealed class Fixture : IDisposable
     {
         internal string Root { get; } = Directory.CreateTempSubdirectory("ds4w-runtime-test-").FullName;
