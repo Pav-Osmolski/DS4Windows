@@ -27,7 +27,6 @@ internal sealed class ProfileBrowserViews
         this.list = list; this.header = header;
         tilesPanel = list.ItemsPanel; tilesTemplate = list.ItemTemplate; tilesStyle = list.ItemContainerStyle;
         rowsStyle = new Style(typeof(ListBoxItem), tilesStyle);
-        rowsStyle.Setters.Add(new Setter(FrameworkElement.WidthProperty, double.NaN));
         rowsStyle.Setters.Add(new Setter(FrameworkElement.HeightProperty, 60.0));
         rowsStyle.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(6)));
         rowsPanel = new ItemsPanelTemplate(new FrameworkElementFactory(typeof(StackPanel)));

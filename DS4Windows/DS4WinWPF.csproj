@@ -22,10 +22,10 @@
 		     a SustainedLowLatency lease in the process. -->
 		<ServerGarbageCollection>false</ServerGarbageCollection>
 		<ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
-		<AssemblyVersion>5.0.123.0</AssemblyVersion>
-		<FileVersion>5.0.123.0</FileVersion>
-		<Version>5.0.123</Version>
-		<InformationalVersion>5.0.123</InformationalVersion>
+		<AssemblyVersion>5.0.124.0</AssemblyVersion>
+		<FileVersion>5.0.124.0</FileVersion>
+		<Version>5.0.124</Version>
+		<InformationalVersion>5.0.124</InformationalVersion>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
 		<Platform Condition=" '$(Platform)' == '' ">x64</Platform>

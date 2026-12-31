@@ -19,7 +19,7 @@
         <local:ControlIndexCheck x:Key="controlIndexCheck" />
         <local:ResourcePaths x:Key="resourcesPaths" />
         <ItemsPanelTemplate x:Key="MappingTilesPanel">
-            <local:MappingTilePanel />
+            <local:UniformTilePanel />
         </ItemsPanelTemplate>
         <!-- RGB sliders share the application slider geometry and interaction states. -->
         <Style x:Key="ProfileRgbSliderStyle" TargetType="Slider" BasedOn="{StaticResource AppSliderStyle}">

@@ -19,7 +19,7 @@
         </StackPanel.Style>
         <Viewbox Width="20" Height="{Binding FontSize, ElementName=batteryText}"
                  Margin="0,0,6,0" VerticalAlignment="Center" FlowDirection="LeftToRight">
-            <Grid Width="23" Height="14">
+            <Grid Width="23" Height="14" Background="Transparent">
                 <Border x:Name="batteryFill" Width="14" Height="8" CornerRadius="1"
                         Margin="3,3,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
                     <Border.RenderTransform>
@@ -65,7 +65,7 @@
             <TextBlock Text="100%+" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"
                        Visibility="Hidden" IsHitTestVisible="False" />
             <TextBlock x:Name="batteryText" AutomationProperties.HelpText="{Binding ToolTip, RelativeSource={RelativeSource AncestorType=StackPanel}}" Text="{Binding DisplayText, ElementName=batteryRoot}"
-                       FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"
+                       FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Left"
                        Foreground="{DynamicResource SuccessColor}" />
         </Grid>
     </StackPanel>

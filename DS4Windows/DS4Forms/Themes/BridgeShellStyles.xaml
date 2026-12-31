@@ -976,6 +976,56 @@
         </Setter>
     </Style>
 
+    <Style x:Key="SidebarLogoFocusVisual" TargetType="Control">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Rectangle Margin="-3" RadiusX="9" RadiusY="9" Stroke="{DynamicResource AccentColor}"
+                               StrokeThickness="1.5" SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SidebarLogoButtonStyle" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SidebarLogoFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="LogoSurface" Background="Transparent">
+                        <VisualStateManager.CustomVisualStateManager>
+                            <theme:DisclosureVisualStateManager />
+                        </VisualStateManager.CustomVisualStateManager>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition GeneratedDuration="{x:Static theme:DisclosureVisualStateManager.HoverDuration}" />
+                                </VisualStateGroup.Transitions>
+                                <VisualState x:Name="Normal">
+                                    <Storyboard><DoubleAnimation Storyboard.TargetName="LogoSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" /></Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard><DoubleAnimation Storyboard.TargetName="LogoSurface" Storyboard.TargetProperty="Opacity" To="0.88" Duration="0" /></Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard><DoubleAnimation Storyboard.TargetName="LogoSurface" Storyboard.TargetProperty="Opacity" To="0.76" Duration="0" /></Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!-- The editor fades out the main sidebar. Its shortcut must also leave the tab order. -->
+            <DataTrigger Binding="{Binding ProfileEditorMode}" Value="True">
+                <Setter Property="IsEnabled" Value="False" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="BridgeMainTabControlStyle" TargetType="TabControl">
         <Setter Property="TabStripPlacement" Value="Left" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource BridgeNavigationTabItemStyle}" />
@@ -1025,11 +1075,17 @@
                                 </Border.Style>
                                 <local:SidebarPanel Margin="18,18,18,14">
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="60" HorizontalAlignment="Center" Margin="0,0,0,20">
-                                        <Image x:Name="SidebarBrandIconImage" Width="44" Height="44" Margin="0,0,4,0" VerticalAlignment="Center"
-                                               Source="{DynamicResource SidebarBrandIcon}"
-                                               Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
-                                               UseLayoutRounding="True" SnapsToDevicePixels="True"
-                                               AutomationProperties.Name="DS4Windows sidebar icon" />
+                                        <Button x:Name="SidebarAboutButton" Style="{StaticResource SidebarLogoButtonStyle}"
+                                                Width="44" Height="44" Margin="0,0,4,0" VerticalAlignment="Center"
+                                                Command="{x:Static local:SidebarPanel.AboutCommand}"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                AutomationProperties.AutomationId="SidebarAboutButton"
+                                                AutomationProperties.Name="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
+                                                ToolTip="{Binding Command.Text, RelativeSource={RelativeSource Self}}">
+                                            <Image x:Name="SidebarBrandIconImage" Source="{DynamicResource SidebarBrandIcon}"
+                                                   Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                                                   UseLayoutRounding="True" SnapsToDevicePixels="True" />
+                                        </Button>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="DS4Windows" FontSize="17" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource ForegroundColor}" />
