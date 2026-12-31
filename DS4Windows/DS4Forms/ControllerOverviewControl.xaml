@@ -585,7 +585,11 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
+                                <!-- Measure a normal reading with the same font and DPI as the live value. -->
+                                <TextBlock x:Name="overviewRateSample" Text="0.00 ms · 000 Hz" Visibility="Hidden" IsHitTestVisible="False"
+                                           HorizontalAlignment="Left" Typography.NumeralAlignment="Tabular" Style="{StaticResource OverviewFactValueStyle}" />
                                 <local:OverviewFactsPanel x:Name="overviewFactsPanel" Margin="0,0,12,0" VerticalAlignment="Bottom"
+                                                          RateTextWidth="{Binding ActualWidth, ElementName=overviewRateSample}"
                                                           MinHeight="{DynamicResource ControllerInfoButtonHeight}">
                                     <DockPanel Style="{StaticResource OverviewFactStyle}"
                                                AutomationProperties.Name="{lex:Loc Strings:UI_639A40E82B9A96F0}" ToolTip="{lex:Loc Strings:OverviewConnectionHelp}">

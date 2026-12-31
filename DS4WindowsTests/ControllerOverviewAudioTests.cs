@@ -1428,6 +1428,8 @@ public sealed class ControllerOverviewAudioTests
             Assert.AreEqual(width, card.ActualWidth, 0.1);
             if (width > 840)
                 Assert.AreEqual(23, Bounds(rate).Left - Bounds(connection).Right, 0.51, "Keep full gaps while the row fits.");
+            var access = (DockPanel)facts.Children[2];
+            var output = (DockPanel)facts.Children[3];
             var anchors = fixedElements.Where(e => e != rate).Select(Bounds).ToArray();
             var rateOrigin = Bounds(rate).TopLeft;
             var readingOrigin = Bounds(reading).TopLeft;
@@ -1443,6 +1445,12 @@ public sealed class ControllerOverviewAudioTests
                     $"Changing to {interval} ms must not move the header at {width}.");
                 Assert.AreEqual(readingOrigin, Bounds(reading).TopLeft);
                 Assert.AreEqual(reading.Text.Trim(), reading.Text);
+                if (width > 840 && interval is 1.86 or 1.001 or 4)
+                {
+                    double gap = Bounds(rate).Left - Bounds(connection).Right;
+                    Assert.AreEqual(gap, Bounds(access).Left - Bounds(rate).Right, 0.51, "No extra space after the input rate.");
+                    Assert.AreEqual(gap, Bounds(output).Left - Bounds(access).Right, 0.51, "All three gaps should match.");
+                }
                 natural.FontSize = reading.FontSize;
                 natural.Text = reading.Text;
                 natural.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));

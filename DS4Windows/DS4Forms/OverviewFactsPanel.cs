@@ -10,9 +10,22 @@ public sealed class OverviewFactsPanel : Panel
     private const double MinimumGap = 8;
     private const double NormalGap = 23;
     private const double FirstRowHeight = 32;
-    private const double RateWidth = 121; // Icon and space for 0.00 ms · 0000 Hz or 00.00 ms · 000 Hz.
     private const int RateIndex = 1;
+    private const double IconAndGap = 15 + 8;
+    private const double ExtraDigit = 8;
     private bool twoRows;
+
+    public static readonly DependencyProperty RateTextWidthProperty = DependencyProperty.Register(
+        nameof(RateTextWidth), typeof(double), typeof(OverviewFactsPanel),
+        new FrameworkPropertyMetadata(0d, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+    public double RateTextWidth
+    {
+        get => (double)GetValue(RateTextWidthProperty);
+        set => SetValue(RateTextWidthProperty, value);
+    }
+
+    private double RateWidth => IconAndGap + RateTextWidth;
 
     public bool TwoRows
     {
@@ -40,7 +53,7 @@ public sealed class OverviewFactsPanel : Panel
                 double split = ColumnSplit(availableSize.Width);
                 limit = visible % 2 == 0 ? split - MinimumGap : availableSize.Width - split;
             }
-            if (i == RateIndex) limit = Math.Min(limit, RateWidth);
+            if (i == RateIndex) limit = Math.Min(limit, RateWidth + ExtraDigit);
             item.Measure(new Size(Math.Max(0, limit), double.PositiveInfinity));
             height = Math.Max(height, item.DesiredSize.Height);
             width += SlotWidth(i) + MinimumGap;
@@ -50,13 +63,13 @@ public sealed class OverviewFactsPanel : Panel
             height + (TwoRows ? FirstRowHeight : 0));
     }
 
-    // The rate slot stays fixed even for '--'. The tooltip belongs to the smaller
-    // left-aligned child, so none of the reserved space responds to the pointer.
+    // Always advance by the normal reading, even for '--'. A fourth Hz digit
+    // can use part of the following gap without moving the access icon.
     private double SlotWidth(int index) => index == RateIndex ? RateWidth : InternalChildren[index].DesiredSize.Width;
 
     private double ColumnSplit(double width) => InternalChildren[RateIndex].Visibility == Visibility.Collapsed
         ? width / 2
-        : Math.Clamp(width - RateWidth, width * 0.4, width / 2);
+        : Math.Clamp(width - RateWidth - ExtraDigit, width * 0.4, width / 2);
 
     protected override Size ArrangeOverride(Size finalSize)
     {
@@ -86,9 +99,8 @@ public sealed class OverviewFactsPanel : Panel
             }
             else
             {
-                double width = Math.Max(0, Math.Min(SlotWidth(i), finalSize.Width - left));
-                item.Arrange(new Rect(left, 0, width, finalSize.Height));
-                left += width + gap;
+                item.Arrange(new Rect(left, 0, item.DesiredSize.Width, finalSize.Height));
+                left += SlotWidth(i) + gap;
             }
             visible++;
         }
