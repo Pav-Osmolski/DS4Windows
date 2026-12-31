@@ -783,7 +783,8 @@ public sealed class ControllerOverviewAudioTests
                 hoverBadge.SetValue(hoverKey, true);
                 Assert.IsTrue(VisualStateManager.GoToState(hoverBadge, "MouseOver", false));
                 var hoverArrowFrame = (FrameworkElement)hoverBadge.Template.FindName("ArrowFrame", hoverBadge);
-                var arrow = ThemeConsistencyValidation.Visuals(hoverArrowFrame).OfType<System.Windows.Shapes.Path>().Single();
+                var arrow = ThemeConsistencyValidation.Visuals(hoverArrowFrame).OfType<System.Windows.Shapes.Path>()
+                    .Single(path => path.Visibility == Visibility.Visible);
                 Assert.AreEqual(textColour, ((SolidColorBrush)arrow.Stroke).Color, "Keep the arrow's status colour on hover.");
                 hoverBadge.SetValue(hoverKey, false);
                 Assert.IsTrue(VisualStateManager.GoToState(hoverBadge, "Normal", false));
@@ -1238,10 +1239,41 @@ public sealed class ControllerOverviewAudioTests
         var rotation = (RotateTransform)frame.RenderTransform;
         Assert.IsNotNull(picker.FocusVisualStyle);
         Assert.AreSame(((ToggleButton)overview.FindName("controllerStatusButton")).Template, toggle.Template);
+        static Duration Transition(Control item, string group)
+        {
+            var root = (FrameworkElement)VisualTreeHelper.GetChild(item, 0);
+            return VisualStateManager.GetVisualStateGroups(root).Cast<VisualStateGroup>()
+                .Single(g => g.Name == group).Transitions.Cast<VisualTransition>().Single().GeneratedDuration;
+        }
+        var standard = (ComboBox)overview.FindName("outputControllerCombo");
+        standard.ApplyTemplate();
+        Assert.AreEqual(Transition(standard, "HoverStates"), Transition(toggle, "CommonStates"));
+        Assert.AreEqual(Transition(standard, "OpenStates"), Transition(toggle, "CheckStates"));
+        var hoverArrow = (System.Windows.Shapes.Path)toggle.Template.FindName("ActiveArrow", toggle);
+        var openArrow = (System.Windows.Shapes.Path)toggle.Template.FindName("OpenArrow", toggle);
+        Assert.AreEqual(Visibility.Visible, hoverArrow.Visibility);
+        Assert.AreEqual(Visibility.Visible, openArrow.Visibility);
+        Assert.AreEqual(toggle.FindResource("AccentColor"), hoverArrow.Stroke);
+        Assert.AreEqual(0d, hoverArrow.Opacity, 0.01);
+        var original = toggle.Foreground;
+        var hoverKey = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey",
+            BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
+        foreach (bool hovering in new[] { true, false })
+        {
+            toggle.SetValue(hoverKey, hovering);
+            Assert.IsTrue(VisualStateManager.GoToState(toggle, hovering ? "MouseOver" : "Normal", true));
+            Assert.AreSame(original, toggle.Foreground, "Do not swap the base arrow colour on hover.");
+            var target = hovering ? 1d : 0d;
+            var watch = Stopwatch.StartNew();
+            while (Math.Abs(hoverArrow.Opacity - target) > 0.01 && watch.Elapsed < TimeSpan.FromSeconds(2))
+                DisclosureAnimationTests.Pump(15);
+            Assert.AreEqual(target, hoverArrow.Opacity, 0.01);
+        }
         void ChooseSecondProfile()
         {
             toggle.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
             WaitForStatusArrow(rotation, 180);
+            Assert.AreEqual(1d, openArrow.Opacity, 0.01);
             Assert.IsTrue(picker.IsDropDownOpen && popup.IsOpen);
             Assert.IsFalse(ToolTipService.GetIsEnabled(area));
             Assert.AreEqual(0, picker.SelectedIndex);
@@ -1258,6 +1290,7 @@ public sealed class ControllerOverviewAudioTests
         picker.RaiseEvent(escape);
         ClosePicker(1);
         WaitForStatusArrow(rotation, 0);
+        Assert.AreEqual(0d, openArrow.Opacity, 0.01);
         Assert.HasCount(0, requests, "Escape must discard the pending profile.");
         Assert.AreEqual(0, model.SelectedController.SelectedIndex);
         Assert.IsNotNull(picker.GetBindingExpression(Selector.SelectedIndexProperty));

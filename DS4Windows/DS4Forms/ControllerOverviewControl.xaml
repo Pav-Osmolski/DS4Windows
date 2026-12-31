@@ -20,6 +20,13 @@
              during first-run XAML construction. -->
         <xctk:InverseBoolConverter x:Key="InverseBoolConverter" />
 
+        <Style x:Key="OverviewChevronStyle" TargetType="Path">
+            <Setter Property="Data" Value="M 4,6.25 L 8.5,10.75 L 13,6.25" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+        </Style>
         <Style x:Key="OverviewStatusBadgeStyle" TargetType="ToggleButton">
             <Setter Property="Background" Value="{DynamicResource RaisedBackgroundColor}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
@@ -37,15 +44,40 @@
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:0.11" /></VisualStateGroup.Transitions>
-                                    <VisualState x:Name="Normal"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="MouseOver"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="Pressed"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" /></Storyboard></VisualState>
+                                    <VisualState x:Name="Normal">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
                                     <VisualState x:Name="Disabled" />
                                 </VisualStateGroup>
                                 <VisualStateGroup x:Name="CheckStates">
                                     <VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:0.12" /></VisualStateGroup.Transitions>
-                                    <VisualState x:Name="Unchecked"><Storyboard><DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="Checked"><Storyboard><DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0" /></Storyboard></VisualState>
+                                    <VisualState x:Name="Unchecked">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="OpenArrow" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Checked">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="OpenArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
                             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" />
@@ -55,13 +87,21 @@
                                 <ContentPresenter VerticalAlignment="Center" />
                                 <Grid x:Name="ArrowFrame" Grid.Column="1" Width="17" Height="17" Margin="4,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                                     <Grid.RenderTransform><RotateTransform /></Grid.RenderTransform>
-                                    <Path Data="M 4,6.25 L 8.5,10.75 L 13,6.25" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                    <Path Style="{StaticResource OverviewChevronStyle}" Stroke="{TemplateBinding Foreground}" />
+                                    <!-- Match AppInsetComboBoxStyle's independent hover and open fades.
+                                         Only the inline picker uses these accent layers. -->
+                                    <Path x:Name="ActiveArrow" Style="{StaticResource OverviewChevronStyle}" Stroke="{DynamicResource AccentColor}"
+                                          Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
+                                    <Path x:Name="OpenArrow" Style="{StaticResource OverviewChevronStyle}" Stroke="{DynamicResource AccentColor}"
+                                          Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
                                 </Grid>
                             </Grid>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="BorderThickness" Value="0">
                                 <Setter TargetName="HoverSurface" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="ActiveArrow" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="OpenArrow" Property="Visibility" Value="Visible" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -78,14 +118,6 @@
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
             <Setter Property="Cursor" Value="Hand" />
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
-                </Trigger>
-                <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
-                </Trigger>
-            </Style.Triggers>
         </Style>
         <Style x:Key="OverviewProfilePickerStyle" TargetType="ComboBox">
             <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
