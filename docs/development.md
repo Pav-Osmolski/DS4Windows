@@ -66,6 +66,15 @@ from a newer runtime alone.
 
 ## Publish and package
 
+For self-contained Windows x64 publishing, install PowerShell 7.6 or later,
+the Visual Studio C++ x64 build tools and Windows SDK 10.0.19041 or later.
+The native startup host in `utils/StartupHost` checks whether Windows can run
+the bundled .NET runtime with the current process policy. It copies icon,
+version and manifest resources from the SDK host before signing. Keep the
+desktop and both installer launchers CET-compatible. The two single-file
+Setup payloads are signed first when signing is configured, then pinned by
+their respective launchers. Rebuild the bundle whenever either file changes.
+
 Restore the application's declared runtime graph without overriding it with `-r`,
 then publish x64 with `--no-restore`. This preserves the reviewed x64/x86 lock
 graph instead of rewriting it to a single runtime identifier.

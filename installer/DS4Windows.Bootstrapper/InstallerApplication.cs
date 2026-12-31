@@ -60,6 +60,9 @@ namespace DS4Windows.Bootstrapper
                 try
                 {
                     HookEvents();
+                    engine.Log(LogLevel.Standard, Environment.GetEnvironmentVariable("DS4W_NATIVE_STARTUP") == "legacy-context"
+                        ? "Setup compatibility mode active. Windows 10 lacks the .NET shadow stack context API."
+                        : "Setup used the default Windows shadow stack policy.");
                     if ((command.CommandLine ?? "").Contains(Installation.StartupSetupRecovery.ResumeArgument,
                             StringComparison.Ordinal))
                     {

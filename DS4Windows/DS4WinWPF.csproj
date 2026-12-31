@@ -78,7 +78,7 @@
 		<None Remove="libs\x86\**" Condition="'$(Platform)' != 'x86'" />
 	</ItemGroup>
 
-	<!-- Bind the normal Windows apphost to the self-contained runtime directory. -->
+	<!-- Preserve SDK resources. The packaged Windows x64 host checks runtime compatibility before .NET. -->
 	<Target Name="OrganizeSelfContainedPublish" AfterTargets="ComputeFilesToPublish"
 		Condition="'$(SelfContained)' == 'true' and '$(RuntimeIdentifier)' != '' and '$(UseAppHost)' == 'true' and '$(PublishSingleFile)' != 'true'">
 		<PropertyGroup>
@@ -93,6 +93,8 @@
 			Retries="$(CopyRetryCount)"
 			RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
 			DisableCetCompat="$(_DisableCetCompat)" />
+		<Exec Condition="'$(RuntimeIdentifier)' == 'win-x64'"
+			Command="pwsh.exe -NoProfile -File &quot;$(MSBuildProjectDirectory)\..\utils\StartupHost\Build.ps1&quot; -Kind Desktop -Resources &quot;$(_PackagedAppHost)&quot; -Destination &quot;$(_PackagedAppHost)&quot;" />
 		<ItemGroup>
 			<_PackageRuntimeFile Include="@(ResolvedFileToPublish)"
 				Condition="$([System.IO.Path]::GetFileName('%(ResolvedFileToPublish.RelativePath)')) == '%(ResolvedFileToPublish.RelativePath)' and

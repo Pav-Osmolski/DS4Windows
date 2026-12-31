@@ -35,12 +35,14 @@ namespace DS4Windows.SetupActions
         [STAThread]
         private static int Main(string[] args)
         {
-            bool conflictRecovery = string.Equals(Path.GetFileName(Environment.ProcessPath),
-                "DS4Windows.ConflictRecovery.exe", StringComparison.OrdinalIgnoreCase);
+            bool conflictRecovery = ControllerStartupConflicts.IsRecoveryHelper(Environment.ProcessPath);
             CorrelationId = NormalizeCorrelationId(
                 ReadArgument(args, "--correlation-id"));
             WriteFallbackLog("=== DS4Windows setup invocation " +
                 CorrelationId + " started ===");
+            WriteFallbackLog(Environment.GetEnvironmentVariable("DS4W_NATIVE_STARTUP") == "legacy-context"
+                ? "Helper compatibility mode active. Windows 10 lacks the .NET shadow stack context API."
+                : "Helper used the default Windows shadow stack policy.");
             try
             {
                 var action = args.FirstOrDefault()?.Trim().ToLowerInvariant() ?? (conflictRecovery ? "restore-conflicts" : "install");

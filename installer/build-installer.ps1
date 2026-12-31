@@ -172,6 +172,22 @@ function Invoke-WixBurn(
     }
 }
 
+function Get-SetupActionsCacheHash([string]$setupActions) {
+    # Burn caches the host and managed executable together. A change to
+    # either signed file must invalidate every action's previous cache.
+    $managed = [IO.Path]::ChangeExtension($setupActions, 'Managed.exe')
+    $hostHash = (Get-FileHash -LiteralPath $setupActions -Algorithm SHA256).Hash
+    $managedHash = (Get-FileHash -LiteralPath $managed -Algorithm SHA256).Hash
+    $pair = [Text.Encoding]::ASCII.GetBytes($hostHash + $managedHash)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash($pair)).Replace('-', '')
+    }
+    finally {
+        $sha.Dispose()
+    }
+}
+
 function Assert-BurnBundleIntegrity(
         [string]$wixExecutable,
         [string]$bundlePath,
@@ -199,15 +215,40 @@ function Assert-BurnBundleIntegrity(
     $attachedRoot = Join-Path $extractRoot 'WixAttachedContainer'
     $extractedMsi = Join-Path $attachedRoot (
         Split-Path -Leaf $expectedMsiPath)
-    $extractedSetupActions = Join-Path $attachedRoot `
-        'DS4Windows.SetupActions.Preflight.exe'
-    $extractedBootstrapper = Join-Path $bootstrapperRoot `
-        'DS4Windows.Bootstrapper.exe'
     $requiredPairs = @(
         @($extractedMsi, $expectedMsiPath),
-        @($extractedSetupActions, $expectedSetupActionsPath),
-        @($extractedBootstrapper, $expectedBootstrapperPath)
+        @((Join-Path $bootstrapperRoot 'DS4Windows.Bootstrapper.exe'), $expectedBootstrapperPath),
+        @((Join-Path $bootstrapperRoot 'DS4Windows.Bootstrapper.Managed.exe'),
+            [IO.Path]::ChangeExtension($expectedBootstrapperPath, 'Managed.exe')),
+        @((Join-Path $attachedRoot 'DS4Windows.SetupActions.Managed.exe'),
+            [IO.Path]::ChangeExtension($expectedSetupActionsPath, 'Managed.exe'))
     )
+
+    # Extracting a shared payload does not prove that Burn will cache it
+    # alongside every renamed host, especially for offline uninstall.
+    $manifestPath = Join-Path $bootstrapperRoot 'manifest.xml'
+    $manifest = ([xml](Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8)).BurnManifest
+    $managed = @($manifest.Payload | Where-Object Id -eq 'SetupActionsManagedExe')
+    if ($managed.Count -ne 1 -or $managed[0].FilePath -ne 'DS4Windows.SetupActions.Managed.exe' -or
+        $managed[0].Packaging -ne 'embedded' -or $managed[0].GetAttribute('LayoutOnly') -eq 'yes') {
+        throw 'The managed setup helper must be an embedded package payload.'
+    }
+    $cacheHash = Get-SetupActionsCacheHash $expectedSetupActionsPath
+    $cacheIds = @{}
+    foreach ($id in 'PostUninstallCleanup', 'CloseRunningApplications', 'ViiperUsbipSetup',
+            'ViiperUsbipUninstall', 'CloseRunningApplicationsForUninstall') {
+        $action = @($manifest.Chain.ExePackage | Where-Object Id -eq $id)
+        $primary = @($manifest.Payload | Where-Object Id -eq $id)
+        if ($action.Count -ne 1 -or $primary.Count -ne 1 -or
+            $action[0].Cache -ne 'keep' -or $action[0].CacheId -notlike "*-$cacheHash" -or
+            $cacheIds.ContainsKey($action[0].CacheId) -or
+            $action[0].PayloadRef.Id -notcontains $id -or
+            $action[0].PayloadRef.Id -notcontains $managed[0].Id) {
+            throw "The Burn package '$id' must cache both setup helper executables together."
+        }
+        $cacheIds[$action[0].CacheId] = $true
+        $requiredPairs += ,@((Join-Path $attachedRoot $primary[0].FilePath), $expectedSetupActionsPath)
+    }
     foreach ($pair in $requiredPairs) {
         if (-not (Test-Path -LiteralPath $pair[0] -PathType Leaf)) {
             throw "The final Burn bundle did not extract '$($pair[0])'."
@@ -347,6 +388,11 @@ $installerStageTimer = [Diagnostics.Stopwatch]::StartNew()
 if ($LASTEXITCODE -ne 0) { throw "Setup action host build failed." }
 Write-InstallerStageTiming "setup-actions" $installerStageTimer
 $setupActions = Join-Path $repoRoot "installer\DS4Windows.SetupActions\bin\x64\Release\publish\DS4Windows.SetupActions.exe"
+$startupHost = Join-Path $repoRoot 'utils\StartupHost\Build.ps1'
+$managedActions = [IO.Path]::ChangeExtension($setupActions, 'Managed.exe')
+Move-Item -LiteralPath $setupActions -Destination $managedActions -Force
+Invoke-SignAndVerify $managedActions
+& $startupHost -Kind SetupActions -Destination $setupActions -Resources $managedActions
 Invoke-SignAndVerify $setupActions
 
 $installerStageTimer = [Diagnostics.Stopwatch]::StartNew()
@@ -357,7 +403,12 @@ $installerStageTimer = [Diagnostics.Stopwatch]::StartNew()
 if ($LASTEXITCODE -ne 0) { throw "Bootstrapper UI build failed." }
 Write-InstallerStageTiming "bootstrapper" $installerStageTimer
 $baRoot = Join-Path $repoRoot "installer\DS4Windows.Bootstrapper\bin\x64\Release\publish"
-Invoke-SignAndVerify (Join-Path $baRoot "DS4Windows.Bootstrapper.exe")
+$bootstrapper = Join-Path $baRoot "DS4Windows.Bootstrapper.exe"
+$managedBootstrapper = [IO.Path]::ChangeExtension($bootstrapper, 'Managed.exe')
+Move-Item -LiteralPath $bootstrapper -Destination $managedBootstrapper -Force
+Invoke-SignAndVerify $managedBootstrapper
+& $startupHost -Kind Bootstrapper -Destination $bootstrapper -Resources $managedBootstrapper
+Invoke-SignAndVerify $bootstrapper
 
 $packageProject = Join-Path $repoRoot "installer\DS4Windows.Package\DS4Windows.Package.wixproj"
 $installerStageTimer = [Diagnostics.Stopwatch]::StartNew()
@@ -369,7 +420,7 @@ Write-InstallerStageTiming "msi" $installerStageTimer
 
 $msiPath = Join-Path $repoRoot "installer\DS4Windows.Package\bin\x64\Release\DS4Windows_${ProductVersion}_x64.msi"
 Invoke-SignAndVerify $msiPath
-$setupActionsHash = (Get-FileHash -LiteralPath $setupActions -Algorithm SHA256).Hash
+$setupActionsHash = Get-SetupActionsCacheHash $setupActions
 if ($setupActionsHash -notmatch '^[0-9A-F]{64}$') {
     throw "Could not derive a content-addressed setup-helper cache identity."
 }

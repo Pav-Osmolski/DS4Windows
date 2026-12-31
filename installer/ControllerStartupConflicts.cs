@@ -483,6 +483,46 @@ internal static class ControllerStartupConflicts
     }
     private static void Release(object value) { if (value != null && Marshal.IsComObject(value)) Marshal.FinalReleaseComObject(value); }
 
+    private const string RecoveryLauncher = "DS4Windows.ConflictRecovery.exe";
+    private const string RecoveryManaged = "DS4Windows.ConflictRecovery.Managed.exe";
+
+    internal static bool IsRecoveryHelper(string processPath) =>
+        string.Equals(Path.GetFileName(processPath), RecoveryLauncher, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(Path.GetFileName(processPath), RecoveryManaged, StringComparison.OrdinalIgnoreCase);
+
+    internal static string CopyRecoveryHelper(string processPath, string directory)
+    {
+        if (string.IsNullOrEmpty(processPath) || !Path.IsPathFullyQualified(processPath))
+            throw new IOException("Cannot identify the running setup helper.");
+
+        // The backup must still work when Burn has removed its package cache.
+        // A single-file preflight is its own recovery executable. A managed
+        // child needs its native launcher and a restore-only name of its own.
+        string launcher = processPath;
+        if (string.Equals(Path.GetFileName(processPath), "DS4Windows.SetupActions.Managed.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            launcher = Path.Combine(Path.GetDirectoryName(processPath), "DS4Windows.SetupActions.Preflight.exe");
+            if (!File.Exists(launcher)) throw new IOException("The setup preflight launcher is missing.");
+            CopyImage(processPath, Path.Combine(directory, RecoveryManaged));
+        }
+        string helper = Path.Combine(directory, RecoveryLauncher);
+        CopyImage(launcher, helper);
+        return helper;
+
+        static void CopyImage(string source, string target)
+        {
+            StartupSetupRecovery.RequirePlainPath(source);
+            using var input = File.OpenRead(source);
+            // Inherit the snapshot ACL instead of importing permissions from the cache.
+            using var output = new FileStream(target, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
+            input.CopyTo(output);
+            output.Flush(true);
+            input.Position = output.Position = 0;
+            if (!SHA256.HashData(input).SequenceEqual(SHA256.HashData(output)))
+                throw new IOException("The saved startup recovery helper did not match the setup package.");
+        }
+    }
+
     internal static string Pause(string sid, string expected, Action<string> log = null)
     {
         string backupDirectory = null;
@@ -498,8 +538,9 @@ internal static class ControllerStartupConflicts
                 stream.Write(contents);
                 stream.Flush(true);
             }
-            string helper = Path.Combine(backupDirectory, "DS4Windows.ConflictRecovery.exe");
-            File.Copy(Environment.ProcessPath, helper, false);
+            string helper = CopyRecoveryHelper(Environment.ProcessPath, backupDirectory);
+            foreach (string file in Directory.EnumerateFiles(backupDirectory))
+                StartupSetupRecovery.RequireProtectedPath(file, root);
             File.WriteAllText(Path.Combine(backupDirectory, "RESTORE.txt"),
                 "To restore these startup entries, close DS4Windows and VIIPER, open Command Prompt as administrator, and run:\r\n\"" + helper + "\" restore-conflicts\r\nExisting or changed entries are never overwritten. This does not launch either application.\r\nIf a newer DS4Windows installation now owns RunDS4Windows or RunVIIPER, uninstall it before restoring a previous task with that same name.\r\n");
             log?.Invoke("Competing controller startup backup and restore instructions: " + backupDirectory);

@@ -24,10 +24,12 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 
 ## No window appears at startup
 
-On older Windows 10 installations, the bundled .NET runtime can stop before DS4Windows writes its first log. This can happen when the processor supports hardware shadow stacks but Windows lacks a function that .NET needs to use them. See [the Windows 10 startup report](https://github.com/Pav-Osmolski/DS4Windows/issues/254).
+On some older Windows 10 installations, hardware shadow stacks are active but Windows lacks a function required by the bundled .NET runtime. The app and Setup check for this combination before loading .NET. On affected systems, compatibility mode runs the affected process without hardware shadow stacks. It leaves Windows settings and other applications alone.
+
+If an explicit security policy prevents compatibility mode, update Windows or contact your administrator. The same download works on updated systems with the normal Windows security settings.
 
 1. Install available Windows updates and restart. Leave Windows security settings enabled.
-2. If the problem persists, run **winver** and note the Windows edition, version and OS build.
+2. If the problem persists, run **winver** and note the Windows edition, version and OS build. Include any startup compatibility message from the app or Setup log.
 3. In **Event Viewer → Windows Logs → Application**, look for **.NET Runtime** and **Application Error** entries at the time of the failure. Include the application name, exception code, module and fault offset in your report. Attach the Setup log if available.
 
 An exception such as `0x80131506` can have several causes. The Windows build and matching events help distinguish them.

@@ -60,6 +60,65 @@ public sealed class ControllerStartupConflictsTests
     }
 
     [TestMethod]
+    [DataRow("DS4Windows.ConflictRecovery.exe", true)]
+    [DataRow("ds4windows.conflictrecovery.MANAGED.EXE", true)]
+    [DataRow("DS4Windows.SetupActions.Managed.exe", false)]
+    [DataRow("DS4Windows.SetupActions.Preflight.exe", false)]
+    public void OnlySavedHelperNamesAreRestoreOnly(string name, bool recovery) =>
+        Assert.AreEqual(recovery, ControllerStartupConflicts.IsRecoveryHelper(Path.Combine(@"C:\Saved setup", name)));
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void RecoveryRetainsTheLauncherAndAnyManagedPayloadAfterTheCacheIsGone(bool paired)
+    {
+        var temp = Directory.CreateTempSubdirectory("ds4-recovery-");
+        string launcher = Path.Combine(temp.FullName, "DS4Windows.SetupActions.Preflight.exe");
+        string managed = Path.Combine(temp.FullName, "DS4Windows.SetupActions.Managed.exe");
+        string saved = Path.Combine(temp.FullName, "DS4Windows.ConflictRecovery.exe");
+        string child = Path.Combine(temp.FullName, "DS4Windows.ConflictRecovery.Managed.exe");
+        try
+        {
+            File.WriteAllText(launcher, "native or standalone");
+            if (paired) File.WriteAllText(managed, "managed");
+            Assert.AreEqual(saved, ControllerStartupConflicts.CopyRecoveryHelper(paired ? managed : launcher, temp.FullName));
+            File.Delete(launcher);
+            File.Delete(managed);
+            Assert.AreEqual("native or standalone", File.ReadAllText(saved));
+            Assert.AreEqual(paired, File.Exists(child));
+            if (paired) Assert.AreEqual("managed", File.ReadAllText(child));
+        }
+        finally
+        {
+            foreach (string file in new[] { launcher, managed, saved, child }) File.Delete(file);
+            temp.Delete();
+        }
+    }
+
+    [TestMethod]
+    public void MissingPreflightLauncherPreventsChangesInsteadOfSavingTheChildAlone()
+    {
+        var temp = Directory.CreateTempSubdirectory("ds4-recovery-");
+        string managed = Path.Combine(temp.FullName, "DS4Windows.SetupActions.Managed.exe");
+        try
+        {
+            File.WriteAllText(managed, "managed");
+            var entries = new List<ControllerStartupConflict> { Entry("Shortcut") };
+            int changes = 0;
+            Assert.ThrowsExactly<IOException>(() => ControllerStartupConflicts.ApplyReviewed(
+                ControllerStartupConflicts.Fingerprint(entries), () => entries,
+                _ => ControllerStartupConflicts.CopyRecoveryHelper(managed, temp.FullName), _ => changes++));
+            Assert.AreEqual(0, changes);
+            Assert.AreEqual(1, temp.GetFiles().Length);
+        }
+        finally
+        {
+            File.Delete(managed);
+            temp.Delete();
+        }
+    }
+
+    [TestMethod]
     [DataRow("new-process")]
     [DataRow("changed-command")]
     [DataRow("changed-binary")]
