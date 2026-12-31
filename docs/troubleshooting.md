@@ -8,6 +8,7 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 
 | What you see | Where to start |
 | --- | --- |
+| Setup or the portable app closes before a window appears | [Check for a Windows startup error](#no-window-appears-at-startup) |
 | The installer says **Setup needs attention**, or asks you to restart again | [Read the setup log](#setup-needs-attention) · [Finish USB/IP replacement](#setup-stops-after-the-usbip-replacement-reboot) |
 | The physical pad is missing, stays hidden after exit, or a second Bluetooth pad will not connect | [Check detection and pairing](#controller-is-not-detected) |
 | DS4Windows sees the pad, but there is no virtual output | [Check the profile and VIIPER](#viiper-cannot-start-or-no-virtual-output-appears) |
@@ -20,6 +21,16 @@ Start with what you can see. A controller missing from **Controllers**, a virtua
 | Audio, the microphone, haptics or triggers fail | [Check the audio and feedback paths](#haptics-triggers-or-audio-do-not-work) |
 | An update failed, profiles will not save, or old downloads are taking up space | [Check update and settings storage](#updates-or-profile-settings-are-missing) |
 | Icons, firmware dates, pressure, lightbar colour or readings look wrong | [Check what the controller reports](#game-prompts-controller-metadata-or-pressure-readings-look-wrong) |
+
+## No window appears at startup
+
+On older Windows 10 installations, the bundled .NET runtime can stop before DS4Windows writes its first log. This can happen when the processor supports hardware shadow stacks but Windows lacks a function that .NET needs to use them. See [the Windows 10 startup report](https://github.com/Pav-Osmolski/DS4Windows/issues/254).
+
+1. Install available Windows updates and restart. Leave Windows security settings enabled.
+2. If the problem persists, run **winver** and note the Windows edition, version and OS build.
+3. In **Event Viewer → Windows Logs → Application**, look for **.NET Runtime** and **Application Error** entries at the time of the failure. Include the application name, exception code, module and fault offset in your report. Attach the Setup log if available.
+
+An exception such as `0x80131506` can have several causes. The Windows build and matching events help distinguish them.
 
 ## Setup needs attention
 

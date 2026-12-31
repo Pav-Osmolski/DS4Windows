@@ -92,6 +92,7 @@ Thank you to everyone who shared reports, logs, recordings and test results.
 | [Pejochan](https://github.com/Pejochan) | Reproduced [asymmetric stick anti-deadzones (#217)](https://github.com/Pav-Osmolski/DS4Windows/issues/217) and showed how [response curves changed the configured minimum (#218)](https://github.com/Pav-Osmolski/DS4Windows/issues/218). Compared [custom and built-in stick curves (#246)](https://github.com/Pav-Osmolski/DS4Windows/issues/246). |
 | [philtuff](https://github.com/philtuff) | [Light and Heavy rumble test reproduction (#185)](https://github.com/Pav-Osmolski/DS4Windows/issues/185). |
 | [Raine-07](https://github.com/Raine-07) | Compared controllers to investigate [reversed horizontal gyro input (upstream #154)](https://github.com/hbashton/DS4Windows/issues/154). |
+| [Rings4](https://github.com/Rings4) | Supplied the Windows build, Setup log and Event Viewer errors for [the Windows 10 startup failure (#254)](https://github.com/Pav-Osmolski/DS4Windows/issues/254). |
 | [RLX2024](https://github.com/RLX2024) | Reported [tray icon failures after Windows resumed from sleep (#141)](https://github.com/Pav-Osmolski/DS4Windows/issues/141). |
 | [rudey123](https://github.com/rudey123) | [USB/IP migration and retained-device diagnostics (#20)](https://github.com/Pav-Osmolski/DS4Windows/issues/20). |
 | [soredake](https://github.com/soredake) | Suggested [a separate Start menu shortcut option (upstream #157)](https://github.com/hbashton/DS4Windows/issues/157) for the installer. |
