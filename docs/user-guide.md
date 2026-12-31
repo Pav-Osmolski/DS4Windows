@@ -215,10 +215,12 @@ is recommended before relying on a particular racing-game layout.
 
 ### Profile views and icons
 
-**Tiles** is the default profile view. Switch to **List** for compact rows or
+**Tiles** is the default profile view. Cards share the available width evenly.
+As you resize the window, the number of columns adjusts and the last row
+stays aligned with the rows above. Switch to **List** for compact rows or
 **Details** for columns showing the profile name, emulated controller and
-last-modified time. Your view choice is remembered; selection, search, sorting,
-and the profile actions work in every view.
+last-modified time. DS4Windows remembers your view. Selection, search, sorting
+and profile actions work in every view.
 
 Select a profile and choose **Profile icon…** below the list. The default badge
 uses the first character of the profile name. Choose a fill colour, use a custom
@@ -987,8 +989,10 @@ Choose a free port and apply again.
 
 ![Hotkeys and About window with project information and help tabs](images/site/hotkeys-about-dialog.webp)
 
-Use the separate **Hotkeys** or **About** buttons in the footer to open the
-corresponding tab of the same window. The About page shows
+Use the **Hotkeys** or **About** buttons in the footer to open the
+corresponding tab of the same window. You can also click the DS4Windows logo
+at the top of the sidebar or tab to it and press **Enter** to open **About**.
+The About page shows
 this fork's version and links to the website, setup guide, source and issue
 tracker. Hotkeys groups connection shortcuts, touchpad gestures and mapping
 terms, with notes about the settings they require.

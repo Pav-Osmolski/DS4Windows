@@ -217,6 +217,7 @@ namespace DS4WinWPF.DS4Forms
             }
             footerControl.HotkeysRequested += (_, _) => ShowAbout(true);
             footerControl.AboutRequested += (_, _) => ShowAbout(false);
+            mainTabCon.CommandBindings.Add(new CommandBinding(SidebarPanel.AboutCommand, (_, _) => ShowAbout(false)));
             footerControl.RestartRequested += RestartOutput_Click;
             footerControl.ServiceToggleRequested += (_, _) => ChangeService();
             footerControl.LogRequested += (_, _) => mainTabCon.SelectedItem = logTab;

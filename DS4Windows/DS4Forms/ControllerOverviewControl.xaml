@@ -119,8 +119,21 @@
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
+        <!-- This picker has no button padding. Draw keyboard focus outside the
+             text and chevron without enlarging the layout or hover target. -->
+        <Style x:Key="OverviewProfileFocusVisual" TargetType="Control">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Rectangle Margin="-5,-2,-5,-3" RadiusX="3" RadiusY="3"
+                                   Stroke="{DynamicResource AccentColor}" StrokeThickness="2"
+                                   StrokeDashArray="2,1" SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="OverviewProfilePickerStyle" TargetType="ComboBox">
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OverviewProfileFocusVisual}" />
             <Setter Property="ItemContainerStyle" Value="{DynamicResource AppInsetComboBoxItemStyle}" />
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
             <Setter Property="MaxDropDownHeight" Value="280" />

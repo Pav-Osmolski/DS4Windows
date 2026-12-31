@@ -1238,6 +1238,16 @@ public sealed class ControllerOverviewAudioTests
         var popup = (Popup)picker.Template.FindName("PART_Popup", picker);
         var rotation = (RotateTransform)frame.RenderTransform;
         Assert.IsNotNull(picker.FocusVisualStyle);
+        // Size the keyboard adorner just as WPF does, independently of the hit target.
+        var focus = new Control { Style = picker.FocusVisualStyle };
+        focus.Measure(picker.RenderSize);
+        focus.Arrange(new Rect(picker.RenderSize));
+        var ring = ThemeConsistencyValidation.Visuals(focus).OfType<System.Windows.Shapes.Rectangle>().Single();
+        var bounds = ring.TransformToAncestor(focus).TransformBounds(new Rect(ring.RenderSize));
+        bounds.Inflate(-ring.StrokeThickness, -ring.StrokeThickness);
+        Assert.IsTrue(bounds.Contains(new Rect(picker.RenderSize)),
+            "The focus stroke must clear both the profile name and its arrow.");
+        Assert.IsTrue(bounds.Left <= -2 && bounds.Right >= picker.ActualWidth + 2);
         Assert.AreSame(((ToggleButton)overview.FindName("controllerStatusButton")).Template, toggle.Template);
         static Duration Transition(Control item, string group)
         {
@@ -1256,11 +1266,9 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(toggle.FindResource("AccentColor"), hoverArrow.Stroke);
         Assert.AreEqual(0d, hoverArrow.Opacity, 0.01);
         var original = toggle.Foreground;
-        var hoverKey = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey",
-            BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
         foreach (bool hovering in new[] { true, false })
         {
-            toggle.SetValue(hoverKey, hovering);
+            DisclosureAnimationTests.SetMouseOver(toggle, hovering);
             Assert.IsTrue(VisualStateManager.GoToState(toggle, hovering ? "MouseOver" : "Normal", true));
             Assert.AreSame(original, toggle.Foreground, "Do not swap the base arrow colour on hover.");
             var target = hovering ? 1d : 0d;

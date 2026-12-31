@@ -136,11 +136,11 @@ public class DisclosureAnimationTests
         });
     }
 
-    private static void SetMouseOver(ToggleButton toggle, bool value)
+    internal static void SetMouseOver(UIElement element, bool value)
     {
         var key = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
-        toggle.SetValue(key, value);
+        element.SetValue(key, value);
     }
 
     internal static void Pump(int milliseconds)
