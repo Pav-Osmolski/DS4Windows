@@ -401,7 +401,7 @@ namespace DS4WindowsTests
                 foreach (int width in new[] { 660, 850, 1030, 1190, 850 })
                 {
                     Layout(width);
-                    var panel = ThemeConsistencyValidation.Visuals(list).OfType<MappingTilePanel>().Single();
+                    var panel = ThemeConsistencyValidation.Visuals(list).OfType<UniformTilePanel>().Single();
                     var cards = panel.Children.OfType<ListBoxItem>().ToArray();
                     int count = cards.TakeWhile(c => c.TranslatePoint(new Point(), panel).Y < 1).Count();
                     Assert.AreEqual(width switch { 660 => 1, 850 => 2, 1030 => 3, _ => 4 }, count, $"Width {width}");
