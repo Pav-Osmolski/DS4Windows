@@ -8,6 +8,7 @@ using DS4WinWPF.DS4Forms.ViewModels;
 using DS4WinWPF.DS4Forms;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -833,6 +834,7 @@ public sealed class ControllerOverviewAudioTests
                 statusOverview.DataContext = Model(protectedController);
                 statusOverview.UpdateLayout();
                 Assert.IsFalse(statusPopup.IsOpen, "Changing the controller context must dismiss stale details.");
+                ValidateInlineProfileSwitching(statusOverview, protectedController);
             }
             finally
             {
@@ -1188,6 +1190,79 @@ public sealed class ControllerOverviewAudioTests
         throw new FileNotFoundException("Production Overview markup not found.");
     }
 
+    private static void ValidateInlineProfileSwitching(ControllerOverviewControl overview, PhysicalDevice device)
+    {
+        var model = Model(device, "Windows Control");
+        var profiles = model.SelectedController.ProfileListCol;
+        profiles.Add(new DS4WinWPF.ProfileEntity { Name = model.CurrentProfileName });
+        profiles.Add(new DS4WinWPF.ProfileEntity { Name = "Another profile with a much longer name" });
+        model.SelectedController.SelectedIndex = 0;
+        overview.DataContext = model;
+        var picker = (ComboBox)overview.FindName("overviewProfilePicker");
+        var label = (TextBlock)overview.FindName("overviewProfileSummary");
+        var area = (Grid)overview.FindName("overviewProfileHitArea");
+        var slot = (Grid)overview.FindName("overviewProfileSlot");
+        var requests = new List<int>();
+        overview.ProfileSelectionRequested += (_, index) => requests.Add(index);
+        int closed = 0;
+        picker.DropDownClosed += (_, _) => closed++;
+        void ClosePicker(int expected)
+        {
+            // WPF can finish fading out the popup after the chevron has already returned.
+            picker.IsDropDownOpen = false;
+            var deadline = Stopwatch.StartNew();
+            while (closed < expected && deadline.Elapsed < TimeSpan.FromSeconds(2))
+                DisclosureAnimationTests.Pump(20);
+            Assert.AreEqual(expected, closed);
+        }
+        foreach (bool enabled in new[] { false, true })
+        {
+            overview.Layout = overview.Layout with { ShowProfilePicker = enabled };
+            overview.UpdateLayout();
+            Assert.IsNotNull(area.ToolTip);
+            Assert.IsTrue(ToolTipService.GetIsEnabled(area));
+            var textPoint = new Point(label.ActualWidth / 2, label.ActualHeight / 2);
+            Assert.IsTrue(area.IsAncestorOf((DependencyObject)slot.InputHitTest(textPoint)));
+            Assert.IsTrue(slot.ActualWidth > area.ActualWidth + 10);
+            var emptyPoint = new Point(slot.ActualWidth - 4, textPoint.Y);
+            var hit = (DependencyObject)slot.InputHitTest(emptyPoint);
+            Assert.IsFalse(hit == area || hit != null && area.IsAncestorOf(hit),
+                "The unused profile column must not open the profile tooltip or picker.");
+        }
+
+        var toggle = (ToggleButton)picker.Template.FindName("DropDownToggle", picker);
+        var frame = (FrameworkElement)toggle.Template.FindName("ArrowFrame", toggle);
+        var popup = (Popup)picker.Template.FindName("PART_Popup", picker);
+        var rotation = (RotateTransform)frame.RenderTransform;
+        Assert.IsNotNull(picker.FocusVisualStyle);
+        Assert.AreSame(((ToggleButton)overview.FindName("controllerStatusButton")).Template, toggle.Template);
+        toggle.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
+        DisclosureAnimationTests.Pump(30);
+        Assert.IsTrue(picker.IsDropDownOpen && popup.IsOpen);
+        Assert.IsFalse(ToolTipService.GetIsEnabled(area));
+        WaitForStatusArrow(rotation, 180);
+        Assert.AreEqual(0, picker.SelectedIndex);
+        // Simulate WPF selection without replacing the one-way binding to the active profile.
+        picker.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+        var escape = new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
+            PresentationSource.FromVisual(picker), 0, System.Windows.Input.Key.Escape)
+            { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent };
+        picker.RaiseEvent(escape);
+        ClosePicker(1);
+        WaitForStatusArrow(rotation, 0);
+        Assert.HasCount(0, requests, "Escape must discard the pending profile.");
+        Assert.AreEqual(0, model.SelectedController.SelectedIndex);
+        Assert.IsNotNull(picker.GetBindingExpression(Selector.SelectedIndexProperty));
+        Assert.AreEqual(0, picker.SelectedIndex);
+        Assert.IsTrue(ToolTipService.GetIsEnabled(area));
+        picker.IsDropDownOpen = true;
+        DisclosureAnimationTests.Pump(30);
+        picker.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+        Assert.HasCount(0, requests);
+        ClosePicker(2);
+        CollectionAssert.AreEqual(new[] { 1 }, requests);
+    }
+
     private static void ValidateControllerCardWrapping(ResourceDictionary resources, PhysicalDevice device,
         string theme, string directory, List<string> renderedFiles)
     {
@@ -1200,13 +1275,14 @@ public sealed class ControllerOverviewAudioTests
         var card = (Border)Find("overviewControllerCard");
         var facts = (Grid)Find("overviewFactsPanel");
         var info = Find("overviewControllerInfoButton");
-        var summary = Find("overviewProfileSummary");
-        var picker = Find("overviewProfilePicker");
+        var summary = (TextBlock)Find("overviewProfileSummary");
+        var picker = (ComboBox)Find("overviewProfilePicker");
         var number = (TextBlock)Find("overviewControllerNumber");
         var profile = (TextBlock)Find("overviewProfileLabel");
         var controller = (TextBlock)Find("overviewControllerName");
         Assert.AreEqual(number.FontSize, profile.FontSize);
-        Assert.AreEqual(controller.FontSize, ((TextBlock)summary).FontSize);
+        Assert.AreEqual(controller.FontSize, summary.FontSize);
+        Assert.AreEqual(controller.FontWeight, summary.FontWeight);
         Rect Bounds(FrameworkElement element) => new(element.TranslatePoint(new Point(), card), element.RenderSize);
         double Centre(FrameworkElement e) => Bounds(e).Y + e.ActualHeight / 2;
         var fixedElements = new[] { card, Find("overviewControllerPortrait"), controller, number, profile,
@@ -1230,14 +1306,22 @@ public sealed class ControllerOverviewAudioTests
                 card.ActualHeight - Bounds(info).Bottom, 0.1, context);
             var fixedBounds = fixedElements.Select(Bounds).ToArray();
             var label = Bounds(summary);
+            Assert.AreEqual(Visibility.Collapsed, picker.Visibility);
+            Assert.AreEqual("Windows Control", summary.Text);
             CheckFacts(4);
             SavePreview("summary");
             overview.Layout = overview.Layout with { ShowProfilePicker = true };
             ThemeConsistencyValidation.Layout(overview, pageWidth, 950);
-            Assert.AreEqual(Visibility.Visible, Find("overviewProfilePickerRow").Visibility);
-            Assert.AreEqual(Visibility.Collapsed, summary.Visibility);
+            Assert.AreEqual(Visibility.Visible, picker.Visibility);
+            Assert.AreEqual(Visibility.Visible, summary.Visibility);
+            Assert.AreEqual(label, Bounds(summary), context);
             Assert.AreEqual(label.TopLeft, Bounds(picker).TopLeft, context);
-            if (width >= 608) Assert.IsTrue(picker.ActualWidth >= 140, $"Picker width {picker.ActualWidth} at {context}");
+            var toggle = (ToggleButton)picker.Template.FindName("DropDownToggle", picker);
+            var arrow = (FrameworkElement)toggle.Template.FindName("ArrowFrame", toggle);
+            Assert.AreEqual(label.Right + 4, Bounds(arrow).Left, 0.51, context);
+            Assert.AreEqual(Centre(summary), Centre(arrow), 0.51, context);
+            Assert.AreEqual(Bounds(arrow).Right, Bounds(picker).Right, 0.51, context);
+            Assert.AreEqual(label.Height, picker.ActualHeight, 0.51, context);
             Assert.IsTrue(Bounds(picker).Right <= Bounds(Find("controllerStatusButton")).Left, context);
             CollectionAssert.AreEqual(fixedBounds, fixedElements.Select(Bounds).ToArray(), context);
             SavePreview("picker");
@@ -1275,7 +1359,19 @@ public sealed class ControllerOverviewAudioTests
                 renderedFiles.Add(path);
             }
         }
+        var longName = Model(device, new string('W', 100));
+        longName.SelectedController.ProfileListCol.Add(new DS4WinWPF.ProfileEntity { Name = longName.CurrentProfileName });
+        overview.DataContext = longName;
+        overview.Layout = overview.Layout with { ShowProfilePicker = false };
+        ThemeConsistencyValidation.Layout(overview, 625, 950);
+        var trimmed = Bounds(summary);
+        overview.Layout = overview.Layout with { ShowProfilePicker = true };
+        ThemeConsistencyValidation.Layout(overview, 625, 950);
+        Assert.AreEqual(trimmed, Bounds(summary), "Long names must keep the same ellipsis.");
+        Assert.IsTrue(Bounds(picker).Right <= Bounds(Find("controllerStatusButton")).Left);
+        Assert.AreEqual(trimmed.Right + 21, Bounds(picker).Right, 0.51);
     }
+
     private static void ValidateStatusLabelsAndBattery(ControllerOverviewControl overview, PhysicalDevice device,
         string theme, string directory, List<string> renderedFiles)
     {

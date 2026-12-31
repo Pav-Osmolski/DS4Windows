@@ -29,7 +29,8 @@ report rate, access and emulated controller beside their icons. Hover over an
 icon for details. The values move into two rows when the window narrows.
 
 Under **Customize → Controller header**, turn on **Show active profile picker**
-to switch profiles in place of the profile name. Turn off **Show input report
+to add an arrow beside the active profile. Click the name or arrow to choose a
+profile. Press **Esc** to cancel. Turn off **Show input report
 rate** to hide the interval and frequency. You can also choose which Overview
 cards to show and use compact spacing.
 

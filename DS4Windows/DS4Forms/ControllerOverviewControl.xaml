@@ -48,16 +48,68 @@
                                     <VisualState x:Name="Checked"><Storyboard><DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0" /></Storyboard></VisualState>
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
-                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="14" />
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" />
                             <Border x:Name="HoverSurface" Background="{DynamicResource NavigationSelectionColor}" BorderBrush="{DynamicResource AccentColor}" BorderThickness="1" CornerRadius="14" Opacity="0" IsHitTestVisible="False" />
                             <Grid Margin="{TemplateBinding Padding}">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <ContentPresenter VerticalAlignment="Center" />
                                 <Grid x:Name="ArrowFrame" Grid.Column="1" Width="17" Height="17" Margin="4,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                                     <Grid.RenderTransform><RotateTransform /></Grid.RenderTransform>
                                     <Path Data="M 4,6.25 L 8.5,10.75 L 13,6.25" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                                 </Grid>
                             </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="BorderThickness" Value="0">
+                                <Setter TargetName="HoverSurface" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- The profile name stays in the header. Only the hit target and Ready chevron
+             are added by the picker, independently of the width of its popup. -->
+        <Style x:Key="OverviewProfileToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource OverviewStatusBadgeStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="OverviewProfilePickerStyle" TargetType="ComboBox">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource ThemeFocusVisual}" />
+            <Setter Property="ItemContainerStyle" Value="{DynamicResource AppInsetComboBoxItemStyle}" />
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+            <Setter Property="MaxDropDownHeight" Value="280" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="DropDownToggle" Focusable="False" ClickMode="Press"
+                                          Style="{StaticResource OverviewProfileToggleStyle}"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False" Placement="Bottom"
+                                   VerticalOffset="4" IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                                <Border MinWidth="200" MaxWidth="420" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        CornerRadius="7" Padding="4" Background="{DynamicResource CardBackgroundColor}"
+                                        BorderBrush="{DynamicResource AccentColor}" BorderThickness="1">
+                                    <ScrollViewer Style="{DynamicResource BridgeDropDownScrollViewerStyle}" CanContentScroll="False"
+                                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
                         </Grid>
                     </ControlTemplate>
                 </Setter.Value>
@@ -88,6 +140,7 @@
             <Setter Property="FontSize" Value="15" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
         <Style x:Key="OverviewValueStyle" TargetType="TextBlock">
@@ -434,23 +487,25 @@
                                 </StackPanel>
                                 <StackPanel x:Name="overviewProfileIdentity" Grid.Column="1" Margin="0,16,12,0" VerticalAlignment="Top">
                                     <TextBlock x:Name="overviewProfileLabel" Text="{lex:Loc Strings:Profile}" Style="{StaticResource OverviewHeaderLabelStyle}" />
-                                    <!-- Reserve the same slot for the label and the picker so switching never reflows the header. -->
                                     <Grid x:Name="overviewProfileSlot" MinHeight="{DynamicResource AppDropDownHeight}">
-                                        <TextBlock x:Name="overviewProfileSummary" Text="{Binding CurrentProfileDisplayName}"
-                                                   Style="{StaticResource OverviewHeaderValueStyle}">
-                                            <TextBlock.ToolTip>
+                                        <!-- Keep 17 DIPs plus the 4-DIP gap clear even when the picker is off,
+                                             so a long profile name has the same ellipsis in either state. -->
+                                        <Grid x:Name="overviewProfileHitArea" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                              ToolTipService.IsEnabled="{Binding IsDropDownOpen, ElementName=overviewProfilePicker, Converter={StaticResource InverseBoolConverter}}">
+                                            <Grid.ToolTip>
                                                 <StackPanel MaxWidth="320">
                                                     <TextBlock Text="{Binding CurrentProfileDisplayName}" TextWrapping="Wrap" />
                                                     <TextBlock Text="{Binding ProfileGuidance}" TextWrapping="Wrap" />
                                                 </StackPanel>
-                                            </TextBlock.ToolTip>
-                                        </TextBlock>
-                                        <Grid x:Name="overviewProfilePickerRow" Visibility="Collapsed" Width="200" HorizontalAlignment="Left"
-                                              MaxWidth="{Binding ActualWidth, ElementName=overviewProfileSlot}">
-                                            <ComboBox x:Name="overviewProfilePicker" AutomationProperties.Name="{lex:Loc Strings:UI_81805FBA72EB727E}"
-                                                      ItemsSource="{Binding SelectedController.ProfileListCol}"
+                                            </Grid.ToolTip>
+                                            <TextBlock x:Name="overviewProfileSummary" Text="{Binding CurrentProfileDisplayName}"
+                                                       Margin="0,0,21,0" Style="{StaticResource OverviewHeaderValueStyle}" />
+                                            <ComboBox x:Name="overviewProfilePicker" Visibility="Collapsed"
+                                                      Style="{StaticResource OverviewProfilePickerStyle}"
+                                                      AutomationProperties.Name="{lex:Loc Strings:UI_81805FBA72EB727E}"
+                                                      AutomationProperties.HelpText="{Binding ProfileGuidance}"
+                                                      ItemsSource="{Binding SelectedController.ProfileListCol}" TextSearch.TextPath="Name"
                                                       SelectedIndex="{Binding SelectedController.SelectedIndex, Mode=OneWay}"
-                                                      Padding="6,4" Style="{StaticResource OverviewSettingsComboBoxStyle}"
                                                       DropDownOpened="OverviewProfilePicker_Opened" DropDownClosed="OverviewProfilePicker_Closed"
                                                       PreviewKeyDown="OverviewProfilePicker_KeyDown" SelectionChanged="OverviewProfilePicker_SelectionChanged">
                                                 <ComboBox.ItemTemplate>

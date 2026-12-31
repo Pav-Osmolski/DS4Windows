@@ -57,8 +57,7 @@ public partial class ControllerOverviewControl
 
             bool showPicker = Layout.ShowProfilePicker && hasController &&
                 controller.PrimaryDevice && controller.ProfileListCol.Count > 0;
-            overviewProfilePickerRow.Visibility = VisibleWhen(showPicker);
-            overviewProfileSummary.Visibility = VisibleWhen(!showPicker);
+            overviewProfilePicker.Visibility = VisibleWhen(showPicker);
             if (profilePickerController != null && (!showPicker ||
                 !ReferenceEquals(profilePickerController, controller) ||
                 profilePickerInitialProfile != controller.SelectedProfile))
