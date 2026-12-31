@@ -26,7 +26,10 @@ setup and repair messages disappear after five seconds.
 **Sound settings** and **Customize** are in the main window header, including
 when DS4Windows is stopped. The controller header shows the connection, input
 report rate, access and emulated controller beside their icons. Hover over an
-icon for details. The values move into two rows when the window narrows.
+icon or its value for details. The input rate has a reserved space so changing
+readings keep the other values in place. Hover over a shortened controller
+name to see its full name and device ID.
+The status icons move into two rows when the window narrows.
 
 Under **Customize → Controller header**, turn on **Show active profile picker**
 to add an arrow beside the active profile. Click the name or arrow to choose a

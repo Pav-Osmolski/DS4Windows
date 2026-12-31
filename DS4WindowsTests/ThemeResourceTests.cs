@@ -1118,7 +1118,8 @@ namespace DS4WindowsTests
             // Includes microphone, connection and audio description previews for all six palettes.
             // The startup picker adds a preview for each theme, including Follow Windows.
             // Each palette includes three header widths plus compact spacing, with and without the picker.
-            const int overviewHeaders = 6 * 4 * 2;
+            // Five representative Bluetooth names at two single-row widths.
+            const int overviewHeaders = 6 * 4 * 2 + 5 * 2;
             Assert.AreEqual(348 + overviewHeaders + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {

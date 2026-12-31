@@ -84,7 +84,9 @@ public partial class ControllerOverviewControl
                     overviewHapticsGain.Value = settings.GainPercent;
                 overviewHapticsMode.SelectedIndex = settings.Mode == AudioHapticsMode.Replace ? 1 : 0;
                 overviewHapticsEditor.IsEnabled = !temporary;
-                overviewHapticsEditor.ToolTip = temporary ? UiText.Get("Open the active profile in the editor to change these settings.") : null;
+                overviewHapticsGain.ToolTip = overviewHapticsMode.ToolTip = temporary
+                    ? UiText.Get("Open the active profile in the editor to change these settings.")
+                    : null;
             }
 
             bool showGyro = Layout.ShowGyro && hasProfile && SupportsQuickGyro(controller.Device);
@@ -199,7 +201,7 @@ public partial class ControllerOverviewControl
         else
             overviewGyroMode.SelectedIndex = 0;
         overviewGyroProfileControls.IsEnabled = !temporary;
-        overviewGyroProfileControls.ToolTip = temporary
+        overviewGyroMode.ToolTip = overviewGyroSensitivity.ToolTip = temporary
             ? UiText.Get("Open the active profile in the editor to change these settings.")
             : null;
         var (triggers, all, activates) = mode switch

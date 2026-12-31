@@ -51,8 +51,6 @@ namespace DS4WinWPF.DS4Forms
             var overview = (ControllerOverviewControl)sender;
             if (((OverviewLayoutPreferences)e.OldValue).CardPlacement != overview.Layout.CardPlacement)
                 overview.ApplyOverviewCardOrder();
-            if (((OverviewLayoutPreferences)e.OldValue).ShowInputRate != overview.Layout.ShowInputRate)
-                overview.ArrangeControllerHeader();
             overview.RefreshQuickSettings();
             overview.RefreshWindowsAudioOutput();
         }
@@ -126,32 +124,31 @@ namespace DS4WinWPF.DS4Forms
             bool narrow = width <= breakpoint;
             overviewArtworkHost.Width = narrow ? 138 : 165;
             overviewPortraitArea.Margin = new Thickness(0, 0, narrow ? 7 : 13, 0);
-            overviewNameColumn.MaxWidth = narrow ? 106 : 133;
+            // Keep the original two-row layout's name/profile proportions.
+            overviewNameColumn.Width = narrow ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
+            overviewNameColumn.MaxWidth = narrow ? 106 : double.PositiveInfinity;
+            overviewControllerIdentity.MinWidth = narrow ? 0 : 121;
+            overviewControllerIdentity.MaxWidth = narrow ? double.PositiveInfinity : WideControllerNameLimit();
             overviewControllerIdentity.Margin = overviewProfileIdentity.Margin =
                 new Thickness(0, narrow ? 0 : 16, 12, 0);
-
-            // Leave more room for translated values near the breakpoint. The bottom row
-            // always shares the Controller info button's centre line.
-            double spacing = Math.Clamp(Math.Round((width - breakpoint) / 4) + 8, 8, 23);
-            var panel = overviewFactsPanel;
-            var star = new GridLength(1, GridUnitType.Star);
-            panel.RowDefinitions[0].Height = new GridLength(narrow ? 32 : 0);
-            int visibleIndex = 0;
-            for (int i = 0; i < panel.Children.Count; i++)
-            {
-                var fact = (FrameworkElement)panel.Children[i];
-                bool last = i == panel.Children.Count - 1;
-                panel.ColumnDefinitions[i].Width = narrow
-                    ? (i < 2 ? star : new GridLength(0))
-                    : (last ? star : GridLength.Auto);
-                int column = narrow ? visibleIndex % 2 : i;
-                Grid.SetColumn(fact, column);
-                Grid.SetRow(fact, narrow && visibleIndex < 2 ? 0 : 1);
-                bool endOfRow = narrow ? column == 1 : last;
-                fact.Margin = new Thickness(0, 0, endOfRow ? 0 : spacing, 0);
-                if (fact != overviewRateFact || Layout.ShowInputRate) visibleIndex++;
-            }
+            overviewFactsPanel.TwoRows = narrow;
         }
+
+        private void OverviewIdentity_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (e.WidthChanged && overviewNameColumn.Width.IsAuto)
+                overviewControllerIdentity.MaxWidth = WideControllerNameLimit();
+        }
+
+        private double WideControllerNameLimit()
+        {
+            // Keep the profile in place for short names. Constrain the text inside
+            // the Auto column so longer names can ellipsize. Leave at least enough
+            // room for DualShock 3 (SXS) and use spare width for longer names.
+            double available = overviewIdentityRow.ActualWidth - overviewStatusBatteryRow.ActualWidth;
+            return Math.Clamp(available - 115 - overviewControllerIdentity.Margin.Right, 136, 288);
+        }
+
         private void OverviewCapabilityVisibility_Changed(object sender, DependencyPropertyChangedEventArgs e) =>
             ArrangeOverviewCards();
 

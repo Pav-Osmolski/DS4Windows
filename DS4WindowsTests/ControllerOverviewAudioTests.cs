@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using DS4Windows;
 using DS4Windows.InputDevices;
+using DS4Windows.Switch2;
 using DS4WinWPF.DS4Forms.ViewModels;
 using DS4WinWPF.DS4Forms;
 using System.Windows;
@@ -1228,6 +1229,7 @@ public sealed class ControllerOverviewAudioTests
             var hit = (DependencyObject)slot.InputHitTest(emptyPoint);
             Assert.IsFalse(hit == area || hit != null && area.IsAncestorOf(hit),
                 "The unused profile column must not open the profile tooltip or picker.");
+            AssertTooltipArea(slot, area, enabled ? picker.ActualWidth : label.ActualWidth);
         }
 
         var toggle = (ToggleButton)picker.Template.FindName("DropDownToggle", picker);
@@ -1236,14 +1238,20 @@ public sealed class ControllerOverviewAudioTests
         var rotation = (RotateTransform)frame.RenderTransform;
         Assert.IsNotNull(picker.FocusVisualStyle);
         Assert.AreSame(((ToggleButton)overview.FindName("controllerStatusButton")).Template, toggle.Template);
-        toggle.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
-        DisclosureAnimationTests.Pump(30);
-        Assert.IsTrue(picker.IsDropDownOpen && popup.IsOpen);
-        Assert.IsFalse(ToolTipService.GetIsEnabled(area));
-        WaitForStatusArrow(rotation, 180);
-        Assert.AreEqual(0, picker.SelectedIndex);
-        // Simulate WPF selection without replacing the one-way binding to the active profile.
-        picker.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+        void ChooseSecondProfile()
+        {
+            toggle.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
+            WaitForStatusArrow(rotation, 180);
+            Assert.IsTrue(picker.IsDropDownOpen && popup.IsOpen);
+            Assert.IsFalse(ToolTipService.GetIsEnabled(area));
+            Assert.AreEqual(0, picker.SelectedIndex);
+            // Simulate selection without replacing the one-way binding to the active profile.
+            picker.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+            Assert.AreEqual(1, picker.SelectedIndex);
+            Assert.IsTrue(picker.IsDropDownOpen);
+            Assert.HasCount(0, requests);
+        }
+        ChooseSecondProfile();
         var escape = new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
             PresentationSource.FromVisual(picker), 0, System.Windows.Input.Key.Escape)
             { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent };
@@ -1255,12 +1263,37 @@ public sealed class ControllerOverviewAudioTests
         Assert.IsNotNull(picker.GetBindingExpression(Selector.SelectedIndexProperty));
         Assert.AreEqual(0, picker.SelectedIndex);
         Assert.IsTrue(ToolTipService.GetIsEnabled(area));
-        picker.IsDropDownOpen = true;
-        DisclosureAnimationTests.Pump(30);
-        picker.SetCurrentValue(Selector.SelectedIndexProperty, 1);
-        Assert.HasCount(0, requests);
+        ChooseSecondProfile();
         ClosePicker(2);
         CollectionAssert.AreEqual(new[] { 1 }, requests);
+
+        foreach (int width in new[] { 1000, 650 })
+        {
+            overview.Width = width;
+            overview.UpdateLayout();
+            var card = (Border)overview.FindName("overviewControllerCard");
+            var controller = (TextBlock)overview.FindName("overviewControllerName");
+            AssertTooltipArea(card, controller, controller.ActualWidth);
+            var facts = (Panel)overview.FindName("overviewFactsPanel");
+            foreach (var item in facts.Children.OfType<DockPanel>().Where(e => e.IsVisible))
+            {
+                Assert.IsNotNull(item.ToolTip);
+                AssertTooltipArea(card, item, item.ActualWidth);
+                Assert.AreEqual(HorizontalAlignment.Left, item.HorizontalAlignment);
+            }
+        }
+    }
+
+    private static void AssertTooltipArea(UIElement host, FrameworkElement owner, double visibleWidth)
+    {
+        bool Hits(double x)
+        {
+            Point point = owner.TranslatePoint(new Point(x, owner.ActualHeight / 2), host);
+            var hit = host.InputHitTest(point) as DependencyObject;
+            return hit == owner || hit != null && owner.IsAncestorOf(hit);
+        }
+        Assert.IsTrue(Hits(visibleWidth - 4), $"Missing hover target on {owner.Name}.");
+        Assert.IsFalse(Hits(visibleWidth + 3), $"Trailing space must not activate {owner.Name}.");
     }
 
     private static void ValidateControllerCardWrapping(ResourceDictionary resources, PhysicalDevice device,
@@ -1273,7 +1306,7 @@ public sealed class ControllerOverviewAudioTests
         overview.SetResourceReference(Control.ForegroundProperty, "ForegroundColor");
         FrameworkElement Find(string name) => (FrameworkElement)overview.FindName(name);
         var card = (Border)Find("overviewControllerCard");
-        var facts = (Grid)Find("overviewFactsPanel");
+        var facts = (Panel)Find("overviewFactsPanel");
         var info = Find("overviewControllerInfoButton");
         var summary = (TextBlock)Find("overviewProfileSummary");
         var picker = (ComboBox)Find("overviewProfilePicker");
@@ -1340,7 +1373,7 @@ public sealed class ControllerOverviewAudioTests
                     var icon = (FrameworkElement)item.Children[0];
                     var value = (TextBlock)item.Children[1];
                     Assert.AreEqual(Centre(icon), Centre(value), 0.51, context);
-                    if (width > 840 || Grid.GetRow(item) == 1)
+                    if (width > 840 || Array.IndexOf(visible, item) >= 2)
                         Assert.AreEqual(Centre(info), Centre(value), 0.51, context);
                     Assert.IsTrue(Bounds(value).Right <= Bounds(info).Left, context);
                     Assert.IsFalse(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(item)));
@@ -1350,14 +1383,19 @@ public sealed class ControllerOverviewAudioTests
             void SavePreview(string state)
             {
                 if (width is not (909 or 751 or 608) || (compact && width != 608)) return;
-                var image = new RenderTargetBitmap(width * 2, (int)Math.Ceiling(card.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
-                image.Render(card);
-                var png = new PngBitmapEncoder();
-                png.Frames.Add(BitmapFrame.Create(image));
-                string path = Path.Combine(directory, $"overview-header-{theme}-{width}-{state}{(compact ? "-compact" : "")}.png");
-                using (var stream = File.Create(path)) png.Save(stream);
-                renderedFiles.Add(path);
+                SaveHeader($"overview-header-{theme}-{width}-{state}{(compact ? "-compact" : "")}");
             }
+        }
+
+        void SaveHeader(string file)
+        {
+            var image = new RenderTargetBitmap((int)Math.Ceiling(card.ActualWidth * 2), (int)Math.Ceiling(card.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+            image.Render(card);
+            var png = new PngBitmapEncoder();
+            png.Frames.Add(BitmapFrame.Create(image));
+            string path = Path.Combine(directory, file + ".png");
+            using (var stream = File.Create(path)) png.Save(stream);
+            renderedFiles.Add(path);
         }
         var longName = Model(device, new string('W', 100));
         longName.SelectedController.ProfileListCol.Add(new DS4WinWPF.ProfileEntity { Name = longName.CurrentProfileName });
@@ -1370,6 +1408,91 @@ public sealed class ControllerOverviewAudioTests
         Assert.AreEqual(trimmed, Bounds(summary), "Long names must keep the same ellipsis.");
         Assert.IsTrue(Bounds(picker).Right <= Bounds(Find("controllerStatusButton")).Left);
         Assert.AreEqual(trimmed.Right + 21, Bounds(picker).Right, 0.51);
+
+        var bluetooth = new PhysicalDevice(InputDeviceType.DualSense, ConnectionType.BT, sony: true, name: "DualSense")
+            { CurrentExclusiveStatus = DS4Device.ExclusiveStatus.HidHideAffected };
+        var connected = Model(bluetooth, "Windows Control");
+        overview.DataContext = connected;
+        overview.Layout = overview.Layout with { ShowInputRate = true, CompactSpacing = false };
+        var rate = (DockPanel)Find("overviewRateFact");
+        var reading = (TextBlock)rate.Children[1];
+        var connection = (DockPanel)facts.Children[0];
+        var names = DefaultControllerNames().ToArray();
+        var natural = new TextBlock { FontFamily = controller.FontFamily, FontSize = controller.FontSize, FontWeight = controller.FontWeight };
+        Assert.AreEqual(TextTrimming.CharacterEllipsis, controller.TextTrimming);
+        foreach (int width in new[] { 909, 841, 840, 608, 540 })
+        {
+            ThemeConsistencyValidation.Layout(overview, width, 950);
+            double pageWidth = width + (width - card.ActualWidth);
+            ThemeConsistencyValidation.Layout(overview, pageWidth, 950);
+            Assert.AreEqual(width, card.ActualWidth, 0.1);
+            if (width > 840)
+                Assert.AreEqual(23, Bounds(rate).Left - Bounds(connection).Right, 0.51, "Keep full gaps while the row fits.");
+            var anchors = fixedElements.Where(e => e != rate).Select(Bounds).ToArray();
+            var rateOrigin = Bounds(rate).TopLeft;
+            var readingOrigin = Bounds(reading).TopLeft;
+            Assert.AreEqual(8, readingOrigin.X - Bounds((FrameworkElement)rate.Children[0]).Right, 0.51);
+            foreach (double interval in new[] { 0, 1.86, 1.001, 1, 0.125, 9.99, 10, 50, 4 })
+            {
+                bluetooth.SetInterval(interval);
+                reading.GetBindingExpression(TextBlock.TextProperty)!.UpdateTarget();
+                overview.UpdateLayout();
+                Assert.AreEqual(connected.SelectedControllerLatency, reading.Text);
+                Assert.AreEqual(rateOrigin, Bounds(rate).TopLeft);
+                CollectionAssert.AreEqual(anchors, fixedElements.Where(e => e != rate).Select(Bounds).ToArray(),
+                    $"Changing to {interval} ms must not move the header at {width}.");
+                Assert.AreEqual(readingOrigin, Bounds(reading).TopLeft);
+                Assert.AreEqual(reading.Text.Trim(), reading.Text);
+                natural.FontSize = reading.FontSize;
+                natural.Text = reading.Text;
+                natural.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Assert.IsTrue(reading.ActualWidth >= natural.DesiredSize.Width - 1, $"{width} must show {reading.Text}.");
+            }
+            natural.FontSize = controller.FontSize;
+            bluetooth.SetInterval(1.86);
+            reading.GetBindingExpression(TextBlock.TextProperty)!.UpdateTarget();
+            foreach (string name in names)
+            {
+                controller.SetCurrentValue(TextBlock.TextProperty, name);
+                overview.UpdateLayout();
+                Assert.AreEqual(name, controller.Text);
+                var bounds = Bounds(controller);
+                Assert.IsTrue(bounds.Width > 0 && bounds.Height > 0 && bounds.Bottom <= Bounds(facts).Top + 0.5 &&
+                              bounds.Right <= Bounds(profile).Left - 11,
+                    $"{theme} {width} {name} bounds {bounds}, Profile {Bounds(profile)}, facts {Bounds(facts)}.");
+                Assert.AreEqual(summary.ActualHeight, controller.ActualHeight, 0.5, $"Single line for {name}.");
+                natural.Text = name;
+                natural.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (width > 840 && (name == "DualShock 3 (SXS)" || natural.DesiredSize.Width <= 136))
+                    Assert.IsTrue(bounds.Width >= natural.DesiredSize.Width - 0.5,
+                        $"{theme} {width} {name} needs {natural.DesiredSize.Width}, got {bounds.Width}.");
+                if (width is 608 or 840)
+                    Assert.AreEqual(106, Bounds(profile).Left - bounds.Left, 0.5, "Keep the original narrow name slot.");
+                if (theme == "DarkTheme" && width is 841 or 909 &&
+                    name is "DualSense" or "DualSense Edge" or "DualShock 3 (SXS)" or "DS4 v.2" or "Joy-Con 2 (Joined)")
+                    SaveHeader($"overview-example-{width}-{name}");
+            }
+            controller.GetBindingExpression(TextBlock.TextProperty)!.UpdateTarget();
+        }
+    }
+
+    private static IEnumerable<string> DefaultControllerNames()
+    {
+        var known = (VidPidInfo[])typeof(DS4Devices).GetField("knownDevices", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null);
+        foreach (var device in known) yield return device.name;
+        yield return UiText.Get("Joy-Con Pair");
+        foreach (var model in new[] { Switch2ControllerModel.ProController2, Switch2ControllerModel.GameCube })
+        {
+            Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateFullController(model, 1, 2, Switch2Transport.Usb, out var device, out _));
+            yield return device.DisplayName;
+        }
+        foreach (var model in new[] { Switch2ControllerModel.JoyCon2Left, Switch2ControllerModel.JoyCon2Right })
+        {
+            Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateStandaloneJoyCon(model, 1, 2, out var device, out _));
+            yield return device.DisplayName;
+        }
+        Assert.IsTrue(Switch2RuntimeInputDevice.TryCreateJoinedJoyCon(1, 2, 3, 4, 5, 6, out var joined, out _));
+        yield return joined.DisplayName;
     }
 
     private static void ValidateStatusLabelsAndBattery(ControllerOverviewControl overview, PhysicalDevice device,
@@ -1441,7 +1564,8 @@ public sealed class ControllerOverviewAudioTests
             }
         }
         statusField.SetValue(model, savedStatus); notifyStatus.Invoke(model, null); Flush();
-        Rect badgeBounds = Bounds(badge), batteryBounds = Bounds(battery), textBounds = Bounds(batteryText);
+        var percentageSlot = (FrameworkElement)batteryText.Parent;
+        Rect badgeBounds = Bounds(badge), batteryBounds = Bounds(battery), textBounds = Bounds(percentageSlot);
         var batteryChanged = typeof(MainWindowsViewModel).GetField("SelectedControllerBatteryChanged", BindingFlags.Instance | BindingFlags.NonPublic)!;
         foreach (var (percent, charging) in new[] { (100, true), (99, true), (9, true), (0, false), (1, false), (10, false), (100, false), (100, true) })
         {
@@ -1452,7 +1576,9 @@ public sealed class ControllerOverviewAudioTests
                 ((Grid)((ControllerBattery)battery).FindName("chargingIndicator")).Visibility);
             Assert.AreEqual(badgeBounds, Bounds(badge), "Battery changes must not move the status badge.");
             Assert.AreEqual(batteryBounds, Bounds(battery), "Battery icon and row must remain anchored.");
-            Assert.AreEqual(textBounds, Bounds(batteryText), "Reserve the same percentage area for every digit count and charging state.");
+            Assert.AreEqual(textBounds, Bounds(percentageSlot), "Reserve the same percentage area for every digit count and charging state.");
+            Assert.AreEqual(textBounds.TopLeft, Bounds(batteryText).TopLeft);
+            AssertTooltipArea(card, battery, Bounds(batteryText).Right - Bounds(battery).Left);
         }
     }
 
@@ -1472,6 +1598,7 @@ public sealed class ControllerOverviewAudioTests
             }
         }
         internal void SetBattery(int percent, bool isCharging = false) { battery = percent; charging = isCharging; }
+        internal void SetInterval(double milliseconds) => Latency = milliseconds;
         public override bool IsAlive() => true;
     }
 
