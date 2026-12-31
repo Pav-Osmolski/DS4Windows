@@ -5,6 +5,8 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- **Keep your update interval after an upgrade.** DS4Windows now saves changes to **Check every** immediately, whether you select the number or the unit first. Thanks to [@mooms06](https://github.com/mooms06) for [reporting the reset to one day in #257](https://github.com/Pav-Osmolski/DS4Windows/issues/257).
+
 ## Released
 
 ### [5.0.123](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.123) - 2026-12-30

@@ -589,6 +589,13 @@ focus the search; **Clear**, or **Escape** while typing, returns to the selected
 section. Searching keeps your edits. The app remembers the last selected section
 when you close it normally.
 
+Under **Settings > Updates & tools > Updates**, enable **Check for updates at
+DS4Windows startup** and set **Check every** to your preferred interval in hours
+or days. DS4Windows saves the interval immediately. For example, if you choose
+**8 hours**, DS4Windows checks at the first startup at least eight hours after
+the last automatic check. If an earlier release reset your interval, set it
+again once.
+
 If you installed DS4Windows with Setup, you can enable **Automatically reopen
 DS4Windows after an update** under **Settings > Updates & tools > Updates**.
 It is off by default and applies when you start an update from DS4Windows.
