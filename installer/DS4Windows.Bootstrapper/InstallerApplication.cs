@@ -32,6 +32,7 @@ namespace DS4Windows.Bootstrapper
         private bool startupPreflightFailed;
         private bool closingProgrammatically;
         private bool applyCompleted;
+        private volatile bool engineShuttingDown;
         private bool failureShown;
         private bool relatedUpgradeDetected;
         private string newerRelatedBundleVersion;
@@ -51,6 +52,12 @@ namespace DS4Windows.Bootstrapper
         {
             base.OnCreate(args);
             command = args.Command;
+        }
+
+        protected override void OnShutdown(ShutdownEventArgs args)
+        {
+            engineShuttingDown = true;
+            base.OnShutdown(args);
         }
 
         protected override void Run()
@@ -117,7 +124,17 @@ namespace DS4Windows.Bootstrapper
             {
                 ReleaseBundleMutex();
             }
-            engine.Quit(NormalizeExitCode(result));
+            try
+            {
+                engine.Quit(NormalizeExitCode(result));
+            }
+            catch (COMException ex) when (ex.HResult == unchecked((int)0x80070006) &&
+                engineShuttingDown && plannedAction == LaunchAction.Layout && applyCompleted && result == 0)
+            {
+                // Burn can close its pipe after accepting Quit but before this STA
+                // receives the reply. Never retry or log to a closed engine.
+                Trace.WriteLine("Setup layout finished. Burn closed the connection during shutdown.");
+            }
         }
 
         private void SetInteractiveUserVariables()
