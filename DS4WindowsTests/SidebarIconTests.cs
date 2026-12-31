@@ -216,8 +216,9 @@ public sealed class SidebarIconTests
                 var ring = Visuals(focus).OfType<System.Windows.Shapes.Rectangle>().Single();
                 Rect bounds = ring.TransformToAncestor(focus).TransformBounds(new Rect(ring.RenderSize));
                 Assert.IsTrue(bounds.Right < button.ActualWidth + button.Margin.Right, "Leave space before the title.");
-                bounds.Inflate(-ring.StrokeThickness, -ring.StrokeThickness);
-                Assert.IsTrue(bounds.Contains(new Rect(button.RenderSize)), "Keep the focus stroke off the logo.");
+                // The Controller artwork fills the image all the way to the left and right edges.
+                bounds.Inflate(-ring.StrokeThickness - 1, -ring.StrokeThickness - 1);
+                Assert.IsTrue(bounds.Contains(new Rect(button.RenderSize)), "Keep a clear gap around the logo.");
                 ((IInvokeProvider)new ButtonAutomationPeer(button)).Invoke();
                 DisclosureAnimationTests.Pump(20);
                 Assert.AreEqual(1, requests);

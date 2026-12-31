@@ -980,8 +980,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Control">
-                    <Rectangle Margin="-2" RadiusX="9" RadiusY="9" Stroke="{DynamicResource AccentColor}"
-                               StrokeThickness="2" SnapsToDevicePixels="True" />
+                    <Rectangle Margin="-3" RadiusX="9" RadiusY="9" Stroke="{DynamicResource AccentColor}"
+                               StrokeThickness="1.5" SnapsToDevicePixels="True" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
