@@ -459,13 +459,15 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         }
         public event EventHandler AppAccentChanged;
 
+        private readonly Action saveUpdateSettings;
+
         public bool CheckForUpdates
         {
-            get => DS4Windows.Global.CheckWhen > 0;
+            get => Global.CheckWhen > 0;
             set
             {
-                DS4Windows.Global.CheckWhen = value ? 24 : 0;
-                CheckForNoUpdatesWhen();
+                if (value == CheckForUpdates) return;
+                SetUpdateInterval(value ? BackingStore.DEFAULT_CHECK_WHEN : 0, Days);
             }
         }
         public event EventHandler CheckForUpdatesChanged;
@@ -483,57 +485,44 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
+        // Profiles.xml stores total hours. Only whole days can be displayed as days.
+        private const int Hours = 0, Days = 1;
+        private int checkEveryUnitIdx = Global.CheckWhen % 24 == 0 ? Days : Hours;
+
         public int CheckEvery
         {
-            get
-            {
-                int temp = DS4Windows.Global.CheckWhen;
-                if (temp > 23)
-                {
-                    temp = temp / 24;
-                }
-                return temp;
-            }
+            get => checkEveryUnitIdx == Hours ? Global.CheckWhen : Global.CheckWhen / 24;
             set
             {
-                int temp;
-                if (checkEveryUnitIdx == 0 && value < 24)
-                {
-                    temp = DS4Windows.Global.CheckWhen;
-                    if (temp != value)
-                    {
-                        DS4Windows.Global.CheckWhen = value;
-                        CheckForNoUpdatesWhen();
-                    }
-                }
-                else if (checkEveryUnitIdx == 1)
-                {
-                    temp = DS4Windows.Global.CheckWhen / 24;
-                    if (temp != value)
-                    {
-                        DS4Windows.Global.CheckWhen = value * 24;
-                        CheckForNoUpdatesWhen();
-                    }
-                }
+                if (!CheckForUpdates || value is < 0 or > 30) return;
+                SetUpdateInterval(checkEveryUnitIdx == Hours ? value : value * 24, checkEveryUnitIdx);
             }
         }
         public event EventHandler CheckEveryChanged;
 
-        private int checkEveryUnitIdx = 1;
         public int CheckEveryUnit
         {
-            get
-            {
-                return checkEveryUnitIdx;
-            }
+            get => checkEveryUnitIdx;
             set
             {
-                if (checkEveryUnitIdx == value) return;
-                checkEveryUnitIdx = value;
-                CheckEveryUnitChanged?.Invoke(this, EventArgs.Empty);
+                if (!CheckForUpdates || value == checkEveryUnitIdx || value is not (Hours or Days)) return;
+                // Keep the number shown even if the unit is the last thing edited.
+                SetUpdateInterval(value == Hours ? CheckEvery : CheckEvery * 24, value);
             }
         }
         public event EventHandler CheckEveryUnitChanged;
+
+        private void SetUpdateInterval(int hours, int unit)
+        {
+            if (Global.CheckWhen == hours) return;
+            Global.CheckWhen = hours;
+            checkEveryUnitIdx = hours == 0 ? Days : unit;
+            // Setup can close the app before a normal exit saves pending changes.
+            saveUpdateSettings?.Invoke();
+            CheckForUpdatesChanged?.Invoke(this, EventArgs.Empty);
+            CheckEveryChanged?.Invoke(this, EventArgs.Empty);
+            CheckEveryUnitChanged?.Invoke(this, EventArgs.Empty);
+        }
 
         public bool UseOSCServer
         {
@@ -774,14 +763,8 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             reportStartupError = ReportStartupChangeFailure;
             logStartupDiagnostic = error => DS4Windows.AppLogger.LogToGui(
                 "Could not read Windows startup settings: " + error, true);
-            checkEveryUnitIdx = 1;
+            saveUpdateSettings = () => Global.Save();
             IsProfileChangedCheckVisible = Global.Notifications == 2 ? Visibility.Visible : Visibility.Collapsed;
-
-            int checklapse = DS4Windows.Global.CheckWhen;
-            if (checklapse < 24 && checklapse > 0)
-            {
-                checkEveryUnitIdx = 0;
-            }
 
             Icon img = SystemIcons.Question;
             ImageSource wpfBitmap =
@@ -805,8 +788,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             UseUdpSmoothingChanged += SettingsViewModel_UseUdpSmoothingChanged;
             UseUDPServerChanged += SettingsViewModel_UseUDPServerChanged;
             SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
-
-            //CheckForUpdatesChanged += SettingsViewModel_CheckForUpdatesChanged;
         }
 
         private void SystemEvents_DisplaySettingsChanged(object sender, EventArgs e)
@@ -828,13 +809,15 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         // discovery, monitor enumeration, icons, or real startup registrations.
         internal SettingsViewModel(Func<StartupRegistrationState> read,
             Action<StartupRegistrationMode> change, Action refresh,
-            Action<string> reportError, Action<string> logDiagnostic = null)
+            Action<string> reportError, Action<string> logDiagnostic = null,
+            Action saveUpdateSettings = null)
         {
             readStartupRegistration = read ?? throw new ArgumentNullException(nameof(read));
             changeStartupRegistration = change ?? throw new ArgumentNullException(nameof(change));
             refreshViiperStartup = refresh ?? throw new ArgumentNullException(nameof(refresh));
             reportStartupError = reportError ?? throw new ArgumentNullException(nameof(reportError));
             logStartupDiagnostic = logDiagnostic;
+            this.saveUpdateSettings = saveUpdateSettings;
             canWriteTask = true;
             SetStartupDisplay(readStartupRegistration());
         }
@@ -882,27 +865,6 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             DS4Windows.AppLogger.LogToGui("The startup change could not be completed. " + error, true);
             const string message = "The startup change could not be completed. Check the status under Run at Startup in Settings, and see the Log tab for details. You can still open DS4Windows manually.";
             MessageBox.Show(message, global::DS4Windows.UiText.Get("Run at startup"), MessageBoxButton.OK, MessageBoxImage.Warning);
-        }
-
-        private void SettingsViewModel_CheckForUpdatesChanged(object sender, EventArgs e)
-        {
-            if (!CheckForUpdates)
-            {
-                CheckEveryChanged?.Invoke(this, EventArgs.Empty);
-                CheckEveryUnitChanged?.Invoke(this, EventArgs.Empty);
-            }
-        }
-
-        private void CheckForNoUpdatesWhen()
-        {
-            if (DS4Windows.Global.CheckWhen == 0)
-            {
-                checkEveryUnitIdx = 1;
-            }
-
-            CheckForUpdatesChanged?.Invoke(this, EventArgs.Empty);
-            CheckEveryChanged?.Invoke(this, EventArgs.Empty);
-            CheckEveryUnitChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public void CreateFakeExe(string filename)

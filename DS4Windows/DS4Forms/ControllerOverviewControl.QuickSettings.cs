@@ -57,8 +57,7 @@ public partial class ControllerOverviewControl
 
             bool showPicker = Layout.ShowProfilePicker && hasController &&
                 controller.PrimaryDevice && controller.ProfileListCol.Count > 0;
-            overviewProfilePickerRow.Visibility = VisibleWhen(showPicker);
-            overviewProfileSummary.Visibility = VisibleWhen(!showPicker || !hasProfile);
+            overviewProfilePicker.Visibility = VisibleWhen(showPicker);
             if (profilePickerController != null && (!showPicker ||
                 !ReferenceEquals(profilePickerController, controller) ||
                 profilePickerInitialProfile != controller.SelectedProfile))
@@ -68,7 +67,9 @@ public partial class ControllerOverviewControl
             }
 
             bool automatic = temporary && ProfileSwipePolicy.IsAutoProfile(slot, controller.SelectedProfile);
-            overviewProfileStatus.Visibility = VisibleWhen(showPicker && temporary);
+            overviewProfileStatus.Visibility = temporary
+                ? (showPicker ? Visibility.Visible : Visibility.Hidden)
+                : Visibility.Collapsed;
             overviewProfileStatus.Text = temporary
                 ? UiText.Format(automatic ? "Auto Profile: {0}" : "Temporary profile: {0}", controller.SelectedProfile)
                 : string.Empty;
@@ -83,7 +84,9 @@ public partial class ControllerOverviewControl
                     overviewHapticsGain.Value = settings.GainPercent;
                 overviewHapticsMode.SelectedIndex = settings.Mode == AudioHapticsMode.Replace ? 1 : 0;
                 overviewHapticsEditor.IsEnabled = !temporary;
-                overviewHapticsEditor.ToolTip = temporary ? UiText.Get("Open the active profile in the editor to change these settings.") : null;
+                overviewHapticsGain.ToolTip = overviewHapticsMode.ToolTip = temporary
+                    ? UiText.Get("Open the active profile in the editor to change these settings.")
+                    : null;
             }
 
             bool showGyro = Layout.ShowGyro && hasProfile && SupportsQuickGyro(controller.Device);
@@ -198,7 +201,7 @@ public partial class ControllerOverviewControl
         else
             overviewGyroMode.SelectedIndex = 0;
         overviewGyroProfileControls.IsEnabled = !temporary;
-        overviewGyroProfileControls.ToolTip = temporary
+        overviewGyroMode.ToolTip = overviewGyroSensitivity.ToolTip = temporary
             ? UiText.Get("Open the active profile in the editor to change these settings.")
             : null;
         var (triggers, all, activates) = mode switch

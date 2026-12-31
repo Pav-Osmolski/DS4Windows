@@ -145,6 +145,7 @@ internal static class SettingsStorageLayoutValidation
                     // Exercise the actual routed event above a card, with more content than fits.
                     list.ItemsSource = Enumerable.Range(1, 24).Select(i => new ProfileEntity { Name = $"Pad {i}" }).ToArray();
                     list.SelectedIndex = 0;
+                    host.UpdateLayout();
                     foreach (var view in new[] { ProfileViewChoice.Tiles, ProfileViewChoice.List, ProfileViewChoice.Details })
                     {
                         browser.Apply(view);
@@ -181,6 +182,7 @@ internal static class SettingsStorageLayoutValidation
                     ThemeConsistencyValidation.Save(host, path, 620, 500);
                     files.Add(path);
                 }
+                ValidateProfileTiles(host, list, browser, choice);
             }
         }
         finally
@@ -192,5 +194,46 @@ internal static class SettingsStorageLayoutValidation
             Directory.Delete(temporary, true);
         }
     }
+
+    private static void ValidateProfileTiles(FrameworkElement host, ListBox list, ProfileBrowserViews browser, AppThemeChoice theme)
+    {
+        // Five profiles leave an incomplete final row in every multi-column layout.
+        list.ItemsSource = Enumerable.Range(1, 5).Select(i => new ProfileEntity { Name = $"Pad {i}" }).ToArray();
+        list.SelectedIndex = 4;
+        var selected = list.SelectedItem;
+        browser.Apply(ProfileViewChoice.Details);
+        ThemeConsistencyValidation.Layout(host, 950, 820);
+        browser.Apply(ProfileViewChoice.Tiles);
+        Check(950, 3);
+        Check(1250, 4);
+        Check(670, 2);
+        Check(540, 1);
+        Check(1250, 4);
+        list.Items.Filter = item => item == selected;
+        Assert.AreEqual(1, list.Items.Count);
+        Check(1250, 1);
+        list.Items.Filter = null;
+        Check(1250, 4);
+
+        void Check(int width, int columns)
+        {
+            ThemeConsistencyValidation.Layout(host, width, 820);
+            string context = $"{theme} profile tiles at {width} with {list.Items.Count} results";
+            Assert.AreSame(selected, list.SelectedItem, context);
+            const double inset = 7, gap = 12, height = 100;
+            double tileWidth = (list.ActualWidth - 2 * inset - (columns - 1) * gap) / columns;
+            Assert.IsTrue(tileWidth >= 270, context);
+            for (int i = 0; i < list.Items.Count; i++)
+            {
+                var card = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(i);
+                Point origin = card.TranslatePoint(new Point(), list);
+                Assert.AreEqual(tileWidth, card.ActualWidth, 0.5, $"{context}, card {i} width");
+                Assert.AreEqual(height, card.ActualHeight, 0.5, $"{context}, card {i} height");
+                Assert.AreEqual(inset + i % columns * (tileWidth + gap), origin.X, 0.5, $"{context}, card {i} left");
+                Assert.AreEqual(inset + i / columns * (height + gap), origin.Y, 0.5, $"{context}, card {i} top");
+            }
+        }
+    }
+
     private static string SourcePath([CallerFilePath] string source = "") => source;
 }

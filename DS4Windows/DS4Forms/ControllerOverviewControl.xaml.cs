@@ -111,6 +111,44 @@ namespace DS4WinWPF.DS4Forms
             if (e.WidthChanged) ArrangeOverviewCards();
         }
 
+        private void OverviewControllerCard_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (e.WidthChanged) ArrangeControllerHeader();
+        }
+
+        private void ArrangeControllerHeader()
+        {
+            // Measure the card rather than the window so the page scrollbar is accounted for.
+            const double breakpoint = 840;
+            double width = overviewControllerCard.ActualWidth;
+            bool narrow = width <= breakpoint;
+            overviewArtworkHost.Width = narrow ? 138 : 165;
+            overviewPortraitArea.Margin = new Thickness(0, 0, narrow ? 7 : 13, 0);
+            // Keep the original two-row layout's name/profile proportions.
+            overviewNameColumn.Width = narrow ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
+            overviewNameColumn.MaxWidth = narrow ? 106 : double.PositiveInfinity;
+            overviewControllerIdentity.MinWidth = narrow ? 0 : 121;
+            overviewControllerIdentity.MaxWidth = narrow ? double.PositiveInfinity : WideControllerNameLimit();
+            overviewControllerIdentity.Margin = overviewProfileIdentity.Margin =
+                new Thickness(0, narrow ? 0 : 16, 12, 0);
+            overviewFactsPanel.TwoRows = narrow;
+        }
+
+        private void OverviewIdentity_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (e.WidthChanged && overviewNameColumn.Width.IsAuto)
+                overviewControllerIdentity.MaxWidth = WideControllerNameLimit();
+        }
+
+        private double WideControllerNameLimit()
+        {
+            // Keep the profile in place for short names. Constrain the text inside
+            // the Auto column so longer names can ellipsize. Leave at least enough
+            // room for DualShock 3 (SXS) and use spare width for longer names.
+            double available = overviewIdentityRow.ActualWidth - overviewStatusBatteryRow.ActualWidth;
+            return Math.Clamp(available - 115 - overviewControllerIdentity.Margin.Right, 136, 288);
+        }
+
         private void OverviewCapabilityVisibility_Changed(object sender, DependencyPropertyChangedEventArgs e) =>
             ArrangeOverviewCards();
 

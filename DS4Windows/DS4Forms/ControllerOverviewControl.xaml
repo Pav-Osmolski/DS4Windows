@@ -20,6 +20,13 @@
              during first-run XAML construction. -->
         <xctk:InverseBoolConverter x:Key="InverseBoolConverter" />
 
+        <Style x:Key="OverviewChevronStyle" TargetType="Path">
+            <Setter Property="Data" Value="M 4,6.25 L 8.5,10.75 L 13,6.25" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+        </Style>
         <Style x:Key="OverviewStatusBadgeStyle" TargetType="ToggleButton">
             <Setter Property="Background" Value="{DynamicResource RaisedBackgroundColor}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
@@ -37,27 +44,117 @@
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:0.11" /></VisualStateGroup.Transitions>
-                                    <VisualState x:Name="Normal"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="MouseOver"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="Pressed"><Storyboard><DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" /></Storyboard></VisualState>
+                                    <VisualState x:Name="Normal">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverSurface" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="ActiveArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
                                     <VisualState x:Name="Disabled" />
                                 </VisualStateGroup>
                                 <VisualStateGroup x:Name="CheckStates">
                                     <VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:0.12" /></VisualStateGroup.Transitions>
-                                    <VisualState x:Name="Unchecked"><Storyboard><DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0" /></Storyboard></VisualState>
-                                    <VisualState x:Name="Checked"><Storyboard><DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0" /></Storyboard></VisualState>
+                                    <VisualState x:Name="Unchecked">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="OpenArrow" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Checked">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ArrowFrame" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0" />
+                                            <DoubleAnimation Storyboard.TargetName="OpenArrow" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        </Storyboard>
+                                    </VisualState>
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
-                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="14" />
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" />
                             <Border x:Name="HoverSurface" Background="{DynamicResource NavigationSelectionColor}" BorderBrush="{DynamicResource AccentColor}" BorderThickness="1" CornerRadius="14" Opacity="0" IsHitTestVisible="False" />
                             <Grid Margin="{TemplateBinding Padding}">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <ContentPresenter VerticalAlignment="Center" />
                                 <Grid x:Name="ArrowFrame" Grid.Column="1" Width="17" Height="17" Margin="4,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                                     <Grid.RenderTransform><RotateTransform /></Grid.RenderTransform>
-                                    <Path Data="M 4,6.25 L 8.5,10.75 L 13,6.25" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                    <Path Style="{StaticResource OverviewChevronStyle}" Stroke="{TemplateBinding Foreground}" />
+                                    <!-- Match AppInsetComboBoxStyle's independent hover and open fades.
+                                         Only the inline picker uses these accent layers. -->
+                                    <Path x:Name="ActiveArrow" Style="{StaticResource OverviewChevronStyle}" Stroke="{DynamicResource AccentColor}"
+                                          Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
+                                    <Path x:Name="OpenArrow" Style="{StaticResource OverviewChevronStyle}" Stroke="{DynamicResource AccentColor}"
+                                          Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
                                 </Grid>
                             </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="BorderThickness" Value="0">
+                                <Setter TargetName="HoverSurface" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="ActiveArrow" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="OpenArrow" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- The profile name stays in the header. Only the hit target and Ready chevron
+             are added by the picker, independently of the width of its popup. -->
+        <Style x:Key="OverviewProfileToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource OverviewStatusBadgeStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <!-- This picker has no button padding. Draw keyboard focus outside the
+             text and chevron without enlarging the layout or hover target. -->
+        <Style x:Key="OverviewProfileFocusVisual" TargetType="Control">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Rectangle Margin="-5,-2,-5,-3" RadiusX="3" RadiusY="3"
+                                   Stroke="{DynamicResource AccentColor}" StrokeThickness="2"
+                                   StrokeDashArray="2,1" SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="OverviewProfilePickerStyle" TargetType="ComboBox">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OverviewProfileFocusVisual}" />
+            <Setter Property="ItemContainerStyle" Value="{DynamicResource AppInsetComboBoxItemStyle}" />
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
+            <Setter Property="MaxDropDownHeight" Value="280" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="DropDownToggle" Focusable="False" ClickMode="Press"
+                                          Style="{StaticResource OverviewProfileToggleStyle}"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False" Placement="Bottom"
+                                   VerticalOffset="4" IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                                <Border MinWidth="200" MaxWidth="420" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        CornerRadius="7" Padding="4" Background="{DynamicResource CardBackgroundColor}"
+                                        BorderBrush="{DynamicResource AccentColor}" BorderThickness="1">
+                                    <ScrollViewer Style="{DynamicResource BridgeDropDownScrollViewerStyle}" CanContentScroll="False"
+                                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
                         </Grid>
                     </ControlTemplate>
                 </Setter.Value>
@@ -77,12 +174,20 @@
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="OverviewEyebrowStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="10" />
-            <Setter Property="FontWeight" Value="Bold" />
+        <Style x:Key="OverviewHeaderLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource MutedForegroundColor}" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Margin" Value="0,0,0,2" />
         </Style>
-
+        <Style x:Key="OverviewHeaderValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
         <Style x:Key="OverviewValueStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -240,6 +345,7 @@
         </Style>
 
         <Style x:Key="OverviewToggleStyle" TargetType="CheckBox">
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Cursor" Value="Hand" />
@@ -288,30 +394,26 @@
             <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
         </Style>
         <Style x:Key="OverviewFactIconStyle" TargetType="Path">
-            <Setter Property="Width" Value="14" />
-            <Setter Property="Height" Value="14" />
-            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="Width" Value="15" />
+            <Setter Property="Height" Value="15" />
+            <Setter Property="Margin" Value="0,0,8,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Stretch" Value="Uniform" />
-            <Setter Property="Stroke" Value="{DynamicResource MutedForegroundColor}" />
+            <Setter Property="Stroke" Value="{DynamicResource AccentColor}" />
             <Setter Property="StrokeThickness" Value="1.3" />
             <Setter Property="StrokeStartLineCap" Value="Round" />
             <Setter Property="StrokeEndLineCap" Value="Round" />
             <Setter Property="StrokeLineJoin" Value="Round" />
         </Style>
-        <Style x:Key="OverviewFactTitleStyle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource MutedForegroundColor}" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Layout.ShowFactTitles, ElementName=overviewRoot}" Value="False">
-                    <!-- Keep the text's width and line height when hiding titles. -->
-                    <Setter Property="Visibility" Value="Hidden" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="OverviewFactStyle" TargetType="StackPanel">
-            <Setter Property="Margin" Value="0,1,24,0" />
-            <Setter Property="MinWidth" Value="106" />
+        <Style x:Key="OverviewFactStyle" TargetType="DockPanel">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style x:Key="OverviewFactValueStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
     </UserControl.Resources>
 
@@ -381,149 +483,161 @@
                       Visibility="{Binding HasSelectedController, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Margin="0,0,0,2">
                 <local:AudioDeviceNotice Slot="{Binding SelectedController.DevIndex, FallbackValue=-1}" />
-                <Border x:Name="overviewControllerCard" Style="{StaticResource OverviewCardStyle}" Margin="0,0,0,12">
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Border x:Name="overviewControllerPortrait" Width="96" CornerRadius="6" Margin="0,0,12,0"
-                                    Background="{DynamicResource RaisedBackgroundColor}"
-                                    BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" Padding="5">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Height" Value="62" />
-                                        <Setter Property="VerticalAlignment" Value="Top" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Visibility, ElementName=overviewProfilePickerRow}" Value="Visible">
-                                                <Setter Property="Height" Value="Auto" />
-                                                <Setter Property="VerticalAlignment" Value="Stretch" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
+                <Border x:Name="overviewControllerCard" Style="{StaticResource OverviewCardStyle}" Margin="0,0,0,12"
+                        CornerRadius="6" SizeChanged="OverviewControllerCard_SizeChanged">
+                    <Grid MinHeight="116">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid x:Name="overviewPortraitArea" Margin="0,0,13,0" VerticalAlignment="Center">
+                            <Border x:Name="overviewControllerPortrait" Background="{DynamicResource AccentColor}" Opacity="0.16">
+                                <Border.OpacityMask>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="Black" Offset="0" />
+                                        <GradientStop Color="Transparent" Offset="1" />
+                                    </RadialGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
+                            <Border x:Name="overviewArtworkHost" Width="165" Height="116" Padding="2">
                                 <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform"
-                                       MaxHeight="50" RenderOptions.BitmapScalingMode="HighQuality" />
+                                       RenderOptions.BitmapScalingMode="HighQuality" />
                             </Border>
                             <Border x:Name="overviewSpeakerBadge" HorizontalAlignment="Left" VerticalAlignment="Top"
-                                    Margin="3,3,0,0" CornerRadius="9" Background="{DynamicResource RaisedBackgroundColor}"
+                                    Margin="3,3,0,0"
                                     Visibility="{Binding SelectedController.SpeakerStreaming, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
                                 <Image x:Name="overviewSpeakerIndicator" Width="16" Height="16" Style="{DynamicResource BridgeStreamingSpeakerStyle}" />
                             </Border>
                             <Border x:Name="overviewMicrophoneBadge" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                    Margin="0,3,15,0" CornerRadius="9" Background="{DynamicResource RaisedBackgroundColor}"
+                                    Margin="0,3,3,0"
                                     DataContext="{Binding SelectedController}"
                                     Visibility="{Binding MicrophoneEnabled, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
                                 <Image x:Name="overviewMicrophoneIndicator" Width="16" Height="16" Style="{DynamicResource BridgeForwardingMicrophoneStyle}" />
                             </Border>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,0,12,0">
-                                <TextBlock Text="{Binding SelectedControllerNumber}" Style="{StaticResource OverviewEyebrowStyle}" />
-                                <TextBlock Text="{Binding SelectedController.ControllerDisplayName}" FontSize="21" FontWeight="SemiBold"
-                                           HorizontalAlignment="Left" Margin="0,1,0,2" TextTrimming="CharacterEllipsis"
-                                           ToolTip="{Binding SelectedController.IdText}" />
-                                <DockPanel x:Name="overviewProfileSummary">
-                                    <TextBlock DockPanel.Dock="Left" Text="{lex:Loc Strings:Profile}" Margin="0,0,6,0"
-                                               Foreground="{DynamicResource MutedForegroundColor}" />
-                                    <TextBlock Text="{Binding CurrentProfileDisplayName}" FontWeight="SemiBold"
-                                               HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"
-                                               ToolTip="{Binding ProfileGuidance}" />
-                                </DockPanel>
-                                <StackPanel x:Name="overviewProfilePickerRow" Visibility="Collapsed" HorizontalAlignment="Left" MaxWidth="310" Margin="0,4,0,0">
-                                    <ComboBox x:Name="overviewProfilePicker" AutomationProperties.Name="{lex:Loc Strings:UI_81805FBA72EB727E}"
-                                              ItemsSource="{Binding SelectedController.ProfileListCol}"
-                                              SelectedIndex="{Binding SelectedController.SelectedIndex, Mode=OneWay}"
-                                              theme:InsetComboBox.ShowControllerIcon="True" Style="{DynamicResource BridgeProfileComboBoxStyle}"
-                                              DropDownOpened="OverviewProfilePicker_Opened" DropDownClosed="OverviewProfilePicker_Closed"
-                                              PreviewKeyDown="OverviewProfilePicker_KeyDown" SelectionChanged="OverviewProfilePicker_SelectionChanged">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                </StackPanel>
-                            </StackPanel>
-                            <TextBlock x:Name="overviewProfileStatus" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"
-                                       TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="310" Margin="0,4,12,0"
-                                       Foreground="{DynamicResource MutedForegroundColor}" />
-                            <StackPanel x:Name="overviewStatusBatteryRow" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                <!-- While open, clicking the badge dismisses through Popup's outside-click path.
-                                     Suppress pointer hit testing to prevent that same click from reopening it.
-                                     Keyboard focus and toggling remain available. -->
-                                <ToggleButton x:Name="controllerStatusButton" Style="{StaticResource OverviewStatusBadgeStyle}"
-                                              Foreground="{Binding Foreground, ElementName=controllerStartupTitle}" VerticalAlignment="Center"
-                                              AutomationProperties.Name="{Binding SelectedControllerStartupTitle}"
-                                              AutomationProperties.HelpText="{Binding SelectedControllerStartupDetail}"
-                                              IsHitTestVisible="{Binding IsOpen, ElementName=controllerStatusPopup, Converter={StaticResource InverseBoolConverter}}"
-                                              PreviewKeyDown="ControllerStatus_PreviewKeyDown">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse x:Name="controllerStatusDot" Width="7" Height="7" VerticalAlignment="Center"
-                                                 Fill="{Binding Foreground, ElementName=controllerStartupTitle}" />
-                                        <TextBlock x:Name="controllerStartupTitle" Text="{Binding SelectedControllerStartupTitle, NotifyOnTargetUpdated=True}"
-                                                   Loaded="ControllerStatusTitle_Align" SizeChanged="ControllerStatusTitle_Align" TargetUpdated="ControllerStatusTitle_Align"
-                                                   Margin="6,0,0,0" FontSize="13" VerticalAlignment="Center">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock" BasedOn="{StaticResource OverviewValueStyle}">
-                                                    <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding SelectedControllerIsReady}" Value="True">
-                                                            <Setter Property="Foreground" Value="{DynamicResource SuccessColor}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding SelectedControllerNeedsAttention}" Value="True">
-                                                            <Setter Property="Foreground" Value="{DynamicResource DangerColor}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding SelectedControllerStartupStage}" Value="{x:Static runtime:ControllerStartupStage.ProfileRequired}">
-                                                            <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </StackPanel>
-                                </ToggleButton>
-                                <Popup x:Name="controllerStatusPopup" PlacementTarget="{Binding ElementName=controllerStatusButton}" Placement="Custom"
-                                       IsOpen="{Binding IsChecked, ElementName=controllerStatusButton, Mode=TwoWay}" StaysOpen="False"
-                                       AllowsTransparency="True" Opened="ControllerStatusPopup_Opened" Closed="ControllerStatusPopup_Closed">
-                                    <Border x:Name="controllerStatusPopupContent" Width="360" MaxWidth="{Binding ActualWidth, ElementName=overviewScroll}"
-                                            Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource BorderColor}"
-                                            BorderThickness="1" CornerRadius="6" Padding="16" PreviewKeyDown="ControllerStatus_PreviewKeyDown">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding SelectedControllerStartupTitle}" FontWeight="SemiBold" Margin="0,0,0,8"
-                                                       Foreground="{Binding Foreground, ElementName=controllerStartupTitle}" />
-                                            <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <TextBlock x:Name="controllerStatusDetail" Text="{Binding SelectedControllerStartupDetail}" TextWrapping="Wrap"
-                                                           Foreground="{DynamicResource ForegroundColor}" />
-                                            </ScrollViewer>
-                                        </StackPanel>
-                                    </Border>
-                                </Popup>
-                                <local:ControllerBattery x:Name="overviewBatteryRow" Margin="12,0,0,0"
-                                                         Indicator="{Binding SelectedControllerBatteryIndicator}"
-                                                         DisplayText="{Binding SelectedControllerBattery}"
-                                                         Background="Transparent" ToolTip="{lex:Loc Strings:OverviewBatteryHelp}" />
-                            </StackPanel>
                         </Grid>
-                        <DockPanel Margin="0,12,0,0">
-                            <Button x:Name="overviewControllerInfoButton" DockPanel.Dock="Right" Style="{StaticResource BridgeSecondaryButtonStyle}"
-                                    ToolTip="{lex:Loc Strings:ControllerInfoHelp}" Click="ControllerInfoBtn_Click" AutomationProperties.Name="{lex:Loc Strings:UI_55026208AB1964FE}"
-                                    VerticalAlignment="Bottom" MinHeight="{DynamicResource ControllerInfoButtonHeight}"
-                                    Padding="10,4" Margin="6,0,0,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE946;" />
-                                    <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" VerticalAlignment="Center" />
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid x:Name="overviewIdentityRow" SizeChanged="OverviewIdentity_SizeChanged">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="overviewNameColumn" Width="Auto" />
+                                    <ColumnDefinition Width="1.4*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel x:Name="overviewControllerIdentity" MinWidth="121" MaxWidth="288" Margin="0,16,12,0" VerticalAlignment="Top">
+                                    <TextBlock x:Name="overviewControllerNumber" Text="{Binding SelectedControllerNumber}"
+                                               Style="{StaticResource OverviewHeaderLabelStyle}" Foreground="{DynamicResource AccentColor}" />
+                                    <TextBlock x:Name="overviewControllerName" Text="{Binding SelectedController.ControllerDisplayName}"
+                                               Style="{StaticResource OverviewHeaderValueStyle}" ToolTip="{Binding SelectedController.IdText}" />
                                 </StackPanel>
-                            </Button>
-                            <!-- Each item contributes a 1-DIP row gutter (2 px at 200%).
-                                 Cancel it above the first row so single-line spacing stays unchanged. -->
-                            <WrapPanel x:Name="overviewFactsPanel" Margin="0,-1,0,0">
-                                <StackPanel Style="{StaticResource OverviewFactStyle}" ToolTip="{lex:Loc Strings:OverviewConnectionHelp}">
-                                    <DockPanel>
+                                <StackPanel x:Name="overviewProfileIdentity" Grid.Column="1" Margin="0,16,12,0" VerticalAlignment="Top">
+                                    <TextBlock x:Name="overviewProfileLabel" Text="{lex:Loc Strings:Profile}" Style="{StaticResource OverviewHeaderLabelStyle}" />
+                                    <Grid x:Name="overviewProfileSlot" MinHeight="{DynamicResource AppDropDownHeight}">
+                                        <!-- Keep 17 DIPs plus the 4-DIP gap clear even when the picker is off,
+                                             so a long profile name has the same ellipsis in either state. -->
+                                        <Grid x:Name="overviewProfileHitArea" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                              ToolTipService.IsEnabled="{Binding IsDropDownOpen, ElementName=overviewProfilePicker, Converter={StaticResource InverseBoolConverter}}">
+                                            <Grid.ToolTip>
+                                                <StackPanel MaxWidth="320">
+                                                    <TextBlock Text="{Binding CurrentProfileDisplayName}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding ProfileGuidance}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Grid.ToolTip>
+                                            <TextBlock x:Name="overviewProfileSummary" Text="{Binding CurrentProfileDisplayName}"
+                                                       Margin="0,0,21,0" Style="{StaticResource OverviewHeaderValueStyle}" />
+                                            <ComboBox x:Name="overviewProfilePicker" Visibility="Collapsed"
+                                                      Style="{StaticResource OverviewProfilePickerStyle}"
+                                                      AutomationProperties.Name="{lex:Loc Strings:UI_81805FBA72EB727E}"
+                                                      AutomationProperties.HelpText="{Binding ProfileGuidance}"
+                                                      ItemsSource="{Binding SelectedController.ProfileListCol}" TextSearch.TextPath="Name"
+                                                      SelectedIndex="{Binding SelectedController.SelectedIndex, Mode=OneWay}"
+                                                      DropDownOpened="OverviewProfilePicker_Opened" DropDownClosed="OverviewProfilePicker_Closed"
+                                                      PreviewKeyDown="OverviewProfilePicker_KeyDown" SelectionChanged="OverviewProfilePicker_SelectionChanged">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Name}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </Grid>
+                                    </Grid>
+                                    <TextBlock x:Name="overviewProfileStatus" Visibility="Collapsed" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="0,3,0,2"
+                                               Foreground="{DynamicResource MutedForegroundColor}" />
+                                </StackPanel>
+                                <StackPanel x:Name="overviewStatusBatteryRow" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                                            SizeChanged="OverviewIdentity_SizeChanged" VerticalAlignment="Top">
+                                    <!-- While open, clicking the badge dismisses through Popup's outside-click path.
+                                         Suppress pointer hit testing to prevent that same click from reopening it.
+                                         Keyboard focus and toggling remain available. -->
+                                    <ToggleButton x:Name="controllerStatusButton" Style="{StaticResource OverviewStatusBadgeStyle}"
+                                                  Foreground="{Binding Foreground, ElementName=controllerStartupTitle}" VerticalAlignment="Center"
+                                                  AutomationProperties.Name="{Binding SelectedControllerStartupTitle}"
+                                                  AutomationProperties.HelpText="{Binding SelectedControllerStartupDetail}"
+                                                  IsHitTestVisible="{Binding IsOpen, ElementName=controllerStatusPopup, Converter={StaticResource InverseBoolConverter}}"
+                                                  PreviewKeyDown="ControllerStatus_PreviewKeyDown">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="controllerStatusDot" Width="7" Height="7" VerticalAlignment="Center"
+                                                     Fill="{Binding Foreground, ElementName=controllerStartupTitle}" />
+                                            <TextBlock x:Name="controllerStartupTitle" Text="{Binding SelectedControllerStartupTitle, NotifyOnTargetUpdated=True}"
+                                                       Loaded="ControllerStatusTitle_Align" SizeChanged="ControllerStatusTitle_Align" TargetUpdated="ControllerStatusTitle_Align"
+                                                       Margin="6,0,0,0" FontSize="13" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource OverviewValueStyle}">
+                                                        <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding SelectedControllerIsReady}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource SuccessColor}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding SelectedControllerNeedsAttention}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource DangerColor}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding SelectedControllerStartupStage}" Value="{x:Static runtime:ControllerStartupStage.ProfileRequired}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource AccentColor}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </ToggleButton>
+                                    <Popup x:Name="controllerStatusPopup" PlacementTarget="{Binding ElementName=controllerStatusButton}" Placement="Custom"
+                                           IsOpen="{Binding IsChecked, ElementName=controllerStatusButton, Mode=TwoWay}" StaysOpen="False"
+                                           AllowsTransparency="True" Opened="ControllerStatusPopup_Opened" Closed="ControllerStatusPopup_Closed">
+                                        <Border x:Name="controllerStatusPopupContent" Width="360" MaxWidth="{Binding ActualWidth, ElementName=overviewScroll}"
+                                                Background="{DynamicResource CardBackgroundColor}" BorderBrush="{DynamicResource BorderColor}"
+                                                BorderThickness="1" CornerRadius="6" Padding="16" PreviewKeyDown="ControllerStatus_PreviewKeyDown">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding SelectedControllerStartupTitle}" FontWeight="SemiBold" Margin="0,0,0,8"
+                                                           Foreground="{Binding Foreground, ElementName=controllerStartupTitle}" />
+                                                <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                    <TextBlock x:Name="controllerStatusDetail" Text="{Binding SelectedControllerStartupDetail}" TextWrapping="Wrap"
+                                                               Foreground="{DynamicResource ForegroundColor}" />
+                                                </ScrollViewer>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
+                                    <local:ControllerBattery x:Name="overviewBatteryRow" Margin="12,0,0,0"
+                                                             Indicator="{Binding SelectedControllerBatteryIndicator}"
+                                                             DisplayText="{Binding SelectedControllerBattery}"
+                                                             ToolTip="{lex:Loc Strings:OverviewBatteryHelp}" />
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <!-- Measure a normal reading with the same font and DPI as the live value. -->
+                                <TextBlock x:Name="overviewRateSample" Text="0.00 ms · 000 Hz" Visibility="Hidden" IsHitTestVisible="False"
+                                           HorizontalAlignment="Left" Typography.NumeralAlignment="Tabular" Style="{StaticResource OverviewFactValueStyle}" />
+                                <local:OverviewFactsPanel x:Name="overviewFactsPanel" Margin="0,0,12,0" VerticalAlignment="Bottom"
+                                                          RateTextWidth="{Binding ActualWidth, ElementName=overviewRateSample}"
+                                                          MinHeight="{DynamicResource ControllerInfoButtonHeight}">
+                                    <DockPanel Style="{StaticResource OverviewFactStyle}"
+                                               AutomationProperties.Name="{lex:Loc Strings:UI_639A40E82B9A96F0}" ToolTip="{lex:Loc Strings:OverviewConnectionHelp}">
                                         <Path DockPanel.Dock="Left">
                                             <Path.Style>
                                                 <Style TargetType="Path" BasedOn="{StaticResource OverviewFactIconStyle}">
@@ -539,50 +653,50 @@
                                                 </Style>
                                             </Path.Style>
                                         </Path>
-                                        <TextBlock x:Name="overviewConnectionTitle" Text="{lex:Loc Strings:UI_639A40E82B9A96F0}" Style="{StaticResource OverviewFactTitleStyle}" />
+                                        <TextBlock Text="{Binding SelectedControllerConnection}" Style="{StaticResource OverviewFactValueStyle}" />
                                     </DockPanel>
-                                    <TextBlock Text="{Binding SelectedControllerConnection}" FontWeight="SemiBold" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OverviewFactStyle}" ToolTipOpening="OverviewInputRate_ToolTipOpening"
-                                            Visibility="{Binding Layout.ShowInputRate, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <StackPanel.ToolTip>
-                                        <ToolTip>
-                                            <StackPanel MaxWidth="300">
-                                                <TextBlock Text="{lex:Loc Strings:UI_9D82CF2BFF83FCF9}" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="overviewRecentInputGap" Margin="0,6,0,0" TextWrapping="Wrap" />
-                                            </StackPanel>
-                                        </ToolTip>
-                                    </StackPanel.ToolTip>
-                                    <DockPanel>
-                                        <Path DockPanel.Dock="Left" Style="{StaticResource OverviewFactIconStyle}"
-                                              Data="M 2,12 H 6 L 9,4 L 14,20 L 17,12 H 22" />
-                                        <TextBlock x:Name="overviewInputRateTitle" Text="{lex:Loc Strings:OverviewInputRate}" Style="{StaticResource OverviewFactTitleStyle}" />
+                                    <DockPanel x:Name="overviewRateFact" Style="{StaticResource OverviewFactStyle}"
+                                               AutomationProperties.Name="{lex:Loc Strings:OverviewInputRate}" ToolTipOpening="OverviewInputRate_ToolTipOpening"
+                                               Visibility="{Binding Layout.ShowInputRate, ElementName=overviewRoot, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <DockPanel.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel MaxWidth="300">
+                                                    <TextBlock Text="{lex:Loc Strings:UI_9D82CF2BFF83FCF9}" TextWrapping="Wrap" />
+                                                    <TextBlock x:Name="overviewRecentInputGap" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </DockPanel.ToolTip>
+                                        <Path Style="{StaticResource OverviewFactIconStyle}" Data="M 2,12 H 6 L 9,4 L 14,20 L 17,12 H 22" />
+                                        <TextBlock Text="{Binding SelectedControllerLatency}" Typography.NumeralAlignment="Tabular"
+                                                   Style="{StaticResource OverviewFactValueStyle}" />
                                     </DockPanel>
-                                    <TextBlock Text="{Binding SelectedControllerLatency}" FontWeight="SemiBold" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OverviewFactStyle}" ToolTip="{lex:Loc Strings:OverviewAccessHelp}">
-                                    <DockPanel>
-                                        <Border DockPanel.Dock="Left" Width="14" Height="14" Margin="0,0,6,0"
-                                                VerticalAlignment="Center" Background="{DynamicResource MutedForegroundColor}">
+                                    <DockPanel Style="{StaticResource OverviewFactStyle}"
+                                               AutomationProperties.Name="{lex:Loc Strings:OverviewAccess}" ToolTip="{lex:Loc Strings:OverviewAccessHelp}">
+                                        <Border Width="14" Height="14" Margin="0,0,9,0" VerticalAlignment="Center" Background="{DynamicResource AccentColor}">
                                             <Border.OpacityMask>
                                                 <ImageBrush ImageSource="{Binding SelectedController.ExclusiveSource}" Stretch="Uniform" />
                                             </Border.OpacityMask>
                                         </Border>
-                                        <TextBlock x:Name="overviewAccessTitle" Text="{lex:Loc Strings:OverviewAccess}" Style="{StaticResource OverviewFactTitleStyle}" />
+                                        <TextBlock x:Name="overviewAccessStatus" Text="{Binding SelectedController.IsExclusiveText}" Style="{StaticResource OverviewFactValueStyle}" />
                                     </DockPanel>
-                                    <TextBlock x:Name="overviewAccessStatus" Text="{Binding SelectedController.IsExclusiveText}" FontWeight="SemiBold" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OverviewFactStyle}" ToolTip="{lex:Loc Strings:UI_8ED4DCE8B648CE47}">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource OverviewGlyphStyle}"
-                                                   Text="&#xE7FC;" Foreground="{DynamicResource MutedForegroundColor}" />
-                                        <TextBlock x:Name="overviewOutputTitle" Text="{lex:Loc Strings:UI_B7A098F1ABCAC8A2}" Style="{StaticResource OverviewFactTitleStyle}" />
+                                    <DockPanel Style="{StaticResource OverviewFactStyle}"
+                                               AutomationProperties.Name="{lex:Loc Strings:UI_B7A098F1ABCAC8A2}" ToolTip="{lex:Loc Strings:UI_8ED4DCE8B648CE47}">
+                                        <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE7FC;" Margin="0,0,9,0" Foreground="{DynamicResource AccentColor}" />
+                                        <TextBlock Text="{Binding SelectedOutputControllerName}" Style="{StaticResource OverviewFactValueStyle}" />
                                     </DockPanel>
-                                    <TextBlock Text="{Binding SelectedOutputControllerName}" FontWeight="SemiBold" />
-                                </StackPanel>
-                            </WrapPanel>
-                        </DockPanel>
-                    </StackPanel>
+                                </local:OverviewFactsPanel>
+                                <Button x:Name="overviewControllerInfoButton" Grid.Column="1" Style="{StaticResource BridgeSecondaryButtonStyle}"
+                                        ToolTip="{lex:Loc Strings:ControllerInfoHelp}" Click="ControllerInfoBtn_Click" AutomationProperties.Name="{lex:Loc Strings:UI_55026208AB1964FE}"
+                                        VerticalAlignment="Bottom" MinHeight="{DynamicResource ControllerInfoButtonHeight}"
+                                        Padding="10,4" Margin="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource OverviewGlyphStyle}" Text="&#xE946;" />
+                                        <TextBlock Text="{lex:Loc Strings:UI_55026208AB1964FE}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Grid>
+                    </Grid>
                 </Border>
 
                 <StackPanel x:Name="profileSelectionNotice" Margin="0,0,0,16"
@@ -690,13 +804,14 @@
                                 </DockPanel>
                                 <TextBlock x:Name="overviewHapticsSource" TextWrapping="Wrap" Margin="0,0,0,12"
                                            Foreground="{DynamicResource MutedForegroundColor}" />
-                                <StackPanel x:Name="overviewHapticsEditor" ToolTipService.ShowOnDisabled="True">
+                                <StackPanel x:Name="overviewHapticsEditor">
                                     <DockPanel>
                                         <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold" Foreground="{DynamicResource AccentColor}"
                                                    Text="{Binding Value, ElementName=overviewHapticsGain, StringFormat={}{0:0}%}" />
                                         <TextBlock Text="{lex:Loc Strings:OverviewAudioHapticsIntensity}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     </DockPanel>
                                     <Slider x:Name="overviewHapticsGain" Margin="0,11,0,10" Style="{StaticResource OverviewQuickSliderStyle}"
+                                            ToolTipService.ShowOnDisabled="True"
                                             AutomationProperties.Name="{lex:Loc Strings:OverviewAudioHapticsIntensity}"
                                             Minimum="0" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True"
                                             SmallChange="1" LargeChange="10" IsMoveToPointEnabled="True"
@@ -709,6 +824,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{lex:Loc Strings:Mode}" VerticalAlignment="Center" />
                                         <ComboBox x:Name="overviewHapticsMode" Grid.Column="1"
+                                                  ToolTipService.ShowOnDisabled="True"
                                                   AutomationProperties.Name="{lex:Loc Strings:OverviewHapticsModeLabel}"
                                                   Style="{StaticResource OverviewSettingsComboBoxStyle}" SelectionChanged="OverviewHapticsMode_Changed">
                                             <ComboBoxItem Content="{lex:Loc Strings:UI_DCE6EB4447EF655F}" />
@@ -728,12 +844,13 @@
                                     <TextBlock Text="{lex:Loc Strings:Gyro}" FontSize="15" FontWeight="SemiBold"
                                                TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </DockPanel>
-                                <StackPanel x:Name="overviewGyroProfileControls" ToolTipService.ShowOnDisabled="True">
+                                <StackPanel x:Name="overviewGyroProfileControls">
                                     <TextBlock Text="{lex:Loc Strings:OutputMode}" FontWeight="SemiBold" />
                                     <TextBlock x:Name="overviewGyroModeDescription" Text="{lex:Loc Strings:OverviewGyroOutputModeDescription}"
                                                Margin="0,3,0,11" FontSize="11" TextWrapping="Wrap"
                                                Foreground="{DynamicResource MutedForegroundColor}" />
                                     <ComboBox x:Name="overviewGyroMode" AutomationProperties.Name="{lex:Loc Strings:OutputMode}"
+                                              ToolTipService.ShowOnDisabled="True"
                                               Style="{StaticResource OverviewSettingsComboBoxStyle}" SelectedValuePath="Tag"
                                               SelectionChanged="OverviewGyroMode_Changed">
                                         <ComboBoxItem Content="{lex:Loc Strings:GyroControlsAccel}" Tag="{x:Static runtime:GyroOutMode.Controls}" />
@@ -746,6 +863,7 @@
                                                Foreground="{DynamicResource MutedForegroundColor}" />
                                     <DockPanel x:Name="overviewGyroEditor" Margin="0,8,0,0">
                                         <xctk:IntegerUpDown x:Name="overviewGyroSensitivity" DockPanel.Dock="Right" MinWidth="80" MinHeight="34"
+                                                            ToolTipService.ShowOnDisabled="True"
                                                             AutomationProperties.Name="{Binding Text, ElementName=overviewGyroSensitivityLabel}"
                                                             UpdateValueOnEnterKey="True" ValueChanged="OverviewGyroSensitivity_Changed" />
                                         <TextBlock x:Name="overviewGyroSensitivityLabel" VerticalAlignment="Center" TextWrapping="Wrap" />
@@ -799,7 +917,7 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="3">
                                         <TextBlock Text="{lex:Loc Strings:UI_F6479EB15E423313}" Margin="0,0,0,7" FontWeight="SemiBold"
-                                                   ToolTip="{lex:Loc Strings:UI_2518864D93F54545}" />
+                                                   HorizontalAlignment="Left" ToolTip="{lex:Loc Strings:UI_2518864D93F54545}" />
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -953,7 +1071,7 @@
                                                 Value="{Binding SpeakerVolumePercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=220}" />
                                         <TextBlock Grid.Row="2" Text="{lex:Loc Strings:UI_7C5DE709279C5A31}"
                                                    IsEnabled="{Binding SpeakerOutputEnabled}"
-                                                   ToolTip="{lex:Loc Strings:UI_D63398FCBCB31030}" />
+                                                   HorizontalAlignment="Left" ToolTip="{lex:Loc Strings:UI_D63398FCBCB31030}" />
                                         <TextBlock Grid.Row="2" Grid.Column="1"
                                                    Text="{Binding Value, ElementName=overviewHeadphoneVolumeSlider, StringFormat={}{0:0}%}"
                                                    IsEnabled="{Binding SpeakerOutputEnabled}"
@@ -977,7 +1095,7 @@
                                             <ColumnDefinition Width="3*" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{lex:Loc Strings:UI_9A6FCFDB967D821E}" VerticalAlignment="Center"
-                                                   ToolTip="{lex:Loc Strings:UI_938EBD0298A1C86B}" />
+                                                   HorizontalAlignment="Left" ToolTip="{lex:Loc Strings:UI_938EBD0298A1C86B}" />
                                         <ComboBox x:Name="speakerCompressionCombo" Grid.Column="1"
                                                   Style="{StaticResource OverviewSettingsComboBoxStyle}"
                                                   ToolTip="{lex:Loc Strings:UI_938EBD0298A1C86B}"
@@ -988,7 +1106,7 @@
                                         </ComboBox>
                                         <TextBlock Grid.Row="1" Text="{lex:Loc Strings:UI_C3AE5DDC0B7905CE}" VerticalAlignment="Center"
                                                    Margin="0,13,0,0"
-                                                   ToolTip="{lex:Loc Strings:UI_0CD971F14ABEF79D}" />
+                                                   HorizontalAlignment="Left" ToolTip="{lex:Loc Strings:UI_0CD971F14ABEF79D}" />
                                         <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,13,0,0">
                                             <TextBlock DockPanel.Dock="Right" Margin="10,0,0,0"
                                                        MinWidth="34" TextAlignment="Right"

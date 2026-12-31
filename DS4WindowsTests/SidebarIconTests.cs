@@ -1,7 +1,12 @@
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Markup;
@@ -10,6 +15,7 @@ using System.Xml.Serialization;
 using DS4Windows;
 using DS4WinWPF.DS4Control.DTOXml;
 using DS4WinWPF.DS4Forms;
+using DS4WinWPF.DS4Forms.Themes;
 using DS4WinWPF.DS4Forms.ViewModels;
 
 namespace DS4WindowsTests;
@@ -133,6 +139,9 @@ public sealed class SidebarIconTests
             Layout(tabs);
             var icon = (Image)tabs.Template.FindName("SidebarBrandIconImage", tabs);
             Assert.IsNotNull(icon);
+            var button = (Button)tabs.Template.FindName("SidebarAboutButton", tabs);
+            Assert.AreSame(icon, button.Content);
+            var header = (Panel)button.Parent;
             foreach (var choice in SidebarIconCatalog.Choices)
             {
                 var bitmap = (BitmapSource)choice.Image;
@@ -148,9 +157,8 @@ public sealed class SidebarIconTests
                 Assert.AreSame(choice.Image, icon.Source, "Changing the resource must update the live template.");
                 Assert.AreEqual(44d, icon.ActualWidth);
                 Assert.AreEqual(44d, icon.ActualHeight);
-                Assert.AreEqual(60d, ((Panel)icon.Parent).ActualHeight, "Keep the header and content below it in place.");
-                var title = ((Panel)icon.Parent).Children.OfType<StackPanel>().Single();
-                var header = (Panel)icon.Parent;
+                Assert.AreEqual(60d, header.ActualHeight, "Keep the header and content below it in place.");
+                var title = header.Children.OfType<StackPanel>().Single();
                 var headerArea = (FrameworkElement)header.Parent;
                 Assert.AreEqual(headerArea.ActualWidth / 2, header.TranslatePoint(new Point(), headerArea).X + header.ActualWidth / 2, 0.5d,
                     "Center the logo and title as one group within the sidebar.");
@@ -162,6 +170,61 @@ public sealed class SidebarIconTests
                 Layout(tabs);
                 Assert.AreSame(choice.Image, icon.Source, "Theme changes must retain the selected image.");
                 resources.MergedDictionaries[0] = Theme(theme);
+            }
+        });
+    }
+
+    [TestMethod]
+    public void SidebarLogoOpensAboutAndKeepsKeyboardFocusOutsideTheArtwork()
+    {
+        HeadlessWpfDispatcher.Invoke(() =>
+        {
+            foreach (var theme in AppThemeCatalog.Choices.Where(c => c.Value > 0))
+            {
+                var tabs = new TabControl();
+                tabs.Resources.MergedDictionaries.Add(AppThemeCatalog.Create((AppThemeChoice)theme.Value, highContrast: false));
+                tabs.Resources.MergedDictionaries.Add(new ResourceDictionary
+                {
+                    Source = new Uri("/DS4Windows;component/DS4Forms/Themes/BridgeShellStyles.xaml", UriKind.Relative)
+                });
+                int requests = 0;
+                tabs.CommandBindings.Add(new CommandBinding(SidebarPanel.AboutCommand, (_, _) => requests++));
+                tabs.Style = (Style)tabs.Resources["BridgeMainTabControlStyle"];
+                tabs.Items.Add(new TabItem { Header = "Overview" });
+                using var source = new HwndSource(new HwndSourceParameters("Sidebar logo test")
+                    { Width = 1180, Height = 760, WindowStyle = unchecked((int)0x80000000) });
+                source.RootVisual = tabs;
+                Layout(tabs);
+                var button = (Button)tabs.Template.FindName("SidebarAboutButton", tabs);
+                Assert.IsTrue(button.Focusable && button.IsTabStop && button.IsEnabled);
+                Assert.AreEqual(UiText.Get("_About").Replace("_", ""), AutomationProperties.GetName(button));
+                Assert.AreEqual(AutomationProperties.GetName(button), button.ToolTip);
+                var surface = (Border)button.Template.FindName("LogoSurface", button);
+                foreach (bool hovering in new[] { true, false })
+                {
+                    DisclosureAnimationTests.SetMouseOver(button, hovering);
+                    Assert.IsTrue(VisualStateManager.GoToState(button, hovering ? "MouseOver" : "Normal", true));
+                    double target = hovering ? 0.88 : 1;
+                    var timer = System.Diagnostics.Stopwatch.StartNew();
+                    while (Math.Abs(surface.Opacity - target) > 0.01 && timer.Elapsed < TimeSpan.FromSeconds(2))
+                        DisclosureAnimationTests.Pump(15);
+                    Assert.AreEqual(target, surface.Opacity, 0.01, $"{theme.SourceName} hover={hovering}");
+                }
+                var focus = new Control { Style = button.FocusVisualStyle };
+                focus.Measure(button.RenderSize);
+                focus.Arrange(new Rect(button.RenderSize));
+                var ring = Visuals(focus).OfType<System.Windows.Shapes.Rectangle>().Single();
+                Rect bounds = ring.TransformToAncestor(focus).TransformBounds(new Rect(ring.RenderSize));
+                Assert.IsTrue(bounds.Right < button.ActualWidth + button.Margin.Right, "Leave space before the title.");
+                // The Controller artwork fills the image all the way to the left and right edges.
+                bounds.Inflate(-ring.StrokeThickness - 1, -ring.StrokeThickness - 1);
+                Assert.IsTrue(bounds.Contains(new Rect(button.RenderSize)), "Keep a clear gap around the logo.");
+                ((IInvokeProvider)new ButtonAutomationPeer(button)).Invoke();
+                DisclosureAnimationTests.Pump(20);
+                Assert.AreEqual(1, requests);
+                tabs.DataContext = new { ProfileEditorMode = true };
+                Layout(tabs);
+                Assert.IsFalse(button.IsEnabled, "A hidden logo must not receive keyboard focus.");
             }
         });
     }

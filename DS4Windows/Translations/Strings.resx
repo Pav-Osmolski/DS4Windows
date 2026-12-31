@@ -8671,7 +8671,7 @@ X axis: {0}, Y axis: {1}</value>
     <value>How DS4Windows accesses the physical controller. HidHide can keep it out of games to prevent double input.</value>
   </data>
   <data name="OverviewCustomizeHelp" xml:space="preserve">
-    <value>Choose Overview sections, icon titles, spacing and footer buttons.</value>
+    <value>Choose Overview sections, spacing and footer buttons.</value>
   </data>
   <data name="OverviewAudioOutputHelp" xml:space="preserve">
     <value>Choose where controller audio plays. Enable streaming to change this setting.</value>
@@ -8699,9 +8699,6 @@ X axis: {0}, Y axis: {1}</value>
   </data>
   <data name="UI_442FD3C0BEDEE357" xml:space="preserve">
     <value>Recover hidden controllers…</value>
-  </data>
-  <data name="OverviewShowFactTitles" xml:space="preserve">
-    <value>Show icon titles</value>
   </data>
   <data name="OverviewForwardControllerMicrophone" xml:space="preserve"><value>Forward controller microphone to Windows</value></data>
   <data name="ControllerMicrophoneForwarding" xml:space="preserve"><value>DS4Windows is forwarding this controller’s microphone to Windows.</value></data>

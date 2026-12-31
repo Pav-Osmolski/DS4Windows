@@ -57,7 +57,6 @@ public partial class OverviewHeaderActionsControl : UserControl
         showLevels.IsChecked = layout.ShowLevels;
         showMicrophone.IsChecked = layout.ShowMicrophone;
         showInputRate.IsChecked = layout.ShowInputRate;
-        showFactTitles.IsChecked = layout.ShowFactTitles;
         showWindowsAudioOutput.IsChecked = layout.ShowWindowsAudioOutput;
         showQuickActions.IsChecked = layout.ShowQuickActions;
         showEditProfileAction.IsChecked = layout.ShowEditProfileAction;
@@ -96,7 +95,6 @@ public partial class OverviewHeaderActionsControl : UserControl
             ShowLevels = showLevels.IsChecked == true,
             ShowMicrophone = showMicrophone.IsChecked == true,
             ShowInputRate = showInputRate.IsChecked == true,
-            ShowFactTitles = showFactTitles.IsChecked == true,
             ShowWindowsAudioOutput = showWindowsAudioOutput.IsChecked == true,
             ShowQuickActions = showQuickActions.IsChecked == true,
             ShowEditProfileAction = showEditProfileAction.IsChecked == true,

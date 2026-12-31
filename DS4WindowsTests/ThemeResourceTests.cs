@@ -401,7 +401,7 @@ namespace DS4WindowsTests
                 foreach (int width in new[] { 660, 850, 1030, 1190, 850 })
                 {
                     Layout(width);
-                    var panel = ThemeConsistencyValidation.Visuals(list).OfType<MappingTilePanel>().Single();
+                    var panel = ThemeConsistencyValidation.Visuals(list).OfType<UniformTilePanel>().Single();
                     var cards = panel.Children.OfType<ListBoxItem>().ToArray();
                     int count = cards.TakeWhile(c => c.TranslatePoint(new Point(), panel).Y < 1).Count();
                     Assert.AreEqual(width switch { 660 => 1, 850 => 2, 1030 => 3, _ => 4 }, count, $"Width {width}");
@@ -1117,7 +1117,10 @@ namespace DS4WindowsTests
             // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
             // Includes microphone, connection and audio description previews for all six palettes.
             // The startup picker adds a preview for each theme, including Follow Windows.
-            Assert.AreEqual(372 + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
+            // Each palette includes three header widths plus compact spacing, with and without the picker.
+            // Five representative Bluetooth names at two single-row widths.
+            const int overviewHeaders = 6 * 4 * 2 + 5 * 2;
+            Assert.AreEqual(348 + overviewHeaders + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

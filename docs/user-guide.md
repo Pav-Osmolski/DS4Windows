@@ -24,9 +24,19 @@ it for that incident. Resolved warnings clear automatically. Successful driver
 setup and repair messages disappear after five seconds.
 
 **Sound settings** and **Customize** are in the main window header, including
-when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
-show, hide the input report rate or the titles beside its summary icons, or use
-compact spacing. Hover over a summary icon to see its label.
+when DS4Windows is stopped. The controller header shows the connection, input
+report rate, access and emulated controller beside their icons. Hover over an
+icon or its value for details. The input rate has a reserved space so changing
+readings keep the other values in place. Hover over a shortened controller
+name to see its full name and device ID.
+The status icons move into two rows when the window narrows.
+
+Under **Customize → Controller header**, turn on **Show active profile picker**
+to add an arrow beside the active profile. Click the name or arrow to choose a
+profile. Press **Esc** to cancel. Turn off **Show input report
+rate** to hide the interval and frequency. You can also choose which Overview
+cards to show and use compact spacing.
+
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
 when it appears above the quick controls. The heading also hides automatically
@@ -205,10 +215,12 @@ is recommended before relying on a particular racing-game layout.
 
 ### Profile views and icons
 
-**Tiles** is the default profile view. Switch to **List** for compact rows or
+**Tiles** is the default profile view. Cards share the available width evenly.
+As you resize the window, the number of columns adjusts and the last row
+stays aligned with the rows above. Switch to **List** for compact rows or
 **Details** for columns showing the profile name, emulated controller and
-last-modified time. Your view choice is remembered; selection, search, sorting,
-and the profile actions work in every view.
+last-modified time. DS4Windows remembers your view. Selection, search, sorting
+and profile actions work in every view.
 
 Select a profile and choose **Profile icon…** below the list. The default badge
 uses the first character of the profile name. Choose a fill colour, use a custom
@@ -588,6 +600,13 @@ Search settings to find matching groups across all sections. Use **Ctrl+F** to
 focus the search; **Clear**, or **Escape** while typing, returns to the selected
 section. Searching keeps your edits. The app remembers the last selected section
 when you close it normally.
+
+Under **Settings > Updates & tools > Updates**, enable **Check for updates at
+DS4Windows startup** and set **Check every** to your preferred interval in hours
+or days. DS4Windows saves the interval immediately. For example, if you choose
+**8 hours**, DS4Windows checks at the first startup at least eight hours after
+the last automatic check. If an earlier release reset your interval, set it
+again once.
 
 If you installed DS4Windows with Setup, you can enable **Automatically reopen
 DS4Windows after an update** under **Settings > Updates & tools > Updates**.
@@ -970,8 +989,10 @@ Choose a free port and apply again.
 
 ![Hotkeys and About window with project information and help tabs](images/site/hotkeys-about-dialog.webp)
 
-Use the separate **Hotkeys** or **About** buttons in the footer to open the
-corresponding tab of the same window. The About page shows
+Use the **Hotkeys** or **About** buttons in the footer to open the
+corresponding tab of the same window. You can also click the DS4Windows logo
+at the top of the sidebar or tab to it and press **Enter** to open **About**.
+The About page shows
 this fork's version and links to the website, setup guide, source and issue
 tracker. Hotkeys groups connection shortcuts, touchpad gestures and mapping
 terms, with notes about the settings they require.
