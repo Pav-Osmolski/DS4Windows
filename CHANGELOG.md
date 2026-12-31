@@ -5,12 +5,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+## Released
+
+### [5.0.124](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.124) - 2026-12-31
+
 - **Open About from the sidebar.** Click the DS4Windows logo or press Enter while it has keyboard focus.
 - **Make better use of the Profiles page.** In Tiles view, profile cards stretch evenly across the window as you resize it. The last row stays aligned with the columns above.
 - **See your controller and active profile side by side.** The Overview header pairs each status icon with its value and switches to two rows in narrower windows. Enable the profile picker to add an animated arrow beside the profile name without moving the text.
 - **Keep your update interval after an upgrade.** DS4Windows now saves changes to **Check every** immediately, whether you select the number or the unit first. Thanks to [@mooms06](https://github.com/mooms06) for [reporting the reset to one day in #257](https://github.com/Pav-Osmolski/DS4Windows/issues/257).
 
-## Released
+See [DS4Windows PR #258](https://github.com/Pav-Osmolski/DS4Windows/pull/258). This release bundles [VIIPER (DS4Windows fork) 0.1.26](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.26). Use the backend included with DS4Windows.
 
 ### [5.0.123](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.123) - 2026-12-30
 
