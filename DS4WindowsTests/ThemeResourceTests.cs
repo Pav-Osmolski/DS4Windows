@@ -1117,7 +1117,9 @@ namespace DS4WindowsTests
             // Main themes, six DirectInput views, both DualShock 3 hover surfaces and the wide mapping header.
             // Includes microphone, connection and audio description previews for all six palettes.
             // The startup picker adds a preview for each theme, including Follow Windows.
-            Assert.AreEqual(372 + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
+            // Each palette includes three header widths plus compact spacing, with and without the picker.
+            const int overviewHeaders = 6 * 4 * 2;
+            Assert.AreEqual(348 + overviewHeaders + Enum.GetValues<DS4Windows.AppThemeChoice>().Length, renderedFiles.Count);
             foreach (string path in renderedFiles)
             {
                 Assert.IsTrue(System.IO.File.Exists(path), path);

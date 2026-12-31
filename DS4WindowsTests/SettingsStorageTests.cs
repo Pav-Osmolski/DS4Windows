@@ -107,7 +107,7 @@ public sealed class SettingsStorageTests
         storage.Remember(SettingsFolder.Program);
         var layout = new OverviewLayoutPreferences { ShowLevels = false, ShowInputRate = false, CompactSpacing = true,
             ColumnMode = OverviewColumnMode.TwoColumns, CardPlacement = "Levels,Feedback|Audio", LockCardPositions = true,
-            ShowQuickProfileHeading = false, ShowFactTitles = false, ShowWindowsAudioOutput = false, ShowQuickActions = false, ShowEditProfileAction = false,
+            ShowQuickProfileHeading = false, ShowWindowsAudioOutput = false, ShowQuickActions = false, ShowEditProfileAction = false,
             ShowDeviceOptionsAction = false, ShowControlPanelAction = false, ShowLightbarAction = false,
             ShowGyroCalibrationAction = true, ShowDisconnectAction = false,
             ShowProfilePicker = true, ShowAudioHaptics = true, ShowGyro = true, ShowControllerReadings = true,
@@ -118,6 +118,20 @@ public sealed class SettingsStorageTests
         var reopened = new SettingsStorage(program, appData, preferences);
         Assert.AreEqual(layout, reopened.OverviewLayout);
         Assert.AreEqual(SettingsFolder.AppData, reopened.Selected);
+    }
+
+    [TestMethod]
+    public void ObsoleteIconTitlePreferenceIsIgnoredWithoutChangingHeaderOptions()
+    {
+        storage.SetOverviewLayout(new());
+        var file = Directory.GetFiles(preferences, "overview-layout.json", SearchOption.AllDirectories).Single();
+        File.WriteAllText(file, """{"ShowFactTitles":true,"ShowProfilePicker":true,"ShowInputRate":false}""");
+        var layout = storage.OverviewLayout;
+        Assert.IsTrue(layout.ShowProfilePicker);
+        Assert.IsFalse(layout.ShowInputRate);
+        storage.SetOverviewLayout(layout);
+        Assert.IsFalse(File.ReadAllText(file).Contains("ShowFactTitles"));
+        Assert.AreEqual(layout, storage.OverviewLayout);
     }
 
     [TestMethod]

@@ -58,7 +58,7 @@ public partial class ControllerOverviewControl
             bool showPicker = Layout.ShowProfilePicker && hasController &&
                 controller.PrimaryDevice && controller.ProfileListCol.Count > 0;
             overviewProfilePickerRow.Visibility = VisibleWhen(showPicker);
-            overviewProfileSummary.Visibility = VisibleWhen(!showPicker || !hasProfile);
+            overviewProfileSummary.Visibility = VisibleWhen(!showPicker);
             if (profilePickerController != null && (!showPicker ||
                 !ReferenceEquals(profilePickerController, controller) ||
                 profilePickerInitialProfile != controller.SelectedProfile))
@@ -68,7 +68,9 @@ public partial class ControllerOverviewControl
             }
 
             bool automatic = temporary && ProfileSwipePolicy.IsAutoProfile(slot, controller.SelectedProfile);
-            overviewProfileStatus.Visibility = VisibleWhen(showPicker && temporary);
+            overviewProfileStatus.Visibility = temporary
+                ? (showPicker ? Visibility.Visible : Visibility.Hidden)
+                : Visibility.Collapsed;
             overviewProfileStatus.Text = temporary
                 ? UiText.Format(automatic ? "Auto Profile: {0}" : "Temporary profile: {0}", controller.SelectedProfile)
                 : string.Empty;

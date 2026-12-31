@@ -111,8 +111,6 @@
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                             <CheckBox x:Name="showInputRate" Content="{lex:Loc Strings:OverviewShowInputRate}" IsChecked="True" Margin="0,0,0,6"
                                       Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
-                            <CheckBox x:Name="showFactTitles" Content="{lex:Loc Strings:OverviewShowFactTitles}" IsChecked="True" Margin="0,0,0,6"
-                                      Checked="OverviewLayout_Changed" Unchecked="OverviewLayout_Changed" />
                             <TextBlock Text="{lex:Loc Strings:OverviewCards}" FontWeight="SemiBold" Margin="0,8,0,6" />
                             <TextBlock x:Name="cardLayoutLabel" Text="{lex:Loc Strings:OverviewCardLayout}" Margin="0,0,0,4" />
                             <ComboBox x:Name="cardLayoutMode" Style="{StaticResource OverviewLayoutComboStyle}" Margin="0,0,0,10"

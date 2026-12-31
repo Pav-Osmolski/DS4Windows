@@ -6908,7 +6908,7 @@ Backup: </value>
     <value>Mostra como o DS4Windows acessa o controle físico. O HidHide pode ocultá-lo dos jogos para evitar entradas duplicadas.</value>
   </data>
   <data name="OverviewCustomizeHelp" xml:space="preserve">
-    <value>Escolha as seções da visão geral, os títulos dos ícones, o espaçamento e os botões do rodapé.</value>
+    <value>Escolha as seções da visão geral, o espaçamento e os botões do rodapé.</value>
   </data>
   <data name="OverviewAudioOutputHelp" xml:space="preserve">
     <value>Escolha onde o áudio do controle é reproduzido. Ative a transmissão para alterar esta configuração.</value>
@@ -6936,9 +6936,6 @@ Backup: </value>
   </data>
   <data name="UI_EF54576158C7AF18" xml:space="preserve">
     <value>Um backup é salvo antes das alterações. As regras não selecionadas e as permissões de aplicativos do HidHide são preservadas. O controle será ocultado novamente se você iniciar o DS4Windows com a ocultação ativada.</value>
-  </data>
-  <data name="OverviewShowFactTitles" xml:space="preserve">
-    <value>Mostrar títulos dos ícones</value>
   </data>
   <data name="OverviewShowQuickActions" xml:space="preserve">
     <value>Mostrar rodapé da Visão Geral</value>

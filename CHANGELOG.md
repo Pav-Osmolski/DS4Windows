@@ -5,6 +5,7 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Unreleased
 
+- **See your controller and active profile side by side.** The Overview header pairs each status icon with its value and switches to two rows in narrower windows. The optional profile picker replaces the profile name without moving the other controls.
 - **Keep your update interval after an upgrade.** DS4Windows now saves changes to **Check every** immediately, whether you select the number or the unit first. Thanks to [@mooms06](https://github.com/mooms06) for [reporting the reset to one day in #257](https://github.com/Pav-Osmolski/DS4Windows/issues/257).
 
 ## Released

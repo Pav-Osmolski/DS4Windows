@@ -51,6 +51,8 @@ namespace DS4WinWPF.DS4Forms
             var overview = (ControllerOverviewControl)sender;
             if (((OverviewLayoutPreferences)e.OldValue).CardPlacement != overview.Layout.CardPlacement)
                 overview.ApplyOverviewCardOrder();
+            if (((OverviewLayoutPreferences)e.OldValue).ShowInputRate != overview.Layout.ShowInputRate)
+                overview.ArrangeControllerHeader();
             overview.RefreshQuickSettings();
             overview.RefreshWindowsAudioOutput();
         }
@@ -111,6 +113,45 @@ namespace DS4WinWPF.DS4Forms
             if (e.WidthChanged) ArrangeOverviewCards();
         }
 
+        private void OverviewControllerCard_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (e.WidthChanged) ArrangeControllerHeader();
+        }
+
+        private void ArrangeControllerHeader()
+        {
+            // Measure the card rather than the window so the page scrollbar is accounted for.
+            const double breakpoint = 840;
+            double width = overviewControllerCard.ActualWidth;
+            bool narrow = width <= breakpoint;
+            overviewPortraitArea.Width = narrow ? 128 : 155;
+            overviewPortraitArea.Margin = new Thickness(0, 0, narrow ? 17 : 23, 0);
+            overviewNameColumn.MaxWidth = narrow ? 106 : 133;
+            overviewControllerIdentity.Margin = overviewProfileIdentity.Margin =
+                new Thickness(0, narrow ? 0 : 16, 12, 0);
+
+            // Leave more room for translated values near the breakpoint. The bottom row
+            // always shares the Controller info button's centre line.
+            double spacing = Math.Clamp(Math.Round((width - breakpoint) / 4) + 8, 8, 23);
+            var panel = overviewFactsPanel;
+            var star = new GridLength(1, GridUnitType.Star);
+            panel.RowDefinitions[0].Height = new GridLength(narrow ? 32 : 0);
+            int visibleIndex = 0;
+            for (int i = 0; i < panel.Children.Count; i++)
+            {
+                var fact = (FrameworkElement)panel.Children[i];
+                bool last = i == panel.Children.Count - 1;
+                panel.ColumnDefinitions[i].Width = narrow
+                    ? (i < 2 ? star : new GridLength(0))
+                    : (last ? star : GridLength.Auto);
+                int column = narrow ? visibleIndex % 2 : i;
+                Grid.SetColumn(fact, column);
+                Grid.SetRow(fact, narrow && visibleIndex < 2 ? 0 : 1);
+                bool endOfRow = narrow ? column == 1 : last;
+                fact.Margin = new Thickness(0, 0, endOfRow ? 0 : spacing, 0);
+                if (fact != overviewRateFact || Layout.ShowInputRate) visibleIndex++;
+            }
+        }
         private void OverviewCapabilityVisibility_Changed(object sender, DependencyPropertyChangedEventArgs e) =>
             ArrangeOverviewCards();
 

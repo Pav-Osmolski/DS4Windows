@@ -24,9 +24,15 @@ it for that incident. Resolved warnings clear automatically. Successful driver
 setup and repair messages disappear after five seconds.
 
 **Sound settings** and **Customize** are in the main window header, including
-when DS4Windows is stopped. Use **Customize** to choose which Overview cards to
-show, hide the input report rate or the titles beside its summary icons, or use
-compact spacing. Hover over a summary icon to see its label.
+when DS4Windows is stopped. The controller header shows the connection, input
+report rate, access and emulated controller beside their icons. Hover over an
+icon for details. The values move into two rows when the window narrows.
+
+Under **Customize → Controller header**, turn on **Show active profile picker**
+to switch profiles in place of the profile name. Turn off **Show input report
+rate** to hide the interval and frequency. You can also choose which Overview
+cards to show and use compact spacing.
+
 Hover over **Quick profile controls** to see how changes are saved and applied.
 Use **Show quick profile header** to hide the heading and its tooltip
 when it appears above the quick controls. The heading also hides automatically
