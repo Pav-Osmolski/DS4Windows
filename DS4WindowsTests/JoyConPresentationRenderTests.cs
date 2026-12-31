@@ -119,51 +119,43 @@ public sealed class JoyConPresentationRenderTests
     {
         RunSta(() =>
         {
+            SaveThumbnails(192, "joycon-thumbnail-hosts.png");
+            SaveThumbnails(120, "joycon-thumbnail-hosts-125.png");
+
+            void SaveThumbnails(int dpi, string file)
+            {
+                // Use native pixels at both scales, including the wider Overview artwork.
+                var icons = Icons;
+                var rows = Hosts.Select(spec => (spec.Label, Images: icons.Select(icon =>
+                {
+                    var host = CreateHost(spec.File, spec.Binding, icon);
+                    host.Background = new SolidColorBrush(Color.FromRgb(23, 33, 44));
+                    return Render(host, dpi);
+                }).ToArray())).ToArray();
+                int columnWidth = rows.Max(row => row.Images.Max(image => image.PixelWidth)) + 20;
+                int width = 20 + icons.Length * columnWidth;
+                int height = 10 + rows.Sum(row => 52 + row.Images.Max(image => image.PixelHeight));
+                var sheet = new DrawingVisual();
+                using (var dc = sheet.RenderOpen())
+                {
+                    dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 23, 33)), null, new Rect(0, 0, width, height));
+                    int y = 0;
+                    foreach (var row in rows)
+                    {
+                        Label(dc, $"{row.Label} · {dpi * 100 / 96}%", 20, y + 15);
+                        for (int col = 0; col < row.Images.Length; col++)
+                        {
+                            var image = row.Images[col];
+                            dc.DrawImage(image, new Rect(20 + col * columnWidth, y + 42,
+                                image.PixelWidth, image.PixelHeight));
+                        }
+                        y += 52 + row.Images.Max(image => image.PixelHeight);
+                    }
+                }
+                Save(sheet, width, height, file);
+            }
+
             var visual = new DrawingVisual();
-            using (var dc = visual.RenderOpen())
-            {
-                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 23, 33)), null, new Rect(0, 0, 1040, 670));
-                for (int row = 0; row < Hosts.Length; row++)
-                {
-                    var spec = Hosts[row];
-                    Label(dc, spec.Label + " · 200%", 20, 15 + row * 165);
-                    for (int col = 0; col < Icons.Length; col++)
-                    {
-                        var host = CreateHost(spec.File, spec.Binding, Icons[col]);
-                        host.Background = new SolidColorBrush(Color.FromRgb(23, 33, 44));
-                        var bitmap = Render(host, 192);
-                        // Keep the physical 200%-DPI size, with room for all views.
-                        double scale = Math.Min(1, 180.0 / bitmap.PixelWidth);
-                        dc.DrawImage(bitmap, new Rect(20 + col * 205, 42 + row * 165,
-                            bitmap.PixelWidth * scale, bitmap.PixelHeight * scale));
-                    }
-                }
-            }
-            Save(visual, 1040, 670, "joycon-thumbnail-hosts.png");
-
-            // Match the user's 125% desktop at native pixel size, without
-            // resizing the thumbnail after WPF has rendered it.
-            visual = new DrawingVisual();
-            using (var dc = visual.RenderOpen())
-            {
-                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 23, 33)), null, new Rect(0, 0, 1040, 670));
-                for (int row = 0; row < Hosts.Length; row++)
-                {
-                    var spec = Hosts[row];
-                    Label(dc, spec.Label + " · 125%", 20, 15 + row * 165);
-                    for (int col = 0; col < Icons.Length; col++)
-                    {
-                        var host = CreateHost(spec.File, spec.Binding, Icons[col]);
-                        host.Background = new SolidColorBrush(Color.FromRgb(23, 33, 44));
-                        var bitmap = Render(host, 120);
-                        dc.DrawImage(bitmap, new Rect(20 + col * 205, 42 + row * 165,
-                            bitmap.PixelWidth, bitmap.PixelHeight));
-                    }
-                }
-            }
-            Save(visual, 1040, 670, "joycon-thumbnail-hosts-125.png");
-
-            visual = new DrawingVisual();
             using (var dc = visual.RenderOpen())
             {
                 dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(22, 25, 31)), null, new Rect(0, 0, 880, 1250));

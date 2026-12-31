@@ -552,8 +552,14 @@ public sealed class ControllerOverviewAudioTests
         var levels = (Border)overview.FindName("overviewLevelsCard");
         Assert.AreEqual(Visibility.Visible, badge.Visibility);
         Assert.IsTrue(levels.ActualWidth > 0);
-        var idlePortrait = new RenderTargetBitmap(310, 232, 192, 192, PixelFormats.Pbgra32);
-        idlePortrait.Render((Visual)portrait.Parent);
+        RenderTargetBitmap CapturePortrait()
+        {
+            var image = new RenderTargetBitmap((int)Math.Ceiling(portrait.ActualWidth * 2),
+                (int)Math.Ceiling(portrait.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+            image.Render((Visual)portrait.Parent);
+            return image;
+        }
+        var idlePortrait = CapturePortrait();
         model.SelectedController.UpdateAudioIndicators(true, true, true);
         overview.UpdateLayout();
         var charge = new StackPanel { Orientation = Orientation.Horizontal };
@@ -570,10 +576,8 @@ public sealed class ControllerOverviewAudioTests
                 var brush = new VisualBrush(visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = rect };
                 drawing.DrawRectangle(brush, null, new Rect(x, y, rect.Width, rect.Height));
             }
-            drawing.DrawImage(idlePortrait, new Rect(8, 8, 104, 78));
-            var activePortrait = new RenderTargetBitmap(310, 232, 192, 192, PixelFormats.Pbgra32);
-            activePortrait.Render((Visual)portrait.Parent);
-            drawing.DrawImage(activePortrait, new Rect(118, 8, 104, 78));
+            drawing.DrawImage(idlePortrait, new Rect(8, 8, 104, 73));
+            drawing.DrawImage(CapturePortrait(), new Rect(118, 8, 104, 73));
             var gallery = connection;
             while (VisualTreeHelper.GetParent(gallery) is FrameworkElement parent) gallery = parent;
             Draw(gallery, new Rect(connection.TranslatePoint(new Point(), gallery), new Size(185, 19)), 238, 15);

@@ -124,8 +124,8 @@ namespace DS4WinWPF.DS4Forms
             const double breakpoint = 840;
             double width = overviewControllerCard.ActualWidth;
             bool narrow = width <= breakpoint;
-            overviewPortraitArea.Width = narrow ? 128 : 155;
-            overviewPortraitArea.Margin = new Thickness(0, 0, narrow ? 17 : 23, 0);
+            overviewArtworkHost.Width = narrow ? 138 : 165;
+            overviewPortraitArea.Margin = new Thickness(0, 0, narrow ? 7 : 13, 0);
             overviewNameColumn.MaxWidth = narrow ? 106 : 133;
             overviewControllerIdentity.Margin = overviewProfileIdentity.Margin =
                 new Thickness(0, narrow ? 0 : 16, 12, 0);

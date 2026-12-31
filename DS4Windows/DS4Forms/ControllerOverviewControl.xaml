@@ -390,7 +390,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Grid x:Name="overviewPortraitArea" Width="155" Margin="0,0,23,0" Height="116" VerticalAlignment="Center">
+                        <Grid x:Name="overviewPortraitArea" Margin="0,0,13,0" VerticalAlignment="Center">
                             <Border x:Name="overviewControllerPortrait" Background="{DynamicResource AccentColor}" Opacity="0.16">
                                 <Border.OpacityMask>
                                     <RadialGradientBrush>
@@ -399,8 +399,10 @@
                                     </RadialGradientBrush>
                                 </Border.OpacityMask>
                             </Border>
-                            <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform" Margin="-3,0"
-                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                            <Border x:Name="overviewArtworkHost" Width="165" Height="116" Padding="2">
+                                <Image Source="{Binding SelectedController.ControllerImageSource}" Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
                             <Border x:Name="overviewSpeakerBadge" HorizontalAlignment="Left" VerticalAlignment="Top"
                                     Margin="3,3,0,0"
                                     Visibility="{Binding SelectedController.SpeakerStreaming, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
