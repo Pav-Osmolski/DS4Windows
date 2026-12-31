@@ -1925,30 +1925,6 @@ namespace DS4Windows
             return Path.GetFullPath(programFiles);
         }
 
-        private static string TryResolveAccountSid(string account)
-        {
-            if (string.IsNullOrWhiteSpace(account))
-            {
-                return null;
-            }
-
-            try
-            {
-                return new SecurityIdentifier(account).Value;
-            }
-            catch { }
-
-            try
-            {
-                return ((SecurityIdentifier)new NTAccount(account).Translate(
-                    typeof(SecurityIdentifier))).Value;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
         private static bool IsViiperStartupTaskValid(string viiperPath,
             out string failureMessage)
         {
@@ -2148,19 +2124,21 @@ namespace DS4Windows
                     ? definition.Actions[0] as ExecAction : null;
                 LogonTrigger trigger = definition.Triggers.Count == 1
                     ? definition.Triggers[0] as LogonTrigger : null;
+                var accounts = DS4WinWPF.StartupRegistrationPolicy.ReadTaskIdentity(
+                    task.Xml, definition.Principal.UserId, trigger?.UserId);
                 return new ViiperStartupTaskState
                 {
                     Description = definition.RegistrationInfo.Description,
-                    Enabled = task.Enabled,
+                    Enabled = task.Enabled && definition.Settings.Enabled && trigger?.Enabled == true,
                     ActionCount = definition.Actions.Count,
                     TriggerCount = definition.Triggers.Count,
                     ExecutableAction = action != null,
                     LogonTrigger = trigger != null,
                     Highest = definition.Principal.RunLevel == TaskRunLevel.Highest,
                     InteractiveToken = definition.Principal.LogonType == TaskLogonType.InteractiveToken,
-                    PrincipalSid = TryResolveAccountSid(definition.Principal.UserId),
-                    AllUsersLogon = trigger != null && string.IsNullOrWhiteSpace(trigger.UserId),
-                    LogonUserSid = TryResolveAccountSid(trigger?.UserId),
+                    PrincipalSid = accounts.PrincipalSid,
+                    AllUsersLogon = trigger != null && accounts.AllUsersLogon,
+                    LogonUserSid = accounts.LogonUserSid,
                     ExecutablePath = action?.Path,
                     Arguments = action?.Arguments,
                     WorkingDirectory = action?.WorkingDirectory,

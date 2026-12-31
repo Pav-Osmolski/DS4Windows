@@ -78,6 +78,8 @@ foreach ($functionName in @(
         "Resolve-StartupSetupRequest",
         "Get-RootScheduledTask",
         "Convert-AccountToSid",
+        "Get-RegisteredStartupTaskXml",
+        "Get-StartupTaskIdentity",
         "Test-TaskPrincipalEnumValue",
         "Test-HighestLogonTaskDefinition",
         "Test-HighestLogonTask",
@@ -520,10 +522,15 @@ function Test-FileSha256([string]$path, [string]$expectedHash) {
 
 function Export-ScheduledTask {
     [CmdletBinding()]
-    param($InputObject)
-    $script:TaskEvents += "export:$($InputObject.TaskName)"
-    return $InputObject.OriginalXml.Replace(
-        "DS4Windows managed startup task v1", [string]$InputObject.Description)
+    param([string]$TaskPath, [string]$TaskName)
+    $script:TaskEvents += "export:$TaskName"
+    if ($TaskPath -cne "\") { throw "Expected the scheduled task root." }
+    $entry = @($script:FakeTasks | Where-Object {
+        $_.TaskPath -ceq $TaskPath -and $_.TaskName -ceq $TaskName
+    })
+    if ($entry.Count -ne 1) { throw "Task disappeared." }
+    return $entry[0].OriginalXml.Replace(
+        "DS4Windows managed startup task v1", [string]$entry[0].Description)
 }
 
 function Write-StartupTaskBackup([string]$taskName, [string]$taskXml) {
@@ -1176,6 +1183,133 @@ foreach ($failure in @("provider unavailable", "registration denied", "startup-d
     Assert-Equal (Start-ViiperAfterSetup $viiperPath $ds4Path) $false `
         "A failed direct runtime launch was incorrectly reported ready."
 }
+
+# Issue #256: a local user's bare display name can also be the machine
+# name. Simulate the provider returning that name for both startup tasks.
+Reset-FakeTaskState
+$script:RegistrationMutation = { param($task) $task.Principal.UserId = "SameAsPC" }
+Configure-StartupTasksForSetup $viiperPath $ds4Path
+Confirm-StartupTasksForSetup $viiperPath $ds4Path
+Assert-Equal $script:StartupTaskFallbackActive $false "Exact stored startup SIDs were rejected."
+Assert-Equal $script:RegisterCalls 2 "Exact stored startup SIDs caused repeated registration."
+
+Reset-FakeTaskState
+$definition = New-HighestLogonTaskXml $viiperPath $script:ViiperServerArguments $workingDirectory
+$identityTask = New-FakeScheduledTask "\" "RunVIIPER" $definition
+$script:FakeTasks = @($identityTask)
+function Test-FixtureIdentity {
+    return Test-HighestLogonTaskDefinition $identityTask $viiperPath $script:ViiperServerArguments $workingDirectory
+}
+Assert-Equal (Test-FixtureIdentity) $true "Explicit principal SID was not accepted."
+Assert-Equal $script:TaskEvents.Count 0 "An explicit SID unnecessarily queried the registered task."
+$identityTask.Principal.UserId = "SameAsPC"
+$identityTask.Triggers[0].UserId = "SameAsPC"
+$triggerXml = $definition.Replace('</LogonTrigger>', "<UserId>$script:TargetUserSid</UserId></LogonTrigger>")
+$identityTask.OriginalXml = $triggerXml
+$verified = $null
+Assert-Equal (Test-HighestLogonTaskDefinition $identityTask $viiperPath `
+    $script:ViiperServerArguments $workingDirectory -identityResult ([ref]$verified)) $true "Stored trigger identity was lost."
+$details = Get-StartupTaskVerificationDetails $identityTask $viiperPath `
+    $script:ViiperServerArguments $workingDirectory $verified | ConvertFrom-Json
+Assert-Equal $details.principalSid $script:TargetUserSid "Principal diagnostics differed from verification."
+Assert-Equal $details.triggerSid $script:TargetUserSid "Trigger diagnostics differed from verification."
+Assert-Equal $details.identitySource "TaskXml" "Diagnostics did not distinguish the verified identity source."
+Assert-Equal $script:TaskEvents.Count 1 "Verification and diagnostics must share one task snapshot."
+Assert-Equal $script:TaskEvents[0] "export:RunVIIPER" "Verification did not read the exact registered task."
+$identityTask.TaskPath = "\Other\"
+Assert-Equal (Test-FixtureIdentity) $false "A non-root task borrowed the root task's identity."
+$identityTask.TaskPath = "\"
+$identityTask.TaskName = "Run*"
+Assert-Equal (Test-FixtureIdentity) $false "An unapproved task name was queried."
+$identityTask.TaskName = "RunVIIPER"
+Assert-Equal $script:TaskEvents.Count 1 "Invalid task paths or names reached the scheduler."
+$rejected = $false
+try { Save-ManagedStartupTaskBackup $identityTask "RunDS4Windows" -IncludeMarked }
+catch { $rejected = $true }
+Assert-Equal $rejected $true "A different task's identity was backed up."
+Assert-Equal $script:TaskEvents.Count 1 "A mismatched task backup reached the scheduler."
+$script:FakeTasks = @()
+Assert-Equal (Test-FixtureIdentity) $false "A missing registered task gained ownership."
+$script:FakeTasks = @($identityTask)
+Save-ManagedStartupTaskBackup $identityTask "RunVIIPER" -IncludeMarked
+Assert-Equal $script:TaskBackups.Count 1 "The matching task was not backed up."
+Assert-Equal @($script:TaskBackups.Values)[0] $triggerXml "Stored SIDs were lost from the backup."
+& {
+    function Export-ScheduledTask {
+        [CmdletBinding()]
+        param([string]$TaskPath, [string]$TaskName)
+        return $triggerXml, $triggerXml
+    }
+    Assert-Equal (Test-FixtureIdentity) $false "Multiple task definitions gained ownership."
+}
+& {
+    # Resolve synthetic qualified accounts deterministically, without
+    # querying a domain controller or relying on the host's account name.
+    function Convert-AccountToSid([string]$identity) {
+        if ($identity -in @('PC\SameAsPC', 'SameAsPC\SameAsPC', 'SameAsPC@example.test')) {
+            return $script:TargetUserSid
+        }
+        if ($identity -eq 'UNMAPPED\SameAsPC') { return $null }
+        if ($identity -eq 'OTHER\SameAsPC') { return 'S-1-5-18' }
+        throw "Unexpected name lookup: $identity"
+    }
+    # Task Scheduler can round-trip the trigger SID as HOST\HOST.
+    foreach ($stored in @('SameAsPC\SameAsPC', 'SameAsPC@example.test')) {
+        $identityTask.OriginalXml = $definition.Replace('</LogonTrigger>', "<UserId>$stored</UserId></LogonTrigger>")
+        Assert-Equal (Test-FixtureIdentity) $true "A qualified XML trigger matching the target SID was rejected."
+        $identityTask.OriginalXml = $triggerXml.Replace($script:TargetUserSid, $stored)
+        Assert-Equal (Test-FixtureIdentity) $true "Matching qualified XML identities were rejected."
+    }
+    foreach ($stored in @('OTHER\SameAsPC', 'UNMAPPED\SameAsPC', 'SameAsPC', 'BA', '.\SameAsPC')) {
+        $identityTask.OriginalXml = $definition.Replace('</LogonTrigger>', "<UserId>$stored</UserId></LogonTrigger>")
+        Assert-Equal (Test-FixtureIdentity) $false "An unverified or foreign XML trigger was accepted."
+    }
+    $identityTask.OriginalXml = $triggerXml
+    $identityTask.Principal.UserId = 'PC\SameAsPC'
+    Assert-Equal (Test-FixtureIdentity) $true "Verified qualified principal with bare trigger was rejected."
+    $identityTask.Principal.UserId = 'OTHER\SameAsPC'
+    Assert-Equal (Test-FixtureIdentity) $false "A foreign qualified principal was overridden."
+    $identityTask.Principal.UserId = "SameAsPC"
+    $identityTask.Triggers[0].UserId = 'OTHER\SameAsPC'
+    Assert-Equal (Test-FixtureIdentity) $false "A foreign qualified trigger was overridden."
+    $identityTask.Triggers[0].UserId = "SameAsPC"
+}
+$identityTask.OriginalXml = $triggerXml.Replace('</LogonTrigger>', "<UserId>$script:TargetUserSid</UserId></LogonTrigger>")
+Assert-Equal (Test-FixtureIdentity) $false "A duplicate trigger SID passed verification."
+$identityTask.OriginalXml = $triggerXml
+$identityTask.Principal.UserId = 'S-1-5-18'
+Assert-Equal (Test-FixtureIdentity) $false "Stored identity overrode a foreign explicit principal."
+$identityTask.Principal.UserId = "SameAsPC"
+$identityTask.Triggers[0].UserId = 'S-1-5-18'
+Assert-Equal (Test-FixtureIdentity) $false "Stored identity overrode a foreign explicit trigger."
+$identityTask.Triggers[0].UserId = $script:TargetUserSid
+$identityTask.OriginalXml = $definition.Replace('</LogonTrigger>', '<UserId>S-1-5-18</UserId></LogonTrigger>')
+Assert-Equal (Test-FixtureIdentity) $false "An explicit trigger overrode a foreign stored trigger."
+$identityTask.OriginalXml = $definition
+Assert-Equal (Test-FixtureIdentity) $false "A missing stored trigger ID passed for a user-specific trigger."
+$identityTask.Triggers[0].UserId = $null
+$userNode = "<UserId>$script:TargetUserSid</UserId>"
+foreach ($badXml in @(
+        $triggerXml,
+        $definition.Replace($userNode, '<UserId>S-1-5-18</UserId>'),
+        $definition.Replace($userNode, '<UserId>SameAsPC</UserId>'),
+        $definition.Replace($userNode, '<UserId>BA</UserId>'),
+        $definition.Replace($userNode, "<UserId><nested>$script:TargetUserSid</nested></UserId>"),
+        $definition.Replace('</Task>', (' ' * 65536) + '</Task>'),
+        $definition.Replace($userNode, ''),
+        $definition.Replace($userNode, $userNode + $userNode),
+        $definition.Replace($userNode, $userNode + '<GroupId>S-1-5-18</GroupId>'),
+        $definition.Replace('</Triggers>', '<LogonTrigger/></Triggers>'),
+        $definition.Replace('</Principals>', '<Principal/></Principals>'),
+        $definition.Replace('2004/02/mit/task','wrong-namespace'),
+        $definition.Replace('<Task ', '<!DOCTYPE Task [<!ENTITY a "value">]><Task '),
+        '<broken>', '', $null)) {
+    $identityTask.OriginalXml = $badXml
+    Assert-Equal (Test-FixtureIdentity) $false "A foreign, missing or malformed stored identity was accepted."
+}
+$identityTask.OriginalXml = $definition
+$identityTask.Actions[0].Arguments = "foreign"
+Assert-Equal (Test-FixtureIdentity) $false "Stored identity bypassed action verification."
 
 # Issue #98: verification remains strict, and reports which fields differ.
 # Native CIM integer values and Microsoft's generated adapter enums are the

@@ -568,10 +568,51 @@ public class StartupRegistrationTests
               </Principals>
             </Task>
             """;
-        Assert.AreEqual("S-1-5-21-100-200-300-1001", StartupRegistrationPolicy.ReadTaskPrincipalUserId(xml));
+        const string owner = "S-1-5-21-100-200-300-1001";
+        var identity = StartupRegistrationPolicy.ReadTaskIdentity(xml, "WORKSTATION", "SYSTEM");
+        Assert.IsTrue(identity.MatchesPrincipal(owner));
+        Assert.IsFalse(identity.MatchesTrigger(owner));
+        Assert.AreEqual("S-1-5-18", identity.LogonUserSid);
         string ambiguous = xml.Replace("</Principals>", "<Principal><UserId>S-1-5-18</UserId></Principal></Principals>");
-        Assert.IsNull(StartupRegistrationPolicy.ReadTaskPrincipalUserId(ambiguous));
-        Assert.IsNull(StartupRegistrationPolicy.ReadTaskPrincipalUserId("<!DOCTYPE Task [<!ENTITY x 'identity'>]>" + xml));
+        foreach (string invalid in new[]
+        {
+            ambiguous,
+            "<!DOCTYPE Task [<!ENTITY x 'identity'>]>" + xml,
+            xml.Replace("</Principal>", "<UserId>S-1-5-18</UserId></Principal>"),
+            xml.Replace("</Principal>", "<GroupId>S-1-5-32-544</GroupId></Principal>"),
+            xml.Replace("</Principal>", "<GroupId xmlns='urn:unexpected'>S-1-5-32-544</GroupId></Principal>"),
+            xml.Replace("<UserId>S-1-5-18", "<UserId xmlns='urn:unexpected'>S-1-5-18"),
+            xml.Replace("</LogonTrigger>", "<Extra><UserId>S-1-5-18</UserId></Extra></LogonTrigger>"),
+            xml.Replace("</Triggers>", "<LogonTrigger/></Triggers>"),
+            xml.Replace("</LogonTrigger>", "<UserId>S-1-5-18</UserId></LogonTrigger>"),
+            xml.Replace("2004/02", "2024/02"),
+            xml.Replace(owner, "WORKSTATION"),
+            xml.Replace(owner, "S-1-invalid"),
+            xml.Replace(owner, new string('X', 65536)),
+            "<Task>", "", null
+        })
+        {
+            Assert.IsFalse(StartupRegistrationPolicy.ReadTaskIdentity(invalid, owner, "SYSTEM").MatchesPrincipal(owner));
+        }
+    }
+
+    [TestMethod]
+    public void QualifiedLogonFilterStillResolvesWhenSchedulerShowsABarePrincipal()
+    {
+        using var user = System.Security.Principal.WindowsIdentity.GetCurrent();
+        var sid = user.User.Value;
+        var trigger = new System.Xml.Linq.XElement("UserId", user.Name);
+        string xml = $"""
+            <Task xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+              <Principals><Principal><UserId>{sid}</UserId></Principal></Principals>
+              <Triggers><LogonTrigger>{trigger}</LogonTrigger></Triggers>
+            </Task>
+            """;
+        var accounts = StartupRegistrationPolicy.ReadTaskIdentity(xml, "WORKSTATION", user.Name);
+        Assert.IsTrue(accounts.MatchesPrincipal(sid));
+        Assert.IsTrue(accounts.MatchesTrigger(sid));
+        Assert.IsFalse(accounts.AllUsersLogon);
+        Assert.IsFalse(StartupRegistrationPolicy.ReadTaskIdentity(xml, "WORKSTATION", "S-1-5-19").MatchesTrigger(sid));
     }
 
     [TestMethod]

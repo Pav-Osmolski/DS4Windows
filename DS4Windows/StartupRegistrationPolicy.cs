@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Security.Principal;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -9,9 +11,20 @@ internal static class StartupRegistrationPolicy
 {
     internal const string ManagedTaskDescription = "DS4Windows managed startup task v1";
 
-    internal static string ReadTaskPrincipalUserId(string taskXml)
+    internal readonly record struct TaskIdentity(string PrincipalSid, bool AllUsersLogon, string LogonUserSid)
     {
-        if (string.IsNullOrWhiteSpace(taskXml)) return null;
+        internal bool MatchesPrincipal(string sid) => !string.IsNullOrEmpty(sid) &&
+            string.Equals(PrincipalSid, sid, StringComparison.OrdinalIgnoreCase);
+        internal bool MatchesTrigger(string sid) => AllUsersLogon || (!string.IsNullOrEmpty(sid) &&
+            string.Equals(LogonUserSid, sid, StringComparison.OrdinalIgnoreCase));
+    }
+
+    // Task Scheduler can display a bare username even though the registered
+    // XML contains its exact SID. Resolving that name fails when it is also
+    // the computer name. Never infer the owner from the current login.
+    internal static TaskIdentity ReadTaskIdentity(string taskXml, string displayedPrincipal, string displayedTrigger)
+    {
+        if (string.IsNullOrWhiteSpace(taskXml)) return default;
         XNamespace ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
         try
         {
@@ -23,18 +36,48 @@ internal static class StartupRegistrationPolicy
                 MaxCharactersInDocument = 65536,
             });
             var task = XDocument.Load(reader).Root;
-            var principals = task?.Element(ns + "Principals");
-            if (principals == null) return null;
-            using var entries = principals.Elements().GetEnumerator();
-            if (!entries.MoveNext()) return null;
-            XElement principal = entries.Current;
-            return principal.Name == ns + "Principal" && !entries.MoveNext()
-                ? principal.Element(ns + "UserId")?.Value
-                : null;
+            if (task?.Name != ns + "Task") return default;
+            var principal = task.Elements(ns + "Principals").Single().Elements().Single();
+            var trigger = task.Elements(ns + "Triggers").Single().Elements().Single();
+            if (principal.Name != ns + "Principal" || trigger.Name != ns + "LogonTrigger") return default;
+            var owner = principal.Elements(ns + "UserId").Single();
+            var logon = trigger.Elements(ns + "UserId").SingleOrDefault();
+            // A misplaced or foreign-namespace identity must not turn a
+            // restricted trigger into one that appears to allow all users.
+            if (owner.HasElements || logon?.HasElements == true ||
+                task.Descendants().Any(e => e.Name.LocalName == "GroupId") ||
+                task.Descendants().Count(e => e.Name.LocalName == "UserId") != (logon == null ? 1 : 2))
+                return default;
+            return new TaskIdentity(Resolve(owner.Value, displayedPrincipal),
+                logon == null && string.IsNullOrWhiteSpace(displayedTrigger),
+                logon == null ? null : Resolve(logon.Value, displayedTrigger));
         }
-        catch (XmlException)
+        catch (Exception ex) when (ex is XmlException or InvalidOperationException or
+            ArgumentException or IdentityNotMappedException)
         {
-            return null;
+            return default;
+        }
+
+        static string Resolve(string saved, string displayed)
+        {
+            if (string.IsNullOrWhiteSpace(saved) || string.IsNullOrWhiteSpace(displayed)) return null;
+            string sid = ToSid(saved);
+            // An explicit SID or qualified account from COM must agree with the XML.
+            if ((displayed.StartsWith("S-1-", StringComparison.OrdinalIgnoreCase) ||
+                 displayed.Contains('\\') || displayed.Contains('@')) &&
+                !string.Equals(saved, displayed, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(sid, ToSid(displayed), StringComparison.OrdinalIgnoreCase))
+                return null;
+            return sid;
+        }
+
+        static string ToSid(string value)
+        {
+            if (value.StartsWith("S-1-", StringComparison.OrdinalIgnoreCase))
+                return new SecurityIdentifier(value).Value;
+            // Windows can serialize a user-specific trigger as DOMAIN\user.
+            if (!value.Contains('\\') && !value.Contains('@')) return null;
+            return ((SecurityIdentifier)new NTAccount(value).Translate(typeof(SecurityIdentifier))).Value;
         }
     }
 

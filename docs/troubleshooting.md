@@ -71,6 +71,16 @@ SHA-256, verification result and whether the server is reachable.
 3. **Test outside the game.** Run `joy.cpl` and test the virtual device in **Properties** if it appears there. You can also use the built-in [Controller tester](user-guide.md#controller-tester) for XInput and Windows HID devices. If the virtual pad responds, check which controller the game expects, its Steam Input configuration, and whether it needs to be relaunched. [Choose an output](controller-compatibility.md#choose-the-controller-the-game-should-see)
 4. **Deal with backend conflicts if reported.** Quit the conflicting VIIPER instance through its tray icon. If you use a portable copy, extract the whole release ZIP, including backend files and `Lang`. Keep the app and its bundled backend together.
 
+### Windows asks to repair the VIIPER startup task on every launch
+
+If your Windows account and PC have the same name, older versions could
+mistake a valid startup task for one belonging to another user. You can
+keep both names. DS4Windows now checks the account ID stored with the task.
+
+If the prompt keeps appearing, check **Settings → Components** and attach a
+DS4Windows log from that launch to your report. Mention whether the names
+match. You can leave out the names themselves.
+
 ### Connected, Select a profile, or Needs attention
 
 For **Select a profile**, choose **Controllers → Active Profile**. If the list is empty, create one in **Profiles** first. A physical connection can be present before a profile requests a virtual device.
