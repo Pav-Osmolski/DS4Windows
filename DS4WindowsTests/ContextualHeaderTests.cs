@@ -115,15 +115,15 @@ public class ContextualHeaderTests
             ThemeConsistencyValidation.Layout(host, 1100, 760);
             var overviewInfo = (Button)overview.FindName("overviewControllerInfoButton");
             var cardInfo = (Button)card.FindName("controllerCardInfoButton");
-            var battery = (Border)card.FindName("controllerCardBattery");
+            var battery = (ControllerBattery)card.FindName("controllerCardBatteryValue");
             Assert.AreEqual(30d, overviewInfo.ActualHeight, .1);
             Assert.AreEqual(overviewInfo.ActualHeight, cardInfo.ActualHeight, .1);
             Assert.AreEqual(cardInfo.ActualHeight, battery.ActualHeight, .1);
-            var value = (ControllerBattery)card.FindName("controllerCardBatteryValue");
-            var label = (TextBlock)((StackPanel)((Viewbox)battery.Child).Child).Children[0];
-            var icon = ThemeConsistencyValidation.Visuals(value).OfType<Viewbox>().Single();
-            var percent = (TextBlock)value.FindName("batteryText");
-            var fill = (Border)value.FindName("batteryFill");
+            Assert.AreSame(battery, card.Children[0]);
+            Assert.AreEqual("Battery", System.Windows.Automation.AutomationProperties.GetName(battery));
+            var icon = ThemeConsistencyValidation.Visuals(battery).OfType<Viewbox>().Single();
+            var percent = (TextBlock)battery.FindName("batteryText");
+            var fill = (Border)battery.FindName("batteryFill");
             double Midpoint(FrameworkElement child) => child.TranslatePoint(new Point(0, child.ActualHeight / 2), battery).Y;
             foreach (var theme in Themes)
             {
@@ -138,21 +138,18 @@ public class ContextualHeaderTests
                         Save(battery, $"controller-battery-{theme}", 2);
                     if (text == "100%+" && theme is AppThemeChoice.Light or AppThemeChoice.Dark)
                         Save(card, $"controller-card-{theme}", 2);
-                    Assert.AreEqual(cardInfo.ActualWidth, battery.ActualWidth, .01);
-                    Assert.AreEqual(cardInfo.TranslatePoint(new Point(), card).X,
-                        battery.TranslatePoint(new Point(), card).X, .01);
-                    Assert.IsTrue(label.TranslatePoint(new Point(), battery).X >= battery.Padding.Left);
+                    double right = battery.TranslatePoint(new Point(battery.ActualWidth, 0), cardInfo).X;
+                    Assert.AreEqual(7.5, cardInfo.ActualWidth - right, .5, "Preserve the battery inset above Controller info.");
+                    Assert.AreEqual(9d, cardInfo.TranslatePoint(new Point(), battery).Y - battery.ActualHeight, .1);
                     Assert.IsTrue(percent.TranslatePoint(new Point(percent.ActualWidth, 0), battery).X
-                        <= battery.ActualWidth - battery.Padding.Right);
+                        <= battery.ActualWidth + .1);
                     Assert.AreEqual(text, percent.Text);
                     Assert.AreEqual(text.EndsWith('+') ? Visibility.Visible : Visibility.Collapsed,
-                        ((Grid)value.FindName("chargingIndicator")).Visibility);
+                        ((Grid)battery.FindName("chargingIndicator")).Visibility);
                     Assert.AreEqual(level / 100d, ((ScaleTransform)fill.RenderTransform).ScaleX, .001);
-                    Assert.IsTrue(label.TranslatePoint(new Point(label.ActualWidth, 0), battery).X <
-                        icon.TranslatePoint(new Point(), battery).X);
                     Assert.IsTrue(icon.TranslatePoint(new Point(icon.ActualWidth, 0), battery).X <
                         percent.TranslatePoint(new Point(), battery).X);
-                    foreach (var child in new FrameworkElement[] { label, icon, percent })
+                    foreach (var child in new FrameworkElement[] { icon, percent })
                         Assert.AreEqual(battery.ActualHeight / 2, Midpoint(child), 1, $"{theme} {level}%");
                 }
             }
