@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:DS4WinWPF.DS4Forms"
+             xmlns:actions="clr-namespace:DS4WinWPF.DS4Forms.ViewModels.SpecialActions"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              xmlns:lex="http://wpflocalizeextension.codeplex.com"
              lex:LocalizeDictionary.DesignCulture=""
@@ -89,14 +90,43 @@
                             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                             <StackPanel Margin="{StaticResource spaceMargin}">
                                 <Button Style="{DynamicResource BridgeSecondaryButtonStyle}" MinHeight="34" x:Name="recordMacroBtn" Content="{lex:Loc SpecialActionEdit.RecordMacro}"
-                                        Tag="{Binding MacroElements,Mode=OneWay,ValidatesOnNotifyDataErrors=True}" Margin="{StaticResource spaceMargin}"
+                                        Tag="{Binding Macro,Mode=OneWay,ValidatesOnNotifyDataErrors=True}" Margin="{StaticResource spaceMargin}"
                                         Click="RecordMacroBtn_Click" />
+                                <TextBlock x:Name="macroTimingWarning" Text="{Binding TimingWarning}"
+                                           TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Margin" Value="{StaticResource spaceMargin}" />
+                                            <Style.Triggers>
+                                                <Trigger Property="Text" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock x:Name="retriggerLabel" Text="{lex:Loc SpecialActionEdit.Retrigger}"
+                                           Style="{DynamicResource BridgeSettingsFieldLabelStyle}" />
+                                <ComboBox x:Name="retriggerCombo" SelectedValuePath="Tag" SelectedValue="{Binding RetriggerMode}"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=retriggerLabel}" Margin="{StaticResource spaceMargin}">
+                                    <ComboBoxItem Content="{lex:Loc SpecialActionEdit.Parallel}" Tag="{x:Static actions:MacroRetriggerMode.Parallel}" />
+                                    <ComboBoxItem Content="{lex:Loc SpecialActionEdit.SyncRun}" Tag="{x:Static actions:MacroRetriggerMode.Synchronized}"
+                                                  ToolTip="{lex:Loc Resources:MacroSynchronizedRunTip}" />
+                                    <ComboBoxItem Content="{lex:Loc SpecialActionEdit.IgnoreWhileRunning}" Tag="{x:Static actions:MacroRetriggerMode.IgnoreWhileRunning}" />
+                                </ComboBox>
                                 <CheckBox Content="{lex:Loc ScanCode}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding UseScanCode}" />
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.RunTriggerRelease}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding RunTriggerRelease}" />
-                                <CheckBox Content="{lex:Loc SpecialActionEdit.SyncRun}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding SyncRun}" />
-                                <CheckBox Content="{lex:Loc SpecialActionEdit.KeepKeyState}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding KeepKeyState}" />
+                                <CheckBox Content="{lex:Loc SpecialActionEdit.KeepKeyState}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding KeepKeyState}"
+                                          ToolTip="{lex:Loc Resources:MacroKeepKeyStateTip}" />
                                 <CheckBox Content="{lex:Loc SpecialActionEdit.RepeatWhileHeld}" Margin="{StaticResource spaceMargin}" IsChecked="{Binding RepeatHeld}" />
-                                <TextBlock Text="{Binding Macrostring,FallbackValue={lex:Loc SpecialActionEdit.MacroRecorded}}" Margin="{StaticResource spaceMargin}" />
+                                <CheckBox x:Name="independentTiming" IsChecked="{Binding IndependentTiming}" IsEnabled="{Binding CanUseIndependentTiming}"
+                                          AutomationProperties.Name="{lex:Loc SpecialActionEdit.IndependentTiming}"
+                                          AutomationProperties.HelpText="{lex:Loc SpecialActionEdit.IndependentTimingHint}">
+                                    <TextBlock Text="{lex:Loc SpecialActionEdit.IndependentTiming}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <TextBlock Text="{lex:Loc SpecialActionEdit.IndependentTimingHint}" Style="{DynamicResource BridgeSectionDescriptionStyle}"
+                                           TextWrapping="Wrap" Margin="0,3,0,8" />
+                                <TextBlock Text="{Binding Macrostring,FallbackValue={lex:Loc SpecialActionEdit.MacroRecorded}}" Margin="{StaticResource spaceMargin}" TextWrapping="Wrap" />
                             </StackPanel>
                                                     </ScrollViewer>
                         </TabItem>

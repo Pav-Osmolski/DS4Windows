@@ -28,11 +28,12 @@ using DS4WinWPF.DS4Forms.ViewModels.Util;
 
 namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
 {
+    public enum MacroRetriggerMode { Parallel, Synchronized, IgnoreWhileRunning }
+
     public class MacroViewModel : NotifyDataErrorBase
     {
         private bool useScanCode;
         private bool runTriggerRelease;
-        private bool syncRun;
         private bool keepKeyState;
         private bool repeatHeld;
         private List<int> macro = new List<int>(1);
@@ -40,8 +41,21 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
 
         public bool UseScanCode { get => useScanCode; set => useScanCode = value; }
         public bool RunTriggerRelease { get => runTriggerRelease; set => runTriggerRelease = value; }
-        public bool SyncRun { get => syncRun; set => syncRun = value; }
-        public bool KeepKeyState { get => keepKeyState; set => keepKeyState = value; }
+        public MacroRetriggerMode RetriggerMode { get; set; }
+        public bool SyncRun => RetriggerMode == MacroRetriggerMode.Synchronized;
+        public bool IndependentTiming { get; set; }
+        public bool CanUseIndependentTiming => !KeepKeyState &&
+            (macro.Count == 0 || macro.Any(SpecialAction.IsDigitalMacroButton));
+        public bool KeepKeyState
+        {
+            get => keepKeyState;
+            set
+            {
+                keepKeyState = value;
+                RefreshTimingOptions();
+            }
+        }
+        public string TimingWarning => MacroTimingWarnings.Describe(macro, KeepKeyState);
         public bool RepeatHeld { get => repeatHeld; set => repeatHeld = value; }
         public List<int> Macro { get => macro; set => macro = value; }
         public string Macrostring { get => macrostring;
@@ -55,19 +69,29 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
         public event EventHandler MacrostringChanged;
         public event EventHandler UseScanCodeChanged;
         public event EventHandler RepeatHeldChanged;
+        public event EventHandler TimingWarningChanged;
+        public event EventHandler CanUseIndependentTimingChanged;
+
+        private void RefreshTimingOptions()
+        {
+            TimingWarningChanged?.Invoke(this, EventArgs.Empty);
+            CanUseIndependentTimingChanged?.Invoke(this, EventArgs.Empty);
+        }
 
         public void LoadAction(SpecialAction action)
         {
             // A nested recorder save only edits the draft. Cancel must leave
             // the action currently used by the mapping thread untouched.
             macro = new List<int>(action.macro);
-            UpdateMacroString();
 
             useScanCode = action.keyType.HasFlag(DS4KeyType.ScanCode);
             runTriggerRelease = action.pressRelease;
-            syncRun = action.synchronized;
+            RetriggerMode = action.synchronized ? MacroRetriggerMode.Synchronized :
+                action.ignoreWhileRunning ? MacroRetriggerMode.IgnoreWhileRunning : MacroRetriggerMode.Parallel;
+            IndependentTiming = action.independentTiming;
             keepKeyState = action.keepKeyState;
             repeatHeld = action.keyType.HasFlag(DS4KeyType.RepeatMacro);
+            UpdateMacroString();
         }
 
         public DS4ControlSettings PrepareSettings()
@@ -102,14 +126,20 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
 
         public void SaveAction(SpecialAction action, bool edit = false)
         {
+            Global.SaveAction(action.name, action.controls, 1, string.Join("/", macro), edit, extras: BuildExtras());
+        }
+
+        internal string BuildExtras()
+        {
             List<string> extrasList = new List<string>();
             extrasList.Add(useScanCode ? "Scan Code" : null);
             extrasList.Add(runTriggerRelease ? "RunOnRelease" : null);
-            extrasList.Add(syncRun ? "Sync" : null);
+            extrasList.Add(SyncRun ? "Sync" : null);
+            extrasList.Add(RetriggerMode == MacroRetriggerMode.IgnoreWhileRunning ? "IgnoreWhileRunning" : null);
+            extrasList.Add(IndependentTiming ? "IndependentTiming" : null);
             extrasList.Add(keepKeyState ? "KeepKeyState" : null);
             extrasList.Add(repeatHeld ? "Repeat" : null);
-            Global.SaveAction(action.name, action.controls, 1, string.Join("/", macro), edit,
-                extras: string.Join("/", extrasList.Where(s => !string.IsNullOrEmpty(s))));
+            return string.Join("/", extrasList.Where(s => !string.IsNullOrEmpty(s)));
         }
 
         public void UpdateMacroString()
@@ -123,6 +153,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
             }
 
             Macrostring = temp;
+            RefreshTimingOptions();
         }
 
         public override bool IsValid(SpecialAction action)

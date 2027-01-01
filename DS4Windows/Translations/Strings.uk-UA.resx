@@ -1058,6 +1058,12 @@
   <data name="RecordBox.RecordDelays" xml:space="preserve">
     <value>Рекордні затримки</value>
   </data>
+  <data name="RecordBox.ShortPress" xml:space="preserve">
+    <value>На кроці {0} ({1}) затримка перед відпусканням становить лише {2} мс. Деякі ігри можуть не зареєструвати натискання.</value>
+  </data>
+  <data name="RecordBox.MissingRelease" xml:space="preserve">
+    <value>Для кроку {0} ({1}) немає відповідного відпускання. Перевірте послідовність.</value>
+  </data>
   <data name="RecordBox.RepeatWhileHeld" xml:space="preserve">
     <value>Повторюйте, поки тримаєте</value>
   </data>
@@ -1330,6 +1336,21 @@
   </data>
   <data name="SpecialActionEdit.SixAxisWheelCalib" xml:space="preserve">
     <value>Калібрація колеса Sixaxis</value>
+  </data>
+  <data name="SpecialActionEdit.Retrigger" xml:space="preserve">
+    <value>У разі повторного спрацьовування</value>
+  </data>
+  <data name="SpecialActionEdit.Parallel" xml:space="preserve">
+    <value>Паралельно</value>
+  </data>
+  <data name="SpecialActionEdit.IgnoreWhileRunning" xml:space="preserve">
+    <value>Ігнорувати під час виконання</value>
+  </data>
+  <data name="SpecialActionEdit.IndependentTiming" xml:space="preserve">
+    <value>Незалежний відлік часу натискань</value>
+  </data>
+  <data name="SpecialActionEdit.IndependentTimingHint" xml:space="preserve">
+    <value>Задавайте тривалість натискання цифрових кнопок, не чекаючи звітів про введення від фізичного контролера. Потрібен вихід DS4 або Xbox 360 через VIIPER з вимкненим збереженням стану клавіш.</value>
   </data>
   <data name="SpecialActionEdit.SyncRun" xml:space="preserve">
     <value>Синхронічний біг</value>

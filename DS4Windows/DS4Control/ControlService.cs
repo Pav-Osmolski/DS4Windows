@@ -2419,6 +2419,7 @@ namespace DS4Windows
             {
                 bool outputCleanupCompleted = false;
                 OutputDevice dev = outputDevices[index];
+                RetireMacroReportRoute(index, dev);
                 try
                 {
                     //OutContType contType = Global.OutContType[index];
@@ -5439,6 +5440,70 @@ namespace DS4Windows
             return outputDevices[index];
         }
 
+        // Bind once per actual controller/output pair. Ordinary reports and
+        // independent button edges both use the existing ordered VIIPER writer.
+        private readonly MacroReportRoute[] macroReportRoutes = new MacroReportRoute[MAX_DS4_CONTROLLER_COUNT];
+
+        private sealed class MacroReportRoute
+        {
+            internal readonly ViiperOutDevice Output;
+            internal readonly DS4Device Source;
+            internal readonly long Generation;
+            internal readonly Action<DS4State, MacroControllerReportProgress.Publication> Send;
+            internal readonly Func<bool> IsCurrent;
+
+            internal MacroReportRoute(ControlService service, int index, DS4Device source, ViiperOutDevice output)
+            {
+                Source = source;
+                Output = output;
+                Generation = output.RuntimeFeedbackGeneration;
+                Send = (state, publication) =>
+                {
+                    if (output.CompletesMacrosOnWrite)
+                        output.ConvertandSendReport(state, index, publication);
+                    else
+                    {
+                        output.ConvertandSendReport(state, index);
+                        publication.Complete();
+                    }
+                };
+                IsCurrent = () => Global.store.HasIndependentMacroTiming(index) && !useDInputOnly[index] &&
+                    ReferenceEquals(Volatile.Read(ref service.macroReportRoutes[index]), this) &&
+                    ReferenceEquals(Volatile.Read(ref service.DS4Controllers[index]), source) &&
+                    ReferenceEquals(service.GetReportOutputDevice(index), output) &&
+                    output.RuntimeFeedbackGeneration == Generation && output.IsRuntimeConnected &&
+                    !source.IsRemoving && !source.IsRemoved && !source.IsDisconnecting;
+            }
+        }
+
+        private void RetireMacroReportRoute(int index, OutputDevice output)
+        {
+            var route = macroReportRoutes?[index];
+            if (route != null && ReferenceEquals(route.Output, output) &&
+                ReferenceEquals(Interlocked.CompareExchange(ref macroReportRoutes[index], null, route), route))
+                MacroButtonOutput.Retire(index, route.Send);
+        }
+
+        private bool TrySubmitMacroReport(int index, DS4State state, OutputDevice output,
+            MacroControllerReportProgress.Publication publication = default)
+        {
+            if (output is not ViiperOutDevice viiper ||
+                viiper.OutputType.Normalize() is not (OutContType.ViiperDS4 or OutContType.ViiperX360))
+                return false;
+
+            var source = DS4Controllers[index];
+            if (source == null) return false;
+            var route = Volatile.Read(ref macroReportRoutes[index]);
+            if (route == null || !ReferenceEquals(route.Output, viiper) || !ReferenceEquals(route.Source, source) ||
+                route.Generation != viiper.RuntimeFeedbackGeneration)
+            {
+                route = new MacroReportRoute(this, index, source, viiper);
+                Volatile.Write(ref macroReportRoutes[index], route);
+            }
+            MacroButtonOutput.Submit(index, state, route.Send, publication, route.IsCurrent);
+            return true;
+        }
+
         private void CheckGameBarHomeButton(int ind, DS4State cState, DS4State tempControlState, DS4State pState)
         {
             if (!cState.PS)
@@ -5591,6 +5656,7 @@ namespace DS4Windows
                 // and published. The native output continues receiving reports
                 // during the whole USB/IP creation interval.
                 Interlocked.Exchange(ref gameBarCompatibilityRoutingActive[index], 1);
+                RetireMacroReportRoute(index, nativeOutput);
                 try
                 {
                     nativeOutput.ResetState();
@@ -5643,6 +5709,7 @@ namespace DS4Windows
                 return;
             }
 
+            RetireMacroReportRoute(index, compatibilityOutput);
             try
             {
                 compatibilityOutput?.ResetState();
@@ -6240,7 +6307,10 @@ namespace DS4Windows
                                 Mapping.TempMouseJoystick(jointInd, tempMapState);
                                 if (!useDInputOnly[jointInd])
                                 {
-                                    GetReportOutputDevice(jointInd)?.ConvertandSendReport(tempMapState, jointInd);
+                                    var jointOutput = GetReportOutputDevice(jointInd);
+                                    if (!Global.store.HasIndependentMacroTiming(jointInd) ||
+                                        !TrySubmitMacroReport(jointInd, tempMapState, jointOutput))
+                                        jointOutput?.ConvertandSendReport(tempMapState, jointInd);
                                 }
                             }
                         }
@@ -6387,15 +6457,19 @@ namespace DS4Windows
                     {
                         if (activeOutDevType[ind].Normalize() == OutContType.ViiperDS3)
                             cState.DS3PressureSource = DualShock3PressureSource.Capture(physicalActionState);
-                        if (reportOutput is ViiperOutDevice { CompletesMacrosOnWrite: true } viiperOutput)
+                        if (!Global.store.HasIndependentMacroTiming(ind) ||
+                            !TrySubmitMacroReport(ind, cState, reportOutput, Mapping.GetControllerMacroPublication(ind)))
                         {
-                            viiperOutput.ConvertandSendReport(cState, ind,
-                                Mapping.GetControllerMacroPublication(ind));
-                        }
-                        else
-                        {
-                            reportOutput.ConvertandSendReport(cState, ind);
-                            Mapping.PublishControllerMacroReport(ind);
+                            if (reportOutput is ViiperOutDevice { CompletesMacrosOnWrite: true } viiperOutput)
+                            {
+                                viiperOutput.ConvertandSendReport(cState, ind,
+                                    Mapping.GetControllerMacroPublication(ind));
+                            }
+                            else
+                            {
+                                reportOutput.ConvertandSendReport(cState, ind);
+                                Mapping.PublishControllerMacroReport(ind);
+                            }
                         }
                     }
                     //testNewReport(ref x360reports[ind], cState, ind);
