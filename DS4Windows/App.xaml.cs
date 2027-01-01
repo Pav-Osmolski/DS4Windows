@@ -575,6 +575,9 @@ namespace DS4WinWPF
 
             bool runningAsAdmin = DS4Windows.Global.IsAdministrator();
             rootHub.LogDebug($"Running as {(runningAsAdmin ? "Admin" : "User")}");
+            rootHub.LogDebug(Environment.GetEnvironmentVariable("DS4W_NATIVE_STARTUP") == "legacy-context"
+                ? "Startup compatibility mode active. Windows 10 lacks the .NET shadow stack context API."
+                : "Startup used the default Windows shadow stack policy.");
 
             if (!DS4Windows.PortableLabContext.IsActive)
                 DS4Windows.HidHideOwnershipStore.CleanupAbandonedLeases();

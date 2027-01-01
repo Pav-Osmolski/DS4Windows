@@ -12,7 +12,9 @@
       AboutUrl="https://github.com/hbashton/DS4Windows"
       HelpUrl="https://github.com/hbashton/DS4Windows/issues">
 
-    <BootstrapperApplication SourceFile="$(var.BootstrapperRoot)\DS4Windows.Bootstrapper.exe" />
+    <BootstrapperApplication SourceFile="$(var.BootstrapperRoot)\DS4Windows.Bootstrapper.exe">
+      <Payload SourceFile="$(var.BootstrapperRoot)\DS4Windows.Bootstrapper.Managed.exe" />
+    </BootstrapperApplication>
 
     <Variable Name="CreateDesktopShortcut" Type="numeric" Value="1" />
     <Variable Name="CreateStartMenuShortcut" Type="numeric" Value="1" Persisted="yes" />
@@ -85,6 +87,7 @@
           Vital="yes"
           DetectCondition="0"
           InstallArguments="postuninstall --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot;">
+        <PayloadGroupRef Id="SetupActionsManagedPayload" />
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Behavior="error" />
       </ExePackage>
@@ -99,6 +102,7 @@
           Vital="yes"
           DetectCondition="0"
           InstallArguments="preflight --correlation-id &quot;[SetupCorrelationId]&quot; --review-controller-conflicts --target-user-sid &quot;[TargetUserSid]&quot; --conflict-consent &quot;[ControllerConflictConsent]&quot;">
+        <PayloadGroupRef Id="SetupActionsManagedPayload" />
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Behavior="error" />
       </ExePackage>
@@ -120,6 +124,7 @@
           InstallArguments="install --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot; --bundle-id &quot;[WixBundleProviderKey]&quot; --desktop-shortcut &quot;[CreateDesktopShortcut]&quot; --start-menu-shortcut &quot;[CreateStartMenuShortcut]&quot; --target-user-sid &quot;[TargetUserSid]&quot; --target-user-name &quot;[TargetUserName]&quot; --target-local-appdata &quot;[TargetLocalAppData]&quot; --target-roaming-appdata &quot;[TargetRoamingAppData]&quot;"
           RepairArguments="repair --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot; --bundle-id &quot;[WixBundleProviderKey]&quot; --desktop-shortcut &quot;[CreateDesktopShortcut]&quot; --start-menu-shortcut &quot;[CreateStartMenuShortcut]&quot; --target-user-sid &quot;[TargetUserSid]&quot; --target-user-name &quot;[TargetUserName]&quot; --target-local-appdata &quot;[TargetLocalAppData]&quot; --target-roaming-appdata &quot;[TargetRoamingAppData]&quot;"
           UninstallArguments="uninstall --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot;">
+        <PayloadGroupRef Id="SetupActionsManagedPayload" />
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Value="3010" Behavior="scheduleReboot" />
         <ExitCode Behavior="error" />
@@ -161,6 +166,7 @@
           Vital="yes"
           DetectCondition="0"
           InstallArguments="uninstall --correlation-id &quot;[SetupCorrelationId]&quot; --install-root &quot;[ProgramFiles64Folder]DS4Windows&quot;">
+        <PayloadGroupRef Id="SetupActionsManagedPayload" />
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Value="3010" Behavior="scheduleReboot" />
         <ExitCode Behavior="error" />
@@ -180,9 +186,18 @@
           Vital="yes"
           DetectCondition="0"
           InstallArguments="preflight --correlation-id &quot;[SetupCorrelationId]&quot;">
+        <PayloadGroupRef Id="SetupActionsManagedPayload" />
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Behavior="error" />
       </ExePackage>
     </Chain>
   </Bundle>
+
+  <Fragment>
+    <!-- Burn caches each action under a distinct name. Share the embedded
+         managed executable but include it in every action's cache. -->
+    <PayloadGroup Id="SetupActionsManagedPayload">
+      <Payload Id="SetupActionsManagedExe" SourceFile="$(var.SetupActionsManagedPath)" />
+    </PayloadGroup>
+  </Fragment>
 </Wix>
