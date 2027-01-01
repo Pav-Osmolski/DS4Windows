@@ -2,8 +2,9 @@
 
 [Documentation index](README.md) · [Getting started](getting-started.md)
 
-These captures show DS4Windows pages, dialogs and Setup. The selected options
-are examples. Available options depend on your controller and connection.
+These screenshots show DS4Windows pages, dialogs and Setup. The settings and
+component versions shown are examples. Available options depend on your
+controller and connection.
 
 ## Overview
 
