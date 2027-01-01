@@ -712,6 +712,7 @@ namespace DS4WinWPF.DS4Forms
             BindingWindow window = new BindingWindow(deviceIndex, setting)
             {
                 Owner = Window.GetWindow(this) ?? App.Current.MainWindow,
+                RecordingSource = MacroRecordingSource.Capture(physicalDeviceIndex),
             };
             window.ShowDialog();
             string after = FullPullBindingSignature(setting);
