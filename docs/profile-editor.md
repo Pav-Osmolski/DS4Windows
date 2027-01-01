@@ -100,6 +100,43 @@ assignments and execution priority unchanged
 
 ![Edit Action with trigger buttons, action settings and Save and Cancel controls](images/site/profile-editor-special-actions-edit-action.webp)
 
+### Macro timing and repeated triggers
+
+In **Record a macro**, choose **When triggered again** to control a second
+trigger while a sequence is still playing.
+
+| Option | What happens |
+| --- | --- |
+| **Parallel** | Starts another run immediately. If two runs hold the same virtual button, it stays down until both release it. |
+| **Synchronized Run** | Queues each run in order on that controller and trigger combination. Use this for paired press and release actions. Rapid taps can build up a queue. |
+| **Ignore while running** | Discards extra triggers for this action until it finishes. Use this when a late replay would be unwanted. |
+
+Existing actions keep their previous timing and retrigger settings. **Repeat
+while held** is separate. It starts another run after the previous one finishes
+if you are still holding the trigger.
+
+**Independent button timing** lets a macro press or release a digital button
+between physical controller reports. Try it if a timed sequence behaves
+differently over USB and Bluetooth. It works with VIIPER DualShock 4 and Xbox
+360 output when **Keep key state** is off. It covers face buttons, D-pad,
+shoulder buttons, stick clicks, PS, Options and Share. Other steps use their
+usual output paths. The controller's polling rate stays the same.
+
+The recorder flags a digital press with less than 17 ms of waits (about one
+frame at 60 Hz). A game can miss a short tap even when the virtual controller
+receives both edges. Try a longer hold and leave a gap before pressing the same
+button again. The recorder also flags a missing release unless **Keep key state**
+is on. These hints never change the recording.
+
+For troubleshooting, enable **Verbose logging** on the **Log** page and look
+for **Macro timing**. Each sample compares the requested waits with elapsed
+playback time. Queue delay is shown separately. The totals count completed
+runs, overlaps, ignored triggers and report timeouts since the previous sample.
+These measurements stop at DS4Windows and cannot tell when a game read a
+button. Timing messages omit the action name and key sequence.
+
+### Multi-action buttons
+
 For a **Multi-action button**, record any combination of single-tap, hold,
 double-tap and optional triple-tap macros. **Hold for** sets the hold duration
 in seconds (default 0.50). **Tap interval** sets both the maximum tap length

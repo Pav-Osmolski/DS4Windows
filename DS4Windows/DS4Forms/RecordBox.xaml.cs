@@ -48,6 +48,8 @@ namespace DS4WinWPF.DS4Forms
 
         private bool saved;
         private bool recordingSessionEnded;
+        private bool warningUpdatePending;
+        internal bool KeepKeyState { get; set; }
         public bool Saved { get => saved; }
 
         public event EventHandler Save;
@@ -55,6 +57,7 @@ namespace DS4WinWPF.DS4Forms
 
         private ColorPickerWindow colorDialog;
         private NonFormTimer ds4 = new NonFormTimer();
+        private readonly object controllerTickGate = new();
 
         public RecordBox(int deviceNum,
             DS4Windows.DS4ControlSettings controlSettings, bool shift,
@@ -82,20 +85,38 @@ namespace DS4WinWPF.DS4Forms
 
         private void Ds4_Tick(object sender, System.Timers.ElapsedEventArgs e)
         {
-            ds4.Stop();
-
-            recordBoxVM.ProcessDS4Tick();
-
-            if (recordBoxVM.Recording)
+            lock (controllerTickGate)
             {
-                ds4.Start();
+                if (!recordBoxVM.Recording) return;
+                ds4.Stop();
+                recordBoxVM.ProcessDS4Tick();
+                if (recordBoxVM.Recording) ds4.Start();
             }
+        }
+
+        private void StopControllerTimer()
+        {
+            // Timer.Stop alone can leave an in-flight callback appending
+            // steps while the UI enumerates the completed recording.
+            lock (controllerTickGate) ds4.Stop();
         }
 
         private void SetupLateEvents()
         {
             macroListBox.SelectionChanged += MacroListBox_SelectionChanged;
             recordBoxVM.MacroSteps.CollectionChanged += MacroSteps_CollectionChanged;
+            Loaded += (_, _) => UpdateTimingWarning();
+        }
+
+        private void UpdateTimingWarning()
+        {
+            warningUpdatePending = false;
+            if (recordingSessionEnded) return;
+
+            string warning = recordBoxVM.Recording ? string.Empty :
+                MacroTimingWarnings.Describe(recordBoxVM.MacroSteps.Select(item => item.Step.Value), KeepKeyState);
+            macroTimingWarning.Text = warning;
+            macroTimingWarning.Visibility = warning.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
 
         internal void EndRecordingSession()
@@ -111,7 +132,7 @@ namespace DS4WinWPF.DS4Forms
                 recordBoxVM.Sw.Stop();
             }
 
-            ds4.Stop();
+            StopControllerTimer();
             ds4.Elapsed -= Ds4_Tick;
             recordBoxVM.RevertControlsSettings();
         }
@@ -119,6 +140,14 @@ namespace DS4WinWPF.DS4Forms
         private void MacroSteps_CollectionChanged(object sender,
             System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            // Check once after bulk preset edits, and only after the controller
+            // recorder has stopped adding steps from its timer.
+            if (Dispatcher.CheckAccess() && !recordBoxVM.Recording && !warningUpdatePending)
+            {
+                warningUpdatePending = true;
+                Dispatcher.BeginInvoke((Action)UpdateTimingWarning);
+            }
+
             if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add)
             {
                 Dispatcher.BeginInvoke((Action)(() =>
@@ -213,8 +242,8 @@ namespace DS4WinWPF.DS4Forms
             else
             {
                 DS4Windows.Program.rootHub.recordingMacro = false;
+                StopControllerTimer();
                 recordBoxVM.AppendIndex = -1;
-                ds4.Stop();
                 recordBtn.Content = "Record";
                 mouseButtonsPanel.Visibility = Visibility.Hidden;
                 extraConPanel.Visibility = Visibility.Hidden;
@@ -246,6 +275,7 @@ namespace DS4WinWPF.DS4Forms
             changeLightBtn.Content = "Change Lightbar Color";
             addRumbleBtn.Content = "Add Rumble";
             recordBoxVM.MacroStepIndex = -1;
+            UpdateTimingWarning();
         }
 
         private void ClearStepsBtn_Click(object sender, RoutedEventArgs e)
@@ -486,6 +516,7 @@ namespace DS4WinWPF.DS4Forms
 
             lbitem.ContentTemplate = this.FindResource("DisplayTemplate") as DataTemplate;
             recordBoxVM.EditMacroIndex = -1;
+            UpdateTimingWarning();
         }
 
         private void CycleProgPresetMenuItem_Click(object sender, RoutedEventArgs e)
@@ -532,6 +563,7 @@ namespace DS4WinWPF.DS4Forms
                         as ListBoxItem;
                 lbitem.ContentTemplate = this.FindResource("DisplayTemplate") as DataTemplate;
                 recordBoxVM.EditMacroIndex = -1;
+                UpdateTimingWarning();
             }
         }
 

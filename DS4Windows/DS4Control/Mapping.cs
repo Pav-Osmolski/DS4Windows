@@ -1164,7 +1164,8 @@ namespace DS4Windows
         internal static void PublishControllerMacroReport(int device) => macroReportProgress[device].Publish();
         internal static MacroControllerReportProgress.Publication GetControllerMacroPublication(int device) =>
             macroReportProgress[device].GetMappedPublication();
-        static Dictionary<string, Task>[] macroTaskQueue = new Dictionary<string, Task>[Global.MAX_DS4_CONTROLLER_COUNT] { new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>(), new Dictionary<string, Task>() };
+        private static readonly MacroPlaybackSlot[] macroSlots = macroControl
+            .Select(_ => new MacroPlaybackSlot()).ToArray();
 
         //actions
         public static bool[] extrasRumbleActive = new bool[Global.MAX_DS4_CONTROLLER_COUNT];
@@ -2003,29 +2004,43 @@ namespace DS4Windows
         internal static void CommitNeutral(int device)
         {
             ClearAutomaticProfileSwitchIntent(device);
-            syncStateLock.EnterWriteLock();
-            try
-            {
-                // Retire this slot's macro epoch before releasing its output.
-                // Delayed macro steps may finish, but cannot reclaim the mouse.
-                globalState.macroEpochs[device]++;
-                for (Click button = Click.Left; button <= Click.Fifth; button++)
-                {
-                    int previous = globalState.currentClicks.ButtonCount(button) +
-                        globalState.macroClicks.ButtonCount(button);
-                    globalState.macroClicks.AddButton(button,
-                        -globalState.macroDeviceClicks[device].ButtonCount(button));
-                    EmitMouseButtonTransition(button, previous,
-                        globalState.currentClicks.ButtonCount(button) +
-                        globalState.macroClicks.ButtonCount(button));
-                }
-                globalState.macroDeviceClicks[device] = default;
-                globalState.retainedMacroButtons[device] = 0;
-                deviceState[device].currentClicks = default;
-                deviceState[device].ClearMouseButtonToggles();
-            }
-            finally { syncStateLock.ExitWriteLock(); }
+            RetireMacros(device, neutral: true);
             Commit(device);
+        }
+
+        internal static void RetireMacros(int device, bool neutral = false)
+        {
+            if ((uint)device >= macroSlots.Length) return;
+            var slot = macroSlots[device];
+            lock (slot.Gate)
+            {
+                slot.Retire(device);
+                Array.Clear(macroControl[device]);
+                Array.Clear(macroDone[device]);
+                syncStateLock.EnterWriteLock();
+                try
+                {
+                    globalState.macroEpochs[device]++;
+                    for (Click button = Click.Left; button <= Click.Fifth; button++)
+                    {
+                        int previous = globalState.currentClicks.ButtonCount(button) +
+                            globalState.macroClicks.ButtonCount(button);
+                        globalState.macroClicks.AddButton(button,
+                            -globalState.macroDeviceClicks[device].ButtonCount(button));
+                        EmitMouseButtonTransition(button, previous,
+                            globalState.currentClicks.ButtonCount(button) +
+                            globalState.macroClicks.ButtonCount(button));
+                    }
+                    globalState.macroDeviceClicks[device] = default;
+                    globalState.retainedMacroButtons[device] = 0;
+                    if (neutral)
+                    {
+                        deviceState[device].currentClicks = default;
+                        deviceState[device].ClearMouseButtonToggles();
+                    }
+                }
+                finally { syncStateLock.ExitWriteLock(); }
+            }
         }
 
         internal static bool ReplaceMouseOutput(Func<bool> replace)
@@ -4547,7 +4562,7 @@ namespace DS4Windows
                         switch2DirectionTapEligible);
                     if (active)
                     {
-                        PlayMacro(device, macroControl[device], string.Empty, null, action.actionMacro, dcs.control, keyType);
+                        _ = PlayMacro(device, macroControl[device], string.Empty, null, action.actionMacro, dcs.control, keyType);
                     }
                     else
                     {
@@ -5113,7 +5128,7 @@ namespace DS4Windows
                         int gesture = gestureState.Update(active,
                             gestureTime, options, Global.DebouncingMs[device], tripleGroups.Contains(options.GroupKey));
                         if (gesture >= 0 && options.IsEnabled(gesture))
-                            PlayMacro(device, macroControl[device], options.Macros[gesture], null, null, DS4Controls.None, DS4KeyType.None);
+                            _ = PlayMacro(device, macroControl[device], options.Macros[gesture], null, null, DS4Controls.None, DS4KeyType.None);
                         continue;
                     }
 
@@ -5389,7 +5404,7 @@ namespace DS4Windows
                                 if (!action.pressRelease)
                                 {
                                     // Macro run when trigger keys are pressed down (the default behaviour)
-                                    if (!actionDone[index].dev[device])
+                                    if (!Volatile.Read(ref actionDone[index].dev[device]))
                                     {
                                         DS4KeyType keyType = action.keyType;
                                         actionDone[index].dev[device] = true;
@@ -5400,7 +5415,7 @@ namespace DS4Windows
                                         }
                                         */
 
-                                        PlayMacro(device, macroControl[device], String.Empty, action.macro, null, DS4Controls.None, keyType, action, actionDone[index]);
+                                        _ = PlayMacro(device, macroControl[device], String.Empty, action.macro, null, DS4Controls.None, keyType, action, actionDone[index]);
                                     }
                                     else
                                     {
@@ -5425,7 +5440,7 @@ namespace DS4Windows
                                             }
                                             */
 
-                                            PlayMacro(device, macroControl[device], String.Empty, action.macro, null, DS4Controls.None, keyType, action, null);
+                                            _ = PlayMacro(device, macroControl[device], String.Empty, action.macro, null, DS4Controls.None, keyType, action, null);
                                         }
                                     }
                                     else
@@ -5716,7 +5731,7 @@ namespace DS4Windows
                                     if ((DateTime.UtcNow - action.TimeofEnd) > TimeSpan.FromMilliseconds(150) + TimeSpan.FromMilliseconds(Global.DebouncingMs[device]))
                                     {
                                         if (macro != "")
-                                            PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
+                                            _ = PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
 
                                         tappedOnce = false;
                                         action.tappedOnce = false;
@@ -5742,7 +5757,7 @@ namespace DS4Windows
                                     }
 
                                     if (macro != "")
-                                        PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
+                                        _ = PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
 
                                     firstTouch = false;
                                     action.firstTouch = false;
@@ -5766,7 +5781,7 @@ namespace DS4Windows
                                     }
 
                                     if (macro != "")
-                                        PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
+                                        _ = PlayMacro(device, macroControl[device], macro, null, null, DS4Controls.None, DS4KeyType.None);
 
                                     secondtouchbegin = false;
                                     action.secondtouchbegin = false;
@@ -5892,23 +5907,18 @@ namespace DS4Windows
         // Play macro as a background task. Optionally the new macro play waits for completion of a previous macro execution (synchronized macro special action). 
         // Macro steps are defined either as macrostr string value, macroLst list<int> object or as macroArr integer array. Only one of these should have a valid macro definition when this method is called.
         // If the macro definition is a macroStr string value then it will be converted as integer array on the fl. If steps are already defined as list or array of integers then there is no need to do type cast conversion.
-        private static void PlayMacro(int device, bool[] macrocontrol, string macroStr, List<int> macroLst, int[] macroArr, DS4Controls control, DS4KeyType keyType, SpecialAction action = null, ActionState actionDoneState = null)
+        internal static Task PlayMacro(int device, bool[] macrocontrol, string macroStr, List<int> macroLst, int[] macroArr, DS4Controls control, DS4KeyType keyType, SpecialAction action = null, ActionState actionDoneState = null)
         {
-            // Capture admission before queuing: a synchronized macro may not
-            // start until after this controller/slot has already retired.
-            int mouseEpoch = CaptureMacroMouseEpoch(device);
-            if (action != null && action.synchronized)
+            var slot = macroSlots[device];
+            lock (slot.Gate)
             {
-                // Run special action macros in synchronized order (ie. FirstIn-FirstOut). The trigger control name string is the execution queue identifier (ie. each unique trigger combination has an own synchronization queue).
-                if (!macroTaskQueue[device].TryGetValue(action.controls, out Task prevTask))
-                    macroTaskQueue[device].Add(action.controls, (Task.Factory.StartNew(() => PlayMacroTaskInEpoch(device, macroControl[device], macroStr, macroLst, macroArr, control, keyType, action, actionDoneState, mouseEpoch))));
-                else
-                    macroTaskQueue[device][action.controls] = prevTask.ContinueWith((x) => PlayMacroTaskInEpoch(device, macroControl[device], macroStr, macroLst, macroArr, control, keyType, action, actionDoneState, mouseEpoch));
+                int epoch = CaptureMacroMouseEpoch(device);
+                return slot.Schedule(action, timing => RunMacro(device, macrocontrol, macroStr, macroLst, macroArr,
+                    control, keyType, action, epoch, timing),
+                    actionDoneState != null && keyType.HasFlag(DS4KeyType.RepeatMacro)
+                        ? () => Volatile.Write(ref actionDoneState.dev[device], false) : null,
+                    device, Global.VerboseStartupLogging);
             }
-            else
-                // Run macro as "fire and forget" background task. No need to wait for completion of any of the other macros. 
-                // If the same trigger macro is re-launched while previous macro is still running then the order of parallel macros is not guaranteed.
-                Task.Factory.StartNew(() => PlayMacroTaskInEpoch(device, macroControl[device], macroStr, macroLst, macroArr, control, keyType, action, actionDoneState, mouseEpoch));
         }
 
         // Play through a macro. The macro steps are defined either as string, List or Array object (always only one of those parameters is set to a valid value)
@@ -5917,6 +5927,19 @@ namespace DS4Windows
 
         private static void PlayMacroTaskInEpoch(int device, bool[] macrocontrol, string macroStr, List<int> macroLst, int[] macroArr, DS4Controls control, DS4KeyType keyType, SpecialAction action, ActionState actionDoneState, int mouseEpoch)
         {
+            RunMacro(device, macrocontrol, macroStr, macroLst, macroArr, control, keyType, action, mouseEpoch, null);
+            if (actionDoneState != null && keyType.HasFlag(DS4KeyType.RepeatMacro) &&
+                mouseEpoch == CaptureMacroMouseEpoch(device))
+                actionDoneState.dev[device] = false;
+        }
+
+        private static void RunMacro(int device, bool[] macrocontrol, string macroStr, List<int> macroLst,
+            int[] macroArr, DS4Controls control, DS4KeyType keyType, SpecialAction action, int mouseEpoch,
+            MacroTiming timing)
+        {
+            var slot = macroSlots[device];
+            bool Current() => mouseEpoch == Volatile.Read(ref globalState.macroEpochs[device]);
+            if (!Current()) return;
             if (!String.IsNullOrEmpty(macroStr))
             {
                 string[] skeys;
@@ -5949,48 +5972,109 @@ namespace DS4Windows
             }
             else if (control == DS4Controls.None || !macroDone[device][DS4ControltoInt(control)])
             {
-                int macroCodeValue;
                 bool[] keydown = new bool[512];
-                RegisterMacroMouseOwnerInEpoch(device, keydown, mouseEpoch);
+                int runMask = 0;
+                bool independent = action is { independentTiming: true, keepKeyState: false };
+                lock (slot.Gate)
+                {
+                    if (!Current()) return;
+                    RegisterMacroMouseOwnerInEpoch(device, keydown, mouseEpoch);
+                    if (control != DS4Controls.None)
+                        macroDone[device][DS4ControltoInt(control)] = true;
+                }
 
-                if (control != DS4Controls.None)
-                    macroDone[device][DS4ControltoInt(control)] = true;
+                void ControllerStep(int code, bool cleanup)
+                {
+                    int button = code - 261;
+                    if (button >= macrocontrol.Length) return;
+                    MacroControllerReportProgress pending;
+                    bool timed;
+                    lock (slot.Gate)
+                    {
+                        if (!Current()) return;
+                        bool down = keydown[code] = !keydown[code];
+                        int previous = runMask;
+                        pending = slot.Button(device, button, down,
+                            independent && SpecialAction.IsDigitalMacroButton(code),
+                            ref runMask, macrocontrol, macroReportProgress[device]);
+                        timed = previous != runMask;
+                    }
+                    if (timing != null)
+                    {
+                        if (timed) timing.TimedSteps++;
+                        else timing.MappedSteps++;
+                    }
+                    if (pending == null || (!timed && (cleanup ||
+                        Program.rootHub?.DS4Controllers?[device] == null || useDInputOnly[device]))) return;
+
+                    long start = Stopwatch.GetTimestamp();
+                    bool published = pending.WaitForReport();
+                    if (timing != null)
+                    {
+                        timing.ReportWaitMs += Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                        if (!published) timing.Timeouts++;
+                    }
+                }
 
                 ViiperHighResolutionWaiter timer = null;
+                bool finished = false;
                 try
                 {
                     IReadOnlyList<int> steps = (IReadOnlyList<int>)macroLst ?? macroArr;
-                    for (int i = 0; i < steps.Count; i++)
+                    for (int i = 0; i < steps.Count && Current(); i++)
                     {
-                        macroCodeValue = steps[i];
-                        if (PlayMacroCodeValue(device, macrocontrol, keyType, macroCodeValue, keydown))
+                        int code = steps[i];
+                        if (code is >= 261 and <= DS4ControlSettings.MAX_MACRO_VALUE)
+                            ControllerStep(code, cleanup: false);
+                        else if (PlayMacroCodeValue(device, macrocontrol, keyType, code, keydown) && code > 300)
                         {
-                            if (macroCodeValue > 300)
-                                (timer ??= new ViiperHighResolutionWaiter()).WaitForMilliseconds(macroCodeValue - 300);
+                            if (timing != null) timing.RequestedMs += code - 300;
+                            timer ??= new ViiperHighResolutionWaiter();
+                            // A long delay must not strand a retired worker or a pressed key.
+                            // Keep normal short waits on the single high-resolution timer.
+                            int remaining = code - 300;
+                            long start = Stopwatch.GetTimestamp();
+                            while (remaining > 100 && Current())
+                            {
+                                timer.WaitForMilliseconds(100);
+                                remaining = code - 300 - (int)Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                            }
+                            if (Current()) timer.WaitForMilliseconds(remaining);
                         }
-                        else if (macroCodeValue is >= 261 and <= DS4ControlSettings.MAX_MACRO_VALUE &&
-                                 Program.rootHub?.DS4Controllers?[device] != null && !useDInputOnly[device])
-                            macroReportProgress[device].WaitForReport();
                     }
+                    finished = true;
                 }
-                finally { timer?.Dispose(); }
-
-                // The macro is finished. If any of the keys is still in down state then release a key state (ie. simulate key up event) unless special action specified to keep the last state as it is left in a macro
-                if (action == null || !action.keepKeyState)
+                finally
                 {
-                    for (int i = 0, arlength = keydown.Length; i < arlength; i++)
+                    timer?.Dispose();
+                    if (finished && action?.keepKeyState == true && Current())
                     {
-                        if (keydown[i])
-                            PlayMacroCodeValue(device, macrocontrol, keyType, i, keydown);
+                        lock (slot.Gate)
+                        {
+                            if (Current())
+                            {
+                                for (int i = 0; i < macrocontrol.Length; i++)
+                                    if (keydown[261 + i]) slot.Retain(i);
+                                RetainMacroMouseButtons(device, keydown);
+                            }
+                        }
                     }
-
-                    // Reset lightbar back to a default value (if the macro modified the color) because keepKeyState macro option was not set
-                    DS4LightBar.forcedFlash[device] = 0;
-                    DS4LightBar.forcelight[device] = false;
-                }
-                else
-                {
-                    RetainMacroMouseButtons(device, keydown);
+                    else
+                    {
+                        for (int i = 0; i < keydown.Length; i++)
+                        {
+                            if (!keydown[i]) continue;
+                            if (i is >= 261 and <= DS4ControlSettings.MAX_MACRO_VALUE)
+                                ControllerStep(i, cleanup: true);
+                            else
+                                PlayMacroCodeValue(device, macrocontrol, keyType, i, keydown);
+                        }
+                        if (Current())
+                        {
+                            DS4LightBar.forcedFlash[device] = 0;
+                            DS4LightBar.forcelight[device] = false;
+                        }
+                    }
                 }
 
                 // Commented out rumble reset. No need to zero out rumble after a macro because it may conflict with a game generated rumble events (ie. macro would stop a game generated rumble effect).
@@ -6000,27 +6084,16 @@ namespace DS4Windows
                 if (keyType.HasFlag(DS4KeyType.HoldMacro))
                 {
                     Task.Delay(50).Wait();
-                    if (control != DS4Controls.None)
+                    if (control != DS4Controls.None && Current())
                         macroDone[device][DS4ControltoInt(control)] = false;
                 }
             }
-
-            // If a special action type of Macro has "Repeat while held" option and actionDoneState object is defined then reset the action back to "not done" status in order to re-fire it if the trigger key is still held down
-            if (actionDoneState != null && keyType.HasFlag(DS4KeyType.RepeatMacro))
-                actionDoneState.dev[device] = false;
         }
 
         private static bool PlayMacroCodeValue(int device, bool[] macrocontrol, DS4KeyType keyType, int macroCodeValue, bool[] keydown)
         {
             bool doDelayOnCaller = false;
-            if (macroCodeValue >= 261 && macroCodeValue <= DS4ControlSettings.MAX_MACRO_VALUE)
-            {
-                int button = macroCodeValue - 261;
-                if (button >= macrocontrol.Length) return false;
-                macrocontrol[button] = keydown[macroCodeValue] = !keydown[macroCodeValue];
-                macroReportProgress[device].Request();
-            }
-            else if (macroCodeValue >= 256 && macroCodeValue <= 260)
+            if (macroCodeValue >= 256 && macroCodeValue <= 260)
             {
                 bool down = !keydown[macroCodeValue];
                 MapMacroMouseButton(device, macroCodeValue, down, keydown);

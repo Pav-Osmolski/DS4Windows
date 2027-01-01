@@ -38,10 +38,10 @@ internal sealed class MacroControllerReportProgress
         internal void Complete() => Progress?.Complete(Revision);
     }
 
-    internal void WaitForReport()
+    internal bool WaitForReport()
     {
         int revision = Volatile.Read(ref requested);
-        if (unchecked(Volatile.Read(ref published) - revision) >= 0) return;
+        if (unchecked(Volatile.Read(ref published) - revision) >= 0) return true;
         // A disconnected, paused or busy output must not strand a macro worker.
         long start = Stopwatch.GetTimestamp();
         lock (gate)
@@ -49,9 +49,10 @@ internal sealed class MacroControllerReportProgress
             while (unchecked(published - revision) < 0)
             {
                 int remaining = 50 - (int)Stopwatch.GetElapsedTime(start).TotalMilliseconds;
-                if (remaining <= 0) return;
+                if (remaining <= 0) return false;
                 Monitor.Wait(gate, remaining);
             }
+            return true;
         }
     }
 }

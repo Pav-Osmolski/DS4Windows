@@ -91,6 +91,11 @@
                 <Label Content="{lex:Loc RecordBox.MacroOrder}" />
                 <Label x:Name="recordingInputs" Content="{Binding RecordingInputs}" DockPanel.Dock="Right" HorizontalAlignment="Right" />
             </DockPanel>
+            <ScrollViewer DockPanel.Dock="Bottom" MaxHeight="106" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto" Focusable="False">
+                <TextBlock x:Name="macroTimingWarning" Visibility="Collapsed" Margin="4,8,4,4" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" Foreground="{DynamicResource ForegroundColor}" />
+            </ScrollViewer>
             <ListBox x:Name="macroListBox" ItemsSource="{Binding MacroSteps}" SelectedIndex="{Binding MacroStepIndex}"
                      ItemTemplate="{StaticResource DisplayTemplate}" MouseDoubleClick="MacroListBox_MouseDoubleClick"
                      LostFocus="MacroListBox_LostFocus">

@@ -457,6 +457,21 @@ Verbind gewoon je DualShock 4 en PC met een micro-USB kabel.
   <data name="SpecialActionEdit.TapTrigger" xml:space="preserve">
     <value>Trigger tikken</value>
   </data>
+  <data name="SpecialActionEdit.Retrigger" xml:space="preserve">
+    <value>Bij opnieuw activeren</value>
+  </data>
+  <data name="SpecialActionEdit.Parallel" xml:space="preserve">
+    <value>Parallel</value>
+  </data>
+  <data name="SpecialActionEdit.IgnoreWhileRunning" xml:space="preserve">
+    <value>Negeren tijdens uitvoering</value>
+  </data>
+  <data name="SpecialActionEdit.IndependentTiming" xml:space="preserve">
+    <value>Onafhankelijke knoptiming</value>
+  </data>
+  <data name="SpecialActionEdit.IndependentTimingHint" xml:space="preserve">
+    <value>Bepaal de timing van digitale knopdrukken zonder te wachten op invoerrapporten van de fysieke controller. Vereist DS4- of Xbox 360-uitvoer via VIIPER met ‘Bewaar status van toets’ uitgeschakeld.</value>
+  </data>
   <data name="SpecialActionEdit.SyncRun" xml:space="preserve">
     <value>Voer gesynchroniseerd uit</value>
   </data>
@@ -889,6 +904,12 @@ Let op: deze optie werkt niet in een admin map zonder gebruikersaccountbeheer</v
   </data>
   <data name="RecordBox.RecordDelays" xml:space="preserve">
     <value>Vertraging opnemen</value>
+  </data>
+  <data name="RecordBox.ShortPress" xml:space="preserve">
+    <value>Bij stap {0} ({1}) is de wachttijd voor het loslaten slechts {2} ms. Sommige spellen registreren de druk mogelijk niet.</value>
+  </data>
+  <data name="RecordBox.MissingRelease" xml:space="preserve">
+    <value>Bij stap {0} ({1}) ontbreekt de bijbehorende stap voor loslaten. Controleer de reeks.</value>
   </data>
   <data name="RecordBox.RepeatWhileHeld" xml:space="preserve">
     <value>Herhalen tijdens indrukken</value>

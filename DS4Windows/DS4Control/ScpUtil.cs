@@ -5334,6 +5334,7 @@ namespace DS4Windows
 
         public List<string>[] profileActions = new List<string>[Global.TEST_PROFILE_ITEM_COUNT] { null, null, null, null, null, null, null, null, null };
         public int[] profileActionCount = new int[Global.TEST_PROFILE_ITEM_COUNT] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        private readonly bool[] independentMacroTiming = new bool[Global.TEST_PROFILE_ITEM_COUNT];
         public Dictionary<string, SpecialAction>[] profileActionDict = new Dictionary<string, SpecialAction>[Global.TEST_PROFILE_ITEM_COUNT]
             { new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(),
               new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>(), new Dictionary<string, SpecialAction>() };
@@ -5619,6 +5620,7 @@ namespace DS4Windows
 
         public void CalculateProfileActionDicts(int device)
         {
+            bool wasIndependent = HasIndependentMacroTiming(device);
             profileActionDict[device].Clear();
             profileActionIndexDict[device].Clear();
 
@@ -5627,7 +5629,19 @@ namespace DS4Windows
                 profileActionDict[device][actionname] = GetAction(actionname);
                 profileActionIndexDict[device][actionname] = GetActionIndexOf(actionname);
             }
+            CacheIndependentMacroTiming(device);
+            // Live editor changes can remove the last opted-in action without
+            // going through the profile loader's normal macro retirement.
+            if (wasIndependent && !HasIndependentMacroTiming(device) && ReferenceEquals(this, Global.store))
+                Mapping.RetireMacros(device);
         }
+
+        internal bool HasIndependentMacroTiming(int device) => Volatile.Read(ref independentMacroTiming[device]);
+
+        private void CacheIndependentMacroTiming(int device) =>
+            Volatile.Write(ref independentMacroTiming[device], profileActionDict[device].Values.Any(action =>
+                action is { independentTiming: true, keepKeyState: false } &&
+                action.macro.Exists(SpecialAction.IsDigitalMacroButton)));
 
         public SpecialAction GetAction(string name)
         {
@@ -6979,6 +6993,7 @@ namespace DS4Windows
                 profileActionCount[device] = profileActions[device].Count;
                 profileActionDict[device].Clear();
                 profileActionIndexDict[device].Clear();
+                CacheIndependentMacroTiming(device);
 
                 // Unplug existing output device if requested profile does not exist
                 OutputDevice tempOutDev = device < ControlService.CURRENT_DS4_CONTROLLER_LIMIT ?
@@ -7051,6 +7066,7 @@ namespace DS4Windows
                 profileActionDict[device][actionname] = Global.GetAction(actionname);
                 profileActionIndexDict[device][actionname] = Global.GetActionIndexOf(actionname);
             }
+            CacheIndependentMacroTiming(device);
 
             // Only change xinput devices under certain conditions. Avoid
             // performing this upon program startup before loading devices.
@@ -9622,6 +9638,7 @@ namespace DS4Windows
                     profileActionDict[device][actionname] = Global.GetAction(actionname);
                     profileActionIndexDict[device][actionname] = Global.GetActionIndexOf(actionname);
                 }
+                CacheIndependentMacroTiming(device);
 
                 DS4KeyType keyType;
                 ushort wvk;
@@ -11757,6 +11774,7 @@ namespace DS4Windows
                 Switch2ModeShiftSettings.Default;
             if (resetLiveMapping)
             {
+                Mapping.RetireMacros(device);
                 Mapping.ResetSwitch2ModeShiftState(device);
                 Mapping.ResetStickFilters(device);
                 Mapping.RequestPostMapStickReset(device);
@@ -12682,7 +12700,11 @@ namespace DS4Windows
         public bool automaticUntrigger = false;
         public string prevProfileName;  // Name of the previous profile where automaticUntrigger would jump back to (could be regular or temporary profile. Empty name is the same as regular profile)
         public bool synchronized = false; // If the same trigger has both "key down" and "key released" macros then run those synchronized if this attribute is TRUE (ie. key down macro fully completed before running the key release macro)
+        public bool ignoreWhileRunning;
+        public bool independentTiming;
         public bool keepKeyState = false; // By default special action type "Macro" resets all keys used in the macro back to default "key up" state after completing the macro even when the macro itself doesn't do it explicitly. If this is TRUE then key states are NOT reset automatically (macro is expected to do it or to leave a key to down state on purpose)
+
+        internal static bool IsDigitalMacroButton(int value) => value is >= 261 and <= 273 or 276 or 277;
 
         public SpecialAction(string name, string controls, string type, string details, double delay = 0, string extras = "")
         {
@@ -12749,7 +12771,7 @@ namespace DS4Windows
                         macro.Add(v);
                 }
 
-                if (extras != string.Empty)
+                if (!string.IsNullOrEmpty(extras))
                 {
                     extra = extras;
 
@@ -12759,6 +12781,10 @@ namespace DS4Windows
                         pressRelease = true;
                     if (extras.Contains("Sync"))
                         synchronized = true;
+                    // Keep legacy Sync ordering if a hand-edited file specifies both policies.
+                    string[] options = extras.Split('/', StringSplitOptions.TrimEntries);
+                    ignoreWhileRunning = !synchronized && options.Contains("IgnoreWhileRunning");
+                    independentTiming = options.Contains("IndependentTiming");
                     if (extras.Contains("KeepKeyState"))
                         keepKeyState = true;
                     if (extras.Contains("Repeat"))

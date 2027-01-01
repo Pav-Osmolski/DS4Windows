@@ -46,6 +46,10 @@ namespace DS4WinWPF.DS4Forms
         {
             init => box.RecordBoxVM.RecordingSource = value;
         }
+        internal bool KeepKeyState
+        {
+            init => box.KeepKeyState = value;
+        }
 
         public RecordBoxWindow(int deviceNum, DS4ControlSettings settings, bool repeatable = true,
             bool shift = false, Switch2ModeShiftScope? modeShiftScope = null)

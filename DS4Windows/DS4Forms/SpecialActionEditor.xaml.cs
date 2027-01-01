@@ -501,17 +501,18 @@ namespace DS4WinWPF.DS4Forms
             }
         }
 
-        private RecordBoxWindow CreateRecorder(DS4ControlSettings settings, bool repeatable = true) =>
+        private RecordBoxWindow CreateRecorder(DS4ControlSettings settings, bool repeatable = true, bool keepKeyState = false) =>
             new(specialActVM.DeviceNum, settings, repeatable)
             {
                 RecordingSource = RecordingSource,
+                KeepKeyState = keepKeyState,
                 Owner = Window.GetWindow(this),
             };
 
         private void RecordMacroBtn_Click(object sender, RoutedEventArgs e)
         {
             DS4Windows.DS4ControlSettings settings = macroActVM.PrepareSettings();
-            RecordBoxWindow recordWin = CreateRecorder(settings);
+            RecordBoxWindow recordWin = CreateRecorder(settings, keepKeyState: macroActVM.KeepKeyState);
             recordWin.Saved += (_, _) => macroActVM.ApplyRecording(settings);
 
             recordWin.ShowDialog();
