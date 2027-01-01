@@ -123,6 +123,11 @@ and connection.
 - **Speaker volume** and the separate headset/AUX controls adjust their respective
   routes. Start at a low level, then raise it while testing the chosen endpoint.
 
+To hear PC audio on a supported Bluetooth controller, choose the speakers or
+headphones playing the sound under **Audio source**. This also works with
+gamepad emulation turned off. Choose **Default · all system audio** to follow
+the Windows default output instead.
+
 Audio Haptics' **Play app through controller** can supply captured app audio to
 this route. Its source override is shown in Advanced → Audio; choosing another
 Audio source there releases the override.

@@ -180,6 +180,58 @@ namespace DS4WindowsTests
         }
 
         [TestMethod]
+        [DataRow(null, true)]
+        [DataRow("", true)]
+        [DataRow(DualSenseAudioPassthrough.AutoDetectGameAudioEndpointId, true)]
+        [DataRow(DualSenseAudioPassthrough.DefaultSystemAudioEndpointId, false)]
+        [DataRow("DS4Windows:AudioHapticsApp:123", false)]
+        [DataRow("DS4Windows:AudioHapticsAuto:0", false)]
+        public void MissingSpeakerOwnerHandlesSpecialSourcesWithoutOpeningWindowsDevices(
+            string endpointId, bool wait)
+        {
+            Assert.AreEqual(wait, DualSenseAudioPassthrough.ShouldWaitForSpeakerSource(
+                endpointId, _ => throw new System.InvalidOperationException("Unexpected endpoint lookup")));
+        }
+
+        [TestMethod]
+        [DataRow("Speakers (Focusrite USB Audio)", false)]
+        [DataRow("Headphones (Realtek Audio)", false)]
+        [DataRow("Wireless Controller", true)]
+        [DataRow("DS4Windows Controller 1", true)]
+        [DataRow("VIIPER", true)]
+        [DataRow(@"USB\VID_054C&PID_09CC", true)]
+        [DataRow(@"USB\VID_054C&PID_0CE6", true)]
+        [DataRow(null, true)]
+        [DataRow("", true)]
+        public void MissingSpeakerOwnerOnlyAcceptsAnExactActiveDesktopDevice(
+            string identity, bool wait)
+        {
+            const string selected = "{0.0.0.00000000}.{saved-output}";
+            Assert.AreEqual(wait, DualSenseAudioPassthrough.ShouldWaitForSpeakerSource(
+                selected, id =>
+                {
+                    Assert.AreEqual(selected, id);
+                    return identity;
+                }));
+        }
+
+        [TestMethod]
+        public void DesktopAudioCanRecoverWithoutRecreatingAVirtualController()
+        {
+            const string selected = "{0.0.0.00000000}.{speakers}";
+            string current = null;
+            bool Wait() => DualSenseAudioPassthrough.ShouldWaitForSpeakerSource(selected, _ => current);
+            Assert.IsTrue(Wait());
+            current = "Speakers (Focusrite USB Audio)";
+            Assert.IsFalse(Wait());
+            Assert.AreEqual(DirectSpeakerRouteDecision.Loopback,
+                DualSenseAudioPassthrough.EvaluateDirectSpeakerRoute(selected,
+                    ControllerAudioEndpointKind.Any, null));
+            current = null;
+            Assert.IsTrue(Wait());
+        }
+
+        [TestMethod]
         [DataRow("", true, false,
             (int)DirectSpeakerEndpointOwnership.Unresolved,
             (int)DirectSpeakerRouteDecision.Pending)]

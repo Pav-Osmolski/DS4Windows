@@ -553,13 +553,9 @@ namespace DS4Windows
                 ViiperOutDevice currentDirectSpeakerSource =
                     ResolveDirectSpeakerSource(directSpeakerSourceResolver,
                         directSpeakerSource);
-                bool directRouteExpected = directSpeakerSourceResolver != null &&
-                    !ProcessLoopbackWaveCapture.IsProcessEndpointId(
-                        requestedCaptureEndpointId) &&
-                    !string.Equals(requestedCaptureEndpointId,
-                        DefaultSystemAudioEndpointId,
-                        StringComparison.Ordinal);
-                if (directRouteExpected && currentDirectSpeakerSource == null)
+                if (currentDirectSpeakerSource == null &&
+                    directSpeakerSourceResolver != null &&
+                    ShouldWaitForSpeakerSource(requestedCaptureEndpointId))
                 {
                     lastError = new InvalidOperationException(
                         "The current VIIPER controller audio stream is being recreated.");
@@ -1131,6 +1127,48 @@ namespace DS4Windows
             }
 
             return explicitEndpointOwnedByDirectSource;
+        }
+
+        // A resolver can be present even when the profile intentionally has
+        // no VIIPER audio device (e.g. keyboard/mouse with the microphone off).
+        // Only an exact, live desktop selection can bypass controller recovery.
+        // Never guess from a missing GUID or fall through to another player's pad.
+        internal static bool ShouldWaitForSpeakerSource(string endpointId,
+            Func<string, string> activeRenderIdentity = null)
+        {
+            if (ProcessLoopbackWaveCapture.IsProcessEndpointId(endpointId) ||
+                string.Equals(endpointId, DefaultSystemAudioEndpointId,
+                    StringComparison.Ordinal))
+                return false;
+
+            if (string.IsNullOrEmpty(endpointId) ||
+                string.Equals(endpointId, AutoDetectGameAudioEndpointId,
+                    StringComparison.Ordinal))
+                return true;
+
+            activeRenderIdentity ??= GetActiveRenderIdentity;
+            string identity = activeRenderIdentity(endpointId);
+            return string.IsNullOrWhiteSpace(identity) ||
+                LooksLikeControllerAudioIdentity(identity);
+        }
+
+        private static string GetActiveRenderIdentity(string endpointId)
+        {
+            try
+            {
+                using var enumerator = new MMDeviceEnumerator();
+                using var endpoint = enumerator.GetDevice(endpointId);
+                return endpoint?.State == DeviceState.Active &&
+                    endpoint.DataFlow == DataFlow.Render &&
+                    string.Equals(endpoint.ID, endpointId, StringComparison.OrdinalIgnoreCase) &&
+                    !string.IsNullOrWhiteSpace(endpoint.FriendlyName)
+                    ? GetEndpointIdentity(endpoint) : null;
+            }
+            catch
+            {
+                // The endpoint may be between removal and re-enumeration.
+                return null;
+            }
         }
 
         internal static DirectSpeakerRouteDecision DecideDirectSpeakerRoute(
