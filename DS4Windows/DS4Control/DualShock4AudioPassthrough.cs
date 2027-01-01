@@ -232,13 +232,9 @@ namespace DS4Windows
                 ViiperOutDevice currentDirectSpeakerSource =
                     ResolveDirectSpeakerSource(directSpeakerSourceResolver,
                         directSpeakerSource);
-                bool directRouteExpected = directSpeakerSourceResolver != null &&
-                    !ProcessLoopbackWaveCapture.IsProcessEndpointId(
-                        captureEndpointId) &&
-                    !string.Equals(captureEndpointId,
-                        DualSenseAudioPassthrough.DefaultSystemAudioEndpointId,
-                        StringComparison.Ordinal);
-                if (directRouteExpected && currentDirectSpeakerSource == null)
+                if (currentDirectSpeakerSource == null &&
+                    directSpeakerSourceResolver != null &&
+                    DualSenseAudioPassthrough.ShouldWaitForSpeakerSource(captureEndpointId))
                 {
                     lastError = new InvalidOperationException(
                         "The current VIIPER controller audio stream is being recreated.");

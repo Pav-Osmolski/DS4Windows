@@ -65,6 +65,15 @@ Select a row to **Edit Action** or **Remove Action**. Use **Export actions** to
 back up definitions and **Import actions** to load them. Save the profile after
 changing its enabled actions.
 
+To record a timed button hold, open the profile from the controller you want
+to use. Choose **Record a macro** and turn on **Record Delays** before
+recording. Look for a wait between the press and release. Double-click the
+wait to adjust its duration in milliseconds, or use **Insert Wait** to add one.
+
+The recorder shares **Repeat while held** and **Scan Code** with the action
+editor. Saving a recording returns it to the editor. Save the action to keep
+the changes, or cancel the edit to keep the original macro.
+
 Expand **Keyboard** under **Trigger** or **Unload Trigger** to select keys,
 including letters, modifiers, F1 to F24, numpad and media keys.
 Keyboard-only triggers apply to the first connected controller. Combine a key

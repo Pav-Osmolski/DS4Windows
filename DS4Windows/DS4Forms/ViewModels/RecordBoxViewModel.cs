@@ -37,6 +37,19 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private Stopwatch sw = new Stopwatch();
         private int deviceNum;
         public int DeviceNum { get => deviceNum; }
+        private MacroRecordingSource recordingSource;
+        internal MacroRecordingSource RecordingSource
+        {
+            get => recordingSource;
+            set
+            {
+                recordingSource = value;
+                RecordingInputsChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public string RecordingInputs => recordingSource.DisplayName;
+        public event EventHandler RecordingInputsChanged;
 
         private DS4ControlSettings settings;
         public DS4ControlSettings Settings { get => settings; }
@@ -122,6 +135,7 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
 
             this.deviceNum = deviceNum;
+            RecordingSource = MacroRecordingSource.Capture(deviceNum);
             settings = controlSettings;
             this.shift = shift;
             this.modeShiftScope = modeShiftScope;
@@ -419,38 +433,30 @@ namespace DS4WinWPF.DS4Forms.ViewModels
 
         public void ProcessDS4Tick()
         {
-            if (Program.rootHub.DS4Controllers[0] != null)
+            var source = RecordingSource;
+            bool connected = source.TryRead(Program.rootHub, out var state, out var touchPad);
+            // A disconnect releases held controls once, without adopting a
+            // replacement controller or leaving an unmatched press in the draft.
+            if (!connected && ds4InputMap.Count == 0) return;
+            for (DS4Controls dc = DS4Controls.LXNeg; dc < DS4Controls.Mute; dc++)
             {
-                DS4Device dev = Program.rootHub.DS4Controllers[0];
-                DS4State cState = dev.getCurrentStateRef();
-                DS4Windows.Mouse tp = Program.rootHub.touchPad[0];
-                for (DS4Controls dc = DS4Controls.LXNeg; dc < DS4Controls.Mute; dc++)
+                bool pressed = connected && Mapping.GetBoolMappingExternal(
+                    source.Index, dc, state, null, touchPad);
+                if (pressed == ds4InputMap.ContainsKey((int)dc)) continue;
+
+                int macroValue = Global.macroDS4Values[dc];
+                AddMacroStep(new MacroStep(macroValue, MacroParser.macroInputNames[macroValue],
+                    pressed ? MacroStep.StepType.ActDown : MacroStep.StepType.ActUp,
+                    MacroStep.StepOutput.Button));
+                if (pressed)
                 {
-                    int macroValue = Global.macroDS4Values[dc];
-                    ds4InputMap.TryGetValue((int)dc, out bool isdown);
-                    keysdownMap.TryGetValue(macroValue, out bool outputExists);
-                    if (!isdown && Mapping.GetBoolMappingExternal(0, dc, cState, null, tp))
-                    {
-                        MacroStep step = new MacroStep(macroValue, MacroParser.macroInputNames[macroValue],
-                                MacroStep.StepType.ActDown, MacroStep.StepOutput.Button);
-                        AddMacroStep(step);
-                        ds4InputMap.Add((int)dc, true);
-                        if (!outputExists)
-                        {
-                            keysdownMap.Add(macroValue, true);
-                        }
-                    }
-                    else if (isdown && !Mapping.GetBoolMappingExternal(0, dc, cState, null, tp))
-                    {
-                        MacroStep step = new MacroStep(macroValue, MacroParser.macroInputNames[macroValue],
-                                MacroStep.StepType.ActUp, MacroStep.StepOutput.Button);
-                        AddMacroStep(step);
-                        ds4InputMap.Remove((int)dc);
-                        if (outputExists)
-                        {
-                            keysdownMap.Remove(macroValue);
-                        }
-                    }
+                    ds4InputMap.Add((int)dc, true);
+                    keysdownMap[macroValue] = true;
+                }
+                else
+                {
+                    ds4InputMap.Remove((int)dc);
+                    keysdownMap.Remove(macroValue);
                 }
             }
         }

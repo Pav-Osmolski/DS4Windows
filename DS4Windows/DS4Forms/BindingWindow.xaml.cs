@@ -60,6 +60,7 @@ namespace DS4WinWPF.DS4Forms
         private bool liveInputWindowClosed;
         private bool liveInputContextBoundsApplied;
         private bool liveInputBoundsApplied;
+        internal MacroRecordingSource RecordingSource { get; set; }
 
         public enum ExposeMode : uint
         {
@@ -74,6 +75,7 @@ namespace DS4WinWPF.DS4Forms
 
             this.expose = expose;
             bindingVM = new BindingWindowViewModel(deviceNum, settings);
+            RecordingSource = MacroRecordingSource.Capture(deviceNum);
             if (expose == ExposeMode.Full && DS4WinWPF.DS4Control.Debouncer.SupportsOverride(settings.control))
             {
                 var overrides = DS4Windows.Global.ButtonDebounceOverrides[deviceNum];
@@ -145,6 +147,7 @@ namespace DS4WinWPF.DS4Forms
         /// <summary>Explicit physical context; the edited profile slot is not a device identity.</summary>
         public void SetLiveInputDevice(int physicalIndex, DS4Device expectedDevice)
         {
+            RecordingSource = new(physicalIndex, expectedDevice);
             ConfigureLiveInputContext(physicalIndex);
             bindingLiveInput.UseDevice(hasLiveInputContext ? physicalIndex : -1,
                 hasLiveInputContext ? expectedDevice : null);
@@ -153,6 +156,7 @@ namespace DS4WinWPF.DS4Forms
 
         public void SetLiveInputDevice(int physicalIndex)
         {
+            RecordingSource = MacroRecordingSource.Capture(physicalIndex);
             ConfigureLiveInputContext(physicalIndex);
             bindingLiveInput.UseDevice(hasLiveInputContext ? physicalIndex : -1);
             UpdateLiveInputObservation();
@@ -1854,6 +1858,7 @@ namespace DS4WinWPF.DS4Forms
                         ? bindingVM.ModeShiftScope : null)
             {
                 Owner = this,
+                RecordingSource = RecordingSource,
             };
 
             if (window.ShowDialog() == true)

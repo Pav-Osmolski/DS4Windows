@@ -41,13 +41,18 @@ namespace DS4WinWPF.DS4Forms
     public partial class RecordBoxWindow : Window
     {
         public event EventHandler Saved;
+        private readonly RecordBox box;
+        internal MacroRecordingSource RecordingSource
+        {
+            init => box.RecordBoxVM.RecordingSource = value;
+        }
 
         public RecordBoxWindow(int deviceNum, DS4ControlSettings settings, bool repeatable = true,
             bool shift = false, Switch2ModeShiftScope? modeShiftScope = null)
         {
             InitializeComponent();
 
-            RecordBox box = new RecordBox(deviceNum, settings, shift, repeatable: repeatable,
+            box = new RecordBox(deviceNum, settings, shift, repeatable: repeatable,
                 modeShiftScope: modeShiftScope);
             Closed += (_, _) => box.EndRecordingSession();
             mainPanel.Children.Add(box);
