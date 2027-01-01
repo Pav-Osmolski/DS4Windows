@@ -14,6 +14,40 @@ public class ViiperStartupTaskTests
     private const string Marker = "DS4Windows managed startup task v1";
 
     [TestMethod]
+    [DataRow(Sid, "WORKSTATION", null, true)]
+    [DataRow(Sid, Sid, null, true)]
+    [DataRow(Sid, "S-1-5-18", null, false)]
+    [DataRow("S-1-5-18", "WORKSTATION", null, false)]
+    [DataRow("S-1-5-18", Sid, null, false)]
+    [DataRow(Sid, "WORKSTATION", "S-1-5-18", false)]
+    public void RegisteredIdentityControlsValidationAndRepair(string stored, string displayed,
+        string displayedLogon, bool expected)
+    {
+        string xml = $"""
+            <Task xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+              <Principals><Principal><UserId>{stored}</UserId></Principal></Principals>
+              <Triggers><LogonTrigger><Enabled>true</Enabled></LogonTrigger></Triggers>
+            </Task>
+            """;
+        var identity = DS4WinWPF.StartupRegistrationPolicy.ReadTaskIdentity(xml, displayed, displayedLogon);
+        var task = ManagedTask() with
+        {
+            PrincipalSid = identity.PrincipalSid,
+            LogonUserSid = identity.LogonUserSid,
+            AllUsersLogon = identity.AllUsersLogon
+        };
+        Assert.AreEqual(expected, ViiperStartupTaskPolicy.IsValid(task, Canonical, Sid));
+        if (!expected)
+        {
+            var store = new MemoryStore { Task = task };
+            Assert.ThrowsExactly<InvalidOperationException>(() => Register(store));
+            Assert.ThrowsExactly<InvalidOperationException>(() => ViiperStartupTaskPolicy.Remove(Sid, store));
+            Assert.AreEqual(0, store.Writes);
+            Assert.AreEqual(0, store.Deletes);
+        }
+    }
+
+    [TestMethod]
     public void RegistrationWritesTheInstallerOwnershipMarkerAndHighPriority()
     {
         var store = new MemoryStore();
@@ -154,6 +188,8 @@ public class ViiperStartupTaskTests
     public void ValidityRequiresTheOwnershipMarkerEvenForTheCorrectExecutable()
     {
         Assert.IsTrue(ViiperStartupTaskPolicy.IsValid(ManagedTask(), Canonical, Sid));
+        Assert.IsFalse(ViiperStartupTaskPolicy.IsValid(
+            ManagedTask() with { Enabled = false }, Canonical, Sid));
         Assert.IsFalse(ViiperStartupTaskPolicy.IsValid(
             ManagedTask() with { Description = "Another application" }, Canonical, Sid));
         Assert.IsFalse(ViiperStartupTaskPolicy.IsValid(

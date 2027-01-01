@@ -461,13 +461,15 @@ namespace DS4WinWPF
                 definition.Triggers.Count != 1 || definition.Triggers[0] is not LogonTrigger trigger)
                 return false;
             string sid = WindowsIdentity.GetCurrent().User?.Value;
+            var accounts = StartupRegistrationPolicy.ReadTaskIdentity(task.Xml,
+                definition.Principal.UserId, trigger.UserId);
             bool contract = definition.Principal.LogonType == TaskLogonType.InteractiveToken &&
                 definition.Principal.RunLevel == TaskRunLevel.Highest &&
-                (string.IsNullOrWhiteSpace(trigger.UserId) || AccountMatchesSid(trigger.UserId, sid)) &&
+                accounts.MatchesTrigger(sid) &&
                 string.Equals(action.Arguments?.Trim(), "-m", StringComparison.Ordinal) &&
                 DirectoriesEqual(action.WorkingDirectory, Path.GetDirectoryName(action.Path));
             return StartupRegistrationPolicy.OwnsTask(definition.RegistrationInfo.Description,
-                PrincipalMatchesSid(task, sid), contract,
+                accounts.MatchesPrincipal(sid), contract,
                 IsRecognizedExecutable(action.Path));
         }
 
@@ -607,8 +609,10 @@ namespace DS4WinWPF
                 return $"unexpected run level: {definition.Principal.RunLevel}";
             if (definition.Principal.LogonType != TaskLogonType.InteractiveToken)
                 return $"unexpected logon type: {definition.Principal.LogonType}";
-            if (!PrincipalMatchesSid(task, currentUserSid)) return "task account does not match the current account";
-            if (!string.IsNullOrWhiteSpace(trigger.UserId) && !AccountMatchesSid(trigger.UserId, currentUserSid))
+            var accounts = StartupRegistrationPolicy.ReadTaskIdentity(task.Xml,
+                definition.Principal.UserId, trigger.UserId);
+            if (!accounts.MatchesPrincipal(currentUserSid)) return "task account does not match the current account";
+            if (!accounts.MatchesTrigger(currentUserSid))
                 return "logon trigger account does not match the current account";
             if (definition.Settings.ExecutionTimeLimit != TimeSpan.Zero)
                 return $"unexpected execution limit: {definition.Settings.ExecutionTimeLimit}";
@@ -622,40 +626,6 @@ namespace DS4WinWPF
             if (!string.Equals(action.Arguments?.Trim(), "-m", StringComparison.Ordinal)) return "launch arguments differ";
             if (!DirectoriesEqual(action.WorkingDirectory, DS4Windows.Global.exedirpath)) return "working directory differs";
             return null;
-        }
-
-        private static bool PrincipalMatchesSid(Task task, string expectedSid)
-        {
-            // XML retains the exact identity even when the COM getter returns
-            // an unqualified account name. Never use that name to override a
-            // different SID recorded in the task.
-            string savedUserId = StartupRegistrationPolicy.ReadTaskPrincipalUserId(task.Xml);
-            return AccountMatchesSid(savedUserId ?? task.Definition.Principal.UserId, expectedSid);
-        }
-
-        private static bool AccountMatchesSid(string account,
-            string expectedSid)
-        {
-            if (string.IsNullOrWhiteSpace(account) ||
-                string.IsNullOrWhiteSpace(expectedSid))
-            {
-                return false;
-            }
-
-            try
-            {
-                string actualSid = account.StartsWith("S-1-",
-                        StringComparison.OrdinalIgnoreCase)
-                    ? new SecurityIdentifier(account).Value
-                    : ((SecurityIdentifier)new NTAccount(account).Translate(
-                        typeof(SecurityIdentifier))).Value;
-                return string.Equals(actualSid, expectedSid,
-                    StringComparison.OrdinalIgnoreCase);
-            }
-            catch
-            {
-                return false;
-            }
         }
 
     }

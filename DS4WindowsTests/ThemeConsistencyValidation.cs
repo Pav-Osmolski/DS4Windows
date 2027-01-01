@@ -128,6 +128,7 @@ internal static class ThemeConsistencyValidation
         var triggerLab = new TriggerLabControl();
         var triggerScroll = (ScrollViewer)triggerLab.FindName("triggerLabScroll");
         CheckScroller(triggerLab, triggerScroll, (FrameworkElement)triggerScroll.Content);
+        ValidateTriggerLabStatus(triggerLab, theme);
         CheckScroller(profilesHost, profiles, (FrameworkElement)profiles.Content);
 
         var autoProfiles = new AutoProfiles(new DS4WinWPF.AutoProfileHolder(false));
@@ -155,6 +156,48 @@ internal static class ThemeConsistencyValidation
                 AssertPageEdges(scroll, content, theme);
             }
         }
+    }
+
+    private static void ValidateTriggerLabStatus(TriggerLabControl lab, string theme)
+    {
+        var status = (TextBlock)lab.FindName("labStatusText");
+        var explanation = (TextBlock)lab.FindName("labBehaviorText");
+        status.Text = "Trigger Lab is paused. Choose an effect and arm L2 or R2, then turn Enabled on.";
+        explanation.Text = "Armed effects are saved per trigger and do not override the game while paused.";
+        lab.FontSize = 12;
+        Layout(lab, 1100, 2200);
+        var panel = (FrameworkElement)status.Parent;
+        double line = status.ActualHeight;
+        double fixedWidth = 1100 - status.ActualWidth;
+        var reference = new TextBlock { Text = status.Text, FontFamily = status.FontFamily,
+            FontSize = status.FontSize, FontWeight = status.FontWeight };
+        reference.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double naturalWidth = reference.DesiredSize.Width;
+
+        // Exercise both resize directions, including a translated hint wider than the row.
+        foreach (double fraction in new[] { .70, .44, .70 })
+        {
+            Layout(lab, fixedWidth + naturalWidth * fraction, 2200);
+            var offset = explanation.TranslatePoint(new Point(), status);
+            if (fraction > .5)
+            {
+                Assert.AreEqual(2 * line, status.ActualHeight, 1, theme);
+                Assert.IsTrue(offset.X >= status.ActualWidth, theme);
+                Assert.AreEqual(status.ActualHeight / 2, offset.Y + explanation.ActualHeight / 2, 1, theme);
+            }
+            else
+            {
+                Assert.AreEqual(0, offset.X, .1, theme);
+                Assert.IsTrue(offset.Y > status.ActualHeight, theme);
+                Assert.AreEqual(panel.ActualWidth, status.ActualWidth, .1, theme);
+            }
+        }
+
+        explanation.Text += " " + explanation.Text;
+        Layout(lab, fixedWidth + naturalWidth * .70, 2200);
+        Assert.IsTrue(explanation.TranslatePoint(new Point(), status).Y > status.ActualHeight, theme);
+        Assert.IsTrue(explanation.ActualHeight > line, theme);
+        Assert.AreEqual(panel.ActualWidth, explanation.ActualWidth, .1, theme);
     }
 
     internal static void AssertPageEdges(ScrollViewer scroll, FrameworkElement content = null, string theme = null)

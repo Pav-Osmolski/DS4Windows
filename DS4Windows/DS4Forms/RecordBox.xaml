@@ -89,7 +89,7 @@
         <DockPanel>
             <DockPanel DockPanel.Dock="Top">
                 <Label Content="{lex:Loc RecordBox.MacroOrder}" />
-                <Label Content="{lex:Loc RecordBox.UseActionToRecord}" DockPanel.Dock="Right" HorizontalAlignment="Right" />
+                <Label x:Name="recordingInputs" Content="{Binding RecordingInputs}" DockPanel.Dock="Right" HorizontalAlignment="Right" />
             </DockPanel>
             <ListBox x:Name="macroListBox" ItemsSource="{Binding MacroSteps}" SelectedIndex="{Binding MacroStepIndex}"
                      ItemTemplate="{StaticResource DisplayTemplate}" MouseDoubleClick="MacroListBox_MouseDoubleClick"

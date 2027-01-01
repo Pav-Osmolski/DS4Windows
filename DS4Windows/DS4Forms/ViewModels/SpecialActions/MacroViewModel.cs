@@ -53,16 +53,15 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
         }
 
         public event EventHandler MacrostringChanged;
+        public event EventHandler UseScanCodeChanged;
+        public event EventHandler RepeatHeldChanged;
 
         public void LoadAction(SpecialAction action)
         {
-            macro = action.macro;
-            if (action.macro.Count > 0)
-            {
-                MacroParser macroParser = new MacroParser(action.macro.ToArray());
-                macroParser.LoadMacro();
-                macrostring = string.Join(", ", macroParser.GetMacroStrings());
-            }
+            // A nested recorder save only edits the draft. Cancel must leave
+            // the action currently used by the mapping thread untouched.
+            macro = new List<int>(action.macro);
+            UpdateMacroString();
 
             useScanCode = action.keyType.HasFlag(DS4KeyType.ScanCode);
             runTriggerRelease = action.pressRelease;
@@ -77,12 +76,28 @@ namespace DS4WinWPF.DS4Forms.ViewModels.SpecialActions
             settings.action.actionMacro = macro.ToArray();
             settings.actionType = DS4ControlSettings.ActionType.Macro;
             settings.keyType = DS4KeyType.Macro;
+            // Special Actions persist RepeatMacro, but the binding recorder
+            // uses HoldMacro for its "Repeat while held" choice.
             if (repeatHeld)
             {
-                settings.keyType |= DS4KeyType.RepeatMacro;
+                settings.keyType |= DS4KeyType.HoldMacro;
+            }
+            if (useScanCode)
+            {
+                settings.keyType |= DS4KeyType.ScanCode;
             }
 
             return settings;
+        }
+
+        internal void ApplyRecording(DS4ControlSettings settings)
+        {
+            macro = new List<int>((int[])settings.action.actionMacro);
+            repeatHeld = settings.keyType.HasFlag(DS4KeyType.HoldMacro);
+            useScanCode = settings.keyType.HasFlag(DS4KeyType.ScanCode);
+            RepeatHeldChanged?.Invoke(this, EventArgs.Empty);
+            UseScanCodeChanged?.Invoke(this, EventArgs.Empty);
+            UpdateMacroString();
         }
 
         public void SaveAction(SpecialAction action, bool edit = false)

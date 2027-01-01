@@ -54,6 +54,7 @@ namespace DS4WinWPF.DS4Forms
         public event EventHandler Cancel;
         public delegate void SaveHandler(object sender, string actionName);
         public event SaveHandler Saved;
+        internal MacroRecordingSource RecordingSource { get; init; }
 
         public SpecialActionEditor(int deviceNum, ProfileList profileList,
             DS4Windows.SpecialAction specialAction = null)
@@ -74,6 +75,7 @@ namespace DS4WinWPF.DS4Forms
             unloadTriggerBoxes = BuildTriggerChecklist(unloadTriggerPanel, "Unload", ControlUnloadTriggerCheckBox_Click);
 
             specialActVM = new SpecialActEditorViewModel(deviceNum, specialAction);
+            RecordingSource = MacroRecordingSource.Capture(deviceNum);
             macroActVM = new MacroViewModel();
             launchProgVM = new LaunchProgramViewModel();
             loadProfileVM = new LoadProfileViewModel(profileList);
@@ -499,16 +501,18 @@ namespace DS4WinWPF.DS4Forms
             }
         }
 
+        private RecordBoxWindow CreateRecorder(DS4ControlSettings settings, bool repeatable = true) =>
+            new(specialActVM.DeviceNum, settings, repeatable)
+            {
+                RecordingSource = RecordingSource,
+                Owner = Window.GetWindow(this),
+            };
+
         private void RecordMacroBtn_Click(object sender, RoutedEventArgs e)
         {
             DS4Windows.DS4ControlSettings settings = macroActVM.PrepareSettings();
-            RecordBoxWindow recordWin = new RecordBoxWindow(specialActVM.DeviceNum, settings);
-            recordWin.Saved += (sender2, args) =>
-            {
-                macroActVM.Macro.Clear();
-                macroActVM.Macro.AddRange((int[])settings.action.actionMacro);
-                macroActVM.UpdateMacroString();
-            };
+            RecordBoxWindow recordWin = CreateRecorder(settings);
+            recordWin.Saved += (_, _) => macroActVM.ApplyRecording(settings);
 
             recordWin.ShowDialog();
         }
@@ -582,7 +586,7 @@ namespace DS4WinWPF.DS4Forms
         private void MultiTapTrigBtn_Click(object sender, RoutedEventArgs e)
         {
             DS4Windows.DS4ControlSettings settings = multiActButtonVM.PrepareTapSettings();
-            RecordBoxWindow recordWin = new RecordBoxWindow(specialActVM.DeviceNum, settings, false);
+            RecordBoxWindow recordWin = CreateRecorder(settings, false);
             recordWin.Saved += (sender2, args) =>
             {
                 multiActButtonVM.TapMacro.Clear();
@@ -596,7 +600,7 @@ namespace DS4WinWPF.DS4Forms
         private void MultiHoldTapTrigBtn_Click(object sender, RoutedEventArgs e)
         {
             DS4Windows.DS4ControlSettings settings = multiActButtonVM.PrepareHoldSettings();
-            RecordBoxWindow recordWin = new RecordBoxWindow(specialActVM.DeviceNum, settings, false);
+            RecordBoxWindow recordWin = CreateRecorder(settings, false);
             recordWin.Saved += (sender2, args) =>
             {
                 multiActButtonVM.HoldMacro.Clear();
@@ -610,7 +614,7 @@ namespace DS4WinWPF.DS4Forms
         private void MultiTripleTapTrigBtn_Click(object sender, RoutedEventArgs e)
         {
             var settings = multiActButtonVM.PrepareTripleTapSettings();
-            var window = new RecordBoxWindow(specialActVM.DeviceNum, settings, false) { Owner = Window.GetWindow(this) };
+            var window = CreateRecorder(settings, false);
             window.Saved += (_, _) =>
             {
                 multiActButtonVM.TripleTapMacro.Clear();
@@ -623,7 +627,7 @@ namespace DS4WinWPF.DS4Forms
         private void MultiDoubleTapTrigBtn_Click(object sender, RoutedEventArgs e)
         {
             DS4Windows.DS4ControlSettings settings = multiActButtonVM.PrepareDoubleTapSettings();
-            RecordBoxWindow recordWin = new RecordBoxWindow(specialActVM.DeviceNum, settings, false);
+            RecordBoxWindow recordWin = CreateRecorder(settings, false);
             recordWin.Saved += (sender2, args) =>
             {
                 multiActButtonVM.DoubleTapMacro.Clear();

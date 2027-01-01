@@ -2521,10 +2521,110 @@ function Test-TaskPrincipalEnumValue($value, [string]$kind) {
     catch { return $false }
 }
 
+function Get-RegisteredStartupTaskXml($task, [string]$taskName = $task.TaskName) {
+    # -InputObject rebuilds XML from CIM and can lose the original SID.
+    # Export the exact registered root task by name for verification and backup.
+    Assert-ManagedStartupTaskName $taskName
+    if (-not [string]::Equals([string]$task.TaskPath, "\", [StringComparison]::Ordinal) -or
+        -not [string]::Equals([string]$task.TaskName, $taskName, [StringComparison]::Ordinal)) {
+        throw "The startup task does not match the requested root task."
+    }
+    $xml = Export-ScheduledTask -TaskPath "\" -TaskName $taskName -ErrorAction Stop
+    if ($xml -isnot [string] -or [string]::IsNullOrWhiteSpace($xml)) {
+        throw "Expected one registered task definition for '$taskName'."
+    }
+    return $xml
+}
+
+function Get-StartupTaskIdentity($task) {
+    # CIM may display a local user as just the computer name. Translating
+    # that bare name can return the machine SID. Read the stored task once
+    # for both identities, never a guessed domain or the setup process user.
+    $principal = [string]$task.Principal.UserId
+    $trigger = [string](@($task.Triggers)[0].UserId)
+    $neutral = [string]::IsNullOrWhiteSpace($trigger)
+    $identity = [pscustomobject]@{
+        PrincipalSid = $null
+        TriggerSid = $null
+        Source = "CIM"
+        Matches = $false
+    }
+    if ([string]::IsNullOrWhiteSpace($principal)) { return $identity }
+    $barePrincipal = $principal -notmatch '^(?:S-\d+-|.*[\\@])'
+    $bareTrigger = -not $neutral -and $trigger -notmatch '^(?:S-\d+-|.*[\\@])'
+    if (-not $barePrincipal) { $identity.PrincipalSid = Convert-AccountToSid $principal }
+    if (-not $neutral -and -not $bareTrigger) { $identity.TriggerSid = Convert-AccountToSid $trigger }
+
+    if ($barePrincipal -or $bareTrigger) {
+        $identity.Source = "UnverifiedTaskXml"
+        try {
+            $xml = Get-RegisteredStartupTaskXml $task
+            $settings = [Xml.XmlReaderSettings]::new()
+            $settings.XmlResolver = $null
+            $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+            $settings.MaxCharactersInDocument = 65536
+            $settings.CloseInput = $true
+            $reader = [Xml.XmlReader]::Create([IO.StringReader]::new($xml), $settings)
+            $doc = [Xml.XmlDocument]::new()
+            $doc.XmlResolver = $null
+            try { $doc.Load($reader) } finally { $reader.Dispose() }
+            $ns = [Xml.XmlNamespaceManager]::new($doc.NameTable)
+            $ns.AddNamespace("t", "http://schemas.microsoft.com/windows/2004/02/mit/task")
+            $users = $doc.SelectNodes("/t:Task/t:Principals/t:Principal/t:UserId", $ns)
+            $logons = $doc.SelectNodes("/t:Task/t:Triggers/t:LogonTrigger", $ns)
+            if ($users.Count -ne 1 -or $logons.Count -ne 1 -or
+                $doc.SelectNodes("/t:Task/t:Principals", $ns).Count -ne 1 -or
+                $doc.SelectNodes("/t:Task/t:Principals/*", $ns).Count -ne 1 -or
+                $doc.SelectNodes("/t:Task/t:Triggers", $ns).Count -ne 1 -or
+                $doc.SelectNodes("/t:Task/t:Triggers/*", $ns).Count -ne 1 -or
+                $doc.SelectNodes("//*[local-name()='GroupId']").Count -or
+                $doc.SelectNodes("//*[local-name()='UserId']").Count -ne (2 - [int]$neutral)) {
+                return $identity
+            }
+            $triggerIds = $logons[0].SelectNodes("t:UserId", $ns)
+            if ($triggerIds.Count -ne (1 - [int]$neutral)) { return $identity }
+            $storedSids = @()
+            foreach ($node in @($users) + @($triggerIds)) {
+                if ($node.ChildNodes.Count -ne 1 -or $node.FirstChild.NodeType -ne [Xml.XmlNodeType]::Text) {
+                    return $identity
+                }
+                # A SID registered on a logon trigger can be exported as
+                # HOST\user. Only resolve explicitly qualified names. Bare
+                # names and SDDL aliases are not proof of task ownership.
+                $value = $node.InnerText
+                if ($value -match '^S-\d+-') {
+                    $sid = ([Security.Principal.SecurityIdentifier]::new($value)).Value
+                    if ($sid -cne $value) { return $identity }
+                }
+                elseif ($value -match '\A(?:(?!\.\\)[^\\@]+\\[^\\]+|[^\\@]+@[^\\@]+)\z') {
+                    $sid = Convert-AccountToSid $value
+                    if (-not $sid) { return $identity }
+                }
+                else { return $identity }
+                $storedSids += $sid
+            }
+            # A stored identity may fill a bare name, never override an
+            # explicit SID or qualified account in either CIM field.
+            if ($barePrincipal) { $identity.PrincipalSid = $storedSids[0] }
+            if ($bareTrigger) { $identity.TriggerSid = $storedSids[1] }
+            if ($identity.PrincipalSid -ne $storedSids[0] -or
+                (-not $neutral -and $identity.TriggerSid -ne $storedSids[1])) {
+                $identity.Source = "ConflictingTaskXml"
+                return $identity
+            }
+            $identity.Source = "TaskXml"
+        }
+        catch { return $identity }
+    }
+    $identity.Matches = $identity.PrincipalSid -eq $script:TargetUserSid -and
+        ($neutral -or $identity.TriggerSid -eq $script:TargetUserSid)
+    return $identity
+}
+
 function Test-HighestLogonTaskDefinition($registered,
         [string]$executablePath, [string]$arguments,
         [string]$workingDirectory, [bool]$requireEnabled = $true,
-        [bool]$requireCurrentPriority = $true) {
+        [bool]$requireCurrentPriority = $true, [ref]$identityResult) {
     try {
         if (-not $registered -or @($registered.Actions).Count -ne 1 -or
                 @($registered.Triggers).Count -ne 1) {
@@ -2544,20 +2644,9 @@ function Test-HighestLogonTaskDefinition($registered,
             [IO.Path]::GetFullPath(
                 [string]$registeredAction.WorkingDirectory).TrimEnd('\')
         }
-        $principalSid = Convert-AccountToSid `
-            ([string]$registered.Principal.UserId)
-        $matchingTrigger = @($registered.Triggers | Where-Object {
-            if ($_.CimClass.CimClassName -ne 'MSFT_TaskLogonTrigger') {
-                return $false
-            }
-            if ($requireEnabled -and -not $_.Enabled) { return $false }
-            # A user-neutral logon trigger avoids Task Scheduler's ambiguous
-            # UserId name resolution. The exact principal still restricts
-            # execution to the intended user's interactive token.
-            $triggerUser = [string]$_.UserId
-            return [string]::IsNullOrWhiteSpace($triggerUser) -or
-                (Convert-AccountToSid $triggerUser) -eq $script:TargetUserSid
-        }).Count -gt 0
+        $identity = Get-StartupTaskIdentity $registered
+        if ($null -ne $identityResult) { $identityResult.Value = $identity }
+        $trigger = @($registered.Triggers)[0]
 
         return (-not $requireEnabled -or $registered.Settings.Enabled) -and
             (-not $requireCurrentPriority -or
@@ -2574,7 +2663,8 @@ function Test-HighestLogonTaskDefinition($registered,
                 [StringComparison]::OrdinalIgnoreCase) -and
             (Test-TaskPrincipalEnumValue $registered.Principal.RunLevel "RunLevel") -and
             (Test-TaskPrincipalEnumValue $registered.Principal.LogonType "LogonType") -and
-            $principalSid -eq $script:TargetUserSid -and $matchingTrigger
+            $identity.Matches -and $trigger.CimClass.CimClassName -eq 'MSFT_TaskLogonTrigger' -and
+            (-not $requireEnabled -or $trigger.Enabled)
     }
     catch { return $false }
 }
@@ -2588,9 +2678,10 @@ function Test-HighestLogonTask([string]$taskName,
 }
 
 function Get-StartupTaskVerificationDetails($task, [string]$executablePath,
-        [string]$arguments, [string]$workingDirectory) {
+        [string]$arguments, [string]$workingDirectory, $identity = $null) {
     if (-not $task) { return "task absent after registration" }
     try {
+        if ($null -eq $identity) { $identity = Get-StartupTaskIdentity $task }
         $action = @($task.Actions) | Select-Object -First 1
         $trigger = @($task.Triggers) | Select-Object -First 1
         $principal = [string]$task.Principal.UserId
@@ -2614,14 +2705,15 @@ function Get-StartupTaskVerificationDetails($task, [string]$executablePath,
             enabled = [bool]$task.Settings.Enabled
             priority = $task.Settings.Priority
             principalIdentity = $principal
-            principalSid = Convert-AccountToSid $principal
+            principalSid = $identity.PrincipalSid
+            identitySource = $identity.Source
             expectedSid = $script:TargetUserSid
             runLevel = [string]$task.Principal.RunLevel
             logonType = [string]$task.Principal.LogonType
             triggerType = [string]$trigger.CimClass.CimClassName
             triggerEnabled = [bool]$trigger.Enabled
             triggerIdentity = $triggerUser
-            triggerSid = Convert-AccountToSid $triggerUser
+            triggerSid = $identity.TriggerSid
             neutralTrigger = [string]::IsNullOrWhiteSpace($triggerUser)
             executableMatches = $pathMatches
             argumentsMatch = [string]::Equals(([string]$action.Arguments).Trim(),
@@ -2806,7 +2898,7 @@ function Save-ManagedStartupTaskBackup($registered, [string]$taskName,
     }
     # Called only after ownership validation and before the first mutation.
     # Export the actual definition, including settings not used by ownership.
-    $taskXml = Export-ScheduledTask -InputObject $registered -ErrorAction Stop
+    $taskXml = Get-RegisteredStartupTaskXml $registered $taskName
     Write-StartupTaskBackup $taskName $taskXml
 }
 
@@ -3007,12 +3099,13 @@ function Register-HighestLogonTask([string]$taskName,
 
         $registrationStage = "verify registered task"
         $registeredAfter = Get-RootScheduledTask $taskName
+        $verifiedIdentity = $null
         if (-not (Test-ManagedStartupTaskMarker $registeredAfter) -or
                 -not (Test-HighestLogonTaskDefinition $registeredAfter `
-                    $executablePath $arguments $workingDirectory $true)) {
+                    $executablePath $arguments $workingDirectory $true -identityResult ([ref]$verifiedIdentity))) {
             throw ("Task registration verification failed: " +
                 (Get-StartupTaskVerificationDetails $registeredAfter `
-                    $executablePath $arguments $workingDirectory))
+                    $executablePath $arguments $workingDirectory $verifiedIdentity))
         }
         Write-SetupLog (
             "Verified startup task '$taskName' on registration attempt " +
@@ -3285,12 +3378,13 @@ function Confirm-StartupTasksForSetup([string]$viiperPath,
                     @("RunVIIPER", $viiperPath, $script:ViiperServerArguments),
                     @("RunDS4Windows", $ds4WindowsPath, "-m"))) {
                 $task = Get-RootScheduledTask $contract[0]
+                $verifiedIdentity = $null
                 if (-not (Test-ManagedStartupTaskMarker $task) -or
                         -not (Test-HighestLogonTaskDefinition $task $contract[1] `
-                            $contract[2] (Split-Path -Parent $contract[1]))) {
+                            $contract[2] (Split-Path -Parent $contract[1]) -identityResult ([ref]$verifiedIdentity))) {
                     throw ("Startup task '$($contract[0])' changed during setup: " +
                         (Get-StartupTaskVerificationDetails $task $contract[1] `
-                            $contract[2] (Split-Path -Parent $contract[1])))
+                            $contract[2] (Split-Path -Parent $contract[1]) $verifiedIdentity))
                 }
             }
             Write-SetupLog "Both elevated startup tasks remain verified." Green

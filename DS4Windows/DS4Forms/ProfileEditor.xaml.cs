@@ -2968,7 +2968,10 @@ namespace DS4WinWPF.DS4Forms
         {
             baseSpeActPanel.Visibility = Visibility.Collapsed;
             ProfileList profList = (Application.Current.MainWindow as MainWindow).ProfileListHolder;
-            SpecialActionEditor actEditor = new SpecialActionEditor(deviceNum, profList, null);
+            SpecialActionEditor actEditor = new SpecialActionEditor(deviceNum, profList, null)
+            {
+                RecordingSource = new(mappingReadingsDevice, mappingReadingsSource),
+            };
             specialActionDockPanel.Children.Add(actEditor);
             actEditor.Visibility = Visibility.Visible;
             actEditor.Cancel += (sender2, args) =>
@@ -3071,7 +3074,10 @@ namespace DS4WinWPF.DS4Forms
                 //SpecialActionItem item = specialActionsVM.ActionCol[currentIndex];
                 baseSpeActPanel.Visibility = Visibility.Collapsed;
                 ProfileList profList = (Application.Current.MainWindow as MainWindow).ProfileListHolder;
-                SpecialActionEditor actEditor = new SpecialActionEditor(deviceNum, profList, item.SpecialAction);
+                SpecialActionEditor actEditor = new SpecialActionEditor(deviceNum, profList, item.SpecialAction)
+                {
+                    RecordingSource = new(mappingReadingsDevice, mappingReadingsSource),
+                };
                 specialActionDockPanel.Children.Add(actEditor);
                 actEditor.Visibility = Visibility.Visible;
                 actEditor.Cancel += (sender2, args) =>
