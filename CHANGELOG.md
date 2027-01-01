@@ -7,6 +7,16 @@ archives, checksums, and build records are available on [Releases](https://githu
 
 ## Released
 
+### [5.0.125](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.125) - 2027-01-01
+
+- **Record macros from the right controller.** The recorder shows which controller it listens to, even when you edit a copy of a profile. If that controller disconnects, the recorder releases held buttons and ignores any replacement in the same slot.
+- **Keep Special Actions edits predictable.** **Repeat while held** and **Scan Code** stay in sync with the recorder. Cancelling the action restores the original macro, even if you cleared or saved a recording inside the editor.
+- **Stream PC audio over Bluetooth with gamepad emulation off.** DualShock 4, DualSense and DualSense Edge can play audio from a named PC output even when the profile creates no virtual audio device. Select the speakers or headphones playing the sound under **Profile Editor → Advanced → Audio → Audio source**.
+- **Stop unnecessary startup repair prompts.** DS4Windows recognises valid DS4Windows and VIIPER startup tasks when the Windows account and PC share a name. Thanks to [@FL4MIN](https://github.com/FL4MIN) for identifying the cause in [#256](https://github.com/Pav-Osmolski/DS4Windows/issues/256).
+- **Read Trigger Lab guidance in narrower windows.** The explanation moves below the status before it wraps to a third line. On Controllers, the battery icon and percentage now match Overview.
+
+See [PR #260](https://github.com/Pav-Osmolski/DS4Windows/pull/260) and [PR #261](https://github.com/Pav-Osmolski/DS4Windows/pull/261). This release bundles [VIIPER (DS4Windows fork) 0.1.26](https://github.com/Pav-Osmolski/VIIPER/releases/tag/v0.1.26). Use the backend included with DS4Windows.
+
 ### [5.0.124](https://github.com/Pav-Osmolski/DS4Windows/releases/tag/5.0.124) - 2026-12-31
 
 - **Open About from the sidebar.** Click the DS4Windows logo or press Enter while it has keyboard focus.
