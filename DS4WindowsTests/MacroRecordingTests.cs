@@ -78,6 +78,16 @@ public sealed class MacroRecordingTests
     }
 
     [TestMethod]
+    public void RecorderShowsTheSelectedControllerOrOnlyKeyboardAndMouseWhenUnbound()
+    {
+        using var pad = new FakePad();
+        string keyboard = DS4WinWPF.Translations.Strings.BindingWin_KeyboardAndMouse;
+        Assert.AreEqual(keyboard, default(MacroRecordingSource).DisplayName);
+        Assert.AreEqual(keyboard + " · " + UiText.Format("Controller {0}", 2),
+            new MacroRecordingSource(1, pad).DisplayName);
+    }
+
+    [TestMethod]
     public void EditorReflectsNestedOptionsAndCancelDiscardsAnEmptyRecording()
     {
         HeadlessWpfDispatcher.Invoke(() =>

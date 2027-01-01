@@ -8,6 +8,11 @@ namespace DS4WinWPF.DS4Forms;
 /// </summary>
 internal readonly record struct MacroRecordingSource(int Index, DS4Device Device)
 {
+    internal string DisplayName => Device == null
+        ? Translations.Strings.BindingWin_KeyboardAndMouse
+        : Translations.Strings.BindingWin_KeyboardAndMouse + " · " +
+            UiText.Format("Controller {0}", Index + 1);
+
     internal static MacroRecordingSource Capture(int index)
     {
         var devices = Program.rootHub?.DS4Controllers;

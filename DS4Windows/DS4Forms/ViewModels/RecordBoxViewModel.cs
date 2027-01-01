@@ -37,7 +37,19 @@ namespace DS4WinWPF.DS4Forms.ViewModels
         private Stopwatch sw = new Stopwatch();
         private int deviceNum;
         public int DeviceNum { get => deviceNum; }
-        internal MacroRecordingSource RecordingSource { get; set; }
+        private MacroRecordingSource recordingSource;
+        internal MacroRecordingSource RecordingSource
+        {
+            get => recordingSource;
+            set
+            {
+                recordingSource = value;
+                RecordingInputsChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public string RecordingInputs => recordingSource.DisplayName;
+        public event EventHandler RecordingInputsChanged;
 
         private DS4ControlSettings settings;
         public DS4ControlSettings Settings { get => settings; }
